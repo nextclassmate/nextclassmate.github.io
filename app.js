@@ -2925,6 +2925,7 @@ function renderRewards() {
   const lv = levelInfo(r.total);
   $('#rewards-quests').replaceChildren(questsCard());
   renderPatternShop();
+  $('#rewards-insta').replaceChildren(...[instaCard()].filter(Boolean));
   $('#rewards-hero').replaceChildren(
     el('div', { class: 'lv-row' },
       el('div', {}, el('p', { class: 'date' }, 'Deine Münzen'), el('div', { class: 'big-avg' }, `🪙 ${r.coins}`)),

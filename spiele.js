@@ -163,7 +163,7 @@ function renderSpiele() {
     const empty = spTrophies() < SP_COST ? el('div', { class: 'card sp-empty' }, el('b', {}, 'Noch keine 🏆?'), el('p', { class: 'muted small' }, 'Spiel eine Runde Mathe, Deutsch, Englisch, Geschichte, Bio, Religion oder Geografie. Mit 5 oder mehr richtigen Antworten bekommst du Trophäen.'),
       el('button', { class: 'btn primary', onclick: () => showView('mathe') }, 'Zu den Lernspielen')) : null;
     const snd = el('button', { class: 'btn sp-snd', onclick: () => { sp.sound = !sp.sound; spSave(); renderSpiele(); if (sp.sound) sfx('point'); } }, sp.sound ? '🔊 Töne an' : '🔇 Töne aus');
-    box.replaceChildren(head, ...(empty ? [empty] : []), el('div', { class: 'sp-opts' }, el('div', {}, el('p', { class: 'muted small sp-lvl-l' }, 'Wie gut soll Flix spielen?'), lvl), snd), el('div', { class: 'sp-grid' }, cards));
+    box.replaceChildren(head, ...(empty ? [empty] : []), el('div', { class: 'sp-opts' }, el('div', {}, el('p', { class: 'muted small sp-lvl-l' }, 'Wie gut soll Flix spielen?'), lvl), snd), el('div', { class: 'sp-grid' }, cards), ...[instaCard()].filter(Boolean));
     return;
   }
   const info = SP_GAMES.find((x) => x.id === g.id);

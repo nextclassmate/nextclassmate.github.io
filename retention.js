@@ -127,7 +127,7 @@ function ncAskRating() {
     el('button', { class: 'btn nc-later', onclick: () => { done('later'); close(); } }, 'Später')));
   const step2 = () => dlg.replaceChildren(el('div', { class: 'nc-sheet-in' },
     el('div', { class: 'nc-big' }, '💜'), el('h2', {}, 'Danke, das freut uns riesig!'), el('p', { class: 'muted' }, 'Am meisten hilft es, wenn du NextClassmate deinen Freunden aus der Klasse zeigst.'),
-    el('button', { class: 'btn primary wide-btn', onclick: async () => { ncTrack('rating', 'share'); try { if (navigator.share) await navigator.share({ title: 'NextClassmate', text: 'Stundenplan, Hausaufgaben und Lernspiele in einer App 🦊', url: location.origin + location.pathname }); else { await navigator.clipboard.writeText(location.origin + location.pathname); toast?.('Link kopiert ✓'); } } catch (e) { /* abgebrochen */ } close(); } }, '📤 Mit Freunden teilen'),
+    el('button', { class: 'btn primary wide-btn', onclick: async () => { ncTrack('rating', 'share'); try { if (navigator.share) await navigator.share({ title: 'NextClassmate', text: 'Stundenplan, Hausaufgaben und Lernspiele in einer App 🦊', url: APP_URL }); else { await navigator.clipboard.writeText(APP_URL); toast?.('Link kopiert ✓'); } } catch (e) { /* abgebrochen */ } close(); } }, '📤 Mit Freunden teilen'),
     el('button', { class: 'btn nc-later', onclick: close }, 'Fertig')));
   step1(); document.body.append(dlg); dlg.showModal(); if (typeof sfx === 'function') sfx('win');
   dlg.addEventListener('cancel', (e) => { e.preventDefault(); if (!localStorage.getItem('schulplaner.rated')) done('later'); close(); });

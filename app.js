@@ -5606,7 +5606,7 @@ function timeAgo(ms) {
 }
 function inviteLink() {
   const ref = isAccount() && getAuth()?.username ? `&ref=${encodeURIComponent(getAuth().username.toLowerCase())}` : '';
-  return `${location.origin}${location.pathname}?join=${state.klasse.cls.code}${ref}`;
+  return `${APP_URL}?join=${state.klasse.cls.code}${ref}`;
 }
 // Teilen über das Teilen-Menü (WhatsApp & Co.), sonst in die Zwischenablage
 async function shareText(title, text, url, copiedMsg) {
@@ -5616,7 +5616,8 @@ async function shareText(title, text, url, copiedMsg) {
   try { await navigator.clipboard.writeText(`${text}\n${url}`); toast(copiedMsg); }
   catch (e) { toast(url); }
 }
-const APP_URL = new URL('./', location.href).href;
+// Ältere installierte Apps laufen noch unter der früheren Adresse weiter, geteilt wird immer die neue
+const APP_URL = location.hostname === 'leopoldbeuer-code.github.io' ? 'https://nextclassmate.github.io/' : new URL('./', location.href).href;
 function shareApp() {
   const me = isAccount() && getAuth()?.username;
   const url = me ? `${APP_URL}?ref=${encodeURIComponent(me.toLowerCase())}` : APP_URL;

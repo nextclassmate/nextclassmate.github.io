@@ -98,7 +98,7 @@ function f8Decide(key, title, cfg) {
   const card = f8Card('f8-decide');
   let st = null;
   const start = () => { st = { v: Object.fromEntries(cfg.meters.map((m) => [m[0], 50])), n: 0, list: f8Mix(cfg.cards).slice(0, cfg.rounds), msg: null, end: null }; draw(); };
-  const meters = (prev) => el('div', { class: 'f8-meters' }, cfg.meters.map(([id, n, c]) => { const v = st.v[id], d = prev ? v - prev[id] : 0; return el('div', { class: `f8-meter ${v < 20 || v > 90 ? 'warn' : ''}` }, el('span', {}, n, d ? el('b', { class: d > 0 ? 'up' : 'down' }, d > 0 ? ` +${d}` : ` −${-d}`) : null), el('div', {}, el('i', { style: `width:${v}%;background:${c}` }))); }));
+  const meters = (prev) => el('div', { class: 'f8-meters' }, cfg.meters.map(([id, n, c]) => { const v = st.v[id], d = prev ? v - prev[id] : 0; return el('div', { class: `f8-meter ${v < 20 ? 'warn' : ''}` }, el('span', {}, n, d ? el('b', { class: d > 0 ? 'up' : 'down' }, d > 0 ? ` +${d}` : ` −${-d}`) : null), el('div', {}, el('i', { style: `width:${v}%;background:${c}` }))); }));
   const draw = () => {
     if (!st) return f8Put(card, f8Head(title, cfg.intro), el('div', { class: 'f8-art' }, f8Svg(cfg.art || '')), el('button', { class: 'btn primary', onclick: start }, 'Los geht’s'));
     if (st.end || st.n >= cfg.rounds) {

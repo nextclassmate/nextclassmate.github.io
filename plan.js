@@ -54,7 +54,7 @@ function renderPainter() {
   const addNew = () => { const v = add.value.trim(); if (!v) return; const n = names.find((x) => sameSubject(x, v)) || v; paint.extra = [n, ...paint.extra.filter((x) => x !== n)]; paint.brush = n; renderPainter(); $('.pt-chips', dlgPaint).scrollLeft = 0; };
   add.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addNew(); } });
   add.addEventListener('change', addNew);
-  const grid = withPlan(snap, () => paintGrid(color));
+  const grid = withPlan(snap, () => paintPlanGrid(color));
   const count = withPlan(snap, () => Array.from({ length: snap.days }, (_, d) => lessonsOfDay(d, paint.week).reduce((n, l) => n + l.span, 0)).reduce((a, b) => a + b, 0));
   dlgPaint.replaceChildren(
     el('header', { class: 'sc-top' }, el('button', { type: 'button', class: 'sc-x', 'aria-label': 'Schließen', onclick: closePainter }, uiIcon('x')), el('b', {}, scan ? 'Plan prüfen' : 'Stundenplan eintragen'),
@@ -89,7 +89,7 @@ function planColors(names) {
   });
   return out;
 }
-function paintGrid(color) {
+function paintPlanGrid(color) {
   const days = state.settings.days, at = (r, c, rs = 1) => `grid-area:${r}/${c}/span ${rs}/span 1;`, parts = [];
   for (let d = 0; d < days; d++) parts.push(el('div', { class: 'tt-day', style: at(1, d + 2) }, DAY_SHORT[d]));
   state.periods.forEach((p, i) => {
@@ -102,14 +102,14 @@ function paintGrid(color) {
         onclick: (e) => {
           // bei einer Doppelstunde zählt, welche Hälfte getroffen wurde
           const box = e.currentTarget.getBoundingClientRect(), half = l && l.span === 2 && e.clientY > box.top + box.height / 2 ? 1 : 0;
-          paintCell(d, i + half);
+          paintSlot(d, i + half);
         } },
       s ? [el('span', { class: 's' }, el('span', { class: 'full' }, s), el('span', { class: 'short' }, subjectShort(s))), l.cell.room && el('span', { class: 'r' }, l.cell.room)] : uiIcon('plus')));
     }
   });
   return el('div', { class: 'tt-grid compact', style: `--days:${days}` }, parts);
 }
-function paintCell(d, i) {
+function paintSlot(d, i) {
   if (paint.brush == null) { toast('Wähle oben zuerst ein Fach'); return; }
   const tt = paint.snap.timetable, week = abEnabled() && !paint.scan && !paint.all ? paint.week : 'all';
   withPlan(paint.snap, () => {

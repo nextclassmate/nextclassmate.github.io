@@ -238,9 +238,12 @@ function toMinutes(hhmm) {
 function nextLessonDate(subject, from = new Date()) {
   if (!subject) return null;
   const today = from;
-  for (let i = 1; i <= 14; i++) {
+  // zwei Schulwochen weit suchen, Ferien zählen nicht mit
+  for (let i = 1, school = 0; i <= 80 && school < 14; i++) {
     const d = addDays(today, i);
     const wd = weekdayIndex(d);
+    if (holidayOn(iso(d))) continue;
+    school++;
     if (wd >= state.settings.days) continue;
     if (lessonsOfDay(wd, weekOf(d)).some((l) => l.cell.subject.toLowerCase() === subject.toLowerCase())) return iso(d);
   }
@@ -524,7 +527,7 @@ $('#tab-menu').addEventListener('click', (e) => { e.stopPropagation(); toggleMen
 $('#top-menu').addEventListener('click', openMenu);
 $('#side-scrim').addEventListener('click', () => closeMenu(true));
 $$('.side-menu button[data-view]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.view === 'cards') openDeckId = null; showView(b.dataset.view); }));
-$('.side-menu [data-go="english"]').addEventListener('click', () => openEnglishTrainer());
+$('.side-menu [data-go="english"]').addEventListener('click', () => openVocab());
 $('.side-menu [data-go="rechner"]').addEventListener('click', () => { if (typeof calc !== 'undefined' && calc.mode === 'sprint') { calc.mode = 'calc'; saveCalc?.(); } showView('calc'); });
 $('.side-menu [data-go="flixshop"]').addEventListener('click', () => { showView('rewards'); setTimeout(() => document.getElementById('flix-shop')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); });
 // Eingeklappt: ein Tipp auf die Leiste klappt sie sofort aus (statt gleich zu wechseln). Mit Maus: drüberfahren reicht.
@@ -544,24 +547,12 @@ $('.side-menu [data-go="flixshop"]').addEventListener('click', () => { showView(
 (() => { let x0 = null; const m = $('#side-menu');
   m.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
   m.addEventListener('touchend', (e) => { if (x0 != null && e.changedTouches[0].clientX - x0 < -60) closeMenu(true); x0 = null; }, { passive: true }); })();
-// Englisch: vorhandenen Englisch-Stapel öffnen oder einen neuen anlegen
-function openEnglishTrainer() {
-  let d = state.decks.find((x) => /engl/i.test(`${x.subject} ${x.front} ${x.name}`));
-  if (!d) {
-    ensureSubject('Englisch');
-    d = { id: uid(), name: 'Englisch Vokabeln', subject: 'Englisch', front: 'Englisch', back: 'Deutsch', dir: 'ab', created: todayIso(), cards: [] };
-    state.decks.push(d); save();
-    toast('Ich hab dir einen Englisch-Stapel angelegt 🇬🇧');
-  }
-  openDeckId = d.id; showView('cards');
-  if (!d.cards.length) setTimeout(() => openImport(d), 250);
-}
 $$('.tabbar button[data-view]').forEach((b) => b.addEventListener('click', () => {
   if (b.dataset.view === 'cards' && currentView === 'cards') openDeckId = null;
   showView(b.dataset.view);
 }));
 $('#settings-btn').addEventListener('click', () => showView('settings'));
-$$('.extra-btn').forEach((b) => b.addEventListener('click', () => showView(b.dataset.go)));
+$$('.set-go').forEach((b) => b.addEventListener('click', () => showView(b.dataset.go)));
 // Gutschein-Codes (Beta: zum Testen; vor dem Start entfernen)
 // Fragen-Gedächtnis: über Runden hinweg kommen erst alle Fragen dran, bevor sich eine wiederholt.
 // In einer Runde wiederholt sich nie etwas. Gespeichert werden nur kurze Prüfsummen.
@@ -626,52 +617,6 @@ $('#add-btn').addEventListener('click', () => {
   else openHomework();
 });
 
-/* ---------- Heute: Ziel 100 Nutzer (dann kommt ein KI-Helfer) ---------- */
-// Holt die echte Anzahl der Konten (nur die Zahl) und merkt sie sich 5 Minuten.
-const GOAL_USERS = 100, UC_KEY = 'schulplaner.userCount';
-let ucLoading = false;
-function renderUserGoal() {
-  const box = $('#today-goal'); if (!box) return;
-  let c = null; try { c = JSON.parse(localStorage.getItem(UC_KEY)); } catch (e) { c = null; }
-  if (ACCOUNTS_READY && !ucLoading && (!c || Date.now() - c.at > 5 * 60000)) {
-    ucLoading = true;
-    sb('/rest/v1/rpc/user_count', { method: 'POST', body: {} })
-      .then((n) => { if (Number.isFinite(Number(n))) { localStorage.setItem(UC_KEY, JSON.stringify({ n: Number(n), at: Date.now() })); renderUserGoal(); } })
-      .catch(() => { /* Funktion noch nicht eingerichtet oder offline: Karte bleibt aus */ })
-      .finally(() => { ucLoading = false; });
-  }
-  if (!c || !Number.isFinite(c.n)) { box.replaceChildren(); return; }
-  const n = Math.max(0, c.n), left = Math.max(0, GOAL_USERS - n), pct = Math.min(100, Math.round((n / GOAL_USERS) * 100));
-  box.replaceChildren(el('div', { class: 'card goal-card' },
-    el('div', { class: 'goal-top' }, el('span', { class: 'goal-ico' }, '🤖'),
-      el('div', { class: 'grow' }, el('b', {}, left ? `Noch ${left} Nutzer bis 100!` : '🎉 100 Nutzer geschafft!'),
-        el('p', { class: 'muted small' }, left ? 'Wenn wir 100 sind, bekommt NextClassmate einen KI-Helfer. Lade Freunde ein!' : 'Der KI-Helfer ist in Arbeit. Danke an alle!')),
-      el('span', { class: 'goal-num' }, `${n}/${GOAL_USERS}`)),
-    el('div', { class: 'goal-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(GOAL_USERS), 'aria-valuenow': String(n) }, el('i', { style: `width:${pct}%` }))));
-}
-setInterval(() => { if (currentView === 'today' && !document.hidden) renderUserGoal(); }, 5 * 60000 + 1000);
-
-/* ---------- Heute: alle anstehenden Tests ---------- */
-function renderTodayTests() {
-  const box = $('#today-testlist');
-  if (!box) return;
-  const tests = state.events.filter((e) => e.date >= todayIso()).sort((a, b) => a.date.localeCompare(b.date));
-  box.replaceChildren(el('div', { class: 'card tests-card' },
-    el('div', { class: 'q-head' }, el('h2', {}, `📝 Tests${tests.length ? ` (${tests.length})` : ''}`), el('span', { class: 'spacer' }),
-      el('button', { class: 'btn primary small-btn', onclick: () => openEvent() }, '＋ Test eintragen')),
-    tests.length
-      ? el('ul', { class: 'list compact test-list' }, tests.slice(0, 8).map((e) => {
-        const n = daysBetween(todayIso(), e.date);
-        return el('li', { class: 'clickable', style: `--c:${subjectColor(e.subject)}`, onclick: () => viewTest(e) },
-          el('span', { class: 'test-count' }, el('b', {}, n === 0 ? '!' : n), el('i', {}, n === 0 ? 'heute' : n === 1 ? 'Tag' : 'Tage')),
-          el('div', { class: 'main' }, el('div', { class: 'title' }, e.subject || e.title || 'Test'),
-            el('div', { class: 'sub' }, `${EVENT_TYPES[e.type] || 'Test'} · ${formatDate(e.date)}${topicsOf(e).length ? ` · ${topicsOf(e).length} Themen` : ''}`)),
-          el('span', { class: 'pill' }, countdownText(e.date)));
-      }))
-      : el('p', { class: 'muted small' }, 'Keine Tests eingetragen. Trag sie ein, dann bekommst du einen Countdown und einen Lernplan.'),
-    tests.length > 0 && el('p', { class: 'muted small' }, 'Für jeden Test in den nächsten 3 Wochen gibt es oben einen eigenen Lernplan.')));
-}
-
 /* ---------- Darstellung ---------- */
 
 function render() {
@@ -685,7 +630,7 @@ function render() {
   if (currentView === 'settings') renderSettings();
   if (currentView === 'grades') renderGrades();
   if (currentView === 'rewards') renderRewards();
-  if (currentView === 'font') renderFont();
+  if (currentView === 'font' && typeof renderFont === 'function') renderFont(); // schrift.js lädt nach dieser Datei
   if (currentView === 'cards') renderCards();
   if (currentView === 'klasse') renderKlasse();
   if (currentView === 'calc' && typeof renderCalc === 'function') renderCalc();
@@ -707,11 +652,6 @@ function emptyItem(text) {
 function sameSubject(a, b) {
   return (a || '').toLowerCase() === (b || '').toLowerCase();
 }
-function nextSchoolDay(d) {
-  let x = addDays(d, 1);
-  while (weekdayIndex(x) >= state.settings.days) x = addDays(x, 1);
-  return x;
-}
 function dayName(d) {
   const diff = daysBetween(todayIso(), iso(d));
   if (diff === 0) return 'Heute';
@@ -719,145 +659,6 @@ function dayName(d) {
   return DAY_NAMES[weekdayIndex(d)];
 }
 
-// Kleine Hausaufgaben-Zeile zum Abhaken
-function miniHomework(h, showSubject = false) {
-  return el('li', { class: `mini-hw clickable ${h.done ? 'done' : ''}`, onclick: () => openHomework(h) },
-    el('button', {
-      class: `check small ${h.done ? 'on' : ''}`,
-      'aria-label': h.done ? 'Als offen markieren' : 'Als erledigt markieren',
-      onclick: (e) => { e.stopPropagation(); toggleHomework(h.id); },
-    }, h.done ? '✓' : ''),
-    el('div', { class: 'main' },
-      showSubject && el('span', { class: 'hw-subject', style: `color:${subjectColor(h.subject)}` }, h.subject || 'Ohne Fach'),
-      el('span', { class: 'title' }, h.text || '(ohne Text)')),
-  );
-}
-
-// Eine Stunde mit ihren Hausaufgaben (für Heute und das Hausaufgabenheft)
-function lessonWithHomework(l, date, { isNow = false, addFor = 'next' } = {}) {
-  const t = lessonTimes(l);
-  const subject = l.cell.subject;
-  const dueHere = state.homework.filter((h) => h.due === date && sameSubject(h.subject, subject));
-  // "+": Hausaufgabe für die nächste Stunde dieses Fachs (Heute) oder für genau diesen Tag (Heft)
-  const addPreset = () => {
-    const due = addFor === 'same' ? date : (nextLessonDate(subject, parseIso(date)) || iso(addDays(parseIso(date), 1)));
-    openHomework(null, { subject, due });
-  };
-  const ch = changeOf(date, l);
-  const newSubj = ch?.type === 'vertretung' && ch.subject && !sameSubject(ch.subject, subject) ? ch.subject : null;
-  const room = (ch?.type === 'vertretung' && ch.room) || l.cell.room;
-  return el('li', { class: `lesson ${isNow && ch?.type !== 'ausfall' ? 'now' : ''} ${ch ? 'chg-' + ch.type : ''}`, style: `--c:${subjectColor(newSubj || subject)}` },
-    el('div', { class: 'lesson-time' }, el('b', {}, t.start), el('span', {}, t.end)),
-    el('div', { class: 'main' },
-      el('div', { class: 'lesson-head' },
-        newSubj ? el('span', { class: 'title' }, newSubj, ' ', el('s', { class: 'muted small' }, subject)) : el('span', { class: 'title' }, subject),
-        el('span', { class: 'sub' }, [lessonLabel(l) + ' Std.', room && `Raum ${room}`, ch?.type === 'vertretung' && ch.teacher ? `bei ${ch.teacher}` : l.cell.teacher && l.cell.teacher].filter(Boolean).join(' · ')),
-        ch?.type === 'ausfall' && el('span', { class: 'pill chg ausfall' }, 'Fällt aus'),
-        ch?.type === 'vertretung' && el('span', { class: 'pill chg vertretung' }, 'Vertretung'),
-        isNow && !ch && el('span', { class: 'pill' }, 'Jetzt')),
-      ch?.note && el('div', { class: 'chg-note small' }, ch.note),
-      dueHere.length > 0 && el('ul', { class: 'hw-under' }, dueHere.map((h) => miniHomework(h))),
-    ),
-    el('div', { class: 'lesson-btns' },
-      el('button', { class: 'add-mini chg-btn', 'aria-label': `Ausfall oder Vertretung für ${subject}`, title: 'Ausfall / Vertretung', onclick: () => openChange(l, date) }, '⇄'),
-      el('button', { class: 'add-mini', 'aria-label': `Hausaufgabe für ${subject} eintragen`, title: 'Hausaufgabe eintragen', onclick: addPreset }, '＋')),
-  );
-}
-
-function renderToday() {
-  const now = new Date();
-  renderHero(now);
-  renderTiles();
-  renderTodayTests();
-  renderUserGoal();
-
-  // Welcher Schultag ist "heute"? Nach Schulschluss oder am Wochenende: der nächste.
-  let day1 = new Date(now);
-  const lastEnd = lastLessonEnd(weekdayIndex(day1), weekOf(day1));
-  if (weekdayIndex(day1) >= state.settings.days || (lastEnd !== null && nowMinutes() > lastEnd)) day1 = nextSchoolDay(now);
-  const day2 = nextSchoolDay(day1);
-  const d1 = iso(day1), d2 = iso(day2);
-  const isToday = d1 === iso(now);
-  const mins = nowMinutes();
-
-  // --- große Spalte: der Schultag ---
-  const w1 = weekOf(day1);
-  $('#today-lessons-title').textContent = (isToday ? 'Heute' : `${dayName(day1)}, ${formatDate(d1, false)}`) + (w1 ? ` · ${w1}-Woche` : '');
-  const lessons1 = lessonsOfDay(weekdayIndex(day1), w1);
-  const items = lessons1.map((l) => {
-    const t = lessonTimes(l);
-    const isNow = isToday && mins >= toMinutes(t.start) && mins < toMinutes(t.end);
-    return lessonWithHomework(l, d1, { isNow });
-  });
-  $('#today-lessons').replaceChildren(...(items.length ? items : [emptyItem(Object.keys(state.timetable).length ? 'Kein Unterricht eingetragen.' : 'Trag zuerst deinen Stundenplan ein (Tab „Stundenplan“).')]));
-  // Aufgaben für diesen Tag ohne passende Stunde
-  const extra1 = state.homework.filter((h) => h.due === d1 && !lessons1.some((l) => sameSubject(l.cell.subject, h.subject)));
-  $('#today-extra').replaceChildren(...(extra1.length ? [el('h3', { class: 'mini' }, 'Weitere Aufgaben'), el('ul', { class: 'list compact' }, extra1.map((h) => miniHomework(h, true)))] : []));
-
-  // --- kleine Spalte: der nächste Schultag ---
-  const w2 = weekOf(day2);
-  $('#tomorrow-title').textContent = dayName(day2) + (w2 ? ` · ${w2}-Woche` : '');
-  const lessons2 = lessonsOfDay(weekdayIndex(day2), w2);
-  const subjects2 = effectiveSubjects(lessons2, d2);
-  const hasPlan = Object.keys(state.timetable).length > 0;
-  $('#tomorrow-bag').replaceChildren(...(subjects2.length
-    ? subjects2.map((s) => el('span', { class: 'bag-chip', style: `--c:${subjectColor(s)}` }, s))
-    : [el('button', { class: 'bag-empty', onclick: () => showView('timetable') },
-        hasPlan ? `Für ${dayName(day2)} ist kein Unterricht eingetragen. Zum Stundenplan ›` : 'Trag deinen Stundenplan ein, dann steht hier, was in den Ranzen muss. Zum Stundenplan ›')]));
-  if (subjects2.length) $('#tomorrow-bag').append(packList(d2, subjects2));
-  const hw2 = state.homework.filter((h) => h.due === d2).sort((a, b) => Number(a.done) - Number(b.done));
-  $('#tomorrow-homework').replaceChildren(...(hw2.length ? hw2.map((h) => miniHomework(h, true)) : [emptyItem('Keine Hausaufgaben.')]));
-  const ev2 = state.events.filter((e) => e.date === d2);
-  $('#tomorrow-events').replaceChildren(...(ev2.length ? [el('h3', { class: 'mini' }, 'Tests'), el('div', { class: 'test-list' }, ev2.map((e) => testItem(e)))] : []));
-  const ev1 = state.events.filter((e) => e.date === d1);
-  $('#today-tests').replaceChildren(...ev1.map((e) => testItem(e)));
-
-  // --- Tagesziele ---
-  $('#today-quests').replaceChildren(questsCard(true));
-  renderPlans();
-  $('#today-week').replaceChildren(weekCard());
-
-  // --- überfällig ---
-  const overdue = state.homework.filter((h) => !h.done && h.due < todayIso()).sort((a, b) => a.due.localeCompare(b.due));
-  $('#overdue-card').hidden = !overdue.length;
-  $('#overdue-list').replaceChildren(...overdue.map((h) => miniHomework(h, true)));
-
-  // --- Termine: nächste 14 Tage ---
-  const evLimit = iso(addDays(now, 14));
-  const ev = state.events
-    .filter((e) => e.date >= iso(now) && e.date <= evLimit)
-    .sort((a, b) => a.date.localeCompare(b.date));
-  $('#today-events').replaceChildren(...(ev.length ? ev.map(eventItem) : [emptyItem('Keine Termine in den nächsten zwei Wochen.')]));
-}
-
-// Bunte Kacheln mit den wichtigsten Zahlen
-function renderTiles() {
-  const now = new Date();
-  const open = state.homework.filter((x) => !x.done && x.due >= todayIso());
-  const soon = open.filter((x) => x.due <= iso(nextSchoolDay(now))).length;
-  const nextTest = state.events.filter((e) => e.date >= todayIso() && ['test', 'klassenarbeit', 'klausur', 'referat'].includes(e.type)).sort((a, b) => a.date.localeCompare(b.date))[0];
-  const due = state.decks.reduce((n, d) => n + dueCards(d).length, 0);
-  const st = streak();
-  const lv = levelInfo(state.rewards.total);
-  const tile = (cls, icon, big, label, sub, onclick) => el('button', { class: `tile ${cls}`, onclick },
-    el('span', { class: 'tile-icon' }, icon),
-    el('b', { class: 'tile-big' }, big),
-    el('span', { class: 'tile-label' }, label),
-    sub && el('span', { class: 'tile-sub' }, sub));
-  const tDays = nextTest ? daysBetween(todayIso(), nextTest.date) : null;
-  $('#today-tiles').replaceChildren(
-    tile('t-hw', '✎', open.length, open.length === 1 ? 'Aufgabe offen' : 'Aufgaben offen', soon ? `${soon} bis morgen` : 'nichts Dringendes', () => showView('homework')),
-    (() => {
-      const t = tile('t-test', '📝', nextTest ? (tDays === 0 ? 'Heute' : tDays) : '–', nextTest ? (tDays === 0 ? (EVENT_TYPES[nextTest.type] || 'Test') : tDays === 1 ? 'Tag bis zum Test' : 'Tage bis zum Test') : 'Kein Test', nextTest ? nextTest.subject || nextTest.title : 'entspannt 😎', () => (nextTest ? viewTest(nextTest) : openEvent()));
-      // ＋ direkt in der Kachel: neuen Test eintragen, auch wenn schon einer da ist
-      t.append(el('span', { class: 'tile-plus', role: 'button', tabindex: '0', 'aria-label': 'Neuen Test eintragen', title: 'Neuen Test eintragen',
-        onclick: (e) => { e.stopPropagation(); openEvent(); }, onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openEvent(); } } }, '＋'));
-      return t;
-    })(),
-    tile('t-cards', '❏', due, due === 1 ? 'Karte fällig' : 'Karten fällig', due ? 'jetzt lernen ›' : 'alles gelernt', () => showView('cards')),
-    tile('t-streak', '🔥', st, st === 1 ? 'Tag in Folge' : 'Tage in Folge', `Level ${lv.level} · ${lv.name}`, () => showView('rewards')),
-  );
-}
 // Gleitende Markierung unter dem aktiven Tab
 // Ausblend-Rand rechts weg, sobald man ganz nach rechts gescrollt hat
 $('.tabbar').addEventListener('scroll', (e) => { const t = e.currentTarget; t.classList.toggle('end', t.scrollLeft + t.clientWidth >= t.scrollWidth - 4); }, { passive: true });
@@ -875,62 +676,6 @@ function moveTabIndicator() {
   if (tb.scrollWidth > tb.clientWidth + 2 && (r.left < bar.left || r.right > bar.right)) tb.scrollTo({ left: tb.scrollLeft + (r.left - bar.left) - (bar.width - r.width) / 2, behavior: 'smooth' });
 }
 window.addEventListener('resize', moveTabIndicator);
-function renderHero(now) {
-  const h = now.getHours();
-  const name = state.profile?.name;
-  const greet = (h < 11 ? 'Guten Morgen' : h < 17 ? 'Hallo' : 'Guten Abend') + (name ? `, ${name}!` : '!');
-  const wd = weekdayIndex(now);
-  const mins = nowMinutes();
-  const lessons = wd < state.settings.days ? lessonsOfDay(wd, weekOf(now)) : [];
-  let k = '', v = '', d = '';
-  const ds = iso(now);
-  const held = lessons.filter((l) => changeOf(ds, l)?.type !== 'ausfall');
-  const cur = held.find((l) => { const t = lessonTimes(l); return mins >= toMinutes(t.start) && mins < toMinutes(t.end); });
-  const next = held.find((l) => toMinutes(lessonTimes(l).start) > mins);
-  const inPart = cur && lessonParts(cur).find((p) => mins >= toMinutes(p.start) && mins < toMinutes(p.end));
-  if (cur && !inPart) {
-    // Pause mitten im Block
-    const p = lessonParts(cur).find((x) => toMinutes(x.start) > mins);
-    k = 'Pause'; v = cur.cell.subject;
-    d = `geht um ${p.start} weiter · noch ${toMinutes(p.start) - mins} Min. Pause`;
-  } else if (cur) {
-    const t = lessonTimes(cur);
-    // nur echte Unterrichtszeit zählen, Pausen im Block nicht
-    const left = lessonParts(cur).reduce((n, p) => n + Math.max(0, toMinutes(p.end) - Math.max(mins, toMinutes(p.start))), 0);
-    k = 'Jetzt'; v = cur.cell.subject;
-    d = [cur.cell.room && `Raum ${cur.cell.room}`, `bis ${t.end}`, `noch ${left} Min. Unterricht`].filter(Boolean).join(' · ');
-  } else if (next && held.some((l) => toMinutes(lessonTimes(l).end) <= mins) && toMinutes(lessonTimes(next).start) - mins <= 45) {
-    // kurze Pause zwischen zwei Stunden
-    const t = lessonTimes(next);
-    k = 'Pause'; v = `Gleich: ${next.cell.subject}`;
-    d = [`um ${t.start}`, next.cell.room && `Raum ${next.cell.room}`, `noch ${toMinutes(t.start) - mins} Min. Pause`].filter(Boolean).join(' · ');
-  } else if (next) {
-    const t = lessonTimes(next);
-    k = 'Als Nächstes'; v = next.cell.subject;
-    d = [`um ${t.start}`, next.cell.room && `Raum ${next.cell.room}`].filter(Boolean).join(' · ');
-  } else if (lessons.length) {
-    k = 'Schluss für heute'; v = 'Kein Unterricht mehr'; d = 'Zeit für Hausaufgaben oder Freizeit.';
-  } else {
-    k = 'Heute'; v = 'Schulfrei'; d = 'Genieß den Tag!';
-  }
-  const open = state.homework.filter((x) => !x.done).length;
-  const nextTest = state.events.filter((e) => e.date >= iso(now)).sort((a, b) => a.date.localeCompare(b.date))[0];
-  const week = weekOf(now);
-  const wx = typeof weatherNow === 'function' ? weatherNow() : null;
-  if (typeof loadWeather === 'function') loadWeather();
-  $('#today-hero').replaceChildren(
-    el('p', { class: 'date' }, now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) + (week ? ` · ${week}-Woche` : '')),
-    el('div', { class: 'greet' }, greet),
-    el('div', { class: 'now' }, el('div', { class: 'k' }, k), el('div', { class: 'v' }, v), el('div', { class: 'd' }, d)),
-    el('div', { class: 'hero-art', 'aria-hidden': 'true' }, wx ? wx.icon : h < 11 ? '🌤️' : h < 17 ? '☀️' : '🌙'),
-    el('div', { class: 'chips' },
-      wx && el('span', { class: 'chip weather-chip', title: `Wetter in ${wx.place}` }, `${wx.icon} ${wx.temp}° · ${wx.text} · ↑${wx.max}° ↓${wx.min}°${wx.rain != null ? ` · 💧${wx.rain}%` : ''}`),
-      wx && wx.rain >= 60 && el('span', { class: 'chip' }, '☂️ Regenjacke mitnehmen'),
-      el('span', { class: 'chip clickable', onclick: () => openFocusPicker() }, '⏱ Fokus starten')),
-    el('p', { class: 'daily-quote', title: 'Spruch des Tages' }, el('span', { class: 'dq-k' }, '💬 Spruch des Tages'), `„${dailyQuote(now)}“`),
-  );
-}
-
 function lastLessonEnd(wd, week) {
   const ls = lessonsOfDay(wd, week);
   return ls.length ? toMinutes(lessonTimes(ls[ls.length - 1]).end) : null;
@@ -1954,11 +1699,12 @@ function authErrorText(e, mode) {
 
 /* --- Anmelde-Bildschirm --- */
 let loginMode = 'login';
+// Hinter der Anmeldung: dieselbe Landschaft wie auf „Heute“, passend zur Uhrzeit
 function loadLoginImage() {
-  const img = new Image();
-  img.onload = () => { $('#login-img').style.backgroundImage = `url("${img.src}")`; $('#login-img').classList.add('photo'); };
-  img.src = 'img/login.jpg';
+  const now = new Date();
+  $$('.login-img').forEach((n) => { if (!n.firstChild) n.innerHTML = skyScene({ hour: now.getHours() + now.getMinutes() / 60, month: now.getMonth() }); });
 }
+loadLoginImage();
 function loginPanel(id) {
   ['#login-account', '#login-reset', '#login-recovery', '#login-profile'].forEach((p) => { $(p).hidden = p !== id; });
   $('.login-legal').hidden = id === '#login-profile' || id === '#login-recovery';
@@ -1971,11 +1717,11 @@ function setLoginMode(mode) {
   f.password.autocomplete = mode === 'signup' ? 'new-password' : 'current-password';
   $('#login-hint').hidden = mode !== 'signup';
   $('#login-forgot').hidden = mode !== 'login';
-  $('#login-submit span').textContent = mode === 'signup' ? '✨ Konto erstellen' : 'Anmelden';
-  $('#login-mode-title').textContent = mode === 'signup' ? 'Neues Konto erstellen' : 'Willkommen zurück 👋';
+  $('#login-submit span').textContent = mode === 'signup' ? 'Konto erstellen' : 'Anmelden';
+  $('#login-mode-title').textContent = mode === 'signup' ? 'Neues Konto erstellen' : 'Willkommen zurück';
   $('#login-mode-sub').textContent = mode === 'signup'
-    ? 'Du bist neu? Denk dir einen Benutzernamen und ein Passwort aus. Ein Konto brauchst du nur einmal.'
-    : 'Du hast schon ein Konto? Melde dich mit deinem Benutzernamen und Passwort an.';
+    ? 'Denk dir einen Benutzernamen und ein Passwort aus. Das machst du nur einmal.'
+    : 'Melde dich mit deinem Benutzernamen und Passwort an.';
   $('#login-switch').innerHTML = mode === 'signup'
     ? 'Du hast schon ein Konto? <b>Hier anmelden</b>'
     : 'Noch kein Konto? <b>Neues Konto erstellen</b>';
@@ -2321,9 +2067,9 @@ function refreshAccountCard() {
           : `Deine Daten sind auf all deinen Geräten gleich. Zuletzt synchronisiert: ${when}`);
     box.replaceChildren(
       btn('Jetzt synchronisieren', () => syncNow({ quiet: false }), 'btn primary'),
-      btn('✏️ Benutzernamen ändern', () => openRename()),
-      btn('🔒 Passwort ändern', () => { const f = $('form', $('#dlg-password')); f.reset(); $('#pw-msg').textContent = ''; $('#dlg-password').showModal(); }),
-      btn('🔑 Neuen Notfall-Code erstellen', async () => { if (confirm('Neuen Notfall-Code erstellen? Der alte Code gilt danach nicht mehr.')) await showRecovery(); }),
+      btn('Benutzernamen ändern', () => openRename()),
+      btn('Passwort ändern', () => { const f = $('form', $('#dlg-password')); f.reset(); $('#pw-msg').textContent = ''; $('#dlg-password').showModal(); }),
+      btn('Neuen Notfall-Code erstellen', async () => { if (confirm('Neuen Notfall-Code erstellen? Der alte Code gilt danach nicht mehr.')) await showRecovery(); }),
       btn('Abmelden', async () => {
         if (getSync().dirty) await pushNow(true);
         setAuth(null); setSync({ dirty: false, serverAt: null, lastSync: null });
@@ -2722,13 +2468,13 @@ function renderHolidays() {
   }
   const day = (d) => parseIso(d).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' });
   const range = (x) => `${day(x.start)} bis ${day(x.end)}`;
+  // Laufende Ferien stehen schon groß in der Kopfkarte, hier geht es immer um die nächsten
+  card.hidden = !next;
+  if (!next) return;
   card.replaceChildren(el('div', { class: 'card holiday-card' },
-    el('span', { class: 'hol-icon', 'aria-hidden': 'true' }, (current || next).icon),
-    el('div', { class: 'hol-main' },
-      el('h2', {}, current ? `${current.name}!` : `Bis zu den ${next.name}`),
-      el('p', { class: 'muted small' }, current ? `Noch ${dayWord(h.left, 'Tage')} frei, bis ${day(current.end)}` : range(next)),
-      current && next && el('p', { class: 'hol-next' }, `Danach: ${next.icon} ${next.name}, ${range(next)}`)),
-    next && el('div', { class: 'hol-clock', role: 'timer', 'aria-label': nextText, 'data-start': next.start },
+    el('div', { class: 'ui-head' }, el('span', { class: 'hol-icon', 'aria-hidden': 'true' }, next.icon),
+      el('div', { class: 'hol-main' }, el('h2', {}, current ? `Danach: ${next.name}` : next.name), el('p', { class: 'muted small' }, range(next)))),
+    el('div', { class: 'hol-clock', role: 'timer', 'aria-label': nextText, 'data-start': next.start },
       ...['Tage', 'Std', 'Min', 'Sek'].map((l) => el('span', { 'aria-hidden': 'true' }, el('b', {}), el('i', {}, l))))));
   tickHoliday();
 }
@@ -2955,6 +2701,7 @@ function renderRewards() {
   const lv = levelInfo(r.total);
   $('#rewards-quests').replaceChildren(questsCard());
   renderPatternShop();
+  $('#rewards-insta').replaceChildren(...[instaCard()].filter(Boolean));
   $('#rewards-hero').replaceChildren(
     el('div', { class: 'lv-row' },
       el('div', {}, el('p', { class: 'date' }, 'Deine Münzen'), el('div', { class: 'big-avg' }, `🪙 ${r.coins}`)),
@@ -3375,507 +3122,7 @@ function motivation(grades, avg, scale) {
 }
 
 
-/* ---------- Meine Schrift: getippter Text in eigener Handschrift ---------- */
-// Jedes Zeichen wird als Striche gespeichert (Punkte von 0 bis 1 im Feld).
-// Im Feld: Grundlinie bei 0.72, Höhe kleiner Buchstaben bei 0.45, Oberlänge bei 0.18.
-const GLYPH_CHARS = [
-  ...'abcdefghijklmnopqrstuvwxyz', ...'äöüß',
-  ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', ...'ÄÖÜ',
-  ...'0123456789', ...'.,!?-:;()"\'+=/%',
-];
-const BASE = 0.72, XH = 0.45, ASC = 0.18;
-let capIndex = 0;
-let capStrokes = [];
-let fontMode = 'write';
-
-function glyphs() { return state.font.glyphs; }
-
-/* --- Aufnehmen --- */
-const capCanvas = $('#cap-canvas');
-function drawCapGuides(ctx, w, h) {
-  ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, w, h);
-  const line = (y, color, dash) => {
-    ctx.beginPath(); ctx.setLineDash(dash || []); ctx.strokeStyle = color; ctx.lineWidth = 2;
-    ctx.moveTo(0, y * h); ctx.lineTo(w, y * h); ctx.stroke(); ctx.setLineDash([]);
-  };
-  line(ASC, '#e5e7eb', [8, 8]);
-  line(XH, '#cbd5e1', [10, 8]);
-  line(BASE, '#3b82f6');
-  line(0.9, '#e5e7eb', [8, 8]);
-}
-function drawStrokes(ctx, strokes, map, width, color) {
-  ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  for (const s of strokes) {
-    if (!s.length) continue;
-    if (s.length > 2 && s[0].length > 2) {
-      // mit Druckstärke: Stück für Stück mit wechselnder Dicke
-      const m = s.map(map);
-      for (let i = 1; i < s.length; i++) {
-        const pr = ((s[i - 1][2] || 0.5) + (s[i][2] || 0.5)) / 2;
-        ctx.lineWidth = width * (0.45 + pr * 1.1);
-        ctx.beginPath();
-        const a = i > 1 ? [(m[i - 2][0] + m[i - 1][0]) / 2, (m[i - 2][1] + m[i - 1][1]) / 2] : m[0];
-        const b = i < s.length - 1 ? [(m[i - 1][0] + m[i][0]) / 2, (m[i - 1][1] + m[i][1]) / 2] : m[i];
-        ctx.moveTo(a[0], a[1]);
-        ctx.quadraticCurveTo(m[i - 1][0], m[i - 1][1], b[0], b[1]);
-        if (i === s.length - 1) ctx.lineTo(m[i][0], m[i][1]);
-        ctx.stroke();
-      }
-      ctx.lineWidth = width;
-      continue;
-    }
-    ctx.beginPath();
-    const [x0, y0] = map(s[0]);
-    ctx.moveTo(x0, y0);
-    if (s.length === 1) { ctx.lineTo(x0 + 0.1, y0 + 0.1); }
-    for (let i = 1; i < s.length; i++) {
-      const [x1, y1] = map(s[i]);
-      if (i < s.length - 1) {
-        const [x2, y2] = map(s[i + 1]);
-        ctx.quadraticCurveTo(x1, y1, (x1 + x2) / 2, (y1 + y2) / 2);
-      } else ctx.lineTo(x1, y1);
-    }
-    ctx.stroke();
-  }
-}
-function redrawCapture() {
-  const ctx = capCanvas.getContext('2d');
-  const w = capCanvas.width, h = capCanvas.height;
-  drawCapGuides(ctx, w, h);
-  drawStrokes(ctx, capStrokes, ([x, y]) => [x * w, y * h], w * 0.018, '#111');
-}
-function capPoint(e) {
-  const r = capCanvas.getBoundingClientRect();
-  const pt = [Math.round(((e.clientX - r.left) / r.width) * 1000) / 1000, Math.round(((e.clientY - r.top) / r.height) * 1000) / 1000];
-  // Apple Pencil: Druckstärke mitspeichern (dicker, wenn man fester drückt)
-  if (e.pointerType === 'pen' && e.pressure > 0) pt.push(Math.round(e.pressure * 100) / 100);
-  return pt;
-}
-let capDrawing = false;
-capCanvas.addEventListener('pointerdown', (e) => {
-  e.preventDefault();
-  capCanvas.setPointerCapture(e.pointerId);
-  capDrawing = true;
-  capStrokes.push([capPoint(e)]);
-  redrawCapture();
-});
-capCanvas.addEventListener('pointermove', (e) => {
-  if (!capDrawing) return;
-  const s = capStrokes[capStrokes.length - 1];
-  const p = capPoint(e);
-  const last = s[s.length - 1];
-  if (Math.hypot(p[0] - last[0], p[1] - last[1]) > 0.008) { s.push(p); redrawCapture(); }
-});
-const capEnd = () => { if (capDrawing) { capDrawing = false; storeCapture(); } };
-capCanvas.addEventListener('pointerup', capEnd);
-capCanvas.addEventListener('pointercancel', capEnd);
-
-// Jedes Zeichen kann mehrmals geschrieben werden: "strokes" (1.), "alt" (2.) und "more" (3. bis 5.).
-// 2 Versionen sind empfohlen, je mehr, desto echter wirkt die Schrift.
-const GLYPH_MAX_VARIANTS = 5, GLYPH_RECOMMENDED = 2;
-let capVariant = 0;
-function variantsOf(g) {
-  if (!g) return [];
-  return [g.strokes, g.alt, ...(Array.isArray(g.more) ? g.more : [])].filter((v) => Array.isArray(v) && v.length);
-}
-function capProgressText() {
-  const ready = GLYPH_CHARS.filter((c) => variantsOf(glyphs()[c]).length >= GLYPH_RECOMMENDED).length;
-  const extra = GLYPH_CHARS.filter((c) => variantsOf(glyphs()[c]).length > GLYPH_RECOMMENDED).length;
-  return `${ready} von ${GLYPH_CHARS.length} Zeichen mindestens ${GLYPH_RECOMMENDED}× geschrieben${extra ? ` · ${extra} mit Extra-Versionen` : ''}`;
-}
-function setVariants(ch, vs) {
-  vs = vs.filter((v) => Array.isArray(v) && v.length).slice(0, GLYPH_MAX_VARIANTS);
-  if (!vs.length) { delete state.font.glyphs[ch]; return; }
-  const g = { strokes: vs[0] };
-  if (vs[1]) g.alt = vs[1];
-  if (vs.length > 2) g.more = vs.slice(2);
-  state.font.glyphs[ch] = g;
-}
-function storeCapture() {
-  const ch = GLYPH_CHARS[capIndex];
-  const vs = variantsOf(glyphs()[ch]);
-  if (capStrokes.length) vs[capVariant] = capStrokes; else vs.splice(capVariant, 1);
-  // Lücken schließen (leere Versionen rücken nach)
-  const clean = vs.filter((v) => Array.isArray(v) && v.length);
-  if (capVariant > clean.length) capVariant = clean.length;
-  setVariants(ch, clean);
-  save();
-  renderGlyphGrid();
-  renderCapVariants();
-  $('#cap-progress').textContent = capProgressText();
-}
-function capVariantText(v, n) {
-  if (v === 0) return '1. Mal';
-  if (v === 1) return '2. Mal – schreib es ruhig etwas anders';
-  return `${v + 1}. Mal – Extra-Version, macht die Schrift noch echter`;
-}
-// Knöpfe 1, 2, 3 … und „+“ für eine weitere Version
-function renderCapVariants() {
-  const box = $('#cap-variants'); if (!box) return;
-  const n = variantsOf(glyphs()[GLYPH_CHARS[capIndex]]).length;
-  const slots = Math.max(GLYPH_RECOMMENDED, Math.min(GLYPH_MAX_VARIANTS, Math.max(n, capVariant + 1)));
-  const btns = [];
-  for (let i = 0; i < slots; i++) {
-    btns.push(el('button', { class: `cap-v ${i === capVariant ? 'active' : ''} ${i < n ? 'done' : ''} ${i >= GLYPH_RECOMMENDED ? 'extra' : ''}`, 'aria-label': `${i + 1}. Version`, onclick: () => selectGlyph(capIndex, i) }, i < n ? `${i + 1} ✓` : String(i + 1)));
-  }
-  if (slots < GLYPH_MAX_VARIANTS && n >= slots) btns.push(el('button', { class: 'cap-v add', 'aria-label': 'Weitere Version schreiben', onclick: () => selectGlyph(capIndex, n) }, '+ noch eine'));
-  box.replaceChildren(...btns);
-}
-function selectGlyph(i, v = 0) {
-  capIndex = (i + GLYPH_CHARS.length) % GLYPH_CHARS.length;
-  const vs = variantsOf(glyphs()[GLYPH_CHARS[capIndex]]);
-  capVariant = Math.max(0, Math.min(v, vs.length, GLYPH_MAX_VARIANTS - 1));
-  const src = vs[capVariant];
-  capStrokes = src ? src.map((s) => s.slice()) : [];
-  $('#cap-char').textContent = GLYPH_CHARS[capIndex];
-  $('#cap-variant').textContent = capVariantText(capVariant, vs.length);
-  $('#cap-progress').textContent = capProgressText();
-  redrawCapture();
-  renderGlyphGrid();
-  renderCapVariants();
-}
-// Weiter: erst bis zur 2. Version (bzw. zur nächsten schon geschriebenen), dann nächstes Zeichen
-$('#cap-next').addEventListener('click', () => {
-  const n = variantsOf(glyphs()[GLYPH_CHARS[capIndex]]).length;
-  const last = Math.max(GLYPH_RECOMMENDED, n) - 1;
-  if (capVariant < last) selectGlyph(capIndex, capVariant + 1); else selectGlyph(capIndex + 1, 0);
-});
-$('#cap-prev').addEventListener('click', () => {
-  if (capVariant > 0) { selectGlyph(capIndex, capVariant - 1); return; }
-  const pi = (capIndex - 1 + GLYPH_CHARS.length) % GLYPH_CHARS.length;
-  selectGlyph(pi, Math.max(GLYPH_RECOMMENDED, variantsOf(glyphs()[GLYPH_CHARS[pi]]).length) - 1);
-});
-$('#cap-clear').addEventListener('click', () => { capStrokes = []; storeCapture(); redrawCapture(); });
-
-function renderGlyphGrid() {
-  $('#glyph-grid').replaceChildren(...GLYPH_CHARS.map((ch, i) => {
-    const vs = variantsOf(glyphs()[ch]);
-    const b = el('button', { class: `glyph-cell ${vs.length ? 'has' : ''} ${vs.length >= GLYPH_RECOMMENDED ? 'both' : ''} ${vs.length > GLYPH_RECOMMENDED ? 'extra' : ''} ${i === capIndex ? 'active' : ''}`, onclick: () => selectGlyph(i, vs.length === 1 ? 1 : 0), 'aria-label': `Zeichen ${ch}` });
-    if (vs.length) {
-      const c = document.createElement('canvas');
-      c.width = 80; c.height = 80;
-      drawStrokes(c.getContext('2d'), vs[0], ([x, y]) => [x * 80, y * 80], 2.4, '#111');
-      b.append(c, el('span', { class: 'v-count' }, vs.length > GLYPH_RECOMMENDED ? `${vs.length}★` : `${vs.length}/${GLYPH_RECOMMENDED}`));
-    } else b.append(el('span', {}, ch));
-    return b;
-  }));
-}
-
-/* --- Text setzen --- */
-// Breite eines Zeichens aus seinen Strichen
-function glyphBox(strokes) {
-  let min = 1, max = 0;
-  for (const s of strokes) for (const [x] of s) { if (x < min) min = x; if (x > max) max = x; }
-  if (max < min) { min = 0.4; max = 0.6; }
-  return { min, max, w: max - min };
-}
-// kleiner Zufall, damit gleiche Buchstaben nicht identisch aussehen (immer gleich pro Text)
-function seeded(n) {
-  let x = Math.sin(n * 9301 + 49297) * 233280;
-  return x - Math.floor(x);
-}
-// Satzzeichen stehen enger am Buchstaben davor, so wie man es von Hand schreibt
-const TIGHT_BEFORE = new Set([...'.,;:!?)%"\'']);
-const TIGHT_AFTER = new Set([...'("\'']);
-function layoutText(text, size, maxWidth, ctxFallback) {
-  // size = Höhe eines Feldes in Pixeln
-  const o = typeof fontOpts === 'function' ? fontOpts() : FONT_DEFAULTS;
-  const spacing = (o.gap ?? 6) / 100;
-  const gap = size * spacing, space = size * (0.22 + spacing * 0.6) * (o.word ?? 1);
-  const v = o.vary ?? 1;
-  const lines = [];
-  const lastVariant = {}, useCount = {};
-  let k = 0; // Zähler für die Auswahl der Variante
-  for (const para of text.split('\n')) {
-    let line = [], lineW = 0;
-    const words = para.split(/ +/);
-    for (const word of words) {
-      const chars = [...word].map((ch) => {
-        const vs = variantsOf(glyphs()[ch] || glyphs()[ch.toLowerCase()]);
-        k++;
-        if (vs.length) {
-          // Version wählen: nie zweimal hintereinander dieselbe, und alle Versionen kommen etwa gleich oft dran
-          const prev = lastVariant[ch], cnt = (useCount[ch] = useCount[ch] || vs.map(() => 0));
-          let vi = 0;
-          if (vs.length > 1) {
-            const cand = vs.map((_, i) => i).filter((i) => i !== prev);
-            const minC = Math.min(...cand.map((i) => cnt[i]));
-            const pool = cand.filter((i) => cnt[i] <= minC + 1);
-            vi = pool[Math.floor(seeded(k * 3 + 1) * pool.length) % pool.length];
-          }
-          lastVariant[ch] = vi; cnt[vi] = (cnt[vi] || 0) + 1;
-          const strokes = vs[vi];
-          const b = glyphBox(strokes);
-          // jedes Mal minimal andere Breite und Abstand
-          const ws = 1 + (seeded(k * 7 + 5) - 0.5) * 0.08 * v;
-          return { ch, g: { strokes }, b, ws, w: b.w * size * ws + gap * (1 + (seeded(k * 11 + 3) - 0.5) * 0.5 * v) };
-        }
-        ctxFallback.font = `${size * 0.5}px "Segoe Print", "Bradley Hand", "Noteworthy", cursive`;
-        return { ch, w: ctxFallback.measureText(ch).width + gap };
-      });
-      // Satzzeichen enger setzen
-      for (let i = 0; i < chars.length; i++) {
-        if (i + 1 < chars.length && TIGHT_BEFORE.has(chars[i + 1].ch)) chars[i].w -= gap * 0.6;
-        if (TIGHT_AFTER.has(chars[i].ch)) chars[i].w -= gap * 0.5;
-        chars[i].w = Math.max(chars[i].w, size * 0.04);
-      }
-      const wordW = chars.reduce((a, c) => a + c.w, 0);
-      const sp = space * (1 + (seeded(k * 13 + 7) - 0.5) * 0.3 * v); // Wortabstand schwankt leicht
-      if (line.length && lineW + sp + wordW > maxWidth) { lines.push(line); line = []; lineW = 0; }
-      if (line.length) lineW += sp;
-      line.push({ chars, x: lineW });
-      lineW += wordW;
-    }
-    lines.push(line);
-  }
-  return lines;
-}
-
-/* --- Meine Schrift: echte Größe in mm, A4-Seiten, PDF --- */
-const MM = 96 / 25.4; // Pixel pro Millimeter (bei 96 dpi)
-const PAPER_SIZES = { a4: { w: 210, h: 297, pt: [595.28, 841.89] }, card: { w: 148, h: 105, pt: [419.53, 297.64] } };
-const PEN_COLORS = [
-  ['#2747c9', 'Königsblau'], ['#1b1b1f', 'Schwarz'], ['#5d6169', 'Bleistift'], ['#0f7b86', 'Türkis'],
-  ['#1e7a4e', 'Grün'], ['#6b3fc9', 'Lila'], ['#c2185b', 'Pink'], ['#c62828', 'Rot'],
-];
-const FONT_DEFAULTS = { paper: 'lined', color: '#2747c9', size: 9, slant: 0, gap: 6, weight: 1, vary: 1, scale: 1, word: 1 };
-function fontOpts() {
-  state.settings.font = { ...FONT_DEFAULTS, ...(state.settings.font || {}) };
-  return state.settings.font;
-}
-function setFontOpt(k, v) { fontOpts()[k] = v; save(); }
-
-// Seiten-Maße in Pixeln (logisch); Karteikarte = A6 quer
-function pageGeom(paper) {
-  const sz = paper === 'card' ? PAPER_SIZES.card : PAPER_SIZES.a4;
-  const lineH = fontOpts().size * MM;
-  return {
-    w: sz.w * MM, h: sz.h * MM, pt: sz.pt, lineH, size: (lineH / 0.75) * (fontOpts().scale || 1),
-    left: (paper === 'lined' ? 22 : paper === 'card' ? 10 : 15) * MM,
-    right: (paper === 'card' ? 10 : 15) * MM,
-    top: (paper === 'card' ? 16 : 15) * MM,
-    bottom: (paper === 'card' ? 6 : 15) * MM,
-  };
-}
-function drawPaper(ctx, g, paper) {
-  const { w, h, lineH, top, left } = g;
-  ctx.fillStyle = paper === 'card' ? '#fffdf6' : '#ffffff';
-  ctx.fillRect(0, 0, w, h);
-  if (paper === 'lined' || paper === 'card') {
-    ctx.strokeStyle = paper === 'card' ? '#b9d3f7' : '#bcc8f2'; ctx.lineWidth = 1;
-    for (let y = top + lineH * BASE; y < h - 4; y += lineH) { ctx.beginPath(); ctx.moveTo(paper === 'card' ? 0 : 0, y); ctx.lineTo(w, y); ctx.stroke(); }
-    ctx.strokeStyle = '#f19999'; ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    if (paper === 'card') { ctx.moveTo(0, top * 0.7); ctx.lineTo(w, top * 0.7); }
-    else { ctx.moveTo(left - 4 * MM, 0); ctx.lineTo(left - 4 * MM, h); }
-    ctx.stroke();
-  } else if (paper === 'grid') {
-    const step = 5 * MM; // echte 5-mm-Kästchen
-    ctx.strokeStyle = '#d5deec'; ctx.lineWidth = 0.8;
-    for (let x = step / 2; x < w; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-    for (let y = step / 2; y < h; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-  }
-}
-const FALLBACK_FONT = '"Segoe Print", "Bradley Hand", "Noteworthy", "Comic Sans MS", cursive';
-// Text in Seiten aufteilen
-function fontPagesLayout() {
-  const o = fontOpts();
-  const g = pageGeom(o.paper);
-  const measure = document.createElement('canvas').getContext('2d');
-  const text = $('#font-text').value || (Object.keys(glyphs()).length ? 'Hallo! Das ist meine Handschrift.' : 'Hallo! So sieht dein Text aus. Nimm unter „Buchstaben aufnehmen“ deine eigene Schrift auf.');
-  const lines = layoutText(text, g.size, g.w - g.left - g.right, measure);
-  const per = Math.max(1, Math.floor((g.h - g.top - g.bottom) / g.lineH));
-  const pages = [];
-  for (let i = 0; i < lines.length; i += per) pages.push(lines.slice(i, i + per));
-  if (!pages.length) pages.push([]);
-  return { g, pages, o };
-}
-// Eine Seite zeichnen; k = Auflösung (Pixel pro logischem Pixel)
-function paintFontPage(canvas, g, lines, o, k, pageNo) {
-  canvas.width = Math.round(g.w * k); canvas.height = Math.round(g.h * k);
-  const ctx = canvas.getContext('2d');
-  ctx.setTransform(k, 0, 0, k, 0, 0);
-  drawPaper(ctx, g, o.paper);
-  const size = g.size;
-  const slant = Math.tan((o.slant * Math.PI) / 180);
-  const width = Math.max(0.9, size * 0.02) * o.weight;
-  const v = o.vary; // wie stark die Schrift natürlich schwankt (0 = exakt gleich)
-  const lineW = g.w - g.left - g.right;
-  let n = pageNo * 10007;
-  lines.forEach((line, li) => {
-    const boxTop = g.top + li * g.lineH + g.lineH * BASE - size * BASE; // Grundlinie auf die Linie
-    const drift = (seeded(li * 13 + pageNo * 31 + 3) - 0.5) * size * 0.035 * v; // Zeile läuft leicht schräg
-    for (const word of line) {
-      let x = g.left + word.x;
-      ctx.globalAlpha = 1 - seeded(n + 91) * 0.1 * v; // Tinte mal etwas heller
-      for (const c of word.chars) {
-        n++;
-        const jy = (seeded(n) - 0.5) * size * 0.03 * v + drift * ((x - g.left) / lineW);
-        const jx = (seeded(n + 3) - 0.5) * size * 0.02 * v;
-        const rot = (seeded(n + 7) - 0.5) * 0.06 * v;
-        const sc = 1 + (seeded(n + 11) - 0.5) * 0.08 * v; // mal etwas größer, mal kleiner
-        const ph = seeded(n + 17) * 6.28, amp = size * 0.006 * v;
-        // sanfte Verformung: jeder Buchstabe ist minimal anders, auch wenn es nur 2 Versionen gibt
-        const ph2 = seeded(n + 29) * 6.28, ph3 = seeded(n + 31) * 6.28, amp2 = size * 0.012 * v;
-        const shear = (seeded(n + 37) - 0.5) * 0.06 * v, ws = c.ws || 1;
-        const baseY = boxTop + BASE * size;
-        if (c.g) {
-          const ox = x - c.b.min * size * ws + jx;
-          const cx = x + (c.b.w * size * ws) / 2;
-          drawStrokes(ctx, c.g.strokes, ([px, py]) => {
-            // leichtes Zittern wie mit echter Hand + langsame Verformung über den ganzen Buchstaben
-            const wx = Math.sin(py * 9 + ph) * amp + Math.sin(py * 3.1 + ph2) * amp2, wy = Math.cos(px * 7 + ph) * amp + Math.sin(px * 2.7 + ph3) * amp2 * 0.7;
-            const X = ox + px * size * ws + (BASE - py) * size * (slant + shear) + wx, Y = boxTop + py * size + wy;
-            const dx = (X - cx) * sc, dy = (Y - baseY) * sc;
-            return [cx + dx * Math.cos(rot) - dy * Math.sin(rot), baseY + jy + dx * Math.sin(rot) + dy * Math.cos(rot)];
-          }, width * (1 + (seeded(n + 23) - 0.5) * 0.15 * v), o.color);
-        } else {
-          ctx.save();
-          ctx.translate(x, baseY + jy);
-          ctx.transform(1, 0, -slant, 1, 0, 0); // Neigung auch für die Ersatzschrift
-          ctx.fillStyle = o.color;
-          ctx.font = `${o.weight > 1.3 ? 'bold ' : ''}${size * 0.5}px ${FALLBACK_FONT}`;
-          ctx.fillText(c.ch, 0, 0);
-          ctx.restore();
-        }
-        x += c.w;
-      }
-    }
-  });
-  ctx.globalAlpha = 1;
-  return canvas;
-}
-function renderHandwriting() {
-  const wrap = $('#font-pages-wrap');
-  if (!wrap) return;
-  const { g, pages, o } = fontPagesLayout();
-  const dispW = Math.min(wrap.clientWidth || 700, g.w);
-  const k = (dispW / g.w) * Math.min(window.devicePixelRatio || 1, 2);
-  const canvases = pages.map((lines, i) => {
-    const c = paintFontPage(document.createElement('canvas'), g, lines, o, k, i);
-    c.className = 'paper'; c.style.width = `${dispW}px`;
-    return c;
-  });
-  wrap.replaceChildren(...canvases);
-  $('#font-pages').textContent = `${o.paper === 'card' ? 'Karteikarte (A6)' : 'A4'} · ${pages.length} ${pages.length === 1 ? (o.paper === 'card' ? 'Karte' : 'Seite') : (o.paper === 'card' ? 'Karten' : 'Seiten')} · so groß wie auf echtem Papier`;
-  // Werte neben den Reglern
-  $('#font-size-out').textContent = `${String(o.size).replace('.', ',')} mm${o.size >= 8 && o.size <= 10 ? ' · wie im Schulheft' : ''}`;
-  $('#font-slant-out').textContent = o.slant === 0 ? 'gerade' : `${o.slant > 0 ? 'nach rechts' : 'nach links'} ${Math.abs(o.slant)}°`;
-  $('#font-gap-out').textContent = `${o.gap <= 3 ? 'eng' : o.gap <= 9 ? 'normal' : 'weit'} · ${o.gap}`;
-  if ($('#font-scale-out')) $('#font-scale-out').textContent = `${Math.round(o.scale * 100)} %${o.scale === 1 ? ' · passt in die Zeile' : o.scale < 1 ? ' · kleiner' : ' · größer'}`;
-  if ($('#font-word-out')) $('#font-word-out').textContent = `${Math.round(o.word * 100)} %${o.word < 0.8 ? ' · eng' : o.word > 1.3 ? ' · weit' : ' · normal'}`;
-  $('#font-vary-out').textContent = o.vary < 0.3 ? 'wie gedruckt' : o.vary <= 1.2 ? 'natürlich' : 'locker';
-  $('#font-weight-out').textContent = o.weight < 0.8 ? 'fein' : o.weight <= 1.2 ? 'normal' : o.weight <= 1.6 ? 'kräftig' : 'Filzstift';
-}
-function syncFontControls() {
-  const o = fontOpts();
-  $('#font-size').value = o.size; $('#font-slant').value = o.slant; $('#font-gap').value = o.gap; $('#font-weight').value = o.weight; $('#font-vary').value = o.vary;
-  if ($('#font-scale')) $('#font-scale').value = o.scale; if ($('#font-word')) $('#font-word').value = o.word;
-  $$('#font-paper button').forEach((x) => x.classList.toggle('active', x.dataset.paper === o.paper));
-  const box = $('#font-colors');
-  box.replaceChildren(...PEN_COLORS.map(([c, name]) => el('button', {
-    class: c === o.color ? 'active' : '', style: `--ink:${c}`, 'aria-label': name, title: name,
-    onclick: () => { setFontOpt('color', c); buzz?.(6); syncFontControls(); renderHandwriting(); },
-  })));
-  $('#font-color-name').textContent = (PEN_COLORS.find(([c]) => c === o.color) || [0, 'Eigene Farbe'])[1];
-}
-
-function renderFont() {
-  $$('#font-mode button').forEach((b) => b.classList.toggle('active', b.dataset.mode === fontMode));
-  $('#font-write').hidden = fontMode !== 'write';
-  $('#font-letters').hidden = fontMode !== 'letters';
-  const done = GLYPH_CHARS.filter((c) => glyphs()[c]).length;
-  if (fontMode === 'letters') { selectGlyph(capIndex); return; }
-  $('#font-status').replaceChildren(done
-    ? `${done} von ${GLYPH_CHARS.length} Zeichen sind in deiner Handschrift. Fehlende Zeichen erscheinen in einer Ersatzschrift.`
-    : el('span', {}, 'Du hast noch keine Buchstaben geschrieben. ', el('a', { href: '#', onclick: (e) => { e.preventDefault(); fontMode = 'letters'; renderFont(); } }, 'Jetzt deine Buchstaben aufnehmen ›')));
-  syncFontControls();
-  renderHandwriting();
-}
-$$('#font-mode button').forEach((b) => b.addEventListener('click', () => { fontMode = b.dataset.mode; renderFont(); }));
-$$('#font-paper button').forEach((b) => b.addEventListener('click', () => { setFontOpt('paper', b.dataset.paper); syncFontControls(); renderHandwriting(); }));
-[['#font-size', 'size'], ['#font-slant', 'slant'], ['#font-gap', 'gap'], ['#font-weight', 'weight'], ['#font-vary', 'vary'], ['#font-scale', 'scale'], ['#font-word', 'word']].forEach(([id, key]) => {
-  $(id).addEventListener('input', (e) => { fontOpts()[key] = Number(e.target.value); renderHandwriting(); });
-  $(id).addEventListener('change', () => save());
-});
-$('#font-reset').addEventListener('click', () => {
-  state.settings.font = { ...FONT_DEFAULTS, paper: fontOpts().paper, color: fontOpts().color }; save();
-  syncFontControls(); renderHandwriting(); toast('Zurückgesetzt');
-});
-let fontTextTimer = null;
-$('#font-text').addEventListener('input', () => { clearTimeout(fontTextTimer); fontTextTimer = setTimeout(renderHandwriting, 120); });
-window.addEventListener('resize', () => { if (currentView === 'font' && fontMode === 'write') renderHandwriting(); });
-
-// Seiten in hoher Auflösung (ca. 240 dpi) für PDF, Bild und Druck
-function fontExportPages(k = 2.5) {
-  const { g, pages, o } = fontPagesLayout();
-  return { g, canvases: pages.map((lines, i) => paintFontPage(document.createElement('canvas'), g, lines, o, k, i)) };
-}
-const canvasBlob = (c, type, q) => new Promise((res) => c.toBlob(res, type, q));
-// Kleines PDF ohne Bibliothek: jede Seite ist ein JPEG-Bild
-async function buildPdf(canvases, pt) {
-  const enc = new TextEncoder();
-  const chunks = []; let len = 0; const offs = [];
-  const push = (x) => { const b = typeof x === 'string' ? enc.encode(x) : x; chunks.push(b); len += b.length; };
-  const obj = (id, fn) => { offs[id] = len; push(`${id} 0 obj\n`); fn(); push('\nendobj\n'); };
-  push('%PDF-1.4\n%âãÏÓ\n');
-  const n = canvases.length;
-  obj(1, () => push('<< /Type /Catalog /Pages 2 0 R >>'));
-  obj(2, () => push(`<< /Type /Pages /Count ${n} /Kids [${canvases.map((_, i) => `${3 + 3 * i} 0 R`).join(' ')}] >>`));
-  for (let i = 0; i < n; i++) {
-    const c = canvases[i], id = 3 + 3 * i;
-    const jpg = new Uint8Array(await (await canvasBlob(c, 'image/jpeg', 0.9)).arrayBuffer());
-    const [pw, ph] = pt;
-    obj(id, () => push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im${i} ${id + 2} 0 R >> >> /Contents ${id + 1} 0 R >>`));
-    const cs = `q ${pw} 0 0 ${ph} 0 0 cm /Im${i} Do Q`;
-    obj(id + 1, () => push(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`));
-    obj(id + 2, () => { push(`<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`); push(jpg); push('\nendstream'); });
-  }
-  const xref = len, total = 3 + 3 * n;
-  let x = `xref\n0 ${total}\n0000000000 65535 f \n`;
-  for (let id = 1; id < total; id++) x += `${String(offs[id]).padStart(10, '0')} 00000 n \n`;
-  push(x + `trailer\n<< /Size ${total} /Root 1 0 R /Info << /Title (Meine Schrift - NextClassmate) /Producer (NextClassmate) >> >>\nstartxref\n${xref}\n%%EOF\n`);
-  return new Blob(chunks, { type: 'application/pdf' });
-}
-async function shareOrDownload(blob, name, title) {
-  const file = new File([blob], name, { type: blob.type });
-  if (navigator.canShare && navigator.canShare({ files: [file] })) {
-    try { await navigator.share({ files: [file], title }); return; } catch (e) { if (e.name === 'AbortError') return; }
-  }
-  const url = URL.createObjectURL(blob);
-  const a = el('a', { href: url, download: name });
-  document.body.append(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 30000);
-}
-$('#font-pdf').addEventListener('click', async (e) => {
-  const btn = e.currentTarget; btn.disabled = true;
-  try {
-    const { g, canvases } = fontExportPages();
-    const blob = await buildPdf(canvases, g.pt);
-    await shareOrDownload(blob, 'meine-schrift.pdf', 'Meine Schrift');
-    buzz?.(10);
-  } catch (err) { toast('PDF konnte nicht erstellt werden'); }
-  btn.disabled = false;
-});
-$('#font-save').addEventListener('click', async () => {
-  const { canvases } = fontExportPages(2);
-  // alle Seiten untereinander in ein Bild
-  const out = document.createElement('canvas');
-  out.width = canvases[0].width; out.height = canvases.reduce((a, c) => a + c.height, 0) + (canvases.length - 1) * 20;
-  const ctx = out.getContext('2d'); ctx.fillStyle = '#e9e6f2'; ctx.fillRect(0, 0, out.width, out.height);
-  let y = 0; canvases.forEach((c) => { ctx.drawImage(c, 0, y); y += c.height + 20; });
-  await shareOrDownload(await canvasBlob(out, 'image/png'), 'meine-schrift.png', 'Meine Schrift');
-});
-$('#font-print').addEventListener('click', () => {
-  const { canvases } = fontExportPages(2);
-  $$('.print-page').forEach((x) => x.remove());
-  canvases.forEach((c) => { const img = el('img', { class: 'print-page', alt: '' }); img.src = c.toDataURL('image/png'); document.body.append(img); });
-  document.body.classList.add('printing');
-  setTimeout(() => { window.print(); document.body.classList.remove('printing'); $$('.print-page').forEach((x) => x.remove()); }, 150);
-});
-
+/* ---------- Meine Schrift: siehe schrift.js ---------- */
 
 /* ---------- Tagesziele und Level ---------- */
 const LEVEL_NAMES = ['Neuling', 'Starter', 'Fleißig', 'Lernprofi', 'Ass', 'Meister', 'Champion', 'Legende'];
@@ -3894,10 +3141,11 @@ function todayQuests() {
 function questsCard(compact = false) {
   const q = todayQuests();
   const items = [
-    { k: 'hw', icon: '✎', text: 'Eine Hausaufgabe abhaken', coins: 10, go: () => showView('homework') },
-    { k: 'pack', icon: '🎒', text: 'Ranzen für morgen packen', coins: 5, go: () => showView('today') },
-    { k: 'focus', icon: '❏', text: 'Lernen: Karten, Quiz, Lernplan oder Fokus', coins: '5+', go: () => showView('cards') },
+    { k: 'hw', icon: 'notebook-pen', text: 'Eine Hausaufgabe abhaken', coins: 10, go: () => showView('homework') },
+    { k: 'pack', icon: 'backpack', text: 'Schulranzen packen', coins: 5, go: () => { showView('today'); setTimeout(() => $('#today-pack')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60); } },
+    { k: 'focus', icon: 'brain', text: 'Lernen: Karten, Quiz, Lernplan oder Fokus', coins: '5+', go: () => showView('cards') },
   ];
+  if (!q.pack && daysBetween(todayIso(), iso(nextSchoolDay(new Date()))) > 3) { items[1].text = 'Ranzen hat Ferien'; q.pack = true; }
   const done = items.filter((i) => q[i.k]).length;
   return el('div', { class: `card quests ${compact ? 'compact' : ''}` },
     el('div', { class: 'q-head' },
@@ -3906,7 +3154,7 @@ function questsCard(compact = false) {
       el('span', { class: 'spacer' }),
       el('span', { class: `q-count ${done === 3 ? 'all' : ''}` }, done === 3 ? 'Alles geschafft! 🎉' : 'Bonus +15 🪙')),
     el('div', { class: 'q-list' }, items.map((i) => el('button', { class: `q-item ${q[i.k] ? 'done' : ''}`, onclick: i.go },
-      el('span', { class: 'q-icon' }, q[i.k] ? '✓' : i.icon),
+      el('span', { class: 'q-icon' }, uiIcon(q[i.k] ? 'check' : i.icon)),
       el('span', { class: 'q-text' }, i.text),
       el('span', { class: 'q-coins' }, `+${i.coins}`)))),
   );
@@ -4112,100 +3360,6 @@ function deckStats(deck) {
   deck.cards.forEach((c) => boxes[Math.min(5, c.box || 0)]++);
   return { boxes, total: deck.cards.length, due: dueCards(deck).length, known: boxes[4] + boxes[5] };
 }
-function boxBar(deck) {
-  const s = deckStats(deck);
-  if (!s.total) return el('div', { class: 'box-bar empty' });
-  return el('div', { class: 'box-bar', title: BOX_NAMES.map((n, i) => `${n}: ${s.boxes[i]}`).join(' · ') },
-    s.boxes.map((n, i) => n ? el('span', { class: `b${i}`, style: `flex:${n}` }) : null));
-}
-
-function renderCards() {
-  const all = decks();
-  const dueTotal = all.reduce((n, d) => n + dueCards(d).length, 0);
-  const deck = openDeckId && deckById(openDeckId);
-  if (!deck) openDeckId = null;
-  $('#view-cards').dataset.title = deck ? deck.name : 'Karteikarten';
-  $('#view-title').textContent = $('#view-cards').dataset.title;
-
-  // Kopfkarte
-  const hero = $('#cards-hero');
-  if (deck) {
-    const s = deckStats(deck);
-    hero.replaceChildren(
-      el('button', { class: 'hero-back', onclick: () => { openDeckId = null; renderCards(); } }, '‹ Alle Stapel'),
-      el('p', { class: 'date' }, [deck.subject, `${deck.front || 'Vorderseite'} → ${deck.back || 'Rückseite'}`].filter(Boolean).join(' · ')),
-      el('div', { class: 'cards-big' }, el('b', {}, s.due), el('span', {}, s.due === 1 ? 'Karte fällig' : 'Karten fällig')),
-      el('div', { class: 'hero-actions' },
-        el('button', { class: 'hero-btn', disabled: !s.due, onclick: () => startLearn([deck], false) }, s.due ? '▶ Jetzt lernen' : 'Heute alles gelernt ✓'),
-        s.total > 0 && el('button', { class: 'hero-btn ghost', onclick: () => startLearn([deck], true) }, 'Alle üben')),
-    );
-  } else if (!all.length) {
-    hero.replaceChildren(
-      el('p', { class: 'date' }, 'Karteikarten'),
-      el('p', { class: 'greet' }, 'Vokabeln lernen, ohne abzuschreiben'),
-      el('p', { class: 'hero-motivate' }, 'Fotografier deine Vokabelliste, die App macht daraus Karten. Was du schon weißt, kommt seltener dran.'),
-      el('div', { class: 'hero-actions' }, el('button', { class: 'hero-btn', onclick: () => openDeck() }, '＋ Ersten Stapel anlegen')),
-    );
-  } else {
-    hero.replaceChildren(
-      el('p', { class: 'date' }, 'Heute zu lernen'),
-      el('div', { class: 'cards-big' }, el('b', {}, dueTotal), el('span', {}, dueTotal === 1 ? 'Karte fällig' : 'Karten fällig')),
-      el('div', { class: 'hero-actions' },
-        el('button', { class: 'hero-btn', disabled: !dueTotal, onclick: () => startLearn(all, false) }, dueTotal ? '▶ Alles Fällige lernen' : 'Für heute alles gelernt 🎉')),
-    );
-  }
-
-  const main = $('#cards-main');
-  if (deck) { main.replaceChildren(...deckDetail(deck)); return; }
-  main.replaceChildren(
-    el('div', { class: 'deck-grid' },
-      all.map((d) => {
-        const s = deckStats(d);
-        return el('button', { class: 'card deck-card', style: `--c:${subjectColor(d.subject)}`, onclick: () => { openDeckId = d.id; renderCards(); window.scrollTo(0, 0); } },
-          el('div', { class: 'gc-head' },
-            el('span', { class: 'deck-name' }, d.name),
-            el('span', { class: 'spacer' }),
-            s.due > 0 && el('span', { class: 'due-pill' }, `${s.due} fällig`)),
-          el('div', { class: 'muted small' }, [d.subject, `${s.total} ${s.total === 1 ? 'Karte' : 'Karten'}`, s.total ? `${s.known} sitzen` : null].filter(Boolean).join(' · ')),
-          boxBar(d));
-      }),
-      el('button', { class: 'card deck-card add', onclick: () => openDeck() }, el('span', { class: 'plus' }, '＋'), 'Neuer Stapel')),
-    el('div', { class: 'card how-card' },
-      el('h2', {}, 'So funktioniert’s'),
-      el('div', { class: 'boxes-explain' }, BOX_NAMES.map((n, i) => el('span', { class: `bx b${i}` }, n))),
-      el('p', { class: 'muted small' }, 'Weißt du eine Karte, rutscht sie ein Fach weiter und kommt erst später wieder (nach 1, 3, 7, 14 und 30 Tagen). Weißt du sie nicht, fängt sie wieder vorne an. So übst du genau das, was noch nicht sitzt.')),
-  );
-}
-
-function deckDetail(deck) {
-  const s = deckStats(deck);
-  const rows = deck.cards.map((c) => el('li', { class: 'card-row' },
-    el('span', { class: `box-dot b${Math.min(5, c.box || 0)}`, title: BOX_NAMES[Math.min(5, c.box || 0)] }),
-    el('input', { value: c.q, 'aria-label': deck.front || 'Vorderseite', onchange: (e) => { c.q = e.target.value.trim(); save(); } }),
-    el('input', { value: c.a, 'aria-label': deck.back || 'Rückseite', onchange: (e) => { c.a = e.target.value.trim(); save(); } }),
-    el('button', { class: 'row-del', 'aria-label': 'Karte löschen', onclick: () => { deck.cards = deck.cards.filter((x) => x !== c); save(); renderCards(); } }, '×')));
-  return [
-    el('div', { class: 'row gap wrap deck-tools' },
-      el('button', { class: 'btn primary', onclick: () => openImport(deck) }, '📷 Karten hinzufügen'),
-      s.total >= 2 && el('button', { class: 'btn', onclick: () => startQuiz(deck) }, '🎯 Quiz'),
-      el('span', { class: 'spacer' }),
-      el('button', { class: 'btn dir-btn', title: 'Abfrage-Richtung umdrehen', onclick: () => { deck.dir = deck.dir === 'ba' ? 'ab' : 'ba'; save(); renderCards(); toast('Abfrage-Richtung gewechselt'); } },
-        'Abfrage: ', el('b', {}, deck.dir === 'ba' ? `${deck.back} → ${deck.front}` : `${deck.front} → ${deck.back}`), ' ⇄'),
-      el('button', { class: 'btn', onclick: () => openDeck(deck) }, '✎ Stapel')),
-    el('div', { class: 'card' },
-      el('div', { class: 'deck-stats' },
-        el('div', {}, el('b', {}, s.boxes[0]), el('span', {}, 'neu')),
-        el('div', {}, el('b', {}, s.boxes[1] + s.boxes[2] + s.boxes[3]), el('span', {}, 'am Lernen')),
-        el('div', {}, el('b', {}, s.known), el('span', {}, 'sitzen'))),
-      boxBar(deck)),
-    el('div', { class: 'card' },
-      el('h2', {}, `${s.total} ${s.total === 1 ? 'Karte' : 'Karten'}`),
-      s.total
-        ? el('ul', { class: 'card-list' }, el('li', { class: 'card-row head' }, el('span'), el('span', {}, deck.front || 'Vorderseite'), el('span', {}, deck.back || 'Rückseite'), el('span')), rows)
-        : el('div', { class: 'empty-state' }, 'Noch keine Karten. Tippe auf „Karten hinzufügen“ und fotografiere deine Vokabelliste.')),
-  ];
-}
-
 /* Stapel anlegen / bearbeiten */
 const dlgDeck = $('#dlg-deck');
 let editingDeck = null;
@@ -4256,101 +3410,10 @@ setupDialog(dlgDeck, (action, f) => {
   save(); render();
 });
 
-/* Lernen */
-const dlgLearn = $('#dlg-learn');
-let learn = null;
 function shuffle(a) {
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
-function startLearn(deckList, practice) {
-  const queue = [];
-  deckList.forEach((d) => (practice ? d.cards : dueCards(d)).forEach((c) => { if (c.q && c.a) queue.push({ deck: d, card: c, tries: 0 }); }));
-  if (!queue.length) { toast('Keine Karten zum Lernen'); return; }
-  shuffle(queue);
-  learn = { queue, practice, total: queue.length, done: 0, right: 0, wrong: new Set(), flipped: false, title: deckList.length === 1 ? deckList[0].name : 'Alle Stapel' };
-  $('#learn-deck').textContent = learn.title + (practice ? ' · Üben' : '');
-  dlgLearn.showModal();
-  renderLearn();
-}
-function renderLearn() {
-  const stage = $('#learn-stage');
-  $('#learn-bar').style.width = `${(learn.done / learn.total) * 100}%`;
-  if (!learn.queue.length) return finishLearn();
-  $('#learn-count').textContent = `${learn.done} / ${learn.total}`;
-  const { deck, card } = learn.queue[0];
-  const rev = deck.dir === 'ba';
-  const [qSide, aSide] = rev ? [deck.back, deck.front] : [deck.front, deck.back];
-  const [q, a] = rev ? [card.a, card.q] : [card.q, card.a];
-  const flip = () => {
-    if (learn.flipped) return;
-    learn.flipped = true;
-    $('.flash', stage).classList.add('flipped');
-    $('.learn-answer', stage).hidden = false;
-    $('.learn-tap', stage).hidden = true;
-  };
-  learn.flipped = false;
-  stage.replaceChildren(
-    el('div', { class: 'flash-wrap', onclick: flip },
-      el('div', { class: 'flash', style: `--c:${subjectColor(deck.subject)}` },
-        el('div', { class: 'face front' }, el('span', { class: 'side' }, qSide || 'Frage'), el('div', { class: 'word' }, q)),
-        el('div', { class: 'face back' }, el('span', { class: 'side' }, aSide || 'Antwort'), el('div', { class: 'word' }, a), el('div', { class: 'small muted' }, q)))),
-    el('p', { class: 'learn-tap muted center small' }, 'Tippe auf die Karte zum Umdrehen'),
-    el('div', { class: 'learn-answer', hidden: true },
-      el('button', { type: 'button', class: 'ans no', onclick: () => answer(false) }, '✗ Nicht gewusst'),
-      el('button', { type: 'button', class: 'ans yes', onclick: () => answer(true) }, '✓ Gewusst')),
-  );
-}
-function answer(knew) {
-  const item = learn.queue.shift();
-  const c = item.card;
-  if (knew) {
-    learn.done++;
-    buzz(8);
-    if (!learn.wrong.has(c)) learn.right++;
-    if (!learn.practice) {
-      c.box = Math.min(5, (c.box || 0) + 1);
-      c.due = iso(addDays(new Date(), CARD_INTERVALS[c.box]));
-    }
-  } else {
-    learn.wrong.add(c);
-    if (!learn.practice) { c.box = 0; c.due = todayIso(); }
-    item.tries++;
-    // kommt gleich noch einmal dran (nach ein paar anderen Karten)
-    learn.queue.splice(Math.min(learn.queue.length, 3), 0, item);
-  }
-  c.seen = (c.seen || 0) + 1;
-  track('cards');
-  save();
-  renderLearn();
-}
-function finishLearn() {
-  $('#learn-count').textContent = `${learn.total} / ${learn.total}`;
-  const pct = Math.round((learn.right / learn.total) * 100);
-  if (pct >= 90) setTimeout(() => confetti(), 200);
-  const stats = state.cardStats.date === todayIso() ? state.cardStats : (state.cardStats = { date: todayIso(), sessions: 0 });
-  let coins = 0;
-  if (learn.total >= 5 && stats.sessions < 3) { stats.sessions++; coins = 5; }
-  $('#learn-stage').replaceChildren(
-    el('div', { class: 'learn-done' },
-      el('div', { class: 'done-emoji' }, pct >= 90 ? '🏆' : pct >= 60 ? '💪' : '🌱'),
-      el('h2', {}, pct >= 90 ? 'Super gemacht!' : pct >= 60 ? 'Gut geübt!' : 'Dranbleiben lohnt sich!'),
-      el('p', {}, `Beim ersten Versuch gewusst: ${learn.right} von ${learn.total} (${pct} %)`),
-      !learn.practice && el('p', { class: 'muted small' }, 'Was du gewusst hast, kommt erst in ein paar Tagen wieder.'),
-      el('button', { type: 'button', class: 'btn primary', onclick: () => dlgLearn.close() }, 'Fertig')),
-  );
-  save();
-  if (coins) setTimeout(() => earn(coins, 'Karteikarten gelernt', 'cards'), 300);
-}
-setupDialog(dlgLearn, () => {});
-dlgLearn.addEventListener('close', () => { learn = null; if (currentView === 'cards') renderCards(); });
-document.addEventListener('keydown', (e) => {
-  if (!learn || !dlgLearn.open || !learn.queue.length) return;
-  if ((e.key === ' ' || e.key === 'Enter') && !learn.flipped) { e.preventDefault(); $('.flash-wrap').click(); }
-  else if (learn.flipped && (e.key === 'ArrowRight' || e.key === 'j')) answer(true);
-  else if (learn.flipped && (e.key === 'ArrowLeft' || e.key === 'n')) answer(false);
-});
-
 /* ---------- Notenrechner: Welche Note brauche ich? ---------- */
 function neededGrade(subject, target, kind) {
   const scale = gradeScale();
@@ -4617,46 +3680,6 @@ function studyPlan(e) {
   // Tage vor heute (falls der Plan schon läuft) bleiben drin, damit man sieht, was war
   return { days, todayIdx: days.findIndex((d) => d.date === today) };
 }
-function planCard(e) {
-  const plan = studyPlan(e);
-  if (!plan) return null;
-  e.learned = Array.isArray(e.learned) ? e.learned : [];
-  const today = todayIso();
-  const todayDay = plan.days[plan.todayIdx];
-  const doneToday = e.learned.includes(today);
-  const deck = state.decks.find((d) => sameSubject(d.subject, e.subject) && d.cards.length);
-  const left = daysBetween(today, e.date);
-  return el('div', { class: 'card plan-card', style: `--c:${subjectColor(e.subject)}` },
-    el('div', { class: 'plan-head' },
-      el('div', { class: 'plan-count' }, el('b', {}, left), el('span', {}, left === 1 ? 'Tag' : 'Tage')),
-      el('div', { class: 'plan-title' },
-        el('span', { class: 'muted small' }, `${EVENT_TYPES[e.type] || 'Test'} · ${formatDate(e.date, false)}`),
-        el('b', {}, e.subject || e.title || 'Test')),
-      el('button', { class: 'btn small-btn', onclick: () => viewTest(e) }, 'Themen')),
-    el('div', { class: 'plan-days' }, plan.days.map((d, i) => el('span', {
-      class: `pd ${d.date === today ? 'today' : ''} ${e.learned.includes(d.date) ? 'done' : ''} ${d.date < today && !e.learned.includes(d.date) ? 'missed' : ''}`,
-      title: `${formatDate(d.date, false)}: ${d.topics.join(', ') || 'frei'}`,
-    }, el('i', {}, DAY_NAMES[weekdayIndex(parseIso(d.date))].slice(0, 2)), el('span', {}, e.learned.includes(d.date) ? '✓' : d.topics.length ? '•' : '–')))),
-    el('div', { class: 'plan-today' },
-      el('span', { class: 'mini-label' }, 'Heute dran'),
-      todayDay && todayDay.topics.length
-        ? el('ul', {}, todayDay.topics.map((t) => el('li', {}, t)))
-        : el('p', { class: 'muted small' }, 'Heute ist nichts geplant. Gönn dir eine Pause oder wiederhole kurz.')),
-    el('div', { class: 'plan-actions' },
-      deck && el('button', { class: 'btn', onclick: () => startQuiz(deck) }, '❏ Quiz zu ' + deck.name),
-      el('button', {
-        class: `btn ${doneToday ? 'done-btn' : 'primary'}`, disabled: doneToday,
-        onclick: () => { e.learned.push(today); track('plan'); save(); earn(5, 'Für den Test gelernt', 'plan'); render(); },
-      }, doneToday ? 'Heute gelernt ✓' : 'Heute gelernt (+5 🪙)')),
-  );
-}
-function renderPlans() {
-  const limit = iso(addDays(new Date(), 21));
-  const tests = state.events.filter((e) => PLAN_TYPES.includes(e.type) && e.date > todayIso() && e.date <= limit)
-    .sort((a, b) => a.date.localeCompare(b.date));
-  $('#today-plan').replaceChildren(...tests.map(planCard).filter(Boolean));
-}
-
 /* ---------- Quiz aus Karteikarten ---------- */
 function normAnswer(t) {
   return t.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/\b(der|die|das|the|to|le|la|les|el|los|las)\b/g, '').replace(/[^a-z0-9äöüß ]/g, '').replace(/\s+/g, ' ').trim();
@@ -4678,95 +3701,7 @@ function checkAnswer(given, correct) {
   if (options.some((o) => o.length > 3 && editDistance(o, g) <= (o.length > 7 ? 2 : 1))) return 'almost';
   return 'wrong';
 }
-let quiz = null;
-function startQuiz(deck) {
-  const cards = deck.cards.filter((c) => c.q && c.a);
-  if (cards.length < 2) { toast('Für ein Quiz brauchst du mindestens 2 Karten'); return; }
-  const qs = shuffle(cards.slice()).slice(0, 15);
-  quiz = { deck, qs, i: 0, right: 0, mode: cards.length >= 4 ? 'choice' : 'type', answered: false, cards };
-  learn = null;
-  $('#learn-deck').textContent = `Quiz · ${deck.name}`;
-  dlgLearn.showModal();
-  renderQuiz();
-}
-function renderQuiz() {
-  const stage = $('#learn-stage');
-  $('#learn-bar').style.width = `${(quiz.i / quiz.qs.length) * 100}%`;
-  $('#learn-count').textContent = `${quiz.i} / ${quiz.qs.length}`;
-  if (quiz.i >= quiz.qs.length) return finishQuiz();
-  const deck = quiz.deck;
-  const c = quiz.qs[quiz.i];
-  const rev = deck.dir === 'ba';
-  const [q, a] = rev ? [c.a, c.q] : [c.q, c.a];
-  const [qSide, aSide] = rev ? [deck.back, deck.front] : [deck.front, deck.back];
-  quiz.answered = false;
-  const next = () => { quiz.i++; renderQuiz(); };
-  const mark = (ok, chosen) => {
-    if (quiz.answered) return;
-    quiz.answered = true;
-    if (ok) quiz.right++;
-    track('quiz');
-    $('.quiz-q', stage).classList.add(ok ? 'ok' : 'bad');
-    setTimeout(next, ok ? 650 : 1600);
-  };
-  const modeSwitch = quiz.cards.length < 4 ? '' : el('div', { class: 'segmented quiz-mode' },
-    el('button', { type: 'button', class: quiz.mode === 'choice' ? 'active' : '', onclick: () => { quiz.mode = 'choice'; renderQuiz(); } }, 'Auswählen'),
-    el('button', { type: 'button', class: quiz.mode === 'type' ? 'active' : '', onclick: () => { quiz.mode = 'type'; renderQuiz(); } }, 'Eintippen'));
-  const head = el('div', { class: 'quiz-q' }, el('span', { class: 'side' }, `${qSide} → ${aSide}`), el('div', { class: 'word' }, q));
-  if (quiz.mode === 'choice') {
-    const pool = shuffle(quiz.cards.filter((x) => x !== c).map((x) => (rev ? x.q : x.a)).filter((t, i, arr) => t !== a && arr.indexOf(t) === i)).slice(0, 3);
-    const opts = shuffle([a, ...pool]);
-    stage.replaceChildren(modeSwitch, head, el('div', { class: 'quiz-opts' }, opts.map((o) => el('button', {
-      type: 'button', class: 'quiz-opt',
-      onclick: (ev) => {
-        if (quiz.answered) return;
-        const ok = o === a;
-        ev.currentTarget.classList.add(ok ? 'ok' : 'bad');
-        if (!ok) $$('.quiz-opt', stage).find((b) => b.textContent === a)?.classList.add('ok');
-        mark(ok);
-      },
-    }, o))));
-  } else {
-    const input = el('input', { class: 'quiz-input', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', placeholder: `${aSide} eintippen …` });
-    const fb = el('p', { class: 'quiz-fb' });
-    const submit = () => {
-      if (quiz.answered) return;
-      const res = checkAnswer(input.value, a);
-      if (res === 'right') fb.textContent = 'Richtig! ✓';
-      else if (res === 'almost') fb.textContent = `Fast! Richtig geschrieben: ${a}`;
-      else fb.textContent = `Richtig wäre: ${a}`;
-      fb.className = `quiz-fb ${res}`;
-      input.disabled = true;
-      mark(res !== 'wrong');
-    };
-    input.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); ev.stopPropagation(); submit(); } });
-    stage.replaceChildren(modeSwitch, head, input, fb,
-      el('div', { class: 'quiz-actions' },
-        el('button', { type: 'button', class: 'btn', onclick: () => { input.value = ''; submit(); } }, 'Weiß ich nicht'),
-        el('button', { type: 'button', class: 'btn primary', onclick: submit }, 'Prüfen')));
-    setTimeout(() => input.focus(), 60);
-  }
-}
-function finishQuiz() {
-  const pct = Math.round((quiz.right / quiz.qs.length) * 100);
-  if (pct >= 90) setTimeout(() => confetti(), 200);
-  const stats = state.cardStats.date === todayIso() ? state.cardStats : (state.cardStats = { date: todayIso(), sessions: 0 });
-  let coins = 0;
-  if (quiz.qs.length >= 5 && stats.sessions < 3) { stats.sessions++; coins = pct >= 80 ? 8 : 5; }
-  const deck = quiz.deck;
-  $('#learn-stage').replaceChildren(el('div', { class: 'learn-done' },
-    el('div', { class: 'done-emoji' }, pct >= 90 ? '🏆' : pct >= 60 ? '💪' : '🌱'),
-    el('h2', {}, `${quiz.right} von ${quiz.qs.length} richtig`),
-    el('div', { class: 'score-bar' }, el('span', { style: `width:${pct}%` })),
-    el('p', { class: 'muted' }, pct >= 90 ? 'Das sitzt! Bereit für den Test.' : pct >= 60 ? 'Schon gut. Ein Durchgang mehr, dann sitzt es.' : 'Lern die Karten nochmal mit „Jetzt lernen“, dann klappt das Quiz besser.'),
-    el('div', { class: 'row gap center-row' },
-      el('button', { type: 'button', class: 'btn', onclick: () => startQuiz(deck) }, 'Nochmal'),
-      el('button', { type: 'button', class: 'btn primary', onclick: () => dlgLearn.close() }, 'Fertig'))));
-  quiz = null;
-  save();
-  if (coins) setTimeout(() => earn(coins, 'Quiz geschafft', 'quiz'), 300);
-}
-dlgLearn.addEventListener('close', () => { quiz = null; });
+// Ansicht „Lernen“, Lernrunden und Kartenquiz: siehe karten.js
 
 /* ---------- Wochenrückblick ---------- */
 function weekCard() {
@@ -4807,12 +3742,12 @@ const TUTORIAL_KEY = 'schulplaner.tutorial';
 const TUT_STEPS = [
   { art: '🦊', title: 'Willkommen bei NextClassmate!', text: 'Ich bin Flix, dein Lern-Fuchs! Ich zeig dir alles, folg mir einfach. In zwei Minuten kennst du dich aus. Du kannst die Einführung jederzeit in den Einstellungen nochmal ansehen.' },
   { art: '▦', view: 'timetable', title: 'Zuerst: dein Stundenplan', text: 'Tippe auf ein leeres Feld und trag Fach, Raum und Lehrer ein. Die Farbe des Fachs wählst du direkt dort aus. Alles andere baut auf dem Plan auf.' },
-  { art: '☀︎', view: 'today', title: 'Heute', text: 'Hier siehst du deine Stunden, das Wetter, was fällig ist und was morgen in den Ranzen muss. Mit ⇄ markierst du Ausfall oder Vertretung.' },
+  { art: '☀︎', view: 'today', title: 'Heute', text: 'Hier siehst du deine Stunden, das Wetter, was fällig ist und was morgen in den Ranzen muss. Tippe auf eine Stunde, wenn sie ausfällt oder vertreten wird.' },
   { art: '✎', view: 'homework', title: 'Hausaufgaben', text: 'Trag Aufgaben mit ＋ ein und hak sie ab. Mit dem Fokus-Timer arbeitest du ungestört, mit Regen-, Wald- oder Meer-Szene, und sammelst Münzen.' },
   { art: '❏', view: 'cards', title: 'Karteikarten', text: 'Fotografier deine Vokabelliste, die App macht Karten daraus. Was du schon kannst, kommt seltener dran.' },
   { art: '☺︎', view: 'klasse', title: 'Klasse', text: 'Teilt Hausaufgaben, Tests und euren Stundenplan mit der Klasse. Einer stellt den Plan ein, alle anderen übernehmen ihn mit einem Tipp, und Ausfälle sehen alle sofort. Dafür brauchst du ein Konto (ab 16).' },
   { art: '★', view: 'grades', title: 'Noten', text: 'Trag Noten ein und sieh deinen Schnitt mit Diagramm für jedes Fach. Der Notenrechner sagt dir, welche Note du für dein Ziel brauchst.' },
-  { art: '✍︎', view: 'font', title: 'Deine Schrift', text: 'Schreib jeden Buchstaben mindestens zweimal (je öfter, desto echter), dann setzt die App Texte in deiner Handschrift. Größe, Neigung und Farbe stellst du ein und speicherst alles als PDF.' },
+  { art: '✍︎', view: 'font', title: 'Deine Schrift', text: 'Nimm deine Buchstaben auf, dann schreibt die App jeden Text in deiner Handschrift, auf Wunsch etwas schöner. Stift, Papier und Größe stellst du ein und speicherst alles als PDF.' },
   { art: '∑', view: 'calc', title: 'Mathe-Rechner', text: 'Ein Rechner für alles bis zum Abitur: Gleichungen mit Rechenweg, Graphen, Ableitungen und Integrale, Vektoren, Matrizen und Stochastik. Die letzten 10 Rechnungen merkt er sich.' },
   { art: '♪', view: 'music', title: 'Musik', text: 'Ein Mini-Klavier mit Noten darüber. Ich erkenne Intervalle und Akkorde, transponiere für dich, und unter „Noten schreiben“ tippst du Notennamen ein, ich zeichne sie im Violin-, Bass- oder Altschlüssel.' },
   { art: '🪙', target: '#coin-btn', title: 'Münzen und Serien', text: 'Für Hausaufgaben, gepackten Ranzen, Fokus und Lernen gibt es Münzen. Damit schaltest du Farben und Diagramme frei. Warst du mal einen Tag nicht da, rettest du deine Serie mit Münzen. Und für jeden Freund, den du einlädst, gibt es 100 Münzen.' },
@@ -4899,67 +3834,6 @@ function maybeTutorial() {
 /* ---------- Packliste für morgen ---------- */
 // Aus Stundenplan, „Mitbringen“ pro Fach, Hausaufgaben und Tests; alles zum Abhaken
 function splitBring(t) { return String(t || '').split(/\s*[,;\n]\s*|\s+und\s+/).map((x) => x.trim()).filter(Boolean); }
-function packItems(date, subjects) {
-  const items = [];
-  subjects.forEach((s) => {
-    if (!/^(sport|schwimm)/i.test(s)) items.push({ key: `s:${s}`, subject: s, text: `${s}-Sachen (Buch, Heft)`, base: true });
-    const own = state.subjects[s]?.bring;
-    splitBring(own != null && own !== '' ? own : bringDefault(s)).forEach((t) => items.push({ key: `b:${s}:${t.toLowerCase()}`, subject: s, text: t }));
-  });
-  state.homework.filter((h) => h.due === date).forEach((h) => items.push({ key: `h:${h.id}`, subject: h.subject, text: h.kind === 'vortrag' ? `Vortrag: ${h.text} (Folien/Plakat)` : `Hausaufgabe ${h.subject} einpacken`, hw: h }));
-  state.events.filter((e) => e.date === date).forEach((e) => items.push({ key: `e:${e.id}`, subject: e.subject, text: `Für den Test ${e.subject}: Stifte, Lineal, Lernzettel` }));
-  const pk = state.pack?.[date];
-  (pk?.extra || []).forEach((t, i) => items.push({ key: `x:${i}:${t}`, text: t, extra: i }));
-  return items;
-}
-let packEditing = null, packDraft = null;
-function packList(date, subjects) {
-  state.pack = state.pack || {};
-  const pk = state.pack[date] || (state.pack[date] = { checked: {}, extra: [] });
-  const items = packItems(date, subjects);
-  const done = items.filter((i) => pk.checked[i.key]).length;
-  const packed = !!state.rewards.packed[date];
-  const missingBring = subjects.filter((s) => !(state.subjects[s]?.bring) && !bringDefault(s));
-  const toggle = (it) => {
-    pk.checked[it.key] = !pk.checked[it.key]; buzz(6); save();
-    const all = packItems(date, subjects).every((i) => pk.checked[i.key]);
-    if (all && !state.rewards.packed[date]) { state.rewards.packed[date] = true; earn(5, 'Ranzen gepackt', 'pack'); confetti(30); }
-    render();
-  };
-  const editBring = (s) => { packEditing = s; render(); setTimeout(() => $('.pack-edit input')?.focus(), 30); };
-  const bringEditor = (s) => {
-    const inp = el('input', { value: packDraft ?? state.subjects[s]?.bring ?? bringDefault(s), oninput: (e) => { packDraft = e.target.value; }, placeholder: 'z. B. Zirkel, Geodreieck, Atlas', 'aria-label': `Was du für ${s} mitbringen musst`, enterkeyhint: 'done' });
-    const ok = () => { if (packEditing !== s) return; packEditing = null; packDraft = null; ensureSubject(s); state.subjects[s].bring = inp.value.trim(); save(); render(); if (inp.value.trim()) toast(`Gemerkt: Für ${s} steht das jetzt immer auf der Packliste ✓`); };
-    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ok(); } });
-    return el('div', { class: 'pack-edit' }, el('span', { class: 'muted small' }, `🎒 Was brauchst du für ${s}? Mehreres mit Komma trennen.`), el('div', { class: 'row gap' }, inp, el('button', { class: 'btn primary small-btn', onclick: ok }, 'Fertig')));
-  };
-  const box = el('div', { class: `pack-list ${packed ? 'all-done' : ''}` },
-    el('div', { class: 'pack-head' }, el('b', {}, '🎒 Packliste'), el('span', { class: 'pack-count' }, `${done}/${items.length}`),
-      el('div', { class: 'pack-bar' }, el('i', { style: `width:${items.length ? Math.round(done / items.length * 100) : 0}%` }))),
-    missingBring.length > 0 && el('p', { class: 'pack-tip' }, '💡 ', el('b', {}, 'Tipp: '), 'Tipp bei einem Fach auf ', el('b', {}, '„＋ Mitbringen“'), ' und trag ein, was du dafür brauchst. Dann steht es jedes Mal automatisch hier.'),
-    ...subjects.map((s) => el('div', { class: 'pack-subj', style: `--c:${subjectColor(s)}` },
-      el('div', { class: 'pack-subj-head' }, el('span', { class: 'pack-dot' }), el('b', {}, s),
-        packEditing !== s && el('button', { class: `pack-add ${state.subjects[s]?.bring || bringDefault(s) ? '' : 'empty'}`, onclick: () => editBring(s) }, state.subjects[s]?.bring || bringDefault(s) ? '✎ Mitbringen' : '＋ Mitbringen')),
-      packEditing === s && bringEditor(s),
-      items.filter((i) => i.subject === s && !i.extra && i.extra !== 0).map((it) => packRow(it, pk, toggle)))),
-    ...items.filter((i) => !subjects.includes(i.subject) && i.extra == null).map((it) => packRow(it, pk, toggle)),
-    ...items.filter((i) => i.extra != null).map((it) => packRow(it, pk, toggle, () => { pk.extra.splice(it.extra, 1); delete pk.checked[it.key]; save(); render(); })),
-    (() => {
-      const inp = el('input', { placeholder: '＋ Nur für morgen, z. B. Elternbrief, Geld', 'aria-label': 'Etwas nur für morgen einpacken', enterkeyhint: 'done' });
-      const add = () => { const v = inp.value.trim(); if (!v) return; pk.extra.push(v); save(); render(); };
-      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
-      return el('div', { class: 'pack-extra' }, inp, el('button', { class: 'btn small-btn', onclick: add }, 'Dazu'));
-    })(),
-    packed ? el('p', { class: 'pack-done' }, '✓ Ranzen gepackt! Super 🦊')
-      : el('button', { class: 'pack-btn', onclick: () => { items.forEach((i) => { pk.checked[i.key] = true; }); state.rewards.packed[date] = true; earn(5, 'Ranzen gepackt', 'pack'); save(); render(); } }, 'Alles eingepackt (+5 🪙)'));
-  return box;
-}
-function packRow(it, pk, toggle, del) {
-  const on = !!pk.checked[it.key];
-  return el('div', { class: `pack-row ${on ? 'on' : ''}` },
-    el('button', { class: 'pack-check', role: 'checkbox', 'aria-checked': String(on), onclick: () => toggle(it) }, el('span', { class: 'pack-box' }, on ? '✓' : ''), el('span', { class: 'pack-txt' }, it.text)),
-    del && el('button', { class: 'icon-btn pack-del', 'aria-label': 'Entfernen', onclick: del }, '×'));
-}
 
 /* ---------- Mitbringen pro Fach ---------- */
 function bringDefault(subject) {
@@ -6064,7 +4938,8 @@ function weatherNow() {
   const cur = c.data.current || {}, day = c.data.daily || {};
   const [icon, text] = weatherInfo(cur.weather_code, cur.is_day !== 0);
   return {
-    icon, text, place: c.place,
+    icon, text, place: c.place, code: cur.weather_code,
+    ui: cur.weather_code <= 1 ? (cur.is_day === 0 ? 'moon' : 'sun') : cur.weather_code === 2 ? 'cloud-sun' : cur.weather_code <= 48 ? 'cloud' : /[78]/.test(String(cur.weather_code)[0]) && ![80, 81, 82].includes(cur.weather_code) ? 'cloud-snow' : 'cloud-rain',
     temp: Math.round(cur.temperature_2m), max: Math.round(day.temperature_2m_max?.[0]), min: Math.round(day.temperature_2m_min?.[0]),
     rain: day.precipitation_probability_max?.[0] ?? null,
   };
@@ -6151,12 +5026,14 @@ if (!getAuth()) showLogin();
 else if (isAccount()) { adoptUsername(); syncNow(); }
 setTimeout(() => { if (getAuth() && document.body.classList.contains('logged-out') === false) checkStreakRescue(); }, 1200);
 const startView = location.hash.slice(1);
-showView(['today', 'timetable', 'homework', 'events', 'font', 'grades', 'rewards', 'settings', 'cards', 'klasse'].includes(startView) ? startView : 'today');
+showView('today');
+// Nach dem Neuladen zurück zur letzten Seite, aber erst wenn alle Dateien geladen sind (sonst bleibt sie leer)
+document.addEventListener('DOMContentLoaded', () => { if (startView && startView !== 'today' && document.getElementById(`view-${startView}`)) showView(startView); });
 maybeTutorial();
 setTimeout(maybeBetaNotice, 1200);
 
 // Jede Minute aktualisieren (z. B. "Jetzt"-Markierung)
-setInterval(() => { if (currentView === 'today' && !document.querySelector('dialog[open]')) renderToday(); }, 60000);
+setInterval(() => { if (currentView === 'today' && !document.querySelector('dialog[open]') && !document.activeElement?.matches('#view-today input')) renderToday(); }, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !document.querySelector('dialog[open]')) render(); });
 
 // Plan-Tab: Stundenplan mit einem Tipp für die ganze Klasse hochladen
@@ -6452,15 +5329,3 @@ $('#na-yes').addEventListener('click', async () => {
 $('#dlg-notify-ask').addEventListener('cancel', () => naLater(3));
 setTimeout(maybeAskNotify, 15000);
 
-// Firmenlogo auf dem Anmeldebildschirm nur zeigen, wenn es ganz hineinpasst
-(function fitLoginLogo() {
-  const logo = document.querySelector('.login-logo');
-  if (!logo) return;
-  const fit = () => {
-    logo.classList.remove('no-room');
-    if (logo.scrollHeight > logo.clientHeight + 1 || logo.clientHeight < 140) logo.classList.add('no-room');
-  };
-  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(logo);
-  window.addEventListener('resize', fit);
-  fit();
-})();

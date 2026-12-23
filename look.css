@@ -182,3 +182,6 @@ dialog { border-radius: 26px; background: var(--card); box-shadow: 0 30px 80px r
   #view-music .row.gap{flex-wrap:wrap}#view-music .geo-opts,#view-music .geo-opt{min-width:0;max-width:100%}#view-music .small-seg{max-width:100%;flex-wrap:wrap}
 }
 .row.x-inline{flex-wrap:wrap}
+.card.fq-vocab { display: flex; flex-direction: row; align-items: center; gap: 13px; text-align: left; }
+.card.fq-vocab .grow { display: flex; flex-direction: column; min-width: 0; }
+.card.fq-vocab .chat-go { color: var(--muted); font-size: 22px; }

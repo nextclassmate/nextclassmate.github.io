@@ -29,7 +29,7 @@ const SP_GAMES = [
   { id: 'snake', icon: '🐍', name: 'Schlange', sub: 'Sammle Äpfel, stoß nirgends an', c1: '#4ade80', c2: '#059669' },
   { id: 'four', icon: '🔴', name: 'Vier in einer Reihe', sub: 'Gegen Flix oder zu zweit, Steine einwerfen', c1: '#60a5fa', c2: '#1d4ed8' },
   { id: 'ttt', icon: '⭕', name: 'Drei gewinnt', sub: 'Gegen Flix oder zu zweit, drei in einer Reihe', c1: '#c084fc', c2: '#7c3aed' },
-  { id: 'memo', icon: '🃏', name: 'Memory', sub: 'Finde alle Paare', c1: '#f472b6', c2: '#db2777' },
+  { id: 'memo', icon: '🃏', name: 'Paare finden', sub: 'Deck alle Kartenpaare auf', c1: '#f472b6', c2: '#db2777' },
 ];
 // Kleine Töne (ohne Dateien), abschaltbar
 let spAudio = null;

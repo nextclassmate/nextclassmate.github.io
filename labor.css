@@ -81,3 +81,4 @@ textarea.wz-field { font-family: ui-monospace, Menlo, monospace; font-size: 14px
 .st-det { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px; align-items: start; } @media (max-width: 640px) { .st-det { grid-template-columns: 1fr; } .st-pic { max-width: 240px; margin: 0 auto; } }
 .st-pic svg { width: 100%; height: auto; display: block; } .st-det h3 { margin: 0; font-size: 24px; } .st-f { font-size: 17px; font-weight: 700; color: var(--accent); } .st-det p { margin: 8px 0; line-height: 1.5; }
 .st-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; } .st-tag { font-size: 12.5px; font-weight: 700; border-radius: 99px; padding: 4px 10px; background: var(--bg); } .st-tag.w { background: #fee2e2; color: #991b1b; } :root[data-theme="dark"] .st-tag.w { background: #4c1d1d; color: #fecaca; }
+.wz-wide { flex: 1 1 100%; } .wz-wide p { margin: 0 0 6px; }

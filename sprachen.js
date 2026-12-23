@@ -6,7 +6,7 @@
 const SX_CARD = 'card en-card f3-card d3-card sx-card';
 const sxIc = (n) => (typeof uiIcon === 'function' ? uiIcon(n) : null);
 // Symbol der Lektion als Zeichen für die Quiz-Liste
-const SX_EMO = { users: '👥', layers: '📚', table: '📋', clock: '⏰', history: '⏪', repeat: '🔁', link: '🔗', 'message-circle': '💬', puzzle: '🧩', scale: '⚖️', star: '⭐', 'map-pin': '📍', target: '🎯', crown: '👑', shield: '🛡️', landmark: '🏛️', house: '🏠', swords: '⚔️', droplets: '💧', scroll: '📜', ship: '⛵', flame: '🔥', quote: '❝', utensils: '🍽️', route: '🛤️', globe: '🌍', 'circle-help': '❓', ban: '🚫', heart: '❤️', type: '🔤', shuffle: '🔀', 'trending-up': '📈', palette: '🎨', pen: '✏️', book: '📖', 'arrow-right': '➡️', user: '🙋', wand: '✨', hourglass: '⏳', 'cloud-sun': '🌤️', key: '🔑' };
+const SX_EMO = { users: '👥', layers: '📚', table: '📋', clock: '⏰', history: '⏪', repeat: '🔁', link: '🔗', 'message-circle': '💬', puzzle: '🧩', scale: '⚖️', star: '⭐', 'map-pin': '📍', target: '🎯', crown: '👑', shield: '🛡️', landmark: '🏛️', house: '🏠', swords: '⚔️', droplets: '💧', scroll: '📜', ship: '⛵', flame: '🔥', quote: '❝', utensils: '🍽️', globe: '🌍', 'circle-help': '❓', ban: '🚫', heart: '❤️', type: '🔤', shuffle: '🔀', 'trending-up': '📈', palette: '🎨', pen: '✏️', book: '📖', 'arrow-right': '➡️', user: '🙋', sparkles: '✨', map: '🗺️', hand: '👉', footprints: '👣', shirt: '👕', 'graduation-cap': '🎓', eye: '👁️', search: '🔍', hourglass: '⏳', 'cloud-sun': '🌤️', key: '🔑' };
 const sxPick = (a) => a[Math.floor(Math.random() * a.length)];
 const sxUniq = (a) => [...new Set(a)];
 const sxSfx = (k) => { if (typeof sfx === 'function') sfx(k); };

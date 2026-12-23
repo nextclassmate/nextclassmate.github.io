@@ -1,0 +1,111 @@
+/* NextClassmate – gemeinsamer Look (ab 3.10)
+   Wird nach styles.css geladen. Farben, Karten, Knöpfe und Bausteine (ui-…) für alle Seiten.
+   Neue Seiten sollen diese Werte benutzen statt eigene Farben und Schatten zu erfinden. */
+
+/* ---------- Werte ---------- */
+:root {
+  --bg: #f2f2f7; --card: #ffffff; --text: #14121f; --muted: #6b6879; --line: #e4e3ec;
+  --fill: rgba(118, 118, 128, .12);            /* graue Fläche: Felder, Umschalter */
+  --fill-2: rgba(118, 118, 128, .07);
+  --glass: rgba(255, 255, 255, .86); --glass-border: rgba(255, 255, 255, .9);
+  --red: #ff3b30; --orange: #ff9500; --yellow: #ffcc00; --green: #34c759; --mint: #00b8ae; --teal: #30b0c7;
+  --cyan: #32ade6; --blue: #007aff; --indigo: #5856d6; --purple: #af52de; --pink: #ff2d55; --brown: #a2845e; --gray: #8e8e93;
+  --ok: #1f9d48; --danger: #d92d20; --warn: #b45309;
+  --r-sm: 12px; --r-md: 16px; --r-lg: 20px; --r-xl: 24px;
+  --sh-1: 0 1px 2px rgba(22, 18, 50, .05), 0 6px 18px rgba(22, 18, 50, .05);
+  --sh-2: 0 2px 4px rgba(22, 18, 50, .06), 0 14px 34px rgba(22, 18, 50, .11);
+  --shadow: var(--sh-1);
+}
+:root[data-theme="dark"] {
+  --bg: #0b0a12; --card: #1b1a25; --text: #f5f4fb; --muted: #a3a0b3; --line: #2f2d3c;
+  --fill: rgba(118, 118, 128, .26); --fill-2: rgba(118, 118, 128, .16);
+  --glass: rgba(27, 26, 37, .88); --glass-border: rgba(255, 255, 255, .07);
+  --red: #ff453a; --orange: #ff9f0a; --yellow: #ffd60a; --green: #30d158; --mint: #40c8c0; --teal: #40c8e0;
+  --cyan: #64d2ff; --blue: #0a84ff; --indigo: #7d7aff; --purple: #bf5af2; --pink: #ff375f; --brown: #b59469; --gray: #98989d;
+  --ok: #30d158; --danger: #ff6961; --warn: #ffb340;
+  --sh-1: 0 1px 0 rgba(255, 255, 255, .04) inset; --sh-2: 0 14px 34px rgba(0, 0, 0, .5);
+}
+
+/* Hauptfarbe fast flach statt bunter Verlauf, damit es ruhig wirkt */
+:root { --grad: linear-gradient(180deg, color-mix(in srgb, var(--accent) 90%, #fff), var(--accent)) !important; }
+:root[data-theme="dark"] { --grad: linear-gradient(180deg, color-mix(in srgb, var(--accent) 72%, #14121f), color-mix(in srgb, var(--accent) 62%, #14121f)) !important; }
+
+/* ---------- Grundgerüst ---------- */
+/* Nichts darf breiter als der Bildschirm sein, sonst lässt sich die ganze Seite zur Seite wegziehen */
+html { overflow-x: hidden; overflow-x: clip; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+body { overflow-x: hidden; overflow-x: clip; overscroll-behavior: none; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+main, .view { min-width: 0; }
+.today-grid > *, .hm-list > *, .hm-day, .plan-grid > * { min-width: 0; }
+.hm-list { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) { .hm-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.bg-mesh i { opacity: .13 !important; animation: none !important; }
+:root[data-theme="dark"] .bg-mesh i { opacity: .2 !important; }
+.topbar { background: color-mix(in srgb, var(--bg) 72%, transparent); }
+.topbar h1 { font-weight: 800; letter-spacing: -.03em; min-width: 0; }
+
+/* ---------- Karten ---------- */
+/* Grundkarte: siehe .card in styles.css, damit besondere Karten ihre eigene Farbe behalten */
+.card h2 { font-weight: 750; font-size: 20px; letter-spacing: -.02em; }
+h3.mini { font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; }
+
+/* ---------- Knöpfe: flach und sauber, ohne dicke Kante ---------- */
+.btn { border: 0; background: var(--fill); border-radius: 14px; min-height: 44px; padding: 10px 16px; font-weight: 600; color: var(--text); }
+.btn.primary, .icon-btn.primary, .login-btn.primary, .pack-btn:not(:disabled), .ans, .fc-btn { box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 6px 16px color-mix(in srgb, var(--accent) 26%, transparent); }
+.btn.primary { background: var(--grad); color: #fff; font-weight: 650; }
+.btn.danger { background: color-mix(in srgb, var(--red) 13%, transparent); color: var(--danger); }
+.btn.danger-text { background: none; }
+.btn.small-btn { min-height: 34px; padding: 6px 13px; font-size: 14px; border-radius: 99px; }
+.btn.primary:active:not(:disabled), .icon-btn.primary:active, .ans:active, .fc-btn:active, .pack-btn:active:not(:disabled) { transform: scale(.96); box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 26%, transparent); }
+@media (hover: hover) { .btn:hover:not(:disabled) { transform: none; filter: brightness(1.04); } }
+.btn .ui-i, .ui-btn-ic .ui-i { width: 1.15em; height: 1.15em; vertical-align: -.2em; }
+:is(button, a, input, select, textarea, summary):focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; }
+
+/* Umschalter wie bei iOS */
+.segmented { background: var(--fill); border: 0; border-radius: 12px; padding: 2px; gap: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.segmented button { border-radius: 10px; min-height: 36px; font-weight: 550; }
+.segmented button.active { background: var(--card); box-shadow: 0 1px 3px rgba(0, 0, 0, .14), 0 3px 8px rgba(0, 0, 0, .06); font-weight: 650; }
+:root[data-theme="dark"] .segmented button.active { background: #5b5a68; }
+
+/* Felder */
+:is(dialog, .card, .login-sheet) :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select, textarea) { border: 1px solid transparent; background-color: var(--fill); border-radius: 12px; }
+:is(dialog, .card, .login-sheet) :is(input, select, textarea):focus { border-color: var(--accent); outline: none; }
+input::placeholder, textarea::placeholder { color: color-mix(in srgb, var(--muted) 80%, transparent); }
+
+/* ---------- Symbole ---------- */
+.ui-i { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ui-tile { --c: var(--accent); width: 32px; height: 32px; flex: none; display: inline-grid; place-items: center; border-radius: 9px; color: #fff; font-size: 15px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 84%, #fff), var(--c)); box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 1px 3px color-mix(in srgb, var(--c) 45%, transparent); }
+.ui-tile.big { width: 48px; height: 48px; border-radius: 14px; font-size: 22px; }
+
+/* ---------- Bausteine ---------- */
+/* Gruppierte Liste: <div class="ui-group"><button class="ui-row">…</button></div> */
+.ui-label { margin: 22px 18px 7px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.ui-group { background: var(--card); border-radius: var(--r-lg); box-shadow: var(--sh-1); overflow: hidden; margin: 0 0 14px; }
+.ui-row { position: relative; width: 100%; min-height: 54px; display: flex; align-items: center; gap: 13px; padding: 10px 16px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; text-decoration: none; }
+.ui-group > * + .ui-row::before, .ui-group > * + * > .ui-row:first-child::before { content: ''; position: absolute; top: 0; left: 61px; right: 0; height: 1px; background: var(--line); }
+:is(button, a, summary).ui-row { cursor: pointer; }
+:is(button, a, summary).ui-row:active { background: var(--fill-2); transform: none; }
+.ui-row-t { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.ui-row-t b { font-weight: 550; } .ui-row-t small { font-size: 13px; color: var(--muted); margin-top: 1px; }
+.ui-val { color: var(--muted); font-size: 15px; max-width: 45%; text-align: right; }
+.ui-chev { color: color-mix(in srgb, var(--muted) 60%, transparent); display: inline-flex; font-size: 14px; transition: transform .25s; }
+/* Kleine Marke, Fortschritt, große Zahl */
+.ui-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 99px; background: color-mix(in srgb, var(--c, var(--accent)) 14%, transparent); color: color-mix(in srgb, var(--c, var(--accent)) 78%, var(--text)); font-size: 13px; font-weight: 650; white-space: nowrap; }
+.ui-bar { height: 8px; border-radius: 99px; background: var(--fill); overflow: hidden; }
+.ui-bar i { display: block; height: 100%; border-radius: inherit; background: var(--c, var(--accent)); transition: width .8s var(--ease-out); }
+.ui-num { font-size: 34px; font-weight: 800; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.ui-head { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; } .ui-head h2 { margin: 0; flex: 1; min-width: 0; }
+/* Auswahlkarte mit Bild oben: <button class="ui-pick" style="--c:…"><span class="ui-art">…</span><b>…</b><small>…</small></button> */
+.ui-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.ui-pick { --c: var(--accent); position: relative; display: flex; flex-direction: column; gap: 2px; padding: 0 0 13px; border: 0; border-radius: var(--r-lg); background: var(--card); color: var(--text); font: inherit; text-align: left; box-shadow: var(--sh-1); overflow: hidden; cursor: pointer; }
+.ui-pick > b { padding: 10px 14px 0; font-weight: 650; } .ui-pick > small { padding: 0 14px; font-size: 13px; color: var(--muted); }
+.ui-art { height: 96px; display: grid; place-items: center; font-size: 40px; color: #fff; background: radial-gradient(120% 90% at 20% 0%, color-mix(in srgb, var(--c) 62%, #fff), var(--c) 70%); }
+/* Antworten im Quiz: richtig und falsch sehen überall gleich aus */
+.ui-right { background: color-mix(in srgb, var(--green) 18%, var(--card)) !important; box-shadow: 0 0 0 2px var(--green) !important; animation: uiPop .35s var(--ease-spring); }
+.ui-wrong { background: color-mix(in srgb, var(--red) 14%, var(--card)) !important; box-shadow: 0 0 0 2px var(--red) !important; animation: uiShake .35s; }
+@keyframes uiPop { 40% { transform: scale(1.04); } }
+@keyframes uiShake { 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+
+dialog { border-radius: 26px; background: var(--card); box-shadow: 0 30px 80px rgba(10, 6, 40, .3); }
+.pill { font-weight: 650; }
+.lg-dot.ring { width: 10px; height: 10px; } /* sonst greift die Größe des Noten-Rings (.ring) */

@@ -29,7 +29,7 @@ const SP_GAMES = [
   { id: 'snake', icon: '🐍', name: 'Schlange', sub: 'Sammle Äpfel, stoß nirgends an', c1: '#4ade80', c2: '#059669' },
   { id: 'four', icon: '🔴', name: 'Vier in einer Reihe', sub: 'Gegen Flix oder zu zweit, Steine einwerfen', c1: '#60a5fa', c2: '#1d4ed8' },
   { id: 'ttt', icon: '⭕', name: 'Drei gewinnt', sub: 'Gegen Flix oder zu zweit, drei in einer Reihe', c1: '#c084fc', c2: '#7c3aed' },
-  { id: 'memo', icon: '🃏', name: 'Memory', sub: 'Finde alle Paare', c1: '#f472b6', c2: '#db2777' },
+  { id: 'memo', icon: '🃏', name: 'Paare finden', sub: 'Deck alle Kartenpaare auf', c1: '#f472b6', c2: '#db2777' },
 ];
 // Kleine Töne (ohne Dateien), abschaltbar
 let spAudio = null;
@@ -163,7 +163,7 @@ function renderSpiele() {
     const empty = spTrophies() < SP_COST ? el('div', { class: 'card sp-empty' }, el('b', {}, 'Noch keine 🏆?'), el('p', { class: 'muted small' }, 'Spiel eine Runde Mathe, Deutsch, Englisch, Geschichte, Bio, Religion oder Geografie. Mit 5 oder mehr richtigen Antworten bekommst du Trophäen.'),
       el('button', { class: 'btn primary', onclick: () => showView('mathe') }, 'Zu den Lernspielen')) : null;
     const snd = el('button', { class: 'btn sp-snd', onclick: () => { sp.sound = !sp.sound; spSave(); renderSpiele(); if (sp.sound) sfx('point'); } }, sp.sound ? '🔊 Töne an' : '🔇 Töne aus');
-    box.replaceChildren(head, ...(empty ? [empty] : []), el('div', { class: 'sp-opts' }, el('div', {}, el('p', { class: 'muted small sp-lvl-l' }, 'Wie gut soll Flix spielen?'), lvl), snd), el('div', { class: 'sp-grid' }, cards));
+    box.replaceChildren(head, ...(empty ? [empty] : []), el('div', { class: 'sp-opts' }, el('div', {}, el('p', { class: 'muted small sp-lvl-l' }, 'Wie gut soll Flix spielen?'), lvl), snd), el('div', { class: 'sp-grid' }, cards), ...[instaCard()].filter(Boolean));
     return;
   }
   const info = SP_GAMES.find((x) => x.id === g.id);

@@ -107,7 +107,7 @@ function renderCards() {
   const TABS = { karten: ['Karteikarten', 'Deine eigenen Karten, zum Beispiel für den nächsten Test.', ktOwn], vokabeln: ['Vokabeln', 'Fertige Wörter für deine Sprachen, nach Themen sortiert.', ktVocab], quiz: ['Quiz', 'Fertige Fragen zu deinen Schulfächern.', ktQuiz] };
   const tab = TABS[kt.tab] ? kt.tab : 'karten';
   main.replaceChildren(
-    el('div', { class: 'segmented k-tabs', role: 'tablist' }, Object.entries(TABS).map(([k, [n]]) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(k === tab), class: k === tab ? 'active' : '', onclick: () => { kt.tab = k; ktSave(); renderCards(); } }, n))),
+    el('div', { class: 'segmented kd-tabs', role: 'tablist' }, Object.entries(TABS).map(([k, [n]]) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(k === tab), class: k === tab ? 'active' : '', onclick: () => { kt.tab = k; ktSave(); renderCards(); } }, n))),
     el('p', { class: 'k-lead' }, TABS[tab][1]),
     ...TABS[tab][2]());
 }

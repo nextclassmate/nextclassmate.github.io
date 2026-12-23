@@ -1,0 +1,154 @@
+/* NextClassmate – Meine Schrift. Farben und Schatten kommen aus dem gemeinsamen Look. */
+#view-font { --ms-fill: var(--fill, rgba(118, 118, 128, .12)); --ms-sh: var(--sh-2, 0 10px 30px rgba(22, 18, 50, .14)); }
+#view-font svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; display: block; }
+/* Flix würde hier auf der Werkzeugleiste und dem Schreibfeld sitzen */
+body:has(#view-font:not([hidden])) .flix { display: none; }
+.ms-link { border: 0; background: none; padding: 8px 0; color: var(--accent); font-weight: 600; font-size: 15px; cursor: pointer; }
+
+/* Stand der eigenen Schrift */
+.ms-status { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+.ms-status-t { flex: 1; min-width: 0; font-size: 13px; line-height: 1.3; color: var(--muted); }
+.ms-status-t b { display: block; font-size: 15px; font-weight: 600; color: var(--text); }
+.ms-status .ms-link { flex: none; max-width: 40%; text-align: right; line-height: 1.2; }
+.ms-ring { flex: none; width: 30px; height: 30px; border-radius: 50%; background: conic-gradient(var(--accent) var(--p), var(--ms-fill) 0); -webkit-mask: radial-gradient(circle, transparent 10px, #000 10.5px); mask: radial-gradient(circle, transparent 10px, #000 10.5px); }
+
+/* Textfeld */
+.card.ms-edit { padding: 0; overflow: hidden; }
+.card.ms-edit textarea { display: block; width: 100%; min-height: 132px; max-height: 46vh; padding: 16px 16px 10px; border: 0; border-radius: 0; background: none; color: var(--text); font-size: 16px; line-height: 1.45; resize: none; outline: none; field-sizing: content; }
+.ms-format { display: flex; align-items: center; gap: 2px; padding: 6px 8px; border-top: 1px solid var(--line); }
+.ms-format button { flex: none; min-width: 36px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 10px; background: none; color: var(--text); cursor: pointer; }
+.ms-format button:active { background: var(--ms-fill); }
+.ms-format .ms-paste { padding: 0 12px; margin-right: 4px; background: var(--ms-fill); font-weight: 600; font-size: 15px; }
+.ms-format .ms-clear { color: var(--muted); }
+.ms-format button[hidden] { display: none; }
+
+/* Blätter */
+.ms-main { min-width: 0; }
+.ms-bar { display: flex; align-items: center; gap: 8px; margin: 18px 0 12px; }
+#font-pages { white-space: nowrap; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ms-icon { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border: 0; border-radius: 14px; background: var(--ms-fill); color: var(--text); cursor: pointer; }
+.ms-icon:active { transform: scale(.95); }
+.ms-icon:disabled { opacity: .4; }
+.btn.ms-pdf { display: inline-flex; align-items: center; gap: 6px; padding-left: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.paper-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-bottom: 18px; }
+.paper { display: block; max-width: 100%; background: #fff; border-radius: 3px; box-shadow: 0 0 0 .5px rgba(20, 20, 40, .12), 0 1px 2px rgba(20, 20, 40, .08), 0 12px 28px rgba(20, 20, 40, .12); }
+
+.paper { cursor: zoom-in; }
+dialog.ms-zoom { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: rgba(24, 24, 32, .82); overflow: hidden; }
+.ms-zoom-in { width: 100%; height: 100%; overflow: auto; overscroll-behavior: contain; padding: calc(16px + env(safe-area-inset-top)) 16px 24px; }
+.ms-zoom canvas { display: block; margin: 0 auto; background: #fff; border-radius: 3px; }
+.ms-zoom .ms-icon { position: absolute; right: 14px; bottom: calc(18px + env(safe-area-inset-bottom)); border-radius: 50%; background: rgba(30, 30, 38, .86); color: #fff; }
+
+/* Werkzeugleiste: bleibt unten stehen, so sieht man jede Änderung sofort auf dem Blatt */
+.ms-dock { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 6; background: color-mix(in srgb, var(--card) 94%, transparent); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); border-radius: 22px; box-shadow: 0 0 0 .5px var(--line), var(--ms-sh); overflow: hidden; }
+.ms-panel { padding: 14px 14px 10px; border-bottom: 1px solid var(--line); max-height: 44vh; overflow-y: auto; overscroll-behavior: contain; }
+.ms-panel[hidden] { display: none; }
+.ms-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 4px; }
+.ms-tools button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 2px 6px; border: 0; border-radius: 18px; background: none; color: var(--muted); font-size: 11px; font-weight: 550; cursor: pointer; }
+.ms-tools button span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ms-tools button.active { color: var(--accent); }
+
+/* Verschönern */
+.ms-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ms-tile { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 4px 9px; border: 0; border-radius: 14px; background: var(--ms-fill); color: var(--text); cursor: pointer; line-height: 1.25; }
+.ms-tile canvas { width: 92px; max-width: 100%; height: 46px; object-fit: contain; margin-bottom: 4px; background: #fff; border-radius: 9px; }
+.ms-tile b { font-size: 13px; font-weight: 600; }
+.ms-tile small { font-size: 11px; color: var(--muted); text-align: center; }
+.ms-tile.active { background: color-mix(in srgb, var(--accent) 10%, var(--card)); box-shadow: inset 0 0 0 2px var(--accent); }
+
+/* Stifte */
+.ms-pens { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); height: 84px; margin: -4px 0 0; overflow: hidden; }
+.ms-pen { position: relative; min-width: 0; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
+#view-font .ms-pen svg { width: 40px; height: 70px; margin: 0 auto; stroke: none; transform: translateY(22px); transition: transform .28s cubic-bezier(.3, 1.4, .5, 1); }
+#view-font .ms-pen.active svg { transform: translateY(4px); }
+.ms-pen .ink { fill: var(--ink); }
+.ms-pen > span:last-child { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 0 1px; font-size: 11px; font-weight: 550; text-align: center; white-space: nowrap; background: linear-gradient(transparent, var(--card) 45%); }
+.ms-pen.active > span:last-child { color: var(--text); font-weight: 650; }
+.ms-weights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; margin: 12px 0; padding: 2px; border-radius: 12px; background: var(--ms-fill); }
+.ms-weights button { height: 34px; display: grid; place-items: center; border: 0; border-radius: 10px; background: none; cursor: pointer; }
+.ms-weights button.active { background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .16); }
+.ms-weights i { display: block; width: 34px; border-radius: 9px; }
+:root[data-theme="dark"] .ms-weights { background: #d7d7de; }
+.pen-colors { display: flex; justify-content: space-between; gap: 4px; padding: 3px 1px 5px; }
+.pen-colors > * { flex: 0 1 30px; aspect-ratio: 1; min-width: 0; padding: 0; border: 0; border-radius: 50%; background: var(--ink); cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
+.pen-colors > .active { box-shadow: 0 0 0 2.5px var(--card), 0 0 0 4.5px var(--ink); }
+.ms-own { position: relative; background: conic-gradient(#e5484d, #f5a524, #46a758, #0090ff, #8e4ec6, #e5484d); }
+.ms-own.active { box-shadow: 0 0 0 2.5px var(--card), 0 0 0 4.5px var(--ink); }
+.ms-own input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+
+/* Papier */
+.ms-papers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.ms-paper { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 0; border: 0; border-radius: 12px; background: none; color: var(--muted); font-size: 11px; font-weight: 550; cursor: pointer; }
+#view-font .ms-paper svg { width: 44px; height: 60px; max-width: 100%; stroke-width: 1; filter: drop-shadow(0 1px 2px rgba(20, 20, 40, .16)); }
+.ms-paper.active { color: var(--text); background: var(--ms-fill); font-weight: 650; }
+
+/* Zeilen mit Regler */
+.ms-row { display: flex; align-items: center; gap: 14px; min-height: 42px; }
+.ms-panel > .ms-tiles + .ms-row { margin-top: 8px; }
+.ms-row > span { flex: 0 0 104px; display: flex; flex-direction: column; font-size: 14px; font-weight: 550; line-height: 1.25; }
+.ms-row output, .ms-row small { font-size: 12px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ms-row input[type=range] { flex: 1; min-width: 0; height: 28px; margin: 0; padding: 0; -webkit-appearance: none; appearance: none; background: none; cursor: pointer; }
+.ms-row input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 9px; background: linear-gradient(90deg, var(--accent) var(--p, 50%), var(--ms-fill) 0); }
+.ms-row input[type=range]::-moz-range-track { height: 4px; border-radius: 9px; background: linear-gradient(90deg, var(--accent) var(--p, 50%), var(--ms-fill) 0); }
+.ms-row input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -11px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .06), 0 3px 8px rgba(0, 0, 0, .2); }
+.ms-row input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .06), 0 3px 8px rgba(0, 0, 0, .2); }
+.ms-step { justify-content: space-between; }
+.ms-stepper { display: flex; align-items: center; border-radius: 11px; background: var(--ms-fill); }
+.ms-stepper button { width: 42px; height: 36px; border: 0; background: none; font-size: 20px; line-height: 1; cursor: pointer; }
+.ms-stepper button:active { opacity: .4; }
+.ms-stepper output { min-width: 76px; text-align: center; font-size: 14px; font-weight: 600; color: var(--text); }
+
+/* Aufnehmen */
+.capture { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 84px; }
+.cap-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 2px; border-radius: 12px; background: var(--ms-fill); }
+.cap-groups button { min-width: 0; display: flex; flex-direction: column; align-items: center; padding: 5px 0; border: 0; border-radius: 10px; background: none; color: var(--text); line-height: 1.2; cursor: pointer; }
+.cap-groups b { font-size: 15px; font-weight: 600; }
+.cap-groups small { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cap-groups button.active { background: var(--card); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); }
+.capture-head { display: flex; align-items: center; gap: 10px; }
+#cap-char { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+.cap-variants { display: flex; gap: 6px; }
+.cap-v { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: var(--ms-fill); color: var(--muted); font-size: 14px; font-weight: 600; cursor: pointer; }
+.cap-v.done { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+.cap-v.active { background: var(--accent); color: #fff; }
+:root[data-theme="dark"] .cap-v.active { color: #14121f; }
+.cap-v.add { background: none; box-shadow: inset 0 0 0 1.5px var(--line); }
+.cap-canvas { width: min(100%, 440px); aspect-ratio: 1; align-self: center; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line), 0 0 0 1px var(--line); background: #fff; cursor: crosshair; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.cap-hint { margin: 0; min-height: 20px; text-align: center; font-size: 14px; color: var(--muted); }
+.cap-hint.ok { color: var(--ok); } .cap-hint.warn { color: var(--warn); }
+.cap-buttons { display: flex; gap: 8px; }
+.cap-buttons .btn { flex: 1; position: relative; overflow: hidden; }
+#cap-next.count::after { content: ''; position: absolute; inset: 0; background: rgba(255, 255, 255, .28); transform-origin: 0 50%; animation: capCount 1.1s linear both; }
+@keyframes capCount { from { transform: scaleX(0); } }
+.cap-sample-box { display: flex; flex-direction: column; gap: 6px; }
+.cap-sample-box small { font-size: 12px; color: var(--muted); }
+.cap-sample-box canvas { width: 100%; height: 64px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.card.ms-list { padding: 2px 16px; }
+.ms-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; cursor: pointer; }
+.ms-switch + .ms-switch { border-top: 1px solid var(--line); }
+.ms-switch span { font-weight: 550; line-height: 1.25; }
+.ms-switch small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+.ms-switch input { -webkit-appearance: none; appearance: none; flex: none; width: 51px; height: 31px; margin: 0; border-radius: 99px; background: radial-gradient(circle at 15.5px 50%, #fff 13px, transparent 13.7px), rgba(118, 118, 128, .28); cursor: pointer; transition: background-color .2s; }
+.ms-switch input:checked { background: radial-gradient(circle at 35.5px 50%, #fff 13px, transparent 13.7px), var(--green, #34c759); }
+#glyph-grid h3 { margin: 18px 0 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+#glyph-grid h3:first-child { margin-top: 0; }
+.glyph-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
+.glyph-cell { position: relative; aspect-ratio: 1; display: grid; place-items: center; padding: 0; border: 0; border-radius: 11px; background: var(--ms-fill); color: var(--muted); font-size: 16px; overflow: hidden; cursor: pointer; }
+.glyph-cell.has { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.glyph-cell.active { box-shadow: inset 0 0 0 2px var(--accent); }
+.glyph-cell canvas { width: 100%; height: 100%; }
+.v-dots { position: absolute; left: 0; right: 0; bottom: 4px; display: flex; justify-content: center; gap: 3px; }
+.v-dots i { width: 3.5px; height: 3.5px; border-radius: 50%; background: var(--ok, #1f9d48); }
+
+/* Tablet und Computer: Text und Werkzeuge links, Blatt rechts */
+@media (min-width: 900px) {
+  .ms-cols { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 24px; align-items: start; }
+  .ms-main { grid-column: 2; grid-row: 1 / 3; }
+  .ms-bar { margin-top: 14px; }
+  .ms-dock { grid-column: 1; grid-row: 2; position: sticky; top: 84px; bottom: auto; display: flex; flex-direction: column; }
+  .ms-tools { order: -1; border-bottom: 1px solid var(--line); }
+  .ms-panel { border-bottom: 0; max-height: none; }
+  .capture { max-width: 560px; margin-left: auto; margin-right: auto; }
+  .card.ms-list, #glyph-grid { max-width: 560px; margin-left: auto; margin-right: auto; }
+}
+@media (prefers-reduced-motion: reduce) { #view-font .ms-pen svg { transition: none; } }

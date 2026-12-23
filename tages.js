@@ -17,8 +17,8 @@ const TC_MATCH = { mathe: /math/i, deutsch: /deutsch/i, englisch: /engl/i, franz
 // Geografie hat eigene Kartenspiele und keine normalen Quizze, deshalb hier ein paar Fragen für die Challenge
 const TC_GEO = { title: 'Geografie', icon: '🌍', color: 'var(--cyan)', modes: [{ name: 'Europa', make: () => {
   const cs = GEO_EU.countries.filter((c) => c.cap && c.de), c = fq.pick(cs), rest = fq.mix(cs.filter((x) => x.cap !== c.cap));
-  return Math.random() < 0.5 ? { text: `Wie heißt die Hauptstadt von ${c.de}?`, ans: c.cap, opts: fq.mix([c.cap, ...rest.slice(0, 3).map((x) => x.cap)]), info: `${c.cap} ist die Hauptstadt von ${c.de}.` }
-    : { text: `Zu welchem Land gehört die Hauptstadt ${c.cap}?`, ans: c.de, opts: fq.mix([c.de, ...rest.slice(0, 3).map((x) => x.de)]), info: `${c.cap} ist die Hauptstadt von ${c.de}.` };
+  return Math.random() < 0.5 ? { text: `Welche Hauptstadt gehört zu diesem Land: ${c.de}?`, ans: c.cap, opts: fq.mix([c.cap, ...rest.slice(0, 3).map((x) => x.cap)]), info: `${c.de}: ${c.cap}.` }
+    : { text: `Zu welchem Land gehört diese Hauptstadt: ${c.cap}?`, ans: c.de, opts: fq.mix([c.de, ...rest.slice(0, 3).map((x) => x.de)]), info: `${c.de}: ${c.cap}.` };
 } }] };
 const tcAll = () => { const l = Object.entries(FQ_SUBJECTS).filter(([id, S]) => id !== 'tages' && S.modes?.length); if (!FQ_SUBJECTS.geo && typeof GEO_EU !== 'undefined') l.push(['geo', TC_GEO]); return l.sort((a, b) => a[1].title.localeCompare(b[1].title, 'de')); };
 // Gewählte Fächer liegen in den Einstellungen und wandern mit dem Konto mit

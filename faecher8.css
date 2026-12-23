@@ -132,3 +132,11 @@ input.k8-range { appearance: none; -webkit-appearance: none; height: 30px; min-h
 .m8-lanes { display: block; width: 100%; height: 270px; border-radius: 18px; background: #171a26; }
 #music-main > .mus-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } #music-main > .mus-tabs::-webkit-scrollbar { display: none; } #music-main > .mus-tabs button { flex: 1 0 auto; overflow: visible; font-size: 14px; padding-left: 13px; padding-right: 13px; }
 #music-main .mi3-switch button { width: 58px; height: 46px; padding: 2px; } .m8-busy .mi3-title, .m8-busy .mi3-switch { display: none; } .m8-busy .mi3-head { padding-top: 12px; padding-bottom: 12px; }
+/* Sehr schmale Handys */
+@media (max-width: 350px) {
+  .mi3-title .m8-art { width: 58px; } .mi3-fam { font-size: 11px; }
+  .mi3-tile { padding-left: 2px; padding-right: 2px; min-width: 0; } .mi3-tile small { font-size: 9px; }
+  .mi3-tromp-body { gap: 6px; padding: 10px; } .mi3-bell { font-size: 26px; } .mi3-valves { gap: 4px; }
+  .mi3-floete-side { min-width: 0; } .mi3-blow { font-size: 12px; padding: 8px 4px; overflow-wrap: anywhere; } .mi3-blow.brass { font-size: 15px; }
+  .mi3-floete-row:has(.mi3-fl-thumb) .mi3-floete { margin-left: 46px; } .mi3-fl-thumb { left: -46px; }
+}

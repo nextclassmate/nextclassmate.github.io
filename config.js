@@ -7,4 +7,6 @@
 window.KLASSLY_CONFIG = {
   supabaseUrl: 'https://nidludwxirhuhipxrvei.supabase.co',
   supabaseAnonKey: 'sb_publishable_NggnfIckOqUX0oKhQuEQEQ_BFQAqhVA',
+  // Instagram-Name ohne @. Leer = kein Hinweis in der App
+  instagram: 'nextclassmate',
 };

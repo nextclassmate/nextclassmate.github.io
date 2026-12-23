@@ -93,8 +93,8 @@ function ncOnboarding() {
   const stop = () => { clearInterval(auto); auto = null; };
   track.addEventListener('pointerdown', stop, { once: true }); track.addEventListener('touchstart', stop, { once: true, passive: true });
   if (ncCalm()) stop();
-  const tryBtn = el('button', { class: 'login-btn primary nc-try', type: 'button', onclick: () => { ncTrack('login', 'try_first'); document.getElementById('login-local')?.click(); } }, '🚀 Ohne Anmeldung ausprobieren');
-  sheet.insertBefore(el('div', { id: 'nc-onb', class: 'nc-onb' }, track, dots, tryBtn, el('p', { class: 'nc-or' }, 'oder mit Konto, damit alles auf jedem Gerät da ist:')), form);
+  const tryBtn = el('button', { class: 'login-btn primary nc-try', type: 'button', onclick: () => { ncTrack('login', 'try_first'); document.getElementById('login-local')?.click(); } }, 'Ohne Anmeldung ausprobieren');
+  sheet.insertBefore(el('div', { id: 'nc-onb', class: 'nc-onb' }, track, dots, tryBtn, el('p', { class: 'nc-or' }, 'Oder mit Konto, dann ist alles auf jedem Gerät da:')), form);
   ncTrack('onboard', 'slide_1');
 }
 // Vorschaubild groß ansehen, mit Wischen zum nächsten
@@ -189,11 +189,11 @@ function ncOpenFeedback(mood = 'idea') {
   const legal = document.getElementById('legal-card');
   if (legal) {
     const young = typeof isUnder16 === 'function' && isUnder16();
-    const cb = el('input', { type: 'checkbox', checked: ncStatsOn(), disabled: young, onchange: (e) => { if (e.target.checked) localStorage.setItem('schulplaner.noStats', '0'); else { localStorage.setItem('schulplaner.noStats', '1'); localStorage.removeItem('schulplaner.device'); } toast?.(e.target.checked ? 'Danke, das hilft uns, die App besser zu machen 💜' : 'Okay, die Nutzungsstatistik ist aus.'); } });
-    legal.after(el('div', { class: 'card' }, el('h2', {}, '📊 App verbessern'),
-      el('label', { class: 'nc-check' }, cb, young ? ' Unter 16 wird keine Nutzungsstatistik gesendet.' : ' Nutzungsstatistik teilen: welche Bereiche und Schritte genutzt werden, mit einer zufälligen Geräte-Nummer. Ohne Namen, ohne Inhalte. Freiwillig, jederzeit abschaltbar.'),
-      el('p', { class: 'muted small' }, 'Absturzberichte (Fehlermeldung, Datei, App-Version) werden ab 16 ohne Geräte-Nummer gesendet, damit wir Fehler beheben können. ', el('a', { href: 'rechtliches.html#datenschutz', target: '_blank', rel: 'noopener' }, 'Mehr dazu')),
-      el('button', { class: 'btn', onclick: () => ncOpenFeedback('bug') }, '🐞 Fehler melden')));
+    const cb = el('input', { type: 'checkbox', class: 'switch', checked: ncStatsOn(), disabled: young, onchange: (e) => { if (e.target.checked) localStorage.setItem('schulplaner.noStats', '0'); else { localStorage.setItem('schulplaner.noStats', '1'); localStorage.removeItem('schulplaner.device'); } toast?.(e.target.checked ? 'Danke, das hilft uns, die App besser zu machen 💜' : 'Okay, die Nutzungsstatistik ist aus.'); } });
+    legal.after(el('p', { class: 'ui-label' }, 'App verbessern'), el('div', { class: 'ui-group' },
+      el('label', { class: 'ui-row' }, uiTile('chart-column', 'var(--blue)'), el('span', { class: 'ui-row-t' }, el('b', {}, 'Nutzungsstatistik teilen'),
+        el('small', {}, young ? 'Unter 16 wird keine Nutzungsstatistik gesendet.' : 'Welche Bereiche und Schritte genutzt werden, mit einer zufälligen Geräte-Nummer. Ohne Namen, ohne Inhalte. Freiwillig, jederzeit abschaltbar.')), cb),
+      el('p', { class: 'set-note' }, 'Absturzberichte (Fehlermeldung, Datei, App-Version) werden ab 16 ohne Geräte-Nummer gesendet, damit wir Fehler beheben können. ', el('a', { href: 'rechtliches.html#datenschutz', target: '_blank', rel: 'noopener' }, 'Mehr dazu'))));
   }
 })();
 

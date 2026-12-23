@@ -64,17 +64,17 @@ function playInstr(ins, m, dur) {
   }
 }
 // Schlagzeug: Töne aus Rauschen und kurzen Tonhöhen-Rutschen
-function playDrum(k) {
+function playDrum(k, when = 0) {
   try {
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume();
-    const t = actx.currentTime, g = actx.createGain(); g.connect(actx.destination);
-    const noise = (len, type, freq, gain) => { const b = actx.createBuffer(1, actx.sampleRate * len, actx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const n = actx.createBufferSource(), fl = actx.createBiquadFilter(), ng = actx.createGain(); n.buffer = b; fl.type = type; fl.frequency.value = freq; ng.gain.setValueAtTime(gain, t); ng.gain.exponentialRampToValueAtTime(0.0001, t + len); n.connect(fl); fl.connect(ng); ng.connect(g); n.start(t); };
+    mi3Ctx();
+    const t = Math.max(actx.currentTime, when), g = actx.createGain(); g.connect(actx.destination);
+    const noise = (len, type, freq, gain, d = 0) => { const b = mi3Noise(actx); const n = actx.createBufferSource(), fl = actx.createBiquadFilter(), ng = actx.createGain(); n.buffer = b; fl.type = type; fl.frequency.value = freq; ng.gain.setValueAtTime(gain, t + d); ng.gain.exponentialRampToValueAtTime(0.0001, t + d + len); n.connect(fl); fl.connect(ng); ng.connect(g); n.start(t + d, Math.random() * 0.5); n.stop(t + d + len + 0.02); };
     const tone = (f0, f1, len, gain, type = 'sine') => { const o = actx.createOscillator(), og = actx.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len); og.gain.setValueAtTime(gain, t); og.gain.exponentialRampToValueAtTime(0.0001, t + len); o.connect(og); og.connect(g); o.start(t); o.stop(t + len + 0.05); };
     if (k === 'kick') tone(150, 40, 0.45, 0.9);
     if (k === 'snare') { noise(0.2, 'highpass', 1500, 0.5); tone(220, 160, 0.12, 0.35, 'triangle'); }
     if (k === 'hihat') noise(0.06, 'highpass', 7000, 0.35);
     if (k === 'open') noise(0.35, 'highpass', 6500, 0.3);
-    if (k === 'clap') { [0, 0.012, 0.024].forEach((d) => setTimeout(() => noise(0.08, 'bandpass', 1200, 0.5), d * 1000)); }
+    if (k === 'clap') [0, 0.012, 0.024].forEach((d) => noise(0.08, 'bandpass', 1200, 0.5, d));
     if (k === 'tom') tone(220, 110, 0.3, 0.6);
     if (k === 'crash') noise(1.2, 'highpass', 4000, 0.3);
     if (k === 'cow') { tone(800, 790, 0.25, 0.2, 'square'); tone(540, 535, 0.25, 0.2, 'square'); }
@@ -102,8 +102,7 @@ function musDrumCard() {
 }
 function playMidi(m, dur = 1.2) {
   try {
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-    if (actx.state === 'suspended') actx.resume();
+    mi3Ctx();
     const ins = musInstr(); if (ins !== 'klavier') return playInstr(ins, m, dur);
     const f = 440 * 2 ** ((m - 69) / 12), t = actx.currentTime;
     const out = actx.createGain(); out.gain.value = 0.0001;
@@ -630,7 +629,7 @@ function metTick() {
   }
 }
 function metToggle(btn) {
-  actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+  mi3Ctx();
   if (actx.state === 'suspended') actx.resume();
   met.on = !met.on;
   clearInterval(met.timer);

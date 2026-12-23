@@ -425,6 +425,7 @@ function enWordCard() {
 
 /* --- Bereiche in der Englisch-Seite --- */
 const EN_TABS = [['quiz', '📚 Quiz'], ['speak', '🗣️ Sprechen'], ['hear', '👂 Hören'], ['dialog', '💬 Dialoge'], ['word', '🔤 Wörter']];
+const EN_MAKE = { speak: enSpeakCard, hear: enHearCard, dialog: enDialogCard, word: enWordCard }; // weitere Bereiche: englisch3.js
 let enTab = localStorage.getItem('schulplaner.entab') || 'quiz', enForce = false;
 (() => {
   if (typeof renderFach !== 'function') return;
@@ -437,7 +438,7 @@ let enTab = localStorage.getItem('schulplaner.entab') || 'quiz', enForce = false
     if (subj !== 'englisch' || fqs.mode.englisch) return res;
     const box = $('#englisch-main'); if (!box) return res;
     const intro = box.querySelector('.geo-intro');
-    const tabs = el('div', { class: 'segmented mus-tabs en-tabs', role: 'tablist' }, EN_TABS.map(([k, n]) => el('button', { role: 'tab', class: enTab === k ? 'active' : '', 'aria-selected': enTab === k ? 'true' : 'false', onclick: () => {
+    const tabs = el('div', { class: 'segmented mus-tabs en-tabs', role: 'tablist', style: `grid-template-columns: repeat(${EN_TABS.length > 5 ? Math.ceil(EN_TABS.length / 2) : EN_TABS.length}, minmax(0, 1fr))` }, EN_TABS.map(([k, n]) => el('button', { role: 'tab', class: enTab === k ? 'active' : '', 'aria-selected': enTab === k ? 'true' : 'false', onclick: () => {
       if (enTab === k) return;
       enTab = k; localStorage.setItem('schulplaner.entab', k); speechSynthesis?.cancel?.(); end.on = false;
       enForce = true; renderFach('englisch');
@@ -445,7 +446,7 @@ let enTab = localStorage.getItem('schulplaner.entab') || 'quiz', enForce = false
     if (intro) intro.after(tabs); else box.prepend(tabs);
     if (enTab !== 'quiz') {
       [...box.children].forEach((c) => { if (c !== intro && c !== tabs) c.hidden = true; });
-      const make = { speak: enSpeakCard, hear: enHearCard, dialog: enDialogCard, word: enWordCard }[enTab];
+      const make = EN_MAKE[enTab];
       if (make) box.append(make());
     }
     return res;

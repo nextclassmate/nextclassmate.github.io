@@ -27,7 +27,16 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=3.00">
+  <link rel="stylesheet" href="styles.css?v=3.10">
+  <link rel="stylesheet" href="schrift.css?v=3.10">
+  <link rel="stylesheet" href="look.css?v=3.10">
+  <link rel="stylesheet" href="sprachen.css?v=3.10">
+  <link rel="stylesheet" href="plan.css?v=3.10">
+  <link rel="stylesheet" href="faecher8.css?v=3.10">
+  <link rel="stylesheet" href="labor.css?v=3.10">
+  <link rel="stylesheet" href="lernen.css?v=3.10">
+  <link rel="stylesheet" href="spiele.css?v=3.10">
+  <link rel="stylesheet" href="heute.css?v=3.10">
   <script>
     /* Farbe sofort setzen, damit beim Laden nichts hell aufblitzt */
     try { var s = (JSON.parse(localStorage.getItem('schulplaner.v1')) || {}).settings || {}, t = s.theme || 'auto';
@@ -36,10 +45,11 @@
   </script>
 </head>
 <body>
-  <div id="nc-boot" class="nc-boot" aria-label="NextClassmate lädt" role="status"><div class="nc-boot-orbit" aria-hidden="true"><i>📚</i><i>✏️</i><i>🏆</i><i>🧪</i><i>🎒</i><i>⭐</i></div><div class="nc-boot-logo"><img src="icons/icon-192.png" alt="" width="96" height="96"><span class="nc-boot-shadow"></span></div><b class="nc-boot-name" aria-hidden="true"><span>N</span><span>e</span><span>x</span><span>t</span><span>C</span><span>l</span><span>a</span><span>s</span><span>s</span><span>m</span><span>a</span><span>t</span><span>e</span></b><div class="nc-boot-bar" aria-hidden="true"><i></i></div><p id="nc-boot-tip">Flix packt deine Schultasche …</p></div>
-  <script>window.ncBootT0 = Date.now(); (function () { var t = ['Flix packt deine Schultasche …', 'Spitzt die Stifte …', 'Sortiert den Stundenplan …', 'Poliert die Trophäen …', 'Wärmt die Spiele-Ecke auf …'], i = 0, e = document.getElementById('nc-boot-tip'); window.ncBootTips = setInterval(function () { i = (i + 1) % t.length; if (e) e.textContent = t[i]; }, 700); })();</script>
+  <div id="nc-boot" class="nc-boot" aria-label="NextClassmate lädt" role="status"><div class="nc-boot-logo"><img src="icons/icon-192.png" alt="" width="96" height="96"><span class="nc-boot-shadow"></span></div><b class="nc-boot-name" aria-hidden="true"><span>N</span><span>e</span><span>x</span><span>t</span><span>C</span><span>l</span><span>a</span><span>s</span><span>s</span><span>m</span><span>a</span><span>t</span><span>e</span></b><div class="nc-boot-bar" aria-hidden="true"><i></i></div><p id="nc-boot-tip">Flix packt deine Schultasche …</p></div>
+  <script>window.ncBootT0 = Date.now(); (function () { var t = ['Dein Schultag wird geladen'], i = 0, e = document.getElementById('nc-boot-tip'); window.ncBootTips = setInterval(function () { i = (i + 1) % t.length; if (e) e.textContent = t[i]; }, 700); })();</script>
   <!-- Altersabfrage beim ersten Öffnen -->
   <div id="age-gate" class="age-gate" hidden>
+    <div class="login-img" aria-hidden="true"></div>
     <div class="age-card">
       <img src="icons/icon-192.png" alt="" width="64" height="64">
       <h1>Willkommen bei NextClassmate</h1>
@@ -74,8 +84,8 @@
       <!-- Anmelden / Konto erstellen -->
       <form id="login-account" class="login-email" novalidate>
         <div class="segmented login-seg" role="tablist">
-          <button type="button" data-mode="signup" role="tab">✨ Neu hier</button>
-          <button type="button" data-mode="login" class="active" role="tab">🔑 Anmelden</button>
+          <button type="button" data-mode="signup" role="tab">Neu hier</button>
+          <button type="button" data-mode="login" class="active" role="tab">Anmelden</button>
         </div>
         <div class="login-mode-head" id="login-mode-head">
           <h2 id="login-mode-title">Konto erstellen</h2>
@@ -108,17 +118,17 @@
       </form>
       <!-- Nach dem Erstellen: Code einmal zeigen -->
       <div id="login-recovery" class="login-email" hidden>
-        <h2 class="profile-q">🔑 Dein Notfall-Code</h2>
+        <h2 class="profile-q">Dein Notfall-Code</h2>
         <p class="rec-why">Falls du mal dein <b>Passwort vergisst</b>, kannst du mit diesem Code ein neues festlegen. Ohne ihn geht das nicht. Heb ihn also gut auf.</p>
         <div class="recovery-code mono" id="recovery-code"></div>
         <p class="muted small rec-step">So sicherst du ihn (eins reicht):</p>
         <div class="rec-actions">
-          <button class="rec-btn" type="button" id="recovery-image">🖼<span>Als Bild speichern</span></button>
-          <button class="rec-btn" type="button" id="recovery-copy">📋<span>Kopieren</span></button>
-          <button class="rec-btn" type="button" id="recovery-share">📤<span>Teilen</span></button>
+          <button class="rec-btn" type="button" id="recovery-image"><i data-ic="image"></i><span>Als Bild speichern</span></button>
+          <button class="rec-btn" type="button" id="recovery-copy"><i data-ic="copy"></i><span>Kopieren</span></button>
+          <button class="rec-btn" type="button" id="recovery-share"><i data-ic="share"></i><span>Teilen</span></button>
         </div>
         <label class="rec-check"><input type="checkbox" id="recovery-ok"> Ich habe den Code gespeichert oder aufgeschrieben</label>
-        <button class="login-btn primary" type="button" id="recovery-done" disabled><span>Weiter zur App →</span></button>
+        <button class="login-btn primary" type="button" id="recovery-done" disabled><span>Weiter zur App</span></button>
         <p class="muted small rec-later">Keine Sorge: In den Einstellungen unter „Konto“ kannst du jederzeit einen neuen Code erstellen.</p>
       </div>
       <form id="login-profile" class="login-email" hidden>
@@ -175,103 +185,81 @@
     <h1 id="view-title">Heute</h1>
     <div class="row gap">
       <button id="coin-btn" class="coin-btn" aria-label="Belohnungen"><span class="coin">🪙</span><b id="coin-count">0</b><span id="streak-mini" class="streak-mini"></span></button>
-      <button id="add-btn" class="icon-btn primary" aria-label="Neu" hidden>＋</button>
-      <button id="settings-btn" class="icon-btn" aria-label="Einstellungen" title="Einstellungen">⚙︎</button>
+      <button id="add-btn" class="icon-btn primary" aria-label="Neu" hidden><i data-ic="plus"></i></button>
+      <button id="settings-btn" class="icon-btn" aria-label="Einstellungen" title="Einstellungen"><i data-ic="settings"></i></button>
     </div>
   </header>
 
   <main id="app">
+    <p class="holiday-bar" id="holiday-bar" hidden></p>
     <!-- Heute -->
     <section id="view-today" class="view" data-title="Heute">
-      <div class="hero" id="today-hero"></div>
-      <div id="today-tiles" class="tiles"></div>
-      <div id="today-goal"></div>
-      <div id="today-challenge"></div>
-      <div id="today-testlist"></div>
-      <div id="today-plan" class="plan-grid"></div>
-      <div class="today-grid">
-        <div class="card col-main">
-          <h2 id="today-lessons-title">Heute</h2>
-          <div id="today-tests" class="test-list"></div>
-          <ul id="today-lessons" class="list lessons"></ul>
-          <div id="today-extra"></div>
+      <div id="today-hero" class="td-hero"></div>
+      <div id="today-quick" class="td-quicks"></div>
+      <div id="today-tiles" class="td-stats"></div>
+      <div class="td-cols">
+        <div class="td-a">
+          <div id="today-day"></div>
+          <div id="today-hw"></div>
+          <div id="today-testlist"></div>
+          <div id="today-week"></div>
         </div>
-        <div class="card col-side">
-          <h2 id="tomorrow-title">Morgen</h2>
-          <h3 class="mini">In den Schulranzen</h3>
-          <div id="tomorrow-bag" class="bag"></div>
-          <h3 class="mini">Hausaufgaben</h3>
-          <ul id="tomorrow-homework" class="list compact"></ul>
-          <div id="tomorrow-events"></div>
+        <div class="td-b">
+          <div id="today-pack"></div>
+          <div id="today-challenge"></div>
+          <div id="today-holiday"></div>
+          <div id="today-quests"></div>
+          <div id="today-goal"></div>
         </div>
       </div>
-      <div id="today-quests"></div>
-      <div id="today-week"></div>
-      <div class="card" id="overdue-card" hidden>
-        <h2 class="danger-title">Überfällig</h2>
-        <ul id="overdue-list" class="list compact"></ul>
-      </div>
-      <div class="card" hidden>
-        <h2>Nächste Termine</h2>
-        <ul id="today-events" class="list"></ul>
-      </div>
+      <div id="today-quote"></div>
     </section>
 
     <!-- Stundenplan -->
     <section id="view-timetable" class="view" data-title="Stundenplan" hidden>
+      <div id="tt-start" class="tt-start" hidden></div>
       <div class="segmented" id="tt-week" hidden></div>
-      <p class="muted hint">Tippe auf ein Feld, um ein Fach einzutragen. Tippe links auf eine Uhrzeit, um sie zu ändern, oder auf eine Pause, um sie zu ändern. Die Zeiten gelten für alle Tage.</p>
-      <div class="table-wrap">
-        <table id="timetable" class="timetable"></table>
-      </div>
-      <div id="tt-daytimes"></div>
-      <div class="row gap wrap tt-actions">
-        <button id="tt-period-add" class="btn">＋ Stunde hinzufügen</button>
-        <button id="tt-period-remove" class="btn">Letzte Stunde entfernen</button>
-        <button id="tt-share-class" class="btn primary">👥 Mit Klasse teilen</button>
+      <div id="tt-tools" class="tt-tools" hidden></div>
+      <div id="tt-grid-wrap" class="tt-wrap"><div id="timetable" class="tt-grid"></div></div>
+      <div id="tt-foot" class="tt-foot">
+        <button id="tt-share-class" class="btn"><i data-ic="users"></i> Mit Klasse teilen</button>
       </div>
 
-      <div class="card">
-        <h2>Schultage</h2>
+      <details class="card tt-set">
+        <summary><i data-ic="palette" data-tile="var(--pink)"></i><span><b>Fächer und Farben</b><small>Farbe ändern und eintragen, was du mitbringst</small></span><i data-ic="chevron-down"></i></summary>
+        <ul id="subjects-editor" class="list subj-list"></ul>
+      </details>
+      <details class="card tt-set">
+        <summary><i data-ic="sliders-horizontal" data-tile="var(--indigo)"></i><span><b>Schultage und A/B-Wochen</b><small>Samstag und abwechselnde Wochen</small></span><i data-ic="chevron-down"></i></summary>
+        <p class="ui-label">Schultage</p>
         <div class="segmented" id="days-switch">
           <button data-days="5">Mo – Fr</button>
           <button data-days="6">Mo – Sa</button>
         </div>
-      </div>
-
-      <div class="card">
-        <h2>A/B-Wochen</h2>
-        <p class="muted small">Schalte das ein, wenn sich dein Stundenplan jede Woche abwechselt oder du manche Fächer nur jede zweite Woche hast.</p>
+        <p class="ui-label">A/B-Wochen: Dein Plan wechselt jede Woche</p>
         <div class="segmented" id="ab-switch">
           <button data-ab="off">Aus</button>
           <button data-ab="on">An</button>
         </div>
         <div id="ab-current" hidden>
-          <p class="small">Diese Woche ist eine:</p>
+          <p class="ui-label">Diese Woche ist eine</p>
           <div class="segmented" id="ab-week-switch">
             <button data-week="A">A-Woche</button>
             <button data-week="B">B-Woche</button>
           </div>
         </div>
-      </div>
-
-      <div class="card">
-        <h2>Fächer und Farben</h2>
-        <p class="muted small">Fächer entstehen automatisch, wenn du sie oben im Stundenplan einträgst. Tippe auf die Farbe, um sie zu ändern. Unter „Mitbringen“ trägst du ein, was du für das Fach brauchst (z. B. Sportzeug). Dann erinnert dich die App am Vortag.</p>
-        <ul id="subjects-editor" class="list"></ul>
-      </div>
-
+      </details>
     </section>
 
     <!-- Hausaufgaben -->
-    <section id="view-homework" class="view" data-title="Hausaufgaben" hidden>
-      <div class="focus-card" id="hw-focus"></div>
+    <section id="view-homework" class="view" data-title="Aufgaben" hidden>
       <div class="segmented" role="tablist">
         <button data-filter="week" class="active">Woche</button>
-        <button data-filter="open">Alle offenen</button>
+        <button data-filter="open">Offen</button>
         <button data-filter="done">Erledigt</button>
       </div>
       <div id="homework-list"></div>
+      <div class="card hw-focus" id="hw-focus"></div>
     </section>
 
     <!-- Termine -->
@@ -305,84 +293,104 @@
       </div>
     </section>
 
-    <!-- Meine Schrift -->
+    <!-- Meine Schrift (schrift.js, schrift.css) -->
     <section id="view-font" class="view" data-title="Meine Schrift" hidden>
       <div class="segmented" id="font-mode">
-        <button data-mode="write" class="active">Text schreiben</button>
-        <button data-mode="letters">Buchstaben aufnehmen</button>
+        <button data-mode="write" class="active">Schreiben</button>
+        <button data-mode="letters">Buchstaben</button>
       </div>
 
       <div id="font-write">
-        <div class="card">
-          <p class="muted small" id="font-status"></p>
-          <textarea id="font-text" rows="4" class="font-input" placeholder="Tippe oder füge hier deinen Text ein, z. B. deinen Lernzettel …"></textarea>
-          <div class="font-options">
-            <div class="fo-group">
-              <span class="fo-label">Papier</span>
-              <div class="segmented" id="font-paper">
-                <button data-paper="lined" class="active">Liniert</button>
-                <button data-paper="grid">Kariert</button>
-                <button data-paper="blank">Blanko</button>
-                <button data-paper="card">Karteikarte</button>
+        <div class="card ms-status" id="font-status"></div>
+        <div class="ms-cols">
+          <div class="ms-side">
+            <div class="card ms-edit">
+              <textarea id="font-text" rows="6" placeholder="Text eintippen oder einfügen, zum Beispiel deinen Lernzettel" aria-label="Dein Text"></textarea>
+              <div class="ms-format" id="font-format">
+                <button type="button" id="font-paste" class="ms-paste">Einfügen</button>
+                <button type="button" data-fmt="h" title="Überschrift" aria-label="Überschrift"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5v14M6 12h12"/></svg></button>
+                <button type="button" data-fmt="li" title="Liste" aria-label="Liste"><svg viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M5 6h.01M5 12h.01M5 18h.01" stroke-width="3"/></svg></button>
+                <button type="button" data-fmt="ul" title="Unterstreichen" aria-label="Unterstreichen"><svg viewBox="0 0 24 24"><path d="M7 4v7a5 5 0 0 0 10 0V4M5 20h14"/></svg></button>
+                <button type="button" data-fmt="mk" title="Textmarker" aria-label="Textmarker"><svg viewBox="0 0 24 24"><path d="M9 14l-1 4h4l8-9-4-4-7 9zM4 21h8"/></svg></button>
+                <span class="spacer"></span>
+                <button type="button" id="font-clear" class="ms-clear" title="Text löschen" aria-label="Text löschen" hidden><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
               </div>
             </div>
-            <div class="fo-group">
-              <span class="fo-label">Stift <b id="font-color-name">Königsblau</b></span>
-              <div class="pen-colors" id="font-colors"></div>
+          </div>
+
+          <div class="ms-main">
+            <div class="ms-bar font-actions">
+              <span id="font-pages"></span>
+              <span class="spacer"></span>
+              <button class="ms-icon" id="font-print" title="Drucken" aria-label="Drucken"><svg viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H4v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6h-3M7 14h10v6H7z"/></svg></button>
+              <button class="ms-icon" id="font-save" title="Als Bild" aria-label="Als Bild sichern"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 16l4.5-4.5 4 4 2.5-2.5 5 4"/><path d="M15.5 9h.01" stroke-width="2.6"/></svg></button>
+              <button class="btn primary ms-pdf" id="font-pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg><span id="font-pdf-t">PDF</span></button>
             </div>
-            <div class="fo-sliders">
-              <label class="fo-slider"><span>Zeilenhöhe <output id="font-size-out"></output></span>
-                <input type="range" id="font-size" min="6" max="20" step="0.5" value="9"></label>
-              <label class="fo-slider"><span>Schriftgröße <output id="font-scale-out"></output></span>
-                <input type="range" id="font-scale" min="0.6" max="1.4" step="0.05" value="1"></label>
-              <label class="fo-slider"><span>Neigung <output id="font-slant-out"></output></span>
-                <input type="range" id="font-slant" min="-15" max="30" step="1" value="0"></label>
-              <label class="fo-slider"><span>Buchstabenabstand <output id="font-gap-out"></output></span>
-                <input type="range" id="font-gap" min="0" max="20" step="1" value="6"></label>
-              <label class="fo-slider"><span>Wortabstand <output id="font-word-out"></output></span>
-                <input type="range" id="font-word" min="0.5" max="2" step="0.05" value="1"></label>
-              <label class="fo-slider"><span>Stiftdicke <output id="font-weight-out"></output></span>
-                <input type="range" id="font-weight" min="0.5" max="2" step="0.1" value="1"></label>
-              <label class="fo-slider"><span>Natürlich <output id="font-vary-out"></output></span>
+            <div class="paper-wrap" id="font-pages-wrap"></div>
+          </div>
+
+          <div class="ms-dock" id="font-dock">
+            <div class="ms-panel" data-tool="beauty">
+              <div class="ms-tiles" id="font-beauty"></div>
+              <label class="ms-row"><span>Lebendigkeit <output id="font-vary-out"></output></span>
                 <input type="range" id="font-vary" min="0" max="2" step="0.1" value="1"></label>
             </div>
-            <button type="button" class="btn small-btn" id="font-reset">Zurücksetzen</button>
+            <div class="ms-panel" data-tool="pen" hidden>
+              <div class="ms-pens" id="font-pens"></div>
+              <div class="ms-weights" id="font-weights" role="group" aria-label="Strichstärke"></div>
+              <div class="pen-colors" id="font-colors" role="group" aria-label="Farbe"></div>
+            </div>
+            <div class="ms-panel" data-tool="paper" hidden>
+              <div class="ms-papers" id="font-paper"></div>
+            </div>
+            <div class="ms-panel" data-tool="size" hidden>
+              <div class="ms-row ms-step"><span>Zeilenhöhe <small id="font-size-note"></small></span>
+                <div class="ms-stepper"><button type="button" id="font-size-minus" aria-label="Zeilen enger">−</button><output id="font-size-out"></output><button type="button" id="font-size-plus" aria-label="Zeilen weiter">+</button></div></div>
+              <label class="ms-row"><span>Schriftgröße <output id="font-scale-out"></output></span>
+                <input type="range" id="font-scale" min="0.6" max="1.4" step="0.05" value="0.9"></label>
+              <label class="ms-row"><span>Neigung <output id="font-slant-out"></output></span>
+                <input type="range" id="font-slant" min="-15" max="30" step="1" value="0"></label>
+              <label class="ms-row"><span>Buchstaben <output id="font-gap-out"></output></span>
+                <input type="range" id="font-gap" min="0" max="20" step="1" value="6"></label>
+              <label class="ms-row"><span>Wörter <output id="font-word-out"></output></span>
+                <input type="range" id="font-word" min="0.5" max="2" step="0.05" value="1"></label>
+              <button type="button" class="ms-link" id="font-reset">Zurücksetzen</button>
+            </div>
+            <div class="ms-tools" id="font-tools">
+              <button type="button" data-tool="beauty"><svg viewBox="0 0 24 24"><path d="M5 19L15.5 8.5M13 6l5 5M18 3v4M16 5h4M6 5v3M4.5 6.5h3M19 15v3M17.5 16.5h3"/></svg><span>Verschönern</span></button>
+              <button type="button" data-tool="pen"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19l-5 1zM13.5 6.5l4 4"/></svg><span>Stift</span></button>
+              <button type="button" data-tool="paper"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 9h14M5 13h14M5 17h14"/></svg><span>Papier</span></button>
+              <button type="button" data-tool="size"><svg viewBox="0 0 24 24"><path d="M3 18L8 6l5 12M4.7 14h6.6M15 18l3-7 3 7M16 15.8h4"/></svg><span>Größe</span></button>
+            </div>
           </div>
-        </div>
-        <p class="muted small center" id="font-pages"></p>
-        <div class="paper-wrap" id="font-pages-wrap"></div>
-        <div class="row gap wrap font-actions">
-          <button class="btn primary" id="font-pdf">📄 Als PDF speichern</button>
-          <button class="btn" id="font-save">🖼️ Als Bild</button>
-          <button class="btn" id="font-print">🖨️ Drucken</button>
         </div>
       </div>
 
       <div id="font-letters" hidden>
-        <div class="card">
-          <p class="muted small">Schreib jeden Buchstaben mindestens zweimal (empfohlen), am besten mit dem Apple Pencil. Mit „+ noch eine“ kannst du bis zu 5 Versionen schreiben: Je mehr, desto echter wirkt die Schrift. Die App wechselt die Versionen ab und verändert jeden Buchstaben zusätzlich minimal, damit nichts kopiert aussieht. Die blaue Linie ist die Grundlinie, die gestrichelte die Höhe von kleinen Buchstaben wie „a“.</p>
-          <div class="capture">
-            <div class="capture-head">
-              <span class="capture-char" id="cap-char">a</span>
-              <span class="cap-variant" id="cap-variant"></span>
-              <span class="spacer"></span>
-              <span class="muted small" id="cap-progress"></span>
-            </div>
+        <div class="card capture">
+          <div class="cap-groups" id="cap-groups"></div>
+          <div class="capture-head">
+            <b id="cap-char">Kleines a</b>
+            <span class="spacer"></span>
             <div class="cap-variants" id="cap-variants"></div>
-            <canvas id="cap-canvas" class="cap-canvas" width="600" height="600"></canvas>
-            <div class="row gap wrap">
-              <button class="btn" id="cap-prev">‹ Zurück</button>
-              <button class="btn" id="cap-clear">Löschen</button>
-              <span class="spacer"></span>
-              <button class="btn primary" id="cap-next">Weiter ›</button>
-            </div>
           </div>
+          <canvas id="cap-canvas" class="cap-canvas" width="600" height="600"></canvas>
+          <p class="cap-hint" id="cap-hint" role="status"></p>
+          <div class="cap-buttons">
+            <button class="ms-icon" id="cap-prev" title="Zurück" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="ms-icon" id="cap-undo" title="Letzten Strich weg" aria-label="Letzten Strich zurücknehmen"><svg viewBox="0 0 24 24"><path d="M9 6L4 11l5 5M4 11h10a5 5 0 0 1 0 10h-3"/></svg></button>
+            <button class="ms-icon" id="cap-clear" title="Löschen" aria-label="Löschen"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
+            <button class="btn primary" id="cap-next">Weiter</button>
+          </div>
+          <div class="cap-sample-box"><small>So steht es im Text</small><canvas id="cap-sample" aria-hidden="true"></canvas></div>
         </div>
-        <div class="card">
-          <h2>Alle Zeichen</h2>
-          <div class="glyph-grid" id="glyph-grid"></div>
+        <div class="card ms-list">
+          <label class="ms-switch"><span>Vorlage zum Nachspuren<small>Graue Buchstaben im Schreibfeld</small></span><input type="checkbox" id="cap-guide"></label>
+          <label class="ms-switch"><span>Automatisch weiter<small>Kurz nach dem letzten Strich</small></span><input type="checkbox" id="cap-auto"></label>
         </div>
+        <div class="card" id="glyph-grid"></div>
       </div>
+      <dialog id="font-zoom" class="ms-zoom" aria-label="Blatt in groß"><div class="ms-zoom-in"><canvas></canvas></div><button type="button" class="ms-icon" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></dialog>
     </section>
 
     <!-- Belohnungen -->
@@ -390,6 +398,7 @@
       <div class="hero grades-hero" id="rewards-hero"></div>
       <div id="rewards-quests"></div>
       <div id="flix-shop"></div>
+      <div id="rewards-insta"></div>
       <div class="card">
         <h2>Fokus-Timer</h2>
         <p class="muted small">Konzentriert lernen, ohne Ablenkung. Wenn du durchhältst, bekommst du Münzen.</p>
@@ -418,7 +427,7 @@
     </section>
 
     <!-- Karteikarten -->
-    <section id="view-cards" class="view" data-title="Karteikarten" hidden>
+    <section id="view-cards" class="view" data-title="Lernen" hidden>
       <div class="hero cards-hero" id="cards-hero"></div>
       <div id="cards-main"></div>
     </section>
@@ -455,7 +464,7 @@
     <section id="view-latein" class="view" data-title="Latein" hidden><div id="latein-main"></div></section>
     <section id="view-kunst" class="view" data-title="Kunst" hidden><div id="kunst-main"></div></section>
     <section id="view-sport" class="view" data-title="Sport" hidden><div id="sport-main"></div></section>
-    <section id="view-tages" class="view" data-title="Tages-Challenge" hidden><div id="tages-main"></div></section>
+    <section id="view-tages" class="view" data-title="Challenge" hidden><div id="tages-main"></div></section>
     <section id="view-chemie" class="view" data-title="Chemie" hidden>
       <div id="chemie-main"></div>
     </section>
@@ -479,14 +488,18 @@
     </section>
 
     <section id="view-settings" class="view" data-title="Einstellungen" hidden>
+      <div class="set-wrap">
       <div class="card" id="account-card">
-        <h2>Konto &amp; Profil</h2>
-        <p class="small" id="account-info"></p>
+        <div class="small" id="account-info"></div>
         <div id="account-rename" hidden></div>
         <p class="muted small" id="account-sync"></p>
-        <div class="row gap wrap" id="account-actions"></div>
-        <h3 class="mini acc-sub">Über dich</h3>
-        <div class="profile-grid">
+        <div class="set-actions" id="account-actions"></div>
+      </div>
+
+      <div class="ui-group">
+        <details class="set">
+          <summary class="ui-row"><i data-ic="circle-user" data-tile="var(--blue)"></i><span class="ui-row-t"><b>Über dich</b><small>Name, Schule, Klasse, Bundesland</small></span><span class="ui-chev"><i data-ic="chevron-right"></i></span></summary>
+          <div class="set-body"><div class="profile-grid">
           <label>Vorname<input id="p-name" autocomplete="given-name"></label>
           <label>Schulart<select id="p-school"><option value="">–</option><option>Grundschule</option><option>Hauptschule</option><option>Realschule</option><option>Gesamtschule</option><option>Gymnasium</option><option>Berufsschule</option><option>Uni / Hochschule</option><option>Andere Schule</option></select></label>
           <label><span id="p-grade-label">Klasse</span><select id="p-grade"><option value="">–</option></select></label>
@@ -510,101 +523,80 @@
             <option>Thüringen</option>
           </select></label>
           <label>Ort fürs Wetter <small class="muted">(optional)</small><input id="p-city" placeholder="Sonst: Landeshauptstadt" autocomplete="address-level2"></label>
-        </div>
+        </div></div>
+        </details>
+        <details class="set">
+          <summary class="ui-row"><i data-ic="bell" data-tile="var(--red)"></i><span class="ui-row-t"><b>Benachrichtigungen</b><small>Hausaufgaben und Tests für morgen</small></span><span class="ui-chev"><i data-ic="chevron-right"></i></span></summary>
+          <div class="set-body"><p class="muted small" id="notify-info"></p>
+            <div class="row gap wrap"><button id="notify-on" class="btn primary">Erlauben</button><button id="notify-test" class="btn" hidden>Test senden</button></div></div>
+        </details>
+        <details class="set" id="install-card" hidden>
+          <summary class="ui-row"><i data-ic="smartphone" data-tile="var(--green)"></i><span class="ui-row-t"><b>Als App aufs Handy</b><small>Eigenes Symbol, läuft auch ohne Internet</small></span><span class="ui-chev"><i data-ic="chevron-right"></i></span></summary>
+          <div class="set-body"><ol id="install-steps"></ol>
+            <button type="button" class="btn primary" id="install-guide-btn">Schritt für Schritt zeigen</button></div>
+        </details>
       </div>
 
-      <div class="card share-card">
-        <div class="share-art">📣</div>
-        <div class="grow">
-          <h2>NextClassmate weiterempfehlen</h2>
-          <p class="muted small">Schick NextClassmate deinen Freunden, zum Beispiel per WhatsApp. Der Text ist schon fertig, mit dem Code <b>LEOPOLD</b> für 200 Münzen 🎁</p>
-          <p class="share-reward small" id="share-reward" hidden></p>
-        </div>
-        <button class="btn primary" id="share-app">Teilen</button>
-      </div>
-
-      <div class="card install-card" id="install-card" hidden>
-        <h2>📲 Als App aufs Handy</h2>
-        <p class="muted small">Dann hast du ein eigenes Symbol, die App startet ohne Browser-Leiste und funktioniert auch ohne Internet.</p>
-        <ol id="install-steps"></ol>
-        <button type="button" class="btn primary" id="install-guide-btn">🦊 Zeig’s mir Schritt für Schritt</button>
-      </div>
-      <div class="card">
-        <h2>App-Farbe</h2>
-        <div class="accent-picker" id="accent-picker">
+      <p class="ui-label">Aussehen</p>
+      <div class="ui-group">
+        <div class="ui-row set-seg"><i data-ic="moon" data-tile="var(--indigo)"></i><div class="segmented" id="theme-switch" role="group" aria-label="Hell oder dunkel"><button data-theme="auto">Auto</button><button data-theme="light">Hell</button><button data-theme="dark">Dunkel</button></div></div>
+        <details class="set">
+          <summary class="ui-row"><i data-ic="palette" data-tile="var(--pink)"></i><span class="ui-row-t"><b>App-Farbe</b></span><span class="ui-chev"><i data-ic="chevron-right"></i></span></summary>
+          <div class="set-body"><div class="accent-picker" id="accent-picker">
           <button data-accent="lila" aria-label="Lila"></button>
           <button data-accent="blau" aria-label="Blau"></button>
           <button data-accent="gruen" aria-label="Grün"></button>
           <button data-accent="gelb" aria-label="Gelb"></button>
           <button data-accent="pink" aria-label="Pink"></button>
           <button data-accent="rot" aria-label="Rot"></button>
-        </div>
+        </div><p class="muted small">Weitere Farben schaltest du mit Münzen frei.</p></div>
+        </details>
+        <details class="set">
+          <summary class="ui-row"><i data-ic="swatch-book" data-tile="var(--teal)"></i><span class="ui-row-t"><b>Hintergrund</b></span><span class="ui-chev"><i data-ic="chevron-right"></i></span></summary>
+          <div class="set-body"><div class="pattern-picker" id="pattern-picker"></div></div>
+        </details>
+        <label class="ui-row"><i data-ic="cat" data-tile="var(--orange)"></i><span class="ui-row-t"><b>Flix anzeigen</b><small>Dein Fuchs unten in der Ecke</small></span><input type="checkbox" id="flix-toggle" class="switch"></label>
       </div>
 
-      <div class="card">
-        <h2>Hintergrund</h2>
-        <p class="muted small">Muster mit 🔒 kannst du für Münzen freischalten.</p>
-        <div class="pattern-picker" id="pattern-picker"></div>
+      <p class="ui-label">Extras</p>
+      <div class="ui-group">
+        <button class="ui-row set-go" data-go="rewards"><i data-ic="trophy" data-tile="#ffb300"></i><span class="ui-row-t"><b>Belohnungen</b><small>Level, Shop und Fokus</small></span><span class="ui-chev"><i data-ic="chevron-right"></i></span></button>
+        <button class="ui-row" id="share-app" type="button"><i data-ic="share" data-tile="var(--blue)"></i><span class="ui-row-t"><b>Freunden zeigen</b><small>Mit dem Code LEOPOLD gibt es 200 Münzen</small></span><span class="ui-chev"><i data-ic="chevron-right"></i></span></button>
+        <p class="set-note" id="share-reward" hidden></p>
+        <details class="set">
+          <summary class="ui-row"><i data-ic="ticket" data-tile="var(--purple)"></i><span class="ui-row-t"><b>Gutschein einlösen</b></span><span class="ui-chev"><i data-ic="chevron-right"></i></span></summary>
+          <div class="set-body"><div class="redeem-row"><input id="redeem-code" placeholder="Code" aria-label="Gutschein-Code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="redeem-btn">Einlösen</button></div></div>
+        </details>
+        <button class="ui-row" id="tutorial-again" type="button"><i data-ic="circle-play" data-tile="var(--mint)"></i><span class="ui-row-t"><b>Einführung ansehen</b></span><span class="ui-chev"><i data-ic="chevron-right"></i></span></button>
       </div>
 
-      <div class="card">
-        <h2>Benachrichtigungen</h2>
-        <p class="muted small" id="notify-info"></p>
-        <div class="row gap wrap">
-          <button id="notify-on" class="btn primary">Benachrichtigungen erlauben</button>
-          <button id="notify-test" class="btn" hidden>Test senden</button>
-        </div>
+      <p class="ui-label">Daten</p>
+      <div class="ui-group">
+        <details class="set">
+          <summary class="ui-row"><i data-ic="hard-drive" data-tile="var(--gray)"></i><span class="ui-row-t"><b>Sicherung</b><small>Alles in einer Datei speichern</small></span><span class="ui-chev"><i data-ic="chevron-right"></i></span></summary>
+          <div class="set-body"><p class="muted small">Speichere ab und zu eine Sicherung, am besten in iCloud Drive. Damit holst du alles zurück, zum Beispiel auf einem neuen iPad.</p>
+            <p class="small" id="backup-last"></p>
+            <div class="row gap wrap"><button id="backup-save" class="btn primary">Speichern</button><button id="backup-load" class="btn">Laden</button><input type="file" id="backup-file" accept=".json,application/json" hidden></div></div>
+        </details>
+        <details class="set">
+          <summary class="ui-row"><i data-ic="trash-2" data-tile="var(--red)"></i><span class="ui-row-t"><b>Alle Daten löschen</b></span><span class="ui-chev"><i data-ic="chevron-right"></i></span></summary>
+          <div class="set-body"><p class="muted small">Löscht Stundenplan, Hausaufgaben und Termine auf diesem Gerät.</p>
+            <button id="reset-all" class="btn danger">Alle Daten löschen</button></div>
+        </details>
       </div>
 
-      <div class="card">
-        <h2>Aussehen</h2>
-        <div class="segmented" id="theme-switch">
-          <button data-theme="auto">Automatisch</button>
-          <button data-theme="light">Hell</button>
-          <button data-theme="dark">Dunkel</button>
-        </div>
+      <p class="ui-label">Hilfe und Rechtliches</p>
+      <div class="ui-group" id="legal-card">
+        <button class="ui-row" id="feedback-btn" type="button"><i data-ic="message-square" data-tile="var(--cyan)"></i><span class="ui-row-t"><b>Fehler melden oder Idee schicken</b></span><span class="ui-chev"><i data-ic="chevron-right"></i></span></button>
+        <a class="ui-row" href="rechtliches.html#impressum"><i data-ic="building" data-tile="var(--gray)"></i><span class="ui-row-t"><b>Impressum</b><small>Wer hinter NextClassmate steht</small></span><span class="ui-chev"><i data-ic="chevron-right"></i></span></a>
+        <a class="ui-row" href="rechtliches.html#datenschutz"><i data-ic="lock" data-tile="var(--gray)"></i><span class="ui-row-t"><b>Datenschutz</b><small>Was mit deinen Daten passiert</small></span><span class="ui-chev"><i data-ic="chevron-right"></i></span></a>
+        <a class="ui-row" href="rechtliches.html#nutzung"><i data-ic="scroll-text" data-tile="var(--gray)"></i><span class="ui-row-t"><b>Nutzungsbedingungen</b><small>Regeln, auch für die Klasse</small></span><span class="ui-chev"><i data-ic="chevron-right"></i></span></a>
       </div>
-
-      <div class="card">
-        <h2>Extras</h2>
-        <div class="extras">
-          <button class="extra-btn" data-go="rewards"><span>🪙</span><b>Belohnungen</b><small>Level, Shop und Fokus</small></button>
-          <button class="extra-btn" data-go="music"><span>🎹</span><b>Musik</b><small>Klavier, Gitarre, Geige, Flöte …</small></button>
-        </div>
-        <label class="switch-row"><span><b>🦊 Flix anzeigen</b><small>Dein Fuchs unten in der Ecke. Ziehen wechselt die Seite.</small></span><input type="checkbox" id="flix-toggle" class="switch"></label>
-        <div class="redeem-row">
-          <input id="redeem-code" placeholder="Gutschein-Code" autocomplete="off" autocapitalize="characters" spellcheck="false">
-          <button class="btn" id="redeem-btn">Einlösen</button>
-        </div>
+      <div class="set-foot">
+        <img src="icons/icon-192.png" alt="" width="44" height="44">
+        <p class="muted small center">NextClassmate · Version 3.10 <span class="beta-badge">Beta</span></p>
       </div>
-      <div class="card">
-        <h2>Sicherung</h2>
-        <p class="muted small">Deine Daten liegen nur auf diesem Gerät. Speichere ab und zu eine Sicherung, am besten in iCloud Drive. Dann kannst du alles wiederherstellen, zum Beispiel auf einem neuen iPad.</p>
-        <p class="small" id="backup-last"></p>
-        <div class="row gap wrap">
-          <button id="backup-save" class="btn primary">Sicherung speichern</button>
-          <button id="backup-load" class="btn">Sicherung laden</button>
-          <input type="file" id="backup-file" accept=".json,application/json" hidden>
-        </div>
       </div>
-
-      <div class="card danger-zone">
-        <h2>Alles löschen</h2>
-        <p class="muted small">Löscht Stundenplan, Hausaufgaben und Termine auf diesem Gerät.</p>
-        <button id="reset-all" class="btn danger">Alle Daten löschen</button>
-      </div>
-
-      <button class="btn wide-btn" id="tutorial-again">Kurze Einführung nochmal ansehen</button>
-      <div class="card" id="legal-card">
-        <h2>Rechtliches</h2>
-        <div class="legal-links">
-          <a class="legal-link" href="rechtliches.html#impressum"><span>🏠</span><b>Impressum</b><small>Wer hinter NextClassmate steht</small></a>
-          <a class="legal-link" href="rechtliches.html#datenschutz"><span>🔒</span><b>Datenschutz</b><small>Was mit deinen Daten passiert</small></a>
-          <a class="legal-link" href="rechtliches.html#nutzung"><span>📜</span><b>Nutzungsbedingungen</b><small>Regeln, auch für die Klasse</small></a>
-        </div>
-      </div>
-      <p class="center"><button class="btn" id="feedback-btn" type="button">💬 Fehler melden oder Idee schicken</button></p>
-      <p class="muted small center">NextClassmate · Version 3.00 <span class="beta-badge">Beta</span></p>
     </section>
   </main>
 
@@ -626,69 +618,63 @@
     <button class="sm-account" id="sm-account" aria-label="Mein Konto"><span class="sm-avatar" id="sm-avatar">?</span><span class="sm-t"><b id="sm-acc-name">Gast</b><small id="sm-acc-user"></small></span></button>
     <div class="sm-scroll">
       <p class="sm-sec">Planung</p>
-      <button data-view="today" title="Heute"><span class="sm-ic">☀️</span><span class="sm-l">Heute</span></button>
-      <button data-view="timetable" title="Plan"><span class="sm-ic">🗓️</span><span class="sm-l">Plan</span></button>
-      <button data-view="homework" title="Aufgaben"><span class="sm-ic">✏️</span><span class="sm-l">Aufgaben</span></button>
-      <button data-view="cards" title="Lernen"><span class="sm-ic">🧠</span><span class="sm-l">Lernen</span></button>
+      <button data-view="today" title="Heute"><span class="sm-ic" style="--c:#ff9500"><i data-ic="house"></i></span><span class="sm-l">Heute</span></button>
+      <button data-view="timetable" title="Plan"><span class="sm-ic" style="--c:#ff3b30"><i data-ic="calendar-days"></i></span><span class="sm-l">Plan</span></button>
+      <button data-view="homework" title="Aufgaben"><span class="sm-ic" style="--c:#007aff"><i data-ic="notebook-pen"></i></span><span class="sm-l">Aufgaben</span></button>
+      <button data-view="cards" title="Lernen"><span class="sm-ic" style="--c:#00a79d"><i data-ic="layers"></i></span><span class="sm-l">Lernen</span></button>
       <p class="sm-sec">Klasse</p>
-      <button data-view="klasse" class="sm-klasse" title="Klasse &amp; Chat"><span class="sm-ic">💬</span><span class="sm-l">Klasse &amp; Chat</span></button>
-      <button data-view="grades" title="Noten"><span class="sm-ic">⭐</span><span class="sm-l">Noten</span></button>
+      <button data-view="klasse" class="sm-klasse" title="Klasse &amp; Chat"><span class="sm-ic" style="--c:#34c759"><i data-ic="message-circle"></i></span><span class="sm-l">Klasse &amp; Chat</span></button>
+      <button data-view="grades" title="Noten"><span class="sm-ic" style="--c:#ffb300"><i data-ic="award"></i></span><span class="sm-l">Noten</span></button>
       <p class="sm-sec">Tools</p>
-      <button data-view="font" title="Meine Schrift"><span class="sm-ic">✍️</span><span class="sm-t">Meine Schrift<small>Texte in deiner Handschrift</small></span></button>
-      <button data-go="rechner" title="Rechner"><span class="sm-ic">🧮</span><span class="sm-t">Rechner<small>Gleichungen, Graphen &amp; mehr</small></span></button>
-      <button data-go="english" title="Vokabeltraining"><span class="sm-ic">🗂️</span><span class="sm-t">Vokabeltraining<small>Karteikarten, auch per Foto</small></span></button>
-      <p class="sm-sec">🎮 Lernen &amp; Spielen</p>
-      <button data-view="tages" title="Tages-Challenge"><span class="sm-ic sm-sub" style="--c:#f59e0b">🎯</span><span class="sm-t">Tages-Challenge<small>10 Fragen, ×2 🏆</small></span><i class="sm-new">neu</i></button>
-      <button data-view="spiele" title="Spiele-Ecke"><span class="sm-ic sm-sub" style="--c:#f59e0b">🕹️</span><span class="sm-t">Spiele-Ecke<small id="sp-troph-menu">Mit 🏆 spielen</small></span><i class="sm-new">neu</i></button>
-      <p class="sm-sec sm-sub-sec">🔢 Mathe &amp; Deutsch</p>
-      <button data-view="mathe" title="Mathe"><span class="sm-ic sm-sub" style="--c:#3b82f6">➗</span><span class="sm-t">Mathe<small>Brüche bis Integrale</small></span></button>
-      <button data-view="deutsch" title="Deutsch"><span class="sm-ic sm-sub" style="--c:#ef4444">📖</span><span class="sm-t">Deutsch<small>Grammatik bis Literatur</small></span></button>
-      <p class="sm-sec sm-sub-sec">🗣️ Sprachen</p>
-      <button data-view="englisch" title="Englisch"><span class="sm-ic sm-sub" style="--c:#10b981">🇬🇧</span><span class="sm-t">Englisch<small>Basics bis Abi</small></span></button>
-      <button data-view="franzoesisch" title="Französisch"><span class="sm-ic sm-sub" style="--c:#2563eb">🇫🇷</span><span class="sm-t">Französisch<small>Wörter, Verben, Sätze</small></span><i class="sm-new">neu</i></button>
-      <button data-view="spanisch" title="Spanisch"><span class="sm-ic sm-sub" style="--c:#dc2626">🇪🇸</span><span class="sm-t">Spanisch<small>ser, estar, Sätze</small></span><i class="sm-new">neu</i></button>
-      <button data-view="latein" title="Latein"><span class="sm-ic sm-sub" style="--c:#a16207">🏺</span><span class="sm-t">Latein<small>Vokabeln, Formen, Rom</small></span><i class="sm-new">neu</i></button>
-      <p class="sm-sec sm-sub-sec">🔬 Naturwissenschaften</p>
-      <button data-view="bio" title="Biologie"><span class="sm-ic sm-sub" style="--c:#16a34a">🧬</span><span class="sm-t">Biologie<small>Tiere, Körper, Zellen</small></span><i class="sm-new">neu</i></button>
-      <button data-view="chemie" title="Chemie"><span class="sm-ic sm-sub" style="--c:#f97316">⚗️</span><span class="sm-t">Chemie<small>Periodensystem, Moleküle</small></span><i class="sm-new">neu</i></button>
-      <button data-view="physik" title="Physik"><span class="sm-ic sm-sub" style="--c:#0891b2">⚛️</span><span class="sm-t">Physik<small>Strom, Wurf, Linsen</small></span><i class="sm-new">neu</i></button>
-      <button data-view="informatik" title="Informatik"><span class="sm-ic sm-sub" style="--c:#4f46e5">💻</span><span class="sm-t">Informatik<small>Binär, Logik, Algorithmen</small></span><i class="sm-new">neu</i></button>
-      <p class="sm-sec sm-sub-sec">🌍 Gesellschaft</p>
-      <button data-view="geschichte" title="Geschichte"><span class="sm-ic sm-sub" style="--c:#b45309">🏛️</span><span class="sm-t">Geschichte<small>Steinzeit bis heute</small></span><i class="sm-new">neu</i></button>
-      <button data-view="geo" title="Geografie"><span class="sm-ic sm-sub" style="--c:#0ea5e9">🌍</span><span class="sm-t">Geografie<small>Länder, Hauptstädte, Flüsse</small></span></button>
-      <button data-view="politik" title="Politik &amp; Wirtschaft"><span class="sm-ic sm-sub" style="--c:#0d9488">🗳️</span><span class="sm-t">Politik &amp; Wirtschaft<small>Demokratie, Markt, EU</small></span><i class="sm-new">neu</i></button>
-      <button data-view="religion" title="Religion &amp; Ethik"><span class="sm-ic sm-sub" style="--c:#8b5cf6">🕊️</span><span class="sm-t">Religion &amp; Ethik<small>Weltreligionen, Philosophie</small></span><i class="sm-new">neu</i></button>
-      <p class="sm-sec sm-sub-sec">🎨 Kreativ &amp; Sport</p>
-      <button data-view="music" title="Musik"><span class="sm-ic sm-sub" style="--c:#a855f7">🎵</span><span class="sm-t">Musik<small>Instrumente, Noten, Metronom</small></span></button>
-      <button data-view="kunst" title="Kunst"><span class="sm-ic sm-sub" style="--c:#db2777">🎨</span><span class="sm-t">Kunst<small>Farben, Künstler, Epochen</small></span><i class="sm-new">neu</i></button>
-      <button data-view="sport" title="Sport"><span class="sm-ic sm-sub" style="--c:#ea580c">⚽</span><span class="sm-t">Sport<small>Regeln, Training, Abläufe</small></span><i class="sm-new">neu</i></button>
+      <button data-view="font" title="Meine Schrift"><span class="sm-ic" style="--c:#5856d6"><i data-ic="signature"></i></span><span class="sm-t">Meine Schrift<small>Texte in deiner Handschrift</small></span></button>
+      <button data-go="rechner" title="Rechner"><span class="sm-ic" style="--c:#6b6b70"><i data-ic="calculator"></i></span><span class="sm-t">Rechner<small>Gleichungen, Graphen &amp; mehr</small></span></button>
+      <button data-go="english" title="Vokabeltraining"><span class="sm-ic" style="--c:#32ade6"><i data-ic="languages"></i></span><span class="sm-t">Vokabeltraining<small>Fertige Wörter für deine Sprachen</small></span></button>
+      <p class="sm-sec">Lernen &amp; Spielen</p>
+      <button data-view="tages" title="Tages-Challenge"><span class="sm-ic" style="--c:#ff6a3d"><i data-ic="target"></i></span><span class="sm-t">Tages-Challenge<small>10 Fragen, ×2 🏆</small></span></button>
+      <button data-view="spiele" title="Spiele-Ecke"><span class="sm-ic" style="--c:#af52de"><i data-ic="gamepad-2"></i></span><span class="sm-t">Spiele-Ecke<small id="sp-troph-menu">Mit 🏆 spielen</small></span></button>
+      <p class="sm-sec sm-sub-sec">Mathe &amp; Deutsch</p>
+      <button data-view="mathe" title="Mathe"><span class="sm-ic" style="--c:#2f7cf6"><i data-ic="sigma"></i></span><span class="sm-t">Mathe<small>Brüche bis Integrale</small></span></button>
+      <button data-view="deutsch" title="Deutsch"><span class="sm-ic" style="--c:#e5484d"><i data-ic="book-open"></i></span><span class="sm-t">Deutsch<small>Grammatik bis Literatur</small></span></button>
+      <p class="sm-sec sm-sub-sec">Sprachen</p>
+      <button data-view="englisch" title="Englisch"><span class="sm-ic sm-flag" style="--c:#10b981">🇬🇧</span><span class="sm-t">Englisch<small>Basics bis Abi</small></span></button>
+      <button data-view="franzoesisch" title="Französisch"><span class="sm-ic sm-flag" style="--c:#2563eb">🇫🇷</span><span class="sm-t">Französisch<small>Wörter, Verben, Sätze</small></span></button>
+      <button data-view="spanisch" title="Spanisch"><span class="sm-ic sm-flag" style="--c:#dc2626">🇪🇸</span><span class="sm-t">Spanisch<small>ser, estar, Sätze</small></span></button>
+      <button data-view="latein" title="Latein"><span class="sm-ic" style="--c:#a16207"><i data-ic="landmark"></i></span><span class="sm-t">Latein<small>Vokabeln, Formen, Rom</small></span></button>
+      <p class="sm-sec sm-sub-sec">Naturwissenschaften</p>
+      <button data-view="bio" title="Biologie"><span class="sm-ic" style="--c:#2f9e44"><i data-ic="leaf"></i></span><span class="sm-t">Biologie<small>Tiere, Körper, Zellen</small></span></button>
+      <button data-view="chemie" title="Chemie"><span class="sm-ic" style="--c:#f2711c"><i data-ic="flask-conical"></i></span><span class="sm-t">Chemie<small>Periodensystem, Moleküle</small></span></button>
+      <button data-view="physik" title="Physik"><span class="sm-ic" style="--c:#0891b2"><i data-ic="atom"></i></span><span class="sm-t">Physik<small>Strom, Wurf, Linsen</small></span></button>
+      <button data-view="informatik" title="Informatik"><span class="sm-ic" style="--c:#4f46e5"><i data-ic="laptop"></i></span><span class="sm-t">Informatik<small>Binär, Logik, Algorithmen</small></span></button>
+      <p class="sm-sec sm-sub-sec">Gesellschaft</p>
+      <button data-view="geschichte" title="Geschichte"><span class="sm-ic" style="--c:#a0622d"><i data-ic="scroll-text"></i></span><span class="sm-t">Geschichte<small>Steinzeit bis heute</small></span></button>
+      <button data-view="geo" title="Geografie"><span class="sm-ic" style="--c:#1c8fd6"><i data-ic="globe"></i></span><span class="sm-t">Geografie<small>Länder, Hauptstädte, Flüsse</small></span></button>
+      <button data-view="politik" title="Politik &amp; Wirtschaft"><span class="sm-ic" style="--c:#0d9488"><i data-ic="scale"></i></span><span class="sm-t">Politik &amp; Wirtschaft<small>Demokratie, Markt, EU</small></span></button>
+      <button data-view="religion" title="Religion &amp; Ethik"><span class="sm-ic" style="--c:#8b5cf6"><i data-ic="hand-heart"></i></span><span class="sm-t">Religion &amp; Ethik<small>Weltreligionen, Philosophie</small></span></button>
+      <p class="sm-sec sm-sub-sec">Kreativ &amp; Sport</p>
+      <button data-view="music" title="Musik"><span class="sm-ic" style="--c:#d6409f"><i data-ic="music"></i></span><span class="sm-t">Musik<small>Instrumente, Noten, Metronom</small></span></button>
+      <button data-view="kunst" title="Kunst"><span class="sm-ic" style="--c:#e0527a"><i data-ic="palette"></i></span><span class="sm-t">Kunst<small>Farben, Künstler, Epochen</small></span></button>
+      <button data-view="sport" title="Sport"><span class="sm-ic" style="--c:#ea580c"><i data-ic="dumbbell"></i></span><span class="sm-t">Sport<small>Regeln, Training, Abläufe</small></span></button>
       <p class="sm-sec">Mehr</p>
-      <button data-view="rewards" title="Belohnungen"><span class="sm-ic">🪙</span><span class="sm-l">Belohnungen</span></button>
-      <button data-go="flixshop" title="Flix-Shop"><span class="sm-ic">🦊</span><span class="sm-l">Flix-Shop</span></button>
-      <button data-view="settings" title="Einstellungen"><span class="sm-ic">⚙️</span><span class="sm-l">Einstellungen</span></button>
-      <button data-go="feedback" title="Feedback geben"><span class="sm-ic">💬</span><span class="sm-l">Feedback geben</span></button>
+      <button data-view="rewards" title="Belohnungen"><span class="sm-ic" style="--c:#ffb300"><i data-ic="trophy"></i></span><span class="sm-l">Belohnungen</span></button>
+      <button data-go="flixshop" title="Flix-Shop"><span class="sm-ic" style="--c:#f2711c"><i data-ic="shopping-bag"></i></span><span class="sm-l">Flix-Shop</span></button>
+      <button data-view="settings" title="Einstellungen"><span class="sm-ic" style="--c:#8e8e93"><i data-ic="settings"></i></span><span class="sm-l">Einstellungen</span></button>
+      <button data-go="feedback" title="Feedback geben"><span class="sm-ic" style="--c:#32ade6"><i data-ic="message-square"></i></span><span class="sm-l">Feedback geben</span></button>
     </div>
+    <div class="sm-mol" aria-label="M.O.L DOC, From Vibe to Venture"><b>MD</b><span>M.O.L DOC<small>From Vibe to Venture</small></span></div>
   </aside>
 
   <!-- Dialog: Stundenplan-Feld -->
   <dialog id="dlg-lesson">
     <form method="dialog" class="dlg">
-      <h2 id="lesson-title">Stunde</h2>
-      <label>Fach<input name="subject" list="subject-options" autocomplete="off" placeholder="z. B. Mathe"></label>
-      <div class="color-field"><span>Farbe für dieses Fach</span><div class="color-pick" id="lesson-colors" role="radiogroup" aria-label="Fachfarbe"></div></div>
-      <label>Raum<input name="room" autocomplete="off" placeholder="z. B. 204"></label>
-      <label>Lehrkraft<input name="teacher" autocomplete="off" placeholder="z. B. Fr. Müller"></label>
-      <label class="bring-field">🎒 Mitbringen für dieses Fach<input name="bring" autocomplete="off" placeholder="z. B. Zirkel, Geodreieck, Atlas"><span class="muted small">Steht dann automatisch auf deiner Packliste für den Tag.</span></label>
-      <label>Länge
-        <select name="span">
-          <option value="1">Einzelstunde</option>
-          <option value="2">Block (Doppelstunde)</option>
-        </select>
-      </label>
-      <label class="check-label" id="nobreak-wrap" hidden><input type="checkbox" name="nobreak" style="width:auto"> Ohne Pause dazwischen (am Stück unterrichtet)</label>
-      <label>Regulärer Entfall (fällt regelmäßig aus)
-        <select name="skip"></select>
-      </label>
+      <div class="dlg-title"><h2 id="lesson-title">Stunde</h2><p class="muted small" id="lesson-sub"></p></div>
+      <div id="lesson-chips" class="chip-row chip-scroll"></div>
+      <label>Fach<input name="subject" autocomplete="off" placeholder="Oben antippen oder hier eintippen"></label>
+      <div class="two">
+        <label>Raum<input name="room" autocomplete="off" placeholder="z. B. 204"></label>
+        <label>Lehrkraft<input name="teacher" autocomplete="off" placeholder="z. B. Fr. Müller"></label>
+      </div>
+      <label class="switch-row"><span><b>Doppelstunde</b><small id="lesson-block-sub"></small></span><input type="checkbox" name="block" class="switch"></label>
+      <label class="switch-row" id="nobreak-wrap" hidden><span><b>Ohne Pause dazwischen</b><small>Die Pause fällt weg oder liegt woanders</small></span><input type="checkbox" name="nobreak" class="switch"></label>
       <label>Wann
         <select name="weeks">
           <option value="all">Jede Woche</option>
@@ -696,16 +682,22 @@
           <option value="B">Nur in der B-Woche</option>
         </select>
       </label>
+      <details class="dlg-more" id="lesson-more">
+        <summary>Farbe, Mitbringen und Entfall <i data-ic="chevron-down"></i></summary>
+        <div class="color-field"><span>Farbe für dieses Fach</span><div class="color-pick" id="lesson-colors" role="radiogroup" aria-label="Fachfarbe"></div></div>
+        <label>Mitbringen<input name="bring" autocomplete="off" placeholder="z. B. Zirkel, Geodreieck, Atlas"></label>
+        <label>Fällt regelmäßig aus
+          <select name="skip"></select>
+        </label>
+      </details>
       <div class="dlg-actions">
-        <button value="clear" class="btn danger-text">Leeren</button>
+        <button value="clear" class="btn danger-text" id="lesson-clear">Leeren</button>
         <span class="spacer"></span>
         <button value="cancel" class="btn">Abbrechen</button>
         <button value="save" class="btn primary">Speichern</button>
       </div>
     </form>
   </dialog>
-
-  <!-- Dialog: Pause -->
   <dialog id="dlg-pause">
     <form method="dialog" class="dlg">
       <h2 id="pause-title">Pause</h2>
@@ -789,19 +781,20 @@
       <h2 id="homework-title">Neue Hausaufgabe</h2>
       <input type="hidden" name="kind" value="">
       <div class="segmented hw-kind" id="hw-kind">
-        <button type="button" data-kind="">📚 Hausaufgabe</button>
-        <button type="button" data-kind="vortrag">🎤 Vortrag / Referat</button>
+        <button type="button" data-kind="">Hausaufgabe</button>
+        <button type="button" data-kind="vortrag">Vortrag</button>
       </div>
       <label>Fach<input name="subject" list="subject-options" autocomplete="off" placeholder="z. B. Englisch"></label>
-      <div id="hw-subj-chips" class="chip-row"></div>
+      <div id="hw-subj-chips" class="chip-row chip-scroll"></div>
       <label><span id="hw-text-label">Aufgabe</span><textarea name="text" rows="3" placeholder="z. B. Buch S. 42, Nr. 3"></textarea></label>
       <label><span id="hw-due-label">Fällig am</span><input name="due" type="date"></label>
+      <div id="hw-due-chips" class="chip-row"></div>
       <p id="homework-due-hint" class="muted small"></p>
       <div class="vt-plan" id="vt-plan" hidden>
-        <label class="check-label"><input type="checkbox" name="vtplan" checked style="width:auto"> 🗓 Vorbereitungsplan anlegen</label>
+        <label class="check-label"><input type="checkbox" name="vtplan" checked style="width:auto"> Vorbereitungsplan anlegen</label>
         <ul class="vt-steps" id="vt-preview"></ul>
       </div>
-      <label class="check-label cal-check"><input type="checkbox" name="tocal" style="width:auto"> 📅 Auch in meinen Kalender eintragen (mit Erinnerung am Vortag)</label>
+      <label class="check-label cal-check"><input type="checkbox" name="tocal" style="width:auto"> In meinen Kalender eintragen, mit Erinnerung am Vortag</label>
       <div class="dlg-actions">
         <button value="delete" class="btn danger-text" id="homework-delete">Löschen</button>
         <span class="spacer"></span>
@@ -829,7 +822,7 @@
       <label>Datum<input name="date" type="date"></label>
       <label>Themen (eins pro Zeile)<textarea name="note" rows="4" placeholder="z. B.&#10;Bruchrechnen&#10;Prozentrechnung"></textarea></label>
       <label>Titel (optional)<input name="title" autocomplete="off" placeholder="z. B. Vokabeltest Unit 3"></label>
-      <label class="check-label cal-check"><input type="checkbox" name="tocal" style="width:auto"> 📅 Auch in meinen Kalender eintragen (mit Erinnerung am Vortag)</label>
+      <label class="check-label cal-check"><input type="checkbox" name="tocal" style="width:auto"> In meinen Kalender eintragen, mit Erinnerung am Vortag</label>
       <div class="dlg-actions">
         <button value="delete" class="btn danger-text" id="event-delete">Löschen</button>
         <span class="spacer"></span>
@@ -958,10 +951,10 @@
     <form method="dialog" class="dlg">
       <h2 id="imp-title">Karten hinzufügen</h2>
       <div id="imp-start">
-        <div class="imp-choices">
-          <button type="button" class="imp-choice" id="imp-photo-btn"><span class="ic">📷</span><b>Foto einer Vokabelseite</b><span class="small muted">Gedruckte Listen klappen am besten</span></button>
-          <button type="button" class="imp-choice" id="imp-paste-btn"><span class="ic">📋</span><b>Liste einfügen</b><span class="small muted">z. B. aus einer Nachricht kopiert</span></button>
-          <button type="button" class="imp-choice" id="imp-one-btn"><span class="ic">✎</span><b>Einzeln eintippen</b><span class="small muted">Karte für Karte</span></button>
+        <div class="ui-group imp-list">
+          <button type="button" class="ui-row" id="imp-photo-btn"><i data-ic="camera" data-tile="var(--blue)"></i><span class="ui-row-t"><b>Vokabeln scannen</b><small>Gedruckte Liste oder Buchseite fotografieren</small></span><i data-ic="chevron-right" class="ui-chev"></i></button>
+          <button type="button" class="ui-row" id="imp-paste-btn"><i data-ic="clipboard" data-tile="var(--green)"></i><span class="ui-row-t"><b>Liste einfügen</b><small>Aus einer Nachricht oder Datei kopiert</small></span><i data-ic="chevron-right" class="ui-chev"></i></button>
+          <button type="button" class="ui-row" id="imp-one-btn"><i data-ic="pencil" data-tile="var(--orange)"></i><span class="ui-row-t"><b>Selbst eintippen</b><small>Karte für Karte</small></span><i data-ic="chevron-right" class="ui-chev"></i></button>
         </div>
         <label class="imp-lang">Sprache der Vokabeln
           <select id="imp-lang">
@@ -972,25 +965,21 @@
             <option value="deu">nur Deutsch</option>
           </select>
         </label>
-        <input type="file" id="imp-file" accept="image/*" hidden>
+        <p class="muted small imp-tip">Handgeschrieben? Am iPhone öffnest du das Foto in der Fotos-App, hältst den Finger auf den Text, kopierst ihn und nimmst hier „Liste einfügen“.</p>
       </div>
       <div id="imp-paste" hidden>
         <p class="muted small">Eine Vokabel pro Zeile. Trenne die Seiten mit Bindestrich, Gleichheitszeichen, Doppelpunkt oder Tab, z. B. <b>apple - Apfel</b>.</p>
         <textarea id="imp-text" rows="8" placeholder="apple - Apfel&#10;house = Haus&#10;to run: rennen"></textarea>
       </div>
-      <div id="imp-progress" hidden>
-        <img id="imp-preview" class="imp-preview" alt="">
-        <p id="imp-status" class="center">Lese Foto …</p>
-        <div class="q-bar"><span id="imp-bar" style="width:0%"></span></div>
-        <p class="muted small center">Beim ersten Mal lädt die Texterkennung kurz (einige MB).</p>
-      </div>
       <div id="imp-review" hidden>
         <p class="muted small" id="imp-hint"></p>
+        <div id="imp-cols" class="imp-cols" hidden></div>
         <div class="imp-head"><span id="imp-front-h">Vorderseite</span><span id="imp-back-h">Rückseite</span><span></span></div>
         <div id="imp-rows" class="imp-rows"></div>
         <div class="row gap wrap">
-          <button type="button" class="btn" id="imp-add-row">＋ Zeile</button>
-          <button type="button" class="btn" id="imp-swap">⇄ Seiten tauschen</button>
+          <button type="button" class="btn small-btn" id="imp-add-row"><i data-ic="plus"></i> Zeile</button>
+          <button type="button" class="btn small-btn" id="imp-swap"><i data-ic="repeat"></i> Seiten tauschen</button>
+          <button type="button" class="btn small-btn" id="imp-more-photo" hidden><i data-ic="camera"></i> Noch eine Seite</button>
         </div>
       </div>
       <div class="dlg-actions">
@@ -1006,13 +995,13 @@
   <!-- Dialog: Lernen -->
   <dialog id="dlg-learn" class="learn-dlg">
     <form method="dialog" class="dlg">
-      <div class="row gap">
-        <b id="learn-deck"></b><span class="spacer"></span>
+      <div class="k-top">
+        <button value="cancel" class="k-x" aria-label="Beenden"><i data-ic="x"></i></button>
+        <div class="q-bar"><span id="learn-bar" style="width:0%"></span></div>
         <span class="muted small" id="learn-count"></span>
-        <button value="cancel" class="btn" aria-label="Beenden">✕</button>
       </div>
-      <div class="q-bar"><span id="learn-bar" style="width:0%"></span></div>
-      <div id="learn-stage"></div>
+      <b id="learn-deck" class="kd-title"></b>
+      <div id="learn-stage" tabindex="-1" autofocus></div>
     </form>
   </dialog>
 
@@ -1089,39 +1078,72 @@
   <datalist id="subject-options"></datalist>
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=3.00"></script>
-  <script src="app.js?v=3.00"></script>
-  <script src="calc.js?v=3.00"></script>
-  <script src="calc2.js?v=3.00"></script>
-  <script src="music.js?v=3.00"></script>
-  <script src="music2.js?v=3.00"></script>
-  <script src="music3.js?v=3.00"></script>
-  <script src="mathsprint.js?v=3.00"></script>
-  <script src="geo-data.js?v=3.00"></script>
-  <script src="faecher.js?v=3.00"></script>
-  <script src="lernspiele.js?v=3.00"></script>
-  <script src="faecher2.js?v=3.00"></script>
-  <script src="englisch2.js?v=3.00"></script>
-  <script src="chemie.js?v=3.00"></script>
-  <script src="chemie2.js?v=3.00"></script>
-  <script src="bio2.js?v=3.00"></script>
-  <script src="bio3.js?v=3.00"></script>
-  <script src="mathe3.js?v=3.00"></script>
-  <script src="mathe4.js?v=3.00"></script>
-  <script src="deutsch3.js?v=3.00"></script>
-  <script src="faecher3.js?v=3.00"></script>
-  <script src="physik.js?v=3.00"></script>
-  <script src="faecher4.js?v=3.00"></script>
-  <script src="faecher5.js?v=3.00"></script>
-  <script src="faecher6.js?v=3.00"></script>
-  <script src="faecher7.js?v=3.00"></script>
-  <script src="spiele.js?v=3.00"></script>
-  <script src="geo-world.js?v=3.00"></script>
-  <script src="geo.js?v=3.00"></script>
-  <script src="geo2.js?v=3.00"></script>
-  <script src="mascot.js?v=3.00"></script>
-  <script src="flix2.js?v=3.00"></script>
-  <script src="tages.js?v=3.00"></script>
-  <script src="retention.js?v=3.00"></script>
+  <script src="config.js?v=3.10"></script>
+  <script src="icons.js?v=3.10"></script>
+  <script src="ferien-data.js?v=3.10"></script>
+  <script src="heute.js?v=3.10"></script>
+  <script src="app.js?v=3.10"></script>
+  <script src="scan.js?v=3.10"></script>
+  <script src="plan.js?v=3.10"></script>
+  <script src="schrift.js?v=3.10"></script>
+  <script src="calc.js?v=3.10"></script>
+  <script src="calc2.js?v=3.10"></script>
+  <script src="music.js?v=3.10"></script>
+  <script src="music2.js?v=3.10"></script>
+  <script src="music3.js?v=3.10"></script>
+  <script src="mathsprint.js?v=3.10"></script>
+  <script src="geo-data.js?v=3.10"></script>
+  <script src="quizarten.js?v=3.10"></script>
+  <script src="faecher.js?v=3.10"></script>
+  <script src="lernspiele.js?v=3.10"></script>
+  <script src="faecher2.js?v=3.10"></script>
+  <script src="englisch2.js?v=3.10"></script>
+  <script src="chemie.js?v=3.10"></script>
+  <script src="chemie2.js?v=3.10"></script>
+  <script src="bio2.js?v=3.10"></script>
+  <script src="bio3.js?v=3.10"></script>
+  <script src="mathe3.js?v=3.10"></script>
+  <script src="mathe4.js?v=3.10"></script>
+  <script src="deutsch3.js?v=3.10"></script>
+  <script src="faecher3.js?v=3.10"></script>
+  <script src="physik.js?v=3.10"></script>
+  <script src="faecher4.js?v=3.10"></script>
+  <script src="faecher5.js?v=3.10"></script>
+  <script src="faecher6.js?v=3.10"></script>
+  <script src="faecher7.js?v=3.10"></script>
+  <script src="sprachen.js?v=3.10"></script>
+  <script src="latein2.js?v=3.10"></script>
+  <script src="englisch3.js?v=3.10"></script>
+  <script src="deutsch4.js?v=3.10"></script>
+  <script src="franzoesisch2.js?v=3.10"></script>
+  <script src="spanisch2.js?v=3.10"></script>
+  <script src="insta.js?v=3.10"></script>
+  <script src="werkzeug.js?v=3.10"></script>
+  <script src="mathe5.js?v=3.10"></script>
+  <script src="mathe6.js?v=3.10"></script>
+  <script src="physik2.js?v=3.10"></script>
+  <script src="info2.js?v=3.10"></script>
+  <script src="chemie3.js?v=3.10"></script>
+  <script src="bio4.js?v=3.10"></script>
+  <script src="spiele.js?v=3.10"></script>
+  <script src="arcade.js?v=3.10"></script>
+  <script src="cooldown.js?v=3.10"></script>
+  <script src="vorschau.js?v=3.10"></script>
+  <script src="geo-world.js?v=3.10"></script>
+  <script src="geo.js?v=3.10"></script>
+  <script src="geo2.js?v=3.10"></script>
+  <script src="bausteine8.js?v=3.10"></script>
+  <script src="geo3.js?v=3.10"></script>
+  <script src="geschichte8.js?v=3.10"></script>
+  <script src="religion8.js?v=3.10"></script>
+  <script src="politik8.js?v=3.10"></script>
+  <script src="kunst8.js?v=3.10"></script>
+  <script src="musik8.js?v=3.10"></script>
+  <script src="fragen2.js?v=3.10"></script>
+  <script src="mascot.js?v=3.10"></script>
+  <script src="flix2.js?v=3.10"></script>
+  <script src="karten.js?v=3.10"></script>
+  <script src="tages.js?v=3.10"></script>
+  <script src="retention.js?v=3.10"></script>
 </body>
 </html>

@@ -56,7 +56,7 @@
     <h3>Haftung für Inhalte</h3>
     <p>Die Inhalte dieser App wurden mit Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität (zum Beispiel von Ferienterminen oder berechneten Notendurchschnitten) kann jedoch keine Gewähr übernommen werden. Für Inhalte, die Nutzerinnen und Nutzer selbst eintragen, sind diese selbst verantwortlich.</p>
     <h3>Verwendete Schriften und Grafiken</h3>
-    <p class="muted">Länderflaggen: <a href="https://github.com/twitter/twemoji" rel="noopener">Twemoji</a> von Twitter, Inc. und weiteren, Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="noopener">CC BY 4.0</a>, als Schrift aufbereitet von TalkJS (country-flag-emoji-polyfill, MIT-Lizenz). Alle Schriften und Bibliotheken liegen direkt auf unserem Server; beim Laden werden keine Daten an fremde Anbieter geschickt.</p>
+    <p class="muted">Länderflaggen: <a href="https://github.com/twitter/twemoji" rel="noopener">Twemoji</a> von Twitter, Inc. und weiteren, Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="noopener">CC BY 4.0</a>, als Schrift aufbereitet von TalkJS (country-flag-emoji-polyfill, MIT-Lizenz). Schrift im Hausaufgabenheft: Patrick Hand (SIL Open Font License 1.1). Symbole: <a href="https://lucide.dev" rel="noopener">Lucide</a> (ISC-Lizenz, Teile MIT-Lizenz). Rechner und Graphen: math.js (Apache-2.0). Texterkennung für Karteikarten: Tesseract.js (Apache-2.0). Die Lizenztexte liegen im Ordner <code>vendor</code>. Alle Schriften und Bibliotheken liegen direkt auf unserem Server; beim Laden werden keine Daten an fremde Anbieter geschickt.</p>
     <h3>Haftung für Links</h3>
     <p>Für Inhalte externer Webseiten, auf die verlinkt wird, sind ausschließlich deren Betreiber verantwortlich. Bei Bekanntwerden von Rechtsverletzungen werden solche Links umgehend entfernt.</p>
   </section>
@@ -84,7 +84,7 @@
     <p>NextClassmate ist von leopoldbeuer-code.github.io/Schul-/ nach <a href="https://nextclassmate.github.io/">nextclassmate.github.io</a> umgezogen. Die alte Adresse leitet hierher weiter. Weil dein Browser die Daten für jede Adresse getrennt speichert, kannst du sie beim Umzug mitnehmen: Die alte Seite schickt deine auf dem Gerät gespeicherten NextClassmate-Daten direkt in deinem Browser an die neue Seite, oder du überträgst sie selbst mit einem Umzugs-Code. Dabei geht nichts über unseren Server oder an andere Dienste, es bleibt alles auf deinem Gerät. Übernommen werden nur Einträge von NextClassmate. Wenn du ein Konto hast, kannst du dich an der neuen Adresse auch einfach wieder anmelden; deine Daten auf dem Server bleiben dieselben.</p>
 
     <h3>4. Nutzung ohne Konto</h3>
-    <p>Alles, was du einträgst (Stundenplan, Hausaufgaben, Termine, Noten, Karteikarten, Profilangaben wie Vorname, Schulart, Klasse und Bundesland), wird nur im Speicher deines Browsers auf deinem Gerät abgelegt (localStorage). Diese Daten werden nicht an uns übertragen. Du kannst sie in den Einstellungen unter „Alle Daten löschen“ jederzeit entfernen.</p>
+    <p>Alles, was du einträgst (Stundenplan, Hausaufgaben, Termine, Noten, Karteikarten, Lernstand und Quiz-Ergebnisse, Spielstände, Münzen und Trophäen, die Zeichen deiner eigenen Schrift, Profilangaben wie Vorname, Schulart, Klasse und Bundesland), wird nur im Speicher deines Browsers auf deinem Gerät abgelegt (localStorage). Diese Daten werden nicht an uns übertragen. Du kannst sie in den Einstellungen unter „Alle Daten löschen“ jederzeit entfernen.</p>
 
     <h3>5. Nutzung mit Konto</h3>
     <p>Wenn du ein Konto erstellst, nutzen wir den Dienst Supabase (Supabase, Inc., 970 Toa Payoh North #07-04, Singapur 318992). Die Daten liegen in einem Rechenzentrum in der EU, in Irland (Amazon Web Services, Region eu-west-1). Gespeichert werden:</p>
@@ -99,13 +99,13 @@
     <p><b>Löschen:</b> In den Einstellungen unter „Konto“ → „Konto löschen“ werden dein Konto und alle Daten darin sofort vom Server gelöscht.</p>
 
     <h3>6. Ferientermine</h3>
-    <p>Damit NextClassmate die Schulferien anzeigen kann, ruft die App die Ferientermine für dein Bundesland bei ferien-api.de ab. Dabei werden nur das Bundesland und, technisch bedingt, deine IP-Adresse übertragen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.</p>
+    <p>Die Ferientermine aller Bundesländer sind in der App gespeichert. Der Ferien-Timer sucht auf deinem Gerät die Termine für dein Bundesland heraus. Dafür werden keine Daten übertragen.</p>
 
     <h3>6a. Wetter</h3>
     <p>Für die Wetteranzeige auf „Heute“ ruft die App das Wetter bei Open-Meteo ab (open-meteo.com, Schweiz). Dabei werden nur die ungefähren Koordinaten der Hauptstadt deines Bundeslandes oder des Orts übertragen, den du in den Einstellungen einträgst, und technisch bedingt deine IP-Adresse. Wenn du in den Einstellungen einen Ort suchst, wird der eingegebene Ortsname an den Ortssuche-Dienst von Open-Meteo geschickt, um die Koordinaten zu finden. Deinen Standort per GPS fragen wir nicht ab. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.</p>
 
-    <h3>7. Fotos für Karteikarten</h3>
-    <p>Wenn du ein Foto von einer Vokabelliste machst, wird es direkt auf deinem Gerät ausgewertet. Das Foto wird nicht hochgeladen und nicht gespeichert.</p>
+    <h3>7. Fotos scannen (Vokabellisten und Stundenpläne)</h3>
+    <p>Wenn du ein Foto von einer Vokabelliste oder einem Stundenplan machst oder auswählst, wird es direkt auf deinem Gerät ausgewertet (Texterkennung mit Tesseract.js). Das Foto wird nicht hochgeladen und nicht gespeichert.</p>
 
     <h3>7a. Mikrofon und Spracherkennung (Englisch: Aussprache und Dialoge)</h3>
     <p>Beim Aussprache-Üben kannst du ein Wort oder einen Satz ins Mikrofon sprechen. Für die Erkennung nutzt NextClassmate die eingebaute Spracherkennung deines Browsers (Web Speech API). Dein Browser schickt die Aufnahme dazu meistens an die Server seines Herstellers und bekommt nur den erkannten Text zurück:</p>
@@ -145,6 +145,9 @@
 
     <h3>9b. Was nur auf deinem Gerät passiert</h3>
     <p>Taschenrechner, Graphen, das Musik-Tool (Klavier, Noten schreiben, Abspielen), der Fokus-Timer, Flix und die Schrift-Funktion laufen komplett auf deinem Gerät. Dafür werden keine Daten an einen Server geschickt.</p>
+
+    <h3>9c. Links zu Instagram und anderen sozialen Netzwerken</h3>
+    <p>In der App gibt es einfache Links zu unseren Profilen bei sozialen Netzwerken, zum Beispiel Instagram (Meta Platforms Ireland Limited, Merrion Road, Dublin 4, Irland). Solange du nicht darauf tippst, lädt NextClassmate nichts von diesen Diensten und schickt ihnen keine Daten. Erst wenn du einen Link öffnest, verbindet sich dein Browser oder die App des Netzwerks mit dem Dienst; dafür gilt dessen eigene Datenschutzerklärung. Belohnungen in der App hängen nie davon ab, ob du einem Profil folgst, etwas likst oder einen Link öffnest.</p>
 
     <h3>10. Kinder und Jugendliche</h3>
     <p>NextClassmate richtet sich an Schülerinnen und Schüler. Beim ersten Öffnen fragen wir, ob du mindestens 16 Jahre alt bist (vgl. Art. 8 DSGVO, in Deutschland liegt die Grenze bei 16 Jahren). Die Antwort wird nur auf deinem Gerät gespeichert. Wer jünger als 16 ist, nutzt NextClassmate ohne Konto und ohne Klassen-Funktion. Dann bleiben alle Daten nur auf dem eigenen Gerät und werden nicht an uns übertragen. Die Spracherkennung (Punkt 7a) können unter 16-Jährige nur nutzen, wenn ihre Eltern einverstanden sind.</p>

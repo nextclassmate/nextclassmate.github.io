@@ -100,7 +100,7 @@ function bioSvg(d, o = {}) {
     if (p.deco) { s += `<g class="bd-deco">${p.svg}</g>`; continue; }
     const cls = ['bd-part', o.sel === p.id && 'sel', o.ok === p.id && 'ok', o.bad === p.id && 'bad'].filter(Boolean).join(' ');
     // dünne Linien bekommen eine unsichtbare, breite Tippfläche
-    const hit = /fill="none"/.test(p.svg) ? p.svg.replace(/stroke-width="[\d.]+"/g, 'stroke-width="18"').replace(/stroke="[^"]+"/g, 'stroke="transparent"') : '';
+    const hit = /fill="none"/.test(p.svg) && !/fill="#/.test(p.svg) ? p.svg.replace(/stroke-width="[\d.]+"/g, 'stroke-width="18"').replace(/stroke="[^"]+"/g, 'stroke="transparent"') : '';
     s += `<g class="${cls}" data-p="${p.id}"><title>${o.labels || o.sel === p.id ? p.name : ''}</title>${p.svg}${hit}</g>`;
   }
   const lab = (p) => `<text x="${p.lx}" y="${p.ly}" class="bd-label">${p.name}</text>`;
@@ -263,7 +263,7 @@ let bioTab = localStorage.getItem('schulplaner.biotab') || 'quiz', bioForce = fa
   if (typeof renderFach !== 'function') return;
   const orig = renderFach;
   renderFach = function (subj, ...a) {
-    if (subj === 'bio' && !bioForce && bioTab !== 'quiz' && !fqs.mode.bio && $('#bio-main .bio-card')) return;
+    if (subj === 'bio' && !bioForce && bioTab !== 'quiz' && !fqs.mode.bio && $('#bio-main .bio-card, #bio-main .wz-shelf-wrap')) return;
     bioForce = false;
     const res = orig.call(this, subj, ...a);
     if (subj !== 'bio' || fqs.mode.bio) return res;

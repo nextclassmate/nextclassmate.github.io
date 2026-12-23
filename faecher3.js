@@ -24,7 +24,7 @@ function f3Tabs(subj, TABS, cls, make) {
   const orig = renderFach;
   renderFach = function (s, ...a) {
     if (s === subj && !TABS.some(([k]) => k === st.tab)) st.tab = 'quiz';
-    if (s === subj && !st.force && st.tab !== 'quiz' && !fqs.mode[subj] && $(`#${subj}-main .f3-card`)) return;
+    if (s === subj && !st.force && st.tab !== 'quiz' && !fqs.mode[subj] && $(`#${subj}-main .f3-card, #${subj}-main .wz-shelf-wrap`)) return;
     if (s === subj) st.force = false;
     const res = orig.call(this, s, ...a);
     if (s !== subj || fqs.mode[subj]) return res;
@@ -34,6 +34,7 @@ function f3Tabs(subj, TABS, cls, make) {
       if (st.tab === k) return; st.tab = k; localStorage.setItem(`schulplaner.f3tab.${subj}`, k); st.force = true; renderFach(subj);
     } }, el('span', { class: 'en-ti' }, n.split(' ')[0]), el('span', { class: 'en-tl' }, n.split(' ').slice(1).join(' ')))));
     if (intro) intro.after(tabs); else box.prepend(tabs);
+    const on = tabs.querySelector('.active'); if (on) tabs.scrollLeft = on.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2; // aktiven Bereich in die Mitte schieben
     if (st.tab !== 'quiz') {
       [...box.children].forEach((c) => { if (c !== intro && c !== tabs) c.hidden = true; });
       const m = make[st.tab]; if (m) box.append(m());

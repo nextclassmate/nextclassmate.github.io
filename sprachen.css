@@ -79,5 +79,11 @@
 .sx-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 8px; } .sx-facts > div { padding: 11px 13px; border-radius: 14px; background: color-mix(in srgb, var(--text) 4%, transparent); font-size: 14.5px; line-height: 1.45; } .sx-facts b { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 2px; }
 /* Römisches Haus */
 .sx-domus { width: 100%; max-width: 620px; height: auto; display: block; margin: 8px auto; border-radius: 14px; } .sx-domus .rm { cursor: pointer; } .sx-domus .rm > rect { stroke: #6b4a2b; stroke-width: 4; transition: filter .15s; } .sx-domus .rm:hover > rect { filter: brightness(1.07); } .sx-domus .rm:focus { outline: none; } .sx-domus .rm:focus-visible > rect { stroke: #2563eb; } .sx-domus .rm.on > rect { stroke: #e11d48; stroke-width: 6; } .sx-domus .rm.ok > rect { fill: #a7e3b4; } .sx-domus text { fill: #4a2f17; font-size: 15px; font-weight: 700; text-anchor: middle; pointer-events: none; }
-@media (max-width: 520px) { .sx-table th, .sx-table td { padding: 8px; } .sx-puz td { padding: 4px; } .sx-cell { min-width: 80px; padding: 4px 6px; } .sx-sheet { padding-right: 12px; } }
-@media (prefers-reduced-motion: reduce) { .sx-card { min-width: 0; } .sx-card > * { min-width: 0; } .sx-card .ui-chip { margin-left: 6px; } .sx-card .small-btn .ui-i { margin-left: -4px; }
+@media (max-width: 520px) { .sx-table th, .sx-table td { padding: 8px; } .sx-puz td { padding: 4px; } .sx-cell { min-width: 66px; padding: 4px 5px; } .sx-puz :is(th, td) { padding: 4px 3px; } .sx-sheet { padding-right: 12px; } }
+.sx-card { min-width: 0; } .sx-card > * { min-width: 0; } .sx-card .ui-chip { margin-left: 6px; } .sx-card .small-btn .ui-i { margin-left: -4px; }
+/* Reiter der Sprachen: so viele pro Zeile, wie ohne Abschneiden passen */
+:is(#view-latein, #view-englisch, #view-deutsch, #view-franzoesisch, #view-spanisch) .mus-tabs.en-tabs { grid-template-columns: repeat(auto-fit, minmax(86px, 1fr)) !important; }
+@media (prefers-reduced-motion: reduce) { .sx-card, .sx-card * { animation: none !important; transition: none !important; } }
+:is(#view-latein, #view-englisch, #view-deutsch, #view-franzoesisch, #view-spanisch) .geo-mode b { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
+@media (max-width: 520px) { .sx-tl text { font-size: 25px !important; } }
+.sx-card { scroll-margin-top: 84px; }

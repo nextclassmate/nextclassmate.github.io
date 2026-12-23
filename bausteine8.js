@@ -14,7 +14,7 @@ const f8Num = (n) => Math.round(n).toLocaleString('de-DE');
 
 // Karte mit Überschrift. right: kleine Anzeige rechts (Punkte, Runde)
 const f8Card = (cls = '') => el('div', { class: `card f8-card f3-card geo2-card ${cls}` });
-const f8Head = (title, sub, right) => el('div', { class: 'f8-head' }, el('div', { class: 'grow' }, el('h2', {}, title), sub ? el('p', { class: 'muted small' }, sub) : null), right != null ? el('div', { class: 'f8-chip' }, right) : null);
+const f8Head = (title, sub, right) => el('div', { class: 'f8-head' }, el('h2', {}, title), right != null ? el('div', { class: 'f8-chip' }, right) : null, sub ? el('p', { class: 'muted small' }, sub) : null);
 const f8Bar = (part) => el('div', { class: 'f8-bar' }, el('i', { style: `width:${Math.round(100 * Math.max(0, Math.min(1, part)))}%` }));
 
 // Fertig: Sterne (0 bis 3), Belohnung und Rekord. better(neu, alt) entscheidet, was ein Rekord ist

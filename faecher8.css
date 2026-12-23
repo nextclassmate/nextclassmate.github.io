@@ -1,8 +1,8 @@
 /* Ausgebaute Fächer: Geografie, Geschichte, Religion, Politik, Kunst, Musik (nach look.css laden) */
 .f8-card { min-width: 0; overflow: hidden; }
 .f8-card > * + * { margin-top: 12px; }
-.f8-head { display: flex; align-items: flex-start; gap: 10px; }
-.f8-head h2 { margin: 0; } .f8-head p { margin: 4px 0 0; } .f8-head .grow { flex: 1; min-width: 0; }
+.f8-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 4px 10px; }
+.f8-head h2 { margin: 0; } .f8-head p { margin: 0; grid-column: 1 / -1; }
 .f8-chip { flex: none; padding: 4px 10px; border-radius: 99px; background: var(--fill, #0001); font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .f8-bar { height: 6px; border-radius: 99px; background: var(--fill, #0001); overflow: hidden; }
 .f8-bar i { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width .35s ease; }
@@ -84,3 +84,14 @@
 /* Der Titel steht schon oben in der Leiste */
 :is(#geo-main, #geschichte-main, #religion-main, #politik-main, #kunst-main) > .geo-intro { display: none; }
 @media (max-width: 560px) { .f8-card :is(.g3-map:not(.prev), .g3-map.big, .f8-pic) { margin-left: -12px; margin-right: -12px; } }
+
+/* Politik und Wirtschaft */
+.p8-top { display: flex; align-items: flex-end; gap: 10px 22px; flex-wrap: wrap; } .p8-top small { display: block; color: var(--muted); font-size: 12px; } .p8-top b { font-size: 19px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.p8-days { display: flex; align-items: flex-end; gap: 4px; height: 42px; margin-left: auto; } .p8-days i { width: 9px; border-radius: 3px; background: var(--fill); } .p8-days .up { background: var(--green); } .p8-days .down { background: var(--red); }
+.p8-slide { display: block; font-size: 15px; } .p8-slide span { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; } .p8-slide b { font-variant-numeric: tabular-nums; white-space: nowrap; } .p8-slide input { width: 100%; margin: 6px 0 0; accent-color: var(--accent); min-height: 32px; }
+.p8-half svg { display: block; width: 100%; max-width: 440px; margin: 0 auto; } .p8-half circle { transition: opacity .2s; }
+.p8-parties { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 47%), 1fr)); gap: 8px; }
+.p8-parties button { text-align: left; border: 2px solid transparent; border-top: 5px solid var(--c); border-radius: 14px; background: var(--fill-2); color: var(--text); padding: 9px 10px; font: inherit; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 3px; } .p8-parties .on { border-color: var(--c); background: var(--card); box-shadow: var(--sh-1); }
+.p8-parties span { display: flex; justify-content: space-between; gap: 6px; font-size: 14px; line-height: 1.2; } .p8-parties i { font-style: normal; font-weight: 800; } .p8-parties small { display: flex; justify-content: space-between; gap: 6px; align-items: center; font-size: 11px; color: var(--muted); } .p8-parties em { display: flex; flex: none; gap: 2px; } .p8-parties u { width: 7px; height: 7px; border-radius: 50%; background: var(--fill); } .p8-parties .f { background: var(--c); }
+.p8-post { border-radius: 18px; border: 1px solid var(--line); background: var(--card); padding: 16px; box-shadow: var(--sh-1); } .p8-post header { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); font-weight: 600; } .p8-post header i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--fill); color: var(--text); font-style: normal; font-weight: 800; } .p8-post h3 { margin: 10px 0 6px; font-size: 19px; line-height: 1.25; } .p8-post p { margin: 0; line-height: 1.5; }
+.p8-chart svg { display: block; width: 100%; height: auto; }

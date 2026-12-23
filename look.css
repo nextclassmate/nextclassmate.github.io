@@ -177,3 +177,8 @@ dialog { border-radius: 26px; background: var(--card); box-shadow: 0 30px 80px r
 
 /* Stundenplan-Werkzeuge auf schmalen Handys */
 @media (max-width:350px){.tt-tools{gap:6px}.tt-tools .btn{padding-inline:8px;font-size:13px;min-width:0}}
+@media (max-width:350px){
+  .mus-instr>button{min-width:0;padding-inline:2px}.mus-instr small{font-size:10px;letter-spacing:-.02em}
+  #view-music .row.gap{flex-wrap:wrap}#view-music .geo-opts,#view-music .geo-opt{min-width:0;max-width:100%}#view-music .small-seg{max-width:100%;flex-wrap:wrap}
+}
+.row.x-inline{flex-wrap:wrap}

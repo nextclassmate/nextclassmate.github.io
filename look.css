@@ -174,3 +174,6 @@ dialog { border-radius: 26px; background: var(--card); box-shadow: 0 30px 80px r
 .hero { box-shadow: var(--sh-1); border-radius: var(--r-xl); } .hero::after { display: none; } .hero .greet { font-weight: 800; }
 /* Sehr schmale Handys: Knopfreihen dürfen umbrechen */
 @media (max-width: 360px) { .btn { padding-left: 11px; padding-right: 11px; font-size: 15px; } #view-timetable > :first-child, .row:has(> .ms-pdf), :has(> .ms-pdf) { flex-wrap: wrap; } .btn.ms-pdf { white-space: normal; } }
+
+/* Stundenplan-Werkzeuge auf schmalen Handys */
+@media (max-width:350px){.tt-tools{gap:6px}.tt-tools .btn{padding-inline:8px;font-size:13px;min-width:0}}

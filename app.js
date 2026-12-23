@@ -2935,7 +2935,8 @@ setupDialog(dlgFocus, (action) => {
 });
 dlgFocus.addEventListener('cancel', (e) => e.preventDefault());
 // Läuft noch ein Timer (z. B. nach dem Neuladen)?
-showFocus();
+// Laufenden Fokus nach dem Neuladen fortsetzen, aber erst wenn alles geladen ist
+document.addEventListener('DOMContentLoaded', showFocus);
 
 
 /* ---------- Pausen ---------- */

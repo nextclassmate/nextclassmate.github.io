@@ -1,40 +1,5 @@
-/* Geografie 2: Bereiche (Quiz, Entdecken, Sprint, Nachbarn) mit der Europakarte */
+/* Geografie 2: Bereiche der Geografie-Seite und der Europa-Sprint. Kartenspiel, Weltreise, Pin und Entdecken stehen in geo3.js */
 
-// Landgrenzen zwischen den Ländern der Karte
-const GEO_NB = {
-  Germany: ['Denmark', 'Poland', 'Czechia', 'Austria', 'Switzerland', 'France', 'Luxembourg', 'Belgium', 'Netherlands'],
-  France: ['Belgium', 'Luxembourg', 'Germany', 'Switzerland', 'Italy', 'Monaco', 'Andorra', 'Spain'],
-  Spain: ['France', 'Andorra', 'Portugal'], Portugal: ['Spain'],
-  Italy: ['France', 'Switzerland', 'Austria', 'Slovenia', 'San Marino', 'Vatican'],
-  Switzerland: ['Germany', 'France', 'Italy', 'Austria', 'Liechtenstein'],
-  Austria: ['Germany', 'Czechia', 'Slovakia', 'Hungary', 'Slovenia', 'Italy', 'Switzerland', 'Liechtenstein'],
-  Poland: ['Germany', 'Czechia', 'Slovakia', 'Ukraine', 'Belarus', 'Lithuania', 'Russia'],
-  Czechia: ['Germany', 'Poland', 'Slovakia', 'Austria'],
-  Slovakia: ['Czechia', 'Poland', 'Ukraine', 'Hungary', 'Austria'],
-  Hungary: ['Austria', 'Slovakia', 'Ukraine', 'Romania', 'Serbia', 'Croatia', 'Slovenia'],
-  Slovenia: ['Italy', 'Austria', 'Hungary', 'Croatia'],
-  Croatia: ['Slovenia', 'Hungary', 'Serbia', 'Bosnia and Herz.', 'Montenegro'],
-  'Bosnia and Herz.': ['Croatia', 'Serbia', 'Montenegro'],
-  Serbia: ['Hungary', 'Romania', 'Bulgaria', 'Macedonia', 'Montenegro', 'Bosnia and Herz.', 'Croatia'],
-  Montenegro: ['Croatia', 'Bosnia and Herz.', 'Serbia', 'Albania'],
-  Albania: ['Montenegro', 'Macedonia', 'Greece'],
-  Macedonia: ['Serbia', 'Bulgaria', 'Greece', 'Albania'],
-  Greece: ['Albania', 'Macedonia', 'Bulgaria'],
-  Bulgaria: ['Romania', 'Serbia', 'Macedonia', 'Greece'],
-  Romania: ['Hungary', 'Ukraine', 'Moldova', 'Bulgaria', 'Serbia'],
-  Moldova: ['Romania', 'Ukraine'],
-  Ukraine: ['Poland', 'Slovakia', 'Hungary', 'Romania', 'Moldova', 'Belarus', 'Russia'],
-  Belarus: ['Poland', 'Lithuania', 'Latvia', 'Russia', 'Ukraine'],
-  Lithuania: ['Latvia', 'Belarus', 'Poland', 'Russia'],
-  Latvia: ['Estonia', 'Lithuania', 'Belarus', 'Russia'],
-  Estonia: ['Latvia', 'Russia'],
-  Russia: ['Norway', 'Finland', 'Estonia', 'Latvia', 'Lithuania', 'Poland', 'Belarus', 'Ukraine'],
-  Finland: ['Sweden', 'Norway', 'Russia'], Sweden: ['Norway', 'Finland'], Norway: ['Sweden', 'Finland', 'Russia'],
-  Denmark: ['Germany'], Netherlands: ['Belgium', 'Germany'], Belgium: ['Netherlands', 'Germany', 'Luxembourg', 'France'],
-  Luxembourg: ['Belgium', 'Germany', 'France'], 'United Kingdom': ['Ireland'], Ireland: ['United Kingdom'],
-  Liechtenstein: ['Switzerland', 'Austria'], Monaco: ['France'], Andorra: ['France', 'Spain'], 'San Marino': ['Italy'], Vatican: ['Italy'],
-  Iceland: [], Malta: [], Cyprus: [],
-};
 const geo2C = (id) => GEO_EU.countries.find((c) => c.id === id);
 const geo2Put = (node, ...kids) => node.replaceChildren(...kids.filter((k) => k != null && k !== false));
 const geo2Best = (k) => Number(localStorage.getItem(`schulplaner.geo2.${k}`) || 0);
@@ -61,26 +26,6 @@ function geo2Map(onTap, getMarks) {
   return { box, draw };
 }
 const geo2ResetZoom = () => { geo.zoom = 1; geo.cx = geo.cy = null; };
-
-/* --- 🗺️ Entdecken --- */
-let geo2Sel = localStorage.getItem('schulplaner.geo2.sel') || 'Germany';
-function geo2ExploreCard() {
-  const card = el('div', { class: 'card geo2-card' });
-  const info = el('div', { class: 'geo2-info' });
-  const showInfo = () => {
-    const c = geo2C(geo2Sel); if (!c) return;
-    const nb = (GEO_NB[c.id] || []).map(geo2C).filter(Boolean);
-    if (typeof geoFlagFont === 'function') geoFlagFont();
-    geo2Put(info, el('div', { class: 'geo2-flag' }, geo2Flag(c)),
-      el('div', { class: 'grow' }, el('h3', {}, c.de), el('p', {}, `🏛 Hauptstadt: `, el('b', {}, c.cap)),
-        el('p', { class: 'small' }, nb.length ? `🤝 ${nb.length} ${nb.length === 1 ? 'Nachbarland' : 'Nachbarländer'}: ` : '🏝️ Keine Nachbarländer an Land.', ...nb.flatMap((n, i) => [i ? ', ' : '', el('button', { class: 'geo2-link', onclick: () => pick(n.id) }, n.de)]))));
-  };
-  const map = geo2Map((id) => pick(id), () => ({ hi: [geo2Sel], ok: GEO_NB[geo2Sel] || [], label: [geo2Sel] }));
-  function pick(id) { geo2Sel = id; localStorage.setItem('schulplaner.geo2.sel', id); map.draw(); showInfo(); }
-  showInfo();
-  geo2Put(card, el('h2', {}, '🗺️ Europa entdecken'), el('p', { class: 'muted small' }, 'Tippe ein Land an: Du siehst Flagge, Hauptstadt und Nachbarn (grün). Mit zwei Fingern zoomen.'), map.box, info);
-  return card;
-}
 
 /* --- ⏱️ Sprint: 60 Sekunden so viele Länder wie möglich --- */
 const gsp = { kind: localStorage.getItem('schulplaner.geo2.sprintKind') || 'land', on: false, end: 0, score: 0, miss: 0, q: null, last: [], timer: null, done: false, flash: null };
@@ -138,73 +83,30 @@ function geo2SprintCard() {
   return card;
 }
 
-/* --- 🤝 Nachbarn finden --- */
-const gnb = { n: 0, miss: 0, found: [], wrong: [], q: null, seen: [], done: false, revealed: false, total: 0 };
-const GNB_ROUND = 5;
-function geo2NbNext() {
-  const pool = Object.keys(GEO_NB).filter((k) => GEO_NB[k].length >= 2 && !gnb.seen.includes(k) && geo2C(k));
-  gnb.q = pool[Math.floor(Math.random() * pool.length)]; gnb.seen.push(gnb.q); gnb.found = []; gnb.wrong = []; gnb.revealed = false;
-}
-function geo2NbCard() {
-  const card = el('div', { class: 'card nq-card geo2-card' });
-  const restart = () => { gnb.n = 0; gnb.miss = 0; gnb.seen = []; gnb.done = false; gnb.q = null; gnb.total = 0; geo2ResetZoom(); draw(); };
-  const draw = () => {
-    const head = el('div', { class: 'row gap wrap' }, el('h2', { class: 'grow' }, '🤝 Nachbarn finden'));
-    if (gnb.done) {
-      const t = gnb.miss <= 2 ? 3 : gnb.miss <= 5 ? 2 : gnb.miss <= 9 ? 1 : 0;
-      const score = Math.max(0, gnb.total * 10 - gnb.miss * 5);
-      const rec = score > geo2Best('nb'); geo2SetBest('nb', score);
-      if (!gnb.rewarded) { gnb.rewarded = true; if (t && typeof earnTrophy === 'function') earnTrophy(t, 'Nachbarn finden'); if (typeof earn === 'function') earn(t >= 2 ? 5 : 2, 'Nachbarn finden', null); if (t === 3) confetti?.(70); }
-      geo2Put(card, head, el('div', { class: 'ear-res' }, el('div', { class: 'geo-res-score' }, String(score), el('span', {}, ' Punkte')),
-        el('p', {}, `${gnb.total} Nachbarn gefunden · ${gnb.miss} Fehler`), el('p', { class: 'muted small' }, rec ? '🏆 Neuer Rekord!' : `Rekord: ${geo2Best('nb')}`),
-        t ? el('p', { class: 'fq-troph' }, `+${t} 🏆 für die Spiele-Ecke`) : el('p', { class: 'muted small' }, 'Mit höchstens 9 Fehlern gibt es 🏆.'),
-        el('button', { class: 'btn primary', onclick: restart }, '↻ Nochmal')));
-      return;
-    }
-    if (!gnb.q) { gnb.rewarded = false; geo2NbNext(); }
-    const c = geo2C(gnb.q), nbs = GEO_NB[gnb.q], fb = el('div', { class: 'nq-fb' });
-    const allFound = nbs.every((x) => gnb.found.includes(x));
-    const map = geo2Map((id) => {
-      if (allFound || gnb.revealed || id === gnb.q || gnb.found.includes(id) || gnb.wrong.includes(id)) return;
-      if (nbs.includes(id)) { gnb.found.push(id); gnb.total++; buzz?.(6); } else { gnb.wrong.push(id); gnb.miss++; buzz?.([15, 30, 15]); }
-      draw();
-    }, () => ({ hi: [gnb.q], ok: gnb.revealed ? nbs : gnb.found, bad: gnb.wrong, label: [gnb.q, ...(gnb.revealed ? nbs.filter((x) => !gnb.found.includes(x)) : [])] }));
-    const nextBtn = el('button', { class: 'btn primary', onclick: () => { gnb.n++; if (gnb.n >= GNB_ROUND) gnb.done = true; else { geo2NbNext(); geo2ResetZoom(); } draw(); } }, gnb.n + 1 >= GNB_ROUND ? 'Ergebnis ›' : 'Nächstes Land ›');
-    if (allFound || gnb.revealed) {
-      fb.textContent = allFound && !gnb.revealed ? `Super! Alle ${nbs.length} Nachbarn von ${c.de} gefunden. 🎉` : `Die fehlenden Nachbarn sind jetzt grün beschriftet.`;
-      fb.className = `nq-fb ${allFound && !gnb.revealed ? 'ok' : ''}`;
-    }
-    geo2Put(card, head,
-      el('p', { class: 'mq-q' }, `Tippe alle Nachbarländer von ${c.de} an`),
-      el('div', { class: 'row gap geo2-bar' }, el('span', {}, `Gefunden: ${gnb.found.length} von ${nbs.length}`), el('span', { class: 'muted' }, `Fehler: ${gnb.miss}`), el('span', { class: 'muted' }, `Land ${gnb.n + 1}/${GNB_ROUND}`)),
-      map.box, fb,
-      el('div', { class: 'row gap wrap en-ctrl' }, allFound || gnb.revealed ? nextBtn : el('button', { class: 'btn', onclick: () => { gnb.revealed = true; gnb.miss += nbs.length - gnb.found.length; draw(); } }, '🏳️ Auflösen')));
-  };
-  draw();
-  return card;
-}
-
 /* --- Bereiche in der Geografie-Seite --- */
-const GEO2_TABS = [['quiz', '🎯 Quiz'], ['explore', '🗺️ Entdecken'], ['sprint', '⏱️ Sprint'], ['nb', '🤝 Nachbarn']];
-let geo2Tab = localStorage.getItem('schulplaner.geotab') || 'quiz', geo2Force = false;
+// geo3.js ergänzt hier weitere Bereiche
+const GEO2_TABS = [['quiz', '🎯 Quiz'], ['sprint', '⏱️ Sprint']];
+const GEO2_MAKE = { sprint: () => geo2SprintCard() };
+let geo2Tab = localStorage.getItem('schulplaner.geotab') || 'karte', geo2Force = false;
 (() => {
   if (typeof renderGeografie !== 'function') return;
   const orig = renderGeografie;
   renderGeografie = function (...a) {
     if (!geo2Force && geo2Tab !== 'quiz' && !geo.mode && $('#geo-main .geo2-card')) return;
     geo2Force = false;
+    if (!GEO2_TABS.some(([k]) => k === geo2Tab)) geo2Tab = 'karte' in GEO2_MAKE ? 'karte' : 'quiz';
     const res = orig.apply(this, a);
     if (geo.mode || typeof GEO_EU === 'undefined') return res;
     const box = $('#geo-main'); if (!box) return res;
     const intro = box.querySelector('.geo-intro');
-    const tabs = el('div', { class: 'segmented mus-tabs en-tabs ch-tabs', role: 'tablist' }, GEO2_TABS.map(([k, n]) => el('button', { role: 'tab', class: geo2Tab === k ? 'active' : '', 'aria-selected': geo2Tab === k ? 'true' : 'false', onclick: () => {
+    const tabs = el('div', { class: 'segmented mus-tabs en-tabs geo3-tabs', role: 'tablist' }, GEO2_TABS.map(([k, n]) => el('button', { role: 'tab', class: geo2Tab === k ? 'active' : '', 'aria-selected': geo2Tab === k ? 'true' : 'false', onclick: () => {
       if (geo2Tab === k) return; geo2Tab = k; localStorage.setItem('schulplaner.geotab', k); clearInterval(gsp.timer); gsp.on = false; geo2ResetZoom(); geo2Force = true; renderGeografie();
     } }, el('span', { class: 'en-ti' }, n.split(' ')[0]), el('span', { class: 'en-tl' }, n.split(' ').slice(1).join(' ')))));
     if (intro) intro.after(tabs); else box.prepend(tabs);
     if (geo2Tab !== 'quiz') {
       [...box.children].forEach((c) => { if (c !== intro && c !== tabs) c.hidden = true; });
       geo2ResetZoom();
-      const make = { explore: geo2ExploreCard, sprint: geo2SprintCard, nb: geo2NbCard }[geo2Tab];
+      const make = GEO2_MAKE[geo2Tab];
       if (make) box.append(make());
     }
     return res;

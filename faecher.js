@@ -295,7 +295,7 @@ function fqFinish(subj, m) {
   const record = !r.queue && r.score > 0 && (!list.length || r.score > list[0].score);
   if (!r.queue) { fqs.plays[key] = (fqs.plays[key] || 0) + 1; list.push({ score: r.score, right: r.right, date: todayIso() }); list.sort((a, b) => b.score - a.score); list.splice(5); fqSave(); }
   r.result = { record, clsState: 'none', cls: null };
-  if (typeof earn === 'function') setTimeout(() => earn(r.score >= 120 ? 6 : r.score >= 80 ? 4 : 2, `${FQ_SUBJECTS[subj].title}: ${r.score} Punkte`, null), 400);
+  if (typeof earn === 'function' && r.right >= 3) setTimeout(() => earn(r.score >= 120 ? 6 : r.score >= 80 ? 4 : 2, `${FQ_SUBJECTS[subj].title}: ${r.score} Punkte`, null), 400);
   if (record) setTimeout(() => confetti?.(80), 300);
   if (typeof earnTrophy === 'function') r.result.trophies = earnTrophy(r.right >= 9 && r.score >= 120 ? 3 : r.right >= 7 ? 2 : r.right >= 5 ? 1 : 0, FQ_SUBJECTS[subj].title);
   if (!r.queue && plain && typeof worldBoard === 'function') worldBoard(key, r.score, r.result, () => { if (currentView === subj && fqs.run?.result) renderFach(subj); });

@@ -64,11 +64,11 @@ function fqCheckTyped(q, given) {
 
 // Antwortbereich einer Frage. done(ok, element, hinweis) wird genau einmal aufgerufen.
 function fqBody(q, done) {
-  let over = false;
-  const end = (ok, node, note) => { if (over) return; over = true; done(ok, node, note); };
+  let over = false, box = null;
+  const end = (ok, node, note) => { if (over) return; over = true; box?.classList.add('over'); done(ok, node, note); };
   const tick = (kind) => { if (typeof sfx === 'function') sfx(kind); };
   const checkBtn = (fn, off = true) => el('button', { type: 'button', class: 'btn primary qa-check', disabled: off, onclick: (e) => { e.currentTarget.disabled = true; fn(e.currentTarget); } }, 'Prüfen');
-  const wrap = (...kids) => el('div', { class: `qa qa-${q.type || 'wahl'}` }, ...kids);
+  const wrap = (...kids) => (box = el('div', { class: `qa qa-${q.type || 'wahl'}` }, ...kids));
   let pic = null;
   if (q.pic) { pic = el('div', { class: 'qa-pic' }); pic.innerHTML = q.pic; }
 

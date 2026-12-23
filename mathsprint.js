@@ -90,7 +90,7 @@ function renderSprint() {
       el('p', {}, `${res.right} richtig · ${res.wrong} falsch`, res.record ? el('b', { class: 'geo-rec' }, ' · Neuer Rekord! 🏆') : ''),
       typeof worldBoardCard === 'function' ? worldBoardCard(res) : null),
     el('div', { class: 'card sp-card' },
-      el('div', { class: 'row gap' }, el('h2', { class: 'grow' }, '⚡ Kopfrechnen-Sprint'), el('span', { class: 'geo-pts' }, `🏆 ${sprint.best[sprint.level] || 0}`)),
+      el('div', { class: 'row gap' }, el('h2', { class: 'grow' }, 'Kopfrechnen-Sprint'), el('span', { class: 'geo-pts' }, `🏆 ${sprint.best[sprint.level] || 0}`)),
       el('p', { class: 'muted small' }, 'So viele Aufgaben wie möglich in 60 Sekunden. Mehrere richtige in Folge geben extra Punkte.'),
       el('div', { class: 'sp-levels' }, SPRINT_LEVELS.map((l) => el('button', { class: `sp-level ${sprint.level === l.id ? 'on' : ''}`, onclick: () => { sprint.level = l.id; sprintSave(); renderCalc(); } }, el('b', {}, l.name), el('span', {}, l.sub)))),
       el('button', { class: 'btn primary sp-go', onclick: sprintStart }, `▶ Los geht’s: ${lv.name}`)),

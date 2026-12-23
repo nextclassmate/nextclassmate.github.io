@@ -75,7 +75,7 @@ function nice(v, digits = 6) {
 const niceBare = (v) => nice(v).replace(/^≈ /, '');
 function out(rows) {
   return el('div', { class: 'x-out' }, rows.filter(Boolean).map((r) => Array.isArray(r)
-    ? el('div', { class: 'x-row' }, el('span', {}, r[0]), el('b', {}, r[1]))
+    ? el('div', { class: 'x-row' }, el('span', {}, r[0]), el('b', {}, /\^/.test(r[1]) ? cxPretty(r[1]) : r[1]))
     : typeof r === 'string' ? el('p', { class: 'x-note' }, r) : r));
 }
 function errBox(msg) { return el('p', { class: 'eq-err' }, msg); }
@@ -260,10 +260,11 @@ function renderAna() {
   inF.addEventListener('input', () => { clearTimeout(run._t); run._t = setTimeout(run, 350); });
   const examples = ['x^3 - 3x^2 + 2', 'x^4 - 2x^2', 'x · e^(-x)', '(x^2 - 1)/(x^2 + 1)', 'sin(x) + 0,5x', 'ln(x)/x'];
   const card = el('div', { class: 'card' },
-    el('h2', {}, '∫ Analysis'),
+    el('h2', {}, 'Analysis'),
     el('div', { class: 'fx-row', style: '--c:#6d4ee6' }, el('span', { class: 'fx-name' }, 'f(x) ='), inF),
-    el('div', { class: 'eq-examples' }, examples.map((x) => el('button', { class: 'chip-pick plain', onclick: () => { inF.value = x; setX('anaF', x); run(); } }, x))),
-    subTabs('anaTab', [['kd', '🔍 Kurvendiskussion'], ['abl', "f′ Ableitung"], ['int', '∫ Integral'], ['lim', 'lim Grenzwert'], ['tan', '⟋ Tangente']], 'kd'),
+    calcInsertBar(['x', '²', '³', '^', '√(', 'e^(', 'ln(', 'sin(', 'cos(', '(', ')', '/'], () => inF),
+    el('div', { class: 'eq-examples' }, examples.map((x) => el('button', { class: 'cx-chip', onclick: () => { inF.value = x; setX('anaF', x); run(); } }, cxPretty(x)))),
+    subTabs('anaTab', [['kd', 'Kurvendiskussion'], ['abl', 'Ableitung'], ['int', 'Integral'], ['lim', 'Grenzwert'], ['tan', 'Tangente']], 'kd'),
     tab === 'int' && el('div', { class: 'row gap wrap x-inline' }, labeled('von a =', field('anaA', '0', { inputmode: 'decimal' }, run)), labeled('bis b =', field('anaB', '2', { inputmode: 'decimal' }, run))),
     tab === 'lim' && el('div', { class: 'row gap wrap x-inline' }, labeled('x gegen', field('anaL', '∞', {}, run)), el('span', { class: 'muted small' }, 'Zahl, ∞ oder −∞')),
     tab === 'tan' && el('div', { class: 'row gap wrap x-inline' }, labeled('an der Stelle x₀ =', field('anaT', '1', { inputmode: 'decimal' }, run))),
@@ -294,7 +295,7 @@ function anaBody(tab) {
   }
   if (tab === 'kd') {
     const ys = A.f(0);
-    cards.push(el('div', { class: 'card' }, el('h3', {}, `Kurvendiskussion von f(x) = ${fStr}`), out([
+    cards.push(el('div', { class: 'card' }, el('h3', {}, 'Kurvendiskussion von ', cxPretty(`f(x) = ${fStr}`)), out([
       ['1. Ableitungen', ''],
       A.d1 && ["f′(x)", pretty(A.d1)], A.d2 && ["f″(x)", pretty(A.d2)],
       ['2. Symmetrie', A.sym],
@@ -512,7 +513,7 @@ function renderGeo() {
     ee: [f('gE', '2x + y - 2z = 6', 'Ebene E₁'), f('gE2', 'x - y + z = 1', 'Ebene E₂')],
   }[task];
   const card = el('div', { class: 'card' },
-    el('h2', {}, '📐 Vektoren und Geometrie'),
+    el('h2', {}, 'Vektoren und Geometrie'),
     subTabs('geoTask', GEO_TASKS, 'vec'),
     el('div', { class: 'x-fields' }, inputs),
     el('p', { class: 'muted small' }, 'Vektoren als (1 | 2 | 3) oder 1 2 3. Brüche und Wurzeln gehen auch: (1/2 | √2 | −3). Ebenen als Koordinatenform 2x + y − z = 4 oder durch drei Punkte: (1|0|0); (0|1|0); (0|0|1).'));
@@ -657,7 +658,7 @@ function renderMat() {
   const run = () => { try { res.replaceChildren(matBody()); } catch (e) { res.replaceChildren(el('div', { class: 'card' }, errBox(e.message === 'leer' ? 'Gib eine Matrix ein.' : /Zeile|Vektor/.test(e.message) ? e.message : friendlyError(e)))); } };
   const ta = (key, def) => el('textarea', { class: 'calc-field mono', rows: 3, value: xs(key, def), spellcheck: 'false', oninput: (e) => { setX(key, e.target.value); clearTimeout(run._t); run._t = setTimeout(run, 300); } });
   const card = el('div', { class: 'card' },
-    el('h2', {}, '▦ Matrizen'),
+    el('h2', {}, 'Matrizen'),
     el('p', { class: 'muted small' }, 'Eine Zeile pro Reihe, Zahlen mit Leerzeichen trennen. Brüche gehen auch, z. B. 1/2.'),
     el('div', { class: 'mat-inputs' }, labeled('Matrix A', ta('mA', '2 1 -1\n-3 -1 2\n-2 1 2')), labeled('Matrix B oder Vektor b', ta('mB', '8\n-11\n-3'))),
     el('div', { class: 'row gap wrap x-inline' }, labeled('Potenz n für Aⁿ', field('mN', '3', { inputmode: 'numeric' }, run))));
@@ -721,7 +722,7 @@ function renderStoch() {
     min: [f('sMP', '0,2', 'p (Trefferwahrscheinlichkeit)'), f('sMK', '1', 'mindestens k Treffer'), f('sMA', '0,9', 'mit Wahrscheinlichkeit mindestens')],
   }[tab];
   const card = el('div', { class: 'card' },
-    el('h2', {}, '🎲 Stochastik'),
+    el('h2', {}, 'Stochastik'),
     subTabs('stTab', [['bin', 'Binomialverteilung'], ['norm', 'Normalverteilung'], ['komb', 'Kombinatorik'], ['zg', 'Zufallsgröße E(X)'], ['min', 'Mindestens-Aufgabe']], 'bin'),
     el('div', { class: 'x-fields grid2' }, inputs));
   setTimeout(run, 0);

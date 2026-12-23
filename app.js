@@ -676,6 +676,7 @@ function renderTodayTests() {
 function render() {
   if (typeof renderMenuAccount === 'function' && $('#sm-avatar')) renderMenuAccount();
   renderSubjectOptions();
+  renderHolidays();
   if (currentView === 'today') renderToday();
   if (currentView === 'timetable') renderTimetable();
   if (currentView === 'homework') { renderHomework(); renderHwFocus(); }
@@ -913,7 +914,6 @@ function renderHero(now) {
   }
   const open = state.homework.filter((x) => !x.done).length;
   const nextTest = state.events.filter((e) => e.date >= iso(now)).sort((a, b) => a.date.localeCompare(b.date))[0];
-  const holiday = holidayInfo(now);
   const week = weekOf(now);
   const wx = typeof weatherNow === 'function' ? weatherNow() : null;
   if (typeof loadWeather === 'function') loadWeather();
@@ -925,7 +925,6 @@ function renderHero(now) {
     el('div', { class: 'chips' },
       wx && el('span', { class: 'chip weather-chip', title: `Wetter in ${wx.place}` }, `${wx.icon} ${wx.temp}° · ${wx.text} · ↑${wx.max}° ↓${wx.min}°${wx.rain != null ? ` · 💧${wx.rain}%` : ''}`),
       wx && wx.rain >= 60 && el('span', { class: 'chip' }, '☂️ Regenjacke mitnehmen'),
-      holiday && el('span', { class: 'chip' }, '🏖 ' + holiday),
       el('span', { class: 'chip clickable', onclick: () => openFocusPicker() }, '⏱ Fokus starten')),
     el('p', { class: 'daily-quote', title: 'Spruch des Tages' }, el('span', { class: 'dq-k' }, '💬 Spruch des Tages'), `„${dailyQuote(now)}“`),
   );
@@ -2048,7 +2047,6 @@ $('#login-profile').addEventListener('submit', (e) => {
   const f = e.target;
   state.profile = { name: f.name.value.trim(), school: f.school.value, grade: Number(f.grade.value), land: f.land.value };
   save();
-  loadHolidays();
   enterApp();
 });
 $$('.login-seg button').forEach((b) => b.addEventListener('click', () => setLoginMode(b.dataset.mode)));
@@ -2454,7 +2452,7 @@ function fillGradeSelect(select, school, current, emptyText) {
 $('#p-name').addEventListener('change', (e) => { state.profile = { ...state.profile, name: e.target.value.trim() }; save(); });
 $('#p-school').addEventListener('change', (e) => { state.profile = { ...state.profile, school: e.target.value }; save(); renderSettings(); });
 $('#p-grade').addEventListener('change', (e) => { state.profile = { ...state.profile, grade: Number(e.target.value) || null }; save(); });
-$('#p-land').addEventListener('change', (e) => { state.profile = { ...state.profile, land: e.target.value }; save(); loadHolidays(); loadWeather(true); });
+$('#p-land').addEventListener('change', (e) => setLand(e.target.value));
 $$('#accent-picker button').forEach((b) => b.addEventListener('click', () => {
   const a = b.dataset.accent;
   if (!state.rewards.ownedAccents.includes(a)) { buyAccent(a); return; }
@@ -2670,56 +2668,96 @@ setupDialog(dlgTestView, (action) => {
 });
 
 /* ---------- Ferien-Countdown ---------- */
-// Ferientermine kommen von ferien-api.de (nur das Bundesland wird gesendet) und werden gespeichert.
+// Die Termine stehen in ferien-data.js, dafür wird nichts aus dem Internet geladen.
 const LAND_CODES = {
   'Baden-Württemberg': 'BW', 'Bayern': 'BY', 'Berlin': 'BE', 'Brandenburg': 'BB', 'Bremen': 'HB', 'Hamburg': 'HH',
   'Hessen': 'HE', 'Mecklenburg-Vorpommern': 'MV', 'Niedersachsen': 'NI', 'Nordrhein-Westfalen': 'NW',
   'Rheinland-Pfalz': 'RP', 'Saarland': 'SL', 'Sachsen': 'SN', 'Sachsen-Anhalt': 'ST', 'Schleswig-Holstein': 'SH', 'Thüringen': 'TH',
 };
-const HOLIDAY_KEY = 'schulplaner.ferien';
-function holidayCache() {
-  try { return JSON.parse(localStorage.getItem(HOLIDAY_KEY)) || null; } catch (e) { return null; }
-}
-function niceHolidayName(n) {
-  const first = (n || 'Ferien').split(' ')[0];
-  return first.charAt(0).toUpperCase() + first.slice(1);
-}
-async function loadHolidays() {
+localStorage.removeItem('schulplaner.ferien'); // früherer Zwischenspeicher
+const HOLIDAY_ICONS = {
+  Herbstferien: '🍂', Weihnachtsferien: '🎄', Winterferien: '⛄', Halbjahresferien: '⛄',
+  Frühjahrsferien: '🌷', Osterferien: '🐣', Pfingstferien: '🌼', Sommerferien: '🏖️',
+};
+const dayWord = (n, plural) => `${n} ${n === 1 ? 'Tag' : plural}`;
+// Laufende und nächste Ferien im eigenen Bundesland. Für Unis gelten die Schulferien nicht.
+function holidayState(now) {
+  if (state.profile?.school === 'Uni / Hochschule') return null;
   const code = LAND_CODES[state.profile?.land];
-  if (!code) return;
-  const cache = holidayCache();
-  if (cache && cache.code === code && Date.now() - cache.at < 7 * 86400000) return;
-  const year = new Date().getFullYear();
-  const list = [];
-  for (const y of [year, year + 1]) {
-    try {
-      const r = await fetch(`https://ferien-api.de/api/v1/holidays/${code}/${y}`);
-      if (r.ok) list.push(...(await r.json()));
-    } catch (e) { /* offline oder Dienst nicht erreichbar */ }
-  }
-  if (!list.length) return;
-  const items = list.map((h) => ({ name: niceHolidayName(h.name), start: h.start.slice(0, 10), end: h.end.slice(0, 10) }));
-  localStorage.setItem(HOLIDAY_KEY, JSON.stringify({ code, at: Date.now(), items }));
-  if (currentView === 'today') renderToday();
-}
-// Text für den Countdown, z. B. "Weihnachtsferien in 9 Tagen"
-function holidayInfo(now) {
-  const cache = holidayCache();
-  const code = LAND_CODES[state.profile?.land];
-  if (!cache || cache.code !== code) return null;
+  if (!code) return { noLand: true };
   const today = iso(now);
-  const items = cache.items.slice().sort((a, b) => a.start.localeCompare(b.start));
+  const items = FERIEN[code].map(([start, end, name]) => ({ start, end, name, icon: HOLIDAY_ICONS[name] }));
   const current = items.find((h) => h.start <= today && today <= h.end);
-  if (current) {
-    const left = daysBetween(today, current.end);
-    return `${current.name}! Noch ${left + 1} ${left === 0 ? 'Tag' : 'Tage'} frei`;
-  }
   const next = items.find((h) => h.start > today);
-  if (!next) return null;
-  const d = daysBetween(today, next.start);
-  return `${next.name} in ${d} ${d === 1 ? 'Tag' : 'Tagen'}`;
+  if (!current && !next) return null;
+  return {
+    current, next,
+    left: current && daysBetween(today, current.end) + 1, // heute zählt mit
+    until: next && daysBetween(today, next.start),
+  };
 }
-
+// Zeit bis zum Beginn des ersten Ferientags
+function holidayClock(start, now) {
+  let s = Math.max(0, Math.floor((parseIso(start) - now) / 1000));
+  const parts = [];
+  for (const n of [86400, 3600, 60, 1]) { parts.push(Math.floor(s / n)); s %= n; }
+  return parts;
+}
+// Große Karte auf „Heute“, schmale Zeile auf allen anderen Seiten
+function renderHolidays() {
+  const now = new Date();
+  const card = $('#today-holiday'), bar = $('#holiday-bar');
+  const h = holidayState(now);
+  const onToday = currentView === 'today';
+  card.hidden = !h;
+  bar.hidden = onToday || !h || !!h.noLand;
+  if (!h) return;
+  if (h.noLand) {
+    const select = el('select', { 'aria-label': 'Bundesland', onchange: (e) => setLand(e.target.value) },
+      el('option', { value: '' }, 'Bundesland wählen'), ...Object.keys(LAND_CODES).map((l) => el('option', {}, l)));
+    card.replaceChildren(el('div', { class: 'card holiday-card' },
+      el('span', { class: 'hol-icon', 'aria-hidden': 'true' }, '🏖️'),
+      el('div', { class: 'hol-main' }, el('h2', {}, 'Wann sind die nächsten Ferien?'), el('p', { class: 'muted small' }, 'Wähle dein Bundesland, dann läuft hier der Timer.')),
+      select));
+    return;
+  }
+  const { current, next } = h;
+  const nextText = next && (h.until === 1 ? `Morgen: ${next.name}` : `${next.name} in ${h.until} Tagen`);
+  if (!onToday) {
+    bar.replaceChildren(el('span', { 'aria-hidden': 'true' }, (current || next).icon),
+      el('b', {}, current ? `${current.name}: noch ${dayWord(h.left, 'Tage')}` : nextText));
+    return;
+  }
+  const day = (d) => parseIso(d).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' });
+  const range = (x) => `${day(x.start)} bis ${day(x.end)}`;
+  card.replaceChildren(el('div', { class: 'card holiday-card' },
+    el('span', { class: 'hol-icon', 'aria-hidden': 'true' }, (current || next).icon),
+    el('div', { class: 'hol-main' },
+      el('h2', {}, current ? `${current.name}!` : `Bis zu den ${next.name}`),
+      el('p', { class: 'muted small' }, current ? `Noch ${dayWord(h.left, 'Tage')} frei, bis ${day(current.end)}` : range(next)),
+      current && next && el('p', { class: 'hol-next' }, `Danach: ${next.icon} ${next.name}, ${range(next)}`)),
+    next && el('div', { class: 'hol-clock', role: 'timer', 'aria-label': nextText, 'data-start': next.start },
+      ...['Tage', 'Std', 'Min', 'Sek'].map((l) => el('span', { 'aria-hidden': 'true' }, el('b', {}), el('i', {}, l))))));
+  tickHoliday();
+}
+// Jede Sekunde nur die Zahlen austauschen. Um Mitternacht neu aufbauen.
+let holidayDay = todayIso();
+function tickHoliday() {
+  if (document.hidden) return;
+  if (holidayDay !== todayIso()) { holidayDay = todayIso(); renderHolidays(); return; }
+  const clock = $('#today-holiday .hol-clock');
+  if (currentView !== 'today' || !clock) return;
+  const parts = holidayClock(clock.dataset.start, new Date());
+  $$('b', clock).forEach((b, i) => { b.textContent = i ? String(parts[i]).padStart(2, '0') : parts[i]; });
+  $('i', clock).textContent = parts[0] === 1 ? 'Tag' : 'Tage';
+}
+setInterval(tickHoliday, 1000);
+function setLand(land) {
+  state.profile = { ...state.profile, land };
+  save();
+  renderHolidays();
+  loadWeather(true);
+}
 
 /* ---------- Münzen, Streaks und Shop ---------- */
 const ACCENT_PRICE = 50;
@@ -6438,7 +6476,6 @@ $('#age-under').addEventListener('click', () => {
 });
 if (!getAuth()) showLogin();
 else if (isAccount()) { adoptUsername(); syncNow(); }
-loadHolidays();
 setTimeout(() => { if (getAuth() && document.body.classList.contains('logged-out') === false) checkStreakRescue(); }, 1200);
 const startView = location.hash.slice(1);
 showView(['today', 'timetable', 'homework', 'events', 'font', 'grades', 'rewards', 'settings', 'cards', 'klasse'].includes(startView) ? startView : 'today');

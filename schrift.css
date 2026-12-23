@@ -14,7 +14,7 @@ body:has(#view-font:not([hidden])) .flix { display: none; }
 
 /* Textfeld */
 .card.ms-edit { padding: 0; overflow: hidden; }
-.card.ms-edit textarea { display: block; width: 100%; min-height: 132px; max-height: 46vh; padding: 16px 16px 10px; border: 0; border-radius: 0; background: none; color: var(--text); font-size: 16px; line-height: 1.45; resize: none; outline: none; field-sizing: content; }
+#view-font .ms-edit textarea { display: block; width: 100%; min-height: 132px; max-height: 46vh; padding: 16px 16px 10px; border: 0; border-radius: 0; background: none; color: var(--text); font-size: 16px; line-height: 1.45; resize: none; outline: none; field-sizing: content; }
 .ms-format { display: flex; align-items: center; gap: 2px; padding: 6px 8px; border-top: 1px solid var(--line); }
 .ms-format button { flex: none; min-width: 36px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 10px; background: none; color: var(--text); cursor: pointer; }
 .ms-format button:active { background: var(--ms-fill); }

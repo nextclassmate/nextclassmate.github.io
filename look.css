@@ -195,6 +195,5 @@ dialog { border-radius: 26px; background: var(--card); box-shadow: 0 30px 80px r
   .ct { min-width: 0; font-size: 11px; overflow-wrap: anywhere; hyphens: auto; }
   #cap-variants, .d3-abc { flex-wrap: wrap; }
   .d3-ab { width: 28px; height: 28px; font-size: 14px; }
-  #view-calc .segmented { flex-wrap: wrap; height: auto; } #view-calc .segmented button { min-width: 0; }
   #view-religion p { overflow-wrap: anywhere; hyphens: auto; }
 }

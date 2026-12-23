@@ -3,23 +3,26 @@
 'use strict';
 
 const CALC_KEY = 'schulplaner.calc';
-const CALC_HISTORY_MAX = 10;
+const CALC_HISTORY_MAX = 20;
 let M = null;            // math.js, wird erst beim Öffnen geladen
 let mathLoading = null;
 const calc = (() => {
   let s = {};
   try { s = JSON.parse(localStorage.getItem(CALC_KEY)) || {}; } catch (e) { s = {}; }
   return {
-    mode: s.mode || 'calc', angle: s.angle || 'deg', frac: !!s.frac, sci: !!s.sci,
-    expr: '', ans: s.ans ?? 0, history: Array.isArray(s.history) ? s.history.slice(0, CALC_HISTORY_MAX) : [],
+    mode: s.mode || 'calc', angle: s.angle || 'deg', sci: !!s.sci, steps: s.steps === true,
+    // pos = Schreibmarke, done = fertig gerechnet (nach „=“), swap = andere Schreibweise des Ergebnisses
+    expr: '', pos: 0, done: null, swap: false, ans: s.ans ?? 0,
+    // ältere Einträge hatten den Näherungswert mit im Text: „11/12   (≈ 0,9167)“
+    history: Array.isArray(s.history) ? s.history.slice(0, CALC_HISTORY_MAX).map((h) => ({ expr: String(h.expr), res: String(h.res).split(/\s{2,}\(| = /)[0], flat: h.flat })) : [],
     eq: s.eq || 'x^2 - 5x + 6 = 0', sys: s.sys || ['2x + 3y = 12', 'x - y = 1', ''],
     fx: s.fx || ['x^2 - 4', '', ''], view: null, stats: s.stats || '', x: s.x && typeof s.x === 'object' ? s.x : {},
     shift: false, kbd: false,
   };
 })();
 function saveCalc() {
-  const { mode, angle, frac, sci, ans, history, eq, sys, fx, stats, x } = calc;
-  localStorage.setItem(CALC_KEY, JSON.stringify({ mode, angle, frac, sci, ans, history, eq, sys, fx, stats, x }));
+  const { mode, angle, sci, steps, ans, history, eq, sys, fx, stats, x } = calc;
+  localStorage.setItem(CALC_KEY, JSON.stringify({ mode, angle, sci, steps, ans, history, eq, sys, fx, stats, x }));
 }
 function loadMath() {
   if (M) return Promise.resolve(M);
@@ -64,6 +67,8 @@ function prepBrackets(e) {
 }
 function prep(raw) {
   let e = prepBrackets(String(raw));
+  // 2log(100), 2Ans, π(2 + 1), 2e + 3: hier fehlt nur das Malzeichen
+  e = e.replace(/(\d)(?=(?:ln|lg|log)\(|Ans\b|ans\b)/g, '$1*').replace(/(\d)e(?=\s*[-−+])/g, '$1*e').replace(/π(?=\s*[\d(a-zA-Z√∛])/g, 'π*');
   e = e.replace(/×|·/g, '*').replace(/÷|:/g, '/').replace(/−/g, '-').replace(/π/g, 'pi')
     .replace(/²/g, '^2').replace(/³/g, '^3').replace(/√\(/g, 'sqrt(').replace(/∛\(/g, 'cbrt(').replace(/√(\d+(?:[.,]\d+)?)/g, 'sqrt($1)')
     .replace(/(\d),(\d)/g, '$1.$2')            // 2,5 -> 2.5 (Komma als Dezimalzeichen)
@@ -139,6 +144,7 @@ function friendlyError(e, raw) {
 }
 
 /* ---------- Ansicht ---------- */
+const CALC_MODES = [['calc', 'calculator', 'Rechner'], ['eq', 'variable', 'Gleichung'], ['graph', 'chart-line', 'Graph'], ['ana', 'function-square', 'Analysis'], ['geo', 'move', 'Vektoren'], ['mat', 'grid-3x3', 'Matrix'], ['stoch', 'dice-5', 'Stochastik'], ['stats', 'chart-column', 'Statistik'], ['sprint', 'zap', 'Kopfrechnen']];
 function renderCalc() {
   const box = $('#calc-main');
   if (!box) return;
@@ -147,150 +153,225 @@ function renderCalc() {
     loadMath().then(() => renderCalc()).catch(() => box.replaceChildren(el('div', { class: 'card' }, 'Der Rechner konnte nicht geladen werden. Bist du offline? Öffne ihn einmal mit Internet.')));
     return;
   }
-  const modes = [['sprint', '⚡ Kopfrechnen'], ['calc', '🧮 Rechner'], ['eq', '＝ Gleichung'], ['graph', '📈 Graph'], ['ana', '∫ Analysis'], ['geo', '📐 Vektoren'], ['mat', '▦ Matrix'], ['stoch', '🎲 Stochastik'], ['stats', '📊 Statistik']];
-  const tabs = el('div', { class: 'segmented calc-tabs' }, modes.map(([id, n]) => el('button', {
-    class: calc.mode === id ? 'active' : '', onclick: () => { calc.mode = id; saveCalc(); renderCalc(); },
-  }, n)));
+  const strip = $('.calc-modes', box)?.scrollLeft || 0;
+  const tabs = el('div', { class: 'calc-modes', role: 'tablist', 'aria-label': 'Bereich' }, CALC_MODES.map(([id, icon, name]) => el('button', {
+    class: calc.mode === id ? 'on' : '', role: 'tab', 'aria-selected': calc.mode === id ? 'true' : 'false', onclick: () => { calc.mode = id; saveCalc(); renderCalc(); },
+  }, uiIcon(icon), name)));
   const extra = { sprint: typeof renderSprint === 'function' && renderSprint, ana: typeof renderAna === 'function' && renderAna, geo: typeof renderGeo === 'function' && renderGeo, mat: typeof renderMat === 'function' && renderMat, stoch: typeof renderStoch === 'function' && renderStoch };
   const body = calc.mode === 'eq' ? renderEq() : calc.mode === 'graph' ? renderGraph() : calc.mode === 'stats' ? renderStats() : extra[calc.mode] ? extra[calc.mode]() : renderBasic();
-  const musicLink = el('button', { class: 'chip-pick plain music-link', onclick: () => showView('music') }, '🎹 Musik: Klavier und Noten ›');
-  const HELP = { sprint: 'Kopfrechnen gegen die Uhr: 60 Sekunden, so viele Aufgaben wie möglich.', calc: 'Ganz normal rechnen, auch mit Brüchen (3/4 + 1/6), Prozent und Wurzeln. Das Ergebnis siehst du schon beim Tippen.',
-    eq: 'Gleichungen lösen, z. B. 2x + 3 = 11. Mit Rechenweg.', graph: 'Funktionen zeichnen, z. B. x² − 2. Tipp auf die Kurve für Werte.', ana: 'Kurvendiskussion: Ableitung, Nullstellen, Extrempunkte, Integral.',
-    geo: 'Vektoren: Länge, Skalarprodukt, Winkel.', mat: 'Matrizen rechnen.', stoch: 'Wahrscheinlichkeit: Binomialverteilung und mehr.', stats: 'Zahlenreihen auswerten: Mittelwert, Median, Spannweite.' };
-  const help = HELP[calc.mode] ? el('p', { class: 'calc-help muted small' }, HELP[calc.mode]) : null;
-  box.replaceChildren(tabs, help, ...[body].flat().filter(Boolean), musicLink);
+  box.dataset.mode = calc.mode;
+  box.replaceChildren(tabs, ...[body].flat().filter(Boolean));
+  // gewählten Bereich ins Bild holen, ohne die Seite zu verschieben
+  tabs.scrollLeft = strip;
+  const on = $('.on', tabs);
+  if (on && (on.offsetLeft < tabs.scrollLeft + 24 || on.offsetLeft + on.offsetWidth > tabs.scrollLeft + tabs.clientWidth - 24)) tabs.scrollLeft = on.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2;
   if (calc.mode === 'graph') requestAnimationFrame(drawGraph);
-  if (calc.mode === 'calc') updatePreview();
 }
 
 /* --- 1. Rechner --- */
-// Mehr Tasten (Wissenschaft) – nur sichtbar, wenn man sie einschaltet
+// [Beschriftung, Eingabe, Art, Name zum Vorlesen]
 const KEYS_SCI = [
-  [['sin', 'sin('], ['cos', 'cos('], ['tan', 'tan('], ['π', 'π'], ['e', 'e']],
-  [['xʸ', '^'], ['ⁿ√', 'nthRoot('], ['x⁻¹', '^(-1)'], ['ln', 'ln('], ['log', 'log(']],
+  [['2nd', 'SHIFT', 'sh', 'Zweite Belegung'], ['sin', 'sin('], ['cos', 'cos('], ['tan', 'tan('], ['π', 'π', '', 'Pi']],
+  [['x^n', '^', '', 'Hoch'], ['ⁿ√', 'nthRoot(;)', '', 'n-te Wurzel'], ['ln', 'ln('], ['log', 'log('], ['e', 'e']],
 ];
 const KEYS = [
-  [['(', '('], [')', ')'], ['x²', '²'], ['√', '√('], ['a/b', '/', 'frac']],
-  [['7'], ['8'], ['9'], ['÷', '÷', 'op'], ['⌫', 'DEL', 'fn']],
-  [['4'], ['5'], ['6'], ['×', '×', 'op'], ['AC', 'AC', 'fn']],
-  [['1'], ['2'], ['3'], ['−', '−', 'op'], ['Ans', 'Ans']],
-  [['0'], [',', ','], ['%', '%'], ['+', '+', 'op'], ['=', '=', 'eq']],
+  [['(', '(', 'aux', 'Klammer auf'], [')', ')', 'aux', 'Klammer zu'], ['FRAC', '/', 'aux', 'Bruch'], ['x^2', '²', 'aux', 'Hoch zwei'], ['√', '√(', 'aux', 'Wurzel']],
+  [['7'], ['8'], ['9'], ['DEL', 'DEL', 'del', 'Löschen'], ['AC', 'AC', 'del', 'Alles löschen']],
+  [['4'], ['5'], ['6'], ['×', '×', 'op', 'Mal'], ['÷', '÷', 'op', 'Geteilt']],
+  [['1'], ['2'], ['3'], ['+', '+', 'op', 'Plus'], ['−', '−', 'op', 'Minus']],
+  [['0'], [',', ',', 'num', 'Komma'], ['%', '%', 'num', 'Prozent'], ['Ans', 'Ans', 'ans', 'Letztes Ergebnis'], ['=', '=', 'eq', 'Ist gleich']],
 ];
-const SHIFT = { 'sin(': ['sin⁻¹', 'asin('], 'cos(': ['cos⁻¹', 'acos('], 'tan(': ['tan⁻¹', 'atan('], '²': ['x³', '³'], '√(': ['∛', '∛('], 'ln(': ['eˣ', 'e^'], 'log(': ['10ˣ', '10^'], '!': ['|x|', 'abs('], '%': ['mod', ' mod '], '^(-1)': ['a/b', '/'] };
+const SHIFT = { 'sin(': ['sin⁻¹', 'asin('], 'cos(': ['cos⁻¹', 'acos('], 'tan(': ['tan⁻¹', 'atan('], 'π': ['n!', '!'], '^': ['x^(-1)', '^(-1)'], 'nthRoot(;)': ['∛', '∛('], 'ln(': ['e^x', 'e^'], 'log(': ['10^x', '10^'], e: ['|x|', 'abs('] };
+const CALC_TRY = [
+  ['Brüche', '3/4 + 1/6'], ['Prozent', '15 % von 80'], ['Klammern', '(5 + 3) · 2'], ['Wurzel', '√(50)'], ['Gemischte Zahl', '1 3/4 + 2 1/2'], ['Doppelbruch', '(3/4)/(5/8)'],
+  ['Logarithmus', 'log(8; 2)'], ['Fakultät', '5!'], ['Rest', '17 mod 5'], ['ggT', 'gcd(12; 18)'], ['kgV', 'lcm(4; 6)'], ['Einheiten', '90 km/h to m/s'], ['n über k', 'nCr(49; 6)'], ['Binomial', 'binompdf(10; 0,5; 3)'], ['Komplex', '(3 + 4i) · (1 − 2i)'],
+];
+function calcSet(expr, pos = expr.length) { calc.expr = expr; calc.pos = pos; calc.done = null; calc.swap = false; calcDraw(); }
 function renderBasic() {
-  const input = el('input', {
-    id: 'calc-input', class: 'calc-input', value: calc.expr, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
-    inputmode: calc.kbd ? 'text' : 'none', placeholder: '0', 'aria-label': 'Rechnung',
-    oninput: (e) => { calc.expr = e.target.value; updatePreview(); },
-    onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); commitCalc(); } },
-  });
-  const display = el('div', { class: 'calc-display card' },
-    el('div', { class: 'calc-bar' },
-      el('button', { class: `calc-chip ${calc.angle === 'deg' ? 'on' : ''}`, onclick: () => { calc.angle = calc.angle === 'deg' ? 'rad' : 'deg'; saveCalc(); renderCalc(); }, title: 'Winkel in Grad oder Bogenmaß' }, calc.angle === 'deg' ? 'DEG' : 'RAD'),
-      el('button', { class: `calc-chip ${calc.frac ? 'on' : ''}`, onclick: () => { calc.frac = !calc.frac; saveCalc(); updatePreview(); renderCalc(); }, title: 'Ergebnis als Bruch' }, 'a/b'),
+  calc.pos = Math.min(calc.pos, calc.expr.length);
+  const tool = (icon, name, onclick, cls = '') => el('button', { class: `cx-tool ${cls}`, 'aria-label': name, title: name, onclick }, typeof icon === 'string' ? uiIcon(icon) : icon);
+  const input = calc.kbd && el('input', { id: 'calc-input', class: 'cx-input', value: calc.expr, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', placeholder: 'z. B. 90 km/h to m/s', 'aria-label': 'Rechnung',
+    oninput: (e) => { calc.expr = e.target.value; calc.pos = calc.expr.length; calc.done = null; calc.swap = false; calcDraw(true); },
+    onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); commitCalc(); } } });
+  const screen = el('div', { class: 'cx-screen' },
+    el('div', { class: 'cx-bar' },
+      el('button', { class: 'cx-deg', title: 'Winkel in Grad (DEG) oder Bogenmaß (RAD)', onclick: () => { calc.angle = calc.angle === 'deg' ? 'rad' : 'deg'; calc.done = null; saveCalc(); renderCalc(); } }, el('span', { class: calc.angle === 'deg' ? 'on' : '' }, 'DEG'), el('span', { class: calc.angle === 'rad' ? 'on' : '' }, 'RAD')),
       el('span', { class: 'spacer' }),
-      el('button', { class: `calc-chip ${calc.kbd ? 'on' : ''}`, title: 'Tastatur', onclick: () => { calc.kbd = !calc.kbd; renderCalc(); setTimeout(() => $('#calc-input')?.focus(), 30); } }, '⌨︎')),
+      tool('arrow-left', 'Nach links', () => calcKey('LEFT')), tool('arrow-right', 'Nach rechts', () => calcKey('RIGHT')),
+      tool('keyboard', 'Mit der Tastatur schreiben', () => { calc.kbd = !calc.kbd; renderCalc(); if (calc.kbd) $('#calc-input')?.focus(); }, calc.kbd ? 'on' : '')),
+    el('div', { class: 'cx-expr', id: 'cx-expr', onclick: calcTap }),
     input,
-    el('div', { class: 'calc-preview', id: 'calc-preview', 'aria-live': 'polite' }));
-  const keys = calc.sci ? [...KEYS_SCI, ...KEYS] : KEYS;
-  const pad = el('div', { class: `calc-pad ${calc.sci ? 'sci' : 'simple'}` }, keys.flat().map(([label, ins = label, kind = '']) => {
-    const sh = calc.shift && SHIFT[ins];
-    const l = sh ? sh[0] : label, v = sh ? sh[1] : ins;
-    return el('button', { class: `ck ${kind} ${sh ? 'sh' : ''} ${/^\d$/.test(label) ? 'num' : ''}`, onclick: () => calcKey(v) }, l);
-  }));
-  const shiftBtn = el('button', { class: `ck shift ${calc.shift ? 'on' : ''}`, onclick: () => { calc.shift = !calc.shift; renderCalc(); } }, '2nd (Umkehrfunktionen)');
-  const sciBtn = el('button', { class: `ck shift sci-toggle ${calc.sci ? 'on' : ''}`, 'aria-pressed': calc.sci ? 'true' : 'false', onclick: () => { calc.sci = !calc.sci; calc.shift = false; saveCalc(); renderCalc(); } }, calc.sci ? '− Weniger Tasten' : '＋ Mehr Tasten (sin, cos, log …)');
-  if (calc.sci) pad.prepend(shiftBtn);
-  pad.prepend(sciBtn);
-  // Beispiele zum Antippen: zeigen, wie man etwas eintippt
-  const examples = el('div', { class: 'calc-examples' }, el('span', { class: 'muted small' }, 'Beispiele:'),
-    [['3/4 + 1/6', 'Brüche'], ['80 · 15 %', 'Prozent'], ['√(144)', 'Wurzel'], ['2^10', 'Potenz'], ['(5 + 3) · 2', 'Klammern']].map(([ex, n]) => el('button', { class: 'chip-pick plain', title: n, onclick: () => { calc.expr = ex; renderCalc(); } }, ex)));
-  const hist = el('div', { class: 'card calc-history' },
-    el('div', { class: 'row gap' }, el('h2', { class: 'grow' }, `Verlauf`), el('span', { class: 'muted small' }, `letzte ${CALC_HISTORY_MAX}`),
-      calc.history.length > 0 && el('button', { class: 'btn small-btn', onclick: () => { calc.history = []; saveCalc(); renderCalc(); } }, 'Leeren')),
-    calc.history.length
-      ? el('ul', { class: 'calc-hist' }, calc.history.map((h) => el('li', {},
-        el('button', { class: 'ch-expr', title: 'Rechnung übernehmen', onclick: () => { calc.expr = h.expr; renderCalc(); } }, h.expr),
-        el('button', { class: 'ch-res', title: 'Ergebnis übernehmen', onclick: () => { calc.expr += h.res.replace(/\s/g, '').replace('−', '-'); renderCalc(); } }, `= ${h.res}`))))
-      : el('p', { class: 'muted small' }, 'Hier erscheinen deine letzten 10 Rechnungen. Tippe darauf, um sie wieder zu benutzen.'));
-  const tips = el('details', { class: 'card calc-tips' }, el('summary', {}, '💡 Was der Rechner alles kann'),
-    el('ul', {},
-      el('li', {}, 'Brüche: 3/4 + 1/6 und mit „a/b“ als Bruch anzeigen'),
-      el('li', {}, 'Prozent: 200 · 15 %   oder   80 + 19 %'),
-      el('li', {}, 'Wurzeln: √(2), ∛(27), nthRoot(16; 4)'),
-      el('li', {}, 'Logarithmus: log(1000), ln(e), log(8; 2)'),
-      el('li', {}, 'Trigonometrie in Grad (DEG) oder Bogenmaß (RAD), 2nd für sin⁻¹ usw.'),
-      el('li', {}, 'Einheiten: 5 km to m, 30 km/h to m/s, 100 cm^2 to m^2'),
-      el('li', {}, 'Variablen: a = 5, dann a^2 + 1'),
-      el('li', {}, 'Mehr: abs(−3), round(2,567; 2), gcd(12; 18), lcm(4; 6), 12 mod 5, 5!'),
-      el('li', {}, 'Komplexe Zahlen: (3 + 4i) · (1 − 2i), √(−9), abs(3 + 4i), arg(i), conj(2 + i)'),
-      el('li', {}, 'Vektoren und Matrizen: [1 2 3] · [4 5 6] mit dot(...), cross(...), det([1 2; 3 4]), inv([1 2; 3 4])'),
-      el('li', {}, 'Stochastik: nCr(10; 3), nPr(5; 2), binompdf(10; 0,5; 3), binomcdf(10; 0,5; 3), normalcdf(−1; 1; 0; 1), invnorm(0,95; 0; 1)')));
-  return [display, examples, pad, hist, tips];
+    el('div', { class: 'cx-res', id: 'cx-res', 'aria-live': 'polite' }));
+  const key = ([label, ins = label, kind = '', name]) => {
+    const alt = calc.shift && SHIFT[ins];
+    const [l, v] = alt || [label, ins];
+    const face = l === 'DEL' ? el('i', { class: 'cx-del' }, calcDelIcon()) : l === 'FRAC' ? el('i', { class: 'cx-kfrac' }, el('i', {}), el('i', {})) : /\^/.test(l) ? cxRender(l) : l;
+    return el('button', { class: `ck ${kind || (/^\d$/.test(l) ? 'num' : 'fx')} ${alt ? 'alt' : ''} ${ins === 'SHIFT' && calc.shift ? 'on' : ''}`, 'aria-label': alt ? l : name, onclick: () => calcKey(v) }, face);
+  };
+  const pad = el('div', { class: 'cx-pad' }, [...(calc.sci ? KEYS_SCI : []), ...KEYS].flat().map(key));
+  const more = el('button', { class: 'cx-more', 'aria-expanded': calc.sci ? 'true' : 'false', onclick: () => { calc.sci = !calc.sci; calc.shift = false; saveCalc(); renderCalc(); } },
+    calc.sci ? 'Weniger Tasten' : 'Mehr Tasten', uiIcon(calc.sci ? 'chevron-up' : 'chevron-down'));
+  const body = el('div', { class: 'cx-body' }, screen, el('div', { class: 'cx-row' }, el('button', { class: 'cx-more way', id: 'cx-way', hidden: true, onclick: () => { calc.steps = !calc.steps; saveCalc(); calcDraw(); } }, uiIcon('list-ordered'), 'Rechenweg'), more), el('div', { id: 'cx-steps' }), pad);
+  const side = el('div', { class: 'cx-side' },
+    el('div', { class: 'card cx-hist', id: 'cx-hist' }),
+    el('div', { class: 'card' }, el('div', { class: 'ui-head' }, el('h2', {}, 'Probier mal')),
+      el('div', { class: 'cx-try' }, CALC_TRY.map(([n, ex]) => el('button', { onclick: () => { calcSet(ex); commitCalc(); $('.cx-body')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }, el('small', {}, n), cxPretty(ex))))));
+  setTimeout(() => calcDraw(), 0);
+  return el('div', { class: 'cx' }, body, side);
+}
+function calcDelIcon() {
+  const t = document.createElement('template');
+  t.innerHTML = '<svg class="ui-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 5H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9.500a2 2 0 0 1-1.500-.7L2.500 12 8 5.700A2 2 0 0 1 9.500 5z"/><path d="m12 9.500 5 5m0-5-5 5"/></svg>';
+  return t.content.firstChild;
+}
+// Tipp in die Rechnung: Schreibmarke an die nächste Stelle setzen
+function calcTap(e) {
+  let best = null;
+  $$('#cx-expr [data-p]').forEach((n) => {
+    const r = n.getBoundingClientRect(), p = Number(n.dataset.p), len = n.classList.contains('cx-l') ? 1 : 0;
+    const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right), dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom), d = dx + dy * 2;
+    const right = len && e.clientX > r.left + r.width / 2;
+    if (!best || d < best.d) best = { d, p: right ? p + (n.classList.contains('cx-fn') || /[a-z]{2}/.test(n.textContent) ? n.textContent.length : 1) : p };
+  });
+  if (!best) return;
+  calc.done = null; calc.pos = Math.min(best.p, calc.expr.length);
+  if (cxHidden(calc.expr).has(calc.pos)) calc.pos = cxMove(calc.expr, calc.pos, 1).p;
+  calcDraw();
+}
+// Nur Anzeige und Verlauf neu zeichnen, die Tasten bleiben stehen
+function calcDraw(fromInput) {
+  const ex = $('#cx-expr'), rs = $('#cx-res');
+  if (!ex || !rs) return;
+  const raw = calc.expr, done = calc.done, input = $('#calc-input');
+  if (input && !fromInput && input.value !== raw) input.value = raw;
+  ex.replaceChildren(raw ? cxRender(raw, done || calc.kbd ? null : calc.pos) : cxSpan('cx-math', calc.kbd ? null : cxSpan('cx-caret')));
+  ex.dataset.size = raw.length > 34 ? 's' : raw.length > 17 ? 'm' : 'l';
+  ex.hidden = calc.kbd && !raw;
+  const caret = $('.cx-caret', ex);
+  if (caret) { const c = caret.getBoundingClientRect(), b = ex.getBoundingClientRect(); if (c.left < b.left + 24) ex.scrollLeft -= b.left + 40 - c.left; else if (c.right > b.right - 12) ex.scrollLeft += c.right - b.right + 40; }
+  let forms = null, note = null;
+  if (done) forms = done.err ? null : cxForms(done.value, raw);
+  else if (raw.trim() && !cxOpenEnd(raw)) { try { const r = calcValue(raw); if (calcBad(r, raw)) note = calcBad(r, raw); else forms = cxForms(r, raw); } catch (e) { note = calcHint(raw); } }
+  rs.className = `cx-res ${done ? 'done' : ''}`;
+  rs.replaceChildren(...calcResNodes(forms, done && done.err ? done.err : note, done));
+  // Rechenweg erst zeigen, wenn fertig gerechnet ist
+  const st = $('#cx-steps'), steps = done && !done.err ? cxSteps(raw) : null;
+  const way = $('#cx-way');
+  way.hidden = !steps; way.classList.toggle('on', calc.steps); way.setAttribute('aria-expanded', calc.steps ? 'true' : 'false');
+  st.replaceChildren(...(steps && calc.steps ? [el('ol', { class: 'cx-way' }, steps.map((s) => el('li', {}, el('span', { class: 'cx-eqs' }, '= ', cxRender(s.text)), el('small', {}, s.why))))] : []));
+  calcHist();
+}
+function calcResNodes(f, note, done) {
+  if (note) return [note instanceof Node ? note : el('p', { class: `cx-note ${done ? 'err' : ''}` }, note)];
+  if (!f) return [el('span', { class: 'cx-main' }, '\u00a0')];
+  const show = (t) => (f.flat ? t : cxRender(t));
+  const copy = () => { navigator.clipboard?.writeText(f.main).then(() => toast('Ergebnis kopiert')).catch(() => {}); };
+  return [
+    f.swap && el('button', { class: 'cx-swap', title: 'Als Bruch oder Kommazahl zeigen', onclick: () => { calc.swap = !calc.swap; calcDraw(); } }, uiIcon('repeat'), el('span', {}, f.altRel, ' ', show(f.alt), f.mixed ? [' = ', show(f.mixed)] : null)),
+    el('button', { class: `cx-main ${String(f.main).length > 14 ? 'long' : ''}`, title: 'Ergebnis kopieren', onclick: copy }, el('i', {}, f.rel || '='), ' ', show(f.main))].filter(Boolean);
+}
+// Klare Antworten statt ∞ und Fehlermeldungen
+function calcBad(r, raw) {
+  if (r && r.isComplex && !/i/.test(raw.replace(/sin|binom\w*|inv\w*|nPr|min/g, ''))) return 'Keine reelle Lösung (Wurzel aus einer negativen Zahl)';
+  if (typeof r !== 'number' || Number.isFinite(r)) return null;
+  if (/tan\(/.test(raw)) return 'tan ist an dieser Stelle nicht definiert';
+  if (/[/÷:]/.test(raw)) return 'Durch 0 kann man nicht teilen';
+  return Number.isNaN(r) ? 'Nicht definiert' : 'Das Ergebnis ist zu groß';
+}
+// Steht ein x in der Rechnung, passt ein anderer Bereich besser
+function calcHint(raw) {
+  if (!/(^|[^a-zA-Z])x([^a-zA-Z]|$)/.test(raw) || 'x' in calcVars) return null;
+  const go = (mode, set) => () => { set(); calc.mode = mode; saveCalc(); renderCalc(); };
+  const eq = raw.split('=').length === 2;
+  if (eq && raw.trim().endsWith('=')) return null;
+  return eq ? el('button', { class: 'btn small-btn', onclick: go('eq', () => { calc.eq = raw; eqTab = 'one'; }) }, uiIcon('variable'), ' Gleichung lösen')
+    : el('button', { class: 'btn small-btn', onclick: go('graph', () => { calc.fx[0] = raw; }) }, uiIcon('chart-line'), ' Als Graph zeichnen');
+}
+function calcHist() {
+  const box = $('#cx-hist');
+  if (!box) return;
+  const h = calc.history;
+  box.replaceChildren(el('div', { class: 'ui-head' }, el('h2', {}, 'Verlauf'), h.length > 0 && el('button', { class: 'btn small-btn', onclick: () => { calc.history = []; saveCalc(); calcHist(); } }, 'Leeren')),
+    h.length ? el('ul', {}, h.map((x) => el('li', {},
+      el('button', { class: 'ch-expr', title: 'Rechnung noch einmal öffnen', onclick: () => calcSet(x.expr) }, cxRender(x.expr)),
+      el('button', { class: 'ch-res', title: 'Ergebnis übernehmen', onclick: () => { if (!x.flat) calcKey(x.res); } }, '= ', x.flat ? x.res : cxRender(x.res)))))
+      : el('p', { class: 'muted small' }, 'Deine letzten Rechnungen stehen hier. Tipp auf eine, um weiterzurechnen.'));
 }
 let calcVars = {};
+// Letztes Ergebnis zum Weiterrechnen: als Zahl, wenn sie genau ist, sonst Ans
+function calcCarry(op) {
+  const f = cxForms(calc.done.value, calc.done.expr);
+  if (typeof calc.done.value !== 'number' || !Number.isFinite(calc.done.value)) return '';
+  const t = /^−?\d+\/\d+$/.test(f.main) ? f.main : cxIsExact(calc.done.value, fmtNum(calc.done.value)) ? fmtNum(calc.done.value) : 'Ans';
+  return /^[\^²³!]/.test(op) && /[−/]/.test(t) ? `(${t})` : t;
+}
 function calcKey(v) {
-  const inp = $('#calc-input');
-  if (v === 'AC') { calc.expr = ''; }
-  else if (v === 'DEL') {
-    const p = inp ? inp.selectionStart : calc.expr.length;
-    if (p > 0) calc.expr = calc.expr.slice(0, p - 1) + calc.expr.slice(p);
-    renderCalc(); setCaret(p - 1); buzz?.(4); return;
-  } else if (v === '=') { commitCalc(); return; }
+  if (v === 'SHIFT') { calc.shift = !calc.shift; buzz?.(4); renderCalc(); return; }
+  if (v === '=') {
+    // „a“ und dann „=“: Variable festlegen
+    if (/^\s*[a-zA-Z]\s*$/.test(calc.expr) && !/^[eix]$/.test(calc.expr.trim()) && !calc.done) { calcSet(`${calc.expr.trim()} = `); return; }
+    commitCalc(); return;
+  }
+  const after = calc.done;
+  calc.done = null;
+  if (v === 'AC') { calc.expr = ''; calc.pos = 0; }
+  else if (v === 'DEL') ({ src: calc.expr, p: calc.pos } = cxDelete(calc.expr, after ? calc.expr.length : calc.pos));
+  else if (v === 'LEFT' || v === 'RIGHT') ({ src: calc.expr, p: calc.pos } = after ? { src: calc.expr, p: v === 'LEFT' ? calc.expr.length : 0 } : cxMove(calc.expr, calc.pos, v === 'LEFT' ? -1 : 1));
   else {
-    const p = inp && document.activeElement === inp ? inp.selectionStart : calc.expr.length;
-    calc.expr = calc.expr.slice(0, p) + v + calc.expr.slice(p);
-    if (calc.shift) calc.shift = false;
-    renderCalc(); setCaret(p + v.length); buzz?.(4); return;
+    if (after) {
+      const goOn = !after.err && /^[+−×÷/^²³!%]/.test(v);
+      calc.done = after; const carry = goOn ? calcCarry(v) : after.err ? calc.expr : ''; calc.done = null;
+      calc.expr = carry; calc.pos = carry.length;
+    }
+    // hinter einer schon geschlossenen Klammer landen statt doppelt zu schließen
+    if (v === ')' && calc.expr[calc.pos] === ')') calc.pos++;
+    else { calc.expr = calc.expr.slice(0, calc.pos) + v + calc.expr.slice(calc.pos); calc.pos += v === 'nthRoot(;)' ? 8 : v.length; }
   }
-  renderCalc(); buzz?.(6);
+  if (!after || v !== 'DEL') calc.swap = false;
+  buzz?.(v === 'AC' ? 6 : 4);
+  if (calc.shift) { calc.shift = false; renderCalc(); } else calcDraw();
 }
-function setCaret(p) { const i = $('#calc-input'); if (i && calc.kbd) { i.focus(); i.setSelectionRange(p, p); } }
 function calcValue(raw) {
-  const r = evalExpr(raw, calcVars);
-  return r;
-}
-// Mit Bruchstrich gerechnet (3/4 + 1/6)? Dann auch als Bruch antworten, so wie im Heft
-const fracInput = (raw) => /\d\s*\/\s*\(?\s*\d/.test(raw || '');
-function resultText(r, raw = calc.expr) {
-  if (typeof r === 'number' && (calc.frac || fracInput(raw))) {
-    const f = asFraction(r);
-    if (f) return `${f.mixed ? `${f.text} = ${f.mixed}` : f.text}${calc.frac ? '' : `   (≈ ${fmtNum(r, 8)})`}`;
-  }
-  return fmtResult(r);
-}
-function updatePreview() {
-  const out = $('#calc-preview');
-  if (!out) return;
-  const raw = calc.expr.trim();
-  // Leer oder mitten in der Eingabe (z. B. „3/“ oder „5 + (“): noch nichts melden
-  if (!raw || /[-+*/·×÷:−^(,;]$/.test(raw)) { out.textContent = ''; out.className = 'calc-preview'; return; }
-  try {
-    const r = calcValue(raw);
-    let t = resultText(r, raw);
-    if (typeof r === 'number' && !calc.frac && !fracInput(raw)) { const f = asFraction(r); const dec = (t.split(',')[1] || '').length; if (f && dec >= 6) t += `   (= ${f.text})`; }
-    if (typeof r === 'number' && !Number.isFinite(r) && /\/\s*0(?![\d.,])/.test(prep(raw))) t = 'Teilen durch 0 geht nicht';
-    out.textContent = t.startsWith('Teilen') ? t : `= ${t}`; out.className = 'calc-preview ok';
-  } catch (e) { out.textContent = friendlyError(e, raw); out.className = 'calc-preview err'; }
+  // Matrizen, Vektoren und Beträge mit Strichen liest math.js direkt
+  if (/[[\]|]/.test(raw)) return evalExpr(raw, calcVars);
+  const scope = angleScope({ logb, ...(typeof CALC_FNS !== 'undefined' ? CALC_FNS : {}), ...calcVars });
+  return M.evaluate(cxToMath(raw), scope);
 }
 function commitCalc() {
-  const raw = calc.expr.trim();
-  if (!raw) return;
+  let raw = calc.expr.trim();
+  if (!raw || calc.done) return;
+  // offene Klammern schließen, so wie sie blass schon zu sehen sind
+  const open = (raw.match(/\(/g) || []).length - (raw.match(/\)/g) || []).length;
+  if (open > 0 && !cxOpenEnd(raw)) raw += ')'.repeat(open);
+  calc.swap = false;
   try {
     // Variablen festlegen: a = 5
-    const asg = raw.match(/^\s*([a-zA-Z]\w*)\s*=\s*(.+)$/);
+    const asg = raw.match(/^([a-zA-Z]\w*)\s*=\s*(.+)$/);
+    if (cxOpenEnd(raw)) throw new Error('Unexpected end');
     let r;
-    if (asg && !['pi', 'e', 'i'].includes(asg[1])) { r = calcValue(asg[2]); calcVars[asg[1]] = r; }
-    else r = calcValue(raw);
-    const res = resultText(r, raw);
+    if (asg && !['pi', 'e', 'i', 'x'].includes(asg[1])) { r = calcValue(asg[2]); calcVars[asg[1]] = r; } else r = calcValue(raw);
+    const bad = calcBad(r, raw);
+    if (bad) { calc.done = { err: bad, expr: raw }; calcDraw(); buzz?.([20, 40, 20]); return; }
+    const f = cxForms(r, raw), old = calc.ans;
     if (typeof r === 'number') calc.ans = r;
-    calc.history = [{ expr: raw, res }, ...calc.history.filter((h) => h.expr !== raw)].slice(0, CALC_HISTORY_MAX);
-    calc.expr = typeof r === 'number' && Number.isFinite(r) ? fmtNum(r).replace(/\s/g, '').replace('−', '-').replace('·10^', 'e') : '';
-    if (asg) calc.expr = '';
-    saveCalc(); buzz?.(10);
-    renderCalc();
-    const out = $('#calc-preview'); if (out) { out.textContent = `${raw} = ${res}`; out.className = 'calc-preview done'; }
-  } catch (e) { toast(friendlyError(e, raw)); buzz?.([20, 40, 20]); }
+    calc.expr = raw.replace(/\bAns\b/g, () => { const t = fmtNum(old); return /[−·]/.test(t) ? `(${t})` : t; });
+    calc.done = { value: r, expr: calc.expr };
+    calc.history = [{ expr: calc.expr, res: f.main, flat: !!f.flat }, ...calc.history.filter((h) => h.expr !== calc.expr)].slice(0, CALC_HISTORY_MAX);
+    saveCalc(); buzz?.(10); calcDraw();
+  } catch (e) { const hint = calcHint(raw); if (hint) return; calc.done = { err: friendlyError(e, raw), expr: raw }; calcDraw(); buzz?.([20, 40, 20]); }
+}
+
+/* Kleine Tastenleiste für Zeichen, die auf der Handy-Tastatur fehlen */
+let calcField = null;
+document.addEventListener('focusin', (e) => { if (e.target.classList?.contains('calc-field')) calcField = e.target; });
+function calcInsertBar(keys, target) {
+  const face = { '²': 'x^2', '³': 'x^3', '^': 'x^n', 'e^': 'e^x', 'e^(': 'e^x', '√(': '√', 'sin(': 'sin', 'cos(': 'cos', 'ln(': 'ln', '/': 'a/b' };
+  return el('div', { class: 'cx-ins', role: 'group', 'aria-label': 'Zeichen einfügen' }, keys.map((k) => el('button', { type: 'button', onpointerdown: (e) => e.preventDefault(), onclick: () => {
+    const f = target(); if (!f) return;
+    const a = document.activeElement === f ? f.selectionStart ?? f.value.length : f.value.length, b = document.activeElement === f ? f.selectionEnd ?? a : a;
+    f.value = f.value.slice(0, a) + k + f.value.slice(b);
+    f.focus(); f.setSelectionRange(a + k.length, a + k.length); f.dispatchEvent(new Event('input', { bubbles: true }));
+  } }, /\^/.test(face[k] || '') ? cxRender(face[k]) : face[k] || k)));
 }
 
 /* --- 2. Gleichungen --- */
@@ -309,7 +390,8 @@ function renderEq() {
     el('h2', {}, 'Gleichung lösen'),
     el('p', { class: 'muted small' }, 'Schreib die Gleichung mit x. Bei linearen und quadratischen Gleichungen zeige ich dir den Rechenweg.'),
     el('div', { class: 'row gap' }, input, el('button', { class: 'btn primary', onclick: go }, 'Lösen')),
-    el('div', { class: 'eq-examples' }, examples.map((x) => el('button', { class: 'chip-pick plain', onclick: () => { input.value = x; go(); } }, x))),
+    calcInsertBar(['x', '²', '³', '^', '√(', '(', ')', '/', '='], () => input),
+    el('div', { class: 'eq-examples' }, examples.map((x) => el('button', { class: 'cx-chip', onclick: () => { input.value = x; go(); } }, cxPretty(x)))),
     out);
   setTimeout(go, 0);
   return [seg, card];
@@ -376,7 +458,7 @@ function eqResult(xs, steps, msg, approx = false, unit = '') {
       x = fixTiny(x);
       const exact = !approx || Number.isInteger(x);
       const f = asFraction(x);
-      return el('div', {}, el('b', {}, `x${xs.length > 1 ? sub(i + 1) : ''} ${exact ? '=' : '≈'} ${n(x)}${unit}`), f && !unit ? el('span', { class: 'muted' }, `  (= ${f.text})`) : null);
+      return el('div', {}, el('b', {}, `x${xs.length > 1 ? sub(i + 1) : ''} ${exact ? '=' : '≈'} ${n(x)}${unit}`), f && !unit ? el('span', { class: 'eq-as' }, '= ', cxPretty(f.text)) : null);
     })),
   ].filter(Boolean);
 }
@@ -412,6 +494,7 @@ function renderSys() {
     el('h2', {}, 'Lineares Gleichungssystem'),
     el('p', { class: 'muted small' }, 'Zwei Gleichungen mit x und y, oder drei mit x, y und z.'),
     el('div', { class: 'sys-inputs' }, inputs),
+    calcInsertBar(['x', 'y', 'z', '+', '−', '(', ')', '/', '='], () => inputs.find((i) => i === calcField) || inputs[0]),
     el('button', { class: 'btn primary', onclick: go }, 'Lösen'), out);
 }
 function solveSystem(eqs) {
@@ -434,7 +517,7 @@ function solveSystem(eqs) {
     const det = M.det(A);
     if (Math.abs(det) < 1e-12) return [el('p', { class: 'eq-res' }, 'Keine eindeutige Lösung: Die Gleichungen widersprechen sich oder sind gleichwertig.')];
     const sol = M.lusolve(A, B).map((r) => fixTiny(Number(r[0])));
-    return [el('div', { class: 'eq-res' }, sol.map((v, i) => { const f = asFraction(v); return el('div', {}, el('b', {}, `${vars[i]} = ${n(v)}`), f ? el('span', { class: 'muted' }, `  (= ${f.text})`) : null); }))];
+    return [el('div', { class: 'eq-res' }, sol.map((v, i) => { const f = asFraction(v); return el('div', {}, el('b', {}, `${vars[i]} = ${n(v)}`), f ? el('span', { class: 'eq-as' }, '= ', cxPretty(f.text)) : null); }))];
   } catch (e) { return [el('p', { class: 'eq-err' }, e.message === '=' ? 'Jede Zeile braucht ein „=“.' : friendlyError(e))]; }
 }
 
@@ -467,12 +550,13 @@ function renderGraph() {
   const canvas = el('canvas', { id: 'graph-canvas', class: 'graph-canvas', 'aria-label': 'Funktionsgraph' });
   const card = el('div', { class: 'card graph-card' },
     el('div', { class: 'fx-rows' }, rows),
-    el('div', { class: 'graph-legend', id: 'graph-legend', hidden: true }),
+    calcInsertBar(['x', '²', '³', '^', '√(', 'sin(', 'cos(', '(', ')', '/', 'π', 'e^'], () => { const all = [...rows].map((l) => $('input', l)); return all.find((i) => i === calcField) || all.find((i) => !i.value) || all[0]; }),
     el('div', { class: 'graph-wrap' }, canvas, el('div', { class: 'graph-tip', id: 'graph-tip', hidden: true })),
     el('div', { class: 'row gap wrap graph-tools' },
-      el('button', { class: 'btn small-btn', onclick: () => zoomGraph(1.5) }, '＋ Zoom'),
-      el('button', { class: 'btn small-btn', onclick: () => zoomGraph(1 / 1.5) }, '− Zoom'),
-      el('button', { class: 'btn small-btn', onclick: () => { calc.view = { cx: 0, cy: 0, scale: 40 }; drawGraph(); renderGraphInfo(); } }, 'Zurücksetzen'),
+      el('div', { class: 'graph-zoom' },
+        el('button', { 'aria-label': 'Vergrößern', onclick: () => zoomGraph(1.5) }, uiIcon('plus')),
+        el('button', { 'aria-label': 'Verkleinern', onclick: () => zoomGraph(1 / 1.5) }, uiIcon('minus')),
+        el('button', { 'aria-label': 'Ausschnitt zurücksetzen', onclick: () => { calc.view = { cx: 0, cy: 0, scale: 40 }; drawGraph(); renderGraphInfo(); } }, uiIcon('house'))),
       el('button', { class: 'btn small-btn', title: 'Gilt für sin, cos und tan im Graphen', onclick: () => { calc.x = calc.x || {}; calc.x.gAngle = gAngle() === 'deg' ? 'rad' : 'deg'; calc.view.cx = 0; saveCalc(); renderCalc(); } }, gAngle() === 'deg' ? 'Winkel: Grad (°)' : 'Winkel: Bogenmaß (π)')),
     el('p', { class: 'muted small' }, 'Tippe auf eine Kurve für genaue Werte. Mit einem Finger verschieben, mit zwei Fingern zoomen.'));
   const info = el('div', { id: 'graph-info' });
@@ -569,14 +653,6 @@ function drawGraph() {
     ctx.beginPath(); ctx.arc(spot.px, spot.sy, 3.5, 0, 6.283); ctx.fill();
     ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(label, spot.x + 7, spot.y + th / 2 + 0.5); ctx.textBaseline = 'alphabetic';
   }
-  // Legende über dem Graphen
-  const leg = $('#graph-legend');
-  if (leg) {
-    const items = fns.filter(Boolean).map((g) => el('span', { class: `gl-item ${g.err ? 'err' : ''}`, style: `--c:${g.color}` },
-      el('i', {}), el('b', {}, `${g.name}(x)`), ` = ${calc.fx[g.i].trim().replace(/^\s*([fgh]\s*\(\s*x\s*\)|y)\s*=\s*/, '')}`, g.err ? ' ⚠︎' : ''));
-    leg.replaceChildren(...items);
-    leg.hidden = !items.length;
-  }
   // besondere Punkte
   for (const p of graphPoints) {
     if (p.x < ux(0) || p.x > ux(w)) continue;
@@ -662,7 +738,7 @@ function renderGraphInfo() {
     ext.forEach((p) => graphPoints.push({ ...p, color: g.color }));
     const pt = (x, y) => `(${fmtNum(x, 5)} | ${fmtNum(y, 5)})`;
     cards.push(el('div', { class: 'card fx-info', style: `--c:${g.color}` },
-      el('h3', {}, `${g.name}(x) = ${calc.fx[g.i]}`),
+      el('h3', {}, cxPretty(`${g.name}(x) = ${calc.fx[g.i].trim().replace(/^\s*([fgh]\s*\(\s*x\s*\)|y)\s*=\s*/, '')}`)),
       el('ul', {},
         el('li', {}, el('b', {}, 'Nullstellen: '), roots.length ? roots.map((x) => `x ≈ ${fmtNum(x, 6)}`).join(';  ') : 'keine im Bild'),
         el('li', {}, el('b', {}, 'y-Achse: '), Number.isFinite(y0) ? pt(0, y0) : 'nicht definiert'),
@@ -766,16 +842,21 @@ function statsOut(text) {
   ].filter(Boolean);
 }
 
-// Tastatur am Computer: Ziffern & Co. direkt eintippen, wenn kein Feld aktiv ist
+// Tastatur am Computer: direkt lostippen, wenn kein Feld aktiv ist
+const calcTyping = (t) => currentView === 'calc' && calc.mode === 'calc' && !(t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) && !document.querySelector('dialog[open]');
 document.addEventListener('keydown', (e) => {
-  if (currentView !== 'calc' || calc.mode !== 'calc' || e.metaKey || e.ctrlKey || e.altKey) return;
-  const t = e.target;
-  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA') && t.id !== 'calc-input') return;
-  if (t && t.id === 'calc-input' && calc.kbd) return; // tippt schon ins Feld
-  if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); commitCalc(); }
-  else if (e.key === 'Backspace') { e.preventDefault(); calcKey('DEL'); }
-  else if (e.key === 'Escape') { e.preventDefault(); calcKey('AC'); }
-  else if (/^[0-9+\-*/^().,%!a-z]$/i.test(e.key)) { e.preventDefault(); calcKey({ '*': '×', '/': '÷', '-': '−' }[e.key] || e.key); }
+  if (!calcTyping(e.target) || e.metaKey || e.ctrlKey || e.altKey) return;
+  const onButton = e.target && /^(BUTTON|A|SUMMARY)$/.test(e.target.tagName) && !e.target.classList.contains('ck');
+  if (onButton && (e.key === 'Enter' || e.key === ' ')) return;   // angewählter Knopf behält Enter
+  const k = { Enter: '=', '=': '=', Backspace: 'DEL', Delete: 'AC', Escape: 'AC', ArrowLeft: 'LEFT', ArrowRight: 'RIGHT', '*': '×', '/': e.code === 'NumpadDivide' ? '÷' : '/', ':': '÷', '-': '−', '.': ',' }[e.key]
+    || (/^[0-9+^(),;%!a-zA-Z²³]$/.test(e.key) ? e.key : null);
+  if (!k) return;
+  e.preventDefault(); calcKey(k);
+});
+document.addEventListener('paste', (e) => {
+  if (!calcTyping(e.target)) return;
+  const t = (e.clipboardData?.getData('text') || '').replace(/\s+/g, ' ').trim().slice(0, 200);
+  if (t) { e.preventDefault(); calcKey(t); }
 });
 window.addEventListener('resize', () => { if (currentView === 'calc' && calc.mode === 'graph') drawGraph(); });
 $('#calc-btn')?.addEventListener('click', () => showView('calc'));

@@ -1,0 +1,115 @@
+/* NextClassmate – Rechner: Anzeige, Tasten, Rechenweg, Verlauf und die übrigen Mathe-Bereiche */
+
+/* ---------- Bereiche ---------- */
+#view-calc { max-width: 1000px; margin: 0 auto; }
+#calc-main { min-width: 0; }
+#calc-main:not([data-mode="calc"]) > :not(.calc-modes) { max-width: 720px; margin-left: auto; margin-right: auto; }
+.calc-modes { position: relative; display: flex; gap: 6px; margin: 0 -12px 12px; padding: 2px 12px; overflow-x: auto; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, transparent, #000 14px calc(100% - 26px), transparent); mask: linear-gradient(90deg, transparent, #000 14px calc(100% - 26px), transparent); }
+.calc-modes::-webkit-scrollbar { display: none; }
+.calc-modes button { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 99px; background: var(--card); color: var(--text); font: inherit; font-size: 14.5px; font-weight: 550; box-shadow: var(--sh-1); cursor: pointer; }
+.calc-modes .ui-i { width: 17px; height: 17px; color: var(--muted); }
+.calc-modes .on { background: var(--accent); color: #fff; font-weight: 650; } .calc-modes .on .ui-i { color: inherit; }
+:root[data-theme="dark"] .calc-modes .on { background: color-mix(in srgb, var(--accent) 72%, #14121f); }
+
+/* ---------- Gehäuse ---------- */
+.cx { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+.cx-body { min-width: 0; padding: 10px; border-radius: 30px; background: var(--card); box-shadow: var(--sh-2); }
+.cx-screen { --ink: color-mix(in srgb, var(--accent) 24%, var(--text)); padding: 10px 14px 12px; border-radius: 22px; background: color-mix(in srgb, var(--accent) 9%, var(--card)); }
+:root[data-theme="dark"] .cx-screen { background: color-mix(in srgb, var(--accent) 15%, #100f18); --ink: var(--text); }
+.cx-bar { display: flex; align-items: center; gap: 2px; margin: 0 -6px; }
+.cx-deg { display: inline-flex; gap: 2px; min-height: 40px; align-items: center; padding: 0 6px; border: 0; background: none; font: inherit; font-size: 11.5px; font-weight: 700; letter-spacing: .03em; color: var(--muted); cursor: pointer; }
+.cx-deg span { padding: 4px 7px; border-radius: 7px; } .cx-deg .on { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--ink); }
+.cx-tool { width: 42px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 12px; background: none; color: var(--muted); font-size: 16px; cursor: pointer; touch-action: manipulation; }
+.cx-tool:active, .cx-tool.on { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--ink); }
+.cx-expr { display: flex; align-items: center; height: 92px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; font-size: 30px; font-weight: 500; color: var(--ink); cursor: text; }
+.cx-expr::-webkit-scrollbar { display: none; } .cx-expr[hidden] { display: none; }
+.cx-expr[data-size="m"] { font-size: 24px; } .cx-expr[data-size="s"] { font-size: 19px; }
+.cx-expr > .cx-math { margin-left: auto; padding: 0 3px; }
+.cx-input { width: 100%; margin: 4px 0 8px; padding: 11px 13px; border: 1px solid transparent; border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-size: 17px; }
+.cx-res { min-height: 78px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 8px; color: var(--muted); }
+.cx-main { margin-left: auto; max-width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 26px; font-weight: 550; line-height: 1.2; letter-spacing: -.01em; font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; cursor: pointer; transform-origin: right center; }
+.cx-main i, .cx-eqs { font-style: normal; } .cx-main i { opacity: .6; font-weight: 450; }
+.cx-res.done .cx-main { font-size: 35px; font-weight: 700; color: var(--ink); animation: cxIn .22s var(--ease-out); } .cx-main.long { font-size: 20px; } .cx-res.done .cx-main.long { font-size: 25px; }
+@keyframes cxIn { from { opacity: .2; transform: translateY(8px) scale(.94); } }
+.cx-swap { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 3px 10px; border: 0; border-radius: 11px; background: color-mix(in srgb, var(--accent) 13%, transparent); color: var(--ink); font: inherit; font-size: 15px; font-weight: 550; cursor: pointer; }
+.cx-swap .ui-i { width: 14px; height: 14px; opacity: .65; }
+.cx-note { margin: 0; font-size: 15px; font-weight: 550; text-align: right; } .cx-note.err { color: var(--danger); animation: uiShake .35s; }
+
+/* ---------- Schreibweise wie im Heft ---------- */
+.cx-math, .cx-g, .cx-n, .cx-d, .cx-rad, .cx-sup, .cx-idx { display: inline-flex; align-items: center; white-space: nowrap; }
+.cx-math { font-variant-numeric: tabular-nums; line-height: 1.15; vertical-align: middle; }
+.cx-l { white-space: pre; } .cx-sep { margin-left: .17em; }
+.cx-op { margin: 0 .24em; } .cx-sign { margin-right: .04em; } .cx-pc { margin-left: .1em; } .cx-semi { margin-right: .3em; }
+.cx-fn { font-size: .88em; } .cx-var { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+.cx-frac { display: inline-flex; flex-direction: column; align-items: stretch; margin: 0 .14em; font-size: .8em; vertical-align: middle; }
+.cx-n, .cx-d { justify-content: center; padding: 0 .22em; min-height: 1.15em; } .cx-n { border-bottom: max(1.5px, .065em) solid; padding-bottom: .05em; } .cx-d { padding-top: .07em; }
+.cx-frac .cx-frac { font-size: .82em; }
+.cx-sup { font-size: .62em; align-self: flex-start; transform: translateY(-.32em); margin-left: .06em; }
+.cx-frac + .cx-sup, .cx-g.tall + .cx-sup { transform: translateY(-.1em); }
+.cx-g { align-self: stretch; } .cx-g.tall > .cx-par { transform: scaleY(1.7); font-weight: 350; margin: 0 .05em; } .cx-ghost { opacity: .3; }
+.cx-root { display: inline-flex; align-items: stretch; margin: 0 .1em 0 .06em; }
+.cx-rs { width: .5em; height: auto; flex: none; overflow: visible; fill: none; stroke: currentColor; stroke-width: max(1.5px, .065em); stroke-linejoin: round; stroke-linecap: round; }
+.cx-rad { border-top: max(1.5px, .065em) solid; padding: .06em .1em 0 .08em; margin-left: -.02em; min-height: 1.15em; } .cx-idx { font-size: .5em; align-self: flex-start; margin-right: -.35em; }
+.cx-slot { display: inline-flex; align-items: center; justify-content: center; min-width: .62em; height: .86em; margin: .1em .02em; border: 1.5px dashed color-mix(in srgb, currentColor 45%, transparent); border-radius: .16em; }
+.cx-caret { flex: none; align-self: center; width: 2px; height: 1.1em; margin: 0 -1px; border-radius: 2px; background: var(--accent); animation: cxBlink 1.1s steps(1) infinite; }
+:root[data-theme="dark"] .cx-caret { background: color-mix(in srgb, var(--accent) 55%, #fff); }
+@keyframes cxBlink { 55% { opacity: 0; } }
+
+/* ---------- Tasten ---------- */
+.cx-more { white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 40px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; } .cx-more .ui-i { width: 15px; height: 15px; }
+.cx-pad { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+.ck { height: 54px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 16px; background: var(--fill-2); color: var(--text); font: inherit; font-size: 17px; font-weight: 550; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform .16s var(--ease-out), background-color .16s; }
+.ck:active { transform: scale(.93); background: var(--fill); transition-duration: .03s; }
+.ck.num { font-size: 23px; background: color-mix(in srgb, var(--text) 9%, var(--card)); } :root[data-theme="dark"] .ck.num { background: #353343; }
+.ck.fx, .ck.sh { height: 44px; font-size: 15px; border-radius: 13px; } .ck.fx { background: none; box-shadow: inset 0 0 0 1px var(--line); }
+.ck.aux { height: 46px; } .ck.ans { font-size: 15px; }
+.ck.op { background: color-mix(in srgb, var(--accent) 15%, var(--card)); color: color-mix(in srgb, var(--accent) 82%, var(--text)); font-size: 25px; }
+.ck.del { background: color-mix(in srgb, var(--red) 12%, var(--card)); color: var(--danger); font-size: 16px; font-weight: 650; } .cx-del { display: grid; font-size: 19px; }
+.ck.eq { background: var(--grad); color: #fff; font-size: 27px; box-shadow: 0 5px 14px color-mix(in srgb, var(--accent) 30%, transparent); }
+.ck.sh { font-weight: 650; color: color-mix(in srgb, var(--accent) 82%, var(--text)); } .ck.sh.on { background: var(--accent); color: #fff; } .ck.alt { color: color-mix(in srgb, var(--accent) 82%, var(--text)); }
+.cx-kfrac { display: grid; gap: 3px; } .cx-kfrac i { width: 11px; height: 9px; border: 1.6px solid; border-radius: 2.5px; } .cx-kfrac i:first-child { position: relative; margin-bottom: 4px; } .cx-kfrac i:first-child::after { content: ''; position: absolute; left: -5px; right: -5px; bottom: -6px; height: 1.6px; background: currentColor; }
+@media (hover: hover) { .ck:not(.eq, .sh.on):hover { filter: brightness(.97); } :root[data-theme="dark"] .ck:hover { filter: brightness(1.15); } .cx-tool:hover { color: var(--text); } }
+
+/* ---------- Rechenweg, Verlauf, Beispiele ---------- */
+.cx-row { display: flex; } .cx-more.way { color: color-mix(in srgb, var(--accent) 82%, var(--text)); } .cx-more[hidden] { display: none; } .cx-more.way.on { text-decoration: underline; text-underline-offset: 4px; }
+#cx-steps .cx-way { margin: 0 0 10px; padding: 0 14px; border-radius: 16px; background: var(--fill-2); }
+.cx-way { list-style: none; } .cx-way li:first-child { border-top: 0; }
+.cx-way li { display: flex; align-items: center; justify-content: space-between; gap: 6px 14px; flex-wrap: wrap; padding: 9px 0; border-top: 1px solid var(--line); font-size: 19px; } .cx-way small { font-size: 13px; color: var(--muted); } .cx-way li:last-child .cx-eqs { font-weight: 700; }
+.cx-eqs { display: inline-flex; align-items: center; gap: .3em; }
+.cx-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; } .cx-side .card { margin: 0; }
+.cx-hist ul { list-style: none; margin: 0; padding: 0; } .cx-hist li { display: flex; align-items: center; gap: 10px; min-height: 48px; } .cx-hist li + li { border-top: 1px solid var(--line); }
+.cx-hist li button { min-height: 48px; padding: 4px 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 17px; cursor: pointer; }
+.cx-hist .ch-expr { flex: 1; min-width: 0; overflow: hidden; text-align: left; color: var(--muted); } .cx-hist .ch-res { flex: none; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; }
+.cx-try { display: flex; gap: 8px; margin: 0 -18px; padding: 0 18px 2px; overflow-x: auto; scrollbar-width: none; } .cx-try::-webkit-scrollbar { display: none; }
+.cx-try button { flex: none; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 6px; min-height: 76px; padding: 10px 13px; border: 0; border-radius: 15px; background: var(--fill-2); color: var(--text); font: inherit; font-size: 17px; cursor: pointer; } .cx-try small { font-size: 12.5px; color: var(--muted); }
+
+/* ---------- Gleichung, Graph, Analysis … ---------- */
+.cx-chip { min-height: 38px; padding: 4px 13px; border: 0; border-radius: 12px; background: var(--fill-2); color: var(--text); font: inherit; font-size: 15px; cursor: pointer; }
+.cx-chip:active, .cx-ins button:active { background: var(--fill); }
+.cx-ins { display: flex; gap: 5px; margin: 8px 0; overflow-x: auto; scrollbar-width: none; } .cx-ins::-webkit-scrollbar { display: none; }
+.cx-ins button { flex: 1 0 auto; min-width: 40px; height: 40px; display: grid; place-items: center; padding: 0 8px; border: 0; border-radius: 11px; background: color-mix(in srgb, var(--accent) 10%, var(--card)); color: color-mix(in srgb, var(--accent) 75%, var(--text)); font: inherit; font-size: 15px; font-weight: 550; cursor: pointer; }
+.eq-steps { list-style: none; counter-reset: s; padding: 0; margin: 14px 0; line-height: 1.45; }
+.eq-steps li { counter-increment: s; position: relative; padding: 9px 0 9px 34px; } .eq-steps li + li { border-top: 1px solid var(--line); }
+.eq-steps li::before { content: counter(s); position: absolute; left: 0; top: 9px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--fill); font-size: 12px; font-weight: 650; }
+.x-row .cx-math, .card h3 .cx-math { flex-wrap: wrap; } .x-row .cx-math { justify-content: flex-end; }
+.eq-res { font-size: 21px; } .eq-as { display: inline-flex; align-items: center; gap: .3em; margin-left: .6em; color: var(--muted); vertical-align: middle; }
+.fx-info { border-left: 0; } .fx-info h3 { color: var(--c, var(--text)); font-size: 18px; }
+.graph-wrap { border: 0; box-shadow: inset 0 0 0 1px var(--line); border-radius: 18px; }
+.graph-zoom { display: flex; border-radius: 13px; background: var(--fill); overflow: hidden; }
+.graph-zoom button { width: 46px; height: 40px; display: grid; place-items: center; border: 0; background: none; color: var(--text); font-size: 15px; cursor: pointer; } .graph-zoom button + button { border-left: 1px solid var(--line); }
+#view-calc .stat { border: 0; background: var(--fill-2); }
+
+/* Flix verdeckt sonst die Tasten */
+body:has(#view-calc:not([hidden]) .cx) .flix { display: none; }
+
+@media (max-width: 480px) { .cx-body { padding: 8px; border-radius: 26px; } .cx-expr { height: 84px; } }
+@media (max-width: 350px) { .cx-pad { gap: 5px; } .ck.fx { font-size: 13px; } .cx-tool { width: 36px; } }
+@media (min-width: 860px) {
+  .calc-modes button { padding: 0 10px; font-size: 14px; gap: 6px; }
+  .calc-modes { gap: 4px; flex-wrap: wrap; justify-content: center; margin: 0 0 18px; -webkit-mask: none; mask: none; }
+  .cx { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 20px; }
+  .cx-try { flex-wrap: wrap; margin: 0; padding: 0; }
+  .cx-hist { max-height: 420px; overflow-y: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .cx-caret, .cx-main, .cx-note { animation: none !important; } }
+@media (min-width: 860px) and (max-width: 1400px) { .calc-modes .ui-i { display: none; } .calc-modes button { padding: 0 13px; } }

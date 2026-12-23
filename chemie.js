@@ -551,7 +551,7 @@ let chTab = localStorage.getItem('schulplaner.chtab') || 'quiz', chForce = false
   if (typeof renderFach !== 'function') return;
   const orig = renderFach;
   renderFach = function (subj, ...a) {
-    if (subj === 'chemie' && !chForce && chTab !== 'quiz' && !fqs.mode.chemie && $('#chemie-main .ch-card')) return;
+    if (subj === 'chemie' && !chForce && chTab !== 'quiz' && !fqs.mode.chemie && $('#chemie-main .ch-card, #chemie-main .wz-shelf-wrap')) return;
     chForce = false;
     const res = orig.call(this, subj, ...a);
     if (subj !== 'chemie' || fqs.mode.chemie) return res;

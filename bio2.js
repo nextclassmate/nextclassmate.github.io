@@ -263,7 +263,7 @@ let bioTab = localStorage.getItem('schulplaner.biotab') || 'quiz', bioForce = fa
   if (typeof renderFach !== 'function') return;
   const orig = renderFach;
   renderFach = function (subj, ...a) {
-    if (subj === 'bio' && !bioForce && bioTab !== 'quiz' && !fqs.mode.bio && $('#bio-main .bio-card')) return;
+    if (subj === 'bio' && !bioForce && bioTab !== 'quiz' && !fqs.mode.bio && $('#bio-main .bio-card, #bio-main .wz-shelf-wrap')) return;
     bioForce = false;
     const res = orig.call(this, subj, ...a);
     if (subj !== 'bio' || fqs.mode.bio) return res;

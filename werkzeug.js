@@ -10,7 +10,7 @@ const wzSave = () => { try { localStorage.setItem('schulplaner.wz', JSON.stringi
 const wzCount = (id) => (Array.isArray(wzDone[id]) ? wzDone[id].length : 0);
 
 /* --- kleine SVG-Helfer --- */
-const V = {
+const wzV = {
   svg: (w, h, body, label = '', cls = '') => `<svg viewBox="0 0 ${w} ${h}" class="wz-svg ${cls}" role="img" aria-label="${label}">${body}</svg>`,
   l: (x1, y1, x2, y2, st = '', at = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="${st}" ${at}/>`,
   c: (x, y, r, st = '', at = '') => `<circle cx="${x}" cy="${y}" r="${Math.max(0, r)}" style="${st}" ${at}/>`,
@@ -57,9 +57,9 @@ const wzB = (txt, on, cls = '') => el('button', { class: `btn ${cls}`, type: 'bu
 const wzSeg = (items, cur, on) => el('div', { class: 'wz-seg' }, items.map(([k, n]) => el('button', { type: 'button', class: cur === k ? 'on' : '', 'aria-pressed': cur === k ? 'true' : 'false', onclick: () => on(k) }, n)));
 // Regler, der direkt einen Wert im Zustand ändert
 function wzR(api, label, key, min, max, step = 1, fmt = (v) => wzN(v), col) {
-  const s = api.s, out = el('b', {}, fmt(s[key]));
+  const s = api.s, out = el('b', {}, fmt(s[key])), fill = (v) => `${(100 * (v - min)) / (max - min)}%`;
   return el('label', { class: 'wz-range', style: col ? `--c:${col}` : null }, el('span', {}, label, out),
-    el('input', { type: 'range', min, max, step, value: s[key], 'aria-label': label, oninput: (e) => { s[key] = +e.target.value; out.textContent = fmt(s[key]); api.upd(); } }));
+    el('input', { type: 'range', min, max, step, value: s[key], 'aria-label': label, style: `--p:${fill(s[key])}`, oninput: (e) => { s[key] = +e.target.value; e.target.style.setProperty('--p', fill(s[key])); out.textContent = fmt(s[key]); api.upd(); } }));
 }
 const wzFacts = (list) => el('div', { class: 'wz-facts' }, list.filter(Boolean).map(([k, v, c]) => el('div', { style: c ? `--c:${c}` : null }, el('span', {}, k), el('b', {}, v))));
 const wzBig = (...x) => el('div', { class: 'wz-big' }, ...x);

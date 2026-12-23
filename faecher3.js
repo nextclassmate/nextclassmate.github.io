@@ -24,7 +24,7 @@ function f3Tabs(subj, TABS, cls, make) {
   const orig = renderFach;
   renderFach = function (s, ...a) {
     if (s === subj && !TABS.some(([k]) => k === st.tab)) st.tab = 'quiz';
-    if (s === subj && !st.force && st.tab !== 'quiz' && !fqs.mode[subj] && $(`#${subj}-main .f3-card`)) return;
+    if (s === subj && !st.force && st.tab !== 'quiz' && !fqs.mode[subj] && $(`#${subj}-main .f3-card, #${subj}-main .wz-shelf-wrap`)) return;
     if (s === subj) st.force = false;
     const res = orig.call(this, s, ...a);
     if (s !== subj || fqs.mode[subj]) return res;

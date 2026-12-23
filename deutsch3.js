@@ -584,6 +584,7 @@ function d3ErCard() {
 const D3_TABS = [['quiz', '📚 Quiz'], ['gram', '🏷️ Grammatik'], ['recht', '✏️ Rechtschreibung'], ['lyrik', '🎭 Gedichte'], ['eroert', '⚖️ Erörterung']];
 const D3_SUB = { gram: [['wa', '🏷️ Wortarten'], ['sg', '🧩 Satzglieder'], ['rede', '💬 Indirekte Rede']], recht: [['fj', '🔎 Fehlerjagd'], ['komma', '❟ Kommas']] };
 const D3_OLD = { wa: 'gram', sg: 'gram', rede: 'gram', komma: 'recht' };
+const D3_MAKE = { wa: () => d3WaCard('wa'), sg: () => d3WaCard('sg'), komma: d3KommaCard, rede: d3RedeCard, fj: d3FjCard, lyrik: d3LyrikCard, eroert: d3ErCard }; // weitere Bereiche: deutsch4.js
 let d3Tab = localStorage.getItem('schulplaner.d3tab') || 'quiz', d3Force = false;
 if (D3_OLD[d3Tab]) { localStorage.setItem(`schulplaner.d3sub.${D3_OLD[d3Tab]}`, d3Tab); d3Tab = D3_OLD[d3Tab]; }
 if (!D3_TABS.some(([k]) => k === d3Tab)) d3Tab = 'quiz';
@@ -597,7 +598,7 @@ if (!D3_TABS.some(([k]) => k === d3Tab)) d3Tab = 'quiz';
     if (subj !== 'deutsch' || fqs.mode.deutsch) return res;
     const box = $('#deutsch-main'); if (!box) return res;
     const intro = box.querySelector('.geo-intro');
-    const tabs = el('div', { class: 'segmented mus-tabs en-tabs d3-tabs', role: 'tablist' }, D3_TABS.map(([k, n]) => el('button', { role: 'tab', class: d3Tab === k ? 'active' : '', 'aria-selected': d3Tab === k ? 'true' : 'false', onclick: () => {
+    const tabs = el('div', { class: 'segmented mus-tabs en-tabs d3-tabs', role: 'tablist', style: `grid-template-columns: repeat(${D3_TABS.length > 5 ? Math.ceil(D3_TABS.length / 2) : D3_TABS.length}, minmax(0, 1fr))` }, D3_TABS.map(([k, n]) => el('button', { role: 'tab', class: d3Tab === k ? 'active' : '', 'aria-selected': d3Tab === k ? 'true' : 'false', onclick: () => {
       if (d3Tab === k) return; d3Tab = k; localStorage.setItem('schulplaner.d3tab', k); d3Force = true; renderFach('deutsch');
     } }, el('span', { class: 'en-ti' }, n.split(' ')[0]), el('span', { class: 'en-tl' }, n.split(' ').slice(1).join(' ')))));
     if (intro) intro.after(tabs); else box.prepend(tabs);
@@ -607,7 +608,7 @@ if (!D3_TABS.some(([k]) => k === d3Tab)) d3Tab = 'quiz';
       let sub = subs ? localStorage.getItem(`schulplaner.d3sub.${d3Tab}`) : null;
       if (subs && !subs.some(([k]) => k === sub)) sub = subs[0][0];
       if (subs) box.append(el('div', { class: 'd3-sub' }, d3Seg(subs, sub, (k) => { localStorage.setItem(`schulplaner.d3sub.${d3Tab}`, k); d3Force = true; renderFach('deutsch'); })));
-      const make = { wa: () => d3WaCard('wa'), sg: () => d3WaCard('sg'), komma: d3KommaCard, rede: d3RedeCard, fj: d3FjCard, lyrik: d3LyrikCard, eroert: d3ErCard }[sub || d3Tab];
+      const make = D3_MAKE[sub || d3Tab];
       if (make) box.append(make());
     }
     return res;

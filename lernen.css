@@ -1,0 +1,73 @@
+/* NextClassmate – Fragetypen, Karteikarten, Vokabeltrainer, Tages-Challenge */
+
+/* ---------- Fragetypen ---------- */
+.qa { display: flex; flex-direction: column; gap: 14px; }
+.qa-pic { display: flex; justify-content: center; }
+.qa-pic svg { display: block; width: 100%; height: auto; max-width: 460px; max-height: 44vh; }
+.qa-check, .qa-next { min-height: 50px; width: 100%; font-size: 17px; border-radius: 14px; }
+.qa-check:disabled { opacity: .4; }
+.qa-typed { display: flex; align-items: center; gap: 10px; }
+.qa-input { flex: 1; min-width: 0; min-height: 56px; padding: 10px 16px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--text); font: inherit; font-size: 20px; font-weight: 600; }
+.qa-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+.qa-input.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, var(--card)); opacity: 1; }
+.qa-input.bad { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, var(--card)); opacity: 1; animation: qaShake .35s; }
+.qa-unit { font-weight: 700; color: var(--muted); }
+.qa-multi { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.qa .geo-opt.sel { border-color: var(--accent); background: var(--accent-soft); }
+.qa .geo-opt.miss { border: 2px dashed var(--ok); }
+.qa-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.qa-tf { min-height: 64px; }
+.qa-claim { margin: 0; padding: 18px; border-radius: 14px; background: var(--bg); font-size: 20px; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
+.qa-line { display: flex; flex-direction: column; gap: 8px; min-height: 60px; padding: 10px; border-radius: 14px; background: var(--bg); }
+.qa-line.satz, .qa-pool { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.qa-pool { display: flex; gap: 8px; min-height: 48px; justify-content: center; }
+.qa-ghost { margin: auto; color: var(--muted); font-size: 15px; }
+.qa-chip { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-size: 17px; font-weight: 600; text-align: left; cursor: pointer; box-shadow: 0 1px 2px rgba(20, 20, 40, .06); }
+.qa-chip i { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-style: normal; font-size: 13px; font-weight: 800; }
+.qa-chip.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--card)); }
+.qa-chip.bad { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, var(--card)); }
+.qa-pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.qa-col { display: grid; gap: 10px; grid-auto-rows: 1fr; }
+.qa-pair { min-height: 54px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--card); color: var(--text); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; overflow-wrap: anywhere; hyphens: auto; }
+.qa-pair.sel { border-color: var(--accent); background: var(--accent-soft); }
+.qa-pair.ok { border-color: transparent; background: color-mix(in srgb, var(--ok) 16%, var(--card)); color: var(--muted); cursor: default; }
+.qa-pair.bad { border-color: var(--danger); animation: qaShake .35s; }
+.qa-now { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.qa-item { padding: 16px 26px; border-radius: 16px; background: var(--bg); border: 1.5px solid var(--line); font-size: 21px; text-align: center; overflow-wrap: anywhere; }
+.qa-item.done { border-color: transparent; }
+.qa-bins { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.qa-bins.n3 { grid-template-columns: repeat(3, 1fr); }
+.qa-bin { display: flex; flex-direction: column; gap: 8px; align-items: center; min-height: 120px; padding: 12px 8px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--card); color: var(--text); font: inherit; cursor: pointer; }
+.qa-bin > b { font-size: 16px; overflow-wrap: anywhere; }
+.qa-bin.good { animation: qaGood .4s; } .qa-bin.wrong { animation: qaShake .35s; }
+.qa-in { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+.qa-in em { font-style: normal; font-size: 13px; font-weight: 600; padding: 3px 8px; border-radius: 8px; background: color-mix(in srgb, var(--ok) 16%, var(--card)); overflow-wrap: anywhere; }
+.qa-in em.bad { background: color-mix(in srgb, var(--danger) 16%, var(--card)); }
+.qa-val { display: block; text-align: center; font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.qa-val.ok { color: var(--ok); } .qa-val.bad { color: var(--danger); }
+.qa-slide { display: flex; align-items: center; gap: 12px; }
+.qa-range { flex: 1; min-width: 0; height: 34px; accent-color: var(--accent); }
+.qa-nudge { flex: none; width: 46px; height: 46px; padding: 0; border-radius: 50%; font-size: 22px; }
+.qa-ends { display: flex; justify-content: space-between; }
+.qa-spot { cursor: pointer; }
+.qa-spot:hover, .qa-spot:focus-visible { filter: brightness(1.12); outline: none; }
+.qa-spot:focus-visible { stroke: var(--accent); stroke-width: 3; }
+.qa-right, .qa-right * { fill: #22c55e !important; } .qa-wrong, .qa-wrong * { fill: #ef4444 !important; }
+.fq-q .geo-fb { font-weight: 600; line-height: 1.4; } .fq-q .geo-fb:empty { display: none; }
+@keyframes qaShake { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+@keyframes qaGood { 40% { transform: scale(1.04); border-color: var(--ok); } }
+
+/* Spielart wählen */
+.fq-style { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin: 12px 0; border-radius: 16px; background: color-mix(in srgb, var(--text) 7%, transparent); }
+.fq-style button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 54px; padding: 6px 4px; border: 0; border-radius: 12px; background: none; color: var(--text); font: inherit; cursor: pointer; }
+.fq-style button.active { background: var(--card); box-shadow: 0 1px 4px rgba(20, 20, 40, .14); }
+.fq-style small { color: var(--muted); font-size: 12px; line-height: 1.2; }
+.fq-time { margin-left: 8px; font-variant-numeric: tabular-nums; } .fq-time.low { color: var(--danger); }
+.fq-lives { display: inline-flex; gap: 4px; margin-left: 10px; vertical-align: middle; }
+.fq-lives i { width: 11px; height: 11px; border-radius: 50%; background: var(--danger); } .fq-lives i.off { background: var(--line); }
+@media (prefers-reduced-motion: reduce) { .qa * { animation: none !important; } }
+.qa.over .qa-check { display: none; }
+.fq-q .geo-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fq-q .geo-opts.one-col { grid-template-columns: minmax(0, 1fr); }
+.fq-q .geo-opt { overflow-wrap: anywhere; hyphens: auto; }
+.geo-banner.fq-banner { min-width: 0; max-width: 100%; background: color-mix(in srgb, var(--c, var(--accent)) 82%, #14121f); box-shadow: var(--sh-1); }
+.fq-banner > div { min-width: 0; } .fq-banner .geo-qt { overflow-wrap: anywhere; hyphens: auto; }

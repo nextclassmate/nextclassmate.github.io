@@ -3570,3 +3570,11 @@ html.sp-lock, html.sp-lock body { overflow: hidden; overscroll-behavior: none; h
 .sp-fs-arcade .sp-hint { font-size: 12px; line-height: 1.3; }
 .arcade-hint { transform: none; translate: -50% 0; }
 .sp-fs:not(.sp-fs-arcade) > .sp-play:last-child { margin-top: auto; margin-bottom: auto; }
+
+/* ---------- Hinweis auf Instagram ---------- */
+.insta-card { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; }
+.insta-card .grow { flex: 1 1 200px; min-width: 0; }
+.insta-card p { margin: 2px 0 0; overflow-wrap: anywhere; }
+.insta-ic { font-size: 30px; line-height: 1; }
+.insta-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.insta-btns a.btn { text-decoration: none; }

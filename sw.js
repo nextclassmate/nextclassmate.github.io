@@ -39,6 +39,7 @@ const SHELL = [
   './faecher5.js?v=3.01',
   './faecher6.js?v=3.01',
   './faecher7.js?v=3.01',
+  './insta.js?v=3.01',
   './spiele.js?v=3.01',
   './geo-world.js?v=3.01',
   './geo.js?v=3.01',

@@ -238,9 +238,12 @@ function toMinutes(hhmm) {
 function nextLessonDate(subject, from = new Date()) {
   if (!subject) return null;
   const today = from;
-  for (let i = 1; i <= 14; i++) {
+  // zwei Schulwochen weit suchen, Ferien zählen nicht mit
+  for (let i = 1, school = 0; i <= 80 && school < 14; i++) {
     const d = addDays(today, i);
     const wd = weekdayIndex(d);
+    if (holidayOn(iso(d))) continue;
+    school++;
     if (wd >= state.settings.days) continue;
     if (lessonsOfDay(wd, weekOf(d)).some((l) => l.cell.subject.toLowerCase() === subject.toLowerCase())) return iso(d);
   }
@@ -560,7 +563,7 @@ $$('.tabbar button[data-view]').forEach((b) => b.addEventListener('click', () =>
   showView(b.dataset.view);
 }));
 $('#settings-btn').addEventListener('click', () => showView('settings'));
-$$('.extra-btn').forEach((b) => b.addEventListener('click', () => showView(b.dataset.go)));
+$$('.set-go').forEach((b) => b.addEventListener('click', () => showView(b.dataset.go)));
 // Gutschein-Codes (Beta: zum Testen; vor dem Start entfernen)
 // Fragen-Gedächtnis: über Runden hinweg kommen erst alle Fragen dran, bevor sich eine wiederholt.
 // In einer Runde wiederholt sich nie etwas. Gespeichert werden nur kurze Prüfsummen.
@@ -625,52 +628,6 @@ $('#add-btn').addEventListener('click', () => {
   else openHomework();
 });
 
-/* ---------- Heute: Ziel 100 Nutzer (dann kommt ein KI-Helfer) ---------- */
-// Holt die echte Anzahl der Konten (nur die Zahl) und merkt sie sich 5 Minuten.
-const GOAL_USERS = 100, UC_KEY = 'schulplaner.userCount';
-let ucLoading = false;
-function renderUserGoal() {
-  const box = $('#today-goal'); if (!box) return;
-  let c = null; try { c = JSON.parse(localStorage.getItem(UC_KEY)); } catch (e) { c = null; }
-  if (ACCOUNTS_READY && !ucLoading && (!c || Date.now() - c.at > 5 * 60000)) {
-    ucLoading = true;
-    sb('/rest/v1/rpc/user_count', { method: 'POST', body: {} })
-      .then((n) => { if (Number.isFinite(Number(n))) { localStorage.setItem(UC_KEY, JSON.stringify({ n: Number(n), at: Date.now() })); renderUserGoal(); } })
-      .catch(() => { /* Funktion noch nicht eingerichtet oder offline: Karte bleibt aus */ })
-      .finally(() => { ucLoading = false; });
-  }
-  if (!c || !Number.isFinite(c.n)) { box.replaceChildren(); return; }
-  const n = Math.max(0, c.n), left = Math.max(0, GOAL_USERS - n), pct = Math.min(100, Math.round((n / GOAL_USERS) * 100));
-  box.replaceChildren(el('div', { class: 'card goal-card' },
-    el('div', { class: 'goal-top' }, el('span', { class: 'goal-ico' }, '🤖'),
-      el('div', { class: 'grow' }, el('b', {}, left ? `Noch ${left} Nutzer bis 100!` : '🎉 100 Nutzer geschafft!'),
-        el('p', { class: 'muted small' }, left ? 'Wenn wir 100 sind, bekommt NextClassmate einen KI-Helfer. Lade Freunde ein!' : 'Der KI-Helfer ist in Arbeit. Danke an alle!')),
-      el('span', { class: 'goal-num' }, `${n}/${GOAL_USERS}`)),
-    el('div', { class: 'goal-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(GOAL_USERS), 'aria-valuenow': String(n) }, el('i', { style: `width:${pct}%` }))));
-}
-setInterval(() => { if (currentView === 'today' && !document.hidden) renderUserGoal(); }, 5 * 60000 + 1000);
-
-/* ---------- Heute: alle anstehenden Tests ---------- */
-function renderTodayTests() {
-  const box = $('#today-testlist');
-  if (!box) return;
-  const tests = state.events.filter((e) => e.date >= todayIso()).sort((a, b) => a.date.localeCompare(b.date));
-  box.replaceChildren(el('div', { class: 'card tests-card' },
-    el('div', { class: 'q-head' }, el('h2', {}, `📝 Tests${tests.length ? ` (${tests.length})` : ''}`), el('span', { class: 'spacer' }),
-      el('button', { class: 'btn primary small-btn', onclick: () => openEvent() }, '＋ Test eintragen')),
-    tests.length
-      ? el('ul', { class: 'list compact test-list' }, tests.slice(0, 8).map((e) => {
-        const n = daysBetween(todayIso(), e.date);
-        return el('li', { class: 'clickable', style: `--c:${subjectColor(e.subject)}`, onclick: () => viewTest(e) },
-          el('span', { class: 'test-count' }, el('b', {}, n === 0 ? '!' : n), el('i', {}, n === 0 ? 'heute' : n === 1 ? 'Tag' : 'Tage')),
-          el('div', { class: 'main' }, el('div', { class: 'title' }, e.subject || e.title || 'Test'),
-            el('div', { class: 'sub' }, `${EVENT_TYPES[e.type] || 'Test'} · ${formatDate(e.date)}${topicsOf(e).length ? ` · ${topicsOf(e).length} Themen` : ''}`)),
-          el('span', { class: 'pill' }, countdownText(e.date)));
-      }))
-      : el('p', { class: 'muted small' }, 'Keine Tests eingetragen. Trag sie ein, dann bekommst du einen Countdown und einen Lernplan.'),
-    tests.length > 0 && el('p', { class: 'muted small' }, 'Für jeden Test in den nächsten 3 Wochen gibt es oben einen eigenen Lernplan.')));
-}
-
 /* ---------- Darstellung ---------- */
 
 function render() {
@@ -706,11 +663,6 @@ function emptyItem(text) {
 function sameSubject(a, b) {
   return (a || '').toLowerCase() === (b || '').toLowerCase();
 }
-function nextSchoolDay(d) {
-  let x = addDays(d, 1);
-  while (weekdayIndex(x) >= state.settings.days) x = addDays(x, 1);
-  return x;
-}
 function dayName(d) {
   const diff = daysBetween(todayIso(), iso(d));
   if (diff === 0) return 'Heute';
@@ -718,145 +670,6 @@ function dayName(d) {
   return DAY_NAMES[weekdayIndex(d)];
 }
 
-// Kleine Hausaufgaben-Zeile zum Abhaken
-function miniHomework(h, showSubject = false) {
-  return el('li', { class: `mini-hw clickable ${h.done ? 'done' : ''}`, onclick: () => openHomework(h) },
-    el('button', {
-      class: `check small ${h.done ? 'on' : ''}`,
-      'aria-label': h.done ? 'Als offen markieren' : 'Als erledigt markieren',
-      onclick: (e) => { e.stopPropagation(); toggleHomework(h.id); },
-    }, h.done ? '✓' : ''),
-    el('div', { class: 'main' },
-      showSubject && el('span', { class: 'hw-subject', style: `color:${subjectColor(h.subject)}` }, h.subject || 'Ohne Fach'),
-      el('span', { class: 'title' }, h.text || '(ohne Text)')),
-  );
-}
-
-// Eine Stunde mit ihren Hausaufgaben (für Heute und das Hausaufgabenheft)
-function lessonWithHomework(l, date, { isNow = false, addFor = 'next' } = {}) {
-  const t = lessonTimes(l);
-  const subject = l.cell.subject;
-  const dueHere = state.homework.filter((h) => h.due === date && sameSubject(h.subject, subject));
-  // "+": Hausaufgabe für die nächste Stunde dieses Fachs (Heute) oder für genau diesen Tag (Heft)
-  const addPreset = () => {
-    const due = addFor === 'same' ? date : (nextLessonDate(subject, parseIso(date)) || iso(addDays(parseIso(date), 1)));
-    openHomework(null, { subject, due });
-  };
-  const ch = changeOf(date, l);
-  const newSubj = ch?.type === 'vertretung' && ch.subject && !sameSubject(ch.subject, subject) ? ch.subject : null;
-  const room = (ch?.type === 'vertretung' && ch.room) || l.cell.room;
-  return el('li', { class: `lesson ${isNow && ch?.type !== 'ausfall' ? 'now' : ''} ${ch ? 'chg-' + ch.type : ''}`, style: `--c:${subjectColor(newSubj || subject)}` },
-    el('div', { class: 'lesson-time' }, el('b', {}, t.start), el('span', {}, t.end)),
-    el('div', { class: 'main' },
-      el('div', { class: 'lesson-head' },
-        newSubj ? el('span', { class: 'title' }, newSubj, ' ', el('s', { class: 'muted small' }, subject)) : el('span', { class: 'title' }, subject),
-        el('span', { class: 'sub' }, [lessonLabel(l) + ' Std.', room && `Raum ${room}`, ch?.type === 'vertretung' && ch.teacher ? `bei ${ch.teacher}` : l.cell.teacher && l.cell.teacher].filter(Boolean).join(' · ')),
-        ch?.type === 'ausfall' && el('span', { class: 'pill chg ausfall' }, 'Fällt aus'),
-        ch?.type === 'vertretung' && el('span', { class: 'pill chg vertretung' }, 'Vertretung'),
-        isNow && !ch && el('span', { class: 'pill' }, 'Jetzt')),
-      ch?.note && el('div', { class: 'chg-note small' }, ch.note),
-      dueHere.length > 0 && el('ul', { class: 'hw-under' }, dueHere.map((h) => miniHomework(h))),
-    ),
-    el('div', { class: 'lesson-btns' },
-      el('button', { class: 'add-mini chg-btn', 'aria-label': `Ausfall oder Vertretung für ${subject}`, title: 'Ausfall / Vertretung', onclick: () => openChange(l, date) }, '⇄'),
-      el('button', { class: 'add-mini', 'aria-label': `Hausaufgabe für ${subject} eintragen`, title: 'Hausaufgabe eintragen', onclick: addPreset }, '＋')),
-  );
-}
-
-function renderToday() {
-  const now = new Date();
-  renderHero(now);
-  renderTiles();
-  renderTodayTests();
-  renderUserGoal();
-
-  // Welcher Schultag ist "heute"? Nach Schulschluss oder am Wochenende: der nächste.
-  let day1 = new Date(now);
-  const lastEnd = lastLessonEnd(weekdayIndex(day1), weekOf(day1));
-  if (weekdayIndex(day1) >= state.settings.days || (lastEnd !== null && nowMinutes() > lastEnd)) day1 = nextSchoolDay(now);
-  const day2 = nextSchoolDay(day1);
-  const d1 = iso(day1), d2 = iso(day2);
-  const isToday = d1 === iso(now);
-  const mins = nowMinutes();
-
-  // --- große Spalte: der Schultag ---
-  const w1 = weekOf(day1);
-  $('#today-lessons-title').textContent = (isToday ? 'Heute' : `${dayName(day1)}, ${formatDate(d1, false)}`) + (w1 ? ` · ${w1}-Woche` : '');
-  const lessons1 = lessonsOfDay(weekdayIndex(day1), w1);
-  const items = lessons1.map((l) => {
-    const t = lessonTimes(l);
-    const isNow = isToday && mins >= toMinutes(t.start) && mins < toMinutes(t.end);
-    return lessonWithHomework(l, d1, { isNow });
-  });
-  $('#today-lessons').replaceChildren(...(items.length ? items : [emptyItem(Object.keys(state.timetable).length ? 'Kein Unterricht eingetragen.' : 'Trag zuerst deinen Stundenplan ein (Tab „Stundenplan“).')]));
-  // Aufgaben für diesen Tag ohne passende Stunde
-  const extra1 = state.homework.filter((h) => h.due === d1 && !lessons1.some((l) => sameSubject(l.cell.subject, h.subject)));
-  $('#today-extra').replaceChildren(...(extra1.length ? [el('h3', { class: 'mini' }, 'Weitere Aufgaben'), el('ul', { class: 'list compact' }, extra1.map((h) => miniHomework(h, true)))] : []));
-
-  // --- kleine Spalte: der nächste Schultag ---
-  const w2 = weekOf(day2);
-  $('#tomorrow-title').textContent = dayName(day2) + (w2 ? ` · ${w2}-Woche` : '');
-  const lessons2 = lessonsOfDay(weekdayIndex(day2), w2);
-  const subjects2 = effectiveSubjects(lessons2, d2);
-  const hasPlan = Object.keys(state.timetable).length > 0;
-  $('#tomorrow-bag').replaceChildren(...(subjects2.length
-    ? subjects2.map((s) => el('span', { class: 'bag-chip', style: `--c:${subjectColor(s)}` }, s))
-    : [el('button', { class: 'bag-empty', onclick: () => showView('timetable') },
-        hasPlan ? `Für ${dayName(day2)} ist kein Unterricht eingetragen. Zum Stundenplan ›` : 'Trag deinen Stundenplan ein, dann steht hier, was in den Ranzen muss. Zum Stundenplan ›')]));
-  if (subjects2.length) $('#tomorrow-bag').append(packList(d2, subjects2));
-  const hw2 = state.homework.filter((h) => h.due === d2).sort((a, b) => Number(a.done) - Number(b.done));
-  $('#tomorrow-homework').replaceChildren(...(hw2.length ? hw2.map((h) => miniHomework(h, true)) : [emptyItem('Keine Hausaufgaben.')]));
-  const ev2 = state.events.filter((e) => e.date === d2);
-  $('#tomorrow-events').replaceChildren(...(ev2.length ? [el('h3', { class: 'mini' }, 'Tests'), el('div', { class: 'test-list' }, ev2.map((e) => testItem(e)))] : []));
-  const ev1 = state.events.filter((e) => e.date === d1);
-  $('#today-tests').replaceChildren(...ev1.map((e) => testItem(e)));
-
-  // --- Tagesziele ---
-  $('#today-quests').replaceChildren(questsCard(true));
-  renderPlans();
-  $('#today-week').replaceChildren(weekCard());
-
-  // --- überfällig ---
-  const overdue = state.homework.filter((h) => !h.done && h.due < todayIso()).sort((a, b) => a.due.localeCompare(b.due));
-  $('#overdue-card').hidden = !overdue.length;
-  $('#overdue-list').replaceChildren(...overdue.map((h) => miniHomework(h, true)));
-
-  // --- Termine: nächste 14 Tage ---
-  const evLimit = iso(addDays(now, 14));
-  const ev = state.events
-    .filter((e) => e.date >= iso(now) && e.date <= evLimit)
-    .sort((a, b) => a.date.localeCompare(b.date));
-  $('#today-events').replaceChildren(...(ev.length ? ev.map(eventItem) : [emptyItem('Keine Termine in den nächsten zwei Wochen.')]));
-}
-
-// Bunte Kacheln mit den wichtigsten Zahlen
-function renderTiles() {
-  const now = new Date();
-  const open = state.homework.filter((x) => !x.done && x.due >= todayIso());
-  const soon = open.filter((x) => x.due <= iso(nextSchoolDay(now))).length;
-  const nextTest = state.events.filter((e) => e.date >= todayIso() && ['test', 'klassenarbeit', 'klausur', 'referat'].includes(e.type)).sort((a, b) => a.date.localeCompare(b.date))[0];
-  const due = state.decks.reduce((n, d) => n + dueCards(d).length, 0);
-  const st = streak();
-  const lv = levelInfo(state.rewards.total);
-  const tile = (cls, icon, big, label, sub, onclick) => el('button', { class: `tile ${cls}`, onclick },
-    el('span', { class: 'tile-icon' }, icon),
-    el('b', { class: 'tile-big' }, big),
-    el('span', { class: 'tile-label' }, label),
-    sub && el('span', { class: 'tile-sub' }, sub));
-  const tDays = nextTest ? daysBetween(todayIso(), nextTest.date) : null;
-  $('#today-tiles').replaceChildren(
-    tile('t-hw', '✎', open.length, open.length === 1 ? 'Aufgabe offen' : 'Aufgaben offen', soon ? `${soon} bis morgen` : 'nichts Dringendes', () => showView('homework')),
-    (() => {
-      const t = tile('t-test', '📝', nextTest ? (tDays === 0 ? 'Heute' : tDays) : '–', nextTest ? (tDays === 0 ? (EVENT_TYPES[nextTest.type] || 'Test') : tDays === 1 ? 'Tag bis zum Test' : 'Tage bis zum Test') : 'Kein Test', nextTest ? nextTest.subject || nextTest.title : 'entspannt 😎', () => (nextTest ? viewTest(nextTest) : openEvent()));
-      // ＋ direkt in der Kachel: neuen Test eintragen, auch wenn schon einer da ist
-      t.append(el('span', { class: 'tile-plus', role: 'button', tabindex: '0', 'aria-label': 'Neuen Test eintragen', title: 'Neuen Test eintragen',
-        onclick: (e) => { e.stopPropagation(); openEvent(); }, onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openEvent(); } } }, '＋'));
-      return t;
-    })(),
-    tile('t-cards', '❏', due, due === 1 ? 'Karte fällig' : 'Karten fällig', due ? 'jetzt lernen ›' : 'alles gelernt', () => showView('cards')),
-    tile('t-streak', '🔥', st, st === 1 ? 'Tag in Folge' : 'Tage in Folge', `Level ${lv.level} · ${lv.name}`, () => showView('rewards')),
-  );
-}
 // Gleitende Markierung unter dem aktiven Tab
 // Ausblend-Rand rechts weg, sobald man ganz nach rechts gescrollt hat
 $('.tabbar').addEventListener('scroll', (e) => { const t = e.currentTarget; t.classList.toggle('end', t.scrollLeft + t.clientWidth >= t.scrollWidth - 4); }, { passive: true });
@@ -874,62 +687,6 @@ function moveTabIndicator() {
   if (tb.scrollWidth > tb.clientWidth + 2 && (r.left < bar.left || r.right > bar.right)) tb.scrollTo({ left: tb.scrollLeft + (r.left - bar.left) - (bar.width - r.width) / 2, behavior: 'smooth' });
 }
 window.addEventListener('resize', moveTabIndicator);
-function renderHero(now) {
-  const h = now.getHours();
-  const name = state.profile?.name;
-  const greet = (h < 11 ? 'Guten Morgen' : h < 17 ? 'Hallo' : 'Guten Abend') + (name ? `, ${name}!` : '!');
-  const wd = weekdayIndex(now);
-  const mins = nowMinutes();
-  const lessons = wd < state.settings.days ? lessonsOfDay(wd, weekOf(now)) : [];
-  let k = '', v = '', d = '';
-  const ds = iso(now);
-  const held = lessons.filter((l) => changeOf(ds, l)?.type !== 'ausfall');
-  const cur = held.find((l) => { const t = lessonTimes(l); return mins >= toMinutes(t.start) && mins < toMinutes(t.end); });
-  const next = held.find((l) => toMinutes(lessonTimes(l).start) > mins);
-  const inPart = cur && lessonParts(cur).find((p) => mins >= toMinutes(p.start) && mins < toMinutes(p.end));
-  if (cur && !inPart) {
-    // Pause mitten im Block
-    const p = lessonParts(cur).find((x) => toMinutes(x.start) > mins);
-    k = 'Pause'; v = cur.cell.subject;
-    d = `geht um ${p.start} weiter · noch ${toMinutes(p.start) - mins} Min. Pause`;
-  } else if (cur) {
-    const t = lessonTimes(cur);
-    // nur echte Unterrichtszeit zählen, Pausen im Block nicht
-    const left = lessonParts(cur).reduce((n, p) => n + Math.max(0, toMinutes(p.end) - Math.max(mins, toMinutes(p.start))), 0);
-    k = 'Jetzt'; v = cur.cell.subject;
-    d = [cur.cell.room && `Raum ${cur.cell.room}`, `bis ${t.end}`, `noch ${left} Min. Unterricht`].filter(Boolean).join(' · ');
-  } else if (next && held.some((l) => toMinutes(lessonTimes(l).end) <= mins) && toMinutes(lessonTimes(next).start) - mins <= 45) {
-    // kurze Pause zwischen zwei Stunden
-    const t = lessonTimes(next);
-    k = 'Pause'; v = `Gleich: ${next.cell.subject}`;
-    d = [`um ${t.start}`, next.cell.room && `Raum ${next.cell.room}`, `noch ${toMinutes(t.start) - mins} Min. Pause`].filter(Boolean).join(' · ');
-  } else if (next) {
-    const t = lessonTimes(next);
-    k = 'Als Nächstes'; v = next.cell.subject;
-    d = [`um ${t.start}`, next.cell.room && `Raum ${next.cell.room}`].filter(Boolean).join(' · ');
-  } else if (lessons.length) {
-    k = 'Schluss für heute'; v = 'Kein Unterricht mehr'; d = 'Zeit für Hausaufgaben oder Freizeit.';
-  } else {
-    k = 'Heute'; v = 'Schulfrei'; d = 'Genieß den Tag!';
-  }
-  const open = state.homework.filter((x) => !x.done).length;
-  const nextTest = state.events.filter((e) => e.date >= iso(now)).sort((a, b) => a.date.localeCompare(b.date))[0];
-  const week = weekOf(now);
-  const wx = typeof weatherNow === 'function' ? weatherNow() : null;
-  if (typeof loadWeather === 'function') loadWeather();
-  $('#today-hero').replaceChildren(
-    el('p', { class: 'date' }, now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) + (week ? ` · ${week}-Woche` : '')),
-    el('div', { class: 'greet' }, greet),
-    el('div', { class: 'now' }, el('div', { class: 'k' }, k), el('div', { class: 'v' }, v), el('div', { class: 'd' }, d)),
-    el('div', { class: 'hero-art', 'aria-hidden': 'true' }, wx ? wx.icon : h < 11 ? '🌤️' : h < 17 ? '☀️' : '🌙'),
-    el('div', { class: 'chips' },
-      wx && el('span', { class: 'chip weather-chip', title: `Wetter in ${wx.place}` }, `${wx.icon} ${wx.temp}° · ${wx.text} · ↑${wx.max}° ↓${wx.min}°${wx.rain != null ? ` · 💧${wx.rain}%` : ''}`),
-      wx && wx.rain >= 60 && el('span', { class: 'chip' }, '☂️ Regenjacke mitnehmen'),
-      el('span', { class: 'chip clickable', onclick: () => openFocusPicker() }, '⏱ Fokus starten')),
-    el('p', { class: 'daily-quote', title: 'Spruch des Tages' }, el('span', { class: 'dq-k' }, '💬 Spruch des Tages'), `„${dailyQuote(now)}“`),
-  );
-}
-
 function lastLessonEnd(wd, week) {
   const ls = lessonsOfDay(wd, week);
   return ls.length ? toMinutes(lessonTimes(ls[ls.length - 1]).end) : null;
@@ -1962,11 +1719,12 @@ function authErrorText(e, mode) {
 
 /* --- Anmelde-Bildschirm --- */
 let loginMode = 'login';
+// Hinter der Anmeldung: dieselbe Landschaft wie auf „Heute“, passend zur Uhrzeit
 function loadLoginImage() {
-  const img = new Image();
-  img.onload = () => { $('#login-img').style.backgroundImage = `url("${img.src}")`; $('#login-img').classList.add('photo'); };
-  img.src = 'img/login.jpg';
+  const now = new Date();
+  $$('.login-img').forEach((n) => { if (!n.firstChild) n.innerHTML = skyScene({ hour: now.getHours() + now.getMinutes() / 60, month: now.getMonth() }); });
 }
+loadLoginImage();
 function loginPanel(id) {
   ['#login-account', '#login-reset', '#login-recovery', '#login-profile'].forEach((p) => { $(p).hidden = p !== id; });
   $('.login-legal').hidden = id === '#login-profile' || id === '#login-recovery';
@@ -1979,11 +1737,11 @@ function setLoginMode(mode) {
   f.password.autocomplete = mode === 'signup' ? 'new-password' : 'current-password';
   $('#login-hint').hidden = mode !== 'signup';
   $('#login-forgot').hidden = mode !== 'login';
-  $('#login-submit span').textContent = mode === 'signup' ? '✨ Konto erstellen' : 'Anmelden';
-  $('#login-mode-title').textContent = mode === 'signup' ? 'Neues Konto erstellen' : 'Willkommen zurück 👋';
+  $('#login-submit span').textContent = mode === 'signup' ? 'Konto erstellen' : 'Anmelden';
+  $('#login-mode-title').textContent = mode === 'signup' ? 'Neues Konto erstellen' : 'Willkommen zurück';
   $('#login-mode-sub').textContent = mode === 'signup'
-    ? 'Du bist neu? Denk dir einen Benutzernamen und ein Passwort aus. Ein Konto brauchst du nur einmal.'
-    : 'Du hast schon ein Konto? Melde dich mit deinem Benutzernamen und Passwort an.';
+    ? 'Denk dir einen Benutzernamen und ein Passwort aus. Das machst du nur einmal.'
+    : 'Melde dich mit deinem Benutzernamen und Passwort an.';
   $('#login-switch').innerHTML = mode === 'signup'
     ? 'Du hast schon ein Konto? <b>Hier anmelden</b>'
     : 'Noch kein Konto? <b>Neues Konto erstellen</b>';
@@ -2329,9 +2087,9 @@ function refreshAccountCard() {
           : `Deine Daten sind auf all deinen Geräten gleich. Zuletzt synchronisiert: ${when}`);
     box.replaceChildren(
       btn('Jetzt synchronisieren', () => syncNow({ quiet: false }), 'btn primary'),
-      btn('✏️ Benutzernamen ändern', () => openRename()),
-      btn('🔒 Passwort ändern', () => { const f = $('form', $('#dlg-password')); f.reset(); $('#pw-msg').textContent = ''; $('#dlg-password').showModal(); }),
-      btn('🔑 Neuen Notfall-Code erstellen', async () => { if (confirm('Neuen Notfall-Code erstellen? Der alte Code gilt danach nicht mehr.')) await showRecovery(); }),
+      btn('Benutzernamen ändern', () => openRename()),
+      btn('Passwort ändern', () => { const f = $('form', $('#dlg-password')); f.reset(); $('#pw-msg').textContent = ''; $('#dlg-password').showModal(); }),
+      btn('Neuen Notfall-Code erstellen', async () => { if (confirm('Neuen Notfall-Code erstellen? Der alte Code gilt danach nicht mehr.')) await showRecovery(); }),
       btn('Abmelden', async () => {
         if (getSync().dirty) await pushNow(true);
         setAuth(null); setSync({ dirty: false, serverAt: null, lastSync: null });
@@ -2730,13 +2488,13 @@ function renderHolidays() {
   }
   const day = (d) => parseIso(d).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' });
   const range = (x) => `${day(x.start)} bis ${day(x.end)}`;
+  // Laufende Ferien stehen schon groß in der Kopfkarte, hier geht es immer um die nächsten
+  card.hidden = !next;
+  if (!next) return;
   card.replaceChildren(el('div', { class: 'card holiday-card' },
-    el('span', { class: 'hol-icon', 'aria-hidden': 'true' }, (current || next).icon),
-    el('div', { class: 'hol-main' },
-      el('h2', {}, current ? `${current.name}!` : `Bis zu den ${next.name}`),
-      el('p', { class: 'muted small' }, current ? `Noch ${dayWord(h.left, 'Tage')} frei, bis ${day(current.end)}` : range(next)),
-      current && next && el('p', { class: 'hol-next' }, `Danach: ${next.icon} ${next.name}, ${range(next)}`)),
-    next && el('div', { class: 'hol-clock', role: 'timer', 'aria-label': nextText, 'data-start': next.start },
+    el('div', { class: 'ui-head' }, el('span', { class: 'hol-icon', 'aria-hidden': 'true' }, next.icon),
+      el('div', { class: 'hol-main' }, el('h2', {}, current ? `Danach: ${next.name}` : next.name), el('p', { class: 'muted small' }, range(next)))),
+    el('div', { class: 'hol-clock', role: 'timer', 'aria-label': nextText, 'data-start': next.start },
       ...['Tage', 'Std', 'Min', 'Sek'].map((l) => el('span', { 'aria-hidden': 'true' }, el('b', {}), el('i', {}, l))))));
   tickHoliday();
 }
@@ -3902,10 +3660,11 @@ function todayQuests() {
 function questsCard(compact = false) {
   const q = todayQuests();
   const items = [
-    { k: 'hw', icon: '✎', text: 'Eine Hausaufgabe abhaken', coins: 10, go: () => showView('homework') },
-    { k: 'pack', icon: '🎒', text: 'Ranzen für morgen packen', coins: 5, go: () => showView('today') },
-    { k: 'focus', icon: '❏', text: 'Lernen: Karten, Quiz, Lernplan oder Fokus', coins: '5+', go: () => showView('cards') },
+    { k: 'hw', icon: 'notebook-pen', text: 'Eine Hausaufgabe abhaken', coins: 10, go: () => showView('homework') },
+    { k: 'pack', icon: 'backpack', text: 'Schulranzen packen', coins: 5, go: () => { showView('today'); setTimeout(() => $('#today-pack')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60); } },
+    { k: 'focus', icon: 'brain', text: 'Lernen: Karten, Quiz, Lernplan oder Fokus', coins: '5+', go: () => showView('cards') },
   ];
+  if (!q.pack && daysBetween(todayIso(), iso(nextSchoolDay(new Date()))) > 3) { items[1].text = 'Ranzen hat Ferien'; q.pack = true; }
   const done = items.filter((i) => q[i.k]).length;
   return el('div', { class: `card quests ${compact ? 'compact' : ''}` },
     el('div', { class: 'q-head' },
@@ -3914,7 +3673,7 @@ function questsCard(compact = false) {
       el('span', { class: 'spacer' }),
       el('span', { class: `q-count ${done === 3 ? 'all' : ''}` }, done === 3 ? 'Alles geschafft! 🎉' : 'Bonus +15 🪙')),
     el('div', { class: 'q-list' }, items.map((i) => el('button', { class: `q-item ${q[i.k] ? 'done' : ''}`, onclick: i.go },
-      el('span', { class: 'q-icon' }, q[i.k] ? '✓' : i.icon),
+      el('span', { class: 'q-icon' }, uiIcon(q[i.k] ? 'check' : i.icon)),
       el('span', { class: 'q-text' }, i.text),
       el('span', { class: 'q-coins' }, `+${i.coins}`)))),
   );
@@ -4939,46 +4698,6 @@ function studyPlan(e) {
   // Tage vor heute (falls der Plan schon läuft) bleiben drin, damit man sieht, was war
   return { days, todayIdx: days.findIndex((d) => d.date === today) };
 }
-function planCard(e) {
-  const plan = studyPlan(e);
-  if (!plan) return null;
-  e.learned = Array.isArray(e.learned) ? e.learned : [];
-  const today = todayIso();
-  const todayDay = plan.days[plan.todayIdx];
-  const doneToday = e.learned.includes(today);
-  const deck = state.decks.find((d) => sameSubject(d.subject, e.subject) && d.cards.length);
-  const left = daysBetween(today, e.date);
-  return el('div', { class: 'card plan-card', style: `--c:${subjectColor(e.subject)}` },
-    el('div', { class: 'plan-head' },
-      el('div', { class: 'plan-count' }, el('b', {}, left), el('span', {}, left === 1 ? 'Tag' : 'Tage')),
-      el('div', { class: 'plan-title' },
-        el('span', { class: 'muted small' }, `${EVENT_TYPES[e.type] || 'Test'} · ${formatDate(e.date, false)}`),
-        el('b', {}, e.subject || e.title || 'Test')),
-      el('button', { class: 'btn small-btn', onclick: () => viewTest(e) }, 'Themen')),
-    el('div', { class: 'plan-days' }, plan.days.map((d, i) => el('span', {
-      class: `pd ${d.date === today ? 'today' : ''} ${e.learned.includes(d.date) ? 'done' : ''} ${d.date < today && !e.learned.includes(d.date) ? 'missed' : ''}`,
-      title: `${formatDate(d.date, false)}: ${d.topics.join(', ') || 'frei'}`,
-    }, el('i', {}, DAY_NAMES[weekdayIndex(parseIso(d.date))].slice(0, 2)), el('span', {}, e.learned.includes(d.date) ? '✓' : d.topics.length ? '•' : '–')))),
-    el('div', { class: 'plan-today' },
-      el('span', { class: 'mini-label' }, 'Heute dran'),
-      todayDay && todayDay.topics.length
-        ? el('ul', {}, todayDay.topics.map((t) => el('li', {}, t)))
-        : el('p', { class: 'muted small' }, 'Heute ist nichts geplant. Gönn dir eine Pause oder wiederhole kurz.')),
-    el('div', { class: 'plan-actions' },
-      deck && el('button', { class: 'btn', onclick: () => startQuiz(deck) }, '❏ Quiz zu ' + deck.name),
-      el('button', {
-        class: `btn ${doneToday ? 'done-btn' : 'primary'}`, disabled: doneToday,
-        onclick: () => { e.learned.push(today); track('plan'); save(); earn(5, 'Für den Test gelernt', 'plan'); render(); },
-      }, doneToday ? 'Heute gelernt ✓' : 'Heute gelernt (+5 🪙)')),
-  );
-}
-function renderPlans() {
-  const limit = iso(addDays(new Date(), 21));
-  const tests = state.events.filter((e) => PLAN_TYPES.includes(e.type) && e.date > todayIso() && e.date <= limit)
-    .sort((a, b) => a.date.localeCompare(b.date));
-  $('#today-plan').replaceChildren(...tests.map(planCard).filter(Boolean));
-}
-
 /* ---------- Quiz aus Karteikarten ---------- */
 function normAnswer(t) {
   return t.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/\b(der|die|das|the|to|le|la|les|el|los|las)\b/g, '').replace(/[^a-z0-9äöüß ]/g, '').replace(/\s+/g, ' ').trim();
@@ -5134,7 +4853,7 @@ const TUTORIAL_KEY = 'schulplaner.tutorial';
 const TUT_STEPS = [
   { art: '🦊', title: 'Willkommen bei NextClassmate!', text: 'Ich bin Flix, dein Lern-Fuchs! Ich zeig dir alles, folg mir einfach. In zwei Minuten kennst du dich aus. Du kannst die Einführung jederzeit in den Einstellungen nochmal ansehen.' },
   { art: '▦', view: 'timetable', title: 'Zuerst: dein Stundenplan', text: 'Tippe auf ein leeres Feld und trag Fach, Raum und Lehrer ein. Die Farbe des Fachs wählst du direkt dort aus. Alles andere baut auf dem Plan auf.' },
-  { art: '☀︎', view: 'today', title: 'Heute', text: 'Hier siehst du deine Stunden, das Wetter, was fällig ist und was morgen in den Ranzen muss. Mit ⇄ markierst du Ausfall oder Vertretung.' },
+  { art: '☀︎', view: 'today', title: 'Heute', text: 'Hier siehst du deine Stunden, das Wetter, was fällig ist und was morgen in den Ranzen muss. Tippe auf eine Stunde, wenn sie ausfällt oder vertreten wird.' },
   { art: '✎', view: 'homework', title: 'Hausaufgaben', text: 'Trag Aufgaben mit ＋ ein und hak sie ab. Mit dem Fokus-Timer arbeitest du ungestört, mit Regen-, Wald- oder Meer-Szene, und sammelst Münzen.' },
   { art: '❏', view: 'cards', title: 'Karteikarten', text: 'Fotografier deine Vokabelliste, die App macht Karten daraus. Was du schon kannst, kommt seltener dran.' },
   { art: '☺︎', view: 'klasse', title: 'Klasse', text: 'Teilt Hausaufgaben, Tests und euren Stundenplan mit der Klasse. Einer stellt den Plan ein, alle anderen übernehmen ihn mit einem Tipp, und Ausfälle sehen alle sofort. Dafür brauchst du ein Konto (ab 16).' },
@@ -5226,67 +4945,6 @@ function maybeTutorial() {
 /* ---------- Packliste für morgen ---------- */
 // Aus Stundenplan, „Mitbringen“ pro Fach, Hausaufgaben und Tests; alles zum Abhaken
 function splitBring(t) { return String(t || '').split(/\s*[,;\n]\s*|\s+und\s+/).map((x) => x.trim()).filter(Boolean); }
-function packItems(date, subjects) {
-  const items = [];
-  subjects.forEach((s) => {
-    if (!/^(sport|schwimm)/i.test(s)) items.push({ key: `s:${s}`, subject: s, text: `${s}-Sachen (Buch, Heft)`, base: true });
-    const own = state.subjects[s]?.bring;
-    splitBring(own != null && own !== '' ? own : bringDefault(s)).forEach((t) => items.push({ key: `b:${s}:${t.toLowerCase()}`, subject: s, text: t }));
-  });
-  state.homework.filter((h) => h.due === date).forEach((h) => items.push({ key: `h:${h.id}`, subject: h.subject, text: h.kind === 'vortrag' ? `Vortrag: ${h.text} (Folien/Plakat)` : `Hausaufgabe ${h.subject} einpacken`, hw: h }));
-  state.events.filter((e) => e.date === date).forEach((e) => items.push({ key: `e:${e.id}`, subject: e.subject, text: `Für den Test ${e.subject}: Stifte, Lineal, Lernzettel` }));
-  const pk = state.pack?.[date];
-  (pk?.extra || []).forEach((t, i) => items.push({ key: `x:${i}:${t}`, text: t, extra: i }));
-  return items;
-}
-let packEditing = null, packDraft = null;
-function packList(date, subjects) {
-  state.pack = state.pack || {};
-  const pk = state.pack[date] || (state.pack[date] = { checked: {}, extra: [] });
-  const items = packItems(date, subjects);
-  const done = items.filter((i) => pk.checked[i.key]).length;
-  const packed = !!state.rewards.packed[date];
-  const missingBring = subjects.filter((s) => !(state.subjects[s]?.bring) && !bringDefault(s));
-  const toggle = (it) => {
-    pk.checked[it.key] = !pk.checked[it.key]; buzz(6); save();
-    const all = packItems(date, subjects).every((i) => pk.checked[i.key]);
-    if (all && !state.rewards.packed[date]) { state.rewards.packed[date] = true; earn(5, 'Ranzen gepackt', 'pack'); confetti(30); }
-    render();
-  };
-  const editBring = (s) => { packEditing = s; render(); setTimeout(() => $('.pack-edit input')?.focus(), 30); };
-  const bringEditor = (s) => {
-    const inp = el('input', { value: packDraft ?? state.subjects[s]?.bring ?? bringDefault(s), oninput: (e) => { packDraft = e.target.value; }, placeholder: 'z. B. Zirkel, Geodreieck, Atlas', 'aria-label': `Was du für ${s} mitbringen musst`, enterkeyhint: 'done' });
-    const ok = () => { if (packEditing !== s) return; packEditing = null; packDraft = null; ensureSubject(s); state.subjects[s].bring = inp.value.trim(); save(); render(); if (inp.value.trim()) toast(`Gemerkt: Für ${s} steht das jetzt immer auf der Packliste ✓`); };
-    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ok(); } });
-    return el('div', { class: 'pack-edit' }, el('span', { class: 'muted small' }, `🎒 Was brauchst du für ${s}? Mehreres mit Komma trennen.`), el('div', { class: 'row gap' }, inp, el('button', { class: 'btn primary small-btn', onclick: ok }, 'Fertig')));
-  };
-  const box = el('div', { class: `pack-list ${packed ? 'all-done' : ''}` },
-    el('div', { class: 'pack-head' }, el('b', {}, '🎒 Packliste'), el('span', { class: 'pack-count' }, `${done}/${items.length}`),
-      el('div', { class: 'pack-bar' }, el('i', { style: `width:${items.length ? Math.round(done / items.length * 100) : 0}%` }))),
-    missingBring.length > 0 && el('p', { class: 'pack-tip' }, '💡 ', el('b', {}, 'Tipp: '), 'Tipp bei einem Fach auf ', el('b', {}, '„＋ Mitbringen“'), ' und trag ein, was du dafür brauchst. Dann steht es jedes Mal automatisch hier.'),
-    ...subjects.map((s) => el('div', { class: 'pack-subj', style: `--c:${subjectColor(s)}` },
-      el('div', { class: 'pack-subj-head' }, el('span', { class: 'pack-dot' }), el('b', {}, s),
-        packEditing !== s && el('button', { class: `pack-add ${state.subjects[s]?.bring || bringDefault(s) ? '' : 'empty'}`, onclick: () => editBring(s) }, state.subjects[s]?.bring || bringDefault(s) ? '✎ Mitbringen' : '＋ Mitbringen')),
-      packEditing === s && bringEditor(s),
-      items.filter((i) => i.subject === s && !i.extra && i.extra !== 0).map((it) => packRow(it, pk, toggle)))),
-    ...items.filter((i) => !subjects.includes(i.subject) && i.extra == null).map((it) => packRow(it, pk, toggle)),
-    ...items.filter((i) => i.extra != null).map((it) => packRow(it, pk, toggle, () => { pk.extra.splice(it.extra, 1); delete pk.checked[it.key]; save(); render(); })),
-    (() => {
-      const inp = el('input', { placeholder: '＋ Nur für morgen, z. B. Elternbrief, Geld', 'aria-label': 'Etwas nur für morgen einpacken', enterkeyhint: 'done' });
-      const add = () => { const v = inp.value.trim(); if (!v) return; pk.extra.push(v); save(); render(); };
-      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
-      return el('div', { class: 'pack-extra' }, inp, el('button', { class: 'btn small-btn', onclick: add }, 'Dazu'));
-    })(),
-    packed ? el('p', { class: 'pack-done' }, '✓ Ranzen gepackt! Super 🦊')
-      : el('button', { class: 'pack-btn', onclick: () => { items.forEach((i) => { pk.checked[i.key] = true; }); state.rewards.packed[date] = true; earn(5, 'Ranzen gepackt', 'pack'); save(); render(); } }, 'Alles eingepackt (+5 🪙)'));
-  return box;
-}
-function packRow(it, pk, toggle, del) {
-  const on = !!pk.checked[it.key];
-  return el('div', { class: `pack-row ${on ? 'on' : ''}` },
-    el('button', { class: 'pack-check', role: 'checkbox', 'aria-checked': String(on), onclick: () => toggle(it) }, el('span', { class: 'pack-box' }, on ? '✓' : ''), el('span', { class: 'pack-txt' }, it.text)),
-    del && el('button', { class: 'icon-btn pack-del', 'aria-label': 'Entfernen', onclick: del }, '×'));
-}
 
 /* ---------- Mitbringen pro Fach ---------- */
 function bringDefault(subject) {
@@ -6391,7 +6049,8 @@ function weatherNow() {
   const cur = c.data.current || {}, day = c.data.daily || {};
   const [icon, text] = weatherInfo(cur.weather_code, cur.is_day !== 0);
   return {
-    icon, text, place: c.place,
+    icon, text, place: c.place, code: cur.weather_code,
+    ui: cur.weather_code <= 1 ? (cur.is_day === 0 ? 'moon' : 'sun') : cur.weather_code === 2 ? 'cloud-sun' : cur.weather_code <= 48 ? 'cloud' : /[78]/.test(String(cur.weather_code)[0]) && ![80, 81, 82].includes(cur.weather_code) ? 'cloud-snow' : 'cloud-rain',
     temp: Math.round(cur.temperature_2m), max: Math.round(day.temperature_2m_max?.[0]), min: Math.round(day.temperature_2m_min?.[0]),
     rain: day.precipitation_probability_max?.[0] ?? null,
   };
@@ -6779,15 +6438,3 @@ $('#na-yes').addEventListener('click', async () => {
 $('#dlg-notify-ask').addEventListener('cancel', () => naLater(3));
 setTimeout(maybeAskNotify, 15000);
 
-// Firmenlogo auf dem Anmeldebildschirm nur zeigen, wenn es ganz hineinpasst
-(function fitLoginLogo() {
-  const logo = document.querySelector('.login-logo');
-  if (!logo) return;
-  const fit = () => {
-    logo.classList.remove('no-room');
-    if (logo.scrollHeight > logo.clientHeight + 1 || logo.clientHeight < 140) logo.classList.add('no-room');
-  };
-  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(logo);
-  window.addEventListener('resize', fit);
-  fit();
-})();

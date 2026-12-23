@@ -109,3 +109,66 @@ input::placeholder, textarea::placeholder { color: color-mix(in srgb, var(--mute
 dialog { border-radius: 26px; background: var(--card); box-shadow: 0 30px 80px rgba(10, 6, 40, .3); }
 .pill { font-weight: 650; }
 .lg-dot.ring { width: 10px; height: 10px; } /* sonst greift die Größe des Noten-Rings (.ring) */
+.bg-mesh i { opacity: .06 !important; } :root[data-theme="dark"] .bg-mesh i { opacity: .1 !important; }
+
+/* ---------- Kopfzeile ---------- */
+#settings-btn, .coin-btn, #settings-btn.active { background: var(--card); border: 0; box-shadow: var(--sh-1); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.icon-btn { display: grid; place-items: center; font-size: 18px; } .icon-btn[hidden] { display: none; } .icon-btn.primary { box-shadow: none; } #settings-btn { color: var(--text); }
+@media (max-width: 480px) { .topbar { padding-left: 12px; padding-right: 12px; gap: 6px; } .topbar .gap { gap: 6px; } .topbar h1 { font-size: 24px; } .topbar .icon-btn { width: 40px; height: 40px; } .coin-btn .streak-mini { display: none; } main { padding-left: 12px; padding-right: 12px; } }
+
+/* ---------- Seitenmenü mit Symbolen ---------- */
+.side-menu { background: var(--card); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.side-menu .sm-ic:not(.sm-flag) { display: grid; color: #fff; font-size: 16px !important; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 84%, #fff), var(--c)); box-shadow: 0 1px 0 rgba(255, 255, 255, .3) inset; }
+.side-menu .sm-ic .ui-i { width: 19px; height: 19px; } .side-menu .sm-flag { background: var(--fill-2); font-size: 20px !important; }
+.side-menu .sm-ic { width: 34px !important; height: 34px !important; border-radius: 10px !important; }
+.sm-sec { font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; }
+.side-menu .sm-klasse { background: none; border: 0 !important; } .side-menu button.active, .side-menu .sm-klasse.active { background: var(--fill); color: var(--text); }
+.side-menu:not(.open) button.active { background: none; } .side-menu:not(.open) button.active .sm-ic { box-shadow: 0 0 0 2.5px var(--card), 0 0 0 4.5px var(--accent); }
+.side-menu:not(.open) [data-view="geo"]::after { display: none; }
+.sm-toggle { background: var(--fill-2); } .sm-burger i { background: var(--text); } .sm-account { border: 0; background: var(--fill-2); } .sm-avatar { font-weight: 700; }
+/* M.O.L DOC immer unten in der Ecke */
+.sm-mol { flex: none; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 9px 10px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--text); font-family: Didot, 'Bodoni 72', 'Playfair Display', Georgia, 'Times New Roman', serif; white-space: nowrap; }
+.sm-mol b { font-size: 23px; font-weight: 500; letter-spacing: -.13em; line-height: 1; padding-right: .13em; } .sm-mol span { display: none; flex-direction: column; font-size: 13px; letter-spacing: .16em; line-height: 1.3; } .sm-mol small { font-size: 11px; letter-spacing: .04em; font-style: italic; color: var(--muted); }
+.side-menu.open .sm-mol { justify-content: flex-start; padding-left: 18px; } .side-menu.open .sm-mol span { display: flex; }
+
+/* ---------- Einstellungen ---------- */
+.set-wrap { max-width: 680px; margin: 0 auto; }
+.set > summary { list-style: none; } .set > summary::-webkit-details-marker { display: none; } .set[open] > summary .ui-chev { transform: rotate(90deg); }
+.set-body { padding: 2px 16px 18px 61px; animation: viewIn .25s var(--ease-out); } .set-body p:first-child { margin-top: 0; } .set-body ol { margin: 0 0 12px; padding-left: 20px; }
+.set-body .profile-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; } .set-body .profile-grid label { font-size: 13px; font-weight: 550; color: var(--muted); }
+.set-body .redeem-row { margin-top: 0; } .set-body .redeem-row input { min-height: 44px; } .set-body .accent-picker { margin-bottom: 10px; }
+#view-settings .profile-grid :is(input, select), .set-body input { background: var(--fill); border: 0; }
+.set-note { margin: 0; padding: 0 16px 14px 61px; font-size: 13px; color: var(--muted); }
+.set-seg .segmented { flex: 1; margin: 0; }
+.set-actions { display: flex; flex-wrap: wrap; gap: 8px; } .set-actions:not(:empty) { margin-top: 12px; }
+.set-foot { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 26px 0 10px; } .set-foot img { border-radius: 11px; }
+@media (max-width: 600px) { .set-body, .set-note { padding-left: 16px; } .set-note { padding-top: 4px; } }
+.switch { flex: none; }
+
+/* ---------- Anmeldung und Alter ---------- */
+.login { display: block; overflow-y: auto; overscroll-behavior: none; background: var(--bg); }
+.login-img, .age-gate .login-img { position: fixed; inset: 0; background: #4b93d1; } .login-img .sky { width: 100%; height: 100%; }
+.login .login-logo { position: relative; z-index: 1; width: auto; min-height: 0; display: grid; grid-template-columns: auto auto; justify-content: end; align-items: center; gap: 0 9px; padding: calc(14px + env(safe-area-inset-top)) 18px 0; text-align: left; text-shadow: 0 1px 8px rgba(8, 14, 40, .5); }
+.login .login-logo .ml-mono { width: 46px; grid-row: 1 / 3; } .login .login-logo .ml-name { font-size: 14px; letter-spacing: .2em; padding: 0; line-height: 1.2; } .login .login-logo .ml-slogan { font-size: 11px; letter-spacing: .04em; text-transform: none; line-height: 1.2; } .login .login-logo .ml-slogan span, .login .login-logo .ml-by { display: none; }
+.login-sheet { max-width: 460px; margin: min(17vh, 150px) auto 0; min-height: calc(100% - 200px); border-radius: 28px 28px 0 0; padding: 24px 22px calc(18px + env(safe-area-inset-bottom)); box-shadow: 0 -12px 50px rgba(8, 14, 40, .22); }
+.login-brand img { border-radius: 13px; } .login-brand h1 { font-size: 25px; font-weight: 800; letter-spacing: -.03em; } .login-brand p { margin: 0; color: var(--muted); }
+.login-btn { height: 52px; border: 0; background: var(--fill); font-weight: 650; } .login-email input { height: 52px; background: var(--fill); border-color: transparent; }
+.login-btn.primary { background: var(--grad); }
+.login-mode-head h2 { margin: 6px 0 2px; font-size: 21px; letter-spacing: -.02em; } .login-mode-head p { margin: 0 0 4px; font-size: 15px; color: var(--muted); }
+/* Der schnellste Weg ist der Hauptknopf, das Konto darunter ist der ruhige zweite Weg */
+#login:has(#nc-onb) #login-submit { background: var(--text); color: var(--card); box-shadow: none; }
+.nc-onb { margin: 0; } .nc-track { margin: 0 -22px; padding: 0 22px; border-radius: 0; scroll-padding: 22px; } .nc-or { margin: 16px 0 0; opacity: 1; color: var(--muted); }
+.rec-btn .ui-i { width: 22px; height: 22px; }
+.age-gate { background: none; } .age-card { position: relative; box-shadow: 0 24px 70px rgba(8, 14, 40, .35); }
+@media (min-width: 600px) { .login-sheet { margin: 40px auto; min-height: 0; border-radius: 28px; } }
+@media (min-width: 1000px) { .login .login-logo { position: fixed; left: 26px; bottom: 22px; top: auto; right: auto; padding: 0; } .login .login-logo .ml-mono { width: 62px; } .login .login-logo .ml-name { font-size: 18px; } .login .login-logo .ml-slogan { font-size: 13px; } }
+
+/* ---------- Ladebildschirm ---------- */
+.nc-boot { background: var(--bg); color: var(--muted); } .nc-boot-name { color: var(--text); font-size: 26px; font-weight: 800; letter-spacing: -.03em; text-shadow: none; }
+.nc-boot-logo img { animation: none; box-shadow: var(--sh-2); } .nc-boot-shadow { display: none; } .nc-boot-name span { animation: none; }
+.nc-boot-bar { width: 120px; height: 4px; background: var(--fill); } .nc-boot-bar i { background: var(--accent); }
+
+/* Alte Bestandteile an den neuen Look angleichen */
+.q-icon .ui-i { width: 17px; height: 17px; }
+.quests .q-head { flex-wrap: wrap; } .quests .q-head h2 { min-width: 0; } .quests .q-head .spacer { flex: 1 1 0; }
+.hero { box-shadow: var(--sh-1); border-radius: var(--r-xl); } .hero::after { display: none; } .hero .greet { font-weight: 800; }

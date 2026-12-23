@@ -399,3 +399,14 @@ function deForm(inf, tense, p) {
   if (tense === 'Futur I') return `${DE_AUX.werden[p]} ${inf}`;
   return `${DE_AUX.werden[p]} ${pp}`; // Passiv Präsens
 }
+// Vorhandene Fragenliste erweitern: gilt dann im Quiz und in der Lektion
+function sxMore(subj, modeId, bank, extra) {
+  bank.push(...extra);
+  const m = FQ_SUBJECTS[subj]?.modes.find((x) => x.id === modeId); if (m) m.make.pool = bank.length;
+  return bank;
+}
+// Gemischte Runde mit verschiedenen Fragetypen (paare, ordnen, sortieren …, siehe quizarten.js)
+function sxMix(subj, g, id, icon, name, sub, list) {
+  const S = FQ_SUBJECTS[subj]; if (!S || typeof fqBody !== 'function' || S.modes.some((m) => m.id === id)) return;
+  S.modes.push({ g, id, icon, name, sub, make: Object.assign(() => ({ ...sxPick(list) }), { pool: list.length }) });
+}

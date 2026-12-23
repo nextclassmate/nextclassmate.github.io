@@ -511,7 +511,9 @@ function toggleMenu() {
   if (menuWide()) localStorage.setItem('schulplaner.menuOpen', open ? '1' : '0');
   applyMenu(open); buzz(5);
 }
-window.addEventListener('resize', () => applyMenu(menuWide() ? menuPinned() : false));
+// Nur bei neuer Breite: Auf dem Handy ändert schon die ein- und ausfahrende Browserleiste die Höhe, das darf das Menü nicht schließen
+let menuW = window.innerWidth;
+window.addEventListener('resize', () => { if (window.innerWidth === menuW) return; menuW = window.innerWidth; applyMenu(menuWide() ? menuPinned() : false); });
 setTimeout(() => applyMenu(menuWide() ? menuPinned() : false), 0);
 // Konto oben im Menü
 function renderMenuAccount() {
@@ -3781,8 +3783,9 @@ function tutFlix(s) {
   $('#tutorial').classList.toggle('with-flix', hasFox);
   if (!hasFox) return;
   if (!fx.firstChild) { const b = el('div', { class: 'flix-fox' }); b.innerHTML = FLIX_SVG; fx.append(b); }
-  const target = s.target ? $(s.target) : s.view ? ($(`.tabbar button[data-view="${s.view}"]`) || (getComputedStyle($('.tabbar')).display === 'none' ? $(`.side-menu button[data-view="${s.view}"]`) : $('#tab-menu'))) : null;
-  if (target && target.closest('.tabbar')) target.scrollIntoView({ block: 'nearest', inline: 'center' });
+  // Das Symbol in der Leiste links (die alte untere Leiste gibt es nicht mehr)
+  const target = s.target ? $(s.target) : s.view ? $(s.view === 'calc' ? '.side-menu [data-go="rechner"] .sm-ic' : `.side-menu button[data-view="${s.view}"] .sm-ic`) : null;
+  target?.scrollIntoView({ block: s.target ? 'nearest' : 'start' }); // nach oben, damit die Karte unten es nicht verdeckt
   const last = tutStep === TUT_STEPS.length - 1;
   fx.dataset.mood = tutStep === 0 ? 'wave' : last ? 'jump' : target ? 'tip' : 'happy';
   fx.classList.remove('react'); void fx.offsetWidth; fx.classList.add('react');

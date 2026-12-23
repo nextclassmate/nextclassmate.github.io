@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="styles.css?v=3.01">
   <link rel="stylesheet" href="schrift.css?v=3.01">
   <link rel="stylesheet" href="look.css?v=3.01">
+  <link rel="stylesheet" href="plan.css?v=3.01">
   <link rel="stylesheet" href="lernen.css?v=3.01">
   <link rel="stylesheet" href="spiele.css?v=3.01">
   <link rel="stylesheet" href="heute.css?v=3.01">
@@ -213,59 +214,49 @@
 
     <!-- Stundenplan -->
     <section id="view-timetable" class="view" data-title="Stundenplan" hidden>
+      <div id="tt-start" class="tt-start" hidden></div>
       <div class="segmented" id="tt-week" hidden></div>
-      <p class="muted hint">Tippe auf ein Feld, um ein Fach einzutragen. Tippe links auf eine Uhrzeit, um sie zu ändern, oder auf eine Pause, um sie zu ändern. Die Zeiten gelten für alle Tage.</p>
-      <div class="table-wrap">
-        <table id="timetable" class="timetable"></table>
-      </div>
-      <div id="tt-daytimes"></div>
-      <div class="row gap wrap tt-actions">
-        <button id="tt-period-add" class="btn">＋ Stunde hinzufügen</button>
-        <button id="tt-period-remove" class="btn">Letzte Stunde entfernen</button>
-        <button id="tt-share-class" class="btn primary">👥 Mit Klasse teilen</button>
+      <div id="tt-tools" class="tt-tools" hidden></div>
+      <div id="tt-grid-wrap" class="tt-wrap"><div id="timetable" class="tt-grid"></div></div>
+      <div id="tt-foot" class="tt-foot">
+        <button id="tt-share-class" class="btn"><i data-ic="users"></i> Mit Klasse teilen</button>
       </div>
 
-      <div class="card">
-        <h2>Schultage</h2>
+      <details class="card tt-set">
+        <summary><i data-ic="palette" data-tile="var(--pink)"></i><span><b>Fächer und Farben</b><small>Farbe ändern und eintragen, was du mitbringst</small></span><i data-ic="chevron-down"></i></summary>
+        <ul id="subjects-editor" class="list subj-list"></ul>
+      </details>
+      <details class="card tt-set">
+        <summary><i data-ic="sliders-horizontal" data-tile="var(--indigo)"></i><span><b>Schultage und A/B-Wochen</b><small>Samstag und abwechselnde Wochen</small></span><i data-ic="chevron-down"></i></summary>
+        <p class="ui-label">Schultage</p>
         <div class="segmented" id="days-switch">
           <button data-days="5">Mo – Fr</button>
           <button data-days="6">Mo – Sa</button>
         </div>
-      </div>
-
-      <div class="card">
-        <h2>A/B-Wochen</h2>
-        <p class="muted small">Schalte das ein, wenn sich dein Stundenplan jede Woche abwechselt oder du manche Fächer nur jede zweite Woche hast.</p>
+        <p class="ui-label">A/B-Wochen: Dein Plan wechselt jede Woche</p>
         <div class="segmented" id="ab-switch">
           <button data-ab="off">Aus</button>
           <button data-ab="on">An</button>
         </div>
         <div id="ab-current" hidden>
-          <p class="small">Diese Woche ist eine:</p>
+          <p class="ui-label">Diese Woche ist eine</p>
           <div class="segmented" id="ab-week-switch">
             <button data-week="A">A-Woche</button>
             <button data-week="B">B-Woche</button>
           </div>
         </div>
-      </div>
-
-      <div class="card">
-        <h2>Fächer und Farben</h2>
-        <p class="muted small">Fächer entstehen automatisch, wenn du sie oben im Stundenplan einträgst. Tippe auf die Farbe, um sie zu ändern. Unter „Mitbringen“ trägst du ein, was du für das Fach brauchst (z. B. Sportzeug). Dann erinnert dich die App am Vortag.</p>
-        <ul id="subjects-editor" class="list"></ul>
-      </div>
-
+      </details>
     </section>
 
     <!-- Hausaufgaben -->
     <section id="view-homework" class="view" data-title="Hausaufgaben" hidden>
-      <div class="focus-card" id="hw-focus"></div>
       <div class="segmented" role="tablist">
         <button data-filter="week" class="active">Woche</button>
-        <button data-filter="open">Alle offenen</button>
+        <button data-filter="open">Offen</button>
         <button data-filter="done">Erledigt</button>
       </div>
       <div id="homework-list"></div>
+      <div class="card hw-focus" id="hw-focus"></div>
     </section>
 
     <!-- Termine -->
@@ -672,22 +663,15 @@
   <!-- Dialog: Stundenplan-Feld -->
   <dialog id="dlg-lesson">
     <form method="dialog" class="dlg">
-      <h2 id="lesson-title">Stunde</h2>
-      <label>Fach<input name="subject" list="subject-options" autocomplete="off" placeholder="z. B. Mathe"></label>
-      <div class="color-field"><span>Farbe für dieses Fach</span><div class="color-pick" id="lesson-colors" role="radiogroup" aria-label="Fachfarbe"></div></div>
-      <label>Raum<input name="room" autocomplete="off" placeholder="z. B. 204"></label>
-      <label>Lehrkraft<input name="teacher" autocomplete="off" placeholder="z. B. Fr. Müller"></label>
-      <label class="bring-field">🎒 Mitbringen für dieses Fach<input name="bring" autocomplete="off" placeholder="z. B. Zirkel, Geodreieck, Atlas"><span class="muted small">Steht dann automatisch auf deiner Packliste für den Tag.</span></label>
-      <label>Länge
-        <select name="span">
-          <option value="1">Einzelstunde</option>
-          <option value="2">Block (Doppelstunde)</option>
-        </select>
-      </label>
-      <label class="check-label" id="nobreak-wrap" hidden><input type="checkbox" name="nobreak" style="width:auto"> Ohne Pause dazwischen (am Stück unterrichtet)</label>
-      <label>Regulärer Entfall (fällt regelmäßig aus)
-        <select name="skip"></select>
-      </label>
+      <div class="dlg-title"><h2 id="lesson-title">Stunde</h2><p class="muted small" id="lesson-sub"></p></div>
+      <div id="lesson-chips" class="chip-row chip-scroll"></div>
+      <label>Fach<input name="subject" autocomplete="off" placeholder="Oben antippen oder hier eintippen"></label>
+      <div class="two">
+        <label>Raum<input name="room" autocomplete="off" placeholder="z. B. 204"></label>
+        <label>Lehrkraft<input name="teacher" autocomplete="off" placeholder="z. B. Fr. Müller"></label>
+      </div>
+      <label class="switch-row"><span><b>Doppelstunde</b><small id="lesson-block-sub"></small></span><input type="checkbox" name="block" class="switch"></label>
+      <label class="switch-row" id="nobreak-wrap" hidden><span><b>Ohne Pause dazwischen</b><small>Die Pause fällt weg oder liegt woanders</small></span><input type="checkbox" name="nobreak" class="switch"></label>
       <label>Wann
         <select name="weeks">
           <option value="all">Jede Woche</option>
@@ -695,16 +679,22 @@
           <option value="B">Nur in der B-Woche</option>
         </select>
       </label>
+      <details class="dlg-more" id="lesson-more">
+        <summary>Farbe, Mitbringen und Entfall <i data-ic="chevron-down"></i></summary>
+        <div class="color-field"><span>Farbe für dieses Fach</span><div class="color-pick" id="lesson-colors" role="radiogroup" aria-label="Fachfarbe"></div></div>
+        <label>Mitbringen<input name="bring" autocomplete="off" placeholder="z. B. Zirkel, Geodreieck, Atlas"></label>
+        <label>Fällt regelmäßig aus
+          <select name="skip"></select>
+        </label>
+      </details>
       <div class="dlg-actions">
-        <button value="clear" class="btn danger-text">Leeren</button>
+        <button value="clear" class="btn danger-text" id="lesson-clear">Leeren</button>
         <span class="spacer"></span>
         <button value="cancel" class="btn">Abbrechen</button>
         <button value="save" class="btn primary">Speichern</button>
       </div>
     </form>
   </dialog>
-
-  <!-- Dialog: Pause -->
   <dialog id="dlg-pause">
     <form method="dialog" class="dlg">
       <h2 id="pause-title">Pause</h2>
@@ -788,19 +778,20 @@
       <h2 id="homework-title">Neue Hausaufgabe</h2>
       <input type="hidden" name="kind" value="">
       <div class="segmented hw-kind" id="hw-kind">
-        <button type="button" data-kind="">📚 Hausaufgabe</button>
-        <button type="button" data-kind="vortrag">🎤 Vortrag / Referat</button>
+        <button type="button" data-kind="">Hausaufgabe</button>
+        <button type="button" data-kind="vortrag">Vortrag</button>
       </div>
       <label>Fach<input name="subject" list="subject-options" autocomplete="off" placeholder="z. B. Englisch"></label>
-      <div id="hw-subj-chips" class="chip-row"></div>
+      <div id="hw-subj-chips" class="chip-row chip-scroll"></div>
       <label><span id="hw-text-label">Aufgabe</span><textarea name="text" rows="3" placeholder="z. B. Buch S. 42, Nr. 3"></textarea></label>
       <label><span id="hw-due-label">Fällig am</span><input name="due" type="date"></label>
+      <div id="hw-due-chips" class="chip-row"></div>
       <p id="homework-due-hint" class="muted small"></p>
       <div class="vt-plan" id="vt-plan" hidden>
-        <label class="check-label"><input type="checkbox" name="vtplan" checked style="width:auto"> 🗓 Vorbereitungsplan anlegen</label>
+        <label class="check-label"><input type="checkbox" name="vtplan" checked style="width:auto"> Vorbereitungsplan anlegen</label>
         <ul class="vt-steps" id="vt-preview"></ul>
       </div>
-      <label class="check-label cal-check"><input type="checkbox" name="tocal" style="width:auto"> 📅 Auch in meinen Kalender eintragen (mit Erinnerung am Vortag)</label>
+      <label class="check-label cal-check"><input type="checkbox" name="tocal" style="width:auto"> In meinen Kalender eintragen, mit Erinnerung am Vortag</label>
       <div class="dlg-actions">
         <button value="delete" class="btn danger-text" id="homework-delete">Löschen</button>
         <span class="spacer"></span>
@@ -828,7 +819,7 @@
       <label>Datum<input name="date" type="date"></label>
       <label>Themen (eins pro Zeile)<textarea name="note" rows="4" placeholder="z. B.&#10;Bruchrechnen&#10;Prozentrechnung"></textarea></label>
       <label>Titel (optional)<input name="title" autocomplete="off" placeholder="z. B. Vokabeltest Unit 3"></label>
-      <label class="check-label cal-check"><input type="checkbox" name="tocal" style="width:auto"> 📅 Auch in meinen Kalender eintragen (mit Erinnerung am Vortag)</label>
+      <label class="check-label cal-check"><input type="checkbox" name="tocal" style="width:auto"> In meinen Kalender eintragen, mit Erinnerung am Vortag</label>
       <div class="dlg-actions">
         <button value="delete" class="btn danger-text" id="event-delete">Löschen</button>
         <span class="spacer"></span>
@@ -957,10 +948,10 @@
     <form method="dialog" class="dlg">
       <h2 id="imp-title">Karten hinzufügen</h2>
       <div id="imp-start">
-        <div class="imp-choices">
-          <button type="button" class="imp-choice" id="imp-photo-btn"><span class="ic">📷</span><b>Foto einer Vokabelseite</b><span class="small muted">Gedruckte Listen klappen am besten</span></button>
-          <button type="button" class="imp-choice" id="imp-paste-btn"><span class="ic">📋</span><b>Liste einfügen</b><span class="small muted">z. B. aus einer Nachricht kopiert</span></button>
-          <button type="button" class="imp-choice" id="imp-one-btn"><span class="ic">✎</span><b>Einzeln eintippen</b><span class="small muted">Karte für Karte</span></button>
+        <div class="ui-group imp-list">
+          <button type="button" class="ui-row" id="imp-photo-btn"><i data-ic="camera" data-tile="var(--blue)"></i><span class="ui-row-t"><b>Vokabeln scannen</b><small>Gedruckte Liste oder Buchseite fotografieren</small></span><i data-ic="chevron-right" class="ui-chev"></i></button>
+          <button type="button" class="ui-row" id="imp-paste-btn"><i data-ic="clipboard" data-tile="var(--green)"></i><span class="ui-row-t"><b>Liste einfügen</b><small>Aus einer Nachricht oder Datei kopiert</small></span><i data-ic="chevron-right" class="ui-chev"></i></button>
+          <button type="button" class="ui-row" id="imp-one-btn"><i data-ic="pencil" data-tile="var(--orange)"></i><span class="ui-row-t"><b>Selbst eintippen</b><small>Karte für Karte</small></span><i data-ic="chevron-right" class="ui-chev"></i></button>
         </div>
         <label class="imp-lang">Sprache der Vokabeln
           <select id="imp-lang">
@@ -971,25 +962,21 @@
             <option value="deu">nur Deutsch</option>
           </select>
         </label>
-        <input type="file" id="imp-file" accept="image/*" hidden>
+        <p class="muted small imp-tip">Handgeschrieben? Am iPhone öffnest du das Foto in der Fotos-App, hältst den Finger auf den Text, kopierst ihn und nimmst hier „Liste einfügen“.</p>
       </div>
       <div id="imp-paste" hidden>
         <p class="muted small">Eine Vokabel pro Zeile. Trenne die Seiten mit Bindestrich, Gleichheitszeichen, Doppelpunkt oder Tab, z. B. <b>apple - Apfel</b>.</p>
         <textarea id="imp-text" rows="8" placeholder="apple - Apfel&#10;house = Haus&#10;to run: rennen"></textarea>
       </div>
-      <div id="imp-progress" hidden>
-        <img id="imp-preview" class="imp-preview" alt="">
-        <p id="imp-status" class="center">Lese Foto …</p>
-        <div class="q-bar"><span id="imp-bar" style="width:0%"></span></div>
-        <p class="muted small center">Beim ersten Mal lädt die Texterkennung kurz (einige MB).</p>
-      </div>
       <div id="imp-review" hidden>
         <p class="muted small" id="imp-hint"></p>
+        <div id="imp-cols" class="imp-cols" hidden></div>
         <div class="imp-head"><span id="imp-front-h">Vorderseite</span><span id="imp-back-h">Rückseite</span><span></span></div>
         <div id="imp-rows" class="imp-rows"></div>
         <div class="row gap wrap">
-          <button type="button" class="btn" id="imp-add-row">＋ Zeile</button>
-          <button type="button" class="btn" id="imp-swap">⇄ Seiten tauschen</button>
+          <button type="button" class="btn small-btn" id="imp-add-row"><i data-ic="plus"></i> Zeile</button>
+          <button type="button" class="btn small-btn" id="imp-swap"><i data-ic="repeat"></i> Seiten tauschen</button>
+          <button type="button" class="btn small-btn" id="imp-more-photo" hidden><i data-ic="camera"></i> Noch eine Seite</button>
         </div>
       </div>
       <div class="dlg-actions">
@@ -1093,6 +1080,8 @@
   <script src="ferien-data.js?v=3.01"></script>
   <script src="heute.js?v=3.01"></script>
   <script src="app.js?v=3.01"></script>
+  <script src="scan.js?v=3.01"></script>
+  <script src="plan.js?v=3.01"></script>
   <script src="schrift.js?v=3.01"></script>
   <script src="calc.js?v=3.01"></script>
   <script src="calc2.js?v=3.01"></script>

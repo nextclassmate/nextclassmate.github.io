@@ -285,13 +285,14 @@ function spanOf(cell, i) {
   return cell.span === 2 && i + 1 < state.periods.length ? 2 : 1;
 }
 // Welcher Unterricht läuft in Stunde i? (auch die 2. Hälfte eines Blocks)
+// Von oben durchgehen, damit ein verdeckter Eintrag in der 2. Hälfte eines Blocks keinen eigenen Block beginnt
 function lessonAt(d, i, week) {
-  if (i > 0) {
-    const prev = entryAt(d, i - 1, week);
-    if (prev && spanOf(prev.cell, i - 1) === 2) return { ...prev, d, start: i - 1, span: 2 };
+  for (let j = 0; j <= i;) {
+    const e = entryAt(d, j, week), span = e ? spanOf(e.cell, j) : 1;
+    if (e && i < j + span) return { ...e, d, start: j, span };
+    j += span;
   }
-  const e = entryAt(d, i, week);
-  return e ? { ...e, d, start: i, span: spanOf(e.cell, i) } : null;
+  return null;
 }
 // Alle Stunden eines Tages, Blöcke zusammengefasst
 function lessonsOfDay(d, week) {
@@ -682,10 +683,13 @@ function lastLessonEnd(wd, week) {
 
 /* Stundenplan */
 let ttWeek = null; // welche Woche im Stundenplan angezeigt wird (A/B)
+// Kurze Namen, damit auf dem Handy alle fünf Tage nebeneinander passen
+const SUBJECT_SHORT = { Geschichte: 'Gesch.', Französisch: 'Franz.', Religion: 'Reli', Informatik: 'Info', Geografie: 'Geo', Geographie: 'Geo', Erdkunde: 'Erdk.', Spanisch: 'Span.', Wirtschaft: 'Wirt.', Philosophie: 'Philo', Sozialkunde: 'Sozi', Naturwissenschaften: 'Nawi', Gesellschaftslehre: 'GL', 'Politik/Wirtschaft': 'PoWi', Klassenrat: 'Kl.rat', Förderunterricht: 'Förder', Mathematik: 'Mathe', Biologie: 'Bio', Technik: 'Tech.', Italienisch: 'Ital.', Russisch: 'Russ.', Arbeitslehre: 'AL', Hauswirtschaft: 'HaWi', Schwimmen: 'Schw.' };
+const subjectShort = (n) => SUBJECT_SHORT[n] || (n.length > 8 ? `${n.slice(0, 6)}.` : n);
 function renderTimetable() {
-  const table = $('#timetable');
+  const box = $('#timetable');
   const days = state.settings.days;
-  const todayWd = weekdayIndex(new Date());
+  const todayWd = weekdayIndex(new Date()), now = nowMinutes();
   const current = weekOf(new Date());
   if (!abEnabled()) ttWeek = null;
   else if (!ttWeek) ttWeek = current;
@@ -696,57 +700,45 @@ function renderTimetable() {
       onclick: () => { ttWeek = w; renderTimetable(); },
     }, `${w}-Woche${w === current ? ' (jetzt)' : ''}`)));
   }
-  const head = el('tr', {}, el('th', { class: 'period' }, ''),
-    ...Array.from({ length: days }, (_, d) => el('th', { class: d === todayWd ? 'today' : '' }, DAY_SHORT[d])));
-  const rows = [];
-  state.periods.forEach((p, i) => { rows.push(el('tr', {},
-    el('th', { class: 'period editable', role: 'button', 'aria-label': `Zeit der ${i + 1}. Stunde ändern`, onclick: () => openPeriod(i) },
-      el('b', {}, `${i + 1}.`), el('span', {}, `${p.start}–${p.end}`), el('span', { class: 'edit' }, 'ändern')),
-    ...Array.from({ length: days }, (_, d) => {
-      const l = lessonAt(d, i, ttWeek);
-      if (l && l.start < i) return null; // gehört zum Block darüber
-      const own = state.dayTimes[`${d}-${i}`];
-      const cell = l && l.cell;
-      const filled = cell && cell.subject;
-      const only = l && /-[AB]$/.test(l.key) ? l.key.slice(-1) : null;
-      return el('td', {
-        class: [filled ? 'filled' : '', l && l.span === 2 ? 'block' : '', d === todayWd ? 'today-col' : ''].join(' '),
-        rowspan: l && l.span === 2 ? 3 : null, // Block geht über die Pausenzeile
-        style: filled ? `--c:${subjectColor(cell.subject)}` : null,
-        onclick: () => openLesson(d, i),
-        role: 'button',
-        'aria-label': `${DAY_NAMES[d]}, ${i + 1}. Stunde${filled ? ': ' + cell.subject : ''}`,
-      },
-      filled && el('span', { class: 's' }, cell.subject),
-      filled && cell.room && el('span', { class: 'r' }, cell.room),
-      filled && cell.teacher && el('span', { class: 't' }, cell.teacher),
-      filled && (only || l.span === 2 || cell.skip) && el('span', { class: 'tags' },
-        l.span === 2 && el('span', { class: 'tag' }, cell.nobreak ? 'Block am Stück' : 'Block'),
-        only && el('span', { class: 'tag' }, `nur ${only}`),
-        cell.skip && el('span', { class: 'tag' }, { even: 'Entfall gerade KW', odd: 'Entfall ungerade KW', A: 'Entfall A-Woche', B: 'Entfall B-Woche' }[cell.skip])),
-      filled && l.span === 2 && state.periods[i + 1] && el('span', { class: 'own-time' }, `${state.periods[i].start}–${state.periods[i + 1].end}`));
-    })));
-    // Pausenzeile nach jeder Stunde (außer der letzten)
-    if (i < state.periods.length - 1) {
-      const gap = gapAfter(null, i);
-      const big = gap >= 10;
-      rows.push(el('tr', { class: `pause-row ${big ? 'big' : 'small'}` },
-        el('th', { class: 'pause-label', role: 'button', onclick: () => openPause(i, 'all'), 'aria-label': `Pause nach der ${i + 1}. Stunde ändern` },
-          gap > 0 ? [el('b', {}, big ? '☕ Pause' : 'Wechsel'), big && el('span', {}, `${state.periods[i].end}–${state.periods[i + 1].start}`)] : '+ Pause'),
-        ...Array.from({ length: days }, (_, d) => {
-          const l = lessonAt(d, i, ttWeek);
-          if (l && l.span === 2 && l.start === i) return null; // Block läuft durch
-          const g = gapAfter(d, i);
-          const diff = g !== gap;
-          return el('td', { class: `pause-cell ${diff ? 'diff' : ''} ${g >= 10 ? 'long' : ''}`, role: 'button', onclick: () => openPause(i, 'all'),
-            'aria-label': `Pause am ${DAY_NAMES[d]} nach der ${i + 1}. Stunde: ${g} Minuten` },
-            el('span', {}, g > 0 ? `${g} Min.` : '–'));
-        })));
-    }
-  });
-  table.replaceChildren(el('thead', {}, head), el('tbody', {}, rows));
-  renderDayTimesNote();
+  const empty = !Object.values(state.timetable).some((c) => c && c.subject);
+  $('#tt-start').hidden = !empty; $('#tt-tools').hidden = empty; $('#tt-grid-wrap').hidden = empty; $('#tt-foot').hidden = empty;
   renderTimetableSettings();
+  if (empty) { box.replaceChildren(); return; }
+  // Raster: je Stunde eine Zeile, dazwischen eine Pausenzeile. Blöcke laufen über drei Zeilen
+  const at = (r, c, rs = 1, cs = 1) => `grid-area:${r}/${c}/span ${rs}/span ${cs};`;
+  const parts = [], sizes = ['auto'];
+  for (let d = 0; d < days; d++) parts.push(el('div', { class: `tt-day ${d === todayWd ? 'today' : ''}`, style: at(1, d + 2) }, DAY_SHORT[d]));
+  state.periods.forEach((p, i) => {
+    const row = 2 + i * 2, isNow = todayWd < days && (!ttWeek || ttWeek === current) && now >= toMinutes(p.start) && now < toMinutes(p.end);
+    sizes.push('minmax(var(--tt-h), auto)');
+    parts.push(el('button', { class: `tt-time ${isNow ? 'now' : ''}`, style: at(row, 1), 'aria-label': `${i + 1}. Stunde, ${p.start} bis ${p.end}. Zeit ändern`, onclick: () => openPeriod(i) },
+      el('b', {}, i + 1), el('span', {}, p.start), el('span', {}, p.end)));
+    for (let d = 0; d < days; d++) {
+      const l = lessonAt(d, i, ttWeek);
+      if (l && l.start < i) continue; // gehört zum Block darüber
+      const cell = l && l.cell, filled = cell && cell.subject, span = l ? l.span : 1;
+      const only = l && /-[AB]$/.test(l.key) ? l.key.slice(-1) : null;
+      const ends = toMinutes(state.periods[i + span - 1].end), live = isNow || (span === 2 && d === todayWd && now >= toMinutes(p.start) && now < ends && (!ttWeek || ttWeek === current));
+      parts.push(el('button', {
+        class: `tt-cell ${filled ? 'filled' : ''} ${span === 2 ? 'block' : ''} ${filled && live && d === todayWd ? 'live' : ''}`,
+        style: at(row, d + 2, span === 2 ? 3 : 1) + (filled ? `--c:${subjectColor(cell.subject)}` : ''),
+        onclick: () => openLesson(d, i),
+        'aria-label': `${DAY_NAMES[d]}, ${i + 1}. Stunde${filled ? `: ${cell.subject}${cell.room ? `, Raum ${cell.room}` : ''}` : ', frei. Fach eintragen'}`,
+      },
+      filled ? [
+        el('span', { class: 's' }, el('span', { class: 'full' }, cell.subject), el('span', { class: 'short' }, subjectShort(cell.subject))),
+        cell.room && el('span', { class: 'r' }, cell.room),
+        cell.teacher && el('span', { class: 't' }, cell.teacher),
+        (only || cell.skip) && el('span', { class: 'tags' }, only && el('span', { class: 'tag' }, `nur ${only}`), cell.skip && el('span', { class: 'tag' }, 'Entfall')),
+      ] : uiIcon('plus')));
+    }
+    if (i === state.periods.length - 1) return;
+    const gap = gapAfter(null, i), big = gap >= 10;
+    sizes.push(big ? '24px' : '5px');
+    if (big) parts.push(el('button', { class: 'tt-pause', style: at(row + 1, 1, 1, days + 1), 'aria-label': `Pause nach der ${i + 1}. Stunde ändern`, onclick: () => openPause(i, 'all') }, el('span', {}, `Pause · ${gap} Min.`)));
+  });
+  box.style.cssText = `--days:${days};grid-template-rows:${sizes.join(' ')}`;
+  box.replaceChildren(...parts);
 }
 
 /* Hausaufgaben */
@@ -758,31 +750,36 @@ $$('#view-homework .segmented button').forEach((b) => b.addEventListener('click'
   renderHomework();
 }));
 
-function homeworkItem(h) {
-  const today = todayIso();
-  const overdue = !h.done && h.due < today;
-  return el('li', { class: `clickable ${h.done ? 'done' : ''}`, onclick: () => openHomework(h) },
-    el('button', {
-      class: `check ${h.done ? 'on' : ''}`,
-      'aria-label': h.done ? 'Als offen markieren' : 'Als erledigt markieren',
-      onclick: (e) => { e.stopPropagation(); toggleHomework(h.id); },
-    }, h.done ? '✓' : ''),
-    el('span', { class: 'dot', style: `background:${subjectColor(h.subject)}` }),
-    el('div', { class: 'main' },
-      el('div', { class: 'title' }, h.kind === 'vortrag' && el('span', { class: 'vt-tag' }, '🎤 Vortrag'), h.subject || 'Ohne Fach'),
-      el('div', { class: 'sub' }, h.text),
-      h.kind === 'vortrag' && h.steps && !h.done && el('div', { class: 'vt-steps-inline' },
-        h.steps.map((st, i) => el('button', { class: `vt-step ${st.done ? 'on' : ''} ${!st.done && st.date < today ? 'late' : ''}`, title: `${st.t} · ${relativeDay(st.date)}`,
-          onclick: (e) => { e.stopPropagation(); toggleVtStep(h, i); } }, st.done ? '✓ ' : '', st.t, !st.done && el('small', {}, ` · ${relativeDay(st.date)}`))),
-        el('span', { class: 'muted small' }, `${h.steps.filter((x) => x.done).length}/${h.steps.length} vorbereitet`)),
-    ),
-    el('span', { class: `pill ${overdue ? 'overdue' : ''} ${h.kind === 'vortrag' ? 'vt-pill' : ''}` }, overdue ? `überfällig · ${relativeDay(h.due)}` : h.kind === 'vortrag' && !h.done ? vtCountdown(h.due) : relativeDay(h.due)),
+const checkBtn = (h, cls = 'hw-check') => el('button', {
+  type: 'button', class: `${cls} ${h.done ? 'on' : ''}`, style: `--c:${subjectColor(h.subject)}`, 'aria-label': `${h.subject || 'Aufgabe'}: ${h.done ? 'als offen markieren' : 'als erledigt markieren'}`,
+  onclick: (e) => { e.stopPropagation(); toggleHomework(h.id); },
+}, uiIcon('check'));
+// Eine Aufgabe als Zeile, in der Woche und in den Listen gleich. when: Datum mit anzeigen
+function homeworkItem(h, when = true) {
+  const today = todayIso(), late = !h.done && h.due < today, vt = h.kind === 'vortrag';
+  return el('li', { class: `hw-row ${h.done ? 'done' : ''}`, style: `--c:${subjectColor(h.subject)}` },
+    checkBtn(h),
+    el('button', { type: 'button', class: 'hw-main', onclick: () => openHomework(h) },
+      el('span', { class: 'hw-subj' }, h.subject || 'Ohne Fach', vt && el('span', { class: 'hw-tag' }, uiIcon('mic'), 'Vortrag')),
+      el('span', { class: 'hw-text' }, h.text || 'Ohne Text')),
+    (when || vt) && el('span', { class: `hw-when ${late ? 'late' : ''}` }, vt && !h.done ? vtCountdown(h.due) : relativeDay(h.due)),
+    vt && h.steps && !h.done && el('div', { class: 'vt-steps-inline' },
+      h.steps.map((st, i) => el('button', { type: 'button', class: `vt-step ${st.done ? 'on' : ''} ${!st.done && st.date < today ? 'late' : ''}`,
+        onclick: () => toggleVtStep(h, i) }, st.done && uiIcon('check'), st.t.replace(/^\P{L}+/u, ''), !st.done && el('small', {}, ` ${relativeDay(st.date)}`)))),
   );
+}
+function testRow(e) {
+  return el('li', { class: 'hw-row test', style: `--c:${subjectColor(e.subject)}` },
+    uiTile('file-text', 'var(--orange)'),
+    el('button', { type: 'button', class: 'hw-main', onclick: () => viewTest(e) },
+      el('span', { class: 'hw-subj' }, [e.subject, EVENT_TYPES[e.type] || 'Test'].filter(Boolean).join(' · ')),
+      el('span', { class: 'hw-text' }, topicsOf(e).join(', ') || 'Themen eintragen')),
+    uiIcon('chevron-right', 'ui-chev'));
 }
 
 function vtCountdown(due) {
   const n = daysBetween(todayIso(), due);
-  return n <= 0 ? '🎤 heute!' : n === 1 ? '🎤 morgen' : `🎤 in ${n} Tagen`;
+  return n < 0 ? relativeDay(due) : n === 0 ? 'heute' : n === 1 ? 'morgen' : `in ${n} Tagen`;
 }
 function toggleHomework(id) {
   const h = state.homework.find((x) => x.id === id);
@@ -819,90 +816,67 @@ function schoolHours(ds, lessons) {
 function renderHeftWeek(box) {
   const today = new Date();
   if (!heftMonday) heftMonday = mondayOf(weekdayIndex(today) >= state.settings.days ? addDays(today, 7) : today);
-  const week = weekOf(heftMonday);
-  const last = addDays(heftMonday, state.settings.days - 1);
+  const week = weekOf(heftMonday), last = addDays(heftMonday, state.settings.days - 1);
   const style = state.settings.heftStyle === 'paper' ? 'paper' : 'modern';
-  const label = `${heftMonday.getDate()}.–${last.toLocaleDateString('de-DE', { day: 'numeric', month: 'short' })}`;
+  const month = (d) => d.toLocaleDateString('de-DE', { month: 'long' });
+  const label = `${heftMonday.getDate()}.${heftMonday.getMonth() === last.getMonth() ? '' : ` ${month(heftMonday)}`} bis ${last.getDate()}. ${month(last)}`;
   const days = Array.from({ length: state.settings.days }, (_, d) => heftDayData(heftMonday, d, week));
-  const go = (n) => { heftMonday = addDays(heftMonday, 7 * n); renderHomework(); };
-  const nav = el('div', { class: 'hw-nav' },
-    el('button', { class: 'nav-arrow', 'aria-label': 'Vorige Woche', onclick: () => go(-1) }, '‹'),
-    el('div', { class: 'hw-nav-label' }, el('b', {}, label), week && el('span', {}, `${week}-Woche`)),
-    el('button', { class: 'nav-arrow', 'aria-label': 'Nächste Woche', onclick: () => go(1) }, '›'),
-    el('span', { class: 'spacer' }),
-    el('div', { class: 'segmented style-switch' },
-      el('button', { class: style === 'modern' ? 'active' : '', onclick: () => { state.settings.heftStyle = 'modern'; save(); renderHomework(); } }, 'Modern'),
-      el('button', { class: style === 'paper' ? 'active' : '', onclick: () => { state.settings.heftStyle = 'paper'; save(); renderHomework(); } }, 'Heft')));
-  // Wochenleiste: Tage antippen springt hin
-  const strip = el('div', { class: 'hw-strip' }, days.map((x) => el('button', {
-    class: `hs-day ${x.isToday ? 'today' : ''} ${x.hw.length && !x.open ? 'clear' : ''}`,
-    onclick: () => document.getElementById(`hw-day-${x.d}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
-  }, el('span', { class: 'hs-name' }, DAY_NAMES[x.d].slice(0, 2)), el('b', {}, x.date.getDate()),
-  el('span', { class: 'hs-dots' }, x.open ? Array.from({ length: Math.min(3, x.open) }, () => el('i')) : (x.hw.length ? '✓' : ''), x.tests.length ? el('i', { class: 'test' }) : null))));
-  box.replaceChildren(nav, strip, style === 'paper' ? heftPaper(days) : heftModern(days));
+  const all = days.flatMap((x) => x.hw), done = all.filter((h) => h.done).length;
+  const off = Math.round(daysBetween(iso(mondayOf(today)), iso(heftMonday)) / 7);
+  const go = (n) => { heftMonday = n ? addDays(heftMonday, 7 * n) : null; renderHomework(); };
+  const pick = (v) => { state.settings.heftStyle = v; save(); renderHomework(); };
+  const head = el('div', { class: 'card heft-top' },
+    el('div', { class: 'heft-nav' },
+      el('button', { type: 'button', class: 'heft-arrow', 'aria-label': 'Vorige Woche', onclick: () => go(-1) }, uiIcon('chevron-left')),
+      el('button', { type: 'button', class: 'heft-label', title: 'Zu dieser Woche', onclick: () => go(0) }, el('b', {}, label), el('small', {}, [off === 0 ? 'Diese Woche' : off === 1 ? 'Nächste Woche' : off === -1 ? 'Letzte Woche' : `KW ${isoWeekNo(heftMonday)}`, week && `${week}-Woche`].filter(Boolean).join(' · '))),
+      el('button', { type: 'button', class: 'heft-arrow', 'aria-label': 'Nächste Woche', onclick: () => go(1) }, uiIcon('chevron-right'))),
+    // Wochenleiste: Tage antippen springt hin
+    el('div', { class: 'heft-strip', style: `--days:${days.length}` }, days.map((x) => el('button', {
+      type: 'button', class: `${x.isToday ? 'today' : ''} ${x.hw.length && !x.open ? 'clear' : ''}`, 'aria-label': `${DAY_NAMES[x.d]}: ${x.open} offen${x.tests.length ? `, ${x.tests.length} Test` : ''}`,
+      onclick: () => document.getElementById(`hw-day-${x.d}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
+    }, el('small', {}, DAY_NAMES[x.d].slice(0, 2)), el('b', {}, x.date.getDate()),
+    el('span', { class: 'dots' }, x.hw.length && !x.open ? uiIcon('check') : x.hw.filter((h) => !h.done).slice(0, 3).map((h) => el('i', { style: `--c:${subjectColor(h.subject)}` })), x.tests.length ? el('i', { class: 'test' }) : null)))),
+    el('div', { class: 'heft-prog' },
+      el('div', { class: 'ui-bar' }, el('i', { style: `width:${all.length ? done / all.length * 100 : 0}%;--c:var(--green)` })),
+      el('span', {}, !all.length ? 'Noch nichts auf' : done === all.length ? 'Alles geschafft' : `${done} von ${all.length} erledigt`),
+      el('div', { class: 'segmented heft-style' },
+        [['modern', 'list-checks', 'Liste'], ['paper', 'notebook', 'Heft']].map(([v, ic, n]) => el('button', { type: 'button', class: style === v ? 'active' : '', 'aria-label': `Ansicht: ${n}`, title: n, onclick: () => pick(v) }, uiIcon(ic))))));
+  box.replaceChildren(head, style === 'paper' ? heftPaper(days, label) : heftModern(days));
 }
-const checkBtn = (h, cls = 'check') => el('button', {
-  class: `${cls} ${h.done ? 'on' : ''}`, 'aria-label': h.done ? 'Als offen markieren' : 'Als erledigt markieren',
-  onclick: (e) => { e.stopPropagation(); toggleHomework(h.id); },
-}, h.done ? '✓' : '');
+const heftAdd = (x, cls = 'heft-add') => el('button', { type: 'button', class: cls, 'aria-label': `Aufgabe für ${DAY_NAMES[x.d]} eintragen`, onclick: () => openHomework(null, { due: x.ds }) }, uiIcon('plus'));
 
-// Modern: klare Tageskarten, freie Tage ganz klein
+// Liste: jeder Tag eine Gruppe, Tage ohne Aufgaben bleiben schmal
 function heftModern(days) {
-  return el('div', { class: 'hm-list' }, days.map((x) => {
+  return el('div', { class: 'hw-week' }, days.map((x) => {
     const empty = !x.hw.length && !x.tests.length;
-    return el('section', { class: `hm-day ${x.isToday ? 'today' : ''} ${empty ? 'empty' : ''}`, id: `hw-day-${x.d}` },
-      el('div', { class: 'hm-head' },
-        el('div', { class: 'hm-date' }, el('b', {}, DAY_NAMES[x.d]), el('span', {}, x.date.toLocaleDateString('de-DE', { day: 'numeric', month: 'short' })),
-          x.hours && el('span', { class: 'hm-time', title: 'Unterricht' }, `🕗 ${x.hours}`)),
-        x.isToday && el('span', { class: 'pill' }, 'Heute'),
-        el('span', { class: 'spacer' }),
-        empty ? el('span', { class: 'hm-free' }, 'frei') : el('span', { class: `hm-count ${x.open ? '' : 'ok'}` }, x.open ? `${x.open} offen` : 'erledigt ✓'),
-        el('button', { class: 'hm-add', 'aria-label': `Aufgabe für ${DAY_NAMES[x.d]} eintragen`, onclick: () => openHomework(null, { due: x.ds }) }, '＋')),
-      !empty && el('ul', { class: 'hm-items' },
-        x.tests.map((e) => el('li', { class: 'hm-item test', style: `--c:${subjectColor(e.subject)}`, onclick: () => viewTest(e) },
-          el('span', { class: 'hm-badge' }, EVENT_TYPES[e.type] || 'Test'),
-          el('div', { class: 'hm-main' }, el('span', { class: 'hm-subj' }, e.subject || ''), el('span', { class: 'hm-text' }, topicsOf(e).join(' · ') || 'Themen eintragen')),
-          el('span', { class: 'hm-chev' }, '›'))),
-        x.hw.map((h) => el('li', { class: `hm-item ${h.done ? 'done' : ''}`, style: `--c:${subjectColor(h.subject)}`, onclick: () => openHomework(h) },
-          checkBtn(h),
-          el('div', { class: 'hm-main' }, el('span', { class: 'hm-subj' }, h.subject || 'Ohne Fach'), el('span', { class: 'hm-text' }, h.text || '(ohne Text)')))),
-      ),
-    );
+    return el('section', { class: `hw-day ${x.isToday ? 'today' : ''} ${empty ? 'empty' : ''}`, id: `hw-day-${x.d}` },
+      el('header', {},
+        el('h3', {}, DAY_NAMES[x.d], x.isToday && el('span', {}, 'Heute')),
+        el('small', {}, [x.date.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }), x.hours && `${x.hours} Uhr`].filter(Boolean).join(' · ')),
+        heftAdd(x)),
+      empty ? el('p', { class: 'hw-none' }, 'Nichts auf') : el('ul', { class: 'ui-group hw-list' }, x.tests.map(testRow), x.hw.map((h) => homeworkItem(h, false))));
   }));
 }
 
-// Heft: liniertes Papier, jede Zeile sitzt genau auf einer Linie
-function heftPaper(days) {
-  return el('div', { class: 'hp-paper' },
-    el('div', { class: 'hp-row hp-colhead' }, el('span', {}, 'Fach'), el('span', {}, 'Aufgabe'), el('span')),
-    days.map((x) => el('section', { class: `hp-day ${x.isToday ? 'today' : ''}`, id: `hw-day-${x.d}` },
-      el('div', { class: 'hp-row hp-date' },
-        el('span', { class: 'hp-dn' }, DAY_NAMES[x.d]),
-        el('span', { class: 'hp-dd' }, x.date.toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric' }), x.hours && el('span', { class: 'hp-time' }, ` · ${x.hours} Uhr`), x.isToday && el('em', {}, ' · heute')),
-        el('button', { class: 'hp-add', 'aria-label': `Aufgabe für ${DAY_NAMES[x.d]} eintragen`, onclick: () => openHomework(null, { due: x.ds }) }, '＋')),
-      x.tests.map((e) => el('div', { class: 'hp-row hp-test', onclick: () => viewTest(e) },
-        el('span', { class: 'hp-subj' }, e.subject || ''),
-        el('span', { class: 'hp-text' }, `${EVENT_TYPES[e.type] || 'Test'}!`, topicsOf(e).length ? ` ${topicsOf(e).join(', ')}` : ''),
-        el('span'))),
-      x.hw.map((h) => el('div', { class: `hp-row ${h.done ? 'done' : ''}`, onclick: () => openHomework(h) },
-        el('span', { class: 'hp-subj', style: `--c:${subjectColor(h.subject)}` }, h.subject || ''),
-        el('span', { class: 'hp-text' }, h.text || ''),
-        checkBtn(h, 'hp-check'))),
-      !x.hw.length && !x.tests.length && el('div', { class: 'hp-row hp-none' }, el('span'), el('span', { class: 'hp-text' }, 'frei'), el('span')),
-    )));
-}
-
-// Eine Hausaufgabe im Heft: Fach als farbige Marke, Text gut lesbar
-function heftHomework(h) {
-  return el('li', { class: `heft-item ${h.done ? 'done' : ''}`, onclick: () => openHomework(h) },
-    el('button', {
-      class: `check ${h.done ? 'on' : ''}`,
-      'aria-label': h.done ? 'Als offen markieren' : 'Als erledigt markieren',
-      onclick: (e) => { e.stopPropagation(); toggleHomework(h.id); },
-    }, h.done ? '✓' : ''),
-    el('span', { class: 'subj-tag', style: `--c:${subjectColor(h.subject)}` }, h.subject || 'Ohne Fach'),
-    el('span', { class: 'heft-text' }, h.text || '(ohne Text)'),
-  );
+// Heft: aufgeschlagenes Hausaufgabenheft. Links der Tag, dann Fach und Aufgabe auf Linien, mit Handschrift
+function heftPaper(days, label) {
+  const LINES = 4;
+  const day = (x) => {
+    const rows = [
+      ...x.tests.map((e) => el('div', { class: 'hb-row test', role: 'button', tabindex: 0, onclick: () => viewTest(e) },
+        el('span', { class: 'hb-subj' }, subjectShort(e.subject || '')), el('span', { class: 'hb-text' }, `${EVENT_TYPES[e.type] || 'Test'}!${topicsOf(e).length ? ` ${topicsOf(e).join(', ')}` : ''}`), el('span'))),
+      ...x.hw.map((h) => el('div', { class: `hb-row ${h.done ? 'done' : ''}`, onclick: () => openHomework(h) },
+        el('span', { class: 'hb-subj' }, subjectShort(h.subject || '')), el('span', { class: 'hb-text' }, el('span', {}, h.text || '')), checkBtn(h, 'hb-check'))),
+    ];
+    const free = Math.max(1, LINES - rows.length);
+    return el('section', { class: `hb-day ${x.isToday ? 'today' : ''}`, id: `hw-day-${x.d}` },
+      el('div', { class: 'hb-side' }, el('b', {}, x.date.getDate()), el('span', {}, DAY_NAMES[x.d])),
+      el('div', { class: 'hb-lines' }, rows,
+        Array.from({ length: free }, (_, i) => el('button', { type: 'button', class: 'hb-row free', tabindex: i ? -1 : 0, 'aria-label': i ? null : `Aufgabe für ${DAY_NAMES[x.d]} eintragen`, 'aria-hidden': i ? 'true' : null, onclick: () => openHomework(null, { due: x.ds }) }, el('span'), el('span', { class: 'hb-plus' }, i ? '' : uiIcon('plus')), el('span')))));
+  };
+  const page = (list, side) => el('div', { class: `hb-page ${side}` },
+    el('div', { class: 'hb-head' }, el('span', {}, side === 'l' ? `Woche vom ${label}` : ''), el('span', {}, 'Fach'), el('span', {}, 'Aufgabe'), el('span', {}, uiIcon('check'))), list.map(day));
+  return el('div', { class: 'hb' }, page(days.slice(0, 3), 'l'), page(days.slice(3), 'r'));
 }
 
 function renderHomework() {
@@ -918,7 +892,7 @@ function renderHomework() {
   }
   if (homeworkFilter === 'done') {
     list.sort((a, b) => b.due.localeCompare(a.due));
-    box.replaceChildren(el('div', { class: 'list-card' }, el('ul', { class: 'list' }, list.map(homeworkItem))));
+    box.replaceChildren(el('div', {}, el('ul', { class: 'ui-group hw-list' }, list.map((h) => homeworkItem(h)))));
     return;
   }
   list.sort((a, b) => a.due.localeCompare(b.due));
@@ -933,8 +907,8 @@ function renderHomework() {
   for (const [name, test, cls] of groups) {
     const items = list.filter(test);
     if (!items.length) continue;
-    parts.push(el('h3', { class: `group ${cls || ''}` }, name));
-    parts.push(el('div', { class: 'list-card' }, el('ul', { class: 'list' }, items.map(homeworkItem))));
+    parts.push(el('h3', { class: `ui-label ${cls || ''}` }, name));
+    parts.push(el('div', {}, el('ul', { class: 'ui-group hw-list' }, items.map((h) => homeworkItem(h)))));
   }
   box.replaceChildren(...parts);
 }
@@ -1003,31 +977,6 @@ function renderSettings() {
   $$('#theme-switch button').forEach((b) => b.classList.toggle('active', b.dataset.theme === state.settings.theme));
 }
 
-// Zeigen, wenn einzelne Tage eigene Uhrzeiten haben (sonst wundert man sich über andere Schlusszeiten)
-function renderDayTimesNote() {
-  const box = $('#tt-daytimes');
-  if (!box) return;
-  if (box) { box.replaceChildren(); return; }
-  const own = Object.keys(state.dayTimes).filter((k) => {
-    const [d, i] = k.split('-').map(Number); const p = state.periods[i];
-    return p && d < state.settings.days && (state.dayTimes[k].start !== p.start || state.dayTimes[k].end !== p.end);
-  });
-  if (!own.length) { box.replaceChildren(); return; }
-  const byDay = {};
-  own.forEach((k) => { const [d, i] = k.split('-').map(Number); (byDay[d] = byDay[d] || []).push(i); });
-  box.replaceChildren(el('div', { class: 'card daytimes-note' },
-    el('b', {}, '⚠️ Achtung: Einige Tage haben andere Uhrzeiten'),
-    el('p', { class: 'muted small' }, Object.entries(byDay).map(([d, is]) => `${DAY_NAMES[d]}: ${is.sort((a, b) => a - b).map((i) => `${i + 1}. Std. ${state.dayTimes[`${d}-${i}`].start}–${state.dayTimes[`${d}-${i}`].end}`).join(', ')}`).join(' · ')),
-    el('p', { class: 'muted small' }, 'Diese Zeiten gelten an diesen Tagen statt der normalen Zeiten links. Das passiert, wenn man eine Pause nur für einen Tag ändert. Stimmt das nicht? Dann tipp auf den Tag:'),
-    el('div', { class: 'row gap wrap' }, Object.keys(byDay).map((d) => el('button', { class: 'btn primary small-btn', onclick: () => {
-      for (const k of Object.keys(state.dayTimes)) if (k.startsWith(`${d}-`)) delete state.dayTimes[k];
-      save(); render(); toast(`${DAY_NAMES[d]} hat wieder die normalen Zeiten ✓`);
-    } }, `${DAY_NAMES[d]} wie die anderen Tage`))),
-    el('button', { class: 'btn small-btn', onclick: () => {
-      if (!confirm('Alle Tage auf die normalen Uhrzeiten (links) zurücksetzen?')) return;
-      state.dayTimes = {}; save(); render(); toast('Alle Tage haben wieder die normalen Zeiten');
-    } }, 'Alle Tage auf normale Zeiten setzen')));
-}
 function renderTimetableSettings() {
   $$('#days-switch button').forEach((b) => b.classList.toggle('active', Number(b.dataset.days) === state.settings.days));
   $$('#ab-switch button').forEach((b) => b.classList.toggle('active', (b.dataset.ab === 'on') === abEnabled()));
@@ -1036,13 +985,13 @@ function renderTimetableSettings() {
   $$('#ab-week-switch button').forEach((b) => b.classList.toggle('active', b.dataset.week === cw));
 
 
-  const names = Object.keys(state.subjects).sort((a, b) => a.localeCompare(b, 'de'));
+  const names = Object.keys(state.subjects).filter(Boolean).sort((a, b) => a.localeCompare(b, 'de'));
   $('#subjects-editor').replaceChildren(...(names.length ? names.map((n) => el('li', {},
     el('input', { type: 'color', value: state.subjects[n].color, 'aria-label': `Farbe für ${n}`, onchange: (e) => { state.subjects[n].color = e.target.value; save(); } }),
     el('div', { class: 'main' }, el('div', { class: 'title' }, n),
       el('input', { class: 'bring-input', value: state.subjects[n].bring ?? '', placeholder: bringDefault(n) ? `Mitbringen: ${bringDefault(n)}` : 'Mitbringen, z. B. Atlas, Zirkel',
         'aria-label': `Was du für ${n} mitbringen musst`, onchange: (e) => { state.subjects[n].bring = e.target.value.trim(); save(); } })),
-    el('button', { class: 'btn danger-text', onclick: () => removeSubject(n) }, 'Entfernen'),
+    el('button', { class: 'subj-del', 'aria-label': `${n} entfernen`, onclick: () => removeSubject(n) }, uiIcon('trash-2')),
   )) : [emptyItem('Noch keine Fächer.')]));
 }
 
@@ -1063,23 +1012,6 @@ $$('#days-switch button').forEach((b) => b.addEventListener('click', () => {
   state.settings.days = Number(b.dataset.days);
   save(); render();
 }));
-function addPeriod() {
-  const last = state.periods[state.periods.length - 1];
-  const start = last ? toMinutes(last.end) + 5 : 8 * 60;
-  state.periods.push({ start: fmtMinutes(start), end: fmtMinutes(start + 45) });
-  save(); render();
-}
-function removePeriod() {
-  if (state.periods.length <= 1) return;
-  const i = state.periods.length - 1;
-  const inPeriod = (k) => Number(k.split('-')[1]) === i;
-  const used = Object.keys(state.timetable).some(inPeriod);
-  if (used && !confirm(`In der ${i + 1}. Stunde ist noch Unterricht eingetragen. Trotzdem entfernen?`)) return;
-  for (const k of Object.keys(state.timetable)) if (inPeriod(k)) delete state.timetable[k];
-  for (const k of Object.keys(state.dayTimes)) if (inPeriod(k)) delete state.dayTimes[k];
-  state.periods.pop();
-  save(); render();
-}
 $$('#ab-switch button').forEach((b) => b.addEventListener('click', () => {
   const ab = abSettings();
   state.settings.ab = { ...ab, enabled: b.dataset.ab === 'on', refMonday: ab.refMonday || iso(mondayOf(new Date())) };
@@ -1091,8 +1023,6 @@ $$('#ab-week-switch button').forEach((b) => b.addEventListener('click', () => {
   ttWeek = null;
   save(); render();
 }));
-$('#tt-period-add').addEventListener('click', addPeriod);
-$('#tt-period-remove').addEventListener('click', removePeriod);
 $('#reset-all').addEventListener('click', () => {
   if (!confirm('Wirklich alle Daten auf diesem Gerät löschen? Das kann nicht rückgängig gemacht werden. Tipp: Erstelle vorher einen Sicherungscode.')) return;
   state = defaultState();
@@ -1130,33 +1060,73 @@ const dlgLesson = $('#dlg-lesson');
 function openLesson(day, period) {
   const l = lessonAt(day, period, ttWeek);
   const start = l ? l.start : period;
-  lessonCtx = { day, period: start, key: l ? l.key : null };
+  lessonCtx = { day, period: start, key: l ? l.key : null, week: ttWeek };
   const cell = l ? l.cell : {};
   const p = state.periods[start];
-  $('#lesson-title').textContent = `${DAY_NAMES[day]}, ${start + 1}. Stunde (${p.start}–${p.end})`;
+  $('#lesson-title').textContent = `${DAY_NAMES[day]}, ${start + 1}. Stunde`;
+  $('#lesson-sub').textContent = `${p.start} bis ${p.end} Uhr`;
   const f = $('form', dlgLesson);
   f.subject.value = cell.subject || '';
   f.room.value = cell.room || '';
   f.teacher.value = cell.teacher || '';
   f.bring.value = (cell.subject && state.subjects[cell.subject]?.bring) || '';
   f.bring.placeholder = bringDefault(cell.subject) || 'z. B. Zirkel, Geodreieck, Atlas';
-  f.span.value = l && l.span === 2 ? '2' : '1';
-  // Uhrzeiten direkt anzeigen, damit man sieht, was "Block" bedeutet
-  const t1 = periodTime(day, start), t2 = start + 1 < state.periods.length ? periodTime(day, start + 1) : null;
-  f.span.options[0].textContent = `Einzelstunde (${t1.start}–${t1.end})`;
-  f.span.options[1].textContent = t2 ? `Block über 2 Stunden (${t1.start}–${t2.end}, Pause zählt nicht)` : 'Block (Doppelstunde)';
-  f.span.closest('label').hidden = start + 1 >= state.periods.length;
+  const t2 = start + 1 < state.periods.length ? periodTime(day, start + 1) : null;
+  f.block.checked = !!(l && l.span === 2);
+  f.block.closest('label').hidden = !t2;
+  $('#lesson-block-sub').textContent = t2 ? `${p.start} bis ${t2.end} Uhr` : '';
   f.nobreak.checked = !!cell.nobreak;
   const nbWrap = $('#nobreak-wrap');
-  const syncNb = () => { nbWrap.hidden = f.span.value !== '2' || !t2; };
-  f.span.onchange = syncNb; syncNb();
+  const syncNb = () => { nbWrap.hidden = !f.block.checked || !t2; };
+  f.block.onchange = syncNb; syncNb();
   f.weeks.value = l && /-[AB]$/.test(l.key) ? l.key.slice(-1) : (l ? 'all' : (ttWeek && hasOtherWeek(day, start) ? ttWeek : 'all'));
   f.weeks.closest('label').hidden = !abEnabled();
   f.skip.replaceChildren(...Object.entries(SKIP_OPTIONS).filter(([k]) => abEnabled() || !['A', 'B'].includes(k)).map(([k, n]) => el('option', { value: k }, n)));
   f.skip.value = cell.skip || '';
+  $('#lesson-clear').hidden = !cell.subject;
+  $('#lesson-more').open = !!(cell.skip || cell.nobreak);
   lessonColor = null;
+  renderLessonChips();
   renderLessonColors();
   dlgLesson.showModal();
+  // Tastatur nicht sofort aufklappen: meistens reicht ein Tipp auf ein Fach
+  if (document.activeElement && dlgLesson.contains(document.activeElement)) document.activeElement.blur();
+}
+// Raum und Lehrkraft, die bei diesem Fach am häufigsten stehen
+function subjectDefaults(name, tt = state.timetable) {
+  const pick = (k) => {
+    const n = {};
+    Object.values(tt).forEach((c) => { if (c && sameSubject(c.subject, name) && c[k]) n[c[k]] = (n[c[k]] || 0) + 1; });
+    return Object.keys(n).sort((a, b) => n[b] - n[a])[0] || '';
+  };
+  return { room: pick('room'), teacher: pick('teacher') };
+}
+const COMMON_SUBJECTS = ['Mathe', 'Deutsch', 'Englisch', 'Bio', 'Sport', 'Kunst', 'Musik', 'Geschichte', 'Physik', 'Chemie', 'Religion', 'Ethik', 'Erdkunde', 'Politik', 'Informatik', 'Französisch', 'Latein', 'Spanisch', 'Technik', 'Wirtschaft', 'Klassenrat'];
+// Eigene Fächer zuerst, danach übliche, die es noch nicht gibt (auch „Mathematik“ statt „Mathe“ zählt als vorhanden)
+function subjectChoices() {
+  const own = Object.keys(state.subjects).filter(Boolean), used = {};
+  Object.values(state.timetable).forEach((c) => { if (c?.subject) used[c.subject] = (used[c.subject] || 0) + 1; });
+  own.sort((a, b) => (used[b] || 0) - (used[a] || 0) || a.localeCompare(b, 'de'));
+  const has = (c) => own.some((o) => o.toLowerCase().slice(0, 4) === c.toLowerCase().slice(0, 4));
+  return { own, more: COMMON_SUBJECTS.filter((c) => !has(c)) };
+}
+function renderLessonChips() {
+  const f = $('form', dlgLesson), { own, more } = subjectChoices();
+  $('#lesson-chips').replaceChildren(...[...own, ...(own.length >= 8 ? more.slice(0, 6) : more)].map((n) => el('button', {
+    type: 'button', class: `chip-pick ${sameSubject(f.subject.value.trim(), n) ? 'on' : ''}`, style: `--c:${state.subjects[n]?.color || 'var(--muted)'}`,
+    onclick: () => pickLessonSubject(n),
+  }, n)));
+}
+function pickLessonSubject(name) {
+  const f = $('form', dlgLesson), def = subjectDefaults(name), before = subjectDefaults(lessonSubjectName());
+  f.subject.value = name;
+  // Raum und Lehrkraft mitnehmen, aber nichts überschreiben, was selbst getippt wurde
+  if (!f.room.value || f.room.value === before.room) f.room.value = def.room;
+  if (!f.teacher.value || f.teacher.value === before.teacher) f.teacher.value = def.teacher;
+  f.bring.value = state.subjects[name]?.bring || '';
+  f.bring.placeholder = bringDefault(name) || 'z. B. Zirkel, Geodreieck, Atlas';
+  lessonColor = null; buzz(6);
+  renderLessonChips(); renderLessonColors();
 }
 // Farbe direkt beim Fach auswählen
 let lessonColor = null;
@@ -1182,43 +1152,57 @@ function renderLessonColors() {
   const used = cur && usedBy[cur.toLowerCase()];
   $('#lesson-colors').append(el('p', { class: 'color-hint small' }, !name ? 'Gib zuerst das Fach ein.' : used ? `⚠︎ Diese Farbe hat schon ${used}.` : 'Ein Punkt in der Ecke heißt: Die Farbe hat schon ein anderes Fach.'));
 }
-$('form', dlgLesson).subject.addEventListener('input', () => renderLessonColors());
+$('form', dlgLesson).subject.addEventListener('input', () => { renderLessonChips(); renderLessonColors(); });
 // Gibt es in der anderen Woche schon etwas Eigenes in diesem Feld?
 function hasOtherWeek(day, i) {
   const other = ttWeek === 'A' ? 'B' : 'A';
   return !!state.timetable[`${day}-${i}-${other}`];
 }
-function deleteSlot(day, i, weeks) {
-  if (weeks === 'all') ['', '-A', '-B'].forEach((x) => delete state.timetable[`${day}-${i}${x}`]);
-  else delete state.timetable[`${day}-${i}-${weeks}`];
+// Ein Feld im Plan setzen oder leeren (cell = null). week: 'all', 'A' oder 'B'
+// Gilt ein Eintrag bisher für beide Wochen und wird nur eine geändert, behält die andere Woche ihn
+function setSlot(tt, day, i, week, cell) {
+  const base = `${day}-${i}`;
+  if (week === 'all') { delete tt[`${base}-A`]; delete tt[`${base}-B`]; if (cell) tt[base] = cell; else delete tt[base]; return; }
+  const other = `${base}-${week === 'A' ? 'B' : 'A'}`;
+  if (tt[base]) { if (!tt[other]) tt[other] = { ...tt[base] }; delete tt[base]; }
+  if (cell) tt[`${base}-${week}`] = cell; else delete tt[`${base}-${week}`];
 }
 setupDialog(dlgLesson, (action, f) => {
-  const { day, period, key } = lessonCtx;
+  const { day, period, key, week } = lessonCtx, tt = state.timetable;
+  const old = key ? tt[key] : null;
   if (action === 'save') {
     const subject = f.subject.value.trim();
-    if (key) delete state.timetable[key];
-    if (subject) {
-      // gleiche Schreibweise wie ein schon vorhandenes Fach verwenden
-      const existing = Object.keys(state.subjects).find((s) => s.toLowerCase() === subject.toLowerCase());
-      const name = existing || subject;
-      ensureSubject(name);
-      if (lessonColor) state.subjects[name] = { ...state.subjects[name], color: lessonColor };
-      const weeks = abEnabled() ? f.weeks.value : 'all';
-      const span = f.span.value === '2' && period + 1 < state.periods.length ? 2 : 1;
-      deleteSlot(day, period, weeks);
-      if (span === 2) deleteSlot(day, period + 1, weeks); // Platz für den Block
-      state.subjects[name].bring = f.bring.value.trim();
-      const entry = { subject: name, room: f.room.value.trim(), teacher: f.teacher.value.trim() };
-      if (span === 2) entry.span = 2;
-      if (span === 2 && f.nobreak.checked) entry.nobreak = true;
-      if (f.skip.value) entry.skip = f.skip.value;
-      state.timetable[weeks === 'all' ? `${day}-${period}` : `${day}-${period}-${weeks}`] = entry;
-    }
+    if (!subject) { if (!old) return; if (key) delete tt[key]; save(); render(); return; }
+    // gleiche Schreibweise wie ein schon vorhandenes Fach verwenden
+    const name = Object.keys(state.subjects).find((s) => s.toLowerCase() === subject.toLowerCase()) || subject;
+    ensureSubject(name);
+    if (lessonColor) state.subjects[name] = { ...state.subjects[name], color: lessonColor };
+    state.subjects[name].bring = f.bring.value.trim();
+    const weeks = abEnabled() ? f.weeks.value : 'all';
+    const span = f.block.checked && period + 1 < state.periods.length ? 2 : 1;
+    const entry = { subject: name, room: f.room.value.trim(), teacher: f.teacher.value.trim() };
+    if (span === 2) entry.span = 2;
+    if (span === 2 && f.nobreak.checked) entry.nobreak = true;
+    if (f.skip.value) entry.skip = f.skip.value;
+    // Dasselbe Fach auf „nur A“ umgestellt: dann soll es in B wirklich weg sein
+    if (weeks !== 'all' && old && key === `${day}-${period}` && sameSubject(old.subject, name)) delete tt[key];
+    else if (key && key !== `${day}-${period}`) delete tt[key];
+    setSlot(tt, day, period, weeks, entry);
+    if (span === 2) setSlot(tt, day, period + 1, weeks, null); // Platz für den Block
   } else if (action === 'clear') {
-    if (key) delete state.timetable[key];
+    if (!key) return;
+    delete tt[key];
+    const restore = () => { tt[key] = old; save(); render(); };
+    save(); render(); undoToast(`${old.subject} entfernt`, restore);
+    return;
   } else return;
   save(); render();
 });
+// Meldung mit „Rückgängig“
+function undoToast(msg, undo) {
+  toast(msg);
+  $('#toast').append(el('button', { type: 'button', class: 'toast-undo', onclick: (e) => { e.stopPropagation(); undo(); toast('Wieder da'); } }, 'Rückgängig'));
+}
 
 /* Stundenzeit */
 let periodIndex = 0;
@@ -1322,42 +1306,50 @@ function toggleVtStep(h, i) {
 function openHomework(h = null, preset = null) {
   editingHomework = h;
   const f = $('form', dlgHomework);
-  setTimeout(() => setHwKind(f, h ? (h.kind || '') : (preset?.kind || '')), 0);
   $('#homework-title').textContent = h ? 'Hausaufgabe bearbeiten' : 'Neue Hausaufgabe';
   $('#homework-delete').hidden = !h;
   f.subject.value = h ? h.subject : (preset?.subject || '');
   f.text.value = h ? h.text : '';
   f.due.value = h ? h.due : (preset?.due || iso(addDays(new Date(), 1)));
   f.due.dataset.touched = h || preset?.due ? '1' : '';
-  $('#homework-due-hint').textContent = preset?.due ? `Fällig: ${relativeDay(preset.due)}` : '';
-  renderHwChips(f);
+  $('#homework-due-hint').textContent = '';
+  renderHwChips(f); renderDueChips(f);
   dlgHomework.showModal();
+  setHwKind(f, h ? (h.kind || '') : (preset?.kind || ''));
   if (preset?.subject) f.text.focus();
 }
 // Schnellauswahl: Fächer des Fällig-Tages (oder alle Fächer)
 function renderHwChips(f) {
   const due = f.due.value ? parseIso(f.due.value) : null;
   let subs = due && weekdayIndex(due) < state.settings.days ? [...new Set(lessonsOfDay(weekdayIndex(due), weekOf(due)).map((l) => l.cell.subject))] : [];
-  if (!subs.length) subs = Object.keys(state.subjects).slice(0, 10);
+  subs = [...new Set([...subs, ...Object.keys(state.subjects).filter(Boolean)])];
   $('#hw-subj-chips').replaceChildren(...subs.map((sub) => el('button', {
     type: 'button', class: `chip-pick ${sameSubject(f.subject.value, sub) ? 'on' : ''}`, style: `--c:${subjectColor(sub)}`,
     onclick: () => { f.subject.value = sub; f.subject.dispatchEvent(new Event('change')); renderHwChips(f); f.text.focus(); },
   }, sub)));
 }
+// Fällig mit einem Tipp: nächste Stunde des Fachs, morgen, in einer Woche
+function renderDueChips(f) {
+  const name = Object.keys(state.subjects).find((x) => sameSubject(x, f.subject.value.trim())), next = name && nextLessonDate(name), after = next && nextLessonDate(name, parseIso(next));
+  const opts = [next && [`Nächste ${name}-Stunde`, next], after && ['Übernächste', after], ['Morgen', iso(addDays(new Date(), 1))], ['In einer Woche', iso(addDays(new Date(), 7))]].filter(Boolean);
+  const seen = new Set();
+  $('#hw-due-chips').replaceChildren(...opts.filter(([, d]) => !seen.has(d) && seen.add(d)).map(([n, d]) => el('button', { type: 'button', class: `chip-pick plain ${f.due.value === d ? 'on' : ''}`,
+    onclick: () => { f.due.value = d; f.due.dataset.touched = '1'; f.due.dispatchEvent(new Event('change')); } }, n, el('small', {}, ` ${parseIso(d).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric' })}`))));
+}
 // Fällig-Datum automatisch auf die nächste Stunde des Fachs setzen
 $('#dlg-homework form').subject.addEventListener('change', (e) => {
   const f = e.target.form;
-  if (f.due.dataset.touched) return;
+  if (f.due.dataset.touched) { renderDueChips(f); return; }
   const typed = e.target.value.trim();
   const name = Object.keys(state.subjects).find((s) => s.toLowerCase() === typed.toLowerCase()) || typed;
   const next = nextLessonDate(name);
   if (next) {
     f.due.value = next;
-    $('#homework-due-hint').textContent = `Automatisch: nächste ${name}-Stunde (${relativeDay(next)}).`;
   }
+  renderDueChips(f);
 });
 $('#dlg-homework form').due.addEventListener('input', (e) => { e.target.dataset.touched = '1'; $('#homework-due-hint').textContent = ''; });
-$('#dlg-homework form').due.addEventListener('change', (e) => renderHwChips(e.target.form));
+$('#dlg-homework form').due.addEventListener('change', (e) => { renderHwChips(e.target.form); renderDueChips(e.target.form); });
 
 setupDialog(dlgHomework, (action, f) => {
   if (action === 'delete' && editingHomework) {
@@ -3422,320 +3414,6 @@ function shuffle(a) {
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
-/* Karten hinzufügen: Foto, Liste oder einzeln, danach prüfen */
-const dlgImport = $('#dlg-import');
-let importDeck = null;
-function importStep(step) {
-  $('#imp-start').hidden = step !== 'start';
-  $('#imp-paste').hidden = step !== 'paste';
-  $('#imp-progress').hidden = step !== 'progress';
-  $('#imp-review').hidden = step !== 'review';
-  $('#imp-back').hidden = step === 'start' || step === 'progress';
-  $('#imp-next').hidden = step !== 'paste';
-  $('#imp-save').hidden = step !== 'review';
-  $('#imp-title').textContent = { start: 'Karten hinzufügen', paste: 'Liste einfügen', progress: 'Foto wird gelesen', review: 'Prüfen und korrigieren' }[step];
-}
-function langForDeck(deck) {
-  const s = `${deck.front} ${deck.subject}`.toLowerCase();
-  if (s.includes('franz')) return 'fra';
-  if (s.includes('latein')) return 'lat';
-  if (s.includes('span')) return 'spa';
-  if (s.includes('engl')) return 'eng';
-  return localStorage.getItem('schulplaner.ocrLang') || 'eng';
-}
-function openImport(deck) {
-  importDeck = deck;
-  $('#imp-lang').value = langForDeck(deck);
-  $('#imp-text').value = '';
-  $('#imp-front-h').textContent = deck.front || 'Vorderseite';
-  $('#imp-back-h').textContent = deck.back || 'Rückseite';
-  importStep('start');
-  dlgImport.showModal();
-}
-function reviewRow(q = '', a = '') {
-  const row = el('div', { class: 'imp-row' },
-    el('input', { value: q, class: 'q', autocomplete: 'off', autocapitalize: 'off' }),
-    el('input', { value: a, class: 'a', autocomplete: 'off', autocapitalize: 'off' }),
-    el('button', { type: 'button', class: 'row-del', 'aria-label': 'Zeile löschen', onclick: () => { row.remove(); updateImportCount(); } }, '×'));
-  row.addEventListener('input', updateImportCount);
-  return row;
-}
-function updateImportCount() {
-  const n = importPairs().length;
-  $('#imp-save').textContent = n ? `${n} ${n === 1 ? 'Karte' : 'Karten'} speichern` : 'Speichern';
-  $$('#imp-rows .imp-row').forEach((r) => {
-    const q = $('.q', r).value.trim(), a = $('.a', r).value.trim();
-    r.classList.toggle('incomplete', !!(q || a) && !(q && a));
-  });
-}
-function showReview(pairs, hint) {
-  $('#imp-rows').replaceChildren(...(pairs.length ? pairs : [['', ''], ['', ''], ['', '']]).map(([q, a]) => reviewRow(q, a)));
-  $('#imp-hint').textContent = hint;
-  importStep('review');
-  updateImportCount();
-}
-function importPairs() {
-  return $$('#imp-rows .imp-row').map((r) => [$('.q', r).value.trim(), $('.a', r).value.trim()]).filter(([q, a]) => q && a);
-}
-$('#imp-photo-btn').addEventListener('click', () => { $('#imp-file').value = ''; $('#imp-file').click(); });
-$('#imp-paste-btn').addEventListener('click', () => { importStep('paste'); setTimeout(() => $('#imp-text').focus(), 50); });
-$('#imp-one-btn').addEventListener('click', () => { showReview([], 'Tippe die Vorderseite links und die Rückseite rechts ein. Enter springt weiter.'); setTimeout(() => $('#imp-rows .q').focus(), 50); });
-$('#imp-lang').addEventListener('change', (e) => localStorage.setItem('schulplaner.ocrLang', e.target.value));
-$('#imp-add-row').addEventListener('click', () => { const r = reviewRow(); $('#imp-rows').append(r); $('.q', r).focus(); });
-$('#imp-swap').addEventListener('click', () => {
-  $$('#imp-rows .imp-row').forEach((r) => { const q = $('.q', r), a = $('.a', r); [q.value, a.value] = [a.value, q.value]; });
-});
-// Enter in der Prüfliste: ins nächste Feld springen statt speichern
-$('#imp-rows').addEventListener('keydown', (e) => {
-  if (e.key !== 'Enter' || e.isComposing) return;
-  e.preventDefault(); e.stopPropagation();
-  const inputs = $$('#imp-rows input');
-  const i = inputs.indexOf(e.target);
-  if (i === inputs.length - 1) $('#imp-add-row').click();
-  else inputs[i + 1].focus();
-});
-$('#imp-file').addEventListener('change', async (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
-  importStep('progress');
-  const url = URL.createObjectURL(file);
-  $('#imp-preview').src = url;
-  try {
-    const pairs = await ocrVocab(file, $('#imp-lang').value, (text, p) => {
-      $('#imp-status').textContent = text;
-      $('#imp-bar').style.width = `${Math.round(p * 100)}%`;
-    });
-    if (!dlgImport.open) return;
-    showReview(pairs, pairs.length
-      ? `${pairs.length} Zeilen erkannt. Schau kurz drüber: Tippfehler korrigieren, falsche Zeilen mit × löschen. Rot = eine Seite fehlt noch.`
-      : 'Ich konnte leider keinen Text erkennen. Versuch ein schärferes Foto mit gutem Licht, oder tippe die Karten ein.');
-  } catch (err) {
-    console.error(err);
-    showReview([], 'Die Texterkennung hat nicht geklappt. Prüf deine Internetverbindung und versuch es nochmal, oder tippe die Karten ein.');
-  } finally {
-    URL.revokeObjectURL(url);
-  }
-});
-setupDialog(dlgImport, (action) => {
-  if (action === 'back') { importStep('start'); return false; }
-  if (action === 'next') {
-    const pairs = parseVocabText($('#imp-text').value);
-    showReview(pairs, pairs.length ? `${pairs.length} Karten erkannt. Prüf kurz, ob alles stimmt.` : 'Keine Zeilen gefunden. Tippe die Karten hier ein.');
-    return false;
-  }
-  if (action !== 'import') return;
-  const pairs = importPairs();
-  const deck = importDeck;
-  if (!pairs.length) { toast('Keine vollständigen Karten'); return false; }
-  pairs.forEach(([q, a]) => deck.cards.push({ id: uid(), q, a, box: 0, due: todayIso() }));
-  save(); render();
-  toast(`${pairs.length} ${pairs.length === 1 ? 'Karte' : 'Karten'} gespeichert`);
-});
-
-/* Texterkennung (läuft komplett auf dem Gerät, das Foto wird nicht hochgeladen) */
-const OCR_VERSION = '7.0.0';
-let ocrWorker = null, ocrWorkerLangs = '', ocrLog = null;
-function loadScript(src) {
-  return new Promise((resolve, reject) => {
-    const s = document.createElement('script');
-    s.src = src; s.onload = resolve; s.onerror = () => reject(new Error('Script nicht geladen: ' + src));
-    document.head.append(s);
-  });
-}
-async function getOcrWorker(lang) {
-  if (!window.Tesseract) await loadScript(`vendor/tesseract/tesseract.min.js?v=${OCR_VERSION}`);
-  const langs = lang === 'deu' ? ['deu'] : [lang, 'deu'];
-  if (ocrWorker && ocrWorkerLangs === langs.join('+')) return ocrWorker;
-  if (ocrWorker) { await ocrWorker.terminate(); ocrWorker = null; }
-  const base = new URL('vendor/tesseract/', location.href).href;
-  ocrWorker = await window.Tesseract.createWorker(langs, 1, {
-    workerPath: base + 'worker.min.js',
-    corePath: base + 'core/',
-    langPath: base + 'lang',
-    logger: (m) => ocrLog && ocrLog(m),
-  });
-  await ocrWorker.setParameters({ tessedit_pageseg_mode: '6', preserve_interword_spaces: '1' });
-  ocrWorkerLangs = langs.join('+');
-  return ocrWorker;
-}
-// Foto verkleinern/vergrößern, damit die Schrift gut lesbar ist
-async function prepareImage(file, crop, flatten = false) {
-  const img = new Image();
-  const url = URL.createObjectURL(file);
-  try {
-    img.src = url;
-    await img.decode();
-  } finally { URL.revokeObjectURL(url); }
-  const sw = img.naturalWidth * (crop ? crop.w : 1), sh = img.naturalHeight * (crop ? crop.h : 1);
-  const long = Math.max(sw, sh);
-  const scale = long > 2400 ? 2400 / long : long < 1400 ? 1400 / long : 1;
-  const c = document.createElement('canvas');
-  c.width = Math.round(sw * scale);
-  c.height = Math.round(sh * scale);
-  const ctx = c.getContext('2d', { willReadFrequently: true });
-  ctx.filter = flatten ? 'grayscale(1)' : 'grayscale(1) contrast(1.25)';
-  if (crop) ctx.drawImage(img, crop.x * img.naturalWidth, crop.y * img.naturalHeight, crop.w * img.naturalWidth, crop.h * img.naturalHeight, 0, 0, c.width, c.height);
-  else ctx.drawImage(img, 0, 0, c.width, c.height);
-  ctx.filter = 'none';
-  // Schatten und ungleichmäßiges Licht ausgleichen: jedes Pixel durch den weichgezeichneten Hintergrund teilen
-  if (flatten) try {
-    const bg = document.createElement('canvas');
-    const k = 0.25; bg.width = Math.max(1, Math.round(c.width * k)); bg.height = Math.max(1, Math.round(c.height * k));
-    const bctx = bg.getContext('2d', { willReadFrequently: true });
-    bctx.filter = `blur(${Math.round(Math.max(bg.width, bg.height) / 40)}px)`;
-    bctx.drawImage(c, 0, 0, bg.width, bg.height);
-    const B = bctx.getImageData(0, 0, bg.width, bg.height).data;
-    const im = ctx.getImageData(0, 0, c.width, c.height), D = im.data;
-    for (let y = 0; y < c.height; y++) {
-      const by = Math.min(bg.height - 1, Math.floor(y * k));
-      for (let x = 0; x < c.width; x++) {
-        const i = (y * c.width + x) * 4, bi = (by * bg.width + Math.min(bg.width - 1, Math.floor(x * k))) * 4;
-        const v = Math.min(255, (D[i] / Math.max(40, B[bi])) * 255);
-        const o = v > 232 ? 255 : v * 0.7; // Papier weiß, Schrift etwas kräftiger
-        D[i] = D[i + 1] = D[i + 2] = o;
-      }
-    }
-    ctx.putImageData(im, 0, 0);
-  } catch (e) { /* alter Browser: Foto bleibt wie es ist */ }
-  return c;
-}
-function rotateCanvas(c, rot) {
-  const r = document.createElement('canvas'), q = ((rot % 360) + 360) % 360;
-  r.width = q % 180 ? c.height : c.width; r.height = q % 180 ? c.width : c.height;
-  const x = r.getContext('2d');
-  x.translate(r.width / 2, r.height / 2); x.rotate(q * Math.PI / 180); x.drawImage(c, -c.width / 2, -c.height / 2);
-  return r;
-}
-async function ocrVocab(file, lang, onStatus, opts = {}) {
-  const STATUS = {
-    'loading tesseract core': 'Texterkennung wird geladen …',
-    'initializing tesseract': 'Texterkennung startet …',
-    'loading language traineddata': 'Sprache wird geladen …',
-    'initializing api': 'Fast bereit …',
-    'recognizing text': 'Lese die Vokabeln …',
-  };
-  ocrLog = (m) => onStatus(STATUS[m.status] || 'Einen Moment …', m.status === 'recognizing text' ? 0.3 + 0.7 * (m.progress || 0) : 0.3 * (m.progress || 0));
-  onStatus('Foto wird vorbereitet …', 0.02);
-  const worker = await getOcrWorker(lang);
-  const read = async (flatten) => {
-    let canvas = await prepareImage(file, opts.crop, flatten);
-    if (opts.rot) canvas = rotateCanvas(canvas, opts.rot);
-    const { data } = await worker.recognize(canvas, {}, { text: true, blocks: true });
-    return pairsFromOcr(data);
-  };
-  // Wie gut ist das Ergebnis? Vollständige Paare zählen, halbe Zeilen und Kurzschnipsel abziehen
-  const score = (ps) => ps.reduce((n, [q, a]) => n + (q && a ? (q.length > 1 && a.length > 1 ? 1 : 0.3) : -0.5), 0);
-  let best = await read(false);
-  if (best.length < 3 || score(best) < best.length * 0.85) {
-    onStatus('Ich schau noch genauer hin …', 0.6);
-    ocrLog = (m) => m.status === 'recognizing text' && onStatus('Ich schau noch genauer hin …', 0.6 + 0.4 * (m.progress || 0));
-    const second = await read(true);
-    if (score(second) > score(best)) best = second;
-  }
-  ocrLog = null;
-  return best;
-}
-
-// Trennzeichen zwischen Vokabel und Übersetzung
-const VOCAB_SEP = /\s*(?:\t|=|;|\|| [-–—]+ |:\s|\s[–—]|[–—]\s| {3,})\s*/;
-function cleanSide(t) {
-  return t.replace(/\[[^\]]*\]|(^|\s)\/[^/\s][^/]*\/(?=\s|$)/g, ' ').replace(/^[\s|_~•·*»«>\-–—.,]+|[\s|_~•·*»«<\-–—,]+$/g, '').replace(/^\d{1,3}[.)]\s*/, '').replace(/\s{2,}/g, ' ').trim();
-}
-function splitVocabLine(line) {
-  const m = line.match(VOCAB_SEP);
-  if (!m || m.index === 0) return null;
-  return [line.slice(0, m.index), line.slice(m.index + m[0].length)];
-}
-function parseVocabText(text) {
-  return text.split(/\r?\n/).map((line) => {
-    const parts = splitVocabLine(line.trim());
-    return parts ? [cleanSide(parts[0]), cleanSide(parts[1])] : [cleanSide(line), ''];
-  }).filter(([q, a]) => q.length > 0 || a.length > 0);
-}
-// Lautschrift wie [ˈhaʊs] oder /haʊs/ entfernen (auch wenn sie über mehrere Wörter geht)
-function stripPhonetics(words) {
-  const out = [];
-  let inside = null;
-  for (const w of words) {
-    if (inside) { if (w.t.includes(inside)) inside = null; continue; }
-    const m = w.t.match(/^[\[/(]/);
-    if (m && /[\[/]/.test(m[0])) {
-      const close = m[0] === '[' ? ']' : '/';
-      if (!w.t.slice(1).includes(close)) inside = close;
-      continue;
-    }
-    out.push(w);
-  }
-  return out;
-}
-// Aus den erkannten Wörtern (mit Position) Paare machen: links = Vokabel, rechts = Übersetzung
-function pairsFromOcr(data) {
-  const lines = [];
-  for (const b of data.blocks || []) for (const p of b.paragraphs || []) for (const l of p.lines || []) {
-    let words = (l.words || []).filter((w) => w.text.trim() && w.confidence > 15)
-      .map((w) => ({ t: w.text.trim(), x0: w.bbox.x0, x1: w.bbox.x1, c: w.confidence }));
-    const lh = Math.max(8, l.bbox.y1 - l.bbox.y0);
-    // Störungen weg: kurze, unsichere Schnipsel (Linien, Ränder, Spiralbindung) und Lautschrift [ ... ] / ... /
-    words = words.filter((w, i) => !(w.t.replace(/[^\p{L}\d]/gu, '').length <= 2 && w.c < 72 && !/^(a|I|to|of|in|on|at|be|do|go|le|la|un|et|il|y|à|de|du|el|en|es|lo|me|se|tu|ad|et|in|ut)$/i.test(w.t)));
-    words = stripPhonetics(words);
-    // einzelne kurze Schnipsel weit rechts (z. B. Heftrand) weglassen
-    while (words.length > 1) {
-      const w = words[words.length - 1], g = w.x0 - words[words.length - 2].x1;
-      if (w.t.length <= 3 && g > lh * 2.2) words.pop(); else break;
-    }
-    if (!words.length) continue;
-    // Zeilen, bei denen sich die Erkennung sehr unsicher ist (z. B. Ränder), weglassen
-    if (mean(words.map((w) => w.c)) < 50) continue;
-    lines.push({ words, h: lh, text: words.map((w) => w.t).join(' ') });
-  }
-  // 1. Lücken messen: die größte Lücke in einer Zeile trennt meist die Spalten
-  const splits = [];
-  lines.forEach((ln) => {
-    let best = -1, gap = 0;
-    for (let i = 1; i < ln.words.length; i++) {
-      const g = ln.words[i].x0 - ln.words[i - 1].x1;
-      if (g > gap) { gap = g; best = i; }
-    }
-    ln.gapAt = gap > ln.h * 1.1 ? best : -1;
-    if (ln.gapAt > 0) splits.push((ln.words[best - 1].x1 + ln.words[best].x0) / 2);
-  });
-  splits.sort((a, b) => a - b);
-  const colX = splits.length >= 2 ? splits[Math.floor(splits.length / 2)] : null;
-  const out = [];
-  lines.forEach((ln) => {
-    const words = ln.words.map((w) => w.t);
-    let q, a;
-    const textSplit = splitVocabLine(words.join(' ').replace(/ ([=;|]) /g, '$1'));
-    const sepWord = ln.words.findIndex((w, i) => i > 0 && i < ln.words.length - 1 && /^[-–—=:;|]+$/.test(w.t));
-    const cuts = [];
-    for (let i = 1; i < ln.words.length; i++) if (ln.words[i].x0 - ln.words[i - 1].x1 > ln.h * 1.1) cuts.push(i);
-    if (sepWord > 0) { q = words.slice(0, sepWord).join(' '); a = words.slice(sepWord + 1).join(' '); }
-    else if (cuts.length >= 2) { q = words.slice(0, cuts[0]).join(' '); a = words.slice(cuts[0], cuts[1]).join(' '); } // 3 Spalten: die dritte ist meist ein Beispielsatz
-    else if (ln.gapAt > 0) { q = words.slice(0, ln.gapAt).join(' '); a = words.slice(ln.gapAt).join(' '); }
-    else if (textSplit) { [q, a] = textSplit; }
-    else if (colX != null) {
-      const i = ln.words.findIndex((w) => w.x0 >= colX - ln.h * 0.5);
-      if (i > 0) { q = words.slice(0, i).join(' '); a = words.slice(i).join(' '); }
-      else if (i === 0) { q = ''; a = words.join(' '); }
-      else { q = words.join(' '); a = ''; }
-    } else { q = words.join(' '); a = ''; }
-    q = cleanSide(q); a = cleanSide(a);
-    // reine Störzeichen weglassen
-    if (!/[\p{L}\d]{2,}/u.test(q + ' ' + a)) return;
-    out.push([q, a]);
-  });
-  // Zeilen, bei denen nur rechts etwas steht, gehören oft zur Zeile darüber
-  const merged = [];
-  out.forEach(([q, a]) => {
-    const prev = merged[merged.length - 1];
-    if (!q && prev && prev[1]) prev[1] += ' ' + a;
-    else if (!q && prev && !prev[1]) prev[1] = a;
-    else merged.push([q, a]);
-  });
-  return merged;
-}
-
-
 /* ---------- Notenrechner: Welche Note brauche ich? ---------- */
 function neededGrade(subject, target, kind) {
   const scale = gradeScale();
@@ -4053,15 +3731,10 @@ function weekCard() {
 /* ---------- Fokus-Karte bei den Hausaufgaben ---------- */
 function renderHwFocus() {
   const r = state.rewards;
-  const open = state.homework.filter((h) => !h.done && h.due >= todayIso()).length;
   $('#hw-focus').replaceChildren(
-    el('div', { class: 'fc-text' },
-      el('b', {}, '⏱ Fokus-Zeit'),
-      el('span', {}, open ? `${open} ${open === 1 ? 'Aufgabe wartet' : 'Aufgaben warten'}. Handy weg, Timer an.` : 'Ungestört lernen und Münzen sammeln.'),
-      r.focusMinutes > 0 && el('span', { class: 'fc-total' }, `Schon ${fmtDuration(r.focusMinutes)} fokussiert`)),
-    el('div', { class: 'fc-btns' }, FOCUS_OPTIONS.map((o) => el('button', { class: 'fc-btn', onclick: () => startFocus(o.min) },
-      el('b', {}, o.min), el('span', {}, 'Min.'), el('i', {}, `+${o.coins} 🪙`)))),
-  );
+    uiTile('timer', 'var(--indigo)'),
+    el('div', { class: 'ui-row-t' }, el('b', {}, 'Fokus-Timer'), el('small', {}, r.focusMinutes > 0 ? `Schon ${fmtDuration(r.focusMinutes)} geschafft` : 'Handy weg, Timer an')),
+    el('div', { class: 'hw-focus-btns' }, FOCUS_OPTIONS.map((o) => el('button', { type: 'button', class: 'btn small-btn', 'aria-label': `${o.min} Minuten Fokus starten, ${o.coins} Münzen`, onclick: () => startFocus(o.min) }, `${o.min} Min.`))));
 }
 
 /* ---------- Einführung (Tutorial) ---------- */

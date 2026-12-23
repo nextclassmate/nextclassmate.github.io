@@ -103,6 +103,7 @@ let geo2Tab = localStorage.getItem('schulplaner.geotab') || 'karte', geo2Force =
       if (geo2Tab === k) return; geo2Tab = k; localStorage.setItem('schulplaner.geotab', k); clearInterval(gsp.timer); gsp.on = false; geo2ResetZoom(); geo2Force = true; renderGeografie();
     } }, el('span', { class: 'en-ti' }, ic && typeof uiIcon === 'function' ? uiIcon(ic) : n.split(' ')[0]), el('span', { class: 'en-tl' }, ic ? n : n.split(' ').slice(1).join(' ')))));
     if (intro) intro.after(tabs); else box.prepend(tabs);
+    const act = tabs.querySelector('.active'); if (act) tabs.scrollLeft = act.offsetLeft - tabs.clientWidth / 2 + act.offsetWidth / 2;
     if (geo2Tab !== 'quiz') {
       [...box.children].forEach((c) => { if (c !== intro && c !== tabs) c.hidden = true; });
       geo2ResetZoom();

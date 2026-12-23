@@ -39,34 +39,38 @@ function g3Colors(map) { // Nachbarflächen bekommen verschiedene ruhige Farben
 }
 function g3Map({ id, layer = 'items', onTap, onPin, preview = false, names = false }) {
   const M = GEO_MAPS[id], NS = 'http://www.w3.org/2000/svg', col = g3Colors(M), pts = Array.isArray(M[layer]) && layer !== 'items' && layer !== 'rivers' ? M[layer] : null;
-  const box = el('div', { class: `g3-map ${preview ? 'prev' : ''} ${layer !== 'items' ? 'quiet' : ''}` });
+  const box = el('div', { style: preview ? null : `--ar:${M.W / M.H}`, class: `g3-map ${id === 'us' ? 'zr' : id === 'welt' ? 'wide' : ''} ${preview ? 'prev' : ''} ${layer !== 'items' ? 'quiet' : ''}` });
   const land = M.items.map((i) => (i[1] ? `<path d="${i[1]}" class="g3-c k${col[i[0]]}" data-id="${i[0]}"/>` : '')).join('');
   const riv = layer === 'rivers' ? M.rivers.map((r) => `<g class="g3-r" data-id="${r[0]}"><path d="${r[2]}" class="hit"/><path d="${r[2]}" class="ln"/></g>`).join('') : '';
-  box.innerHTML = `<svg viewBox="0 0 ${M.W} ${M.H}" preserveAspectRatio="${preview ? "xMidYMid slice" : "xMidYMid meet"}" role="img" aria-label="Karte"><rect x="-200" y="-200" width="${M.W + 400}" height="${M.H + 400}" class="g3-sea"/><path d="${M.bg}" class="g3-bg"/>${land}${riv}<g class="g3-dots"></g><g class="g3-top"></g></svg>`;
+  box.innerHTML = `<svg viewBox="0 0 ${M.W} ${M.H}" preserveAspectRatio="${preview ? "xMidYMid slice" : "xMidYMid meet"}" role="img" aria-label="Karte"><rect x="-2000" y="-2000" width="${M.W + 4000}" height="${M.H + 4000}" class="g3-sea"/><path d="${M.bg}" class="g3-bg"/>${land}${riv}<g class="g3-dots"></g><g class="g3-top"></g></svg>`;
   const svg = box.firstChild, dots = svg.querySelector('.g3-dots'), top = svg.querySelector('.g3-top');
   if (preview) { // Vorschau: Orte als feste Punkte
     dots.innerHTML = (pts || []).map((p) => `<circle cx="${p[1]}" cy="${p[2]}" r="${M.W / 70}" class="g3-pt" stroke-width="${M.W / 220}"/>`).join('');
     return { box };
   }
   const V = { z: 1, x: M.W / 2, y: M.H / 2 }, MAXZ = 12, state = {}, labels = new Map(); let pins = [], raf = 0;
-  const px = () => (box.clientWidth || 360), unit = () => M.W / V.z / px(); // Karteneinheiten je Bildpunkt
+  const wide = id === 'welt', dotPx = onPin ? 0 : wide ? 5 : 10, dotR = wide ? 4 : 6;
+  // Grundausschnitt bei Zoom 1: die Karte füllt das Feld. Breite Karten kann man am Handy seitlich schieben oder ganz herauszoomen
+  let base = [M.W, M.H]; const px = () => box.clientWidth || 360;
+  const size = () => { const r = px() / (box.clientHeight || px() * M.H / M.W); base = M.W / M.H > r ? [M.H * r, M.H] : [M.W, M.W / r]; };
+  const minZ = () => Math.min(1, base[0] / M.W, base[1] / M.H), vw = () => base[0] / V.z, vh = () => base[1] / V.z, unit = () => vw() / px(); // Karteneinheiten je Bildpunkt
   const small = layer === 'items' ? M.items.filter((i) => Math.sqrt(i[4]) < M.W / 45) : [];
   const mk = (n, a) => { const e = document.createElementNS(NS, n); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
   const paint = () => {
     raf = 0;
-    const w = M.W / V.z, h = M.H / V.z; V.x = Math.max(w / 2, Math.min(M.W - w / 2, V.x)); V.y = Math.max(h / 2, Math.min(M.H - h / 2, V.y));
+    size(); const w = vw(), h = vh(); V.x = w >= M.W ? M.W / 2 : Math.max(w / 2, Math.min(M.W - w / 2, V.x)); V.y = h >= M.H ? M.H / 2 : Math.max(h / 2, Math.min(M.H - h / 2, V.y));
     svg.setAttribute('viewBox', `${V.x - w / 2} ${V.y - h / 2} ${w} ${h}`);
     box.style.touchAction = V.z > 1.02 ? 'none' : 'pan-y';
     const u = unit();
-    dots.replaceChildren(...small.filter((i) => Math.sqrt(i[4]) / u < 13).map((i) => mk('circle', { cx: i[2], cy: i[3], r: 6.5 * u, class: `g3-dot k${col[i[0]]} ${state[i[0]] || ''}`, 'data-id': i[0], 'stroke-width': 1.5 * u })),
+    dots.replaceChildren(...small.filter((i) => Math.sqrt(i[4]) / u < dotPx).map((i) => mk('circle', { cx: i[2], cy: i[3], r: dotR * u, class: `g3-dot k${col[i[0]]} ${state[i[0]] || ''}`, 'data-id': i[0], 'stroke-width': 1.5 * u })),
       ...(pts || []).map((p) => mk('circle', { cx: p[1], cy: p[2], r: 7 * u, class: `g3-pt ${state[p[0]] || ''}`, 'data-id': p[0], 'stroke-width': 2 * u })));
     top.replaceChildren(...pins.flatMap((p) => (p.line ? [mk('line', { x1: p.x, y1: p.y, x2: p.x2, y2: p.y2, class: 'g3-line', 'stroke-width': 2 * u, 'stroke-dasharray': `${6 * u} ${5 * u}` })] : [mk('path', { d: `M${p.x} ${p.y}l${-7 * u}${-13 * u}a${8.6 * u} ${8.6 * u} 0 1 1 ${14 * u} 0z`.replace(/([\d.])(-)/g, '$1 $2'), class: `g3-pin ${p.cls || ''}` })])),
       ...[...labels].map(([k, t]) => { const p = pos(k); if (!p) return null; const e = mk('text', { x: p[0], y: p[1] - (pts || layer === 'rivers' ? 12 * u : 0), class: 'g3-label', 'font-size': 13 * u, 'stroke-width': 3.5 * u }); e.textContent = t; return e; }).filter(Boolean));
   };
   const pos = (k) => { const i = M.items.find((x) => x[0] === k); if (i && layer === 'items') return [i[2], i[3]]; const p = pts?.find((x) => x[0] === k); if (p) return [p[1], p[2]]; const r = layer === 'rivers' && M.rivers.find((x) => x[0] === k); return r ? [r[3], r[4]] : i ? [i[2], i[3]] : null; };
   const draw = () => { if (!raf) raf = requestAnimationFrame(paint); };
-  const at = (cx, cy) => { const r = box.getBoundingClientRect(), w = M.W / V.z, h = M.H / V.z; return [V.x - w / 2 + (cx - r.left) / r.width * w, V.y - h / 2 + (cy - r.top) / r.height * h]; };
-  const zoomTo = (z, cx, cy) => { const r = box.getBoundingClientRect(); cx ??= r.left + r.width / 2; cy ??= r.top + r.height / 2; const [mx, my] = at(cx, cy); V.z = Math.max(1, Math.min(MAXZ, z)); const w = M.W / V.z, h = M.H / V.z; V.x = mx - (cx - r.left) / r.width * w + w / 2; V.y = my - (cy - r.top) / r.height * h + h / 2; draw(); };
+  const at = (cx, cy) => { const r = box.getBoundingClientRect(), w = vw(), h = vh(); return [V.x - w / 2 + (cx - r.left) / r.width * w, V.y - h / 2 + (cy - r.top) / r.height * h]; };
+  const zoomTo = (z, cx, cy) => { const r = box.getBoundingClientRect(); cx ??= r.left + r.width / 2; cy ??= r.top + r.height / 2; const [mx, my] = at(cx, cy); V.z = Math.max(minZ(), Math.min(MAXZ, z)); const w = vw(), h = vh(); V.x = mx - (cx - r.left) / r.width * w + w / 2; V.y = my - (cy - r.top) / r.height * h + h / 2; draw(); };
   const P = new Map(); let pinch = null, drag = null, moved = false, vel = null;
   box.addEventListener('pointerdown', (e) => {
     if (e.target.closest('.g3-zoom')) return;
@@ -79,13 +83,13 @@ function g3Map({ id, layer = 'items', onTap, onPin, preview = false, names = fal
     if (pinch && P.size >= 2) { const [a, b] = [...P.values()]; zoomTo(pinch.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); return; }
     if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (!moved && Math.hypot(dx, dy) > 7) { moved = true; try { box.setPointerCapture(e.pointerId); } catch (x) { /* egal */ } }
-    if (moved && V.z > 1) { const u = unit(); V.x = drag.vx - dx * u; V.y = drag.vy - dy * u; draw(); }
+    if (moved) { const u = unit(); V.x = drag.vx - dx * u; V.y = drag.vy - dy * u; draw(); }
   });
   const hit = (cx, cy) => {
     const [x, y] = at(cx, cy), u = unit(), near = (list, ix, iy, max) => { let b = null, d = max * u; for (const i of list) { const q = Math.hypot(i[ix] - x, i[iy] - y); if (q < d) { d = q; b = i[0]; } } return b; };
     if (pts) return near(pts, 1, 2, 34);
     if (layer === 'rivers') { for (const [ox, oy] of [[0, 0], [7, 0], [-7, 0], [0, 7], [0, -7], [12, 12], [-12, -12], [12, -12], [-12, 12]]) { const g = document.elementFromPoint(cx + ox, cy + oy)?.closest?.('.g3-r'); if (g && box.contains(g)) return g.dataset.id; } return null; }
-    return near(small.filter((i) => Math.sqrt(i[4]) / u < 13), 2, 3, 13) || document.elementFromPoint(cx, cy)?.dataset?.id || near(small, 2, 3, 26);
+    return near(small.filter((i) => Math.sqrt(i[4]) / u < dotPx), 2, 3, wide ? 9 : 13) || document.elementFromPoint(cx, cy)?.dataset?.id || near(small, 2, 3, 26);
   };
   const up = (e) => {
     const was = P.delete(e.pointerId); if (P.size < 2) pinch = null;
@@ -105,9 +109,9 @@ function g3Map({ id, layer = 'items', onTap, onPin, preview = false, names = fal
     clear() { Object.keys(state).forEach((k) => api.set(k)); labels.clear(); pins = []; draw(); },
     pins(p) { pins = p; draw(); },
     focus(keys, pad = 2.2, maxZ = 7) { // Ausschnitt so wählen, dass alle keys gut zu sehen sind
-      const ps = keys.map((k) => { const i = M.items.find((x) => x[0] === k), p = pos(k); return p && [p[0], p[1], i && layer === 'items' ? Math.sqrt(i[4]) / 2 : 20]; }).filter(Boolean); if (!ps.length) return;
+      const ps = keys.map((k) => { const i = M.items.find((x) => x[0] === k), p = pos(k); return p && [p[0], p[1], i && layer === 'items' ? Math.sqrt(i[4]) / 2 : 20]; }).filter(Boolean); if (!ps.length) return; size();
       const x0 = Math.min(...ps.map((p) => p[0] - p[2])), x1 = Math.max(...ps.map((p) => p[0] + p[2])), y0 = Math.min(...ps.map((p) => p[1] - p[2])), y1 = Math.max(...ps.map((p) => p[1] + p[2]));
-      const z = Math.max(1, Math.min(maxZ, 1 / Math.max((x1 - x0) * pad / M.W, (y1 - y0) * pad / M.H, 0.01))), from = { ...V }, to = { z, x: (x0 + x1) / 2, y: (y0 + y1) / 2 }, t0 = performance.now(), D = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 450;
+      const z = Math.max(minZ(), Math.min(maxZ, 1 / Math.max((x1 - x0) * pad / base[0], (y1 - y0) * pad / base[1], 0.01))), from = { ...V }, to = { z, x: (x0 + x1) / 2, y: (y0 + y1) / 2 }, t0 = performance.now(), D = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 450;
       const step = (t) => { const p = Math.min(1, (t - t0) / D), q = 1 - (1 - p) ** 3; V.z = from.z + (to.z - from.z) * q; V.x = from.x + (to.x - from.x) * q; V.y = from.y + (to.y - from.y) * q; draw(); if (p < 1 && box.isConnected) requestAnimationFrame(step); };
       requestAnimationFrame(step);
     },
@@ -115,6 +119,7 @@ function g3Map({ id, layer = 'items', onTap, onPin, preview = false, names = fal
   };
   new ResizeObserver(draw).observe(box);
   if (names) M.items.forEach((i) => labels.set(i[0], i[0]));
+  size(); if (wide) { V.x = 1080; V.y = M.H / 2; }
   paint();
   return api;
 }
@@ -279,7 +284,7 @@ function g3Inv(x, y) { const M = GEO_MAPS.welt, Y = (M.ty - y) / M.k; let lo = -
 const g3Km = (a, b, c, d) => { const r = Math.PI / 180, h = Math.sin((d - b) * r / 2) ** 2 + Math.cos(b * r) * Math.cos(d * r) * Math.sin((c - a) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
 function g3PinCard() {
   const card = f8Card('g3-card'), N = 5; let st;
-  const caps = () => Object.values(GEO_LANDS).filter((l) => l[2] && l[6] != null && l[3] > 4e6 && l[0] !== 'Israel').map((l) => [l[2], l[6], l[7], `Hauptstadt von ${l[0]}`]);
+  const caps = () => Object.values(GEO_LANDS).filter((l) => l[2] && l[6] != null && l[3] > 4e6 && l[0] !== 'Israel').map((l) => [l[2], l[6], l[7], `Hauptstadt, Land: ${l[0]}`]);
   const start = () => { st = { n: 0, pts: 0, list: [...f8Mix(G3_PLACES).slice(0, 3), ...f8Mix(caps()).slice(0, 2)].sort(() => Math.random() - 0.5) }; ask(); };
   const ask = () => {
     const [name, lon, lat, info] = st.list[st.n]; let pin = null, done = false;
@@ -288,7 +293,7 @@ function g3PinCard() {
     const check = () => {
       done = true; const [lo, la] = g3Inv(...pin), km = Math.round(g3Km(lo, la, lon, lat)), p = Math.round(1000 * Math.exp(-Math.max(0, km - 60) / 1400)), [x, y] = g3Proj(lon, lat); st.pts += p;
       map.pins([{ line: true, x: pin[0], y: pin[1], x2: x, y2: y }, { x: pin[0], y: pin[1] }, { x, y, cls: 'ok' }]);
-      fb.textContent = `${f8Num(km)} km daneben, +${p} Punkte. ${name}: ${info}.`; fb.className = `geo-fb ${p >= 600 ? 'ok' : p < 250 ? 'bad' : ''}`; f8Snd(p >= 850 ? 'perfect' : p >= 400 ? 'point' : 'nope'); if (p >= 850) confetti?.(30);
+      fb.textContent = `${f8Num(km)} km daneben${p ? `, +${p} Punkte` : ', leider keine Punkte'}. ${name}: ${info}.`; fb.className = `geo-fb ${p >= 600 ? 'ok' : p < 250 ? 'bad' : ''}`; f8Snd(p >= 850 ? 'perfect' : p >= 400 ? 'point' : 'nope'); if (p >= 850) confetti?.(30);
       btn.textContent = st.n + 1 >= N ? 'Ergebnis' : 'Weiter';
     };
     const next = () => { st.n++; if (st.n >= N) { f8Put(card, f8Head('Nadel setzen'), f8Done({ key: 'nadel', label: 'Nadel setzen', stars: st.pts >= 3800 ? 3 : st.pts >= 2600 ? 2 : st.pts >= 1300 ? 1 : 0, big: f8Num(st.pts), unit: 'von 5.000', score: st.pts, again: start })); } else ask(); };

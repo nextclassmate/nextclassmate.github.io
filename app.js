@@ -1026,8 +1026,13 @@ $$('#ab-week-switch button').forEach((b) => b.addEventListener('click', () => {
 $('#reset-all').addEventListener('click', () => {
   if (!confirm('Wirklich alle Daten auf diesem Gerät löschen? Das kann nicht rückgängig gemacht werden. Tipp: Erstelle vorher einen Sicherungscode.')) return;
   state = defaultState();
-  save(); applyTheme(); render();
+  save();
+  // Auch Lernstand, Spielstände, Werkzeuge usw. löschen. Es bleiben nur Anmeldung, Abgleich, Altersabfrage und die Statistik-Entscheidung.
+  const keep = [STORAGE_KEY, AUTH_KEY, SYNC_KEY, AGE_KEY, 'schulplaner.noStats'];
+  Object.keys(localStorage).filter((k) => k.startsWith('schulplaner.') && !keep.includes(k)).forEach((k) => localStorage.removeItem(k));
+  sessionStorage.clear();
   toast('Alle Daten gelöscht');
+  setTimeout(() => location.reload(), 700); // frisch starten, damit nichts aus dem Arbeitsspeicher zurückkommt
 });
 
 /* ---------- Dialoge ---------- */

@@ -117,7 +117,7 @@ function f8Decide(key, title, cfg) {
 }
 
 /* --- Fragenlisten: gemischt aus [Frage, richtig, [falsch], Info] und besonderen Fragen { type, text, … } --- */
-const F8_RICH = () => typeof QUIZARTEN !== 'undefined' || typeof qaRender === 'function' || !!window.NC_QUIZARTEN;
+const F8_RICH = () => typeof fqBody === 'function'; // quizarten.js zeigt die besonderen Fragen
 function f8Bank(list) {
   const plain = list.filter(Array.isArray), rich = list.filter((q) => !Array.isArray(q));
   return Object.assign(() => {

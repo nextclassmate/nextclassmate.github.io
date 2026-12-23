@@ -44,7 +44,10 @@ function g3Map({ id, layer = 'items', onTap, onPin, preview = false, names = fal
   const riv = layer === 'rivers' ? M.rivers.map((r) => `<g class="g3-r" data-id="${r[0]}"><path d="${r[2]}" class="hit"/><path d="${r[2]}" class="ln"/></g>`).join('') : '';
   box.innerHTML = `<svg viewBox="0 0 ${M.W} ${M.H}" preserveAspectRatio="${preview ? "xMidYMid slice" : "xMidYMid meet"}" role="img" aria-label="Karte"><rect x="-200" y="-200" width="${M.W + 400}" height="${M.H + 400}" class="g3-sea"/><path d="${M.bg}" class="g3-bg"/>${land}${riv}<g class="g3-dots"></g><g class="g3-top"></g></svg>`;
   const svg = box.firstChild, dots = svg.querySelector('.g3-dots'), top = svg.querySelector('.g3-top');
-  if (preview) return { box };
+  if (preview) { // Vorschau: Orte als feste Punkte
+    dots.innerHTML = (pts || []).map((p) => `<circle cx="${p[1]}" cy="${p[2]}" r="${M.W / 70}" class="g3-pt" stroke-width="${M.W / 220}"/>`).join('');
+    return { box };
+  }
   const V = { z: 1, x: M.W / 2, y: M.H / 2 }, MAXZ = 12, state = {}, labels = new Map(); let pins = [], raf = 0;
   const px = () => (box.clientWidth || 360), unit = () => M.W / V.z / px(); // Karteneinheiten je Bildpunkt
   const small = layer === 'items' ? M.items.filter((i) => Math.sqrt(i[4]) < M.W / 45) : [];
@@ -189,7 +192,7 @@ function g3GameCard() {
       if (st.n >= list.length) return finish();
       const c = cur();
       f8Put(ask, mode === 'flag' ? [g3Flag(c.flag), el('b', {}, 'Wo liegt dieses Land?')] : mode === 'cap' ? [el('small', {}, G.kind === 'land' ? 'Welches Land hat die Hauptstadt' : 'Wo ist die Hauptstadt'), el('b', {}, c.cap)] : mode === 'type' ? [el('b', {}, 'Wie heißt das?')] : [el('small', {}, 'Finde'), el('b', {}, c.name)], el('span', { class: 'f8-chip' }, `${st.n + 1}/${list.length}`));
-      if (mode === 'type') { map.set(c.id, 'ask'); map.focus([c.id], 5, 5); field(); }
+      if (mode === 'type') { map.set(c.id, 'ask'); if (G.kind === 'riv') map.reset(); else map.focus([c.id], 5, 5); field(); }
     };
     const color = () => (st.tries === 0 ? 't0' : st.tries === 1 ? 't1' : st.tries === 2 ? 't2' : 't3');
     const good = (c) => {
@@ -205,7 +208,7 @@ function g3GameCard() {
       const w = g3Items(G).find((x) => x.id === k); st.tries++; st.combo = 0; f8Snd('nope'); buzz?.([20, 40, 20]);
       fb.textContent = w ? `Das ist ${w.name}.${st.tries >= 3 ? ` Tippe jetzt auf das blinkende Ziel.` : ''}` : 'Nicht ganz.'; fb.className = 'geo-fb bad';
       if (w) { map.label(k, w.name); setTimeout(() => map.label(k), 1100); }
-      if (st.tries >= 3) { map.set(c.id, 'hint'); map.focus([c.id], 6, 4); }
+      if (st.tries >= 3) { map.set(c.id, 'hint'); if (G.kind === 'riv') map.reset(); else map.focus([c.id], 6, 4); }
     };
     const field = () => {
       const c = cur(), i = el('input', { type: 'text', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', placeholder: 'Name eintippen', 'aria-label': 'Name' });

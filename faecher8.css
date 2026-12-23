@@ -80,3 +80,6 @@
 .f8-letter { border-radius: 18px; padding: 18px; background: var(--fill-2); animation: f8In .3s ease both; } .f8-letter h3 { margin: 0 0 6px; font-size: 19px; } .f8-letter p { line-height: 1.5; margin: 0 0 14px; }
 .f8-two { display: grid; gap: 8px; } .f8-two .btn { background: var(--card); box-shadow: var(--sh-1); text-align: left; min-height: 52px; } .f8-story { font-size: 17px; line-height: 1.5; }
 .f8-art svg { display: block; width: 100%; height: auto; border-radius: 18px; }
+/* Der Titel steht schon oben in der Leiste */
+:is(#geo-main, #geschichte-main, #religion-main, #politik-main, #kunst-main) > .geo-intro { display: none; }
+@media (max-width: 560px) { .f8-card :is(.g3-map:not(.prev), .g3-map.big, .f8-pic) { margin-left: -12px; margin-right: -12px; } }

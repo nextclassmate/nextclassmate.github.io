@@ -185,3 +185,16 @@ dialog { border-radius: 26px; background: var(--card); box-shadow: 0 30px 80px r
 .card.fq-vocab { display: flex; flex-direction: row; align-items: center; gap: 13px; text-align: left; }
 .card.fq-vocab .grow { display: flex; flex-direction: column; min-width: 0; }
 .card.fq-vocab .chat-go { color: var(--muted); font-size: 22px; }
+
+/* Antworten und Auswahlen brechen um, statt über den Rand zu ragen */
+.geo-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.geo-opts.one-col { grid-template-columns: minmax(0, 1fr); }
+.geo-opt { min-width: 0; max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
+.wz-svg { max-width: 100%; }
+@media (max-width: 350px) {
+  .ct { min-width: 0; font-size: 11px; overflow-wrap: anywhere; hyphens: auto; }
+  #cap-variants, .d3-abc { flex-wrap: wrap; }
+  .d3-ab { width: 28px; height: 28px; font-size: 14px; }
+  #view-calc .segmented { flex-wrap: wrap; height: auto; } #view-calc .segmented button { min-width: 0; }
+  #view-religion p { overflow-wrap: anywhere; hyphens: auto; }
+}

@@ -197,3 +197,30 @@ dialog { border-radius: 26px; background: var(--card); box-shadow: 0 30px 80px r
   .d3-ab { width: 28px; height: 28px; font-size: 14px; }
   #view-religion p { overflow-wrap: anywhere; hyphens: auto; }
 }
+
+/* ---------- Seitenmenü: der Inhalt steht immer in voller Breite und wird nur auf- und zugedeckt ----------
+   So springt beim Ausklappen nichts: Symbole, Zeilenhöhen und Scrollposition bleiben gleich. */
+.side-menu, .side-menu.open { width: calc(var(--rail-open) + env(safe-area-inset-left)) !important; box-shadow: none !important; border-right: 0; transition: clip-path .28s cubic-bezier(.32, .72, 0, 1), -webkit-clip-path .28s cubic-bezier(.32, .72, 0, 1) !important; }
+.side-menu { --cut: calc(var(--rail-open) - var(--rail)); -webkit-clip-path: inset(0 var(--cut) 0 0); clip-path: inset(0 var(--cut) 0 0); }
+.side-menu.open { --cut: 0px; -webkit-clip-path: inset(0 -40px 0 0); clip-path: inset(0 -40px 0 0); box-shadow: 10px 0 40px rgba(0, 0, 0, .16) !important; }
+.side-menu::after { content: ''; position: absolute; top: 0; bottom: 0; left: calc(var(--rail) + env(safe-area-inset-left) - 1px); width: 1px; background: var(--line); transition: opacity .2s; pointer-events: none; }
+.side-menu.open::after { opacity: 0; }
+.sm-scroll { overscroll-behavior: contain; scrollbar-width: none; padding-left: calc((var(--rail) - 46px) / 2) !important; } .sm-scroll::-webkit-scrollbar { display: none; }
+.side-menu:not(.open) :is(.sm-brand, .sm-l, .sm-new, .sm-mol span) { display: inline; } .side-menu:not(.open) :is(.sm-t, .sm-brand, .sm-mol span) { display: flex; }
+.side-menu :is(.sm-brand, .sm-l, .sm-t, .sm-new, .sm-mol span) { opacity: 0; transition: opacity .16s; } .side-menu.open :is(.sm-brand, .sm-l, .sm-t, .sm-new, .sm-mol span) { opacity: 1; }
+.side-menu button[data-view], .side-menu button[data-go], .side-menu:not(.open) button[data-view], .side-menu:not(.open) button[data-go] { justify-content: flex-start; min-height: 46px; padding: 6px !important; }
+.side-menu .sm-account, .side-menu:not(.open) .sm-account { width: calc(100% - 20px); justify-content: flex-start; margin: 2px 10px 4px calc((var(--rail) - 46px) / 2); padding: 6px; border: 0; }
+.side-menu .sm-head, .side-menu:not(.open) .sm-head { justify-content: flex-start; padding: 12px 12px 6px calc((var(--rail) - 44px) / 2); }
+.side-menu:not(.open) .sm-account { background: none; }
+.side-menu .sm-sec, .side-menu:not(.open) .sm-sec { position: relative; height: 30px; margin: 0 8px; padding: 12px 0 0; font-size: 13px; line-height: 18px; background: none; color: transparent; transition: color .16s; }
+.side-menu.open .sm-sec { color: var(--muted); }
+.side-menu .sm-sec::before { content: ''; position: absolute; left: 0; top: 15px; width: 30px; height: 1px; background: var(--line); transition: opacity .16s; } .side-menu.open .sm-sec::before { opacity: 0; }
+.side-menu .sm-mol, .side-menu.open .sm-mol { justify-content: flex-start; padding-left: calc((var(--rail) - 28px) / 2); }
+.side-scrim { touch-action: none; }
+
+/* ---------- Ruhig beim Scrollen ----------
+   Flix rutscht beim Scrollen nicht mehr über den Bildschirmrand. Das machte die Seite auf dem iPhone breiter, als sie ist. */
+.flix.away, .flix.left.away { transform: none; opacity: .35; }
+html { touch-action: manipulation; }
+/* Unter 16 px vergrößert das iPhone beim Antippen eines Feldes die ganze Seite, danach lässt sie sich hin- und herschieben */
+@media (pointer: coarse) { :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea):not(.big-in) { font-size: max(16px, 1em); } }

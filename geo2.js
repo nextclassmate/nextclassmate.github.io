@@ -99,9 +99,9 @@ let geo2Tab = localStorage.getItem('schulplaner.geotab') || 'karte', geo2Force =
     if (geo.mode || typeof GEO_EU === 'undefined') return res;
     const box = $('#geo-main'); if (!box) return res;
     const intro = box.querySelector('.geo-intro');
-    const tabs = el('div', { class: 'segmented mus-tabs en-tabs geo3-tabs', role: 'tablist' }, GEO2_TABS.map(([k, n]) => el('button', { role: 'tab', class: geo2Tab === k ? 'active' : '', 'aria-selected': geo2Tab === k ? 'true' : 'false', onclick: () => {
+    const tabs = el('div', { class: 'segmented mus-tabs en-tabs geo3-tabs', role: 'tablist' }, GEO2_TABS.map(([k, n, ic]) => el('button', { role: 'tab', class: geo2Tab === k ? 'active' : '', 'aria-selected': geo2Tab === k ? 'true' : 'false', onclick: () => {
       if (geo2Tab === k) return; geo2Tab = k; localStorage.setItem('schulplaner.geotab', k); clearInterval(gsp.timer); gsp.on = false; geo2ResetZoom(); geo2Force = true; renderGeografie();
-    } }, el('span', { class: 'en-ti' }, n.split(' ')[0]), el('span', { class: 'en-tl' }, n.split(' ').slice(1).join(' ')))));
+    } }, el('span', { class: 'en-ti' }, ic && typeof uiIcon === 'function' ? uiIcon(ic) : n.split(' ')[0]), el('span', { class: 'en-tl' }, ic ? n : n.split(' ').slice(1).join(' ')))));
     if (intro) intro.after(tabs); else box.prepend(tabs);
     if (geo2Tab !== 'quiz') {
       [...box.children].forEach((c) => { if (c !== intro && c !== tabs) c.hidden = true; });

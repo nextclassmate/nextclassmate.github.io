@@ -85,6 +85,7 @@ const GEO_MODES = [
   { id: 'flag', grp: 'world', icon: '🏳️', name: 'Flaggen-Quiz', sub: 'Flaggen aus der ganzen Welt', isNew: true },
   { id: 'shape', grp: 'world', icon: '🗺', name: 'Umriss raten', sub: 'Welches Land hat diese Form?', isNew: true },
   { id: 'capw', grp: 'world', icon: '🏙', name: 'Hauptstädte der Welt', sub: 'Von Ottawa bis Canberra', isNew: true },
+  { id: 'factsw', grp: 'world', icon: '🌋', name: 'Welt-Wissen', sub: 'Meere, Berge, Klima, Kartenkunde', isNew: true },
   { id: 'tz', grp: 'world', icon: '🕐', name: 'Zeitzonen', sub: 'Wie spät ist es gerade in Tokio?', isNew: true },
 ];
 const GEO_GROUPS = [{ id: 'eu', name: '🇪🇺 Europa' }, { id: 'world', name: '🌎 Weltweit' }];
@@ -182,7 +183,7 @@ function geoMakeQuestion() {
       const wrong = geoShuffle(GEO_LAENDER.filter((x) => x[1] !== c)).slice(0, 3).map((x) => x[1]);
       q = { kind: 'mc', key: l, text: `Was ist die Hauptstadt von ${l}?`, ans: c, opts: geoShuffle([c, ...wrong]), info: `${c} ist die Hauptstadt von ${l}.` };
     } else {
-      const [t, a, w] = geoPick(m === 'rivers' ? GEO_RIVERS : GEO_FACTS);
+      const [t, a, w] = geoPick(m === 'rivers' ? GEO_RIVERS : m === 'factsw' ? GEO_FACTS_W : GEO_FACTS);
       q = { kind: 'mc', key: t, text: t, ans: a, opts: geoShuffle([a, ...w]), info: `Richtig ist: ${a}.` };
     }
   }

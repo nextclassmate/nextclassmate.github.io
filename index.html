@@ -28,6 +28,7 @@
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css?v=3.00">
+  <link rel="stylesheet" href="schrift.css?v=3.00">
   <script>
     /* Farbe sofort setzen, damit beim Laden nichts hell aufblitzt */
     try { var s = (JSON.parse(localStorage.getItem('schulplaner.v1')) || {}).settings || {}, t = s.theme || 'auto';
@@ -305,84 +306,104 @@
       </div>
     </section>
 
-    <!-- Meine Schrift -->
+    <!-- Meine Schrift (schrift.js, schrift.css) -->
     <section id="view-font" class="view" data-title="Meine Schrift" hidden>
       <div class="segmented" id="font-mode">
-        <button data-mode="write" class="active">Text schreiben</button>
-        <button data-mode="letters">Buchstaben aufnehmen</button>
+        <button data-mode="write" class="active">Schreiben</button>
+        <button data-mode="letters">Buchstaben</button>
       </div>
 
       <div id="font-write">
-        <div class="card">
-          <p class="muted small" id="font-status"></p>
-          <textarea id="font-text" rows="4" class="font-input" placeholder="Tippe oder füge hier deinen Text ein, z. B. deinen Lernzettel …"></textarea>
-          <div class="font-options">
-            <div class="fo-group">
-              <span class="fo-label">Papier</span>
-              <div class="segmented" id="font-paper">
-                <button data-paper="lined" class="active">Liniert</button>
-                <button data-paper="grid">Kariert</button>
-                <button data-paper="blank">Blanko</button>
-                <button data-paper="card">Karteikarte</button>
+        <div class="card ms-status" id="font-status"></div>
+        <div class="ms-cols">
+          <div class="ms-side">
+            <div class="card ms-edit">
+              <textarea id="font-text" rows="6" placeholder="Text eintippen oder einfügen, zum Beispiel deinen Lernzettel" aria-label="Dein Text"></textarea>
+              <div class="ms-format" id="font-format">
+                <button type="button" id="font-paste" class="ms-paste">Einfügen</button>
+                <button type="button" data-fmt="h" title="Überschrift" aria-label="Überschrift"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5v14M6 12h12"/></svg></button>
+                <button type="button" data-fmt="li" title="Liste" aria-label="Liste"><svg viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M5 6h.01M5 12h.01M5 18h.01" stroke-width="3"/></svg></button>
+                <button type="button" data-fmt="ul" title="Unterstreichen" aria-label="Unterstreichen"><svg viewBox="0 0 24 24"><path d="M7 4v7a5 5 0 0 0 10 0V4M5 20h14"/></svg></button>
+                <button type="button" data-fmt="mk" title="Textmarker" aria-label="Textmarker"><svg viewBox="0 0 24 24"><path d="M9 14l-1 4h4l8-9-4-4-7 9zM4 21h8"/></svg></button>
+                <span class="spacer"></span>
+                <button type="button" id="font-clear" class="ms-clear" title="Text löschen" aria-label="Text löschen" hidden><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
               </div>
             </div>
-            <div class="fo-group">
-              <span class="fo-label">Stift <b id="font-color-name">Königsblau</b></span>
-              <div class="pen-colors" id="font-colors"></div>
+          </div>
+
+          <div class="ms-main">
+            <div class="ms-bar font-actions">
+              <span id="font-pages"></span>
+              <span class="spacer"></span>
+              <button class="ms-icon" id="font-print" title="Drucken" aria-label="Drucken"><svg viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H4v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6h-3M7 14h10v6H7z"/></svg></button>
+              <button class="ms-icon" id="font-save" title="Als Bild" aria-label="Als Bild sichern"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 16l4.5-4.5 4 4 2.5-2.5 5 4"/><path d="M15.5 9h.01" stroke-width="2.6"/></svg></button>
+              <button class="btn primary ms-pdf" id="font-pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg><span id="font-pdf-t">PDF</span></button>
             </div>
-            <div class="fo-sliders">
-              <label class="fo-slider"><span>Zeilenhöhe <output id="font-size-out"></output></span>
-                <input type="range" id="font-size" min="6" max="20" step="0.5" value="9"></label>
-              <label class="fo-slider"><span>Schriftgröße <output id="font-scale-out"></output></span>
-                <input type="range" id="font-scale" min="0.6" max="1.4" step="0.05" value="1"></label>
-              <label class="fo-slider"><span>Neigung <output id="font-slant-out"></output></span>
-                <input type="range" id="font-slant" min="-15" max="30" step="1" value="0"></label>
-              <label class="fo-slider"><span>Buchstabenabstand <output id="font-gap-out"></output></span>
-                <input type="range" id="font-gap" min="0" max="20" step="1" value="6"></label>
-              <label class="fo-slider"><span>Wortabstand <output id="font-word-out"></output></span>
-                <input type="range" id="font-word" min="0.5" max="2" step="0.05" value="1"></label>
-              <label class="fo-slider"><span>Stiftdicke <output id="font-weight-out"></output></span>
-                <input type="range" id="font-weight" min="0.5" max="2" step="0.1" value="1"></label>
-              <label class="fo-slider"><span>Natürlich <output id="font-vary-out"></output></span>
+            <div class="paper-wrap" id="font-pages-wrap"></div>
+          </div>
+
+          <div class="ms-dock" id="font-dock">
+            <div class="ms-panel" data-tool="beauty">
+              <div class="ms-tiles" id="font-beauty"></div>
+              <label class="ms-row"><span>Lebendigkeit <output id="font-vary-out"></output></span>
                 <input type="range" id="font-vary" min="0" max="2" step="0.1" value="1"></label>
             </div>
-            <button type="button" class="btn small-btn" id="font-reset">Zurücksetzen</button>
+            <div class="ms-panel" data-tool="pen" hidden>
+              <div class="ms-pens" id="font-pens"></div>
+              <div class="ms-weights" id="font-weights" role="group" aria-label="Strichstärke"></div>
+              <div class="pen-colors" id="font-colors" role="group" aria-label="Farbe"></div>
+            </div>
+            <div class="ms-panel" data-tool="paper" hidden>
+              <div class="ms-papers" id="font-paper"></div>
+            </div>
+            <div class="ms-panel" data-tool="size" hidden>
+              <div class="ms-row ms-step"><span>Zeilenhöhe <small id="font-size-note"></small></span>
+                <div class="ms-stepper"><button type="button" id="font-size-minus" aria-label="Zeilen enger">−</button><output id="font-size-out"></output><button type="button" id="font-size-plus" aria-label="Zeilen weiter">+</button></div></div>
+              <label class="ms-row"><span>Schriftgröße <output id="font-scale-out"></output></span>
+                <input type="range" id="font-scale" min="0.6" max="1.4" step="0.05" value="0.9"></label>
+              <label class="ms-row"><span>Neigung <output id="font-slant-out"></output></span>
+                <input type="range" id="font-slant" min="-15" max="30" step="1" value="0"></label>
+              <label class="ms-row"><span>Buchstaben <output id="font-gap-out"></output></span>
+                <input type="range" id="font-gap" min="0" max="20" step="1" value="6"></label>
+              <label class="ms-row"><span>Wörter <output id="font-word-out"></output></span>
+                <input type="range" id="font-word" min="0.5" max="2" step="0.05" value="1"></label>
+              <button type="button" class="ms-link" id="font-reset">Zurücksetzen</button>
+            </div>
+            <div class="ms-tools" id="font-tools">
+              <button type="button" data-tool="beauty"><svg viewBox="0 0 24 24"><path d="M5 19L15.5 8.5M13 6l5 5M18 3v4M16 5h4M6 5v3M4.5 6.5h3M19 15v3M17.5 16.5h3"/></svg><span>Verschönern</span></button>
+              <button type="button" data-tool="pen"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19l-5 1zM13.5 6.5l4 4"/></svg><span>Stift</span></button>
+              <button type="button" data-tool="paper"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 9h14M5 13h14M5 17h14"/></svg><span>Papier</span></button>
+              <button type="button" data-tool="size"><svg viewBox="0 0 24 24"><path d="M3 18L8 6l5 12M4.7 14h6.6M15 18l3-7 3 7M16 15.8h4"/></svg><span>Größe</span></button>
+            </div>
           </div>
-        </div>
-        <p class="muted small center" id="font-pages"></p>
-        <div class="paper-wrap" id="font-pages-wrap"></div>
-        <div class="row gap wrap font-actions">
-          <button class="btn primary" id="font-pdf">📄 Als PDF speichern</button>
-          <button class="btn" id="font-save">🖼️ Als Bild</button>
-          <button class="btn" id="font-print">🖨️ Drucken</button>
         </div>
       </div>
 
       <div id="font-letters" hidden>
-        <div class="card">
-          <p class="muted small">Schreib jeden Buchstaben mindestens zweimal (empfohlen), am besten mit dem Apple Pencil. Mit „+ noch eine“ kannst du bis zu 5 Versionen schreiben: Je mehr, desto echter wirkt die Schrift. Die App wechselt die Versionen ab und verändert jeden Buchstaben zusätzlich minimal, damit nichts kopiert aussieht. Die blaue Linie ist die Grundlinie, die gestrichelte die Höhe von kleinen Buchstaben wie „a“.</p>
-          <div class="capture">
-            <div class="capture-head">
-              <span class="capture-char" id="cap-char">a</span>
-              <span class="cap-variant" id="cap-variant"></span>
-              <span class="spacer"></span>
-              <span class="muted small" id="cap-progress"></span>
-            </div>
+        <div class="card capture">
+          <div class="cap-groups" id="cap-groups"></div>
+          <div class="capture-head">
+            <b id="cap-char">Kleines a</b>
+            <span class="spacer"></span>
             <div class="cap-variants" id="cap-variants"></div>
-            <canvas id="cap-canvas" class="cap-canvas" width="600" height="600"></canvas>
-            <div class="row gap wrap">
-              <button class="btn" id="cap-prev">‹ Zurück</button>
-              <button class="btn" id="cap-clear">Löschen</button>
-              <span class="spacer"></span>
-              <button class="btn primary" id="cap-next">Weiter ›</button>
-            </div>
           </div>
+          <canvas id="cap-canvas" class="cap-canvas" width="600" height="600"></canvas>
+          <p class="cap-hint" id="cap-hint" role="status"></p>
+          <div class="cap-buttons">
+            <button class="ms-icon" id="cap-prev" title="Zurück" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="ms-icon" id="cap-undo" title="Letzten Strich weg" aria-label="Letzten Strich zurücknehmen"><svg viewBox="0 0 24 24"><path d="M9 6L4 11l5 5M4 11h10a5 5 0 0 1 0 10h-3"/></svg></button>
+            <button class="ms-icon" id="cap-clear" title="Löschen" aria-label="Löschen"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
+            <button class="btn primary" id="cap-next">Weiter</button>
+          </div>
+          <div class="cap-sample-box"><small>So steht es im Text</small><canvas id="cap-sample" aria-hidden="true"></canvas></div>
         </div>
-        <div class="card">
-          <h2>Alle Zeichen</h2>
-          <div class="glyph-grid" id="glyph-grid"></div>
+        <div class="card ms-list">
+          <label class="ms-switch"><span>Vorlage zum Nachspuren<small>Graue Buchstaben im Schreibfeld</small></span><input type="checkbox" id="cap-guide"></label>
+          <label class="ms-switch"><span>Automatisch weiter<small>Kurz nach dem letzten Strich</small></span><input type="checkbox" id="cap-auto"></label>
         </div>
+        <div class="card" id="glyph-grid"></div>
       </div>
+      <dialog id="font-zoom" class="ms-zoom" aria-label="Blatt in groß"><div class="ms-zoom-in"><canvas></canvas></div><button type="button" class="ms-icon" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></dialog>
     </section>
 
     <!-- Belohnungen -->
@@ -1091,6 +1112,7 @@
 
   <script src="config.js?v=3.00"></script>
   <script src="app.js?v=3.00"></script>
+  <script src="schrift.js?v=3.00"></script>
   <script src="calc.js?v=3.00"></script>
   <script src="calc2.js?v=3.00"></script>
   <script src="music.js?v=3.00"></script>

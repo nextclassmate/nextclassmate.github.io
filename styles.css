@@ -969,7 +969,6 @@ body { background-image: radial-gradient(900px 420px at 100% -10%, color-mix(in 
 .hero { box-shadow: 0 10px 28px color-mix(in srgb, var(--glow, #7a5af8) 22%, transparent); }
 .hero::after { background: rgba(255, 255, 255, .08); }
 .card { border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); box-shadow: 0 1px 2px rgba(20, 20, 40, .04), 0 4px 14px rgba(20, 20, 40, .04); }
-:root[data-theme="dark"] .card { border-color: var(--line); }
 .card h2 { letter-spacing: -.01em; }
 
 /* Antippen fühlt sich an: kurz eindrücken (Vorbereitung), federnd zurück */
@@ -1358,8 +1357,7 @@ body { background: var(--bg); background-image: none; padding-bottom: calc(110px
   background: var(--glass); border: 1px solid var(--glass-border);
   backdrop-filter: blur(20px) saturate(1.5); -webkit-backdrop-filter: blur(20px) saturate(1.5);
 }
-.card { border-radius: var(--r-xl); padding: 20px; box-shadow: 0 1px 0 rgba(255, 255, 255, .5) inset, 0 12px 32px rgba(40, 20, 90, .07); }
-:root[data-theme="dark"] .card { box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 12px 32px rgba(0, 0, 0, .35); }
+.card { background: var(--card); border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; border-radius: var(--r-xl); padding: 20px; box-shadow: var(--sh-1); }
 .card h2 { font-size: 19px; font-weight: 850; letter-spacing: -.02em; }
 .segmented { border-radius: 16px; padding: 4px; }
 .segmented button { border-radius: 12px; }

@@ -172,3 +172,5 @@ dialog { border-radius: 26px; background: var(--card); box-shadow: 0 30px 80px r
 .q-icon .ui-i { width: 17px; height: 17px; }
 .quests .q-head { flex-wrap: wrap; } .quests .q-head h2 { min-width: 0; } .quests .q-head .spacer { flex: 1 1 0; }
 .hero { box-shadow: var(--sh-1); border-radius: var(--r-xl); } .hero::after { display: none; } .hero .greet { font-weight: 800; }
+/* Sehr schmale Handys: Knopfreihen dürfen umbrechen */
+@media (max-width: 360px) { .btn { padding-left: 11px; padding-right: 11px; font-size: 15px; } #view-timetable > :first-child, .row:has(> .ms-pdf), :has(> .ms-pdf) { flex-wrap: wrap; } .btn.ms-pdf { white-space: normal; } }

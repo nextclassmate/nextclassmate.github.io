@@ -151,3 +151,4 @@ dialog.learn-dlg { overflow-x: hidden; }
   .k-mode { flex-direction: column; justify-content: center; gap: 8px; padding: 14px 4px 12px; text-align: center; }
   .k-mode b { font-size: 14.5px; } .k-mode:not(:disabled) small { display: none; }
 }
+@media (max-width: 420px) { .kd-tabs button { font-size: 14px; padding: 6px 2px; } }

@@ -221,6 +221,9 @@ dialog { border-radius: 26px; background: var(--card); box-shadow: 0 30px 80px r
 /* ---------- Ruhig beim Scrollen ----------
    Flix rutscht beim Scrollen nicht mehr über den Bildschirmrand. Das machte die Seite auf dem iPhone breiter, als sie ist. */
 .flix.away, .flix.left.away { transform: none; opacity: .35; }
-html { touch-action: manipulation; }
+html { touch-action: manipulation; } html.ios-app { touch-action: pan-x pan-y; }
+/* links neben der Leiste statt dahinter */
+.flix.left:not(.tut-flix):not(.ig-flix) { left: calc(var(--rail) + env(safe-area-inset-left) + 6px); }
+@media (hover: none) { .side-menu button[data-view]:not(.active):hover, .side-menu button[data-go]:not(.active):hover { background: none; } }
 /* Unter 16 px vergrößert das iPhone beim Antippen eines Feldes die ganze Seite, danach lässt sie sich hin- und herschieben */
 @media (pointer: coarse) { :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea):not(.big-in) { font-size: max(16px, 1em); } }

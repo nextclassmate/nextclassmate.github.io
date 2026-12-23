@@ -403,5 +403,3 @@ function renderUserGoal() {
       left > 0 && el('button', { class: 'btn', onclick: () => shareApp() }, uiIcon('user-plus'), ' Freunde einladen'))));
 }
 setInterval(() => { if (currentView === 'today' && !document.hidden) renderUserGoal(); }, 5 * 60000 + 1000);
-// Restzeit und Fortschritt laufen mit
-setInterval(() => { if (currentView === 'today' && !document.hidden && !document.querySelector('dialog[open]') && !packEdit) renderToday(); }, 60000);

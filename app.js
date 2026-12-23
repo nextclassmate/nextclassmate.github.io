@@ -5353,12 +5353,14 @@ if (!getAuth()) showLogin();
 else if (isAccount()) { adoptUsername(); syncNow(); }
 setTimeout(() => { if (getAuth() && document.body.classList.contains('logged-out') === false) checkStreakRescue(); }, 1200);
 const startView = location.hash.slice(1);
-showView(['today', 'timetable', 'homework', 'events', 'font', 'grades', 'rewards', 'settings', 'cards', 'klasse'].includes(startView) ? startView : 'today');
+showView('today');
+// Nach dem Neuladen zurück zur letzten Seite, aber erst wenn alle Dateien geladen sind (sonst bleibt sie leer)
+document.addEventListener('DOMContentLoaded', () => { if (startView && startView !== 'today' && document.getElementById(`view-${startView}`)) showView(startView); });
 maybeTutorial();
 setTimeout(maybeBetaNotice, 1200);
 
 // Jede Minute aktualisieren (z. B. "Jetzt"-Markierung)
-setInterval(() => { if (currentView === 'today' && !document.querySelector('dialog[open]')) renderToday(); }, 60000);
+setInterval(() => { if (currentView === 'today' && !document.querySelector('dialog[open]') && !document.activeElement?.matches('#view-today input')) renderToday(); }, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !document.querySelector('dialog[open]')) render(); });
 
 // Plan-Tab: Stundenplan mit einem Tipp für die ganze Klasse hochladen

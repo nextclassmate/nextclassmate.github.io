@@ -128,7 +128,8 @@ function asFraction(v) {
   } catch (e) { return null; }
 }
 function friendlyError(e, raw) {
-  const m = String(e.message || e);
+  // mathjs hängt „(char 3)“ an, das ist keine fehlende Klammer
+  const m = String(e.message || e).replace(/\s*\(char \d+\)/g, '');
   if (/Parenthesis|\)/.test(m)) return 'Da fehlt eine Klammer';
   if (/Undefined symbol (\w+)/.test(m)) return `Unbekannt: ${m.match(/Undefined symbol (\w+)/)[1]}`;
   if (/Unexpected end/.test(m)) return 'Die Rechnung ist noch nicht fertig';
@@ -262,7 +263,8 @@ function updatePreview() {
   const out = $('#calc-preview');
   if (!out) return;
   const raw = calc.expr.trim();
-  if (!raw) { out.textContent = ''; out.className = 'calc-preview'; return; }
+  // Leer oder mitten in der Eingabe (z. B. „3/“ oder „5 + (“): noch nichts melden
+  if (!raw || /[-+*/·×÷:−^(,;]$/.test(raw)) { out.textContent = ''; out.className = 'calc-preview'; return; }
   try {
     const r = calcValue(raw);
     let t = resultText(r, raw);

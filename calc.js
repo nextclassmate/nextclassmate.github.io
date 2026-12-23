@@ -270,7 +270,7 @@ function updatePreview() {
     let t = resultText(r, raw);
     if (typeof r === 'number' && !calc.frac && !fracInput(raw)) { const f = asFraction(r); const dec = (t.split(',')[1] || '').length; if (f && dec >= 6) t += `   (= ${f.text})`; }
     if (typeof r === 'number' && !Number.isFinite(r) && /\/\s*0(?![\d.,])/.test(prep(raw))) t = 'Teilen durch 0 geht nicht';
-    out.textContent = `= ${t}`; out.className = 'calc-preview ok';
+    out.textContent = t.startsWith('Teilen') ? t : `= ${t}`; out.className = 'calc-preview ok';
   } catch (e) { out.textContent = friendlyError(e, raw); out.className = 'calc-preview err'; }
 }
 function commitCalc() {

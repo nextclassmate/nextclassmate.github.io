@@ -237,3 +237,97 @@ for (const id of ['einheit', 'winkel', 'daten', 'dreisatz', 'linear', 'strahl', 
 FQ_SUBJECTS.mathe.modes.sort((a, b) => a.g - b.g);
 FQ_SUBJECTS.mathe.intro = 'Quizze nach Klassenstufe. Zu fast jedem Thema gibt es ein Werkzeug zum Ausprobieren.';
 Object.assign(WZ_QUIZ.mathe, { linear: 'plotter', kurven: 'tangente', winkel: 'trig', knobel: 'tore' });
+
+/* =====================  WERKZEUGE FÜR EINHEITEN, DREISATZ, STRAHLENSATZ, DATEN UND TEXTAUFGABEN  ===================== */
+const EH = {
+  laenge: ['Länge', [['km', 1000], ['m', 10], ['dm', 10], ['cm', 10], ['mm', 1]], { km: 'zehn Fußballfelder hintereinander', m: 'ein großer Schritt', dm: 'eine Handbreite', cm: 'ein Fingernagel', mm: 'eine Bleistiftspitze' }],
+  masse: ['Gewicht', [['t', 1000], ['kg', 1000], ['g', 1000], ['mg', 1]], { t: 'ein kleines Auto', kg: 'eine Packung Mehl', g: 'eine Büroklammer', mg: 'ein Salzkorn' }],
+  flaeche: ['Fläche', [['m²', 100], ['dm²', 100], ['cm²', 100], ['mm²', 1]], { 'm²': 'eine kleine Tischplatte', 'dm²': 'eine Handfläche', 'cm²': 'ein Daumennagel', 'mm²': 'ein Stecknadelkopf' }],
+  zeit: ['Zeit', [['Tag', 24], ['h', 60], ['min', 60], ['s', 1]], { Tag: 'einmal schlafen und aufstehen', h: 'eine Schulstunde mit Pause', min: 'halb so lang wie Zähneputzen', s: 'einmal „einundzwanzig“ sagen' }],
+};
+const ehFak = (s) => { const L = EH[s.art][1], [a, b] = [Math.min(s.von, s.nach), Math.max(s.von, s.nach)]; return L.slice(a, b).reduce((p, x) => p * x[1], 1); };
+const ehRes = (s) => (s.nach >= s.von ? s.v * ehFak(s) : s.v / ehFak(s));
+wz({ id: 'treppe', icon: 'ruler', col: 'var(--teal)', name: 'Einheiten-Treppe', sub: 'Tippe auf eine Stufe und rechne um. Runter wird malgenommen, hoch geteilt.',
+  s: { art: 'laenge', v: 3, von: 1, nach: 3, arts: ['laenge'] },
+  ctl: (s, api) => [wzSeg(Object.entries(EH).map(([k, x]) => [k, x[0]]), s.art, (k) => { Object.assign(s, { art: k, von: 1, nach: 2 }); if (!s.arts.includes(k)) s.arts.push(k); api.redo(); }), wzR(api, 'Zahl', 'v', 0.5, 20, 0.5), wzB('Richtung tauschen', () => { [s.von, s.nach] = [s.nach, s.von]; api.upd(); })],
+  view: (s) => {
+    const L = EH[s.art][1], n = L.length, w = 400 / n, h = 34; let g = '';
+    L.forEach(([u], i) => {
+      const x = 10 + i * w, y = 70 + i * h, a = i === s.von, b = i === s.nach;
+      g += `<g data-k="${i}" style="cursor:pointer">${wzV.r(x, y, w - 3, 270 - y, 6, `fill:${a ? WZC.b : b ? WZC.o : 'var(--line)'}`)}${wzV.t(x + w / 2, y + 24, u, { s: 18, b: 1, f: a || b ? '#fff' : 'var(--text)' })}</g>`;
+      if (i < n - 1) { const on = i >= Math.min(s.von, s.nach) && i < Math.max(s.von, s.nach), down = s.nach > s.von; g += wzV.t(x + w + 4, y - 10, `${down || !on ? '·' : ':'} ${L[i][1]}`, { s: 15, b: on, f: on ? 'var(--text)' : 'var(--muted)', a: 'middle' }); }
+    });
+    return wzV.svg(420, 280, g, 'Treppe der Einheiten');
+  },
+  tap: (s, k, api) => { s.nach = +k; api.upd(); },
+  out: (s) => { const L = EH[s.art][1], [a, b] = [L[s.von][0], L[s.nach][0]]; return [wzBig(`${wzN(s.v)} ${a} = ${wzN(ehRes(s), 8)} ${b}`), wzSay(s.von === s.nach ? 'Gleiche Stufe, gleiche Zahl. Tippe auf eine andere Stufe.' : `${s.nach > s.von ? 'Kleinere Einheit, also brauchst du mehr davon: mal' : 'Größere Einheit, also brauchst du weniger davon: geteilt durch'} ${wzN(ehFak(s))}.`), wzSay(`1 ${b} ist ungefähr ${EH[s.art][2][b]}.`)]; },
+  missions: [['Rechne 2,5 km in Meter um.', (s) => s.art === 'laenge' && s.v === 2.5 && s.von === 0 && s.nach === 1], ['Wie viele Sekunden hat eine Stunde? Stell es ein.', (s) => s.art === 'zeit' && s.v === 1 && s.von === 1 && s.nach === 3], ['Schau dir alle vier Treppen an.', (s) => s.arts.length === 4]],
+  tip: 'Die Größe selbst ändert sich beim Umrechnen nie, nur die Zahl davor. Bei Flächen ist jede Stufe 100 statt 10, weil Länge und Breite beide zehnmal so groß werden. Bei der Zeit gelten 24 und 60. Mit „Richtung tauschen“ startest du bei einer anderen Einheit.' });
+
+wz({ id: 'dreisatz', icon: 'list-ordered', col: 'var(--orange)', name: 'Dreisatz-Maschine', sub: 'Erst auf eins, dann auf die gesuchte Menge.',
+  s: { art: 'pro', a: 4, b: 12, c: 7 },
+  ctl: (s, api) => [wzSeg([['pro', 'Je mehr, desto mehr'], ['anti', 'Je mehr, desto weniger']], s.art, (k) => { s.art = k; api.redo(); }), wzR(api, s.art === 'pro' ? 'Bekannt: Brötchen' : 'Bekannt: Helfer', 'a', 1, 12, 1, String, WZC.b), wzR(api, s.art === 'pro' ? 'Preis dafür' : 'Zeit dafür', 'b', 1, 48, 1, (v) => (s.art === 'pro' ? `${v} €` : `${v} h`), WZC.o), wzR(api, s.art === 'pro' ? 'Gesucht: Brötchen' : 'Gesucht: Helfer', 'c', 1, 12, 1, String, WZC.g)],
+  view: (s) => {
+    const p = s.art === 'pro', u = p ? '€' : 'h', one = p ? s.b / s.a : s.b * s.a, r = p ? one * s.c : one / s.c, mx = Math.max(s.b, one, r), rows = [[s.a, s.b, WZC.b], [1, one, WZC.y], [s.c, r, WZC.g]];
+    const it = (x, y, col) => (p ? wzV.e(x, y, 8, 6, 'fill:#d99a4e;stroke:#a86a26;stroke-width:1') + wzV.p(`M${x - 4},${y - 1} q4,-3 8,0`, 'fill:none;stroke:#f6d7a4;stroke-width:1.5') : wzV.c(x, y - 5, 4, `fill:${col}`) + wzV.p(`M${x - 6},${y + 8} q0,-10 6,-10 q6,0 6,10z`, `fill:${col}`));
+    let g = '';
+    rows.forEach(([n, v, col], i) => {
+      const y = 44 + i * 86; g += wzV.r(48, y - 28, 324, 58, 12, 'fill:var(--bg)');
+      for (let k = 0; k < n; k++) g += it(64 + (k % 6) * 20, y - (n > 6 ? 10 : 0) + Math.floor(k / 6) * 20, col === WZC.y ? '#ca8a04' : col);
+      g += wzV.r(196, y - 8, 90 * (v / mx), 16, 5, `fill:${col}`) + wzV.t(364, y + 6, `${wzN(v)} ${u}`, { s: 16, b: 1, a: 'end' });
+      if (i < 2) { const f = i ? s.c : s.a, [L, R] = i ? ['·', p ? '·' : ':'] : [':', p ? ':' : '·']; g += wzV.arrow(30, y + 14, 30, y + 72, 'var(--muted)', 2) + wzV.arrow(390, y + 14, 390, y + 72, 'var(--muted)', 2) + wzV.t(60, y + 48, `${L} ${f}`, { s: 14, b: 1, a: 'start' }) + wzV.t(360, y + 48, `${R} ${f}`, { s: 14, b: 1, a: 'end' }); }
+    });
+    return wzV.svg(420, 258, g, 'Dreisatz in drei Zeilen');
+  },
+  out: (s) => { const p = s.art === 'pro', r = p ? (s.b / s.a) * s.c : (s.b * s.a) / s.c; return [wzBig(p ? `${s.c} Brötchen kosten ${wzN(r)} €` : `${s.c} Helfer brauchen ${wzN(r)} h`), wzSay(p ? 'Links und rechts immer dasselbe rechnen.' : 'Links teilen heißt hier rechts malnehmen, denn weniger Helfer brauchen länger.')]; },
+  missions: [['5 Brötchen kosten 2 €. Was kosten 10?', (s) => s.art === 'pro' && s.a === 5 && s.b === 2 && s.c === 10], ['3 Helfer brauchen 8 Stunden. Wie lange brauchen 6?', (s) => s.art === 'anti' && s.a === 3 && s.b === 8 && s.c === 6], ['Finde eine Aufgabe, bei der genau 36 € herauskommen.', (s) => s.art === 'pro' && s.a !== s.c && Math.abs((s.b / s.a) * s.c - 36) < 1e-9]],
+  tip: 'Frag dich zuerst: Wird es mehr oder weniger, wenn die Menge steigt? Der Preis steigt mit (proportional). Die Arbeitszeit sinkt, wenn mehr Leute helfen (antiproportional).' });
+
+wz({ id: 'beamer', icon: 'lightbulb', col: 'var(--indigo)', name: 'Schattentheater', sub: 'Zieh die Figur. Wie groß wird ihr Schatten?',
+  s: { d: 2, D: 8, h: 1 },
+  ctl: (s, api) => [wzR(api, 'Abstand Lampe zu Figur', 'd', 1, 8, 0.5, (v) => `${wzN(v)} m`, WZC.b), wzR(api, 'Abstand Lampe zu Wand', 'D', 8, 12, 0.5, (v) => `${wzN(v)} m`, WZC.v), wzR(api, 'Höhe der Figur', 'h', 0.5, 2, 0.25, (v) => `${wzN(v)} m`, WZC.o)],
+  view: (s) => {
+    const k = 30, x0 = 24, y0 = 210, X = x0 + s.d * k, W = x0 + s.D * k, H = (s.h * s.D) / s.d, hv = Math.min(H, 6.6), y = (v) => y0 - v * k;
+    const cat = (x, h, col) => { const u = (h * k) / 60; return `<g transform="translate(${x} ${y0}) scale(${u})">${wzV.p('M-11,0 C-15,-22 -10,-34 -8,-40 L-10,-60 L-3,-51 L3,-51 L10,-60 L8,-40 C10,-34 15,-22 11,0Z', `fill:${col}`)}</g>`; };
+    let g = wzV.r(0, 0, 420, 240, 0, 'fill:#1e1b3a') + wzV.poly([[x0, y0], [W, y0], [W, y(hv)], [x0 + ((W - x0) * hv) / H, y(hv)]], 'fill:#fde68a;opacity:.16') + wzV.r(W, 8, 12, y0 - 8, 0, 'fill:#cbd5e1') + wzV.r(W - 3, y(hv), 6, y0 - y(hv), 0, 'fill:#0b0a18') + wzV.l(0, y0, 420, y0, 'stroke:#6b678e;stroke-width:2');
+    g += wzV.l(x0, y0, x0 + ((W - x0) * hv) / H, y(hv), 'stroke:#fde68a;stroke-width:2;stroke-dasharray:5 4') + wzV.c(x0, y0, 9, 'fill:#fde047') + cat(X, s.h, WZC.o);
+    g += wzV.t(X, y0 + 20, `${wzN(s.d)} m`, { f: '#93c5fd' }) + wzV.t(Math.min(W, 390), y0 + 20, `${wzN(s.D)} m`, { f: '#c4b5fd' }) + wzV.t(W - 12, Math.max(18, y(hv) - 10), H > 6.6 ? 'höher als die Wand' : `${wzN(H)} m`, { f: '#fff', b: 1, a: 'end' });
+    return wzV.svg(420, 240, g, 'Lampe, Figur und Schatten an der Wand');
+  },
+  drag: (s, p) => { s.d = wzClamp(Math.round(((p[0] - 24) / 30) * 2) / 2, 1, 8); },
+  drop: (s, k, api) => api.redo(),
+  out: (s) => { const f = s.D / s.d; return [wzBig(`${wzN(s.h)} m · ${wzN(f)} = ${wzN(s.h * f)} m`), wzFacts([['Streckfaktor', `${wzN(s.D)} : ${wzN(s.d)} = ${wzN(f)}`, WZC.v], ['Schatten', `${wzN(s.h * f)} m`, WZC.o], ['Fläche wird', `${wzN(f * f)}-mal so groß`]])]; },
+  missions: [['Der Schatten soll genau doppelt so hoch sein wie die Figur.', (s) => s.D === 2 * s.d], ['Mach einen genau 5 m hohen Schatten.', (s) => Math.abs((s.h * s.D) / s.d - 5) < 1e-9], ['Figur und Schatten sollen gleich groß sein.', (s) => s.d === s.D]],
+  tip: 'Lampe, Figur und Schatten bilden zwei ähnliche Dreiecke. Darum gilt der zweite Strahlensatz: Schatten : Figur = Abstand Wand : Abstand Figur. So hat Thales die Höhe der Pyramiden gemessen.' });
+
+const dtSort = (s) => [...s.v].sort((a, b) => a - b), dtMean = (s) => s.v.reduce((a, b) => a + b, 0) / s.v.length, dtMed = (s) => { const o = dtSort(s), n = o.length; return n % 2 ? o[(n - 1) / 2] : (o[n / 2 - 1] + o[n / 2]) / 2; };
+wz({ id: 'mittel', icon: 'scale', col: 'var(--green)', name: 'Mittelwert-Wippe', sub: 'Zieh die Punkte. Wo bleibt das Brett im Gleichgewicht?',
+  s: { v: [2, 3, 3, 5, 7] },
+  ctl: (s, api) => [wzB('Wert dazu', () => { if (s.v.length < 9) s.v.push(m4Ri(0, 10)); api.upd(); }), wzB('Wert weg', () => { if (s.v.length > 2) s.v.pop(); api.upd(); }), wzB('Ausreißer', () => { s.v[s.v.length - 1] = 10; api.upd(); })],
+  view: (s) => {
+    const X = (v) => 30 + v * 36, m = dtMean(s), md = dtMed(s), st = {}; let g = '';
+    for (let i = 0; i <= 10; i++) g += wzV.l(X(i), 176, X(i), 184, 'stroke:var(--muted);stroke-width:2') + wzV.t(X(i), 200, String(i), { s: 13, f: 'var(--muted)' });
+    g += wzV.r(18, 168, 384, 8, 4, 'fill:#b7793f') + wzV.poly([[X(m), 178], [X(m) - 17, 226], [X(m) + 17, 226]], `fill:${WZC.g}`) + wzV.t(X(m) > 300 ? X(m) - 24 : X(m) + 24, 222, `Mittelwert ${wzN(m)}`, { s: 14, b: 1, a: X(m) > 300 ? 'end' : 'start' });
+    s.v.forEach((v, i) => { const k = (st[v] = (st[v] || 0) + 1); g += wzV.c(X(v), 170 - k * 24 + 9, 11.5, `fill:${WZC.b};stroke:var(--card);stroke-width:2;cursor:grab`, `data-i="${i}"`); });
+    g += wzV.l(X(md), 22, X(md), 166, `stroke:${WZC.o};stroke-width:2.5;stroke-dasharray:5 4`) + wzV.t(X(md) > 300 ? X(md) - 8 : X(md) + 8, 30, `Median ${wzN(md)}`, { s: 14, b: 1, f: WZC.o, a: X(md) > 300 ? 'end' : 'start' });
+    return wzV.svg(420, 236, g, 'Datenpunkte auf einer Wippe');
+  },
+  grab: (s, p, t) => { if (t.dataset?.i) return { i: +t.dataset.i }; let b = 0; s.v.forEach((v, i) => { if (Math.abs(30 + v * 36 - p[0]) < Math.abs(30 + s.v[b] * 36 - p[0])) b = i; }); return Math.abs(30 + s.v[b] * 36 - p[0]) < 20 ? { i: b } : null; },
+  drag: (s, p, h) => { s.v[h.i] = wzClamp(Math.round((p[0] - 30) / 36), 0, 10); },
+  out: (s) => { const o = dtSort(s), c = {}; o.forEach((v) => { c[v] = (c[v] || 0) + 1; }); const mx = Math.max(...Object.values(c)), mo = Object.keys(c).filter((k) => c[k] === mx); return [wzSay(`(${o.join(' + ')}) : ${o.length} = ${wzN(dtMean(s))}`), wzFacts([['Mittelwert', wzN(dtMean(s)), WZC.g], ['Median', wzN(dtMed(s)), WZC.o], ['Spannweite', wzN(o[o.length - 1] - o[0])], ['Am häufigsten', mx > 1 ? mo.join(', ') : 'keiner']])]; },
+  missions: [['Mittelwert und Median sollen genau 6 sein.', (s) => dtMean(s) === 6 && dtMed(s) === 6], ['Der Mittelwert soll mindestens 2 größer sein als der Median.', (s) => dtMean(s) - dtMed(s) >= 2], ['Mach die Spannweite 0.', (s) => new Set(s.v).size === 1]],
+  tip: 'Der Mittelwert ist der Punkt, an dem die Wippe im Gleichgewicht ist. Ein einzelner Ausreißer zieht ihn stark mit. Der Median ist der mittlere Wert der sortierten Liste, ihn stören Ausreißer kaum. Darum nimmt man ihn zum Beispiel beim Einkommen.' });
+
+wz({ id: 'balken', icon: 'puzzle', col: 'var(--pink)', name: 'Balken-Trick', sub: 'Mal die Textaufgabe als Balken, dann siehst du die Lösung.',
+  s: { sum: 30, d: 6, step: 0 },
+  ctl: (s, api) => [wzR(api, 'Zusammen', 'sum', 10, 60, 1, (v) => `${v} Jahre`, WZC.v), wzR(api, 'Lena ist älter um', 'd', 0, 10, 1, (v) => `${v} Jahre`, WZC.o), wzB(['Unterschied abschneiden', 'Durch 2 teilen', 'Von vorn'][s.step], () => { s.step = (s.step + 1) % 3; api.redo(); }, 'primary')],
+  view: (s) => {
+    const t = (s.sum - s.d) / 2, k = 300 / 35, w = t * k, b = (y, n, extra) => wzV.t(12, y + 26, n, { s: 16, b: 1, a: 'start' }) + wzV.r(64, y, w, 40, 8, `fill:${WZC.b}`) + wzV.t(64 + w / 2, y + 26, s.step === 2 ? wzN(t) : '?', { s: 17, b: 1, f: '#fff' }) + (extra && s.d ? wzV.r(64 + w + (s.step ? 14 : 2), y, s.d * k, 40, 8, `fill:${WZC.o};opacity:${s.step ? 0.45 : 1}`) + wzV.t(64 + w + (s.step ? 14 : 2) + (s.d * k) / 2, y + 26, String(s.d), { s: 15, b: 1, f: '#fff' }) : '');
+    return wzV.svg(420, 170, b(16, 'Tom') + b(68, 'Lena', 1) + wzV.t(12, 146, s.step === 0 ? `Alles zusammen: ${s.sum}` : s.step === 1 ? `Ohne den Unterschied: ${s.sum} − ${s.d} = ${s.sum - s.d}` : `Zwei gleiche Balken: ${s.sum - s.d} : 2 = ${wzN(t)}`, { s: 16, b: 1, a: 'start' }), 'Zwei Balken für Tom und Lena');
+  },
+  out: (s) => { const t = (s.sum - s.d) / 2; return [wzSay(`Lena ist ${s.d} Jahre älter als Tom. Zusammen sind sie ${s.sum}. Wie alt sind beide?`), s.step === 2 ? wzBig(`Tom ${wzN(t)}, Lena ${wzN(t + s.d)}`) : null, s.step === 2 ? wzSay(`Probe: ${wzN(t)} + ${wzN(t + s.d)} = ${s.sum}`) : null]; },
+  missions: [['Löse eine Aufgabe bis zum Ende.', (s) => s.step === 2], ['Tom soll genau 12 sein und Lena 20.', (s) => s.sum === 32 && s.d === 8], ['Lena soll doppelt so alt sein wie Tom.', (s) => s.d > 0 && s.sum === 3 * s.d]],
+  tip: 'Balken zeichnen hilft bei fast jeder Textaufgabe mit „mehr als“, „zusammen“ oder „doppelt so viel“. Als Gleichung sieht es so aus: x + (x + Unterschied) = Summe.' });
+M5_SHELF.alg.push('treppe', 'dreisatz', 'balken'); M5_SHELF.geo.push('beamer'); M5_SHELF.zufall.push('mittel');
+Object.assign(WZ_QUIZ.mathe, { einheit: 'treppe', dreisatz: 'dreisatz', strahl: 'beamer', daten: 'mittel', sach: 'balken', fehler: 'rechenweg' });
+FQ_SUBJECTS.mathe.intro = 'Quizze nach Klassenstufe. Zu jedem Thema gibt es ein Werkzeug zum Ausprobieren.';

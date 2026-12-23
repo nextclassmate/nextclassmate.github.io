@@ -3,9 +3,23 @@
 'use strict';
 
 /* --- Klang --- */
+// Alle Töne laufen über eine gemeinsame Ausgabe: Begrenzer gegen Knacken und etwas Raumklang
 function mi3Ctx() {
-  actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-  if (actx.state === 'suspended') actx.resume();
+  if (!actx) {
+    actx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* nur iPhone */ }
+  }
+  if (!actx.mi3Bus) {
+    const out = actx.destination, bus = actx.createGain(), comp = actx.createDynamicsCompressor(), wet = actx.createGain(), room = actx.createConvolver();
+    comp.threshold.value = -14; comp.ratio.value = 5; comp.attack.value = 0.003; comp.release.value = 0.2;
+    const len = Math.floor(actx.sampleRate * 1.1), ir = actx.createBuffer(2, len, actx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let y = 0; for (let i = 0; i < len; i++) { y = y * 0.55 + (Math.random() * 2 - 1) * 0.45; d[i] = y * (1 - i / len) ** 3; } }
+    room.buffer = ir; wet.gain.value = 0.16;
+    bus.connect(comp); bus.connect(room); room.connect(wet); wet.connect(comp); comp.connect(out);
+    actx.mi3Bus = bus;
+    try { Object.defineProperty(actx, 'destination', { value: bus, configurable: true }); } catch (e) { /* dann ohne Raumklang */ }
+  }
+  if (actx.state !== 'running') actx.resume();
   return actx;
 }
 const mi3Freq = (m) => 440 * 2 ** ((m - 69) / 12);
@@ -25,24 +39,38 @@ function mi3PluckBuf(m, decay, soft, secs) {
   MI3_PLUCK.set(key, buf);
   return buf;
 }
-function mi3Pluck(m, kind = 'gitarre', delay = 0) {
+// Eine Saite kann nur einen Ton haben: Der neue Ton dämpft den alten (choke = Name der Saite)
+const MI3_CHOKE = new Map();
+const MI3_PLUCKS = { gitarre: [0.996, 0.25, 2.5, 0.35, 110, 2600], ukulele: [0.993, 0.15, 1.6, 0.32, 260, 3200], harfe: [0.998, 0.55, 3.2, 0.3, 180, 1800], bass: [0.997, 0.5, 2.8, 0.5, 80, 900] };
+function mi3Pluck(m, kind = 'gitarre', delay = 0, choke = null, vol = 1) {
   try {
-    const ctx = mi3Ctx(), t = ctx.currentTime + delay;
-    const p = { gitarre: [0.996, 0.25, 2.5, 0.35], ukulele: [0.993, 0.15, 1.6, 0.32], harfe: [0.998, 0.55, 3.2, 0.3], bass: [0.997, 0.5, 2.8, 0.5] }[kind] || [0.996, 0.3, 2.5, 0.35];
-    const src = ctx.createBufferSource(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+    const ctx = mi3Ctx(), t = ctx.currentTime + delay, p = MI3_PLUCKS[kind] || MI3_PLUCKS.gitarre;
+    const src = ctx.createBufferSource(), g = ctx.createGain(), lp = ctx.createBiquadFilter(), body = ctx.createBiquadFilter(), bite = ctx.createBiquadFilter();
     src.buffer = mi3PluckBuf(m, p[0], p[1], p[2]);
-    lp.type = 'lowpass'; lp.frequency.value = kind === 'harfe' ? 3500 : 6000;
-    g.gain.setValueAtTime(p[3], t); g.gain.setValueAtTime(p[3], t + p[2] - 0.15); g.gain.linearRampToValueAtTime(0, t + p[2]);
-    src.connect(lp); lp.connect(g); g.connect(ctx.destination); src.start(t);
+    const N = Math.max(2, Math.round(ctx.sampleRate / mi3Freq(m) - 0.5)); src.playbackRate.value = mi3Freq(m) * (N + 0.5) / ctx.sampleRate; // genau stimmen
+    lp.type = 'lowpass'; lp.frequency.value = (kind === 'harfe' ? 3500 : 6000) * (0.45 + 0.55 * vol);
+    body.type = 'peaking'; body.frequency.value = p[4]; body.gain.value = 5; body.Q.value = 1.1; bite.type = 'peaking'; bite.frequency.value = p[5]; bite.gain.value = 2.5; bite.Q.value = 0.8;
+    g.gain.setValueAtTime(p[3] * vol, t); g.gain.setValueAtTime(p[3] * vol, t + p[2] - 0.15); g.gain.linearRampToValueAtTime(0, t + p[2]);
+    src.connect(lp); lp.connect(body); body.connect(bite); bite.connect(g); g.connect(ctx.destination); src.start(t);
+    if (choke != null) { const old = MI3_CHOKE.get(choke); if (old) { try { old.gain.cancelScheduledValues(t); old.gain.setTargetAtTime(0, t, 0.012); } catch (e) { /* schon aus */ } } MI3_CHOKE.set(choke, g); }
   } catch (e) { /* kein Ton */ }
 }
+// Klänge vorab berechnen, damit der erste Ton sofort da ist
+function mi3Warm(notes, kind) {
+  const p = MI3_PLUCKS[kind], l = [...new Set(notes)]; if (!p) return;
+  const step = () => { const end = performance.now() + 6; while (l.length && performance.now() < end) mi3PluckBuf(l.shift(), p[0], p[1], p[2]); if (l.length) setTimeout(step, 24); };
+  if (actx) setTimeout(step, 60);
+}
+let mi3NoiseBuf = null;
+function mi3Noise(ctx) { if (!mi3NoiseBuf) { mi3NoiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = mi3NoiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } return mi3NoiseBuf; }
 // Gehaltene Töne (Bogen, Atem): klingen, solange der Finger drauf bleibt
 function mi3Voice(kind, m) {
   try {
     const ctx = mi3Ctx(), f = mi3Freq(m), t = ctx.currentTime;
     const out = ctx.createGain(), lp = ctx.createBiquadFilter(), nodes = [];
     lp.type = 'lowpass'; out.connect(lp); lp.connect(ctx.destination);
-    const osc = (type, mul, g, det = 0) => { const o = ctx.createOscillator(), gg = ctx.createGain(); o.type = type; o.frequency.value = f * mul; o.detune.value = det; gg.gain.value = g; o.connect(gg); gg.connect(out); o.start(t); nodes.push(o); return o; };
+    const pitched = [];
+    const osc = (type, mul, g, det = 0) => { const o = ctx.createOscillator(), gg = ctx.createGain(); o.type = type; o.frequency.value = f * mul; o.detune.value = det; gg.gain.value = g; o.connect(gg); gg.connect(out); o.start(t); nodes.push(o); pitched.push([o, mul]); return o; };
     const vib = (o, rate, depth, delay) => { const l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = rate; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(depth, t + delay + 0.3); l.connect(lg); lg.connect(o.frequency); l.start(t); nodes.push(l); };
     let level = 0.2, attack = 0.08;
     if (kind === 'bow') { // gestrichen: zwei leicht verstimmte Sägezähne, Vibrato kommt später
@@ -51,7 +79,7 @@ function mi3Voice(kind, m) {
     } else if (kind === 'flute') { // fast reiner Ton plus Luftrauschen
       lp.frequency.value = f * 5; attack = 0.06; level = 0.28;
       vib(osc('sine', 1, 0.65), 4.8, f * 0.006, 0.35); osc('sine', 2, 0.1); osc('triangle', 3, 0.03);
-      const b = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      const b = mi3Noise(ctx);
       const n = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), ng = ctx.createGain(); n.buffer = b; n.loop = true; bp.type = 'bandpass'; bp.frequency.value = f * 2; bp.Q.value = 1.5; ng.gain.value = 0.05; n.connect(bp); bp.connect(ng); ng.connect(out); n.start(t); nodes.push(n);
     } else { // Blech: Filter öffnet sich beim Anblasen
       lp.Q.value = 1.4; lp.frequency.setValueAtTime(f * 1.2, t); lp.frequency.linearRampToValueAtTime(f * 7, t + 0.09); lp.frequency.linearRampToValueAtTime(f * 5, t + 0.4); attack = 0.04; level = 0.22;
@@ -64,7 +92,8 @@ function mi3Voice(kind, m) {
       const n = ctx.currentTime; out.gain.cancelScheduledValues(n); out.gain.setValueAtTime(Math.max(0.0001, out.gain.value), n); out.gain.setTargetAtTime(0.0001, n, kind === 'bow' ? 0.08 : 0.04);
       nodes.forEach((o) => { try { o.stop(n + 0.5); } catch (e) { /* schon gestoppt */ } });
     };
-    setTimeout(stop, 8000); // Sicherung
+    stop.slide = (m2) => { const n = ctx.currentTime, f2 = mi3Freq(m2); pitched.forEach(([o, mul]) => o.frequency.setTargetAtTime(f2 * mul, n, kind === 'bow' ? 0.022 : 0.008)); }; // Ton wechseln, ohne neu anzusetzen
+    setTimeout(stop, 20000); // Sicherung
     return stop;
   } catch (e) { return () => {}; }
 }
@@ -90,7 +119,9 @@ function mi3Flash(b, cls = 'down', ms = 180) { if (!b) return; b.classList.remov
 // „Ton finden“: eine Note wird gezeigt, man spielt sie auf dem Instrument
 const mi3Ex = { on: false, target: null, n: 0, right: 0, tries: 0, last: null, ui: null };
 const MI3_ROUND = 10;
-function mi3Hit(m) {
+// slide: Der Ton entstand beim Rutschen, dann zählt er nicht als Fehler
+function mi3Hit(m, slide = false) {
+  if (typeof m8OnHit === 'function') m8OnHit(m, slide);
   if (!mi3Ex.on || mi3Ex.target == null) return;
   if (m === mi3Ex.target) {
     if (mi3Ex.tries === 0) mi3Ex.right++;
@@ -98,7 +129,7 @@ function mi3Hit(m) {
     mi3Ex.ui?.result(true);
     setTimeout(() => { if (mi3Ex.n >= MI3_ROUND) mi3ExDone(); else mi3ExNext(); mi3Ex.ui?.draw(); }, 700);
     mi3Ex.target = null;
-  } else { mi3Ex.tries++; buzz?.([15, 30, 15]); mi3Ex.ui?.result(false, m); }
+  } else if (!slide) { mi3Ex.tries++; buzz?.([15, 30, 15]); mi3Ex.ui?.result(false, m); }
 }
 function mi3ExNext() {
   const def = MI3_DEFS[mi3.cur]; const pool = def.pool().filter((m) => m !== mi3Ex.last);
@@ -193,23 +224,30 @@ function mi3Strings(cfg) {
     Array.from({ length: cfg.frets + 1 }, (_, f) => {
       const m = open + f;
       const b = el('button', { class: `mi3-fret ${f === 0 ? 'open' : ''} ${[3, 5, 7, 9, 12].includes(f) && cfg.fretted ? 'dotf' : ''}`, 'aria-label': `${mi3Name(m)} auf der ${mi3Short(open)}-Saite${f ? `, ${cfg.fretted ? `Bund ${f}` : `${f} Halbtöne`}` : ', leer'}` }, el('i', { class: 'mi3-lab' }, mi3Short(m)));
-      let stop = null;
-      const up = () => { if (stop) { stop(); stop = null; } b.classList.remove('down'); };
-      b.addEventListener('pointerdown', (e) => {
-        e.preventDefault(); buzz?.(4);
-        if (cfg.hold) { stop = cfg.play(m, r); b.classList.add('down'); try { b.setPointerCapture(e.pointerId); } catch (x) { /* egal */ } } else { cfg.play(m, r); mi3Flash(b); }
-        mi3Flash(wrap.querySelector(`.mi3-nrow[data-r="${r}"]`), 'vib', 400);
-        cfg.onNote?.(m); mi3Hit(m);
-      });
-      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => b.addEventListener(ev, up));
+      b.dataset.k = `${r}|${f}`;
       cells.set(`${r}|${f}`, b);
       return b;
     })));
+  // Jeder Finger wird einzeln verfolgt: greifen, über Bünde rutschen und quer über die Saiten streichen
+  const touch = new Map();
+  const at = (e) => { const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.mi3-fret'); return b && wrap.contains(b) ? b : null; };
+  const go = (T, b) => {
+    if (!b || b === T.b) return;
+    const [r, f] = b.dataset.k.split('|').map(Number), m = cfg.strings[r] + f, same = T.r === r, slide = !!T.b;
+    if (cfg.hold) { T.b?.classList.remove('down'); if (T.stop && same) T.stop.slide?.(m); else { T.stop?.(); T.stop = cfg.play(m, r); } b.classList.add('down'); } else { cfg.play(m, r); mi3Flash(b); }
+    mi3Flash(wrap.querySelector(`.mi3-nrow[data-r="${r}"]`), 'vib', 400);
+    T.b = b; T.r = r; buzz?.(4); cfg.onNote?.(m); mi3Hit(m, slide);
+  };
+  wrap.addEventListener('pointerdown', (e) => { const b = e.target.closest('.mi3-fret'); if (!b) return; e.preventDefault(); try { wrap.setPointerCapture(e.pointerId); } catch (x) { /* egal */ } const T = {}; touch.set(e.pointerId, T); go(T, b); });
+  wrap.addEventListener('pointermove', (e) => { const T = touch.get(e.pointerId); if (T) go(T, at(e)); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => wrap.addEventListener(ev, (e) => { const T = touch.get(e.pointerId); if (!T) return; touch.delete(e.pointerId); T.stop?.(); T.b?.classList.remove('down'); }));
   body.forEach((row, i) => row.setAttribute('data-r', rows[i].r));
   wrap.append(head, ...body);
   const scroller = el('div', { class: 'mi3-neck-wrap' }, wrap);
+  const shift = (d) => el('button', { class: 'btn small-btn', onclick: () => scroller.scrollBy({ left: d * scroller.clientWidth * 0.7, behavior: 'smooth' }) }, d < 0 ? 'Tiefere Bünde' : 'Höhere Bünde');
+  const node = el('div', {}, scroller, cfg.fretted ? el('div', { class: 'row gap mi3-shift' }, shift(-1), shift(1)) : null);
   const api = {
-    node: scroller,
+    node,
     showChord(shape) { // shape: Bund je Saite (tief → hoch), -1 = nicht spielen
       api.clearHint(); chordDots = shape;
       shape.forEach((f, r) => { if (f >= 0) cells.get(`${r}|${f}`)?.classList.add('dot'); else wrap.querySelector(`.mi3-nrow[data-r="${r}"]`)?.classList.add('mute'); });
@@ -217,6 +255,8 @@ function mi3Strings(cfg) {
     hint(m) {
       api.clearHint();
       cfg.strings.forEach((open, r) => { const f = m - open; if (f >= 0 && f <= cfg.frets) cells.get(`${r}|${f}`)?.classList.add('hint'); });
+      const h = [...wrap.querySelectorAll('.hint')], in_ = (b) => b.offsetLeft >= scroller.scrollLeft && b.offsetLeft + b.offsetWidth <= scroller.scrollLeft + scroller.clientWidth;
+      if (h.length && !h.some(in_)) scroller.scrollTo({ left: Math.max(0, Math.min(...h.map((b) => b.offsetLeft)) - 60), behavior: 'smooth' });
     },
     clearHint() { chordDots = null; wrap.querySelectorAll('.dot,.hint').forEach((b) => b.classList.remove('dot', 'hint')); wrap.querySelectorAll('.mute').forEach((b) => b.classList.remove('mute')); },
     strum(shape, down = true) {
@@ -248,7 +288,9 @@ function mi3Floete(def) {
   const noteOut = el('div', { class: 'mi3-noteout' }, 'Halte Löcher zu und puste');
   const current = () => { const code = holes.map((h) => (h ? '1' : '0')).join(''); return FLOETE_GRIFFE.find(([, g]) => g === code)?.[0] ?? null; };
   const showNote = () => { const m = current(); noteOut.replaceChildren(...(m == null ? [el('span', { class: 'muted' }, 'Diesen Griff kennt die Übung nicht')] : [el('b', {}, mi3Name(m)), el('span', { class: 'muted small' }, ` (${mi3Short(m)})`)])); };
-  const holeBtns = holes.map((_, i) => el('button', { class: `mi3-hole ${i === 0 ? 'thumb' : ''} ${i >= 6 ? 'small' : ''}`, 'aria-label': i === 0 ? 'Daumenloch hinten' : `Loch ${i}`, 'aria-pressed': 'false', onclick: () => { holes[i] = !holes[i]; paint(); showNote(); } }, i === 0 ? 'D' : String(i)));
+  const holeBtns = holes.map((_, i) => el('button', { class: `mi3-hole ${i === 0 ? 'thumb' : ''} ${i >= 6 ? 'small' : ''}`, 'aria-label': i === 0 ? 'Daumenloch hinten' : `Loch ${i}`, 'aria-pressed': 'false', onpointerdown: (e) => { e.preventDefault(); flip(i); }, onclick: (e) => { if (!e.detail) flip(i); } }, i === 0 ? 'D' : String(i)));
+  // Während du pustest, wechselt der Ton sofort mit dem Griff
+  const flip = (i) => { holes[i] = !holes[i]; paint(); showNote(); const m = current(); if (stop && m != null) { stop.slide?.(m + 12); mi3Hit(m, true); } };
   const paint = () => holeBtns.forEach((b, i) => { b.classList.toggle('closed', holes[i]); b.setAttribute('aria-pressed', holes[i] ? 'true' : 'false'); });
   const blow = el('button', { class: 'mi3-blow' }, '💨 Pusten (gedrückt halten)');
   const end = () => { if (stop) { stop(); stop = null; } blow.classList.remove('down'); };
@@ -279,7 +321,8 @@ function mi3Trompete(def) {
   const noteOut = el('div', { class: 'mi3-noteout' });
   const cur = () => TROMP_NATUR[lip][0] - TROMP_VENTIL[v.map((x) => (x ? 1 : 0)).join('')];
   const show = () => { const m = cur(); const d = TROMP_VENTIL[v.map((x) => (x ? 1 : 0)).join('')]; noteOut.replaceChildren(el('b', {}, mi3Name(m)), el('span', { class: 'muted small' }, ` (${mi3Short(m)})${d ? ` · Ventile: ${d} ${d === 1 ? 'Halbton' : 'Halbtöne'} tiefer` : ' · ohne Ventil'}`)); };
-  const vBtns = v.map((_, i) => el('button', { class: 'mi3-valve', 'aria-pressed': 'false', onclick: () => { v[i] = !v[i]; paint(); show(); } }, el('span', { class: 'mi3-vcap' }), el('b', {}, String(i + 1))));
+  const vBtns = v.map((_, i) => el('button', { class: 'mi3-valve', 'aria-pressed': 'false', onpointerdown: (e) => { e.preventDefault(); press(i); }, onclick: (e) => { if (!e.detail) press(i); } }, el('span', { class: 'mi3-vcap' }), el('b', {}, String(i + 1))));
+  const press = (i) => { v[i] = !v[i]; paint(); show(); if (stop) { stop.slide?.(cur()); mi3Hit(cur(), true); } };
   const lipBox = el('div', { class: 'segmented small-seg mi3-lips' });
   const paint = () => {
     vBtns.forEach((b, i) => { b.classList.toggle('down', v[i]); b.setAttribute('aria-pressed', v[i] ? 'true' : 'false'); });
@@ -313,16 +356,17 @@ function mi3Row(def, kind) {
     return b;
   });
   box.append(...btns);
-  let last = null;
-  const hit = (b) => {
-    if (!b || b === last) return; last = b;
+  const last = new Map(); // je Finger die letzte Saite
+  const hit = (b, id) => {
+    if (!b || !box.contains(b) || last.get(id) === b) return; last.set(id, b);
     const m = Number(b.dataset.m);
     def.sound(m); mi3Flash(b, kind === 'harfe' ? 'vib' : 'down', kind === 'harfe' ? 400 : 180); buzz?.(3); mi3Hit(m);
   };
   // Wischen = Glissando (wie mit dem Finger über die Harfe)
-  box.addEventListener('pointerdown', (e) => { e.preventDefault(); last = null; try { box.setPointerCapture(e.pointerId); } catch (x) { /* egal */ } hit(e.target.closest('.mi3-bar')); });
-  box.addEventListener('pointermove', (e) => { if (!box.hasPointerCapture?.(e.pointerId)) return; const t = document.elementFromPoint(e.clientX, e.clientY); hit(t?.closest?.('.mi3-bar')); });
-  ['pointerup', 'pointercancel'].forEach((ev) => box.addEventListener(ev, () => { last = null; }));
+  box.addEventListener('pointerdown', (e) => { e.preventDefault(); last.set(e.pointerId, null); try { box.setPointerCapture(e.pointerId); } catch (x) { /* egal */ } hit(e.target.closest('.mi3-bar'), e.pointerId); });
+  box.addEventListener('pointermove', (e) => { if (!last.has(e.pointerId)) return; for (const v of e.getCoalescedEvents?.() || [e]) hit(document.elementFromPoint(v.clientX, v.clientY)?.closest?.('.mi3-bar'), e.pointerId); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => box.addEventListener(ev, (e) => last.delete(e.pointerId)));
+  if (kind === 'harfe') mi3Warm(notes, 'harfe');
   def.ui = {
     hint(m) { def.ui.clearHint(); btns.find((b) => Number(b.dataset.m) === m)?.classList.add('hint'); },
     clearHint() { btns.forEach((b) => b.classList.remove('hint')); },
@@ -494,12 +538,12 @@ function mi3Card() {
   if (!def) {
     mi3Ex.on = false; mi3Ex.done = false;
     box.append(el('div', { class: 'card' },
-      el('h2', {}, '🎼 Instrumente ausprobieren'),
-      el('p', { class: 'muted small' }, 'Jedes Instrument hat eine eigene Oberfläche und klingt anders. Bei jedem lernst du, wie der Ton entsteht, und kannst Töne suchen und ein Quiz machen.'),
+      el('h2', {}, 'Instrumente'),
+      el('p', { class: 'muted small' }, 'Such dir eins aus. Du kannst frei spielen, Lieder lernen und Aufgaben lösen.'),
       el('div', { class: 'mi3-gallery' }, Object.entries(MI3_DEFS).map(([k, d]) => el('button', { class: 'mi3-tile', style: `--c:${d.col}`, onclick: () => { mi3.cur = k; mi3Save(); mi3Rerender(); window.scrollTo({ top: 0 }); } },
-        el('span', { class: 'mi3-tile-ic' }, d.ic), el('b', {}, d.name), el('small', {}, d.fam), mi3.stars[k] ? el('em', {}, '⭐'.repeat(mi3.stars[k])) : null)),
-        el('button', { class: 'mi3-tile', style: '--c:#4f46e5', onclick: () => { musTab = 'spielen'; localStorage.setItem('schulplaner.musictab', 'spielen'); renderMusic(); } }, el('span', { class: 'mi3-tile-ic' }, '🎹'), el('b', {}, 'Klavier & Co.'), el('small', {}, 'Tasteninstrument')),
-        el('button', { class: 'mi3-tile', style: '--c:#7c3aed', onclick: () => { musTab = 'spielen'; localStorage.setItem('schulplaner.musictab', 'spielen'); renderMusic(); setTimeout(() => $('#music-main .mus-drums')?.scrollIntoView({ behavior: 'smooth' }), 50); } }, el('span', { class: 'mi3-tile-ic' }, '🥁'), el('b', {}, 'Schlagzeug'), el('small', {}, 'Schlaginstrument')))));
+        m8Art(k) || el('span', { class: 'mi3-tile-ic' }, d.ic), el('b', {}, d.name), el('small', {}, d.fam), mi3.stars[k] ? el('em', {}, '★'.repeat(mi3.stars[k])) : null)),
+        el('button', { class: 'mi3-tile', style: '--c:#4f46e5', onclick: () => { musTab = 'spielen'; localStorage.setItem('schulplaner.musictab', 'spielen'); renderMusic(); } }, m8Art('klavier'), el('b', {}, 'Klavier & Co.'), el('small', {}, 'Tasteninstrument')),
+        el('button', { class: 'mi3-tile', style: '--c:#7c3aed', onclick: () => { musTab = 'spielen'; localStorage.setItem('schulplaner.musictab', 'spielen'); renderMusic(); setTimeout(() => $('#music-main .mus-drums')?.scrollIntoView({ behavior: 'smooth' }), 50); } }, m8Art('drums'), el('b', {}, 'Schlagzeug'), el('small', {}, 'Schlaginstrument')))));
     return box;
   }
   if (mi3Ex.for !== mi3.cur) { mi3Ex.on = false; mi3Ex.done = false; mi3Ex.for = mi3.cur; }
@@ -508,11 +552,12 @@ function mi3Card() {
   const lab = el('label', { class: 'switch-label small' }, el('input', { type: 'checkbox', checked: mi3.labels, onchange: (e) => { mi3.labels = e.target.checked; mi3Save(); box.classList.toggle('mi3-nolab', !mi3.labels); } }), ' Notennamen');
   if (def.strings) {
     const neck = mi3Strings({ strings: def.strings, frets: def.frets, fretted: !def.hold, hold: def.hold, fingers: def.fingers, cls: def.cls,
-      play: (m, r, delay = 0) => (def.hold ? mi3Voice('bow', m) : mi3Pluck(m, mi3.cur, delay)) });
+      play: (m, r, delay = 0) => (def.hold ? mi3Voice('bow', m) : mi3Pluck(m, mi3.cur, delay, `${mi3.cur}${r}`)) });
     def.ui = neck;
     play = el('div', { class: 'card mi3-play' }, neck.node,
-      el('p', { class: 'muted small' }, def.hold ? 'Finger auf ein Feld legen und halten: Der Bogen streicht, solange du drückst. Ganz links ist die leere Saite, oben siehst du, welcher Finger greift.' : 'Tippe auf ein Feld: „leer“ ist die Saite ohne Finger, weiter rechts greifst du einen Bund. Wisch nach rechts, um mehr Bünde zu sehen.'),
-      def.chords ? mi3ChordBar(neck, def.chords, def) : null);
+      el('p', { class: 'muted small' }, def.hold ? 'Finger auf ein Feld legen und halten: Der Bogen streicht, solange du drückst. Ganz links ist die leere Saite, oben siehst du, welcher Finger greift. Rutsch auf einer Saite, dann gleitet der Ton.' : 'Tippe auf ein Feld: „leer“ ist die Saite ohne Finger, weiter rechts greifst du einen Bund. Du kannst auch rutschen oder quer über die Saiten streichen.'),
+      def.chords ? (typeof m8Strum === 'function' ? m8Strum(def, neck) : mi3ChordBar(neck, def.chords, def)) : null);
+    if (!def.hold) mi3Warm(def.strings.flatMap((o) => range(o, o + 5)), mi3.cur);
   } else if (mi3.cur === 'floete') play = mi3Floete(def);
   else if (mi3.cur === 'trompete') play = mi3Trompete(def);
   else play = el('div', { class: 'card mi3-play' }, mi3Row(def, mi3.cur), el('p', { class: 'muted small' }, mi3.cur === 'harfe' ? 'Tippe auf eine Saite oder wisch quer darüber.' : 'Tippe oder wisch über die ' + (mi3.cur === 'pan' ? 'Röhren.' : 'Stäbe.')));
@@ -520,12 +565,11 @@ function mi3Card() {
   box.append(
     el('div', { class: 'card mi3-head', style: `--c:${def.col}` },
       el('div', { class: 'row gap wrap' }, el('button', { class: 'btn small-btn', onclick: () => { mi3.cur = null; mi3Save(); def.ui = null; mi3Rerender(); } }, '← Alle Instrumente'), el('span', { class: 'grow' }), lab),
-      el('div', { class: 'mi3-title' }, el('span', { class: 'mi3-title-ic' }, def.ic), el('div', {}, el('h2', {}, def.name), el('span', { class: 'mi3-fam' }, def.fam))),
-      el('div', { class: 'mi3-switch' }, Object.entries(MI3_DEFS).map(([k, d]) => el('button', { class: k === mi3.cur ? 'active' : '', title: d.name, 'aria-label': d.name, onclick: () => { mi3.cur = k; mi3Save(); def.ui = null; mi3Ex.on = false; mi3Ex.done = false; mi3Rerender(); } }, d.ic)))),
-    play,
+      el('div', { class: 'mi3-title' }, m8Art(mi3.cur) || el('span', { class: 'mi3-title-ic' }, def.ic), el('div', {}, el('h2', {}, def.name), el('span', { class: 'mi3-fam' }, def.fam))),
+      el('div', { class: 'mi3-switch' }, Object.entries(MI3_DEFS).map(([k, d]) => el('button', { class: k === mi3.cur ? 'active' : '', title: d.name, 'aria-label': d.name, onclick: () => { mi3.cur = k; mi3Save(); def.ui = null; mi3Ex.on = false; mi3Ex.done = false; mi3Rerender(); } }, m8Art(k) || d.ic)))),
+    ...(typeof m8Tasks === 'function' ? m8Tasks(def, play) : [play, mi3ExCard(def)]),
     el('div', { class: 'card mi3-learn' }, el('h2', {}, '📖 So funktioniert es'), el('p', {}, def.how),
       el('div', { class: 'mi3-facts' }, def.facts.map(([k, v]) => el('div', { class: 'x-row' }, el('span', {}, k), el('b', {}, v))))),
-    mi3ExCard(def),
     mi3QuizCard(def));
   return box;
 }

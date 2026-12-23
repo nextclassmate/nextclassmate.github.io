@@ -144,7 +144,7 @@ const FQ_SUBJECTS = {
       { id: 'signal', icon: '🚦', name: 'Signalwörter', sub: 'Welche Zeitform passt?',
         make: () => { const [w, a] = fq.pick(EN_SIGNAL); return { text: `Signalwort „${w}“: Welche Zeitform?`, ans: a, opts: fq.mix([a, ...fq.mix(EN_TENSES.filter((x) => x !== a)).slice(0, 3)]), info: `„${w}“ → ${a}` }; } },
     ],
-    extra: () => el('button', { class: 'card fq-vocab', onclick: () => openEnglishTrainer() }, el('span', { class: 'fq-mi' }, '🗂️'), el('span', { class: 'grow' }, el('b', {}, 'Vokabeln üben'), el('span', { class: 'muted small' }, 'Deine Englisch-Karteikarten, auch per Foto einscannen')), el('span', { class: 'chat-go' }, '›')),
+    extra: () => el('button', { class: 'card fq-vocab', onclick: () => openVocab('en') }, el('span', { class: 'fq-mi' }, '🗂️'), el('span', { class: 'grow' }, el('b', {}, 'Vokabeln üben'), el('span', { class: 'muted small' }, 'Fertige Wortpakete und deine eigenen Karten')), el('span', { class: 'chat-go' }, '›')),
   },
 };
 
@@ -156,6 +156,7 @@ function renderFach(subj) {
   const S = FQ_SUBJECTS[subj], box = $(`#${subj}-main`);
   if (!box) return;
   const modeId = fqs.mode[subj];
+  if (!modeId && S.home) { box.replaceChildren(...S.home()); return; }
   if (!modeId) {
     box.replaceChildren(
       el('div', { class: 'card geo-intro', style: `--c:${S.color}` }, el('div', { class: 'geo-globe' }, S.icon), el('div', {}, el('h2', {}, S.title), el('p', { class: 'muted small' }, S.intro))),
@@ -174,7 +175,7 @@ function renderFach(subj) {
   // Dieselbe Frage steht schon da: nicht neu bauen, sonst geht Getipptes verloren
   if (r.q && !r.result && r.body?.q === r.q && box.contains(r.body.node)) return;
   const back = () => { fqs.mode[subj] = null; fqs.run = null; fqSave(); renderFach(subj); };
-  const head = el('div', { class: 'geo-head' }, el('button', { class: 'btn small-btn', onclick: back }, '‹ Alle Spiele'), el('b', { class: 'grow' }, `${m.icon} ${m.name}`),
+  const head = el('div', { class: 'geo-head' }, el('button', { class: 'btn small-btn', onclick: back }, S.home ? '‹ Zurück' : '‹ Alle Spiele'), el('b', { class: 'grow' }, `${m.icon} ${m.name}`),
     el('span', { class: 'geo-stats' }, el('span', { class: 'geo-pts' }, `⭐ ${r.score}`), el('span', { class: 'muted' }, ` · Frage ${Math.min(r.n + 1, r.total)}${endless ? '' : `/${r.total}`}`),
       r.style === 'blitz' && !r.result ? el('span', { class: 'fq-time' }, fqClockText(r)) : null,
       r.style === 'leben' ? el('span', { class: 'fq-lives', 'aria-label': `${r.lives} Leben` }, [1, 2, 3].map((n) => el('i', { class: n <= r.lives ? '' : 'off' }))) : null,
@@ -318,7 +319,7 @@ function fqResult(subj, m) {
           fqs.run = { subj, mode: m.id, n: 0, score: 0, right: 0, streak: 0, best: 0, missed: [], q: null, locked: false, result: null, seen: [], queue: miss, style: 'klassisch', total: miss.length }; renderFach(subj);
         } }, `🎯 Meine ${r.missed.length} Fehler üben`) : null,
         el('button', { class: `btn ${(r.missed || []).length ? '' : 'primary'}`, onclick: () => { fqs.run = null; renderFach(subj); } }, '↻ Nochmal spielen'),
-        el('button', { class: 'btn', onclick: () => { fqs.mode[subj] = null; fqs.run = null; fqSave(); renderFach(subj); } }, 'Andere Spiele'))),
+        el('button', { class: 'btn', onclick: () => { fqs.mode[subj] = null; fqs.run = null; fqSave(); renderFach(subj); } }, FQ_SUBJECTS[subj].home ? 'Fertig' : 'Andere Spiele'))),
     (r.missed || []).length ? el('div', { class: 'card fq-review' }, el('h2', {}, '📝 Das merkst du dir'),
       ...r.missed.map((q) => el('div', { class: 'fq-rv' }, el('p', { class: 'small' }, q.pre ? `${q.pre} ` : '', el('b', {}, String(q.text).replace(/\*/g, ''))), el('p', { class: 'small' }, '✅ ', el('b', {}, fqSolution(q)), q.info ? el('span', { class: 'muted' }, ` · ${q.info}`) : null)))) : null,
     el('div', { class: 'card' }, el('h2', {}, '⭐ Deine Bestenliste'), rank(list, (x) => x.score === r.score && x.date === todayIso())),

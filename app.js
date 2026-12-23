@@ -523,7 +523,7 @@ $('#tab-menu').addEventListener('click', (e) => { e.stopPropagation(); toggleMen
 $('#top-menu').addEventListener('click', openMenu);
 $('#side-scrim').addEventListener('click', () => closeMenu(true));
 $$('.side-menu button[data-view]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.view === 'cards') openDeckId = null; showView(b.dataset.view); }));
-$('.side-menu [data-go="english"]').addEventListener('click', () => openEnglishTrainer());
+$('.side-menu [data-go="english"]').addEventListener('click', () => openVocab());
 $('.side-menu [data-go="rechner"]').addEventListener('click', () => { if (typeof calc !== 'undefined' && calc.mode === 'sprint') { calc.mode = 'calc'; saveCalc?.(); } showView('calc'); });
 $('.side-menu [data-go="flixshop"]').addEventListener('click', () => { showView('rewards'); setTimeout(() => document.getElementById('flix-shop')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); });
 // Eingeklappt: ein Tipp auf die Leiste klappt sie sofort aus (statt gleich zu wechseln). Mit Maus: drüberfahren reicht.
@@ -543,18 +543,6 @@ $('.side-menu [data-go="flixshop"]').addEventListener('click', () => { showView(
 (() => { let x0 = null; const m = $('#side-menu');
   m.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
   m.addEventListener('touchend', (e) => { if (x0 != null && e.changedTouches[0].clientX - x0 < -60) closeMenu(true); x0 = null; }, { passive: true }); })();
-// Englisch: vorhandenen Englisch-Stapel öffnen oder einen neuen anlegen
-function openEnglishTrainer() {
-  let d = state.decks.find((x) => /engl/i.test(`${x.subject} ${x.front} ${x.name}`));
-  if (!d) {
-    ensureSubject('Englisch');
-    d = { id: uid(), name: 'Englisch Vokabeln', subject: 'Englisch', front: 'Englisch', back: 'Deutsch', dir: 'ab', created: todayIso(), cards: [] };
-    state.decks.push(d); save();
-    toast('Ich hab dir einen Englisch-Stapel angelegt 🇬🇧');
-  }
-  openDeckId = d.id; showView('cards');
-  if (!d.cards.length) setTimeout(() => openImport(d), 250);
-}
 $$('.tabbar button[data-view]').forEach((b) => b.addEventListener('click', () => {
   if (b.dataset.view === 'cards' && currentView === 'cards') openDeckId = null;
   showView(b.dataset.view);
@@ -4120,100 +4108,6 @@ function deckStats(deck) {
   deck.cards.forEach((c) => boxes[Math.min(5, c.box || 0)]++);
   return { boxes, total: deck.cards.length, due: dueCards(deck).length, known: boxes[4] + boxes[5] };
 }
-function boxBar(deck) {
-  const s = deckStats(deck);
-  if (!s.total) return el('div', { class: 'box-bar empty' });
-  return el('div', { class: 'box-bar', title: BOX_NAMES.map((n, i) => `${n}: ${s.boxes[i]}`).join(' · ') },
-    s.boxes.map((n, i) => n ? el('span', { class: `b${i}`, style: `flex:${n}` }) : null));
-}
-
-function renderCards() {
-  const all = decks();
-  const dueTotal = all.reduce((n, d) => n + dueCards(d).length, 0);
-  const deck = openDeckId && deckById(openDeckId);
-  if (!deck) openDeckId = null;
-  $('#view-cards').dataset.title = deck ? deck.name : 'Karteikarten';
-  $('#view-title').textContent = $('#view-cards').dataset.title;
-
-  // Kopfkarte
-  const hero = $('#cards-hero');
-  if (deck) {
-    const s = deckStats(deck);
-    hero.replaceChildren(
-      el('button', { class: 'hero-back', onclick: () => { openDeckId = null; renderCards(); } }, '‹ Alle Stapel'),
-      el('p', { class: 'date' }, [deck.subject, `${deck.front || 'Vorderseite'} → ${deck.back || 'Rückseite'}`].filter(Boolean).join(' · ')),
-      el('div', { class: 'cards-big' }, el('b', {}, s.due), el('span', {}, s.due === 1 ? 'Karte fällig' : 'Karten fällig')),
-      el('div', { class: 'hero-actions' },
-        el('button', { class: 'hero-btn', disabled: !s.due, onclick: () => startLearn([deck], false) }, s.due ? '▶ Jetzt lernen' : 'Heute alles gelernt ✓'),
-        s.total > 0 && el('button', { class: 'hero-btn ghost', onclick: () => startLearn([deck], true) }, 'Alle üben')),
-    );
-  } else if (!all.length) {
-    hero.replaceChildren(
-      el('p', { class: 'date' }, 'Karteikarten'),
-      el('p', { class: 'greet' }, 'Vokabeln lernen, ohne abzuschreiben'),
-      el('p', { class: 'hero-motivate' }, 'Fotografier deine Vokabelliste, die App macht daraus Karten. Was du schon weißt, kommt seltener dran.'),
-      el('div', { class: 'hero-actions' }, el('button', { class: 'hero-btn', onclick: () => openDeck() }, '＋ Ersten Stapel anlegen')),
-    );
-  } else {
-    hero.replaceChildren(
-      el('p', { class: 'date' }, 'Heute zu lernen'),
-      el('div', { class: 'cards-big' }, el('b', {}, dueTotal), el('span', {}, dueTotal === 1 ? 'Karte fällig' : 'Karten fällig')),
-      el('div', { class: 'hero-actions' },
-        el('button', { class: 'hero-btn', disabled: !dueTotal, onclick: () => startLearn(all, false) }, dueTotal ? '▶ Alles Fällige lernen' : 'Für heute alles gelernt 🎉')),
-    );
-  }
-
-  const main = $('#cards-main');
-  if (deck) { main.replaceChildren(...deckDetail(deck)); return; }
-  main.replaceChildren(
-    el('div', { class: 'deck-grid' },
-      all.map((d) => {
-        const s = deckStats(d);
-        return el('button', { class: 'card deck-card', style: `--c:${subjectColor(d.subject)}`, onclick: () => { openDeckId = d.id; renderCards(); window.scrollTo(0, 0); } },
-          el('div', { class: 'gc-head' },
-            el('span', { class: 'deck-name' }, d.name),
-            el('span', { class: 'spacer' }),
-            s.due > 0 && el('span', { class: 'due-pill' }, `${s.due} fällig`)),
-          el('div', { class: 'muted small' }, [d.subject, `${s.total} ${s.total === 1 ? 'Karte' : 'Karten'}`, s.total ? `${s.known} sitzen` : null].filter(Boolean).join(' · ')),
-          boxBar(d));
-      }),
-      el('button', { class: 'card deck-card add', onclick: () => openDeck() }, el('span', { class: 'plus' }, '＋'), 'Neuer Stapel')),
-    el('div', { class: 'card how-card' },
-      el('h2', {}, 'So funktioniert’s'),
-      el('div', { class: 'boxes-explain' }, BOX_NAMES.map((n, i) => el('span', { class: `bx b${i}` }, n))),
-      el('p', { class: 'muted small' }, 'Weißt du eine Karte, rutscht sie ein Fach weiter und kommt erst später wieder (nach 1, 3, 7, 14 und 30 Tagen). Weißt du sie nicht, fängt sie wieder vorne an. So übst du genau das, was noch nicht sitzt.')),
-  );
-}
-
-function deckDetail(deck) {
-  const s = deckStats(deck);
-  const rows = deck.cards.map((c) => el('li', { class: 'card-row' },
-    el('span', { class: `box-dot b${Math.min(5, c.box || 0)}`, title: BOX_NAMES[Math.min(5, c.box || 0)] }),
-    el('input', { value: c.q, 'aria-label': deck.front || 'Vorderseite', onchange: (e) => { c.q = e.target.value.trim(); save(); } }),
-    el('input', { value: c.a, 'aria-label': deck.back || 'Rückseite', onchange: (e) => { c.a = e.target.value.trim(); save(); } }),
-    el('button', { class: 'row-del', 'aria-label': 'Karte löschen', onclick: () => { deck.cards = deck.cards.filter((x) => x !== c); save(); renderCards(); } }, '×')));
-  return [
-    el('div', { class: 'row gap wrap deck-tools' },
-      el('button', { class: 'btn primary', onclick: () => openImport(deck) }, '📷 Karten hinzufügen'),
-      s.total >= 2 && el('button', { class: 'btn', onclick: () => startQuiz(deck) }, '🎯 Quiz'),
-      el('span', { class: 'spacer' }),
-      el('button', { class: 'btn dir-btn', title: 'Abfrage-Richtung umdrehen', onclick: () => { deck.dir = deck.dir === 'ba' ? 'ab' : 'ba'; save(); renderCards(); toast('Abfrage-Richtung gewechselt'); } },
-        'Abfrage: ', el('b', {}, deck.dir === 'ba' ? `${deck.back} → ${deck.front}` : `${deck.front} → ${deck.back}`), ' ⇄'),
-      el('button', { class: 'btn', onclick: () => openDeck(deck) }, '✎ Stapel')),
-    el('div', { class: 'card' },
-      el('div', { class: 'deck-stats' },
-        el('div', {}, el('b', {}, s.boxes[0]), el('span', {}, 'neu')),
-        el('div', {}, el('b', {}, s.boxes[1] + s.boxes[2] + s.boxes[3]), el('span', {}, 'am Lernen')),
-        el('div', {}, el('b', {}, s.known), el('span', {}, 'sitzen'))),
-      boxBar(deck)),
-    el('div', { class: 'card' },
-      el('h2', {}, `${s.total} ${s.total === 1 ? 'Karte' : 'Karten'}`),
-      s.total
-        ? el('ul', { class: 'card-list' }, el('li', { class: 'card-row head' }, el('span'), el('span', {}, deck.front || 'Vorderseite'), el('span', {}, deck.back || 'Rückseite'), el('span')), rows)
-        : el('div', { class: 'empty-state' }, 'Noch keine Karten. Tippe auf „Karten hinzufügen“ und fotografiere deine Vokabelliste.')),
-  ];
-}
-
 /* Stapel anlegen / bearbeiten */
 const dlgDeck = $('#dlg-deck');
 let editingDeck = null;
@@ -4264,101 +4158,10 @@ setupDialog(dlgDeck, (action, f) => {
   save(); render();
 });
 
-/* Lernen */
-const dlgLearn = $('#dlg-learn');
-let learn = null;
 function shuffle(a) {
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
-function startLearn(deckList, practice) {
-  const queue = [];
-  deckList.forEach((d) => (practice ? d.cards : dueCards(d)).forEach((c) => { if (c.q && c.a) queue.push({ deck: d, card: c, tries: 0 }); }));
-  if (!queue.length) { toast('Keine Karten zum Lernen'); return; }
-  shuffle(queue);
-  learn = { queue, practice, total: queue.length, done: 0, right: 0, wrong: new Set(), flipped: false, title: deckList.length === 1 ? deckList[0].name : 'Alle Stapel' };
-  $('#learn-deck').textContent = learn.title + (practice ? ' · Üben' : '');
-  dlgLearn.showModal();
-  renderLearn();
-}
-function renderLearn() {
-  const stage = $('#learn-stage');
-  $('#learn-bar').style.width = `${(learn.done / learn.total) * 100}%`;
-  if (!learn.queue.length) return finishLearn();
-  $('#learn-count').textContent = `${learn.done} / ${learn.total}`;
-  const { deck, card } = learn.queue[0];
-  const rev = deck.dir === 'ba';
-  const [qSide, aSide] = rev ? [deck.back, deck.front] : [deck.front, deck.back];
-  const [q, a] = rev ? [card.a, card.q] : [card.q, card.a];
-  const flip = () => {
-    if (learn.flipped) return;
-    learn.flipped = true;
-    $('.flash', stage).classList.add('flipped');
-    $('.learn-answer', stage).hidden = false;
-    $('.learn-tap', stage).hidden = true;
-  };
-  learn.flipped = false;
-  stage.replaceChildren(
-    el('div', { class: 'flash-wrap', onclick: flip },
-      el('div', { class: 'flash', style: `--c:${subjectColor(deck.subject)}` },
-        el('div', { class: 'face front' }, el('span', { class: 'side' }, qSide || 'Frage'), el('div', { class: 'word' }, q)),
-        el('div', { class: 'face back' }, el('span', { class: 'side' }, aSide || 'Antwort'), el('div', { class: 'word' }, a), el('div', { class: 'small muted' }, q)))),
-    el('p', { class: 'learn-tap muted center small' }, 'Tippe auf die Karte zum Umdrehen'),
-    el('div', { class: 'learn-answer', hidden: true },
-      el('button', { type: 'button', class: 'ans no', onclick: () => answer(false) }, '✗ Nicht gewusst'),
-      el('button', { type: 'button', class: 'ans yes', onclick: () => answer(true) }, '✓ Gewusst')),
-  );
-}
-function answer(knew) {
-  const item = learn.queue.shift();
-  const c = item.card;
-  if (knew) {
-    learn.done++;
-    buzz(8);
-    if (!learn.wrong.has(c)) learn.right++;
-    if (!learn.practice) {
-      c.box = Math.min(5, (c.box || 0) + 1);
-      c.due = iso(addDays(new Date(), CARD_INTERVALS[c.box]));
-    }
-  } else {
-    learn.wrong.add(c);
-    if (!learn.practice) { c.box = 0; c.due = todayIso(); }
-    item.tries++;
-    // kommt gleich noch einmal dran (nach ein paar anderen Karten)
-    learn.queue.splice(Math.min(learn.queue.length, 3), 0, item);
-  }
-  c.seen = (c.seen || 0) + 1;
-  track('cards');
-  save();
-  renderLearn();
-}
-function finishLearn() {
-  $('#learn-count').textContent = `${learn.total} / ${learn.total}`;
-  const pct = Math.round((learn.right / learn.total) * 100);
-  if (pct >= 90) setTimeout(() => confetti(), 200);
-  const stats = state.cardStats.date === todayIso() ? state.cardStats : (state.cardStats = { date: todayIso(), sessions: 0 });
-  let coins = 0;
-  if (learn.total >= 5 && stats.sessions < 3) { stats.sessions++; coins = 5; }
-  $('#learn-stage').replaceChildren(
-    el('div', { class: 'learn-done' },
-      el('div', { class: 'done-emoji' }, pct >= 90 ? '🏆' : pct >= 60 ? '💪' : '🌱'),
-      el('h2', {}, pct >= 90 ? 'Super gemacht!' : pct >= 60 ? 'Gut geübt!' : 'Dranbleiben lohnt sich!'),
-      el('p', {}, `Beim ersten Versuch gewusst: ${learn.right} von ${learn.total} (${pct} %)`),
-      !learn.practice && el('p', { class: 'muted small' }, 'Was du gewusst hast, kommt erst in ein paar Tagen wieder.'),
-      el('button', { type: 'button', class: 'btn primary', onclick: () => dlgLearn.close() }, 'Fertig')),
-  );
-  save();
-  if (coins) setTimeout(() => earn(coins, 'Karteikarten gelernt', 'cards'), 300);
-}
-setupDialog(dlgLearn, () => {});
-dlgLearn.addEventListener('close', () => { learn = null; if (currentView === 'cards') renderCards(); });
-document.addEventListener('keydown', (e) => {
-  if (!learn || !dlgLearn.open || !learn.queue.length) return;
-  if ((e.key === ' ' || e.key === 'Enter') && !learn.flipped) { e.preventDefault(); $('.flash-wrap').click(); }
-  else if (learn.flipped && (e.key === 'ArrowRight' || e.key === 'j')) answer(true);
-  else if (learn.flipped && (e.key === 'ArrowLeft' || e.key === 'n')) answer(false);
-});
-
 /* Karten hinzufügen: Foto, Liste oder einzeln, danach prüfen */
 const dlgImport = $('#dlg-import');
 let importDeck = null;
@@ -5000,95 +4803,7 @@ function checkAnswer(given, correct) {
   if (options.some((o) => o.length > 3 && editDistance(o, g) <= (o.length > 7 ? 2 : 1))) return 'almost';
   return 'wrong';
 }
-let quiz = null;
-function startQuiz(deck) {
-  const cards = deck.cards.filter((c) => c.q && c.a);
-  if (cards.length < 2) { toast('Für ein Quiz brauchst du mindestens 2 Karten'); return; }
-  const qs = shuffle(cards.slice()).slice(0, 15);
-  quiz = { deck, qs, i: 0, right: 0, mode: cards.length >= 4 ? 'choice' : 'type', answered: false, cards };
-  learn = null;
-  $('#learn-deck').textContent = `Quiz · ${deck.name}`;
-  dlgLearn.showModal();
-  renderQuiz();
-}
-function renderQuiz() {
-  const stage = $('#learn-stage');
-  $('#learn-bar').style.width = `${(quiz.i / quiz.qs.length) * 100}%`;
-  $('#learn-count').textContent = `${quiz.i} / ${quiz.qs.length}`;
-  if (quiz.i >= quiz.qs.length) return finishQuiz();
-  const deck = quiz.deck;
-  const c = quiz.qs[quiz.i];
-  const rev = deck.dir === 'ba';
-  const [q, a] = rev ? [c.a, c.q] : [c.q, c.a];
-  const [qSide, aSide] = rev ? [deck.back, deck.front] : [deck.front, deck.back];
-  quiz.answered = false;
-  const next = () => { quiz.i++; renderQuiz(); };
-  const mark = (ok, chosen) => {
-    if (quiz.answered) return;
-    quiz.answered = true;
-    if (ok) quiz.right++;
-    track('quiz');
-    $('.quiz-q', stage).classList.add(ok ? 'ok' : 'bad');
-    setTimeout(next, ok ? 650 : 1600);
-  };
-  const modeSwitch = quiz.cards.length < 4 ? '' : el('div', { class: 'segmented quiz-mode' },
-    el('button', { type: 'button', class: quiz.mode === 'choice' ? 'active' : '', onclick: () => { quiz.mode = 'choice'; renderQuiz(); } }, 'Auswählen'),
-    el('button', { type: 'button', class: quiz.mode === 'type' ? 'active' : '', onclick: () => { quiz.mode = 'type'; renderQuiz(); } }, 'Eintippen'));
-  const head = el('div', { class: 'quiz-q' }, el('span', { class: 'side' }, `${qSide} → ${aSide}`), el('div', { class: 'word' }, q));
-  if (quiz.mode === 'choice') {
-    const pool = shuffle(quiz.cards.filter((x) => x !== c).map((x) => (rev ? x.q : x.a)).filter((t, i, arr) => t !== a && arr.indexOf(t) === i)).slice(0, 3);
-    const opts = shuffle([a, ...pool]);
-    stage.replaceChildren(modeSwitch, head, el('div', { class: 'quiz-opts' }, opts.map((o) => el('button', {
-      type: 'button', class: 'quiz-opt',
-      onclick: (ev) => {
-        if (quiz.answered) return;
-        const ok = o === a;
-        ev.currentTarget.classList.add(ok ? 'ok' : 'bad');
-        if (!ok) $$('.quiz-opt', stage).find((b) => b.textContent === a)?.classList.add('ok');
-        mark(ok);
-      },
-    }, o))));
-  } else {
-    const input = el('input', { class: 'quiz-input', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', placeholder: `${aSide} eintippen …` });
-    const fb = el('p', { class: 'quiz-fb' });
-    const submit = () => {
-      if (quiz.answered) return;
-      const res = checkAnswer(input.value, a);
-      if (res === 'right') fb.textContent = 'Richtig! ✓';
-      else if (res === 'almost') fb.textContent = `Fast! Richtig geschrieben: ${a}`;
-      else fb.textContent = `Richtig wäre: ${a}`;
-      fb.className = `quiz-fb ${res}`;
-      input.disabled = true;
-      mark(res !== 'wrong');
-    };
-    input.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); ev.stopPropagation(); submit(); } });
-    stage.replaceChildren(modeSwitch, head, input, fb,
-      el('div', { class: 'quiz-actions' },
-        el('button', { type: 'button', class: 'btn', onclick: () => { input.value = ''; submit(); } }, 'Weiß ich nicht'),
-        el('button', { type: 'button', class: 'btn primary', onclick: submit }, 'Prüfen')));
-    setTimeout(() => input.focus(), 60);
-  }
-}
-function finishQuiz() {
-  const pct = Math.round((quiz.right / quiz.qs.length) * 100);
-  if (pct >= 90) setTimeout(() => confetti(), 200);
-  const stats = state.cardStats.date === todayIso() ? state.cardStats : (state.cardStats = { date: todayIso(), sessions: 0 });
-  let coins = 0;
-  if (quiz.qs.length >= 5 && stats.sessions < 3) { stats.sessions++; coins = pct >= 80 ? 8 : 5; }
-  const deck = quiz.deck;
-  $('#learn-stage').replaceChildren(el('div', { class: 'learn-done' },
-    el('div', { class: 'done-emoji' }, pct >= 90 ? '🏆' : pct >= 60 ? '💪' : '🌱'),
-    el('h2', {}, `${quiz.right} von ${quiz.qs.length} richtig`),
-    el('div', { class: 'score-bar' }, el('span', { style: `width:${pct}%` })),
-    el('p', { class: 'muted' }, pct >= 90 ? 'Das sitzt! Bereit für den Test.' : pct >= 60 ? 'Schon gut. Ein Durchgang mehr, dann sitzt es.' : 'Lern die Karten nochmal mit „Jetzt lernen“, dann klappt das Quiz besser.'),
-    el('div', { class: 'row gap center-row' },
-      el('button', { type: 'button', class: 'btn', onclick: () => startQuiz(deck) }, 'Nochmal'),
-      el('button', { type: 'button', class: 'btn primary', onclick: () => dlgLearn.close() }, 'Fertig'))));
-  quiz = null;
-  save();
-  if (coins) setTimeout(() => earn(coins, 'Quiz geschafft', 'quiz'), 300);
-}
-dlgLearn.addEventListener('close', () => { quiz = null; });
+// Ansicht „Lernen“, Lernrunden und Kartenquiz: siehe karten.js
 
 /* ---------- Wochenrückblick ---------- */
 function weekCard() {

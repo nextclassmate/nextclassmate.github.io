@@ -422,7 +422,7 @@
     </section>
 
     <!-- Karteikarten -->
-    <section id="view-cards" class="view" data-title="Karteikarten" hidden>
+    <section id="view-cards" class="view" data-title="Lernen" hidden>
       <div class="hero cards-hero" id="cards-hero"></div>
       <div id="cards-main"></div>
     </section>
@@ -459,7 +459,7 @@
     <section id="view-latein" class="view" data-title="Latein" hidden><div id="latein-main"></div></section>
     <section id="view-kunst" class="view" data-title="Kunst" hidden><div id="kunst-main"></div></section>
     <section id="view-sport" class="view" data-title="Sport" hidden><div id="sport-main"></div></section>
-    <section id="view-tages" class="view" data-title="Tages-Challenge" hidden><div id="tages-main"></div></section>
+    <section id="view-tages" class="view" data-title="Challenge" hidden><div id="tages-main"></div></section>
     <section id="view-chemie" class="view" data-title="Chemie" hidden>
       <div id="chemie-main"></div>
     </section>
@@ -1010,13 +1010,13 @@
   <!-- Dialog: Lernen -->
   <dialog id="dlg-learn" class="learn-dlg">
     <form method="dialog" class="dlg">
-      <div class="row gap">
-        <b id="learn-deck"></b><span class="spacer"></span>
+      <div class="k-top">
+        <button value="cancel" class="k-x" aria-label="Beenden"><i data-ic="x"></i></button>
+        <div class="q-bar"><span id="learn-bar" style="width:0%"></span></div>
         <span class="muted small" id="learn-count"></span>
-        <button value="cancel" class="btn" aria-label="Beenden">✕</button>
       </div>
-      <div class="q-bar"><span id="learn-bar" style="width:0%"></span></div>
-      <div id="learn-stage"></div>
+      <b id="learn-deck" class="k-title"></b>
+      <div id="learn-stage" tabindex="-1" autofocus></div>
     </form>
   </dialog>
 

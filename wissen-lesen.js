@@ -62,6 +62,7 @@
   }
 
   /* ---------- Funktionsgraph als SVG ---------- */
+  let graphNr = 0;
   function graph(src, rechne) {
     let xr = [-5, 5], yr = [-5, 5]; const fs = [], ps = []; let xl = 'x', yl = 'y';
     for (const l of src.split('\n')) {
@@ -73,7 +74,7 @@
     const W = 560, H = 340, P = 26, X = (x) => P + (x - xr[0]) / (xr[1] - xr[0]) * (W - 2 * P), Y = (y) => H - P - (y - yr[0]) / (yr[1] - yr[0]) * (H - 2 * P);
     const step = (r) => { const raw = (r[1] - r[0]) / 10, p = 10 ** Math.floor(Math.log10(raw)), n = raw / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; };
     const num = (n) => String(+n.toFixed(6)).replace('.', ',').replace('-', '−');
-    let g = '';
+    let g = ''; const clip = `gc${++graphNr}`;
     const sx = step(xr), sy = step(yr), ax = Math.min(Math.max(0, yr[0]), yr[1]), ay = Math.min(Math.max(0, xr[0]), xr[1]);
     for (let x = Math.ceil(xr[0] / sx) * sx; x <= xr[1] + 1e-9; x += sx) { g += `<path class="g-grid" d="M${X(x).toFixed(1)} ${P}V${H - P}"/>`; if (Math.abs(x) > 1e-9) g += `<text class="g-num" x="${X(x).toFixed(1)}" y="${Math.min(H - 6, Y(ax) + 15).toFixed(1)}" text-anchor="middle">${num(x)}</text>`; }
     for (let y = Math.ceil(yr[0] / sy) * sy; y <= yr[1] + 1e-9; y += sy) { g += `<path class="g-grid" d="M${P} ${Y(y).toFixed(1)}H${W - P}"/>`; if (Math.abs(y) > 1e-9) g += `<text class="g-num" x="${Math.max(P - 5, X(ay) - 6).toFixed(1)}" y="${(Y(y) + 4).toFixed(1)}" text-anchor="end">${num(y)}</text>`; }
@@ -87,10 +88,10 @@
         if (last != null && Math.abs(y - last) > span * .8) pen = false;
         d += `${pen ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`; pen = true; last = y;
       }
-      g += `<path class="g-f g-f${i % 4}" d="${d}"/>`; if (lab) leg.push(`<span class="g-l${i % 4}">${esc(lab)}</span>`);
+      g += `<path class="g-f g-f${i % 4}" clip-path="url(#${clip})" d="${d}"/>`; if (lab) leg.push(`<span class="g-l${i % 4}">${esc(lab)}</span>`);
     });
     ps.forEach(([x, y, lab]) => { const r = X(x) > W - 110; g += `<circle class="g-p" cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="4.5"/>${lab ? `<text class="g-pl" x="${(X(x) + (r ? -9 : 9)).toFixed(1)}" y="${(Y(y) - 9).toFixed(1)}"${r ? ' text-anchor="end"' : ''}>${esc(lab)}</text>` : ''}`; });
-    return `<figure class="w-fig w-graph"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Graph${leg.length ? ': ' + esc(fs.map((f) => f[1]).filter(Boolean).join(', ')) : ''}">${g}</svg>${leg.length ? `<figcaption class="g-leg">${leg.join('')}</figcaption>` : ''}</figure>`;
+    return `<figure class="w-fig w-graph"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Graph${leg.length ? ': ' + esc(fs.map((f) => f[1]).filter(Boolean).join(', ')) : ''}"><defs><clipPath id="${clip}"><rect x="${P}" y="${P}" width="${W - 2 * P}" height="${H - 2 * P}"/></clipPath></defs>${g}</svg>${leg.length ? `<figcaption class="g-leg">${leg.join('')}</figcaption>` : ''}</figure>`;
   }
 
   /* ---------- Blöcke ---------- */

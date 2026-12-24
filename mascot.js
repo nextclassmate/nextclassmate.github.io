@@ -3,8 +3,8 @@
 'use strict';
 
 const FLIX_KEY = 'schulplaner.flix';
-const flix = (() => { let s = {}; try { s = JSON.parse(localStorage.getItem(FLIX_KEY)) || {}; } catch (e) { s = {}; } return { on: s.on !== false, side: s.side === 'left' ? 'left' : 'right', lastTalk: 0, pending: null, lastAct: Date.now(), quoteDay: s.quoteDay || '' }; })();
-function saveFlix() { localStorage.setItem(FLIX_KEY, JSON.stringify({ on: flix.on, side: flix.side, quoteDay: flix.quoteDay })); }
+const flix = (() => { let s = {}; try { s = JSON.parse(localStorage.getItem(FLIX_KEY)) || {}; } catch (e) { s = {}; } return { on: s.on === true && s.v === 4, side: s.side === 'left' ? 'left' : 'right', lastTalk: 0, pending: null, lastAct: Date.now(), quoteDay: s.quoteDay || '' }; })();
+function saveFlix() { localStorage.setItem(FLIX_KEY, JSON.stringify({ v: 4, on: flix.on, side: flix.side, quoteDay: flix.quoteDay })); }
 const flixPick = (a) => a[Math.floor(Math.random() * a.length)];
 
 const FLIX_TIPS = {

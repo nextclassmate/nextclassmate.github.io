@@ -25,7 +25,7 @@ const PALETTE = ['#2563eb', '#dc2626', '#15803d', '#ea580c', '#7c3aed', '#0d9488
 function defaultState() {
   return {
     version: 1,
-    settings: { theme: 'auto', days: 5, colorsV: 3 },
+    settings: { theme: 'auto', days: 5, colorsV: 3, designV: 4, accent: 'tinte', pattern: 'keins' },
     periods: [
       { start: '08:00', end: '08:45' },
       { start: '08:50', end: '09:35' },
@@ -49,6 +49,7 @@ function defaultState() {
     decks: [],      // Karteikarten-Stapel
     changes: {},    // "datum|stunde" -> Ausfall/Vertretung
     cardStats: {},
+    wissen: { gelesen: {}, merk: [], zuletzt: [] }, // Lernzettel: gelesen und Selbsteinschätzung, Lesezeichen, zuletzt geöffnet
     stats: {},      // "datum" -> { hw, cards, quiz, focusMin, plan }
     klasse: { username: '', cls: null, members: [], posts: [], reports: [] },
   };
@@ -79,13 +80,18 @@ function harmonizeSubjects(subjects) {
   }
   return subjects;
 }
+// Ab 4.0: einmal auf die neue Farbe und ruhigen Hintergrund umstellen. Wer danach etwas anderes wählt, behält es.
+function newDesign(s) {
+  if ((s.designV || 0) >= 4) return s;
+  return { ...s, designV: 4, accent: !s.accent || s.accent === 'lila' ? 'tinte' : s.accent, pattern: 'keins' };
+}
 function normalize(data) {
   const base = defaultState();
   if (!data || typeof data !== 'object') throw new Error('Ungültige Daten');
   const oldColors = (data.settings || {}).colorsV !== 3;
   return {
     version: 1,
-    settings: { ...base.settings, ...(data.settings || {}), colorsV: 3 },
+    settings: newDesign({ ...base.settings, designV: 0, accent: undefined, ...(data.settings || {}), colorsV: 3 }),
     periods: Array.isArray(data.periods) && data.periods.length ? data.periods : base.periods,
     subjects: data.subjects && typeof data.subjects === 'object' ? (oldColors ? harmonizeSubjects(data.subjects) : data.subjects) : {},
     timetable: data.timetable && typeof data.timetable === 'object' ? data.timetable : {},
@@ -101,6 +107,7 @@ function normalize(data) {
     changes: data.changes && typeof data.changes === 'object' ? data.changes : {},
     cardStats: data.cardStats && typeof data.cardStats === 'object' ? data.cardStats : {},
     stats: data.stats && typeof data.stats === 'object' ? data.stats : {},
+    wissen: { ...base.wissen, ...(data.wissen && typeof data.wissen === 'object' ? data.wissen : {}) },
     klasse: { username: '', cls: null, members: [], posts: [], reports: [], ...(data.klasse || {}) },
     pack: data.pack && typeof data.pack === 'object' ? Object.fromEntries(Object.entries(data.pack).filter(([d]) => d >= iso(new Date(Date.now() - 3 * 864e5)))) : {},
     ...(data.planBackup && typeof data.planBackup === 'object' ? { planBackup: data.planBackup } : {}),
@@ -124,8 +131,13 @@ function save() {
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+// Emojis am Anfang oder Ende von Beschriftungen fallen weg, die Oberfläche arbeitet mit einheitlichen Symbolen.
+// Steht ein Emoji allein (Medaille, Flagge) oder kommt der Text von Nutzern (Klasse: post-text, quick-text), bleibt er, wie er ist.
+const EMO = '(?:[\\u{1F300}-\\u{1FAFF}\\u2600-\\u26A8\\u26AC-\\u27BF\\u23E9-\\u23FA\\u2B50\\u2B55\\u231A\\u231B][\\uFE0F\\u200D\\u{1F3FB}-\\u{1F3FF}]*)+';
+const EMO_START = new RegExp(`^${EMO}\\s+(?=\\S)`, 'u'), EMO_END = new RegExp(`(\\S)\\s+${EMO}$`, 'u'), EMO_KEEP = /[✓✔✕✗★☆♀♂♪♫♭♯]/u;
+const plain = (t) => (EMO_KEEP.test(t) ? t : t.replace(EMO_START, '').replace(EMO_END, '$1'));
 function el(tag, attrs = {}, ...children) {
-  const node = document.createElement(tag);
+  const node = document.createElement(tag), own = /post-text|quick-text|qa-|keep-emo/.test(attrs.class || '');
   for (const [k, v] of Object.entries(attrs)) {
     if (v == null || v === false) continue;
     if (k === 'class') node.className = v;
@@ -135,7 +147,7 @@ function el(tag, attrs = {}, ...children) {
   }
   for (const c of children.flat()) {
     if (c == null || c === false) continue;
-    node.append(c instanceof Node ? c : document.createTextNode(String(c)));
+    node.append(c instanceof Node ? c : document.createTextNode(own ? String(c) : plain(String(c))));
   }
   return node;
 }
@@ -463,8 +475,8 @@ function applyTheme() {
   const t = state.settings.theme;
   const dark = t === 'dark' || (t === 'auto' && darkQuery.matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  document.documentElement.dataset.accent = state.settings.accent || 'lila';
-  $('meta[name="theme-color"]').setAttribute('content', dark ? '#0e0b16' : '#f5f3ff');
+  document.documentElement.dataset.accent = state.settings.accent || 'tinte';
+  $('meta[name="theme-color"]').setAttribute('content', dark ? '#111316' : '#ffffff');
 }
 darkQuery.addEventListener('change', applyTheme);
 
@@ -472,49 +484,55 @@ darkQuery.addEventListener('change', applyTheme);
 
 let currentView = 'today';
 
+// Welcher Punkt in der Leiste zu welcher Seite gehört
+const NAV_GROUP = { homework: 'timetable', events: 'timetable', cards: 'ueben', tages: 'ueben', spiele: 'ueben' };
+const isPractice = (name) => ['cards', 'tages', 'spiele'].includes(name);
+let navReady = false; // erst nach dem Start wandern Seitenwechsel in den Verlauf, damit „Zurück“ funktioniert
+const viewHash = (name) => `#${name === 'wissen' && typeof wissenHash === 'function' ? wissenHash() : name}`;
 function showView(name) {
   if (name !== currentView && typeof endPreview === 'function') endPreview(false); // Vorschau beim Wechseln beenden
   currentView = name;
-  $$('.view').forEach((v) => (v.hidden = v.id !== `view-${name}`));
-  $$('.tabbar button').forEach((b) => b.classList.toggle('active', b.dataset.view === name));
-  $$('.side-menu button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === name && !b.dataset.sub));
-  $$('.side-menu button[data-go]').forEach((b) => b.classList.toggle('active', name === 'calc' && typeof calc !== 'undefined' && ((b.dataset.go === 'mathe' && calc.mode === 'sprint') || (b.dataset.go === 'rechner' && calc.mode !== 'sprint'))));
-  $('#tab-menu')?.classList.toggle('active', !['today', 'timetable', 'homework', 'klasse'].includes(name));
+  const v = $(`#view-${name}`);
+  $$('.view').forEach((x) => (x.hidden = x !== v));
+  $$('.nc-tabs button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === (NAV_GROUP[name] || name)));
+  $$('.nc-nav button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === (isPractice(name) ? 'ueben' : name)));
+  $('.nc-nav [data-go="rechner"]').classList.toggle('active', name === 'calc');
   closeMenu();
-  renderMenuAccount();
-  requestAnimationFrame(moveTabIndicator);
-  $('#view-title').textContent = $(`#view-${name}`).dataset.title;
+  $('#view-title').textContent = v.dataset.title;
+  document.body.dataset.view = name;
   $('#add-btn').hidden = !(name === 'homework' || name === 'events' || name === 'today' || name === 'cards');
-  $('#settings-btn').classList.toggle('active', name === 'settings');
-  $('#calc-btn')?.classList.toggle('active', name === 'calc');
-  try { history.replaceState(null, '', `#${name}`); } catch (e) { /* egal */ }
+  $('#coin-btn').hidden = !['rewards', 'spiele', 'tages'].includes(name);
+  $('#top-back').hidden = true;
+  const h = viewHash(name);
+  try { if (location.hash !== h) history[navReady ? 'pushState' : 'replaceState'](null, '', h); } catch (e) { /* egal */ }
   render();
   window.scrollTo(0, 0);
 }
+// Adresse öffnen: #homework, #wissen/mathe oder #wissen/mathe/pythagoras
+function openHash(hash) {
+  let path = String(hash).replace(/^#/, '');
+  try { path = decodeURIComponent(path); } catch (e) { return false; }
+  const [name, ...rest] = path.split('/');
+  if (!/^[a-z]+$/.test(name) || !document.getElementById(`view-${name}`)) return false;
+  if (name === 'wissen' && typeof wissenOpen === 'function') wissenOpen(rest[0], rest[1]); else showView(name);
+  return true;
+}
+window.addEventListener('popstate', () => { navReady = false; if (!openHash(location.hash)) showView('today'); navReady = true; });
 
-/* Seitenmenü (☰): auf dem Handy zum Ausklappen, auf iPad/Mac dauerhaft links */
-// Eingeklappt: schmale Leiste mit Symbolen. Ausgeklappt: mit Beschriftung.
-const menuWide = () => window.matchMedia('(min-width: 1100px)').matches;
-function menuPinned() { const v = localStorage.getItem('schulplaner.menuOpen'); return v == null ? menuWide() : v === '1'; }
+/* Menü: am Computer immer links, auf dem Handy als ganze Seite */
+const menuWide = () => window.matchMedia('(min-width: 1000px)').matches;
 function applyMenu(open) {
-  const m = $('#side-menu'); if (!m) return;
-  m.classList.toggle('open', open);
+  $('#side-menu').classList.toggle('open', open);
   document.body.classList.toggle('menu-open', open);
-  $('#side-scrim').hidden = !open || menuWide();
-  $('#sm-toggle')?.setAttribute('aria-expanded', String(open));
-  $('#tab-menu')?.setAttribute('aria-expanded', String(open));
+  $('#side-scrim').hidden = !open;
+  $('#tab-menu').setAttribute('aria-expanded', String(open));
 }
-function openMenu() { applyMenu(true); buzz(5); if (menuWide()) localStorage.setItem('schulplaner.menuOpen', '1'); }
-function closeMenu(force) { if (!$('#side-menu')) return; if (menuWide() && !force) return; applyMenu(false); }
-function toggleMenu() {
-  const open = !$('#side-menu').classList.contains('open');
-  if (menuWide()) localStorage.setItem('schulplaner.menuOpen', open ? '1' : '0');
-  applyMenu(open); buzz(5);
-}
+function openMenu() { if (menuWide()) return; applyMenu(true); buzz(5); }
+function closeMenu() { applyMenu(false); }
+function toggleMenu() { if ($('#side-menu').classList.contains('open')) closeMenu(); else openMenu(); }
 // Nur bei neuer Breite: Auf dem Handy ändert schon die ein- und ausfahrende Browserleiste die Höhe, das darf das Menü nicht schließen
 let menuW = window.innerWidth;
-window.addEventListener('resize', () => { if (window.innerWidth === menuW) return; menuW = window.innerWidth; applyMenu(menuWide() ? menuPinned() : false); });
-setTimeout(() => applyMenu(menuWide() ? menuPinned() : false), 0);
+window.addEventListener('resize', () => { if (window.innerWidth === menuW) return; menuW = window.innerWidth; closeMenu(); });
 // Konto oben im Menü
 function renderMenuAccount() {
   const a = getAuth(), acc = a && a.mode === 'account';
@@ -524,35 +542,16 @@ function renderMenuAccount() {
   $('#sm-acc-user').textContent = acc ? `@${a.username}` : 'Nur auf diesem Gerät';
 }
 $('#sm-account').addEventListener('click', () => { showView('settings'); setTimeout(() => $('#account-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); });
-$('#sm-toggle').addEventListener('click', toggleMenu);
+$('#sm-toggle').addEventListener('click', closeMenu);
 $('#tab-menu').addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(); });
-$('#top-menu').addEventListener('click', openMenu);
-$('#side-scrim').addEventListener('click', () => closeMenu(true));
-$$('.side-menu button[data-view]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.view === 'cards') openDeckId = null; showView(b.dataset.view); }));
-$('.side-menu [data-go="english"]').addEventListener('click', () => openVocab());
-$('.side-menu [data-go="rechner"]').addEventListener('click', () => { if (typeof calc !== 'undefined' && calc.mode === 'sprint') { calc.mode = 'calc'; saveCalc?.(); } showView('calc'); });
-$('.side-menu [data-go="flixshop"]').addEventListener('click', () => { showView('rewards'); setTimeout(() => document.getElementById('flix-shop')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); });
-// Eingeklappt: ein Tipp auf die Leiste klappt sie sofort aus (statt gleich zu wechseln). Mit Maus: drüberfahren reicht.
-(() => {
-  const m = $('#side-menu');
-  m.addEventListener('click', (e) => {
-    if (m.classList.contains('open')) return;
-    if (e.target.closest('#sm-toggle')) return;
-    e.preventDefault(); e.stopPropagation(); openMenu();
-  }, true);
-  const hover = window.matchMedia('(hover: hover) and (pointer: fine)');
-  let hoverOpened = false;
-  m.addEventListener('mouseenter', () => { if (!hover.matches || m.classList.contains('open')) return; hoverOpened = true; applyMenu(true); });
-  m.addEventListener('mouseleave', () => { if (!hover.matches || !hoverOpened) return; hoverOpened = false; if (!(menuWide() && menuPinned())) applyMenu(false); });
-})();
-// Wischen nach links schließt das Menü
-(() => { let x0 = null; const m = $('#side-menu');
-  m.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-  m.addEventListener('touchend', (e) => { if (x0 != null && e.changedTouches[0].clientX - x0 < -60) closeMenu(true); x0 = null; }, { passive: true }); })();
-$$('.tabbar button[data-view]').forEach((b) => b.addEventListener('click', () => {
-  if (b.dataset.view === 'cards' && currentView === 'cards') openDeckId = null;
-  showView(b.dataset.view);
+$('#side-scrim').addEventListener('click', closeMenu);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#side-menu').classList.contains('open')) closeMenu(); });
+$$('.nc-nav button[data-view], .nc-tabs button[data-view]').forEach((b) => b.addEventListener('click', () => {
+  if (b.dataset.view === 'wissen' && typeof wissenOpen === 'function') wissenOpen(); else showView(b.dataset.view);
 }));
+$$('.nc-nav button[data-fach]').forEach((b) => b.addEventListener('click', () => wissenOpen(b.dataset.fach)));
+$('.nc-nav [data-go="rechner"]').addEventListener('click', () => { if (typeof calc !== 'undefined' && calc.mode === 'sprint') { calc.mode = 'calc'; saveCalc?.(); } showView('calc'); });
+$('.nc-nav [data-go="fokus"]').addEventListener('click', () => openFocusPicker());
 $('#settings-btn').addEventListener('click', () => showView('settings'));
 $$('.set-go').forEach((b) => b.addEventListener('click', () => showView(b.dataset.go)));
 // Gutschein-Codes (Beta: zum Testen; vor dem Start entfernen)
@@ -626,6 +625,8 @@ function render() {
   renderSubjectOptions();
   renderHolidays();
   if (currentView === 'today') renderToday();
+  if (currentView === 'wissen' && typeof renderWissen === 'function') renderWissen();
+  if (currentView === 'ueben' && typeof renderUeben === 'function') renderUeben();
   if (currentView === 'timetable') renderTimetable();
   if (currentView === 'homework') { renderHomework(); renderHwFocus(); }
   if (currentView === 'events') renderEvents();
@@ -661,23 +662,6 @@ function dayName(d) {
   return DAY_NAMES[weekdayIndex(d)];
 }
 
-// Gleitende Markierung unter dem aktiven Tab
-// Ausblend-Rand rechts weg, sobald man ganz nach rechts gescrollt hat
-$('.tabbar').addEventListener('scroll', (e) => { const t = e.currentTarget; t.classList.toggle('end', t.scrollLeft + t.clientWidth >= t.scrollWidth - 4); }, { passive: true });
-function moveTabIndicator() {
-  const ind = $('.tab-ind');
-  const btn = $('.tabbar button.active');
-  if (!ind) return;
-  if (!btn) { ind.style.opacity = '0'; return; }
-  const bar = $('.tabbar').getBoundingClientRect(), r = btn.getBoundingClientRect();
-  ind.style.opacity = '1';
-  ind.style.width = `${r.width - 8}px`;
-  const tb = $('.tabbar');
-  ind.style.transform = `translateX(${r.left - bar.left + tb.scrollLeft + 4}px)`;
-  // bei vielen Tabs (schmales Handy) den aktiven Tab ins Bild holen
-  if (tb.scrollWidth > tb.clientWidth + 2 && (r.left < bar.left || r.right > bar.right)) tb.scrollTo({ left: tb.scrollLeft + (r.left - bar.left) - (bar.width - r.width) / 2, behavior: 'smooth' });
-}
-window.addEventListener('resize', moveTabIndicator);
 function lastLessonEnd(wd, week) {
   const ls = lessonsOfDay(wd, week);
   return ls.length ? toMinutes(lessonTimes(ls[ls.length - 1]).end) : null;
@@ -970,7 +954,7 @@ function renderSettings() {
   $('#p-land').value = state.profile?.land || '';
   $('#p-city').value = state.profile?.weatherPlace?.name || '';
   $$('#accent-picker button').forEach((b) => {
-    b.classList.toggle('active', b.dataset.accent === (state.settings.accent || 'lila'));
+    b.classList.toggle('active', b.dataset.accent === (state.settings.accent || 'tinte'));
     const locked = !state.rewards.ownedAccents.includes(b.dataset.accent);
     b.classList.toggle('locked', locked);
     b.textContent = locked ? '🔒' : '';
@@ -1706,12 +1690,6 @@ function authErrorText(e, mode) {
 
 /* --- Anmelde-Bildschirm --- */
 let loginMode = 'login';
-// Hinter der Anmeldung: dieselbe Landschaft wie auf „Heute“, passend zur Uhrzeit
-function loadLoginImage() {
-  const now = new Date();
-  $$('.login-img').forEach((n) => { if (!n.firstChild) n.innerHTML = skyScene({ hour: now.getHours() + now.getMinutes() / 60, month: now.getMonth() }); });
-}
-loadLoginImage();
 function loginPanel(id) {
   ['#login-account', '#login-reset', '#login-recovery', '#login-profile'].forEach((p) => { $(p).hidden = p !== id; });
   $('.login-legal').hidden = id === '#login-profile' || id === '#login-recovery';
@@ -1747,7 +1725,6 @@ function loginError(msg, form = '#login-account') {
   if (msg) buzz?.([20, 40, 20]);
 }
 function showLogin(prefill = '') {
-  loadLoginImage();
   document.body.classList.add('logged-out');
   $('#login').hidden = false;
   loginPanel('#login-account');
@@ -2513,10 +2490,10 @@ const TREES = [
   { kind: 'kirsche', icon: '🌸', name: 'Kirschblüte', price: 60 },
   { kind: 'kaktus', icon: '🌵', name: 'Kaktus', price: 20 },
 ];
-const ACCENT_NAMES = { lila: 'Lila', blau: 'Blau', gruen: 'Grün', gelb: 'Gelb', pink: 'Pink', rot: 'Rot' };
+const ACCENT_NAMES = { tinte: 'Tinte', lila: 'Lila', blau: 'Blau', gruen: 'Grün', gelb: 'Gelb', pink: 'Pink', rot: 'Rot' };
 
 function normalizeRewards(r = {}, settings = {}) {
-  const owned = new Set(['lila', ...(r.ownedAccents || [])]);
+  const owned = new Set(['tinte', 'lila', ...(r.ownedAccents || [])]);
   if (settings.accent) owned.add(settings.accent); // bereits gewählte Farbe bleibt
   return {
     coins: Number(r.coins) || 0,
@@ -2703,6 +2680,7 @@ function buyTree(t) {
 }
 
 function renderRewards() {
+  if (typeof renderUserGoal === 'function') renderUserGoal();
   const r = state.rewards;
   const s = streak();
   const lv = levelInfo(r.total);
@@ -2869,7 +2847,7 @@ const FOCUS_KEY = 'schulplaner.focus';
 const dlgFocus = $('#dlg-focus');
 let focusTick = null;
 let focusRaf = 0;
-function openFocusPicker() { showView('rewards'); }
+function openFocusPicker() { showView('rewards'); setTimeout(() => $('#focus-h')?.scrollIntoView({ block: 'start' }), 60); }
 function startFocus(min) {
   localStorage.setItem(FOCUS_KEY, JSON.stringify({ min, end: Date.now() + min * 60000 }));
   showFocus();
@@ -3150,7 +3128,7 @@ function questsCard(compact = false) {
   const q = todayQuests();
   const items = [
     { k: 'hw', icon: 'notebook-pen', text: 'Eine Hausaufgabe abhaken', coins: 10, go: () => showView('homework') },
-    { k: 'pack', icon: 'backpack', text: 'Schulranzen packen', coins: 5, go: () => { showView('today'); setTimeout(() => $('#today-pack')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60); } },
+    { k: 'pack', icon: 'backpack', text: 'Tasche für morgen packen', coins: 5, go: () => { showView('today'); setTimeout(() => $('#today-pack')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60); } },
     { k: 'focus', icon: 'brain', text: 'Lernen: Karten, Quiz, Lernplan oder Fokus', coins: '5+', go: () => showView('cards') },
   ];
   if (!q.pack && daysBetween(todayIso(), iso(nextSchoolDay(new Date()))) > 3) { items[1].text = 'Ranzen hat Ferien'; q.pack = true; }
@@ -3217,7 +3195,7 @@ function patternMask(k) {
   return p && p.svg ? svgUrl(p.w, p.h, p.svg) : null;
 }
 function applyPattern() {
-  const k = state.settings.pattern || 'orbs';
+  const k = state.settings.pattern || 'keins';
   const root = document.documentElement;
   root.dataset.pattern = k;
   const m = patternMask(k);
@@ -3246,7 +3224,7 @@ function buyPattern(k) {
     buy: () => { ownedPatterns().push(k); state.settings.pattern = k; save(); applyPattern(); render(); } });
 }
 function renderPatternPicker() {
-  const cur = state.settings.pattern || 'orbs';
+  const cur = state.settings.pattern || 'keins';
   $('#pattern-picker').replaceChildren(...PATTERN_KEYS.map((k) => {
     const owned = ownedPatterns().includes(k);
     const t = patternTile(k, () => choosePattern(k), `${k === cur ? 'active' : ''} ${owned ? '' : 'locked'}`);
@@ -3748,27 +3726,18 @@ function renderHwFocus() {
 /* ---------- Einführung (Tutorial) ---------- */
 const TUTORIAL_KEY = 'schulplaner.tutorial';
 const TUT_STEPS = [
-  { art: '🦊', title: 'Willkommen bei NextClassmate!', text: 'Ich bin Flix, dein Lern-Fuchs! Ich zeig dir alles, folg mir einfach. In zwei Minuten kennst du dich aus. Du kannst die Einführung jederzeit in den Einstellungen nochmal ansehen.' },
-  { art: '▦', view: 'timetable', title: 'Zuerst: dein Stundenplan', text: 'Tippe auf ein leeres Feld und trag Fach, Raum und Lehrer ein. Die Farbe des Fachs wählst du direkt dort aus. Alles andere baut auf dem Plan auf.' },
-  { art: '☀︎', view: 'today', title: 'Heute', text: 'Hier siehst du deine Stunden, das Wetter, was fällig ist und was morgen in den Ranzen muss. Tippe auf eine Stunde, wenn sie ausfällt oder vertreten wird.' },
-  { art: '✎', view: 'homework', title: 'Hausaufgaben', text: 'Trag Aufgaben mit ＋ ein und hak sie ab. Mit dem Fokus-Timer arbeitest du ungestört, mit Regen-, Wald- oder Meer-Szene, und sammelst Münzen.' },
-  { art: '❏', view: 'cards', title: 'Karteikarten', text: 'Fotografier deine Vokabelliste, die App macht Karten daraus. Was du schon kannst, kommt seltener dran.' },
-  { art: '☺︎', view: 'klasse', title: 'Klasse', text: 'Teilt Hausaufgaben, Tests und euren Stundenplan mit der Klasse. Einer stellt den Plan ein, alle anderen übernehmen ihn mit einem Tipp, und Ausfälle sehen alle sofort. Dafür brauchst du ein Konto (ab 16).' },
-  { art: '★', view: 'grades', title: 'Noten', text: 'Trag Noten ein und sieh deinen Schnitt mit Diagramm für jedes Fach. Der Notenrechner sagt dir, welche Note du für dein Ziel brauchst.' },
-  { art: '✍︎', view: 'font', title: 'Deine Schrift', text: 'Nimm deine Buchstaben auf, dann schreibt die App jeden Text in deiner Handschrift, auf Wunsch etwas schöner. Stift, Papier und Größe stellst du ein und speicherst alles als PDF.' },
-  { art: '∑', view: 'calc', title: 'Mathe-Rechner', text: 'Ein Rechner für alles bis zum Abitur: Gleichungen mit Rechenweg, Graphen, Ableitungen und Integrale, Vektoren, Matrizen und Stochastik. Die letzten 10 Rechnungen merkt er sich.' },
-  { art: '♪', view: 'music', title: 'Musik', text: 'Ein Mini-Klavier mit Noten darüber. Ich erkenne Intervalle und Akkorde, transponiere für dich, und unter „Noten schreiben“ tippst du Notennamen ein, ich zeichne sie im Violin-, Bass- oder Altschlüssel.' },
-  { art: '🪙', target: '#coin-btn', title: 'Münzen und Serien', text: 'Für Hausaufgaben, gepackten Ranzen, Fokus und Lernen gibt es Münzen. Damit schaltest du Farben und Diagramme frei. Warst du mal einen Tag nicht da, rettest du deine Serie mit Münzen. Und für jeden Freund, den du einlädst, gibt es 100 Münzen.' },
+  { art: 'titel', title: 'Willkommen bei NextClassmate', text: 'Lernzettel, Übungen und dein ganzer Schulalltag in einer App. In vier Schritten kennst du dich aus.' },
+  { art: 'lernen', title: 'Wissen nachschlagen', text: 'Unter „Wissen“ findest du Lernzettel zu 20 Fächern, mit Aufgaben und Lösungen. Die Suche findet jedes Thema, auch wenn du nur ein Stichwort weißt.' },
+  { art: 'kunst', title: 'Üben, was du noch nicht kannst', text: 'Karteikarten, gemischte Aufgaben und Vokabeln kommen in wachsenden Abständen wieder dran. Du sagst, wie sicher du bist, die App plant die Wiederholung.' },
+  { art: 'deutsch', title: 'Den Alltag im Griff', text: 'Trag zuerst deinen Stundenplan ein, am schnellsten per Foto. Danach stehen Stunden, Aufgaben, Tests und passende Lernzettel auf „Heute“.' },
 ];
 let tutStep = 0;
 function showTutorial(fromStart = true) {
   if (fromStart) tutStep = 0;
   const s = TUT_STEPS[tutStep];
-  if (s.view && currentView !== s.view) showView(s.view);
   const card = $('.tut-card');
   card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
-  $('#tut-art').textContent = s.art;
-  setTimeout(() => tutFlix(s), 30);
+  $('#tut-art').src = `img/fach/${s.art}.webp`;
   $('#tut-title').textContent = s.title;
   $('#tut-text').textContent = s.text;
   $('#tut-dots').replaceChildren(...TUT_STEPS.map((_, i) => el('span', { class: i === tutStep ? 'on' : '' })));
@@ -3776,43 +3745,7 @@ function showTutorial(fromStart = true) {
   $('#tut-skip').hidden = tutStep === TUT_STEPS.length - 1;
   $('#tutorial').hidden = false;
 }
-// Flix führt durch die Einführung: Er läuft zum passenden Tab, zeigt darauf und erklärt
-function tutFlix(s) {
-  const fx = $('#tut-flix'), spot = $('#tut-spot'), card = $('.tut-card');
-  const hasFox = typeof FLIX_SVG === 'string';
-  $('#tutorial').classList.toggle('with-flix', hasFox);
-  if (!hasFox) return;
-  if (!fx.firstChild) { const b = el('div', { class: 'flix-fox' }); b.innerHTML = FLIX_SVG; fx.append(b); }
-  // Das Symbol in der Leiste links (die alte untere Leiste gibt es nicht mehr)
-  const target = s.target ? $(s.target) : s.view ? $(s.view === 'calc' ? '.side-menu [data-go="rechner"] .sm-ic' : `.side-menu button[data-view="${s.view}"] .sm-ic`) : null;
-  target?.scrollIntoView({ block: s.target ? 'nearest' : 'start' }); // nach oben, damit die Karte unten es nicht verdeckt
-  const last = tutStep === TUT_STEPS.length - 1;
-  fx.dataset.mood = tutStep === 0 ? 'wave' : last ? 'jump' : target ? 'tip' : 'happy';
-  fx.classList.remove('react'); void fx.offsetWidth; fx.classList.add('react');
-  const cr = card.getBoundingClientRect();
-  if (target) {
-    setTimeout(() => {
-      const r = target.getBoundingClientRect();
-      spot.hidden = false;
-      Object.assign(spot.style, { left: `${r.left - 4}px`, top: `${r.top - 4}px`, width: `${r.width + 8}px`, height: `${r.height + 8}px` });
-      // Flix läuft auf der Karte zu der Stelle über dem Tab
-      const x = Math.min(Math.max(r.left + r.width / 2 - cr.left - 40, 4), cr.width - 84);
-      const old = parseFloat(fx.style.left || '0');
-      fx.classList.toggle('walking', Math.abs(old - x) > 8);
-      fx.style.left = `${x}px`;
-      fx.classList.toggle('below', r.top > cr.bottom); // Ziel ist unter der Karte: Flix zeigt nach unten
-      fx.classList.toggle('above', r.bottom < cr.top);
-      setTimeout(() => fx.classList.remove('walking'), 650);
-    }, 120);
-  } else {
-    spot.hidden = true;
-    fx.classList.remove('below', 'above');
-    fx.style.left = `${cr.width / 2 - 40}px`;
-  }
-}
-window.addEventListener('resize', () => { if (!$('#tutorial').hidden) tutFlix(TUT_STEPS[tutStep]); });
 function endTutorial() {
-  $('#tut-spot').hidden = true;
   $('#tutorial').hidden = true;
   localStorage.setItem(TUTORIAL_KEY, '1');
   showView(Object.keys(state.timetable).length ? 'today' : 'timetable');
@@ -5034,10 +4967,10 @@ $('#age-under').addEventListener('click', () => {
 if (!getAuth()) showLogin();
 else if (isAccount()) { adoptUsername(); syncNow(); }
 setTimeout(() => { if (getAuth() && document.body.classList.contains('logged-out') === false) checkStreakRescue(); }, 1200);
-const startView = location.hash.slice(1);
+const startHash = location.hash;
 showView('today');
-// Nach dem Neuladen zurück zur letzten Seite, aber erst wenn alle Dateien geladen sind (sonst bleibt sie leer)
-document.addEventListener('DOMContentLoaded', () => { if (startView && startView !== 'today' && document.getElementById(`view-${startView}`)) showView(startView); });
+// Nach dem Neuladen oder über einen Link direkt zur richtigen Seite, aber erst wenn alle Dateien geladen sind (sonst bleibt sie leer)
+document.addEventListener('DOMContentLoaded', () => { if (startHash.length > 1 && startHash !== '#today') openHash(startHash); navReady = true; });
 maybeTutorial();
 setTimeout(maybeBetaNotice, 1200);
 
@@ -5057,7 +4990,7 @@ $('#tt-share-class').addEventListener('click', () => shareClassPlan());
   const blocked = () => busy || document.body.classList.contains('logged-out') || document.querySelector('dialog[open]') || !$('#tutorial').hidden || window.scrollY > 0;
   window.addEventListener('touchstart', (e) => {
     // nicht im Graphen, auf dem Klavier oder in Listen, die selbst scrollen
-    if (blocked() || e.touches.length !== 1 || e.target.closest('canvas, .piano, .table-wrap, .tabbar, input, textarea, .flix')) { y0 = null; return; }
+    if (blocked() || e.touches.length !== 1 || e.target.closest('canvas, .piano, .table-wrap, .nc-tabs, input, textarea, .flix')) { y0 = null; return; }
     y0 = e.touches[0].clientY; dy = 0;
   }, { passive: true });
   window.addEventListener('touchmove', (e) => {

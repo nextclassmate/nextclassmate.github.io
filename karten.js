@@ -102,7 +102,7 @@ function renderCards() {
   const deck = kDeck(openDeckId), hero = $('#cards-hero'), main = $('#cards-main');
   if (!deck) openDeckId = null;
   hero.hidden = true;
-  $('#view-cards').dataset.title = 'Lernen'; $('#view-title').textContent = 'Lernen';
+  $('#view-cards').dataset.title = 'Karteikarten'; $('#view-title').textContent = 'Karteikarten';
   if (deck) { main.replaceChildren(...deckDetail(deck)); return; }
   const TABS = { karten: ['Karteikarten', 'Deine eigenen Karten, zum Beispiel für den nächsten Test.', ktOwn], vokabeln: ['Vokabeln', 'Fertige Wörter für deine Sprachen, nach Themen sortiert.', ktVocab], quiz: ['Quiz', 'Fertige Fragen zu deinen Schulfächern.', ktQuiz] };
   const tab = TABS[kt.tab] ? kt.tab : 'karten';

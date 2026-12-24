@@ -35,13 +35,6 @@
 html { overflow-x: hidden; overflow-x: clip; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
 body { overflow-x: hidden; overflow-x: clip; overscroll-behavior: none; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
 main, .view { min-width: 0; }
-.today-grid > *, .hm-list > *, .hm-day, .plan-grid > * { min-width: 0; }
-.hm-list { grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 760px) { .hm-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.bg-mesh i { opacity: .13 !important; animation: none !important; }
-:root[data-theme="dark"] .bg-mesh i { opacity: .2 !important; }
-.topbar { background: color-mix(in srgb, var(--bg) 72%, transparent); }
-.topbar h1 { font-weight: 800; letter-spacing: -.03em; min-width: 0; }
 
 /* ---------- Karten ---------- */
 /* Grundkarte: siehe .card in styles.css, damit besondere Karten ihre eigene Farbe behalten */
@@ -50,14 +43,14 @@ h3.mini { font-size: 13px; font-weight: 600; text-transform: none; letter-spacin
 
 /* ---------- Knöpfe: flach und sauber, ohne dicke Kante ---------- */
 .btn { border: 0; background: var(--fill); border-radius: 14px; min-height: 44px; padding: 10px 16px; font-weight: 600; color: var(--text); }
-.btn.primary, .icon-btn.primary, .login-btn.primary, .pack-btn:not(:disabled), .ans, .fc-btn { box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 6px 16px color-mix(in srgb, var(--accent) 26%, transparent); }
+.btn.primary, .icon-btn.primary, .login-btn.primary, .ans { box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 6px 16px color-mix(in srgb, var(--accent) 26%, transparent); }
 .btn.primary { background: var(--grad); color: #fff; font-weight: 650; }
 .btn.danger { background: color-mix(in srgb, var(--red) 13%, transparent); color: var(--danger); }
 .btn.danger-text { background: none; }
 .btn.small-btn { min-height: 34px; padding: 6px 13px; font-size: 14px; border-radius: 99px; }
-.btn.primary:active:not(:disabled), .icon-btn.primary:active, .ans:active, .fc-btn:active, .pack-btn:active:not(:disabled) { transform: scale(.96); box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 26%, transparent); }
+.btn.primary:active:not(:disabled), .icon-btn.primary:active, .ans:active { transform: scale(.96); box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 26%, transparent); }
 @media (hover: hover) { .btn:hover:not(:disabled) { transform: none; filter: brightness(1.04); } }
-.btn .ui-i, .ui-btn-ic .ui-i { width: 1.15em; height: 1.15em; vertical-align: -.2em; }
+.btn .ui-i { width: 1.15em; height: 1.15em; vertical-align: -.2em; }
 :is(button, a, input, select, textarea, summary):focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; }
 
 /* Umschalter wie bei iOS */
@@ -99,7 +92,6 @@ input::placeholder, textarea::placeholder { color: color-mix(in srgb, var(--mute
 .ui-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
 .ui-pick { --c: var(--accent); position: relative; display: flex; flex-direction: column; gap: 2px; padding: 0 0 13px; border: 0; border-radius: var(--r-lg); background: var(--card); color: var(--text); font: inherit; text-align: left; box-shadow: var(--sh-1); overflow: hidden; cursor: pointer; }
 .ui-pick > b { padding: 10px 14px 0; font-weight: 650; } .ui-pick > small { padding: 0 14px; font-size: 13px; color: var(--muted); }
-.ui-art { height: 96px; display: grid; place-items: center; font-size: 40px; color: #fff; background: radial-gradient(120% 90% at 20% 0%, color-mix(in srgb, var(--c) 62%, #fff), var(--c) 70%); }
 /* Antworten im Quiz: richtig und falsch sehen überall gleich aus */
 .ui-right { background: color-mix(in srgb, var(--green) 18%, var(--card)) !important; box-shadow: 0 0 0 2px var(--green) !important; animation: uiPop .35s var(--ease-spring); }
 .ui-wrong { background: color-mix(in srgb, var(--red) 14%, var(--card)) !important; box-shadow: 0 0 0 2px var(--red) !important; animation: uiShake .35s; }
@@ -109,27 +101,15 @@ input::placeholder, textarea::placeholder { color: color-mix(in srgb, var(--mute
 dialog { border-radius: 26px; background: var(--card); box-shadow: 0 30px 80px rgba(10, 6, 40, .3); }
 .pill { font-weight: 650; }
 .lg-dot.ring { width: 10px; height: 10px; } /* sonst greift die Größe des Noten-Rings (.ring) */
-.bg-mesh i { opacity: .06 !important; } :root[data-theme="dark"] .bg-mesh i { opacity: .1 !important; }
 
 /* ---------- Kopfzeile ---------- */
 #settings-btn, .coin-btn, #settings-btn.active { background: var(--card); border: 0; box-shadow: var(--sh-1); backdrop-filter: none; -webkit-backdrop-filter: none; }
 .icon-btn { display: grid; place-items: center; font-size: 18px; } .icon-btn[hidden] { display: none; } .icon-btn.primary { box-shadow: none; } #settings-btn { color: var(--text); }
-@media (max-width: 480px) { .topbar { padding-left: 12px; padding-right: 12px; gap: 6px; } .topbar .gap { gap: 6px; } .topbar h1 { font-size: 24px; } .topbar .icon-btn { width: 40px; height: 40px; } .coin-btn .streak-mini { display: none; } main { padding-left: 12px; padding-right: 12px; } }
+@media (max-width: 480px) { .coin-btn .streak-mini { display: none; } main { padding-left: 12px; padding-right: 12px; } }
 
 /* ---------- Seitenmenü mit Symbolen ---------- */
-.side-menu { background: var(--card); backdrop-filter: none; -webkit-backdrop-filter: none; }
-.side-menu .sm-ic:not(.sm-flag) { display: grid; color: #fff; font-size: 16px !important; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 84%, #fff), var(--c)); box-shadow: 0 1px 0 rgba(255, 255, 255, .3) inset; }
-.side-menu .sm-ic .ui-i { width: 19px; height: 19px; } .side-menu .sm-flag { background: var(--fill-2); font-size: 20px !important; }
-.side-menu .sm-ic { width: 34px !important; height: 34px !important; border-radius: 10px !important; }
-.sm-sec { font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; }
-.side-menu .sm-klasse { background: none; border: 0 !important; } .side-menu button.active, .side-menu .sm-klasse.active { background: var(--fill); color: var(--text); }
-.side-menu:not(.open) button.active { background: none; } .side-menu:not(.open) button.active .sm-ic { box-shadow: 0 0 0 2.5px var(--card), 0 0 0 4.5px var(--accent); }
-.side-menu:not(.open) [data-view="geo"]::after { display: none; }
-.sm-toggle { background: var(--fill-2); } .sm-burger i { background: var(--text); } .sm-account { border: 0; background: var(--fill-2); } .sm-avatar { font-weight: 700; }
+.sm-toggle { background: var(--fill-2); } .sm-account { border: 0; background: var(--fill-2); } .sm-avatar { font-weight: 700; }
 /* M.O.L DOC immer unten in der Ecke */
-.sm-mol { flex: none; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 9px 10px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--text); font-family: Didot, 'Bodoni 72', 'Playfair Display', Georgia, 'Times New Roman', serif; white-space: nowrap; }
-.sm-mol b { font-size: 23px; font-weight: 500; letter-spacing: -.13em; line-height: 1; padding-right: .13em; } .sm-mol span { display: none; flex-direction: column; font-size: 13px; letter-spacing: .16em; line-height: 1.3; } .sm-mol small { font-size: 11px; letter-spacing: .04em; font-style: italic; color: var(--muted); }
-.side-menu.open .sm-mol { justify-content: flex-start; padding-left: 18px; } .side-menu.open .sm-mol span { display: flex; }
 
 /* ---------- Einstellungen ---------- */
 .set-wrap { max-width: 680px; margin: 0 auto; }
@@ -164,8 +144,7 @@ dialog { border-radius: 26px; background: var(--card); box-shadow: 0 30px 80px r
 @media (min-width: 1000px) { .login .login-logo { position: fixed; left: 26px; bottom: 22px; top: auto; right: auto; padding: 0; } .login .login-logo .ml-mono { width: 62px; } .login .login-logo .ml-name { font-size: 18px; } .login .login-logo .ml-slogan { font-size: 13px; } }
 
 /* ---------- Ladebildschirm ---------- */
-.nc-boot { background: var(--bg); color: var(--muted); } .nc-boot-name { color: var(--text); font-size: 26px; font-weight: 800; letter-spacing: -.03em; text-shadow: none; }
-.nc-boot-logo img { animation: none; box-shadow: var(--sh-2); } .nc-boot-shadow { display: none; } .nc-boot-name span { animation: none; }
+.nc-boot { background: var(--bg); color: var(--muted); } .nc-boot-name { color: var(--text); font-size: 26px; font-weight: 800; letter-spacing: -.03em; text-shadow: none; } .nc-boot-name span { animation: none; }
 .nc-boot-bar { width: 120px; height: 4px; background: var(--fill); } .nc-boot-bar i { background: var(--accent); }
 
 /* Alte Bestandteile an den neuen Look angleichen */
@@ -200,22 +179,6 @@ dialog { border-radius: 26px; background: var(--card); box-shadow: 0 30px 80px r
 
 /* ---------- Seitenmenü: der Inhalt steht immer in voller Breite und wird nur auf- und zugedeckt ----------
    So springt beim Ausklappen nichts: Symbole, Zeilenhöhen und Scrollposition bleiben gleich. */
-.side-menu, .side-menu.open { width: calc(var(--rail-open) + env(safe-area-inset-left)) !important; box-shadow: none !important; border-right: 0; transition: clip-path .28s cubic-bezier(.32, .72, 0, 1), -webkit-clip-path .28s cubic-bezier(.32, .72, 0, 1) !important; }
-.side-menu { --cut: calc(var(--rail-open) - var(--rail)); -webkit-clip-path: inset(0 var(--cut) 0 0); clip-path: inset(0 var(--cut) 0 0); }
-.side-menu.open { --cut: 0px; -webkit-clip-path: inset(0 -40px 0 0); clip-path: inset(0 -40px 0 0); box-shadow: 10px 0 40px rgba(0, 0, 0, .16) !important; }
-.side-menu::after { content: ''; position: absolute; top: 0; bottom: 0; left: calc(var(--rail) + env(safe-area-inset-left) - 1px); width: 1px; background: var(--line); transition: opacity .2s; pointer-events: none; }
-.side-menu.open::after { opacity: 0; }
-.sm-scroll { overscroll-behavior: contain; scrollbar-width: none; padding-left: calc((var(--rail) - 46px) / 2) !important; } .sm-scroll::-webkit-scrollbar { display: none; }
-.side-menu:not(.open) :is(.sm-brand, .sm-l, .sm-new, .sm-mol span) { display: inline; } .side-menu:not(.open) :is(.sm-t, .sm-brand, .sm-mol span) { display: flex; }
-.side-menu :is(.sm-brand, .sm-l, .sm-t, .sm-new, .sm-mol span) { opacity: 0; transition: opacity .16s; } .side-menu.open :is(.sm-brand, .sm-l, .sm-t, .sm-new, .sm-mol span) { opacity: 1; }
-.side-menu button[data-view], .side-menu button[data-go], .side-menu:not(.open) button[data-view], .side-menu:not(.open) button[data-go] { justify-content: flex-start; min-height: 46px; padding: 6px !important; }
-.side-menu .sm-account, .side-menu:not(.open) .sm-account { width: calc(100% - 20px); justify-content: flex-start; margin: 2px 10px 4px calc((var(--rail) - 46px) / 2); padding: 6px; border: 0; }
-.side-menu .sm-head, .side-menu:not(.open) .sm-head { justify-content: flex-start; padding: 12px 12px 6px calc((var(--rail) - 44px) / 2); }
-.side-menu:not(.open) .sm-account { background: none; }
-.side-menu .sm-sec, .side-menu:not(.open) .sm-sec { position: relative; height: 30px; margin: 0 8px; padding: 12px 0 0; font-size: 13px; line-height: 18px; background: none; color: transparent; transition: color .16s; }
-.side-menu.open .sm-sec { color: var(--muted); }
-.side-menu .sm-sec::before { content: ''; position: absolute; left: 0; top: 15px; width: 30px; height: 1px; background: var(--line); transition: opacity .16s; } .side-menu.open .sm-sec::before { opacity: 0; }
-.side-menu .sm-mol, .side-menu.open .sm-mol { justify-content: flex-start; padding-left: calc((var(--rail) - 28px) / 2); }
 .side-scrim { touch-action: none; }
 
 /* ---------- Ruhig beim Scrollen ----------
@@ -224,6 +187,5 @@ dialog { border-radius: 26px; background: var(--card); box-shadow: 0 30px 80px r
 html { touch-action: manipulation; } html.ios-app { touch-action: pan-x pan-y; }
 /* links neben der Leiste statt dahinter */
 .flix.left:not(.tut-flix):not(.ig-flix) { left: calc(var(--rail) + env(safe-area-inset-left) + 6px); }
-@media (hover: none) { .side-menu button[data-view]:not(.active):hover, .side-menu button[data-go]:not(.active):hover { background: none; } }
 /* Unter 16 px vergrößert das iPhone beim Antippen eines Feldes die ganze Seite, danach lässt sie sich hin- und herschieben */
 @media (pointer: coarse) { :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea):not(.big-in) { font-size: max(16px, 1em); } }

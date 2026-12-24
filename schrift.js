@@ -556,7 +556,7 @@ function pencilTile(color) {
   return (grainTiles[color] = c);
 }
 function inkStyle(ctx, o) {
-  if (o.pen === 'blei') return ctx.createPattern(pencilTile(o.color), 'repeat');
+  if (o.pen === 'blei' && ctx.createPattern) return ctx.createPattern(pencilTile(o.color), 'repeat');
   return o.color;
 }
 // Ein Strich: pts in Pixeln, pr = Druckstärke je Punkt (oder null), width = Strichbreite
@@ -567,8 +567,11 @@ function inkStroke(ctx, pts, pr, width, pen, style) {
   if (n < 14) { // Punkt (auch als winziger Kringel geschrieben): runder Klecks
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
     for (const [x, y] of pts) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
-    if (Math.max(x1 - x0, y1 - y0) < width * 1.5) { ctx.beginPath(); ctx.arc((x0 + x1) / 2, (y0 + y1) / 2, width * 0.75, 0, 7); ctx.fill(); return; }
+    if (Math.max(x1 - x0, y1 - y0) < width * 1.5) {
+      if (ctx.record) { ctx.record([[(x0 + x1) / 2, (y0 + y1) / 2]], width * 1.5, style, false); return; }
+      ctx.beginPath(); ctx.arc((x0 + x1) / 2, (y0 + y1) / 2, width * 0.75, 0, 7); ctx.fill(); return; }
   }
+  if (ctx.record) { ctx.record(pts, width, style, pen === 'marker'); return; } // Striche statt Pixel, für GoodNotes
   if (!pr && (pen === 'fein' || pen === 'filz')) { // immer gleich breit: ein einziger Pfad
     ctx.lineWidth = width; ctx.lineCap = ctx.lineJoin = 'round';
     ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
@@ -933,7 +936,7 @@ async function buildPdf(k = 2.8) {
   push('%PDF-1.4\n%âãÏÓ\n');
   const [pw, ph] = fontPagesLayout().g.pt;
   const { n } = await eachFontPage(k, 'image/jpeg', 0.9, (jpg, i, total, c) => {
-    if (total > 3) $('#font-pdf-t').textContent = `${i + 1} / ${total}`;
+    if (total > 3) $('#font-share-wait').textContent = `Seite ${i + 1} von ${total}`;
     const id = 3 + 3 * i;
     obj(id, () => push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im${i} ${id + 2} 0 R >> >> /Contents ${id + 1} 0 R >>`));
     const cs = `q ${pw} 0 0 ${ph} 0 0 cm /Im${i} Do Q`;
@@ -961,10 +964,12 @@ async function shareOrDownload(blobs, name, title) {
     if (files.length > 1) await new Promise((r) => setTimeout(r, 250));
   }
 }
-const busy = (id, fail, fn) => $(id).addEventListener('click', async (e) => {
-  const btn = e.currentTarget; btn.disabled = true;
+const busy = (id, fail, fn) => $(id).addEventListener('click', async () => {
+  const dlg = $('#font-share');
+  $$('button', dlg).forEach((b) => { b.disabled = true; });
   try { await fn(); buzz?.(10); } catch (err) { toast(fail); }
-  btn.disabled = false; $('#font-pdf-t').textContent = 'PDF';
+  dlg.close();
+  $$('button', dlg).forEach((b) => { b.disabled = false; }); $('#font-share-wait').textContent = '';
 });
 busy('#font-pdf', 'PDF konnte nicht erstellt werden', async () => shareOrDownload(await buildPdf(), 'meine-schrift.pdf', 'Meine Schrift'));
 busy('#font-save', 'Bild konnte nicht erstellt werden', async () => {

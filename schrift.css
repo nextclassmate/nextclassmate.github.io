@@ -29,7 +29,6 @@ body:has(#view-font:not([hidden])) .flix { display: none; }
 .ms-icon { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border: 0; border-radius: 14px; background: var(--ms-fill); color: var(--text); cursor: pointer; }
 .ms-icon:active { transform: scale(.95); }
 .ms-icon:disabled { opacity: .4; }
-.btn.ms-pdf { display: inline-flex; align-items: center; gap: 6px; padding-left: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .paper-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-bottom: 18px; }
 .paper { display: block; max-width: 100%; background: #fff; border-radius: 3px; box-shadow: 0 0 0 .5px rgba(20, 20, 40, .12), 0 1px 2px rgba(20, 20, 40, .08), 0 12px 28px rgba(20, 20, 40, .12); }
 
@@ -38,6 +37,13 @@ dialog.ms-zoom { width: 100vw; max-width: none; height: 100dvh; max-height: none
 .ms-zoom-in { width: 100%; height: 100%; overflow: auto; overscroll-behavior: contain; padding: calc(16px + env(safe-area-inset-top)) 16px 24px; }
 .ms-zoom canvas { display: block; margin: 0 auto; background: #fff; border-radius: 3px; }
 .ms-zoom .ms-icon { position: absolute; right: 14px; bottom: calc(18px + env(safe-area-inset-bottom)); border-radius: 50%; background: rgba(30, 30, 38, .86); color: #fff; }
+
+dialog.ms-share { width: min(440px, calc(100vw - 24px)); padding: 16px 20px 8px; }
+.ms-share-h { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.ms-share-h h2 { flex: 1; margin: 0; font-size: 20px; }
+#font-share-wait { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ms-share .ui-group > :last-child { border-bottom: 0; }
+.ms-share .ui-row:disabled { opacity: .45; }
 
 /* Werkzeugleiste: bleibt unten stehen, so sieht man jede Änderung sofort auf dem Blatt */
 .ms-dock { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 6; background: color-mix(in srgb, var(--card) 94%, transparent); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); border-radius: 22px; box-shadow: 0 0 0 .5px var(--line), var(--ms-sh); overflow: hidden; }

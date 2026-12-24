@@ -1,3 +1,149 @@
+# Wirbeltiere: die fünf Klassen
+id: wirbeltiere
+bereich: Tiere und Pflanzen
+stufe: 5-7
+kurz: Fische, Amphibien, Reptilien, Vögel und Säugetiere: Du erkennst jede Klasse an Haut, Atmung und Fortpflanzung.
+suche: Wirbeltierklassen, Fische, Amphibien, Lurche, Reptilien, Kriechtiere, Vögel, Säugetiere, gleichwarm, wechselwarm, Wirbelsäule, wirbellose Tiere
+verwandt: bio/skelett-und-muskeln, bio/evolution, bio/bluetenpflanzen
+
+Ein Hai, ein Frosch und du haben etwas gemeinsam: eine Wirbelsäule. Alle Tiere mit Wirbelsäule heißen **Wirbeltiere**. Insekten, Schnecken und Würmer haben keine, sie sind **Wirbellose**.
+
+## Der Überblick
+
+| Klasse | Haut | Atmung | Fortpflanzung | Körpertemperatur | Beispiel |
+|---|---|---|---|---|---|
+| Fische | Schuppen, schleimig | Kiemen | meist Eier im Wasser | meist wechselwarm | Forelle |
+| Amphibien | nackt und feucht | Larve: Kiemen, erwachsen: meist Lunge und Haut | Laich im Wasser | wechselwarm | Grasfrosch |
+| Reptilien | trockene Hornschuppen | Lunge | Eier an Land, manche lebendgebärend | wechselwarm | Zauneidechse |
+| Vögel | Federn | Lunge | Eier mit Kalkschale | gleichwarm | Amsel |
+| Säugetiere | Haare | Lunge | meist lebendgebärend, säugen ihre Jungen | gleichwarm | Fuchs |
+
+## Wechselwarm oder gleichwarm?
+
+**Wechselwarme** Tiere sind ungefähr so warm wie ihre Umgebung. Eine Eidechse muss sich morgens sonnen, bevor sie schnell laufen kann. Dafür braucht sie wenig Nahrung. Im Winter fällt sie in **Winterstarre**.
+
+**Gleichwarme** Tiere halten ihre Temperatur fast immer gleich, Menschen etwa bei 37 °C. Sie sind auch bei Kälte aktiv, müssen dafür aber viel fressen. Fell, Federn und Fettschichten halten die Wärme im Körper.
+
+## Vom Laich zum Frosch
+
+Amphibien leben zwischen Wasser und Land. Aus dem Laich schlüpfen **Kaulquappen** mit Kiemen und Ruderschwanz. Dann wachsen zuerst die Hinterbeine und später die Vorderbeine, die Lunge entsteht, und der Schwanz bildet sich zurück. Diese Verwandlung heißt **Metamorphose**.
+
+## Tiere, die in die Irre führen
+
+- **Wal und Delfin** sehen aus wie Fische, atmen aber mit Lungen und säugen ihre Jungen: Säugetiere.
+- **Fledermäuse** fliegen, haben aber Fell und säugen: Säugetiere.
+- **Pinguine** fliegen nicht, haben aber Federn und legen Eier: Vögel.
+- **Blindschleichen** haben keine Beine, sind aber Echsen und damit Reptilien.
+- Das **Schnabeltier** legt Eier und säugt seine Jungen. Es ist ein Säugetier.
+
+> Merke: Entscheide nicht nach dem Lebensraum oder der Körperform. Schau auf Haut, Atmung und Fortpflanzung.
+
+> Tipp: Molch oder Eidechse? Der Molch ist ein Amphibium mit nackter, feuchter Haut. Die Eidechse hat trockene Schuppen.
+
+## Aufgaben
+? Ein Tier hat trockene Hornschuppen, atmet mit Lungen und legt Eier in den Sand. Zu welcher Klasse gehört es?
+! Zu den Reptilien. Fische hätten Kiemen, Amphibien eine nackte, feuchte Haut.
+? Begründe mit zwei Merkmalen, warum der Delfin kein Fisch ist.
+! Er atmet mit Lungen und muss zum Luftholen auftauchen. Außerdem bringt er lebende Junge zur Welt und säugt sie.
+? Eine Spitzmaus frisst am Tag fast so viel, wie sie wiegt. Eine Schlange kommt oft wochenlang ohne Futter aus. Erkläre den Unterschied.
+! Die Spitzmaus ist gleichwarm und braucht viel Energie, um ihren kleinen Körper warm zu halten. Die Schlange ist wechselwarm und hält ihre Temperatur nicht mit eigener Wärme.
+? Warum trocknen Frösche in der prallen Sonne schnell aus, Eidechsen aber nicht?
+! Frösche haben eine dünne, feuchte Haut, über die sie auch atmen und viel Wasser verlieren. Die Hornschuppen der Eidechse schützen vor dem Austrocknen.
+
+## Karten
+- Gemeinsames Merkmal aller Wirbeltiere :: Eine Wirbelsäule als Teil des Innenskeletts
+- Fünf Wirbeltierklassen :: Fische, Amphibien, Reptilien, Vögel, Säugetiere
+- Welche Klassen sind gleichwarm? :: Vögel und Säugetiere
+- Wechselwarm :: Die Körpertemperatur richtet sich nach der Umgebung
+- Metamorphose beim Frosch :: Verwandlung von der Kaulquappe mit Kiemen zum Frosch mit Lunge
+- Haut der Amphibien :: Nackt, dünn und feucht
+- Zu welcher Klasse gehört die Fledermaus? :: Zu den Säugetieren, sie hat Fell und säugt ihre Jungen
+
+# Blütenpflanzen: Aufbau, Bestäubung, Samen
+id: bluetenpflanzen
+bereich: Tiere und Pflanzen
+stufe: 5-7
+kurz: Du kennst die Teile einer Blütenpflanze und kannst erklären, wie aus einer Blüte eine Frucht mit Samen wird.
+suche: Blüte, Wurzel, Spross, Blatt, Kelchblätter, Kronblätter, Staubblätter, Fruchtblatt, Stempel, Narbe, Pollen, Bestäubung, Befruchtung, Keimung, Kirschblüte
+verwandt: bio/fotosynthese, bio/wirbeltiere, bio/oekosystem
+
+Aus einer weißen Kirschblüte im April wird im Sommer eine rote Kirsche. Dazwischen passiert viel, und meistens hilft eine Biene mit.
+
+## Die Teile der Pflanze
+
+- Die **Wurzel** verankert die Pflanze und nimmt Wasser mit Mineralstoffen auf.
+- Die **Sprossachse** (Stängel oder Stamm) trägt die Pflanze und leitet Wasser und Nährstoffe.
+- Die **Blätter** stellen mit Sonnenlicht Traubenzucker her. Mehr dazu bei der [[bio/fotosynthese|Fotosynthese]].
+- Die **Blüte** dient der Fortpflanzung.
+
+## Die Blüte von innen
+
+```svg Längsschnitt durch eine Kirschblüte, vereinfacht
+<svg viewBox="0 0 560 310">
+<path class="s-c" d="M262 214Q150 190 118 70Q218 84 268 196Z"/>
+<path class="s-c" d="M298 214Q410 190 442 70Q342 84 292 196Z"/>
+<path class="s-b" d="M256 232Q200 236 178 204Q226 196 262 214Z"/>
+<path class="s-b" d="M304 232Q360 236 382 204Q334 196 298 214Z"/>
+<path class="s-line" d="M258 206Q232 150 222 92"/><path class="s-line" d="M302 206Q328 150 338 92"/>
+<ellipse class="s-d" cx="221" cy="84" rx="8" ry="11"/><ellipse class="s-d" cx="339" cy="84" rx="8" ry="11"/>
+<path class="s-line" d="M280 190L280 78"/>
+<ellipse class="s-a" cx="280" cy="72" rx="15" ry="7"/>
+<ellipse class="s-a" cx="280" cy="208" rx="20" ry="26"/>
+<circle class="s-paper" cx="280" cy="211" r="8"/>
+<path class="s-line" d="M280 236L280 296"/>
+<path class="s-thin" d="M280 62L280 36"/><text class="s-t" x="280" y="28" text-anchor="middle">Narbe</text>
+<path class="s-thin" d="M348 80L452 46"/><text class="s-t" x="458" y="48">Staubblatt</text>
+<path class="s-thin" d="M424 118L458 128"/><text class="s-t" x="462" y="133">Kronblatt</text>
+<path class="s-thin" d="M372 212L444 226"/><text class="s-t" x="450" y="232">Kelchblatt</text>
+<path class="s-thin" d="M278 140L110 246"/><text class="s-t" x="104" y="252" text-anchor="end">Griffel</text>
+<path class="s-thin" d="M264 224L150 282"/><text class="s-t" x="144" y="288" text-anchor="end">Fruchtknoten</text>
+<path class="s-thin" d="M286 216L400 280"/><text class="s-t" x="406" y="286">Samenanlage</text>
+</svg>
+```
+
+| Teil | Aufgabe |
+|---|---|
+| Kelchblätter | schützen die Knospe |
+| Kronblätter | locken Insekten mit Farbe an |
+| Staubblätter | männlich, bilden den Pollen |
+| Stempel aus Narbe, Griffel, Fruchtknoten | weiblich, enthält die Samenanlage mit der Eizelle |
+
+## Von der Blüte zur Frucht
+
+1. **Bestäubung:** Pollen gelangt auf die Narbe einer Blüte derselben Art.
+2. Ein Pollenschlauch wächst durch den Griffel bis zur Samenanlage.
+3. **Befruchtung:** Eine Spermienzelle aus dem Pollen verschmilzt mit der Eizelle.
+4. Aus der Samenanlage wird der **Samen**, aus dem Fruchtknoten die **Frucht**. Die Kronblätter fallen ab.
+
+> Merke: Bestäubung und Befruchtung sind zwei verschiedene Schritte. Bestäubung ist nur der Transport des Pollens.
+
+**Insektenblütler** wie Kirsche und Raps haben auffällige Blüten, Duft und Nektar. **Windblütler** wie Hasel und Gräser haben unscheinbare Blüten und sehr viel leichten Pollen. Der löst bei manchen Menschen Heuschnupfen aus.
+
+## Verbreitung und Keimung
+
+Samen reisen mit dem Wind (Löwenzahn), im Fell von Tieren (Klette), im Darm von Vögeln (Kirsche) oder werden weggeschleudert (Springkraut).
+
+Zum **Keimen** braucht ein Samen Wasser, Luft und passende Wärme. Er quillt, die Keimwurzel bricht durch, danach folgt der Keimstängel. Licht und Erde sind bei vielen Samen erst später nötig. Bis dahin lebt der Keimling von den Vorräten im Samen.
+
+## Aufgaben
+? Welcher Teil der Blüte wird zur Kirsche, welcher zum Samen im Kirschkern?
+! Der Fruchtknoten wird zur Frucht, also zum Fruchtfleisch mit dem harten Stein. Die Samenanlage wird zum Samen im Stein.
+? In einem Frühjahr regnet es während der ganzen Kirschblüte, und es ist kalt. Warum gibt es wenig Kirschen?
+! Bei Kälte und Regen fliegen kaum Bienen. Viele Blüten werden nicht bestäubt, also nicht befruchtet, und bilden keine Frucht.
+? Die Hasel blüht schon im Februar, hat keine bunten Blüten und bildet riesige Mengen Pollen. Wie wird sie bestäubt?
+! Durch den Wind. Im Februar fliegen noch wenige Insekten, Farbe und Nektar wären nutzlos. Viel Pollen erhöht die Chance, dass etwas auf einer Narbe landet.
+? Plane einen Versuch, mit dem du prüfst, ob Kressesamen zum Keimen Licht brauchen.
+! Zwei Schalen mit gleich vielen Samen, gleicher Watte, gleich viel Wasser und gleicher Temperatur. Eine steht hell, die andere dunkel. Nur das Licht ist verschieden. Kresse keimt in beiden Schalen, im Dunkeln wird sie aber lang und gelb.
+
+## Karten
+- Bestäubung :: Übertragung von Pollen auf die Narbe
+- Befruchtung bei Pflanzen :: Verschmelzung einer Spermienzelle aus dem Pollen mit der Eizelle
+- Männliche Teile der Blüte :: Staubblätter mit Pollen
+- Teile des Stempels :: Narbe, Griffel, Fruchtknoten
+- Was wird aus dem Fruchtknoten? :: Die Frucht
+- Merkmale von Windblütlern :: Unscheinbare Blüten, viel leichter Pollen, kein Nektar
+- Was braucht ein Samen zum Keimen? :: Wasser, Luft und passende Wärme
+
 # Die Zelle: Bau und Organellen
 id: zelle
 bereich: Zellbiologie
@@ -473,6 +619,222 @@ In den Lungenbläschen und im Gewebe wechseln Sauerstoff und $\ce{CO2}$ allein d
 - Aufgabe der Blutplättchen :: Wundverschluss, Blutgerinnung
 - Systole und Diastole :: Zusammenziehen und Erschlaffen der Herzkammern
 - Warum ist die linke Kammerwand dicker? :: Sie pumpt gegen den höheren Druck im Körperkreislauf
+
+# Skelett, Gelenke und Muskeln
+id: skelett-und-muskeln
+bereich: Mensch
+stufe: 5-8
+kurz: Wie Knochen, Gelenke und Muskeln zusammenarbeiten und warum zu jeder Bewegung zwei Muskeln gehören.
+suche: Skelett, Knochen, Gelenk, Wirbelsäule, Bandscheibe, Muskel, Bizeps, Trizeps, Beuger, Strecker, Gegenspieler, Sehne, Band, Kugelgelenk, Scharniergelenk
+verwandt: bio/herz-kreislauf, bio/wirbeltiere, sport/aufwaermen-und-puls
+
+Ohne Skelett wärst du ein weicher Haufen, ohne Muskeln eine starre Figur. Erst zusammen kannst du laufen, schreiben und lachen.
+
+## Das Skelett
+
+Ein erwachsener Mensch hat etwa 206 Knochen. Babys haben mehr, weil einige erst später zusammenwachsen. Das Skelett hat drei Aufgaben:
+
+- **Stützen:** Wirbelsäule und Beine tragen den Körper.
+- **Schützen:** Der Schädel umgibt das Gehirn, der Brustkorb Herz und Lunge.
+- **Bewegen:** Knochen sind Hebel, an denen Muskeln ziehen.
+
+Knochen leben. Sie werden durchblutet, wachsen und heilen nach einem Bruch wieder zusammen. Kalk macht sie hart, Eiweißfasern machen sie etwas biegsam. Im Knochenmark entstehen Blutzellen.
+
+Die **Wirbelsäule** ist von der Seite gesehen doppelt S-förmig. So federt sie Stöße ab. Zwischen den Wirbeln liegen **Bandscheiben** aus Knorpel als Polster.
+
+## Gelenke
+
+| Gelenk | Beweglichkeit | Wo? |
+|---|---|---|
+| Kugelgelenk | in alle Richtungen | Schulter, Hüfte |
+| Scharniergelenk | wie eine Tür, vor und zurück | Ellenbogen, Fingerglieder |
+| Sattelgelenk | in zwei Richtungen | Daumen am Handgelenk |
+| Drehgelenk | um eine Achse | erster und zweiter Halswirbel |
+
+Im Gelenk sind die Knochenenden mit glattem **Knorpel** überzogen. Die **Gelenkschmiere** verringert die Reibung, die **Gelenkkapsel** hält alles zusammen. **Bänder** verbinden Knochen mit Knochen, **Sehnen** verbinden Muskeln mit Knochen.
+
+## Muskeln arbeiten zu zweit
+
+Ein Muskel kann sich nur zusammenziehen. Von allein länger werden kann er nicht. Deshalb gibt es zu jedem Muskel einen **Gegenspieler**, der ihn wieder dehnt.
+
+```svg Beuger und Strecker am Oberarm. Der verkürzte Muskel ist dick, sein Gegenspieler wird gedehnt.
+<svg viewBox="0 0 560 270">
+<text class="s-tb" x="140" y="24" text-anchor="middle">Arm beugen</text>
+<text class="s-tb" x="420" y="24" text-anchor="middle">Arm strecken</text>
+<path class="s-line" d="M110 50L110 205"/><path class="s-line" d="M110 205L215 130"/>
+<ellipse class="s-c" cx="138" cy="118" rx="21" ry="46"/><path class="s-thin" d="M136 72L112 52M140 164L142 181"/>
+<ellipse class="s-b" cx="92" cy="125" rx="8" ry="62"/><path class="s-thin" d="M94 63L108 52M92 187L104 208"/>
+<circle class="s-paper" cx="110" cy="205" r="9"/>
+<text class="s-t" x="168" y="86">Bizeps</text><text class="s-tm" x="168" y="103">zieht sich zusammen</text>
+<text class="s-t" x="76" y="96" text-anchor="end">Trizeps</text><text class="s-tm" x="76" y="113" text-anchor="end">gedehnt</text>
+<path class="s-line" d="M400 50L400 160"/><path class="s-line" d="M400 160L418 250"/>
+<ellipse class="s-b" cx="416" cy="112" rx="8" ry="54"/><path class="s-thin" d="M414 58L402 52M415 166L408 196"/>
+<ellipse class="s-c" cx="376" cy="104" rx="18" ry="42"/><path class="s-thin" d="M380 63L398 52M380 145L392 158"/>
+<circle class="s-paper" cx="400" cy="160" r="9"/>
+<text class="s-t" x="434" y="96">Bizeps</text><text class="s-tm" x="434" y="113">gedehnt</text>
+<text class="s-t" x="350" y="80" text-anchor="end">Trizeps</text><text class="s-tm" x="350" y="97" text-anchor="end">zieht sich</text><text class="s-tm" x="350" y="113" text-anchor="end">zusammen</text>
+</svg>
+```
+
+Beim Beugen verkürzt sich der **Bizeps** und wird dick, der **Trizeps** wird gedehnt. Beim Strecken ist es umgekehrt.
+
+> Merke: Muskeln können ziehen, aber nie drücken. Darum braucht jede Bewegung einen Gegenspieler für den Rückweg.
+
+Neben den Skelettmuskeln, die du bewusst steuerst, gibt es die **glatte Muskulatur** in Darm und Adern sowie den **Herzmuskel**. Beide arbeiten von selbst.
+
+> Tipp: Wechsle beim Sitzen öfter die Haltung und steh zwischendurch auf. Bandscheiben haben kaum eigene Blutgefäße und werden vor allem durch Bewegung mit Nährstoffen versorgt.
+
+## Aufgaben
+? Ordne Kugel- oder Scharniergelenk zu: Hüfte, Ellenbogen, Schulter, Fingerglied.
+! Kugelgelenk: Hüfte und Schulter, sie drehen in alle Richtungen. Scharniergelenk: Ellenbogen und Fingerglied, sie gehen nur vor und zurück.
+? Du drückst dich bei einem Liegestütz nach oben. Welcher Muskel am Oberarm streckt dabei den Arm?
+! Der Trizeps auf der Rückseite. Er verkürzt sich, der Bizeps wird gedehnt.
+? Was ist der Unterschied zwischen einem Band und einer Sehne?
+! Ein Band verbindet Knochen mit Knochen und sichert das Gelenk. Eine Sehne verbindet einen Muskel mit einem Knochen und überträgt seine Kraft.
+? Abends bist du etwa einen Zentimeter kleiner als morgens. Erkläre das mit den Bandscheiben.
+! Tagsüber drückt das Körpergewicht Flüssigkeit aus den Bandscheiben, sie werden flacher. Im Liegen saugen sie sich wieder voll.
+
+## Karten
+- Drei Aufgaben des Skeletts :: Stützen, schützen, bewegen
+- Gegenspieler :: Zwei Muskeln, die entgegengesetzt wirken, etwa Bizeps und Trizeps
+- Sehne :: Verbindet Muskel und Knochen
+- Band :: Verbindet Knochen und Knochen
+- Bandscheibe :: Polster aus Knorpel zwischen zwei Wirbeln
+- Beispiel für ein Kugelgelenk :: Schulter oder Hüfte
+- Warum gehören zu einer Bewegung zwei Muskeln? :: Ein Muskel kann sich nur zusammenziehen und nicht selbst strecken
+
+# Pubertät und Zyklus
+id: pubertaet-und-zyklus
+bereich: Mensch
+stufe: 6-9
+kurz: Was sich in der Pubertät verändert, wie der weibliche Zyklus abläuft und wie eine Schwangerschaft entsteht.
+suche: Pubertät, Hormone, Menstruation, Periode, Eisprung, Zyklus, Östrogen, Testosteron, Stimmbruch, Befruchtung, Schwangerschaft, Verhütung
+verwandt: bio/mitose-meiose, bio/zelle, psychologie/stress
+
+Irgendwann zwischen etwa 8 und 14 Jahren beginnt der Körper, sich umzubauen. Das passiert bei allen, aber bei jedem zu einer anderen Zeit und in einem anderen Tempo.
+
+## Hormone geben den Startschuss
+
+**Hormone** sind Botenstoffe, die mit dem Blut durch den Körper wandern. Eine Drüse am Gehirn, die **Hypophyse**, regt Eierstöcke oder Hoden an, eigene Hormone zu bilden: vor allem **Östrogene** in den Eierstöcken und **Testosteron** in den Hoden.
+
+Der Körper wächst schneller, Haare wachsen an neuen Stellen, die Stimme wird tiefer, bei Jungen deutlich hörbar (Stimmbruch). Bei Mädchen entwickeln sich die Brüste, und die erste Periode setzt ein. Bei Jungen werden die Schultern breiter, und in den Hoden reifen die ersten Spermienzellen.
+
+Auch Haut und Gefühle ändern sich: Pickel, mehr Schweiß, schnelle Stimmungswechsel. Das Gehirn baut sich in dieser Zeit ebenfalls um.
+
+## Der weibliche Zyklus
+
+Der Zyklus beginnt mit dem **ersten Tag der Periode**. Im Schnitt dauert er etwa 28 Tage. In den ersten Jahren schwankt er oft stark.
+
+1. **Periode:** Die Schleimhaut der Gebärmutter löst sich und wird mit etwas Blut ausgeschieden, meist drei bis sieben Tage lang.
+2. **Aufbau:** Im Eierstock reift eine Eizelle, die Schleimhaut wird wieder dicker.
+3. **Eisprung:** Die Eizelle wird frei und gelangt in den Eileiter, ungefähr 14 Tage *vor* der nächsten Periode.
+4. **Warten:** Wird die Eizelle nicht befruchtet, stirbt sie nach etwa einem Tag ab. Rund zwei Wochen später beginnt der Zyklus neu.
+
+> Merke: Der Eisprung liegt nicht immer am 14. Tag. Bei einem Zyklus von 35 Tagen liegt er etwa am 21. Tag.
+
+## Wie ein Kind entsteht
+
+Verschmilzt im Eileiter eine Spermienzelle mit der Eizelle, ist das die **Befruchtung**. Der Keim nistet sich in der Gebärmutter ein. Nach ungefähr neun Monaten wird das Kind geboren. Bis dahin versorgt es die **Plazenta** über die Nabelschnur mit Sauerstoff und Nährstoffen.
+
+**Verhütung** verhindert eine Schwangerschaft. **Kondome** halten Spermienzellen zurück und verringern das Risiko, sich mit Krankheiten wie HIV anzustecken. Die **Pille** verhindert vor allem den Eisprung, schützt aber nicht vor Krankheiten.
+
+## Dein Körper gehört dir
+
+Niemand darf dich gegen deinen Willen anfassen, auch niemand, den du kennst. Wenn etwas passiert ist oder dir ein komisches Gefühl macht, sprich mit einem Erwachsenen, dem du vertraust. Die Nummer gegen Kummer für Kinder und Jugendliche ist kostenlos und anonym: 116 111.
+
+> Tipp: Starke Schmerzen bei der Periode, die dich vom Alltag abhalten, musst du nicht einfach aushalten. Eine Ärztin oder ein Arzt kann helfen.
+
+## Aufgaben
+? Was löst die Veränderungen der Pubertät aus?
+! Hormone. Die Hypophyse regt Eierstöcke oder Hoden an, die dann Östrogene oder Testosteron bilden.
+? Ein Zyklus dauert 30 Tage. An welchem Tag liegt der Eisprung ungefähr?
+! Etwa 14 Tage vor der nächsten Periode, also ungefähr am 16. Tag: $30 - 14 = 16$.
+? Warum wird die Schleimhaut der Gebärmutter in jedem Zyklus neu aufgebaut?
+! Damit sich ein befruchteter Keim einnisten könnte. Bleibt die Befruchtung aus, wird die Schleimhaut nicht gebraucht und löst sich als Periode ab.
+? Zwei Freunde sind beide 13. Einer ist schon im Stimmbruch, der andere nicht. Ist etwas nicht in Ordnung?
+! Nein. Beginn und Tempo der Pubertät sind verschieden, Unterschiede von mehreren Jahren sind normal.
+
+## Karten
+- Hormon :: Botenstoff, der mit dem Blut transportiert wird
+- Beginn des Zyklus :: Erster Tag der Periode
+- Eisprung :: Reife Eizelle wird aus dem Eierstock frei, etwa 14 Tage vor der nächsten Periode
+- Ort der Befruchtung :: Eileiter
+- Aufgabe der Plazenta :: Versorgt das Kind mit Sauerstoff und Nährstoffen
+- Welche Drüse startet die Pubertät mit? :: Die Hypophyse am Gehirn
+
+# Auge und Ohr
+id: auge-und-ohr
+bereich: Mensch
+stufe: 7-10
+kurz: Der Weg vom Licht zum Bild und vom Schall zum Ton, dazu Kurz- und Weitsichtigkeit und Schutz vor Lärm.
+suche: Sinnesorgane, Auge Aufbau, Netzhaut, Linse, Pupille, Iris, Stäbchen, Zapfen, blinder Fleck, kurzsichtig, weitsichtig, Ohr, Trommelfell, Gehörknöchelchen, Schnecke, Akkommodation
+verwandt: physik/lichtbrechung-linsen, physik/schall, bio/nervenzelle, psychologie/wahrnehmung
+
+Augen und Ohren sehen und hören nicht allein. Sie nehmen **Reize** auf und wandeln sie in elektrische Signale um. Das Bild und der Ton entstehen erst im Gehirn.
+
+## Der Weg des Lichts
+
+Hornhaut, Pupille, Linse, Glaskörper, Netzhaut, Sehnerv, Gehirn: In dieser Reihenfolge läuft es ab.
+
+| Teil | Aufgabe |
+|---|---|
+| Hornhaut | durchsichtig, bricht das Licht am stärksten |
+| Iris | farbiger Ring, stellt die Pupille enger oder weiter |
+| Pupille | Öffnung, durch die Licht einfällt |
+| Linse | stellt scharf |
+| Netzhaut | enthält die Lichtsinneszellen |
+| gelber Fleck | Stelle des schärfsten Sehens |
+| blinder Fleck | hier verlässt der Sehnerv das Auge, keine Sinneszellen |
+
+Auf der Netzhaut entsteht ein **umgekehrtes, verkleinertes Bild**. Das Gehirn wertet es so aus, dass du die Welt aufrecht siehst.
+
+- Etwa 120 Millionen **Stäbchen** unterscheiden hell und dunkel und arbeiten auch in der Dämmerung.
+- Etwa 6 Millionen **Zapfen** sehen Farben, brauchen aber mehr Licht. Darum sind nachts alle Katzen grau.
+
+## Scharf stellen und Sehfehler
+
+Beim Blick in die Nähe wölbt sich die Linse stärker, beim Blick in die Ferne wird sie flacher. Das heißt **Akkommodation**.
+
+| Sehfehler | Ursache | Brille |
+|---|---|---|
+| Kurzsichtigkeit | Augapfel meist zu lang, Bild entsteht *vor* der Netzhaut | Zerstreuungslinse |
+| Weitsichtigkeit | Augapfel meist zu kurz, Bild entstünde *hinter* der Netzhaut | Sammellinse |
+
+> Tipp: Zeit im Tageslicht und Pausen beim Nahsehen senken nach heutigem Wissen das Risiko, kurzsichtig zu werden.
+
+## Der Weg des Schalls
+
+1. Die **Ohrmuschel** fängt den Schall auf, er läuft durch den Gehörgang.
+2. Das **Trommelfell** schwingt mit.
+3. **Hammer, Amboss und Steigbügel** verstärken die Schwingung und geben sie weiter.
+4. In der **Hörschnecke** bewegt sich Flüssigkeit, und feine **Haarsinneszellen** werden gereizt.
+5. Der **Hörnerv** leitet die Signale zum Gehirn.
+
+Hohe Töne reizen den Anfang der Schnecke, tiefe die Spitze. Im Innenohr sitzt auch der **Gleichgewichtssinn** mit drei Bogengängen.
+
+> Fehler: Ein Hörschaden durch Lärm heilt nicht einfach aus. Zerstörte Haarsinneszellen wachsen beim Menschen nicht nach. Klingeln oder ein Gefühl wie Watte im Ohr nach einem Konzert sind Warnzeichen.
+
+Ab etwa 85 Dezibel kann Lärm auf Dauer schaden. Kopfhörer schaffen oft mehr. Leiser stellen, Pausen machen und bei Konzerten Ohrstöpsel tragen schützt dich.
+
+## Aufgaben
+? Ordne in der richtigen Reihenfolge: Netzhaut, Linse, Sehnerv, Hornhaut, Pupille.
+! Hornhaut, Pupille, Linse, Netzhaut, Sehnerv.
+? Du kommst aus der Sonne in einen dunklen Raum. Was passiert mit der Pupille und warum siehst du anfangs kaum Farben?
+! Die Pupille wird weiter, damit mehr Licht einfällt. Für die Zapfen reicht das Licht nicht, es arbeiten vor allem die Stäbchen, und die unterscheiden nur hell und dunkel.
+? Lea sieht die Tafel unscharf, ihr Heft aber gut. Welcher Sehfehler liegt vor, welche Linse hilft?
+! Kurzsichtigkeit. Das Bild ferner Dinge entsteht vor der Netzhaut. Eine Zerstreuungslinse verschiebt es nach hinten auf die Netzhaut.
+? Warum bemerkst du deinen blinden Fleck im Alltag nicht?
+! Das andere Auge sieht die Stelle mit, die Augen bewegen sich ständig, und das Gehirn ergänzt das fehlende Stück aus der Umgebung.
+
+## Karten
+- Zapfen :: Sinneszellen für Farben, brauchen viel Licht
+- Stäbchen :: Sinneszellen für hell und dunkel, arbeiten auch bei wenig Licht
+- Akkommodation :: Scharfstellen, indem die Linse ihre Wölbung ändert
+- Blinder Fleck :: Austrittsstelle des Sehnervs ohne Sinneszellen
+- Kurzsichtigkeit :: Bild entsteht vor der Netzhaut, Zerstreuungslinse hilft
+- Drei Gehörknöchelchen :: Hammer, Amboss, Steigbügel
+- Wo sitzen die Hörsinneszellen? :: In der Hörschnecke
+- Bogengänge :: Teil des Gleichgewichtssinns im Innenohr
 
 # Immunsystem und Impfung
 id: immunsystem

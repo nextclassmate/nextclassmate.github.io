@@ -3076,7 +3076,7 @@ function notifySupported() {
 async function notify(title, body, tag) {
   if (!notifySupported() || Notification.permission !== 'granted') return false;
   const reg = swReg || await navigator.serviceWorker.ready;
-  await reg.showNotification(title, { body, tag, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: { url: './#today' } });
+  await reg.showNotification(title, { body, tag, icon: 'icons/nc-192.png', badge: 'icons/nc-badge-96.png', data: { url: './#today' } });
   return true;
 }
 function renderNotifyInfo() {
@@ -4843,7 +4843,7 @@ function igArrow(x, y, dir = 'up') {
   const rot = { up: 0, down: 180, left: -90, right: 90 }[dir];
   return `<g transform="translate(${x} ${y}) rotate(${rot})"><g class="ig-arrow"><path d="M0 26 V58" stroke="#ff8a3d" stroke-width="7" stroke-linecap="round"/><path d="M-13 38 L0 22 L13 38" fill="none" stroke="#ff8a3d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></g>`;
 }
-const IG_APPICON = (x, y, s) => `<image href="icons/icon-192.png" x="${x}" y="${y}" width="${s}" height="${s}" style="clip-path: inset(0 round ${s * 0.23}px)"/>`;
+const IG_APPICON = (x, y, s) => `<image href="icons/nc-192.png" x="${x}" y="${y}" width="${s}" height="${s}" style="clip-path: inset(0 round ${s * 0.23}px)"/>`;
 // Handy-Rahmen um jede Zeichnung
 const igPhone = (inner) => `<svg viewBox="0 0 220 300" class="ig-svg" aria-hidden="true">
   <rect x="8" y="4" width="204" height="292" rx="30" fill="#1c1c1e"/>
@@ -5007,7 +5007,7 @@ function installAsk(force = false) {
   if (document.getElementById('ia-sheet')) return;
   iaSet({ n: (s.n || 0) + 1, at: Date.now() });
   const close = () => { sheet.classList.remove('in'); setTimeout(() => sheet.remove(), 250); };
-  const fox = el('img', { class: 'ia-fox', src: 'icons/icon-192.png', alt: '', width: 48, height: 48 });
+  const fox = el('img', { class: 'ia-fox', src: 'icons/nc-klein-96.png', alt: '', width: 48, height: 48 });
   const sheet = el('div', { class: 'ia-sheet', id: 'ia-sheet', role: 'dialog', 'aria-label': 'Zum Home-Bildschirm hinzufügen' },
     fox,
     el('div', { class: 'ia-txt' }, el('b', {}, 'NextClassmate auf deinen Home-Bildschirm?'),

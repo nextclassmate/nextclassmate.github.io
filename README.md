@@ -6,6 +6,7 @@ Reines HTML, CSS und JavaScript, kein Build-Schritt. GitHub Pages veröffentlich
 
 - Neue Version: `node werkzeuge/version.cjs 4.1` trägt die Nummer überall ein und schreibt die Offline-Liste in `sw.js` neu. Ohne neue Nummer sehen Nutzer den alten Stand.
 - Lernzettel stehen in `wissen/<fach>.md`, der Aufbau in `wissen/FORMAT.md`. Nach jeder Änderung `node werkzeuge/wissen-pruefen.cjs` laufen lassen, das schreibt auch den Suchindex.
+- Logo: Monogramm NC, Vorlage in `icons/nc-logo.svg`. Unter 60 px `nc-klein-96.png` nehmen, dort sind die feinen Linien kräftiger. Geänderte Symbole brauchen einen neuen Dateinamen, sonst bleibt das alte im Browser-Speicher.
 - Gestaltung: `neu.css` und `wissen.css` werden zuletzt geladen und gelten für alles.
 - `umzug.html` holt gespeicherte Daten von der früheren Adresse. Die Datei muss bleiben, solange dort noch jemand umzieht.
 - Lokal starten: `python3 -m http.server 8000`

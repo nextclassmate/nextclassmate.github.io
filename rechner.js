@@ -95,7 +95,7 @@ const cxLone = (seq) => (seq.items.length === 1 && seq.items[0].t === 'group' &&
 /* ---------- 2. Wie im Heft zeichnen ---------- */
 function cxSpan(cls, ...kids) { const n = document.createElement('span'); n.className = cls; n.append(...kids.filter(Boolean)); return n; }
 function cxRender(src, caret = null) {
-  const tree = cxParse(src);
+  const tree = cxParse(src), units = / to |(^|[^a-zA-Z])(km|cm|mm|kg|min)([^a-zA-Z]|$)/.test(src);   // Einheiten gerade, Buchstaben kursiv
   let open = caret !== null;                        // Schreibmarke noch nicht gesetzt
   const mark = () => { open = false; return cxSpan('cx-caret'); };
   const leaf = (text, p, cls = '') => { const n = cxSpan(`cx-l ${cls}`, text); n.dataset.p = p; return n; };
@@ -128,20 +128,20 @@ function cxRender(src, caret = null) {
         const sep = int > 4 && k && k < int && (int - k) % 3 === 0;
         out.push(leaf(ch === '.' ? ',' : ch, it.s + k, sep ? 'cx-sep' : ''));
       });
-      return out;
+      return [cxSpan('cx-num', ...out)];
     }
     if (it.t === 'name') {
       const fn = cxIsFn(it, next), map = { asin: 'sin⁻¹', acos: 'cos⁻¹', atan: 'tan⁻¹', pi: 'π' };
       const cut = open && caret > it.s && caret < it.e;
-      if (!cut) return [leaf(map[it.v] || it.v, it.s, fn || it.v.length > 1 ? 'cx-fn' : !/[eghjmos]/.test(it.v) ? 'cx-var' : '')];
+      if (!cut) return [leaf(map[it.v] || it.v, it.s, fn || units || !/^[a-zA-Z]{1,3}$/.test(it.v) || /^(Ans|von|mod|sin|cos|tan|ln|log|ggT|kgV|pi)$/.test(it.v) ? (it.v.length > 1 ? 'cx-fn' : '') : 'cx-var')];
       return [leaf(it.v.slice(0, caret - it.s), it.s, 'cx-fn'), mark(), leaf(it.v.slice(caret - it.s), caret, 'cx-fn')];
     }
     if (it.t === 'op') {
-      const sign = !it.show && /[−+]/.test(it.v) && (!prev || prev.t === 'op' || (prev.t === 'chr' && /[=,[]/.test(prev.v)));
+      const sign = !it.show && /[−+]/.test(it.v) && (!prev || prev.t === 'op' || (prev.t === 'chr' && /[=,[≈±<>≤≥≠]/.test(prev.v)));
       return [leaf(it.show || (it.v === '×' ? '·' : it.v), it.s, sign ? 'cx-sign' : 'cx-op')];
     }
     if (it.t === 'post') return [leaf(it.v, it.s, it.v === '%' ? 'cx-pc' : '')];
-    if (it.t === 'chr') return [leaf(it.v, it.s, it.v === '=' ? 'cx-op' : '')];
+    if (it.t === 'chr') return [leaf(it.v, it.s, /[=≈±<>≤≥≠]/.test(it.v) ? 'cx-op' : it.v === '€' ? 'cx-pc' : '')];
     if (it.t === 'group') {
       const kids = [leaf('(', it.s, 'cx-par')];
       it.parts.forEach((p, k) => { if (k) kids.push(leaf(';', p.s - 1, 'cx-semi')); kids.push(...seq(p)); });

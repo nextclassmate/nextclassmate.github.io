@@ -1,0 +1,1187 @@
+# Historische Quellen untersuchen
+id: quellen-untersuchen
+bereich: Methoden
+stufe: 7-13
+kurz: Quelle oder Darstellung? Du untersuchst Texte und Bilder in festen Schritten und beurteilst, was sie wert sind.
+suche: Quellenanalyse, Quellenkritik, Primärquelle, Sekundärliteratur, Darstellung, Quelleninterpretation, Karikatur, Klausur
+verwandt: geschichte/reichsgruendung-kaiserreich, geschichte/imperialismus, politik/politisches-urteil
+
+Die Vergangenheit ist vorbei, übrig sind nur Spuren. Wer Geschichte betreibt, befragt diese Spuren und prüft, wie weit er ihnen trauen kann. Genau das wird in fast jeder Klausur verlangt.
+
+## Quelle und Darstellung
+
+Eine **Quelle** stammt aus der Zeit, die du untersuchst, oder von Menschen, die sie erlebt haben. Eine **Darstellung** blickt später auf diese Zeit zurück und wertet Quellen aus.
+
+| | Quelle | Darstellung |
+|---|---|---|
+| Beispiel | Brief von 1916, Gesetz, Münze, Foto | Schulbuch, Fachaufsatz, Dokumentation |
+| Stärke | nah am Geschehen, zeigt damaliges Denken | Überblick, vergleicht viele Quellen |
+| Schwäche | einseitig, oft lückenhaft | abhängig von Fragestellung und Forschungsstand |
+
+> Merke: Ob etwas Quelle ist, hängt von deiner Frage ab. Ein Schulbuch von 1938 ist für die Antike eine veraltete Darstellung, für die Erziehung im Nationalsozialismus aber eine Quelle.
+
+## Eine Textquelle in vier Schritten
+
+1. **Einordnen:** Wer schreibt wann, wo, in welcher Textsorte, an wen? Was ist das Thema?
+2. **Inhalt wiedergeben:** Hauptaussagen in eigenen Worten, im Konjunktiv und mit Zeilenangaben. Die Gliederung des Textes hilft dir.
+3. **Erklären:** Welche Ereignisse und Begriffe muss man kennen, um den Text zu verstehen? Welche Absicht steckt dahinter, und mit welchen sprachlichen Mitteln wird sie verfolgt?
+4. **Beurteilen:** Wie glaubwürdig ist die Aussage? Was verschweigt sie? Wie wirkte sie damals, wie bewertest du sie heute?
+
+> Beispiel: Ein guter Einleitungssatz enthält alle Eckdaten. „In seiner Rede vor der Budgetkommission des preußischen Abgeordnetenhauses vom 30. September 1862 wirbt der neue Ministerpräsident Otto von Bismarck für die umstrittene Heeresreform."
+
+## Glaubwürdigkeit prüfen
+
+Frag nach **Nähe** (war die Person dabei?), **Interesse** (was gewinnt sie durch diese Darstellung?) und **Adressat** (vor wem spricht sie?). Ein privates Tagebuch verfolgt andere Zwecke als eine Wahlkampfrede. Danach vergleichst du mit anderen Quellen.
+
+> Fehler: „Die Quelle ist subjektiv, also wertlos." Fast jede Quelle ist subjektiv. Gerade die Einseitigkeit verrät dir, was jemand dachte oder erreichen wollte.
+
+## Bilder und Karikaturen
+
+Beschreib zuerst nur, was zu sehen ist: Personen, Gegenstände, Größenverhältnisse, Beschriftung. Erst danach deutest du die Symbole und benennst die Aussage. Bei Karikaturen übertreibt der Zeichner bewusst. Frag deshalb immer, wer angegriffen wird und aus welcher Sicht. Auch Fotos sind nicht neutral, denn jemand hat den Ausschnitt gewählt, und viele bekannte Aufnahmen wurden gestellt.
+
+## Sachurteil und Werturteil
+
+Ein **Sachurteil** misst eine Handlung an den Maßstäben und Möglichkeiten der damaligen Zeit: War sie wirksam, war sie folgerichtig? Ein **Werturteil** legt heutige Maßstäbe an, etwa die Menschenrechte. In der Klausur nennst du deinen Maßstab ausdrücklich.
+
+## Aufgaben
+? Quelle oder Darstellung? a) ein Feldpostbrief von 1916, b) ein Fachbuch von 2012 über den Kriegsausbruch 1914, c) ein Spielfilm von 1956 über das Kaiserreich
+! a) Quelle, denn der Brief stammt aus der untersuchten Zeit. b) Darstellung, sie wertet Quellen im Rückblick aus. c) Für das Kaiserreich ist der Film eine (künstlerische) Darstellung. Fragt man, wie die 1950er-Jahre auf das Kaiserreich blickten, ist er eine Quelle.
+? Ein General schreibt 1920 seine Erinnerungen und gibt der Heimat die Schuld an der Niederlage von 1918. Prüfe die Glaubwürdigkeit.
+! Er war dabei und kennt militärische Einzelheiten. Er hat aber ein starkes Interesse daran, eigene Fehler abzuwälzen, und er schreibt im Rückblick für die Öffentlichkeit. Seine Schuldzuweisung ist also mit anderen Quellen zu prüfen, etwa mit internen Lageberichten vom Herbst 1918. Als Quelle für die Rechtfertigungsversuche der Militärführung ist der Text trotzdem wertvoll.
+? Sachurteil oder Werturteil? „Das Sozialistengesetz verfehlte sein Ziel, denn die Sozialdemokratie bekam danach mehr Stimmen als zuvor."
+! Ein Sachurteil. Es misst das Gesetz an seinem eigenen Ziel, also an der Wirksamkeit. Ein Werturteil wäre: „Das Gesetz war Unrecht, weil es Grundrechte verletzte."
+? Warum gehört die Beschreibung eines Bildes vor die Deutung?
+! Wer sofort deutet, übersieht Einzelheiten, die nicht zur ersten Idee passen. Die Beschreibung liefert die Belege, auf die sich die Deutung stützen muss, und macht sie für andere überprüfbar.
+
+## Karten
+- Quelle :: Zeugnis aus der untersuchten Zeit oder von Zeitzeugen
+- Darstellung :: Späterer Text oder Film, der Quellen auswertet und deutet
+- Vier Schritte der Quellenarbeit :: Einordnen, Inhalt wiedergeben, erklären, beurteilen
+- Drei Fragen zur Glaubwürdigkeit :: Nähe zum Geschehen, eigenes Interesse, Adressat
+- Sachurteil :: Beurteilung nach Maßstäben und Möglichkeiten der damaligen Zeit
+- Werturteil :: Bewertung nach heutigen, offen genannten Maßstäben
+- Reihenfolge bei Bildquellen :: Erst beschreiben, dann deuten, dann beurteilen
+
+# Die Demokratie im antiken Athen
+id: athenische-demokratie
+bereich: Antike
+stufe: 5-11
+kurz: Wie die Athener ihre Polis regierten, wer mitreden durfte und worin sich das von heute unterscheidet.
+suche: Griechenland, Polis, Perikles, Kleisthenes, Solon, Volksversammlung, Scherbengericht, Ostrakismos, Metöken, Sklaven
+verwandt: geschichte/roemische-republik, politik/demokratietheorien
+
+Im 5. Jahrhundert v. Chr. entschieden in Athen die Bürger selbst über Krieg, Frieden und Gesetze. Das Wort Demokratie stammt von dort: *demos* heißt Volk, *kratos* heißt Macht. Mit unserer Demokratie ist die athenische aber nur entfernt verwandt.
+
+## Der Weg zur Herrschaft des Volkes
+
+Griechenland bestand aus vielen selbstständigen Stadtstaaten, den **Poleis**. In Athen herrschten zuerst Adelsfamilien. Drei Namen stehen für den Wandel:
+
+- **Solon** (594 v. Chr.) schaffte die Schuldknechtschaft ab und stufte die politischen Rechte nach Vermögen statt nach Geburt.
+- **Kleisthenes** (508/507 v. Chr.) teilte die Bürger in zehn neue Phylen ein. Jede mischte Leute aus Stadt, Küste und Binnenland, was die Macht der Adelsfamilien schwächte.
+- **Perikles** (gestorben 429 v. Chr.) führte Tagegelder für Richter ein. So konnten auch ärmere Bürger ein Amt übernehmen.
+
+## Wer entscheidet?
+
+```svg Die wichtigsten Einrichtungen der athenischen Demokratie im 5. Jahrhundert v. Chr.
+<svg viewBox="0 0 560 300">
+<rect class="s-a" x="20" y="20" width="160" height="70" rx="8"/><text class="s-tb" x="100" y="50" text-anchor="middle">Rat der 500</text><text class="s-tm" x="100" y="72" text-anchor="middle">bereitet Beschlüsse vor</text>
+<rect class="s-b" x="200" y="20" width="160" height="70" rx="8"/><text class="s-tb" x="280" y="50" text-anchor="middle">Volksgerichte</text><text class="s-tm" x="280" y="72" text-anchor="middle">6000 Geschworene</text>
+<rect class="s-c" x="380" y="20" width="160" height="70" rx="8"/><text class="s-tb" x="460" y="50" text-anchor="middle">10 Strategen</text><text class="s-tm" x="460" y="72" text-anchor="middle">führen Heer und Flotte</text>
+<path class="s-line" d="M100 180V98m-5 8l5 -8l5 8M280 180V98m-5 8l5 -8l5 8M460 180V98m-5 8l5 -8l5 8"/>
+<text class="s-t" x="112" y="145">Los</text><text class="s-t" x="292" y="145">Los</text><text class="s-t" x="472" y="145">Wahl</text>
+<rect class="s-d" x="20" y="180" width="520" height="50" rx="8"/><text class="s-tb" x="280" y="202" text-anchor="middle">Volksversammlung: alle männlichen Bürger</text><text class="s-tm" x="280" y="221" text-anchor="middle">beschließt Gesetze, Krieg und Frieden</text>
+<rect class="s-paper" x="20" y="242" width="520" height="44" rx="8"/><rect class="s-dash" x="20" y="242" width="520" height="44" rx="8" fill="none"/><text class="s-t" x="280" y="269" text-anchor="middle">ohne Mitsprache: Frauen, Metöken, Sklaven</text>
+</svg>
+```
+
+Die **Volksversammlung** tagte im 4. Jahrhundert etwa vierzigmal im Jahr. Jeder Bürger durfte reden und abstimmen. Für besonders wichtige Beschlüsse mussten 6000 Stimmen zusammenkommen. Die meisten Ämter wurden verlost und nur für ein Jahr vergeben, denn das Los galt als gerecht. Gewählt wurde dort, wo Können über Leben und Tod entschied, vor allem bei den Strategen.
+
+Mit dem **Scherbengericht** (Ostrakismos) konnten die Bürger einen Politiker für zehn Jahre verbannen, der ihnen zu mächtig erschien. Sein Name wurde in Tonscherben geritzt. Vermögen und Bürgerrecht behielt er.
+
+## Wer nicht mitreden durfte
+
+Bürger war nur, wer männlich, frei, erwachsen und Sohn athenischer Eltern war. Frauen hatten keine politischen Rechte. **Metöken**, zugezogene Freie, zahlten Steuern und leisteten Kriegsdienst, durften aber nicht abstimmen. Sklaven galten als Besitz. Genaue Zahlen fehlen. Schätzungen gehen von 30 000 bis 50 000 Bürgern unter 200 000 bis 300 000 Einwohnern aus.
+
+## Vergleich mit heute
+
+| | Athen | Bundesrepublik |
+|---|---|---|
+| Form | direkt, Bürger stimmen selbst ab | repräsentativ, Gewählte entscheiden |
+| Ämter | meist Los, ein Jahr | Wahl oder Ernennung |
+| Stimmrecht | freie Männer mit Bürgerrecht | alle Staatsangehörigen ab dem Wahlalter |
+| Schutz des Einzelnen | keine Grundrechte gegen den Staat | Grundrechte, Verfassungsgericht |
+
+> Fehler: Athen war nicht „undemokratisch, weil es Sklaven gab". Genauer: Innerhalb der Bürgerschaft war die Beteiligung ungewöhnlich hoch, die Bürgerschaft selbst war aber eine Minderheit.
+
+## Aufgaben
+? Athen hat nach einer Schätzung 40 000 Bürger bei 250 000 Einwohnern. Wie groß ist der Anteil der Stimmberechtigten?
+! $\frac{40\,000}{250\,000} = 0{,}16 = 16\,\%$. Ungefähr jeder sechste Mensch durfte abstimmen.
+? Warum losten die Athener viele Ämter aus, wählten aber die Strategen?
+! Beim Los hat jeder Bürger die gleiche Chance, Geld und Beredsamkeit helfen nicht. Ein Heer zu führen verlangt dagegen Erfahrung. Darum wurden die Strategen gewählt und durften auch mehrmals hintereinander im Amt sein.
+? Erkläre, wie die Tagegelder die Demokratie veränderten.
+! Wer von seiner Arbeit lebte, konnte sich einen Tag im Gericht oder im Rat vorher kaum leisten. Der Ausgleich machte das Recht auf Teilnahme für Ärmere praktisch nutzbar.
+? „Athen ist das Vorbild unserer Demokratie." Nimm Stellung.
+! Dafür spricht die Grundidee, dass politische Macht von den Bürgern ausgeht und offen debattiert wird. Dagegen spricht, dass die Mehrheit der Bewohner ausgeschlossen war und Grundrechte sowie Gewaltenteilung fehlten. Ein mögliches Ergebnis: Athen ist ein Vorläufer in der Idee, aber kein Vorbild im Aufbau.
+
+## Karten
+- Bedeutung von Demokratie :: Volksherrschaft, aus demos (Volk) und kratos (Macht)
+- Polis :: Selbstständiger griechischer Stadtstaat mit Umland
+- Volksversammlung :: Versammlung aller männlichen Bürger, beschloss Gesetze, Krieg und Frieden
+- Metöken :: Zugezogene Freie in Athen, steuerpflichtig, aber ohne politische Rechte
+- Scherbengericht :: Abstimmung, die einen Politiker für zehn Jahre verbannte
+- Kleisthenes :: Ordnete 508/507 v. Chr. die Bürger in zehn neue Phylen
+- Direkte und repräsentative Demokratie :: Direkt: Bürger stimmen selbst ab. Repräsentativ: Gewählte entscheiden für sie.
+
+# Rom: von der Republik zur Kaiserzeit
+id: roemische-republik
+bereich: Antike
+stufe: 6-11
+kurz: Warum die römische Republik Macht so sorgfältig verteilte und trotzdem in der Herrschaft eines Einzelnen endete.
+suche: Römisches Reich, Senat, Konsul, Volkstribun, Patrizier, Plebejer, Caesar, Augustus, Prinzipat, Gracchen
+verwandt: geschichte/athenische-demokratie, geschichte/mittelalter-gesellschaft
+
+Um 509 v. Chr. sollen die Römer ihren letzten König vertrieben haben. Danach wollten sie nie wieder von einem Einzelnen beherrscht werden. Knapp fünfhundert Jahre später regierte mit Augustus genau so ein Einzelner. Wie kam es dazu?
+
+## Die Ordnung der Republik
+
+*Res publica* heißt öffentliche Sache. Macht war auf drei Säulen verteilt:
+
+- **Magistrate** waren gewählte Beamte. An der Spitze standen zwei **Konsuln**.
+- Der **Senat** bestand aus rund 300 ehemaligen Amtsträgern. Formal beriet er nur, tatsächlich folgte man ihm meist.
+- Die **Volksversammlungen** wählten die Beamten und beschlossen Gesetze. Dabei zählten die Stimmen der Reichen mehr.
+
+Zwei Regeln sollten Alleinherrschaft verhindern: **Annuität**, also ein Jahr Amtszeit, und **Kollegialität**, also mindestens zwei Kollegen, die sich gegenseitig blockieren konnten. Nur in größter Not gab es einen **Diktator**, und der musste spätestens nach sechs Monaten zurücktreten.
+
+## Patrizier und Plebejer
+
+Zunächst hatten nur **Patrizier**, der alte Adel, Zugang zu den Ämtern. Die **Plebejer**, alle übrigen Bürger, erkämpften in den Ständekämpfen Schritt für Schritt Rechte. Sie erhielten eigene Vertreter, die **Volkstribunen**, die mit ihrem Veto („ich verbiete") Beschlüsse stoppen konnten. Seit 287 v. Chr. galten Beschlüsse der Plebejer für alle Römer.
+
+## Die Krise
+
+Rom eroberte bis 133 v. Chr. große Teile des Mittelmeerraums. Der Erfolg zerstörte das Gleichgewicht:
+
+1. Kleinbauern waren jahrelang im Krieg, ihre Höfe verfielen. Großgrundbesitzer kauften sie auf und ließen Sklaven arbeiten.
+2. Die Brüder **Gracchus** wollten Land neu verteilen. Beide verloren dabei ihr Leben (133 und 121 v. Chr.). Politische Gewalt wurde üblich.
+3. Seit Marius wurden vermehrt Besitzlose Soldaten. Sie hofften auf Beute und Land von ihrem Feldherrn und waren ihm treuer als dem Staat.
+4. Feldherren wie Sulla, Pompeius und **Caesar** nutzten ihre Heere für den Machtkampf in Rom.
+
+Caesar gewann den Bürgerkrieg und wurde 44 v. Chr. Diktator auf Lebenszeit. An den Iden des März (15. März) 44 v. Chr. ermordeten ihn Senatoren. Die Republik retteten sie damit nicht.
+
+## Augustus und der Prinzipat
+
+Caesars Adoptivsohn Octavian besiegte 31 v. Chr. bei Actium seinen letzten Gegner Marcus Antonius. 27 v. Chr. gab er die Macht scheinbar an den Senat zurück und bekam den Titel **Augustus**. Er nannte sich *princeps*, erster Bürger. Senat, Wahlen und Ämter blieben bestehen, doch Heer, wichtige Provinzen und die Rechte eines Volkstribuns lagen in seiner Hand.
+
+> Merke: Der Prinzipat war eine Monarchie im Gewand der Republik. Die Fassade blieb, die Entscheidungen fielen woanders.
+
+Es folgten rund zwei Jahrhunderte vergleichsweise großer innerer Ruhe, die *Pax Romana*. Unter Trajan hatte das Reich um 117 n. Chr. seine größte Ausdehnung. 395 wurde es dauerhaft geteilt, 476 endete das Kaisertum im Westen. Im Osten bestand es bis 1453 fort.
+
+## Aufgaben
+? Erkläre Annuität und Kollegialität und ihren gemeinsamen Zweck.
+! Annuität begrenzt die Amtszeit auf ein Jahr, Kollegialität besetzt ein Amt mit mindestens zwei Gleichrangigen. Beides soll verhindern, dass einer dauerhaft und unkontrolliert herrscht.
+? Warum trugen gerade Roms Siege zum Ende der Republik bei?
+! Lange Feldzüge ruinierten viele Kleinbauern, während Sklaven und Beute den Reichen nützten. Besitzlose Soldaten banden sich an Feldherren, die Land versprachen. Dadurch hatten einzelne Männer Heere, mit denen sie den Senat unter Druck setzen konnten.
+? War Caesar oder Augustus der erste Kaiser? Begründe.
+! Üblich ist die Antwort Augustus. Caesar war Diktator auf Lebenszeit, schuf aber keine dauerhafte Ordnung. Augustus begründete 27 v. Chr. den Prinzipat, den seine Nachfolger übernahmen. Das Wort Kaiser kommt allerdings vom Namen Caesar.
+? Wie viele Jahre liegen zwischen dem Beginn der Republik (509 v. Chr.) und dem Prinzipat (27 v. Chr.)? Und zwischen 27 v. Chr. und 476 n. Chr.?
+! $509 - 27 = 482$ Jahre. Bei der zweiten Spanne ist zu beachten, dass es kein Jahr null gibt: $27 + 476 - 1 = 502$ Jahre.
+
+## Karten
+- Annuität :: Amtszeit von nur einem Jahr
+- Kollegialität :: Jedes Amt hat mindestens zwei Inhaber, die sich blockieren können
+- Volkstribun :: Vertreter der Plebejer mit Vetorecht
+- Ende der Ständekämpfe :: 287 v. Chr., Beschlüsse der Plebejer gelten für alle
+- Iden des März :: 15. März 44 v. Chr., Ermordung Caesars
+- Prinzipat :: Herrschaft des Augustus ab 27 v. Chr., Monarchie mit republikanischer Fassade
+- Ende des Weströmischen Kaisertums :: 476 n. Chr.
+
+# Herrschaft und Gesellschaft im Mittelalter
+id: mittelalter-gesellschaft
+bereich: Mittelalter
+stufe: 6-10
+kurz: Lehnswesen, Grundherrschaft, Stände und Stadt: So war das Zusammenleben zwischen etwa 500 und 1500 geordnet.
+suche: Lehnswesen, Vasall, Grundherrschaft, Ständegesellschaft, Leibeigene, Zunft, Stadtrecht, Kaiser, Ritter, Pest
+verwandt: geschichte/reformation-dreissigjaehriger-krieg, geschichte/absolutismus-aufklaerung
+
+Ein mittelalterlicher König hatte keine Hauptstadt, keine Behörden im heutigen Sinn und kein stehendes Heer. Er zog umher und war auf persönliche Bindungen angewiesen. Wer wem Treue, Dienst und Schutz schuldete, hielt die Ordnung zusammen.
+
+## Das Lehnswesen
+
+Der König gab einem Adligen ein **Lehen**, meist Land oder ein Amt, zur Nutzung. Dafür schwor der **Vasall** Treue, leistete Kriegsdienst und half mit Rat. Der Lehnsherr schuldete ihm Schutz. Beide Seiten hatten also Pflichten. Mächtige Vasallen gaben Teile ihres Lehens an eigene Vasallen weiter.
+
+> Tipp: Schulbücher zeigen das gern als saubere Pyramide. Die Forschung sieht das heute kritischer: Bindungen waren regional verschieden, und viele Adlige hatten mehrere Herren und daneben eigenes Land.
+
+## Grundherrschaft
+
+Rund neun von zehn Menschen lebten auf dem Land. Die meisten Bauern gehörten zu einer **Grundherrschaft**. Der Grundherr, etwa ein Adliger oder ein Kloster, überließ ihnen Land und gewährte Schutz. Er sprach auch Recht. Die Bauern zahlten **Abgaben** (Getreide, Vieh, später Geld) und leisteten **Frondienste**, also unbezahlte Arbeit auf seinem Hof. **Hörige** durften ihr Land nicht ohne Erlaubnis verlassen.
+
+| | Lehnswesen | Grundherrschaft |
+|---|---|---|
+| Beteiligte | Adlige und Geistliche unter sich | Herr und Bauern |
+| Leistung von oben | Lehen und Schutz | Land, Schutz, Gericht |
+| Leistung von unten | Kriegsdienst, Rat, Treue | Abgaben, Frondienste |
+
+## Drei Stände
+
+Gelehrte Geistliche teilten die Gesellschaft in **Klerus** (betet), **Adel** (kämpft) und **Bauern** (arbeiten). Die Ordnung galt als gottgewollt, der Stand wurde in der Regel vererbt. Innerhalb der Stände war der Abstand riesig: Ein Fürstbischof und ein Dorfpfarrer gehörten beide zum Klerus.
+
+## Die Stadt
+
+Seit dem 11. Jahrhundert wuchsen Bevölkerung und Handel, viele Städte wurden neu gegründet. Bürger verwalteten sich durch einen Rat und hatten eigenes Recht. Wer als Unfreier **Jahr und Tag** unbehelligt in der Stadt lebte, wurde vielerorts frei. Handwerker schlossen sich in **Zünften** zusammen, die Preise, Qualität und Ausbildung regelten. Gleichheit herrschte auch hier nicht: Reiche Kaufleute, die Patrizier, bestimmten den Rat. Mägde, Tagelöhner und Bettler hatten kein Bürgerrecht. Jüdische Gemeinden wurden immer wieder verfolgt, besonders als man ihnen fälschlich die Schuld an der Pest gab.
+
+## König, Fürsten, Kirche
+
+Im Reich wurde der König gewählt. Die **Goldene Bulle** von 1356 legte die sieben **Kurfürsten** als Wähler fest. Kaiser wurde er nach alter Tradition durch die Krönung durch den Papst. Um die Einsetzung der Bischöfe stritten Papst und König im **Investiturstreit**. Er wurde 1122 im Wormser Konkordat beigelegt. Auf Dauer gewannen im Reich die Fürsten an Macht, nicht die Zentrale.
+
+Die **Pest** tötete ab 1347 in wenigen Jahren schätzungsweise ein Drittel der Menschen in Europa. Arbeitskräfte wurden knapp, Löhne stiegen vielerorts, und alte Bindungen lockerten sich.
+
+## Aufgaben
+? Ein Kloster lässt Bauern auf seinem Land arbeiten, ein Herzog erhält vom König ein Gebiet. Welches ist Grundherrschaft, welches Lehnswesen?
+! Das Kloster ist Grundherr, die Bauern schulden Abgaben und Dienste. Der Herzog ist Vasall des Königs und schuldet vor allem Kriegsdienst, Rat und Treue. Das ist Lehnswesen.
+? Warum gaben manche freien Bauern ihren Hof freiwillig an einen Grundherrn?
+! Freie mussten selbst Kriegsdienst leisten und die Ausrüstung bezahlen. Das ruinierte viele. Unter einem Grundherrn verloren sie Freiheit, gewannen aber Schutz und entgingen dem Kriegsdienst.
+? „Stadtluft macht frei." Was stimmt an dem Satz, was nicht?
+! Richtig ist, dass Unfreie nach Jahr und Tag vielerorts nicht mehr zurückgefordert werden konnten. Falsch wäre der Schluss, alle Städter seien gleich gewesen: Bürgerrecht und Ratssitz hingen an Besitz, große Gruppen blieben ausgeschlossen.
+? Nenne eine wirtschaftliche Folge der Pest und erkläre sie.
+! Weil viele Arbeitskräfte starben, konnten Überlebende höhere Löhne oder bessere Bedingungen verlangen. Zugleich blieben Felder unbebaut, und Orte wurden aufgegeben.
+
+## Karten
+- Lehen :: Land oder Amt, das ein Herr einem Vasallen gegen Treue und Dienst überlässt
+- Vasall :: Lehnsnehmer, schuldet Treue, Rat und Kriegsdienst
+- Grundherrschaft :: Herr gibt Bauern Land und Schutz, sie leisten Abgaben und Frondienste
+- Drei Stände :: Klerus, Adel, Bauern (später auch Bürger)
+- Zunft :: Zusammenschluss der Handwerker eines Gewerbes in einer Stadt
+- Goldene Bulle :: 1356, regelt die Königswahl durch sieben Kurfürsten
+- Investiturstreit :: Streit um die Einsetzung der Bischöfe, beigelegt 1122 in Worms
+
+# Reformation und Dreißigjähriger Krieg
+id: reformation-dreissigjaehriger-krieg
+bereich: Frühe Neuzeit
+stufe: 7-11
+kurz: Von Luthers Thesen 1517 bis zum Westfälischen Frieden 1648: Wie ein Streit um Glauben zur Machtfrage wurde.
+suche: Luther, 95 Thesen, Ablass, Wormser Edikt, Bauernkrieg, Augsburger Religionsfrieden, Westfälischer Friede, Prager Fenstersturz
+verwandt: geschichte/mittelalter-gesellschaft, geschichte/absolutismus-aufklaerung
+
+1517 kritisierte ein Mönch und Professor in Wittenberg den Handel mit Ablässen. Gut hundert Jahre später verwüstete ein Krieg halb Mitteleuropa. Dazwischen liegt die Spaltung der westlichen Kirche.
+
+## Luthers Kritik
+
+Die Kirche verkaufte **Ablässe**, die Sündenstrafen verkürzen sollten. Mit dem Geld wurde unter anderem der Petersdom finanziert. **Martin Luther** veröffentlichte dagegen am 31. Oktober 1517 seine 95 Thesen. Ob er sie wirklich an die Kirchentür schlug, ist umstritten.
+
+Der Kern seiner Lehre: Der Mensch wird allein durch Gottes **Gnade** und allein durch den **Glauben** gerettet, und allein die **Bibel** ist Maßstab. Damit verlor der Papst seine besondere Stellung. Der Buchdruck verbreitete die Schriften schnell, und Luthers Bibelübersetzung machte den Text für viele zugänglich.
+
+1521 weigerte sich Luther auf dem **Reichstag zu Worms**, zu widerrufen. Kaiser Karl V. verhängte über ihn die Reichsacht. Sein Landesherr Friedrich der Weise versteckte ihn auf der Wartburg.
+
+## Warum Fürsten und Bauern mitmachten
+
+Viele Fürsten schlossen sich aus Überzeugung an, aber es gab auch handfeste Vorteile: Sie konnten Kirchengut einziehen, wurden Oberhaupt ihrer Landeskirche und stärkten sich gegen den Kaiser. Die Bauern bezogen Luthers „Freiheit eines Christenmenschen" auf ihre Lage und forderten 1525 in den **Zwölf Artikeln** unter anderem das Ende der Leibeigenschaft. Luther stellte sich gegen den Aufstand, die Heere der Fürsten schlugen ihn blutig nieder.
+
+Der **Augsburger Religionsfrieden** von 1555 erlaubte den Reichsständen die Wahl zwischen katholischem und lutherischem Bekenntnis. Die Untertanen mussten folgen oder auswandern. Die Reformierten (Calvinisten) waren nicht einbezogen.
+
+## Der Dreißigjährige Krieg
+
+```svg Verlauf in vier Abschnitten
+<svg viewBox="0 0 560 170">
+<path class="s-line" d="M30 80H530"/>
+<rect class="s-a" x="30" y="60" width="80" height="40"/><rect class="s-b" x="110" y="60" width="115" height="40"/><rect class="s-c" x="225" y="60" width="85" height="40"/><rect class="s-d" x="310" y="60" width="220" height="40"/>
+<text class="s-tb" x="70" y="40" text-anchor="middle">Böhmen</text><text class="s-tb" x="167" y="40" text-anchor="middle">Dänemark</text><text class="s-tb" x="267" y="40" text-anchor="middle">Schweden</text><text class="s-tb" x="420" y="40" text-anchor="middle">Frankreich und Schweden</text>
+<text class="s-t" x="30" y="125" text-anchor="middle">1618</text><text class="s-t" x="110" y="125" text-anchor="middle">1623</text><text class="s-t" x="225" y="125" text-anchor="middle">1630</text><text class="s-t" x="310" y="125" text-anchor="middle">1635</text><text class="s-t" x="528" y="125" text-anchor="middle">1648</text>
+<text class="s-tm" x="280" y="155" text-anchor="middle">Genannt sind die jeweils wichtigsten Gegner des Kaisers.</text>
+</svg>
+```
+
+Auslöser war der **Prager Fenstersturz** am 23. Mai 1618: Protestantische Adlige warfen kaiserliche Statthalter aus der Prager Burg, weil sie ihre Religionsfreiheit verletzt sahen. Zunächst ging es um Glauben und Rechte der Stände. Bald griffen Mächte von außen ein. Dass das katholische Frankreich ab 1635 an der Seite des lutherischen Schweden kämpfte, zeigt den Wandel vom Religionskrieg zum Machtkampf.
+
+Söldnerheere lebten vom Land, durch das sie zogen. Hunger und Seuchen töteten mehr Menschen als die Schlachten. Schätzungen gehen von etwa einem Drittel Bevölkerungsverlust im Reich aus, mit großen Unterschieden zwischen den Regionen.
+
+## Der Westfälische Friede 1648
+
+- Die Reformierten wurden als Bekenntnis anerkannt.
+- Die Reichsstände erhielten weitgehende Selbstständigkeit und durften Bündnisse schließen, solange sie sich nicht gegen Kaiser und Reich richteten.
+- Schweden und Frankreich gewannen Gebiete, die Schweiz und die Niederlande schieden aus dem Reich aus.
+
+> Merke: 1648 gilt als Beispiel dafür, dass ein Krieg durch jahrelange Verhandlungen aller Seiten beendet wurde und nicht durch einen Sieg.
+
+## Aufgaben
+? Unterscheide Anlass und Ursachen des Dreißigjährigen Krieges.
+! Anlass war der Prager Fenstersturz 1618. Ursachen waren die ungelösten Glaubenskonflikte seit 1555, der Streit zwischen Kaiser und Ständen um Macht und die Rivalität europäischer Mächte, vor allem zwischen Habsburg und Frankreich.
+? Warum ist der Kriegseintritt Frankreichs 1635 ein Argument gegen die Bezeichnung „Religionskrieg"?
+! Frankreich war katholisch, kämpfte aber mit dem lutherischen Schweden gegen den katholischen Kaiser. Ausschlaggebend war das Interesse, die Habsburger zu schwächen. Die Religion erklärt also nur einen Teil des Krieges.
+? Nenne zwei Gründe, warum sich Luthers Lehre schneller verbreitete als frühere Kirchenkritik.
+! Erstens machte der Buchdruck Flugschriften billig und schnell. Zweitens schützten ihn mächtige Landesherren, die selbst Interesse an mehr Unabhängigkeit von Kaiser und Papst hatten.
+? Religionsfreiheit im heutigen Sinn seit 1555? Beurteile.
+! Nein. 1555 wählten die Reichsstände das Bekenntnis, nicht die einzelnen Menschen. Diese durften nur auswandern. Immerhin wurden erstmals zwei Bekenntnisse im Reich rechtlich nebeneinander anerkannt.
+
+## Karten
+- 31. Oktober 1517 :: Luther veröffentlicht seine 95 Thesen gegen den Ablasshandel
+- Ablass :: Erlass von Sündenstrafen, den die Kirche auch gegen Geld gewährte
+- Reichstag zu Worms :: 1521, Luther widerruft nicht und wird geächtet
+- Augsburger Religionsfrieden :: 1555, der Landesherr bestimmt das Bekenntnis
+- Prager Fenstersturz :: 23. Mai 1618, Auslöser des Dreißigjährigen Krieges
+- Westfälischer Friede :: 1648, in Münster und Osnabrück geschlossen
+- Zwölf Artikel :: 1525, Forderungen der aufständischen Bauern
+
+# Absolutismus und Aufklärung
+id: absolutismus-aufklaerung
+bereich: Frühe Neuzeit
+stufe: 8-12
+kurz: Ludwig XIV. herrscht scheinbar unbeschränkt, die Aufklärer fragen, womit sich Herrschaft überhaupt rechtfertigen lässt.
+suche: Ludwig XIV, Versailles, Merkantilismus, Kant, Montesquieu, Rousseau, Locke, Gesellschaftsvertrag, Friedrich der Große, Gewaltenteilung
+verwandt: geschichte/franzoesische-revolution, politik/demokratietheorien, politik/verfassungsorgane
+
+Zwei Antworten auf dieselbe Frage: Woher kommt das Recht zu herrschen? Von Gott, sagte der König. Von den Menschen, sagten die Aufklärer. Aus der zweiten Antwort entstanden die modernen Verfassungen.
+
+## Ludwig XIV. und der Absolutismus
+
+*Legibus absolutus* heißt: von den Gesetzen gelöst. Ludwig XIV. regierte ab 1661 ohne leitenden Minister und verstand sich als Herrscher von **Gottes Gnaden**. Seine Macht stützte sich auf:
+
+- **Beamte**, vor allem die vom König abhängigen Intendanten, die in den Provinzen seinen Willen durchsetzten
+- ein **stehendes Heer**, das auch im Frieden bereitstand
+- den **Hof von Versailles**, wo der Adel um Gunst und Ämter wetteiferte, statt Aufstände zu planen
+- die **Kirche**: 1685 hob er die Duldung der protestantischen Hugenotten auf, sehr viele flohen
+- den **Merkantilismus**
+
+**Merkantilismus** bedeutet: Der Staat lenkt die Wirtschaft, damit möglichst viel Geld ins Land kommt. Minister Colbert ließ teure Fertigwaren in Manufakturen herstellen und ausführen. Rohstoffe sollten billig ins Land, fremde Fertigwaren wurden mit hohen Zöllen belegt.
+
+> Fehler: „Absolut" hieß nicht allmächtig. Ludwig musste auf Privilegien, Provinzrechte und seine Geldgeber Rücksicht nehmen. Die Forschung versteht Absolutismus heute eher als Anspruch denn als Wirklichkeit. Auch der Satz „Der Staat bin ich" ist nicht belegt.
+
+## Was Aufklärung heißt
+
+> Quelle: „Aufklärung ist der Ausgang des Menschen aus seiner selbst verschuldeten Unmündigkeit. Unmündigkeit ist das Unvermögen, sich seines Verstandes ohne Leitung eines anderen zu bedienen." (Immanuel Kant, 1784)
+
+Aufklärer verlangten, dass sich Behauptungen vor der **Vernunft** rechtfertigen müssen, auch in Religion und Politik. Sie setzten auf Bildung, Toleranz und angeborene Rechte. In Salons, Zeitschriften und der *Encyclopédie* entstand eine kritische Öffentlichkeit.
+
+## Drei Staatsdenker
+
+| Denker | Hauptgedanke | Wirkung |
+|---|---|---|
+| John Locke (1689) | Menschen haben natürliche Rechte auf Leben, Freiheit, Eigentum. Der Staat soll sie schützen, sonst gibt es ein Widerstandsrecht. | Unabhängigkeitserklärung der USA |
+| Montesquieu (1748) | Macht muss Macht begrenzen: Gesetzgebung, Ausführung und Rechtsprechung werden getrennt. | Verfassung der USA, heutige Gewaltenteilung |
+| Jean-Jacques Rousseau (1762) | Das Volk ist selbst der Souverän, Gesetze drücken den Gemeinwillen aus. | radikale Phase der Französischen Revolution |
+
+Gemeinsam ist Locke und Rousseau die Idee des **Gesellschaftsvertrags**: Herrschaft beruht auf der Zustimmung der Menschen.
+
+## Aufgeklärter Absolutismus
+
+Einige Fürsten griffen Ideen auf, ohne Macht abzugeben. Friedrich II. von Preußen (1740 bis 1786) sah sich als „ersten Diener des Staates", schaffte die Folter weitgehend ab und duldete verschiedene Bekenntnisse. Zugleich führte er Eroberungskriege, bevorzugte den Adel und beteiligte niemanden an der Macht. Das Motto lautete sinngemäß: alles für das Volk, nichts durch das Volk.
+
+Auch viele Aufklärer dachten nicht zu Ende: Rechte galten ihnen meist als Rechte weißer Männer. Olympe de Gouges antwortete 1791 mit einer Erklärung der Rechte der Frau.
+
+## Aufgaben
+? Erkläre, wie Versailles als Herrschaftsinstrument funktionierte.
+! Der Hochadel lebte in der Nähe des Königs und war auf dessen Gunst angewiesen, um Ämter und Einkünfte zu bekommen. Er war dadurch beschäftigt, kontrollierbar und von seinen Provinzen getrennt. Die Pracht zeigte zudem allen Mächten die Größe des Königs.
+? Frankreich führt Wolle ein und Stoffe aus. Warum passt das zum Merkantilismus?
+! Die Wolle ist ein billiger Rohstoff, der Stoff eine teure Fertigware. Die Verarbeitung im Land schafft Arbeit, und der Verkauf im Ausland bringt mehr Geld ein, als die Einfuhr kostet. Ziel ist genau diese aktive Handelsbilanz.
+? Wer würde einer Volksabstimmung über Gesetze eher zustimmen, Montesquieu oder Rousseau?
+! Rousseau. Für ihn kann der Wille des Volkes nicht vertreten werden, es soll selbst über Gesetze entscheiden. Montesquieu geht es um gegenseitige Kontrolle der Gewalten und um Volksvertreter.
+? Ist „aufgeklärter Absolutismus" ein Widerspruch in sich?
+! In der Begründung nicht völlig: Der Herrscher rechtfertigt sich mit Nutzen und Vernunft statt nur mit Gott, und es gibt Reformen. In der Machtfrage bleibt der Widerspruch, denn die Untertanen werden nicht mündig und bestimmen nicht mit. Reformen hängen allein vom Willen des Fürsten ab.
+
+## Karten
+- Absolutismus :: Herrschaftsform mit dem Anspruch des Monarchen auf ungeteilte Macht
+- Gottesgnadentum :: Der Herrscher leitet seine Macht direkt von Gott ab
+- Merkantilismus :: Staatliche Lenkung der Wirtschaft mit dem Ziel hoher Ausfuhr teurer Fertigwaren
+- Aufklärung nach Kant :: Ausgang des Menschen aus seiner selbst verschuldeten Unmündigkeit
+- Montesquieu :: Trennung von gesetzgebender, ausführender und richterlicher Gewalt
+- Gesellschaftsvertrag :: Herrschaft beruht auf der Zustimmung der Menschen
+- Aufgeklärter Absolutismus :: Reformen nach Vernunftgründen ohne Mitbestimmung, etwa unter Friedrich II.
+
+# Die Französische Revolution
+id: franzoesische-revolution
+bereich: Revolutionen
+stufe: 8-12
+kurz: Ursachen, Phasen und Folgen von 1789 bis 1799, von der Finanzkrise bis zu Napoleons Staatsstreich.
+suche: Bastille, Generalstände, Dritter Stand, Menschenrechte, Jakobiner, Robespierre, Terror, Guillotine, Napoleon, Ballhausschwur
+verwandt: geschichte/absolutismus-aufklaerung, geschichte/revolution-1848, politik/grundrechte
+
+1789 brach in Frankreich binnen weniger Monate eine Ordnung zusammen, die Jahrhunderte bestanden hatte. Aus Untertanen wurden Staatsbürger. Menschenrechte, Nation, links und rechts: Viele unserer politischen Begriffe stammen aus diesen Jahren.
+
+## Ursachen
+
+- **Finanzkrise:** Kriege, darunter die Hilfe für die amerikanischen Kolonien, hatten den Staat überschuldet. Etwa die Hälfte der Ausgaben floss 1788 in den Schuldendienst.
+- **Ungerechte Gesellschaft:** Der erste Stand (Klerus) und der zweite Stand (Adel) stellten zusammen höchstens zwei Prozent der Bevölkerung, waren aber von den wichtigsten Steuern befreit. Die Last trug der **Dritte Stand** vom Bankier bis zum Tagelöhner.
+- **Neue Ideen:** Die Aufklärung stellte Privilegien der Geburt in Frage.
+- **Hunger:** Nach der Missernte 1788 stieg der Brotpreis stark.
+
+## Das Jahr 1789
+
+Um neue Steuern durchzusetzen, rief Ludwig XVI. die **Generalstände** ein. Dort hatte jeder Stand eine Stimme, der Dritte wäre also immer 2 zu 1 unterlegen. Seine Abgeordneten forderten Abstimmung nach Köpfen und erklärten sich am 17. Juni zur **Nationalversammlung**. Am 20. Juni schworen sie im Ballhaus, nicht auseinanderzugehen, bevor Frankreich eine Verfassung habe.
+
+Am **14. Juli** stürmten Pariser die Bastille. Auf dem Land griffen Bauern Schlösser an. Anfang August hob die Versammlung die Feudalrechte auf, am **26. August** beschloss sie die **Erklärung der Menschen- und Bürgerrechte**.
+
+> Quelle: „Die Menschen werden frei und gleich an Rechten geboren und bleiben es." (Erklärung der Menschen- und Bürgerrechte, 1789, Artikel 1)
+
+## Drei Phasen
+
+| Phase | Zeit | Kennzeichen |
+|---|---|---|
+| Konstitutionelle Monarchie | 1789 bis 1792 | Verfassung von 1791, König mit begrenzter Macht, Wahlrecht nur für Männer mit Mindeststeuer |
+| Republik und Terror | 1792 bis 1794 | König am 21. Januar 1793 hingerichtet, Herrschaft des Wohlfahrtsausschusses unter Robespierre |
+| Direktorium | 1795 bis 1799 | besitzendes Bürgertum regiert, instabil, gestützt auf die Armee |
+
+Der Fluchtversuch des Königs 1791 zerstörte das Vertrauen in ihn. Seit 1792 führte Frankreich Krieg gegen Österreich und Preußen. Bedrohung von außen, Aufstände im Innern und Brotmangel nutzten die **Jakobiner**, um Ausnahmegerichte und Preisgrenzen durchzusetzen. Etwa 17 000 Menschen wurden nach Urteilen hingerichtet, viele weitere starben ohne Prozess oder in Haft. Ende Juli 1794 wurde Robespierre gestürzt und selbst hingerichtet.
+
+Am 9. November 1799 übernahm General **Napoleon Bonaparte** durch einen Staatsstreich die Macht.
+
+## Was blieb
+
+- Rechtsgleichheit statt Geburtsstand, später gesichert im *Code civil* von 1804
+- die Idee, dass die Nation Trägerin der Staatsgewalt ist
+- geschriebene Verfassungen als Forderung in ganz Europa
+- zugleich die Erfahrung, dass eine Revolution im Namen der Freiheit in Gewaltherrschaft umschlagen kann
+
+Frauen hatten die Revolution mitgetragen, etwa beim Zug nach Versailles im Oktober 1789. Politische Rechte erhielten sie nicht. In den Kolonien erkämpften versklavte Menschen auf Saint-Domingue, dem späteren Haiti, ihre Befreiung selbst.
+
+> Merke: Der dritte Stand war keine Einheit. Reiches Bürgertum, Kleinbürger (Sansculotten) und Bauern verfolgten verschiedene Ziele. Das erklärt, warum die Revolution nach 1789 weiterging.
+
+## Aufgaben
+? Warum war die Frage „Abstimmung nach Ständen oder nach Köpfen" entscheidend?
+! Nach Ständen konnten Klerus und Adel den Dritten Stand immer 2 zu 1 überstimmen. Der Dritte Stand stellte aber rund die Hälfte der Abgeordneten. Nach Köpfen konnte er mit einigen Überläufern aus Klerus und Adel Mehrheiten gewinnen.
+? Die Verfassung von 1791 band das Wahlrecht an eine Steuerleistung. Vergleiche das mit Artikel 1 der Menschenrechtserklärung.
+! Artikel 1 verspricht gleiche Rechte von Geburt an. Das Zensuswahlrecht unterscheidet dagegen nach Besitz, und Frauen waren ganz ausgeschlossen. Rechtliche Gleichheit und politische Mitbestimmung fielen also auseinander. Die Interessen des wohlhabenden Bürgertums setzten sich durch.
+? Erkläre zwei Gründe, warum es ab 1793 zur Schreckensherrschaft kam.
+! Der Krieg gegen europäische Mächte und Aufstände wie in der Vendée ließen Gegner als Verräter erscheinen. Gleichzeitig verlangten die Sansculotten wegen des Hungers harte Maßnahmen gegen Wucherer. Die Jakobiner rechtfertigten damit Ausnahmegerichte.
+? Beendete Napoleon die Revolution oder vollendete er sie?
+! Beendet hat er die politische Mitbestimmung: Er herrschte allein und krönte sich 1804 zum Kaiser. Bewahrt hat er Rechtsgleichheit, Eigentumsschutz und das Ende der Feudalrechte, die er mit dem Code civil sogar in andere Länder trug. Beide Seiten gehören in ein begründetes Urteil.
+
+## Karten
+- 14. Juli 1789 :: Sturm auf die Bastille
+- 26. August 1789 :: Erklärung der Menschen- und Bürgerrechte
+- Generalstände :: Versammlung der drei Stände, 1789 erstmals seit 1614 einberufen
+- Ballhausschwur :: 20. Juni 1789, die Abgeordneten wollen bis zu einer Verfassung zusammenbleiben
+- Zensuswahlrecht :: Wahlrecht, das an Besitz oder Steuerleistung gebunden ist
+- Jakobiner :: Radikaler politischer Klub, prägte unter Robespierre die Terrorphase
+- Ende der Revolution :: Napoleons Staatsstreich am 9. November 1799
+
+# Vormärz und Revolution 1848/49
+id: revolution-1848
+bereich: Revolutionen
+stufe: 8-12
+kurz: Einheit und Freiheit: Was die Revolutionäre wollten, was die Paulskirche schuf und woran sie scheiterte.
+suche: Paulskirche, Frankfurter Nationalversammlung, Wiener Kongress, Hambacher Fest, Deutscher Bund, Märzrevolution, großdeutsch, kleindeutsch
+verwandt: geschichte/franzoesische-revolution, geschichte/reichsgruendung-kaiserreich, politik/grundrechte
+
+Im Frühjahr 1848 standen in vielen deutschen Städten Barrikaden. Zum ersten Mal wählten die Deutschen ein gemeinsames Parlament. Der Versuch scheiterte, seine Grundrechte leben aber in späteren Verfassungen weiter.
+
+## Restauration und Opposition
+
+Nach dem Sieg über Napoleon ordnete der **Wiener Kongress** (1814/15) Europa neu. Leitgedanken waren Wiederherstellung alter Herrschaft (**Restauration**), Berufung auf das ererbte Recht der Fürsten (**Legitimität**) und Zusammenarbeit gegen Aufstände (**Solidarität**). Statt eines Nationalstaats entstand der **Deutsche Bund**, ein lockerer Bund von rund 40 Staaten.
+
+Enttäuscht waren vor allem zwei Strömungen, die oft zusammen auftraten:
+
+- **Liberale** wollten Verfassung, Grundrechte und Mitsprache.
+- **Nationale** wollten einen einheitlichen deutschen Staat.
+
+Die Fürsten reagierten 1819 mit den **Karlsbader Beschlüssen**: Zensur, Überwachung der Universitäten, Verbot der Burschenschaften. Dennoch kamen 1832 zum **Hambacher Fest** 20 000 bis 30 000 Menschen.
+
+## Die Märzrevolution
+
+Mitte der 1840er-Jahre verschärften Missernten, hohe Preise und Arbeitslosigkeit die Lage. Als im Februar 1848 in Paris der König gestürzt wurde, sprang der Funke über. Die **Märzforderungen** lauteten Pressefreiheit, Schwurgerichte, Volksbewaffnung und ein deutsches Parlament. In Wien trat Metternich zurück. In Berlin starben am 18. und 19. März mehrere Hundert Menschen bei Straßenkämpfen, danach versprach König Friedrich Wilhelm IV. eine Verfassung.
+
+## Die Paulskirche
+
+Am **18. Mai 1848** trat in Frankfurt die Nationalversammlung zusammen. Gewählt hatten die volljährigen, „selbstständigen" Männer. Unter den Abgeordneten waren viele Beamte, Richter und Professoren, kaum Handwerker und keine Arbeiter.
+
+Sie musste zugleich Staat, Verfassung und Grenzen schaffen. Strittig waren vor allem:
+
+| Frage | Möglichkeiten | Entscheidung |
+|---|---|---|
+| Gebiet | großdeutsch mit den deutschen Teilen Österreichs, kleindeutsch ohne Österreich | kleindeutsch |
+| Staatsform | Republik oder Monarchie | Erbkaisertum mit Parlament |
+| Wahlrecht | allgemein oder beschränkt | allgemein und gleich für Männer |
+
+Im Dezember 1848 wurden die **Grundrechte des deutschen Volkes** verkündet, darunter Gleichheit vor dem Gesetz, Meinungs- und Versammlungsfreiheit. Die Reichsverfassung folgte am 28. März 1849.
+
+## Das Scheitern
+
+Inzwischen hatten die Fürsten in Wien und Berlin mit Militär die Macht zurückgewonnen. Im April 1849 lehnte Friedrich Wilhelm IV. die Kaiserkrone ab. Er wollte sie nicht aus der Hand eines gewählten Parlaments. Aufstände für die Verfassung schlug vor allem preußisches Militär nieder, im Juli 1849 kapitulierte zuletzt die Festung Rastatt.
+
+Gründe für das Scheitern:
+
+1. Die Nationalversammlung hatte weder ein eigenes Heer noch eine Verwaltung.
+2. Liberale und Demokraten waren gespalten, viele Bürger fürchteten soziale Unruhen mehr als die Fürsten.
+3. Nach der Aufhebung der Feudallasten verlor die Landbevölkerung das Interesse.
+4. Die nationale Frage war im Vielvölkerstaat Österreich kaum lösbar.
+
+> Merke: Gescheitert heißt nicht folgenlos. Preußen blieb ein Verfassungsstaat, wenn auch mit Dreiklassenwahlrecht, und die Grundrechte von 1848 waren Vorbild für die Weimarer Verfassung und das Grundgesetz.
+
+## Aufgaben
+? Ordne zu: „Pressefreiheit", „ein deutsches Parlament", „Abschaffung der Zollgrenzen". Liberal, national oder beides?
+! Pressefreiheit ist eine liberale Forderung. Ein deutsches Parlament ist beides: Mitsprache und staatliche Einheit. Das Ende der Zollgrenzen ist wirtschaftlich liberal und fördert zugleich die nationale Einigung.
+? Erkläre den Unterschied zwischen großdeutscher und kleindeutscher Lösung und das Problem der großdeutschen.
+! Großdeutsch schließt die deutschsprachigen Gebiete Österreichs ein, kleindeutsch lässt Österreich draußen, sodass Preußen führt. Bei der großdeutschen Lösung hätte Österreich seinen Vielvölkerstaat staatsrechtlich teilen müssen. Dazu war die Regierung in Wien nicht bereit.
+? Warum lehnte der preußische König die Kaiserkrone ab? Was sagt das über sein Verständnis von Herrschaft?
+! Er sah sich als Herrscher von Gottes Gnaden. Eine Krone von Volksvertretern hätte bedeutet, dass seine Macht vom Volk stammt. Außerdem drohte Streit mit Österreich. Er lehnte also das Prinzip der Volkssouveränität ab.
+? „Die Paulskirche hat zu lange geredet." Prüfe diese Kritik.
+! Es stimmt, dass die Beratungen Monate dauerten, während die Fürsten sich erholten. Die Versammlung musste aber Grundrechte und einen Staat neu entwerfen, ohne Vorbild in Deutschland. Entscheidender war, dass ihr Machtmittel fehlten. Auch eine schnellere Verfassung hätte die Fürsten nicht gezwungen, sie anzunehmen.
+
+## Karten
+- Restauration :: Wiederherstellung der Fürstenherrschaft nach 1815
+- Deutscher Bund :: Lockerer Zusammenschluss deutscher Staaten von 1815 bis 1866
+- Karlsbader Beschlüsse :: 1819, Zensur und Verfolgung der Opposition
+- Hambacher Fest :: Mai 1832, Massenkundgebung für Einheit und Freiheit
+- 18. Mai 1848 :: Eröffnung der Nationalversammlung in der Paulskirche
+- Kleindeutsche Lösung :: Nationalstaat ohne Österreich unter Führung Preußens
+- Hauptgrund für das Scheitern :: Das Parlament hatte keine eigenen Machtmittel gegen die Fürsten
+
+
+# Industrialisierung und Soziale Frage
+id: industrialisierung
+bereich: 19. Jahrhundert
+stufe: 8-12
+kurz: Warum die Fabrik in England begann, wie Deutschland aufholte und wer auf das Elend der Arbeiter antwortete.
+suche: Industrielle Revolution, Dampfmaschine, Eisenbahn, Zollverein, Soziale Frage, Arbeiterbewegung, Marx, Kinderarbeit, Sozialgesetze, Bismarck
+verwandt: geschichte/reichsgruendung-kaiserreich, politik/sozialstaat, geo/strukturwandel-ruhrgebiet
+
+Um 1750 lebten die meisten Europäer von der Landwirtschaft. Gut hundert Jahre später bestimmten Maschinen, Fabriken und Eisenbahnen das Leben. Kaum ein anderer Wandel hat den Alltag so stark verändert.
+
+## Warum zuerst in England?
+
+- **Arbeitskräfte:** Die Bevölkerung wuchs, und eine ertragreichere Landwirtschaft brauchte weniger Hände.
+- **Kapital:** Überseehandel brachte Gewinne ein, darunter auch Gewinne aus dem Sklavenhandel.
+- **Rohstoffe:** Kohle und Eisenerz lagen nah beieinander, Baumwolle kam aus Übersee.
+- **Markt:** Es gab keine Binnenzölle, dafür Wasserwege und Absatz in den Kolonien.
+- **Technik:** James Watts verbesserte **Dampfmaschine** (Patent 1769) machte Fabriken von Wasserläufen unabhängig.
+
+Den Anfang machte die Textilherstellung mit Spinnmaschinen.
+
+## Deutschland holt auf
+
+Deutschland startete später, denn es war in viele Staaten mit eigenen Zöllen zersplittert, und Zünfte sowie Feudallasten bremsten. Den Weg öffneten Reformen in Preußen (**Bauernbefreiung** ab 1807, **Gewerbefreiheit** 1810) und der **Deutsche Zollverein** von 1834.
+
+Zum Motor wurde die **Eisenbahn**. 1835 fuhr die erste Strecke zwischen Nürnberg und Fürth. Der Bahnbau brauchte Kohle, Eisen und Maschinen und senkte zugleich die Transportkosten für alle.
+
+```svg Die Eisenbahn als Leitsektor: Jeder Ausbau erzeugt neue Nachfrage
+<svg viewBox="0 0 560 230">
+<rect class="s-a" x="200" y="15" width="160" height="46" rx="8"/><text class="s-tb" x="280" y="43" text-anchor="middle">Eisenbahnbau</text>
+<rect class="s-b" x="375" y="92" width="170" height="46" rx="8"/><text class="s-t" x="460" y="112" text-anchor="middle">Bedarf an Eisen,</text><text class="s-t" x="460" y="130" text-anchor="middle">Kohle, Maschinen</text>
+<rect class="s-c" x="195" y="170" width="170" height="46" rx="8"/><text class="s-t" x="280" y="190" text-anchor="middle">neue Fabriken</text><text class="s-t" x="280" y="208" text-anchor="middle">und Arbeitsplätze</text>
+<rect class="s-d" x="15" y="92" width="170" height="46" rx="8"/><text class="s-t" x="100" y="112" text-anchor="middle">mehr Güter und</text><text class="s-t" x="100" y="130" text-anchor="middle">Reisende</text>
+<path class="s-line" fill="none" d="M365 38H460V84m-5 -8l5 8l5 -8M460 146V193H373m8 -5l-8 5l8 5M187 193H100V146m-5 8l5 -8l5 8M100 84V38H192m-8 -5l8 5l-8 5"/>
+</svg>
+```
+
+Ab etwa 1870 folgte die **Hochindustrialisierung** mit Stahl, Chemie und Elektrotechnik. Um 1900 gehörte Deutschland zu den führenden Industrieländern der Welt.
+
+## Die Soziale Frage
+
+Viele zogen in die Städte (**Urbanisierung**). Dort trafen Überangebot an Arbeitskräften und fehlende Regeln zusammen: Arbeitstage von zwölf und mehr Stunden, Hungerlöhne, Unfälle ohne Absicherung, überfüllte Mietskasernen und Kinderarbeit. Die **Soziale Frage** lautete, wie sich dieses Elend überwinden lässt. Schon 1844 hatten schlesische Weber aus Not rebelliert.
+
+| Wer | Antwort |
+|---|---|
+| Unternehmer (z. B. Krupp) | Werkswohnungen, Krankenkassen, dafür Gehorsam und Bindung an den Betrieb |
+| Kirchen (Kolping, Wichern) | Vereine, Heime, Seelsorge, Hilfe zur Selbsthilfe |
+| Arbeiterbewegung | Gewerkschaften, Streiks, Parteien: ADAV 1863, SDAP 1869, seit 1890 SPD |
+| Marx und Engels | Klassenkampf und Revolution, danach Gemeineigentum an Produktionsmitteln |
+| Staat (Bismarck) | Krankenversicherung 1883, Unfallversicherung 1884, Alters- und Invaliditätsversicherung 1889 |
+
+Bismarcks Ziel war nicht nur Hilfe. Die Versicherungen sollten Arbeiter an den Staat binden und der Sozialdemokratie das Wasser abgraben, die er gleichzeitig verfolgen ließ.
+
+> Merke: Die Industrialisierung brachte zunächst Not und auf lange Sicht steigenden Wohlstand. Beides gehört in ein Urteil. Dass sich die Lage besserte, war auch Ergebnis politischer Kämpfe.
+
+## Aufgaben
+? Erkläre, warum der Zollverein die Industrialisierung förderte.
+! Ohne Binnenzölle wurden Waren billiger und schneller transportiert. Es entstand ein großer Markt, auf dem sich Massenproduktion lohnte. Einheitlichere Bedingungen erleichterten zudem Investitionen.
+? Ein Spinner arbeitet sechs Tage je Woche von 5 bis 20 Uhr mit zusammen zwei Stunden Pause. Berechne die Wochenarbeitszeit und vergleiche mit 40 Stunden.
+! Von 5 bis 20 Uhr sind es 15 Stunden, abzüglich 2 Stunden Pause also 13. Das ergibt $6 \cdot 13 = 78$ Stunden, fast das Doppelte von 40 Stunden ($78 : 40 = 1{,}95$).
+? Welche zwei Absichten verfolgte Bismarck mit den Sozialgesetzen?
+! Er wollte die schlimmste Not mildern und damit Unruhen vorbeugen. Zugleich sollten die Arbeiter dem Staat dankbar sein und sich von der Sozialdemokratie abwenden. Das zweite Ziel verfehlte er, denn deren Stimmenzahl wuchs.
+? Marx sagte voraus, das Elend werde bis zur Revolution wachsen. Warum kam es in Deutschland im 19. Jahrhundert nicht dazu?
+! Reallöhne stiegen gegen Ende des Jahrhunderts, Sozialversicherung und Arbeitsschutz milderten Risiken, und Gewerkschaften erreichten Verbesserungen innerhalb des Systems. Viele Arbeiter setzten deshalb auf Reform statt auf Umsturz.
+
+## Karten
+- Industrialisierung :: Übergang von Handarbeit und Landwirtschaft zu Maschinen- und Fabrikproduktion
+- Deutscher Zollverein :: 1834, Zusammenschluss deutscher Staaten zu einem Wirtschaftsgebiet
+- Erste deutsche Eisenbahn für Reisende mit Dampf :: 1835 von Nürnberg nach Fürth
+- Leitsektor :: Wirtschaftszweig, dessen Wachstum andere mitzieht, hier die Eisenbahn
+- Soziale Frage :: Frage nach Ursachen und Überwindung des Elends der Arbeiter
+- Bismarcks Sozialversicherungen :: Kranken 1883, Unfall 1884, Alter und Invalidität 1889
+- Urbanisierung :: Wachstum der Städte und Ausbreitung städtischer Lebensweise
+
+# Reichsgründung und Kaiserreich
+id: reichsgruendung-kaiserreich
+bereich: 19. Jahrhundert
+stufe: 9-12
+kurz: Einheit von oben, Bismarcks Innen- und Bündnispolitik und die Frage, wie modern das Kaiserreich war.
+suche: Bismarck, Deutsch-Französischer Krieg, Emser Depesche, Kulturkampf, Sozialistengesetz, Bündnissystem, Wilhelm II, Reichstag, Obrigkeitsstaat
+verwandt: geschichte/revolution-1848, geschichte/imperialismus, geschichte/erster-weltkrieg
+
+Was 1848 von unten misslang, geschah 1871 von oben: Preußen einigte Deutschland mit Krieg und Diplomatie. Der neue Staat war wirtschaftlich hochmodern und politisch nur halb.
+
+## Einigung durch drei Kriege
+
+> Quelle: „Nicht durch Reden und Majoritätsbeschlüsse werden die großen Fragen der Zeit entschieden (…), sondern durch Eisen und Blut." (Otto von Bismarck, 30. September 1862)
+
+1. **1864** gegen Dänemark, gemeinsam mit Österreich, um Schleswig und Holstein
+2. **1866** gegen Österreich. Der Deutsche Bund endet, Preußen gründet den Norddeutschen Bund.
+3. **1870/71** gegen Frankreich. Bismarck kürzte die **Emser Depesche** so, dass sie beleidigend wirkte, und Frankreich erklärte den Krieg. Die süddeutschen Staaten kämpften mit.
+
+Am **18. Januar 1871** wurde Wilhelm I. im Spiegelsaal von Versailles zum Kaiser ausgerufen, ausgerechnet im Schloss der französischen Könige. Frankreich verlor Elsass und Teile Lothringens und musste fünf Milliarden Francs zahlen. Das belastete das Verhältnis auf Jahrzehnte.
+
+## Verfassung: ein Kompromiss
+
+- Der **Reichstag** wurde nach allgemeinem, gleichem und geheimem Wahlrecht der Männer ab 25 gewählt. Er beschloss Gesetze und Haushalt mit.
+- Der **Kaiser** ernannte und entließ den **Reichskanzler**, entschied über Krieg und Frieden (Angriffskriege mit Zustimmung des Bundesrats) und führte das Heer.
+- Der **Bundesrat** vertrat die Fürsten und Freien Städte, Preußen hatte dort das Übergewicht.
+
+Der Reichstag konnte den Kanzler nicht stürzen. Ein Grundrechtskatalog fehlte.
+
+## Bismarcks Innenpolitik
+
+Bismarck bekämpfte vermeintliche **Reichsfeinde**. Im **Kulturkampf** (ab 1871) ging es um den Einfluss der katholischen Kirche. Das Zentrum, die Partei der Katholiken, wurde dadurch eher stärker. Bleibend sind die staatliche Schulaufsicht und die Zivilehe. Das **Sozialistengesetz** (1878 bis 1890) verbot Vereine, Versammlungen und Zeitungen der Sozialdemokratie. Kandidieren durfte sie weiter, und 1890 erhielt sie die meisten Stimmen aller Parteien. Parallel entstanden die Sozialversicherungen, siehe [[geschichte/industrialisierung|Industrialisierung]].
+
+## Außenpolitik bis 1890 und danach
+
+Bismarck erklärte das Reich für **saturiert**, also ohne weitere Gebietswünsche in Europa. Frankreich sollte allein bleiben. Dazu dienten der **Zweibund** mit Österreich-Ungarn (1879), der **Dreibund** mit Italien (1882) und der geheime **Rückversicherungsvertrag** mit Russland (1887).
+
+Kaiser **Wilhelm II.** entließ Bismarck 1890 und wollte Weltpolitik. Der Vertrag mit Russland wurde nicht verlängert. Es folgten Flottenbau und Kolonialkonflikte. Frankreich verbündete sich mit Russland (1894) und verständigte sich mit Großbritannien (1904), 1907 einigten sich auch London und Petersburg. Aus der Isolierung Frankreichs wurde die Isolierung Deutschlands.
+
+## Wie modern war das Kaiserreich?
+
+| Modern | Rückständig |
+|---|---|
+| allgemeines Männerwahlrecht, Massenparteien | Regierung nicht vom Parlament abhängig |
+| Wissenschaft, Industrie, Sozialversicherung | Dreiklassenwahlrecht in Preußen |
+| Frauen- und Arbeiterbewegung, freie Presse in Grenzen | Militär als Vorbild im Alltag, Ausgrenzung von Minderheiten, wachsender Antisemitismus |
+
+> Tipp: Die ältere Forschung sprach von einem deutschen Sonderweg, der in den Nationalsozialismus führte. Viele Historiker widersprechen heute: Auch andere Länder hatten solche Widersprüche, und 1933 war 1871 nicht vorgezeichnet.
+
+## Aufgaben
+? Vergleiche die Einigungsversuche von 1848/49 und 1871 nach Trägern und Mitteln.
+! 1848/49 trugen gewählte Abgeordnete die Einigung, ihr Mittel war eine Verfassung. 1871 handelten Fürsten und Regierung unter Preußens Führung, die Mittel waren Krieg und Verträge. Daher spricht man von einer Einigung von unten und von oben.
+? War das Kaiserreich eine parlamentarische Monarchie?
+! Nein. Es war eine konstitutionelle Monarchie: Es gab eine Verfassung und ein Parlament mit Gesetzgebungs- und Haushaltsrecht, aber der Kanzler hing vom Vertrauen des Kaisers ab. In einer parlamentarischen Monarchie kann das Parlament die Regierung stürzen.
+? Warum bezeichnet man das Sozialistengesetz als gescheitert?
+! Es sollte die Sozialdemokratie zerschlagen. Tatsächlich hielt der Druck die Anhänger zusammen, und 1890 bekam die Partei mehr Stimmen als jede andere. Das Gesetz wurde danach nicht verlängert.
+? Erkläre, inwiefern die Politik nach 1890 Bismarcks Grundidee umkehrte.
+! Bismarck wollte Frankreich isolieren und einen Zweifrontenkrieg vermeiden, daher die Bindung Russlands. Nach 1890 entfiel diese Bindung, Russland schloss sich Frankreich an, und die Flottenrüstung brachte Großbritannien gegen Deutschland auf. Am Ende war Deutschland selbst weitgehend allein mit Österreich-Ungarn.
+
+## Karten
+- 18. Januar 1871 :: Ausrufung des deutschen Kaisers in Versailles
+- Drei Einigungskriege :: 1864 Dänemark, 1866 Österreich, 1870/71 Frankreich
+- Kulturkampf :: Konflikt zwischen Staat und katholischer Kirche ab 1871
+- Sozialistengesetz :: 1878 bis 1890, Verbot sozialdemokratischer Vereine, Versammlungen und Zeitungen
+- Konstitutionelle Monarchie :: Monarch ist an eine Verfassung gebunden, die Regierung hängt aber von ihm ab
+- Rückversicherungsvertrag :: Geheimes Neutralitätsabkommen mit Russland von 1887, 1890 nicht verlängert
+- Dreibund :: Deutschland, Österreich-Ungarn, Italien (1882)
+
+# Imperialismus und deutscher Kolonialismus
+id: imperialismus
+bereich: 19. Jahrhundert
+stufe: 9-12
+kurz: Warum europäische Mächte die Welt aufteilten, wie sie das rechtfertigten und was es für die Kolonisierten hieß.
+suche: Kolonien, Kolonialismus, Afrika, Berliner Konferenz, Herero, Nama, Völkermord, Deutsch-Südwestafrika, Platz an der Sonne, Sozialdarwinismus
+verwandt: geschichte/reichsgruendung-kaiserreich, geschichte/erster-weltkrieg, geo/entwicklung-disparitaeten
+
+Zwischen etwa 1880 und 1914 brachten wenige Industriestaaten große Teile der Welt unter ihre Herrschaft. 1914 waren in Afrika nur noch Äthiopien und Liberia unabhängig. Die Folgen reichen bis in heutige Grenzen und Handelsbeziehungen.
+
+## Begriff und Motive
+
+**Imperialismus** meint die Politik eines Staates, seine Macht über andere Länder auszudehnen, direkt durch Kolonien oder indirekt durch wirtschaftliche Abhängigkeit.
+
+- **Wirtschaftlich:** Rohstoffe, Absatzmärkte, Anlage von Kapital. Viele deutsche Kolonien kosteten den Staat allerdings mehr, als sie einbrachten.
+- **Machtpolitisch:** Prestige, Flottenstützpunkte, Wettlauf der Großmächte.
+- **Innenpolitisch:** Nationale Begeisterung sollte von sozialen Spannungen ablenken (Sozialimperialismus).
+- **Ideologisch:** Man behauptete eine Überlegenheit der „weißen Rasse" und eine Aufgabe, andere zu „zivilisieren". Der **Sozialdarwinismus** übertrug den Kampf ums Dasein fälschlich auf Völker.
+
+> Quelle: „Wir wollen niemand in den Schatten stellen, aber wir verlangen auch unseren Platz an der Sonne." (Bernhard von Bülow im Reichstag, 6. Dezember 1897)
+
+## Die Aufteilung Afrikas
+
+Auf der **Berliner Konferenz** (November 1884 bis Februar 1885) legten 14 Staaten Regeln fest, nach denen Besitzansprüche in Afrika anerkannt wurden. Afrikaner waren nicht eingeladen. Viele spätere Grenzen durchschnitten Sprachgruppen und Handelswege.
+
+| Macht | Schwerpunkte |
+|---|---|
+| Großbritannien | Indien, Ägypten, Südafrika, Ziel einer Linie vom Kap bis Kairo |
+| Frankreich | Nord- und Westafrika, Indochina |
+| Deutschland | Togo, Kamerun, Deutsch-Südwestafrika (Namibia), Deutsch-Ostafrika (vor allem Tansania), Gebiete im Pazifik und Kiautschou in China |
+| Belgien | Kongo, zunächst Privatbesitz des Königs Leopold II., berüchtigt für Zwangsarbeit und Massensterben |
+
+## Herrschaft und Widerstand
+
+Kolonialherrschaft bedeutete Landraub, Zwangsarbeit, Kopfsteuern und eine Rechtsordnung, die nach Hautfarbe unterschied. Dagegen wehrten sich die Menschen.
+
+In **Deutsch-Südwestafrika** erhoben sich 1904 die Herero, später auch die Nama. General Lothar von Trotha ließ die Herero nach dem Gefecht am Waterberg in die Omaheke-Wüste treiben, die Wasserstellen besetzen und befahl, auf sie zu schießen. Überlebende kamen in Konzentrationslager. Bis 1908 starben Zehntausende Herero, nach Schätzungen bis zu vier Fünftel des Volkes, und etwa die Hälfte der Nama. Die Forschung bewertet das als **Völkermord**, die Bundesregierung spricht seit 2021 auch offiziell davon. Über Entschädigung wird weiter gestritten.
+
+In Deutsch-Ostafrika starben im **Maji-Maji-Krieg** (1905 bis 1907) weit über hunderttausend Menschen, die meisten durch Hunger, weil die Kolonialtruppen Felder und Vorräte zerstörten.
+
+> Fehler: „Die Kolonien haben auch Straßen und Schulen bekommen, also glich es sich aus." Straßen und Bahnen führten meist von Minen und Plantagen zur Küste. Sie dienten in erster Linie der Ausbeutung.
+
+## Weg in den Konflikt
+
+Der Wettlauf erzeugte Krisen, etwa in Marokko 1905/06 und 1911. Zusammen mit der Flottenrüstung verschärfte er das Misstrauen vor 1914.
+
+## Aufgaben
+? Ordne die Aussage einem Motiv zu: „Unsere Fabriken brauchen Kautschuk und Käufer für ihre Stoffe."
+! Ein wirtschaftliches Motiv: Kautschuk ist ein Rohstoff, die Käufer stehen für Absatzmärkte.
+? Analysiere das Bild vom „Platz an der Sonne". Was macht es sprachlich, was verschweigt es?
+! Die Metapher klingt harmlos und gerecht, als ginge es nur um einen fairen Anteil unter Großmächten. „Verlangen" zeigt aber den Anspruch. Verschwiegen werden die Menschen, die dort leben und deren Land beansprucht wird.
+? Warum wird der Krieg gegen die Herero als Völkermord eingestuft?
+! Entscheidend ist die Absicht, eine Gruppe ganz oder teilweise zu vernichten. Darauf deuten der Schießbefehl von Trothas, das Abdrängen in die Wüste mit Besetzung der Wasserstellen und die tödlichen Bedingungen in den Lagern hin. Es ging also über das Niederschlagen eines Aufstands hinaus.
+? Erläutere zwei Langzeitfolgen des Kolonialismus.
+! Politisch: Grenzen nach europäischen Interessen fassten verfeindete Gruppen zusammen oder trennten verwandte, was Konflikte begünstigte. Wirtschaftlich: Die Ausrichtung auf wenige Rohstoffe für den Export blieb oft bestehen und macht Länder von Weltmarktpreisen abhängig.
+
+## Karten
+- Imperialismus :: Politik der Machtausdehnung über andere Länder, direkt oder indirekt
+- Berliner Konferenz :: 1884/85, europäische Mächte regeln die Aufteilung Afrikas
+- Unabhängige Staaten Afrikas 1914 :: Äthiopien und Liberia
+- Sozialdarwinismus :: Falsche Übertragung des Kampfes ums Dasein auf Völker und Gesellschaften
+- Sozialimperialismus :: Expansion nach außen, um von inneren Spannungen abzulenken
+- Völkermord an Herero und Nama :: 1904 bis 1908 in Deutsch-Südwestafrika
+- Maji-Maji-Krieg :: Aufstand in Deutsch-Ostafrika 1905 bis 1907
+
+# Der Erste Weltkrieg und der Versailler Vertrag
+id: erster-weltkrieg
+bereich: 20. Jahrhundert
+stufe: 9-12
+kurz: Vom Attentat in Sarajevo über den Stellungskrieg zum Frieden von Versailles, mit der Debatte um die Kriegsschuld.
+suche: Sarajevo, Julikrise, Schlieffenplan, Verdun, Stellungskrieg, Kriegsschuld, Fischer, Clark, Versailler Vertrag, Blankoscheck
+verwandt: geschichte/imperialismus, geschichte/weimarer-republik, geschichte/quellen-untersuchen
+
+Der amerikanische Diplomat George F. Kennan nannte ihn die Urkatastrophe des 20. Jahrhunderts. Der Krieg tötete etwa zehn Millionen Soldaten und Millionen Zivilisten, stürzte vier Kaiserreiche und hinterließ Konflikte, die in den nächsten Weltkrieg führten.
+
+## Ursachen und Julikrise
+
+Langfristig wirkten die Bündnisblöcke, das Wettrüsten, die Rivalität um Kolonien, der Nationalismus auf dem Balkan und der Glaube vieler Militärs, ein Krieg sei unvermeidlich.
+
+Den **Anlass** gab das Attentat von **Sarajevo**: Am 28. Juni 1914 erschoss der bosnische Serbe Gavrilo Princip den österreichischen Thronfolger Franz Ferdinand und dessen Frau. Danach lief die Krise so:
+
+| Datum 1914 | Ereignis |
+|---|---|
+| 5./6. Juli | Deutschland sagt Österreich-Ungarn volle Unterstützung zu („Blankoscheck") |
+| 23. Juli | Ultimatum Österreich-Ungarns an Serbien |
+| 28. Juli | Österreich-Ungarn erklärt Serbien den Krieg |
+| 30. Juli | Russland ordnet die Generalmobilmachung an |
+| 1. und 3. August | Deutschland erklärt Russland und Frankreich den Krieg |
+| 4. August | Deutscher Einmarsch in Belgien, Großbritannien tritt in den Krieg ein |
+
+## Verlauf
+
+Der **Schlieffenplan** sah vor, Frankreich über Belgien in wenigen Wochen zu schlagen und sich dann gegen Russland zu wenden. An der Marne scheiterte er im September 1914. Im Westen erstarrte die Front zum **Stellungskrieg**. Maschinengewehre, Artillerie und Giftgas (großflächig ab April 1915 bei Ypern) machten Angriffe mörderisch. In **Verdun** starben 1916 rund 300 000 Soldaten, ohne dass sich die Front nennenswert verschob.
+
+Es war ein **totaler Krieg**: Die ganze Gesellschaft wurde eingespannt, Frauen arbeiteten in der Rüstung, Propaganda bestimmte den Alltag. Die britische Seeblockade und Missernten führten in Deutschland zu Hunger.
+
+**1917** brachte die Wende. Nach dem uneingeschränkten U-Boot-Krieg traten die USA ein. Russland schied nach der Oktoberrevolution aus und schloss im März 1918 den Frieden von Brest-Litowsk. Im Herbst 1918 gestand die deutsche Militärführung die Niederlage intern ein. Am **11. November 1918** wurde der Waffenstillstand unterzeichnet.
+
+## Der Versailler Vertrag 1919
+
+- **Gebiete:** Deutschland verlor etwa 13 % seiner Fläche, darunter Elsass-Lothringen und das Gebiet des polnischen Korridors, dazu alle Kolonien.
+- **Militär:** höchstens 100 000 Berufssoldaten, keine Luftwaffe, keine U-Boote, entmilitarisiertes Rheinland
+- **Geld:** Reparationen, 1921 auf 132 Milliarden Goldmark festgesetzt
+- **Artikel 231:** Deutschland und seine Verbündeten tragen die Verantwortung für die Schäden, weil sie den Krieg durch ihren Angriff ausgelöst hatten.
+
+Fast alle Parteien lehnten den Vertrag ab, unterschreiben musste ihn die junge Republik.
+
+## Wer war schuld?
+
+- **Fritz Fischer** (1961): Die deutsche Führung strebte nach Weltmacht und trägt den entscheidenden Teil der Verantwortung.
+- **Christopher Clark** (2012): Alle Mächte handelten wie „Schlafwandler", niemand übersah die Folgen.
+- Verbreitet ist heute eine mittlere Sicht: Deutschland und Österreich-Ungarn gingen das Risiko eines großen Krieges bewusst ein, aber auch andere verschärften die Lage.
+
+## Aufgaben
+? Warum wurde aus einem Konflikt zwischen Österreich-Ungarn und Serbien binnen einer Woche ein europäischer Krieg?
+! Bündnisse und Militärpläne wirkten wie eine Kette. Russland stützte Serbien, Deutschland stützte Österreich-Ungarn. Der Schlieffenplan verlangte bei einem Krieg mit Russland sofort den Angriff auf Frankreich durch Belgien. Das zog Großbritannien hinein.
+? Erkläre am Beispiel Verdun, was ein Stellungs- und Abnutzungskrieg ist.
+! Beide Seiten lagen sich in Gräben gegenüber, Verteidigungswaffen waren Angreifern überlegen. Ziel war nicht mehr der Durchbruch, sondern den Gegner durch Verluste an Menschen und Material zu erschöpfen. Nach zehn Monaten und rund 300 000 Toten war die Front fast unverändert.
+? Vergleiche die Thesen von Fischer und Clark.
+! Fischer betont die Ziele der deutschen Führung und deren Willen zum Risiko, die Hauptverantwortung liegt also in Berlin. Clark untersucht alle Regierungen und betont Fehleinschätzungen und gegenseitiges Misstrauen. Gemeinsam ist beiden, dass Deutschland mitverantwortlich war. Strittig ist, in welchem Maß.
+? War der Versailler Vertrag zu hart? Nenne zwei Argumente je Seite.
+! Dafür: Er belastete die junge Demokratie wirtschaftlich und wurde als Demütigung empfunden, weil Deutschland nicht mitverhandeln durfte. Dagegen: Deutschland blieb als Staat und Industriemacht erhalten, und die Bedingungen, die es 1918 Russland auferlegt hatte, waren ebenfalls sehr hart. Entscheidend für 1933 war weniger der Vertrag selbst als seine Ausnutzung durch die Propaganda.
+
+## Karten
+- 28. Juni 1914 :: Attentat von Sarajevo
+- Blankoscheck :: Deutsche Zusage bedingungsloser Unterstützung an Österreich-Ungarn, Anfang Juli 1914
+- Schlieffenplan :: Erst Frankreich über Belgien schnell besiegen, dann Russland
+- Epochenjahr 1917 :: Kriegseintritt der USA und Oktoberrevolution in Russland
+- 11. November 1918 :: Waffenstillstand
+- Artikel 231 :: Artikel des Versailler Vertrags zur Kriegsverantwortung Deutschlands und seiner Verbündeten
+- Fischer-These :: Entscheidende Verantwortung der deutschen Führung für den Kriegsausbruch
+
+# Die Weimarer Republik
+id: weimarer-republik
+bereich: 20. Jahrhundert
+stufe: 9-13
+kurz: Die erste deutsche Demokratie von 1918 bis 1933: Verfassung, Krisen, gute Jahre und die Gründe ihres Endes.
+suche: Weimar, Novemberrevolution, Artikel 48, Inflation 1923, Stresemann, Dolchstoßlegende, Weltwirtschaftskrise, Präsidialkabinette, Hindenburg, Frauenwahlrecht
+verwandt: geschichte/erster-weltkrieg, geschichte/ns-diktatur, politik/wehrhafte-demokratie
+
+Vierzehn Jahre bestand die erste deutsche Demokratie. Sie brachte Frauenwahlrecht, Achtstundentag und kulturelle Freiheit. Dass sie scheiterte, war möglich, aber nicht von Anfang an ausgemacht.
+
+## Entstehung
+
+Im November 1918 weigerten sich Matrosen, zu einer sinnlosen letzten Schlacht auszulaufen. Der Aufstand erfasste das Land, am **9. November** rief Philipp Scheidemann (SPD) die Republik aus. Am selben Tag proklamierte Karl Liebknecht eine sozialistische Republik. Durchgesetzt hat sich der Weg zum Parlament. Im Januar 1919 wählten Frauen erstmals auf nationaler Ebene mit. Wegen der Unruhen in Berlin tagte die Nationalversammlung in Weimar.
+
+## Die Verfassung
+
+```svg Aufbau der Weimarer Verfassung (vereinfacht)
+<svg viewBox="0 0 560 290">
+<rect class="s-a" x="20" y="20" width="180" height="62" rx="8"/><text class="s-tb" x="110" y="46" text-anchor="middle">Reichspräsident</text><text class="s-tm" x="110" y="66" text-anchor="middle">7 Jahre, Artikel 25, 48, 53</text>
+<rect class="s-b" x="360" y="20" width="180" height="62" rx="8"/><text class="s-tb" x="450" y="46" text-anchor="middle">Reichsregierung</text><text class="s-tm" x="450" y="66" text-anchor="middle">Kanzler und Minister</text>
+<rect class="s-c" x="360" y="150" width="180" height="50" rx="8"/><text class="s-tb" x="450" y="172" text-anchor="middle">Reichstag</text><text class="s-tm" x="450" y="190" text-anchor="middle">beschließt Gesetze</text>
+<rect class="s-d" x="20" y="235" width="520" height="40" rx="8"/><text class="s-tb" x="280" y="260" text-anchor="middle">Wahlberechtigte Männer und Frauen ab 20 Jahren</text>
+<path class="s-line" fill="none" d="M208 44H352m-8 -5l8 5l-8 5M70 235V90m-5 8l5 -8l5 8M450 235V208m-5 8l5 -8l5 8M480 150V90m-5 8l5 -8l5 8M150 90V175H352m-8 -5l8 5l-8 5"/>
+<text class="s-t" x="280" y="35" text-anchor="middle">ernennt, entlässt</text><text class="s-t" x="80" y="215">wählen</text><text class="s-t" x="460" y="226">wählen</text><text class="s-t" x="470" y="124" text-anchor="end">Misstrauensvotum</text><text class="s-t" x="165" y="167">kann auflösen</text>
+</svg>
+```
+
+Neu und demokratisch waren Grundrechte, allgemeines Wahlrecht und Verhältniswahl ohne Sperrklausel. Gefährlich wurden drei Punkte im Zusammenspiel: Der Reichspräsident konnte mit **Artikel 48** Notverordnungen erlassen, mit Artikel 25 den Reichstag auflösen und nach Artikel 53 den Kanzler ernennen. So konnte er am Parlament vorbei regieren lassen.
+
+## Drei Phasen
+
+1. **Krisenjahre 1919 bis 1923:** Aufstände von links, Putschversuche von rechts (Kapp 1920, Hitler 1923), Morde an Politikern wie Walther Rathenau 1922. Als Frankreich und Belgien 1923 das Ruhrgebiet besetzten, finanzierte der Staat den passiven Widerstand mit frisch gedrucktem Geld. Die **Inflation** geriet außer Kontrolle: Im November 1923 kostete ein Dollar 4,2 Billionen Mark.
+2. **Relative Stabilität 1924 bis 1929:** neue Währung, amerikanische Kredite nach dem Dawes-Plan, Verständigung durch Außenminister **Stresemann** (Locarno 1925, Völkerbund 1926), Blüte von Film, Kunst und Architektur
+3. **Zerstörung 1930 bis 1933:** Nach dem Börsenkrach von 1929 zogen Banken Kredite ab. Anfang 1932 waren über sechs Millionen Menschen als arbeitslos gemeldet. Seit März 1930 stützten sich **Präsidialkabinette** auf Hindenburg statt auf eine Mehrheit im Reichstag.
+
+| Stimmenanteil in % | Mai 1928 | Sept. 1930 | Juli 1932 | Nov. 1932 |
+|---|---|---|---|---|
+| NSDAP | 2,6 | 18,3 | 37,3 | 33,1 |
+| SPD | 29,8 | 24,5 | 21,6 | 20,4 |
+| KPD | 10,6 | 13,1 | 14,3 | 16,9 |
+
+## Warum scheiterte die Republik?
+
+- Alte Eliten in Militär, Justiz, Verwaltung und Wirtschaft lehnten sie ab. Die **Dolchstoßlegende** gab Demokraten die Schuld an der Niederlage.
+- Parteien fanden kaum Kompromisse, rund 20 Kabinette wechselten sich ab.
+- Die Wirtschaftskrise trieb Wähler zu den Extremen.
+- Um Hindenburg entschieden wenige Männer, Hitler am 30. Januar 1933 zum Kanzler zu machen.
+
+> Fehler: „Hitler wurde vom Volk zum Kanzler gewählt." Die NSDAP hatte nie eine absolute Mehrheit bei freien Wahlen und verlor im November 1932 sogar Stimmen. Hindenburg ernannte ihn.
+
+## Aufgaben
+? Erkläre das Zusammenspiel der Artikel 48 und 25.
+! Mit Artikel 48 erließ der Präsident Verordnungen mit Gesetzeskraft. Der Reichstag konnte verlangen, sie aufzuheben. Drohte das, löste der Präsident ihn nach Artikel 25 auf. Bis zur Neuwahl galt die Verordnung, das Parlament verlor also seine Kontrolle.
+? Berechne, um wie viele Prozentpunkte die NSDAP zwischen Mai 1928 und Juli 1932 zulegte und auf das Wievielfache ihr Anteil stieg.
+! $37{,}3 - 2{,}6 = 34{,}7$ Prozentpunkte. $37{,}3 : 2{,}6 \approx 14{,}3$. Der Anteil stieg also auf gut das Vierzehnfache.
+? Wer gewann, wer verlor durch die Inflation 1923?
+! Verlierer waren Menschen mit Sparguthaben, Kriegsanleihen und festen Einkommen, vor allem in der Mittelschicht. Gewinner waren Schuldner und Besitzer von Sachwerten wie Häusern oder Fabriken, auch der Staat wurde seine inneren Schulden fast los. Der Verlust kostete die Republik Vertrauen.
+? „Die Weimarer Verfassung war schuld am Ende der Republik." Beurteile.
+! Sie enthielt Schwächen, vor allem die Macht des Präsidenten und den fehlenden Schutz vor Verfassungsfeinden. Unter Ebert stützte Artikel 48 aber die Republik, unter Hindenburg höhlte er sie aus. Entscheidend war, wie die Verfassung genutzt wurde, und dass zu viele Verantwortliche und Wähler die Demokratie nicht wollten.
+
+## Karten
+- 9. November 1918 :: Ausrufung der Republik durch Philipp Scheidemann
+- Artikel 48 :: Notverordnungsrecht des Reichspräsidenten
+- Dolchstoßlegende :: Lüge, das Heer sei unbesiegt gewesen und von der Heimat verraten worden
+- Präsidialkabinett :: Regierung ohne Reichstagsmehrheit, gestützt auf den Präsidenten
+- Ende der Hyperinflation :: Währungsreform mit der Rentenmark im November 1923
+- Locarno :: 1925, Deutschland erkennt seine Westgrenze an
+- 30. Januar 1933 :: Hindenburg ernennt Hitler zum Reichskanzler
+
+# Der Weg in die NS-Diktatur
+id: ns-diktatur
+bereich: Nationalsozialismus
+stufe: 9-13
+kurz: Wie aus einer Koalitionsregierung in anderthalb Jahren eine Diktatur wurde, wie sie herrschte und wer widerstand.
+suche: Machtübernahme, Machtergreifung, Ermächtigungsgesetz, Gleichschaltung, Reichstagsbrand, Volksgemeinschaft, Hitlerjugend, Widerstand, Weiße Rose, Führerprinzip
+verwandt: geschichte/weimarer-republik, geschichte/holocaust, geschichte/zweiter-weltkrieg, politik/wehrhafte-demokratie
+
+Am 30. Januar 1933 war Hitler Kanzler einer Koalition mit nur zwei weiteren Nationalsozialisten im Kabinett. Im August 1934 war er alleiniger Führer. Jeder Schritt dazwischen sah für sich fast legal aus.
+
+## Zerstörung der Demokratie
+
+| Datum | Schritt |
+|---|---|
+| 28. Februar 1933 | **Reichstagsbrandverordnung:** Grundrechte außer Kraft, Verhaftungswelle vor allem gegen Kommunisten |
+| 5. März 1933 | Reichstagswahl unter Terror, NSDAP 43,9 % |
+| 23. März 1933 | **Ermächtigungsgesetz:** Die Regierung darf ohne Parlament Gesetze erlassen, 444 Ja-Stimmen gegen 94 der SPD |
+| April 1933 | Entlassung jüdischer und politisch missliebiger Beamter |
+| 2. Mai 1933 | Zerschlagung der Gewerkschaften |
+| 14. Juli 1933 | NSDAP einzige erlaubte Partei |
+| 30. Juni 1934 | Ermordung der SA-Führung und anderer Gegner |
+| 2. August 1934 | Tod Hindenburgs, Hitler vereinigt die Ämter von Kanzler und Präsident |
+
+> Quelle: „Freiheit und Leben kann man uns nehmen, die Ehre nicht." (Otto Wels, SPD, im Reichstag gegen das Ermächtigungsgesetz, 23. März 1933)
+
+**Gleichschaltung** heißt der Prozess, in dem Länder, Verbände, Presse und Vereine auf die Linie der NSDAP gebracht wurden. Der Begriff *Machtergreifung* stammt aus der NS-Propaganda. *Machtübertragung* oder *Machtübernahme* trifft es besser, denn konservative Politiker verhalfen Hitler ins Amt.
+
+## Ideologie
+
+- **Rassenlehre und Antisemitismus:** Menschen wurden in höher- und minderwertige „Rassen" eingeteilt, Juden zum Feind erklärt.
+- **Volksgemeinschaft:** Das Versprechen von Zusammenhalt für die einen beruhte auf dem Ausschluss der anderen.
+- **Führerprinzip:** Befehle von oben, Gehorsam von unten
+- **Lebensraum:** Eroberungen im Osten auf Kosten der dortigen Bevölkerung
+
+## Wie die Herrschaft funktionierte
+
+**Terror:** SA, SS, Gestapo und Konzentrationslager (das KZ Dachau bestand ab März 1933) schüchterten Gegner ein. Die Gestapo war dabei auf Anzeigen aus der Bevölkerung angewiesen.
+
+**Propaganda und Erfassung:** Das Ministerium unter Goebbels lenkte Presse, Film und Rundfunk. Hitlerjugend und Bund Deutscher Mädel formten die Jugend.
+
+**Zustimmung:** Viele waren beeindruckt vom Rückgang der Arbeitslosigkeit und von außenpolitischen Erfolgen. Der Aufschwung beruhte großenteils auf Rüstung und Schulden. Andere profitierten direkt, etwa von frei gewordenen Stellen oder jüdischem Eigentum.
+
+> Merke: Die Diktatur stützte sich auf Zwang **und** auf Mitmachen. Wer nur vom Terror spricht, unterschlägt Mitläufer und Nutznießer.
+
+## Widerstand
+
+Widerstand leistete eine kleine Minderheit unter Lebensgefahr: Kommunisten und Sozialdemokraten, einzelne Christen, Georg **Elser** mit seinem Attentat 1939, die **Weiße Rose** mit Flugblättern 1942/43 und Militärs um Stauffenberg am **20. Juli 1944**. Auch das Verstecken Verfolgter war Widerstand.
+
+## Aufgaben
+? Warum gilt die Reichstagsbrandverordnung als Grundlage der Diktatur?
+! Sie setzte Grundrechte wie persönliche Freiheit, Meinungs- und Pressefreiheit außer Kraft und blieb bis 1945 in Geltung. Damit konnten Gegner ohne Gerichtsurteil festgehalten werden, und der Wahlkampf der Linken wurde erdrückt.
+? Für das Ermächtigungsgesetz war eine Zweidrittelmehrheit der Abstimmenden nötig. Prüfe das am Ergebnis 444 zu 94 und erkläre, warum es trotzdem nicht rechtmäßig zustande kam.
+! Abgestimmt haben $444 + 94 = 538$ Abgeordnete, zwei Drittel davon sind rund 359. Die Mehrheit war rechnerisch erreicht. Die 81 gewählten Kommunisten durften aber nicht teilnehmen, weitere SPD-Abgeordnete waren verhaftet oder geflohen, und bewaffnete SA und SS bedrohten die Anwesenden. Von einer freien Entscheidung kann keine Rede sein.
+? Beurteile die Begriffe „Machtergreifung" und „Machtübertragung".
+! „Machtergreifung" betont Hitlers eigene Tat und stammt aus der Selbstdarstellung der NSDAP. „Machtübertragung" hebt hervor, dass Hindenburg und Konservative ihm das Amt gaben. Für den 30. Januar passt der zweite Begriff besser. Für die folgenden Monate, in denen die Nationalsozialisten mit Gewalt mehr Macht an sich rissen, erklärt er allein zu wenig.
+? Erkläre die Kehrseite des Begriffs „Volksgemeinschaft".
+! Der Begriff versprach Gleichheit und Halt. Dazugehören durfte aber nur, wer als „rassisch" und politisch passend galt. Juden, Sinti und Roma, Kranke, Homosexuelle und politische Gegner wurden ausgeschlossen, verfolgt und ermordet. Der Ausschluss war Bestandteil der Idee.
+
+## Karten
+- Reichstagsbrandverordnung :: 28. Februar 1933, setzt wesentliche Grundrechte außer Kraft
+- Ermächtigungsgesetz :: 23. März 1933, Regierung kann ohne Reichstag Gesetze erlassen
+- Gleichschaltung :: Ausrichtung von Staat und Gesellschaft auf die NSDAP
+- Führerprinzip :: Entscheidungen von oben ohne Kontrolle, Gehorsam von unten
+- Weiße Rose :: Widerstandsgruppe um Hans und Sophie Scholl, Flugblätter 1942/43
+- 20. Juli 1944 :: Gescheitertes Attentat Stauffenbergs auf Hitler
+- 2. August 1934 :: Hindenburg stirbt, Hitler wird „Führer und Reichskanzler"
+
+# Der Zweite Weltkrieg
+id: zweiter-weltkrieg
+bereich: Nationalsozialismus
+stufe: 9-13
+kurz: Hitlers Weg in den Krieg, der Vernichtungskrieg im Osten, die Wende und die Niederlage 1945.
+suche: Polenfeldzug, Hitler-Stalin-Pakt, Appeasement, Münchner Abkommen, Stalingrad, D-Day, Vernichtungskrieg, Hiroshima, Kapitulation, 8. Mai 1945
+verwandt: geschichte/ns-diktatur, geschichte/holocaust, geschichte/kalter-krieg
+
+Deutschland begann am 1. September 1939 einen Krieg, der über 60 Millionen Menschen das Leben kostete, die meisten davon Zivilisten. Anders als 1914 gibt es über die Schuld am Kriegsausbruch in Europa keinen ernsthaften Streit.
+
+## Der Weg in den Krieg
+
+Hitler sprach öffentlich vom Frieden und bereitete den Krieg vor: Wehrpflicht 1935, Einmarsch ins entmilitarisierte Rheinland 1936, „Anschluss" Österreichs im März 1938. Großbritannien und Frankreich setzten auf **Appeasement**, also Zugeständnisse, um einen Krieg zu verhindern. Im **Münchner Abkommen** vom September 1938 überließen sie Deutschland das Sudetengebiet. Im März 1939 besetzte Hitler trotzdem Prag.
+
+Am 23. August 1939 schlossen Deutschland und die Sowjetunion einen Nichtangriffspakt. Ein geheimes Zusatzprotokoll teilte Osteuropa in Interessengebiete auf.
+
+## Verlauf
+
+| Zeit | Ereignis |
+|---|---|
+| 1. September 1939 | Überfall auf Polen, zwei Tage später Kriegserklärung Großbritanniens und Frankreichs |
+| April bis Juni 1940 | Besetzung Dänemarks, Norwegens, der Beneluxstaaten, Niederlage Frankreichs |
+| 22. Juni 1941 | Überfall auf die Sowjetunion |
+| Dezember 1941 | Japan greift Pearl Harbor an, Deutschland erklärt den USA den Krieg |
+| Anfang Februar 1943 | Kapitulation der 6. Armee in Stalingrad |
+| 6. Juni 1944 | Landung der Westalliierten in der Normandie |
+| 8. Mai 1945 | Bedingungslose Kapitulation der Wehrmacht |
+| 6. und 9. August 1945 | Atombomben auf Hiroshima und Nagasaki |
+| 2. September 1945 | Japan unterzeichnet die Kapitulation |
+
+## Vernichtungskrieg im Osten
+
+Der Krieg gegen Polen und die Sowjetunion war von Beginn an anders geplant als der im Westen. Ziel war „Lebensraum", die Bevölkerung sollte vertrieben, versklavt oder ermordet werden.
+
+- Der **Kommissarbefehl** verlangte, politische Offiziere der Roten Armee zu erschießen.
+- Rund drei Millionen sowjetische Kriegsgefangene starben in deutschem Gewahrsam, vor allem durch Hunger.
+- **Leningrad** wurde fast 900 Tage lang ausgehungert, bis zu eine Million Zivilisten starben.
+- Millionen Menschen wurden zur Zwangsarbeit nach Deutschland verschleppt.
+- Hinter der Front ermordeten Einsatzgruppen systematisch die jüdische Bevölkerung, siehe [[geschichte/holocaust|Holocaust]].
+
+Die Sowjetunion verlor etwa 27 Millionen Menschen, mehr als jedes andere Land.
+
+> Fehler: „Die Verbrechen beging nur die SS, die Wehrmacht blieb sauber." Diese Legende verbreiteten ehemalige Generäle nach 1945. Teile der Wehrmacht waren an Verbrechen unmittelbar beteiligt.
+
+## Kriegsende
+
+Der Bombenkrieg, den Deutschland mit Angriffen auf Städte wie Warschau, Rotterdam und Coventry begonnen hatte, traf ab 1942 zunehmend deutsche Städte. 1945 rückten die Alliierten von beiden Seiten vor. Etwa zwölf Millionen Deutsche flohen aus dem Osten oder wurden vertrieben.
+
+Der **8. Mai** wurde unterschiedlich erlebt. Bundespräsident Richard von Weizsäcker nannte ihn 1985 einen Tag der Befreiung vom NS-System. In der Bundesrepublik setzte sich diese Sicht erst spät durch.
+
+## Aufgaben
+? Beurteile die Appeasement-Politik aus der Sicht von 1938 und im Rückblick.
+! 1938 war die Erinnerung an den Ersten Weltkrieg frisch, die Rüstung unzureichend, und manche hielten deutsche Forderungen für verhandelbar. Zeit zu gewinnen erschien vernünftig. Im Rückblick ermutigte das Nachgeben Hitler und opferte die Tschechoslowakei. Ein Sachurteil muss den Wissensstand von 1938 berücksichtigen.
+? Welchen Vorteil brachte der Hitler-Stalin-Pakt beiden Seiten?
+! Hitler konnte Polen angreifen, ohne einen Zweifrontenkrieg zu riskieren. Stalin gewann Zeit und Gebiete, denn die Sowjetunion besetzte Ostpolen und 1940 die baltischen Staaten.
+? Erkläre, worin sich der Krieg im Osten von dem im Westen unterschied.
+! Im Westen ging es vor allem um militärische Unterwerfung und Ausbeutung, wobei es auch dort Verbrechen und die Deportation der Juden gab. Im Osten war die Vernichtung großer Teile der Bevölkerung Kriegsziel, begründet mit der Rassenideologie. Befehle hoben das Kriegsrecht ausdrücklich auf.
+? Warum gilt Stalingrad als Wendepunkt, obwohl die deutsche Offensive schon vorher ins Stocken geraten war?
+! Militärisch war bereits im Winter 1941 vor Moskau der schnelle Sieg gescheitert. Stalingrad war aber die erste vernichtende Niederlage einer ganzen Armee, danach ging die Initiative an die Rote Armee über. Zudem zerstörte die Niederlage den Glauben an die Unbesiegbarkeit.
+
+## Karten
+- 1. September 1939 :: Deutscher Überfall auf Polen, Beginn des Krieges in Europa
+- Appeasement :: Britisch-französische Politik der Zugeständnisse bis 1939
+- Münchner Abkommen :: September 1938, das Sudetengebiet geht an Deutschland
+- Hitler-Stalin-Pakt :: 23. August 1939, Nichtangriff und geheime Aufteilung Osteuropas
+- 22. Juni 1941 :: Überfall auf die Sowjetunion, Beginn des Vernichtungskriegs
+- Stalingrad :: Kapitulation der 6. Armee Anfang Februar 1943, Wendepunkt
+- 8. Mai 1945 :: Bedingungslose Kapitulation der Wehrmacht
+
+# Der Holocaust
+id: holocaust
+bereich: Nationalsozialismus
+stufe: 9-13
+kurz: Von der Entrechtung zum Massenmord an sechs Millionen Juden: Stufen, Täter, Opfer und die Aufarbeitung danach.
+suche: Schoah, Shoah, Judenverfolgung, Nürnberger Gesetze, Novemberpogrome, Wannseekonferenz, Auschwitz, Euthanasie, Sinti und Roma, Erinnerungskultur
+verwandt: geschichte/ns-diktatur, geschichte/zweiter-weltkrieg, politik/grundrechte
+
+Deutsche und ihre Helfer ermordeten zwischen 1941 und 1945 rund sechs Millionen Juden, etwa zwei Drittel der jüdischen Bevölkerung Europas. Das hebräische Wort **Schoah** bedeutet Katastrophe und wird von vielen dem Wort Holocaust (griechisch: vollständig verbrannt) vorgezogen.
+
+## Stufen der Verfolgung
+
+1933 lebten in Deutschland rund 500 000 Juden, weniger als ein Prozent der Bevölkerung.
+
+1. **Ausgrenzung ab 1933:** Boykott jüdischer Geschäfte am 1. April, Berufsverbote, Entlassungen.
+2. **Entrechtung 1935:** Die **Nürnberger Gesetze** nahmen Juden die Reichsbürgerschaft und verboten Ehen und Beziehungen mit Nichtjuden.
+3. **Offene Gewalt 1938:** In den **Novemberpogromen** um den 9. November zerstörten Nationalsozialisten über tausend Synagogen und Tausende Geschäfte, töteten viele Menschen und verschleppten rund 30 000 jüdische Männer in Konzentrationslager. Danach wurde jüdisches Eigentum systematisch geraubt.
+4. **Ghettos ab 1939/40:** Im besetzten Polen wurden Juden in abgeriegelte Viertel gezwungen. Hunger und Seuchen töteten Hunderttausende.
+5. **Massenmord ab 1941:** Mit dem Überfall auf die Sowjetunion erschossen Einsatzgruppen und Polizeieinheiten ganze Gemeinden. In **Babyn Jar** bei Kiew waren es im September 1941 an zwei Tagen 33 771 Menschen.
+6. **Vernichtungslager ab Ende 1941:** In Chelmno, Belzec, Sobibor, Treblinka, Majdanek und Auschwitz-Birkenau wurden Menschen mit Gas ermordet.
+
+Auf der **Wannseekonferenz** am 20. Januar 1942 stimmten 15 hohe Beamte und SS-Führer die Durchführung ab. Der Mord hatte da schon begonnen. Beschlossen wurde er dort also nicht, sondern organisiert.
+
+In **Auschwitz** starben mindestens 1,1 Millionen Menschen, etwa eine Million davon Juden. Am 27. Januar 1945 befreite die Rote Armee das Lager. Der Tag ist heute internationaler Gedenktag.
+
+## Weitere Opfergruppen
+
+Ermordet wurden auch **Sinti und Roma** (nach Schätzungen bis zu 500 000), Millionen polnische und sowjetische Zivilisten und Kriegsgefangene, politische Gegner, Homosexuelle und Zeugen Jehovas. Unter dem Tarnwort „**Euthanasie**" töteten Ärzte und Pfleger rund 200 000 Kranke und Menschen mit Behinderung im Reichsgebiet.
+
+## Täter und Mitwisser
+
+Zu den Tätern gehörten nicht nur SS-Leute. Beamte führten Listen, die Reichsbahn stellte Züge bereit, Firmen beschäftigten Häftlinge, Nachbarn ersteigerten Möbel. Viele wussten genug, um nicht weiter fragen zu wollen. Einzelne halfen und versteckten Verfolgte.
+
+Juden leisteten **Widerstand**, etwa im Aufstand im Warschauer Ghetto ab April 1943 oder durch das geheime Ringelblum-Archiv, das die Verbrechen dokumentierte.
+
+## Nach 1945
+
+Im **Nürnberger Prozess** (1945/46) verurteilten die Alliierten Hauptkriegsverbrecher. In der Bundesrepublik folgte langes Schweigen. Der **Frankfurter Auschwitz-Prozess** (1963 bis 1965) machte die Taten einer breiten Öffentlichkeit bekannt. Die Leugnung des Holocaust ist in Deutschland strafbar.
+
+> Merke: Der Holocaust begann nicht mit Auschwitz, sondern mit Sprache, Ausgrenzung und Gesetzen, gegen die zu wenige protestierten.
+
+## Aufgaben
+? Warum ist die Aussage falsch, der Holocaust sei auf der Wannseekonferenz beschlossen worden?
+! Seit Sommer 1941 erschossen Einsatzgruppen bereits Hunderttausende, und in Chelmno wurde seit Dezember 1941 mit Gas gemordet. Die Konferenz im Januar 1942 klärte Zuständigkeiten und band die Ministerien ein.
+? Erkläre, wie Gesetze die Verfolgung vorbereiteten.
+! Gesetze machten Unrecht zur scheinbar normalen Verwaltungssache. Die Nürnberger Gesetze legten fest, wer als Jude galt, und nahmen den Betroffenen Rechte. Damit war die Gruppe erfasst, vereinzelt und schutzlos, was spätere Schritte erleichterte.
+? Was lässt sich gegen den Satz „Davon haben wir nichts gewusst" einwenden?
+! Boykott, Pogrome und Deportationen fanden öffentlich statt, Hausrat der Deportierten wurde versteigert. Soldaten berichteten von Erschießungen. Einzelheiten über die Vernichtungslager kannten viele nicht, dass den Verschleppten Furchtbares geschah, konnte man aber wissen. Der Satz diente nach 1945 oft der Entlastung.
+? Warum sprechen Historiker von arbeitsteiligem Massenmord?
+! Kein Einzelner führte die ganze Tat aus. Beamte, Eisenbahner, Polizisten, Ärzte und Wachleute übernahmen Teilschritte und konnten sich so einreden, nicht verantwortlich zu sein. Gerade diese Aufteilung machte das Verbrechen in diesem Ausmaß möglich.
+
+## Karten
+- Schoah :: Hebräisch für Katastrophe, Bezeichnung für den Mord an den europäischen Juden
+- Zahl der ermordeten Juden :: Rund sechs Millionen
+- Nürnberger Gesetze :: September 1935, Entrechtung der Juden
+- Novemberpogrome :: 1938, staatlich gelenkte Gewalt gegen Juden, Synagogen und Geschäfte
+- Wannseekonferenz :: 20. Januar 1942, Organisation des bereits begonnenen Massenmords
+- 27. Januar :: Befreiung von Auschwitz 1945, heute Gedenktag für die Opfer
+- Frankfurter Auschwitz-Prozess :: 1963 bis 1965, wichtiger Schritt der Aufarbeitung in der Bundesrepublik
+
+# Der Kalte Krieg
+id: kalter-krieg
+bereich: Nach 1945
+stufe: 9-13
+kurz: Warum aus Verbündeten Gegner wurden, wo es fast zum Atomkrieg kam und wie der Konflikt endete.
+suche: Ost-West-Konflikt, Truman-Doktrin, Marshallplan, Eiserner Vorhang, Kubakrise, NATO, Warschauer Pakt, Entspannungspolitik, Gorbatschow, Stellvertreterkrieg
+verwandt: geschichte/zweiter-weltkrieg, geschichte/deutsche-teilung-einheit, politik/internationale-sicherheit
+
+Von etwa 1947 bis 1991 standen sich zwei Supermächte gegenüber, die einander mehrfach hätten vernichten können. Direkt gegeneinander Krieg geführt haben sie nie. Darum heißt der Konflikt „kalt", auch wenn er in Asien, Afrika und Lateinamerika Millionen Tote forderte.
+
+## Zwei Systeme
+
+| | Westen (USA) | Osten (Sowjetunion) |
+|---|---|---|
+| Staat | parlamentarische Demokratie, mehrere Parteien | Herrschaft der kommunistischen Partei |
+| Wirtschaft | Marktwirtschaft, Privateigentum | Planwirtschaft, Staatseigentum |
+| Bündnis | NATO (1949) | Warschauer Pakt (1955) |
+| Selbstbild | Freiheit | Gleichheit und Frieden |
+
+Beide Seiten hielten sich nicht immer an ihr Selbstbild. Die USA stützten auch Diktaturen, wenn diese antikommunistisch waren.
+
+## Entstehung
+
+Der gemeinsame Gegner Hitler hatte die Alliierten verbunden. Nach 1945 setzte Stalin in Osteuropa kommunistische Regierungen durch. 1947 kündigte Präsident Truman an, bedrohte Länder zu unterstützen (**Truman-Doktrin**), und leitete damit die **Eindämmungspolitik** ein. Der **Marshallplan** half Westeuropa beim Wiederaufbau und band es an die USA. Die Sowjetunion sah darin den Versuch, ihren Einfluss zu brechen, und verbot ihren Verbündeten die Teilnahme.
+
+> Tipp: Die Schuldfrage ist umstritten. Die traditionelle Sicht betont Stalins Expansion, die revisionistische die wirtschaftlichen Interessen der USA. Postrevisionistische Arbeiten sehen eine Spirale aus Fehlwahrnehmung und Misstrauen auf beiden Seiten.
+
+## Höhepunkte
+
+- **Berlin-Blockade 1948/49:** Die Sowjetunion sperrte die Landwege nach West-Berlin, die Westmächte versorgten die Stadt fast ein Jahr lang aus der Luft.
+- **Koreakrieg 1950 bis 1953:** erster großer Stellvertreterkrieg
+- **Kubakrise, Oktober 1962:** Die Sowjetunion stationierte Atomraketen auf Kuba, die USA verhängten eine Seeblockade. Nach 13 Tagen zog Chruschtschow die Raketen ab. Kennedy versprach, Kuba nicht anzugreifen, und sagte geheim den Abzug amerikanischer Raketen aus der Türkei zu.
+- **Vietnamkrieg:** Die USA griffen ab 1964/65 massiv ein und zogen 1973 ab, ohne ihr Ziel zu erreichen.
+
+Das **Gleichgewicht des Schreckens** beruhte auf der Zweitschlagfähigkeit: Wer zuerst angreift, wird trotzdem vernichtet. Das machte einen Atomkrieg unwahrscheinlicher, aber jeden Irrtum lebensgefährlich.
+
+## Entspannung und Ende
+
+Nach der Kubakrise richteten beide Seiten einen direkten Draht ein und begrenzten Waffen (SALT 1972). In der **KSZE-Schlussakte** von Helsinki 1975 erkannte der Osten auch Menschenrechte an, worauf sich Bürgerrechtler beriefen. Der sowjetische Einmarsch in Afghanistan und der NATO-Doppelbeschluss verschärften 1979 die Lage erneut.
+
+Ab 1985 wollte **Michail Gorbatschow** die Sowjetunion mit *Glasnost* (Offenheit) und *Perestroika* (Umbau) retten. Er verzichtete darauf, Reformen in Osteuropa mit Panzern zu stoppen. 1987 vereinbarten beide Seiten den Abbau aller landgestützten Mittelstreckenraketen (INF-Vertrag). 1989 fielen die kommunistischen Regierungen in Osteuropa, im Dezember 1991 löste sich die Sowjetunion auf.
+
+## Aufgaben
+? Erkläre, warum der Marshallplan Hilfe und Machtpolitik zugleich war.
+! Er lieferte Kredite, Waren und Rohstoffe für den Wiederaufbau und linderte Not. Gleichzeitig sollte Wohlstand den Kommunismus unattraktiv machen, und die USA gewannen Absatzmärkte und Verbündete.
+? Warum endete die Kubakrise ohne Krieg?
+! Beide Staatschefs erkannten, dass ein Atomkrieg niemandem nützt, und ließen einander einen Ausweg. Der öffentliche Verzicht auf eine Invasion und die geheime Zusage zu den Raketen in der Türkei erlaubten Chruschtschow den Rückzug, ohne völlig das Gesicht zu verlieren.
+? Was ist ein Stellvertreterkrieg? Nenne ein Beispiel.
+! Ein Krieg, in dem Großmächte verfeindete Seiten unterstützen, statt direkt gegeneinander zu kämpfen. In Korea halfen die USA dem Süden, China und die Sowjetunion dem Norden.
+? Beendete Gorbatschow den Kalten Krieg allein? Beurteile.
+! Sein Verzicht auf Gewalt und seine Abrüstungsangebote waren entscheidend, denn frühere Aufstände waren mit Panzern niedergeschlagen worden. Ohne die Wirtschaftskrise der Sowjetunion, die Bürgerbewegungen in Osteuropa und Verhandlungspartner im Westen wäre es aber nicht dazu gekommen. Er war notwendig, aber nicht die einzige Ursache.
+
+## Karten
+- Truman-Doktrin :: 1947, die USA unterstützen vom Kommunismus bedrohte Länder
+- Marshallplan :: Amerikanisches Wiederaufbauprogramm für Europa, 1947 angekündigt
+- Eindämmungspolitik :: Politik der USA, die Ausbreitung des Kommunismus zu stoppen (Containment)
+- Kubakrise :: Oktober 1962, Konfrontation um sowjetische Atomraketen auf Kuba
+- KSZE-Schlussakte :: Helsinki 1975, Anerkennung der Grenzen und der Menschenrechte
+- Glasnost und Perestroika :: Offenheit und Umbau, Reformen Gorbatschows ab 1985
+- Ende der Sowjetunion :: Dezember 1991
+
+# Deutsche Teilung und Wiedervereinigung
+id: deutsche-teilung-einheit
+bereich: Nach 1945
+stufe: 9-13
+kurz: Zwei Staaten von 1949 bis 1990: Entstehung, Mauer, Ostpolitik, Friedliche Revolution und Folgen der Einheit.
+suche: DDR, BRD, Mauerbau, Mauerfall, 17. Juni 1953, Stasi, Ostpolitik, Friedliche Revolution, Zwei-plus-Vier-Vertrag, Treuhand
+verwandt: geschichte/kalter-krieg, politik/grundrechte, geschichte/zweiter-weltkrieg
+
+Vierzig Jahre lang gab es zwei deutsche Staaten. Die Teilung war eine Folge des Krieges und des Kalten Krieges. Beendet wurde sie, weil Menschen in der DDR auf die Straße gingen und die Weltlage es zuließ.
+
+## Von der Besatzung zu zwei Staaten
+
+Die vier Siegermächte teilten Deutschland und Berlin in Zonen. In **Potsdam** vereinbarten die USA, die Sowjetunion und Großbritannien 1945 Entnazifizierung, Entmilitarisierung, Demokratisierung und Dezentralisierung, verstanden darunter aber Verschiedenes. Nach der **Währungsreform** in den Westzonen im Juni 1948 begann die Berlin-Blockade. 1949 entstanden die **Bundesrepublik** (Grundgesetz vom 23. Mai) und die **DDR** (7. Oktober).
+
+| | Bundesrepublik | DDR |
+|---|---|---|
+| Politik | freie Wahlen, Gewaltenteilung | Führungsanspruch der SED, Einheitslisten |
+| Wirtschaft | soziale Marktwirtschaft | Planwirtschaft, Volkseigentum |
+| Bindung | NATO 1955, Europäische Gemeinschaft | Warschauer Pakt, Rat für gegenseitige Wirtschaftshilfe |
+
+## Leben in der Diktatur
+
+Am **17. Juni 1953** weitete sich ein Streik gegen höhere Arbeitsnormen zum Volksaufstand aus. Sowjetische Panzer schlugen ihn nieder. Bis 1961 verließen rund drei Millionen Menschen die DDR, oft junge und gut ausgebildete. Am **13. August 1961** begann die SED mit dem **Bau der Mauer**. An der Berliner Mauer starben mindestens 140 Menschen.
+
+Die **Staatssicherheit** überwachte die Bevölkerung mit am Ende rund 90 000 hauptamtlichen und fast 190 000 inoffiziellen Mitarbeitern. Zugleich gab es sichere Arbeitsplätze, günstige Mieten und Kinderbetreuung. Beides gehört zur Erinnerung, wiegt aber fehlende Freiheit nicht auf.
+
+## Neue Ostpolitik
+
+Bis Ende der 1960er-Jahre erkannte Bonn die DDR nicht an. Bundeskanzler **Willy Brandt** setzte auf „Wandel durch Annäherung": Verträge mit Moskau und Warschau (1970) und der **Grundlagenvertrag** mit der DDR (1972) erleichterten Reisen und Kontakte. Kritiker sahen darin eine Hinnahme der Teilung.
+
+## 1989/90: Friedliche Revolution und Einheit
+
+- **Mai 1989:** Bürgerrechtler weisen Fälschungen bei der Kommunalwahl nach. Ungarn beginnt, die Grenzanlagen abzubauen, im Sommer fliehen Tausende.
+- **9. Oktober:** Rund 70 000 Menschen demonstrieren in Leipzig. Die Staatsmacht greift nicht ein.
+- **9. November:** Nach einer missverständlichen Pressekonferenz öffnen sich in Berlin die Grenzübergänge.
+- **18. März 1990:** erste freie Volkskammerwahl, Sieg der Allianz für Deutschland, die eine schnelle Einheit will
+- **1. Juli 1990:** Währungsunion mit der D-Mark
+- **12. September 1990:** Im **Zwei-plus-Vier-Vertrag** stimmen die Siegermächte der vollen Souveränität zu. Deutschland erkennt die Grenze zu Polen endgültig an.
+- **3. Oktober 1990:** Beitritt der DDR zur Bundesrepublik
+
+Die **Treuhandanstalt** privatisierte die Staatsbetriebe. Viele wurden geschlossen, Millionen verloren ihren Arbeitsplatz. Löhne, Vermögen und Führungspositionen sind bis heute ungleich zwischen Ost und West verteilt.
+
+> Merke: Der Mauerfall war nicht das Geschenk eines Politikers. Zuerst kamen Fluchtbewegung und Demonstrationen, dann das Ende der SED-Herrschaft, dann die Verhandlungen.
+
+## Aufgaben
+? Warum ließ die SED-Führung 1961 die Mauer bauen? Vergleiche mit ihrer Begründung.
+! Die DDR verlor durch die Flucht laufend Arbeitskräfte und Ansehen, ihr Bestand war gefährdet. Offiziell hieß die Mauer „antifaschistischer Schutzwall" gegen den Westen. Die Sperranlagen waren aber so gebaut, dass sie Menschen an der Flucht aus der DDR hinderten.
+? Erkläre die Idee „Wandel durch Annäherung".
+! Statt die DDR zu ignorieren, sollte man mit ihr reden und Verträge schließen. Mehr Kontakte sollten das Leben der Menschen erleichtern und die DDR auf lange Sicht öffnen. Die Teilung wurde also nicht gebilligt, sondern als Ausgangspunkt für Veränderung genommen.
+? Wieso war der Zwei-plus-Vier-Vertrag nötig? Reichte der Wille der Deutschen nicht?
+! Nach 1945 gab es keinen Friedensvertrag, die vier Mächte hatten Rechte in Bezug auf Deutschland als Ganzes und Berlin. Nur mit ihrer Zustimmung konnte ein vereintes Deutschland souverän werden. Auch Fragen wie die Grenze zu Polen, die Truppenstärke und die Bündniszugehörigkeit mussten geklärt werden.
+? „1989 war eine Revolution, keine Wende." Nimm Stellung.
+! Für Revolution spricht, dass Bürger von unten ein Herrschaftssystem stürzten, und zwar ohne Blutvergießen. „Wende" verwendete der neue SED-Chef Egon Krenz im Oktober 1989 und meinte damit eine Kurskorrektur durch die Partei. Der Begriff verdeckt also die Leistung der Demonstrierenden, ist im Alltag aber geläufig.
+
+## Karten
+- 23. Mai 1949 :: Verkündung des Grundgesetzes, Gründung der Bundesrepublik
+- 7. Oktober 1949 :: Gründung der DDR
+- 17. Juni 1953 :: Volksaufstand in der DDR, von sowjetischen Panzern niedergeschlagen
+- 13. August 1961 :: Beginn des Mauerbaus
+- Grundlagenvertrag :: 1972, regelt die Beziehungen zwischen Bundesrepublik und DDR
+- 9. November 1989 :: Fall der Berliner Mauer
+- Zwei-plus-Vier-Vertrag :: 12. September 1990, volle Souveränität für das vereinte Deutschland
+- 3. Oktober 1990 :: Beitritt der DDR zur Bundesrepublik, Tag der Deutschen Einheit

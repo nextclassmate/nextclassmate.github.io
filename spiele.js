@@ -15,7 +15,7 @@ function earnTrophy(n, reason) {
   state.rewards.trophies = (Number(state.rewards.trophies) || 0) + n;
   state.rewards.trophiesTotal = (Number(state.rewards.trophiesTotal) || 0) + n;
   save();
-  setTimeout(() => toast?.(`+${n} 🏆 ${reason ? `(${reason}) ` : ''}für die Spiele-Ecke`), 1400);
+  if (reason !== 'Startbonus') setTimeout(() => toast?.(`+${n} 🏆 ${reason ? `(${reason}) ` : ''}für die Spiele-Ecke`), 1400);
   spBadge();
   return n;
 }

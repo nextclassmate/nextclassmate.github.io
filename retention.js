@@ -70,6 +70,9 @@ function ncWin(reason) {
   if (!localStorage.getItem('schulplaner.firstwin')) { localStorage.setItem('schulplaner.firstwin', new Date().toISOString()); ncTrack('first_win', reason || ''); }
   const wins = Number(localStorage.getItem('schulplaner.wins') || 0) + 1; localStorage.setItem('schulplaner.wins', String(wins));
   const r = localStorage.getItem('schulplaner.rated');
+  // Erst fragen, wenn man die App ein paar Tage kennt
+  const kennt = wins >= 5 && Date.now() - Date.parse(localStorage.getItem('schulplaner.firstwin')) > 2 * 864e5;
+  if (!kennt) return;
   if (!r || (r === 'later' && wins >= 6 && !localStorage.getItem('schulplaner.rated2'))) setTimeout(ncAskRating, 3200);
   else if (wins >= 3 && localStorage.getItem('schulplaner.noStats') == null) setTimeout(ncAskStats, 3200);
 }
@@ -99,7 +102,7 @@ function ncAskRating() {
   const done = (val) => { localStorage.setItem('schulplaner.rated', val); ncTrack('rating', val); };
   const close = () => { dlg.close(); setTimeout(() => { dlg.remove(); if (typeof maybeAskNotify === 'function') maybeAskNotify(); }, 300); };
   const step1 = () => dlg.replaceChildren(el('div', { class: 'nc-sheet-in' },
-    el('div', { class: 'nc-grab', 'aria-hidden': 'true' }), el('div', { class: 'nc-big' }, '🎉'), el('h2', {}, 'Deine ersten Trophäen!'), el('p', { class: 'muted' }, 'Kurze Frage: Wie gefällt dir NextClassmate bisher?'),
+    el('div', { class: 'nc-grab', 'aria-hidden': 'true' }), el('div', { class: 'nc-big' }, '🎉'), el('h2', {}, 'Eine kurze Frage'), el('p', { class: 'muted' }, 'Wie gefällt dir NextClassmate bisher?'),
     el('div', { class: 'nc-moods' }, [['😍', 'Super', 'love'], ['🙂', 'Ganz gut', 'ok'], ['😕', 'Nicht so', 'meh']].map(([e, t, v]) => el('button', { class: 'nc-mood', onclick: () => { done(v); if (v === 'love') step2(); else ncFeedbackForm(dlg, v, close); } }, el('span', {}, e), el('small', {}, t)))),
     el('button', { class: 'btn nc-later', onclick: () => { done('later'); close(); } }, 'Später')));
   const step2 = () => dlg.replaceChildren(el('div', { class: 'nc-sheet-in' },

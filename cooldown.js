@@ -80,7 +80,7 @@ const COOL_GAMES = [
   { id: 'sort', name: 'Reihenfolge', sub: 'Vom Kleinsten zum Größten', ic: 'list-ordered', c: 'var(--green)', n: 3 },
   { id: 'odd', name: 'Was passt nicht?', sub: 'Eins von vier gehört nicht dazu', ic: 'search', c: 'var(--orange)', n: 8 },
   { id: 'guess', name: 'Schätz mal', sub: 'Schieb den Regler, ganz ohne Druck', ic: 'sliders-horizontal', c: 'var(--pink)', n: 6 },
-  { id: 'breath', name: 'Durchatmen', sub: 'Eine Minute mit Flix atmen', ic: 'wind', c: 'var(--blue)', n: 1 },
+  { id: 'breath', name: 'Durchatmen', sub: 'Eine Minute mit Nico atmen', ic: 'wind', c: 'var(--blue)', n: 1 },
 ];
 const COOL_SETS = { sort: COOL_SORT, pair: COOL_PAIRS, odd: COOL_ODD, guess: COOL_GUESS, star: COOL_STARS };
 // Weiche, lange Töne auf einer Tonleiter, bei der alles zusammenpasst
@@ -197,7 +197,7 @@ function coolStar(c, t, q) {
 }
 // 5 Atemzüge: 4 Sekunden ein, 2 halten, 6 aus
 function coolBreath(c, t) {
-  const ring = el('div', { class: 'cool-ring' }), word = el('b', {}, 'Mach es dir bequem'), cnt = el('p', { class: 'muted' }, '5 Atemzüge, etwa eine Minute'), fox = el('span', { class: 'cool-fox' }); fox.append(spFlix('happy').cloneNode()); ring.append(el('i', {}), el('i', {}), fox);
+  const ring = el('div', { class: 'cool-ring' }), word = el('b', {}, 'Mach es dir bequem'), cnt = el('p', { class: 'muted' }, '5 Atemzüge, etwa eine Minute'), fox = el('span', { class: 'cool-fox' }); fox.append(nicoBild('fokus')); ring.append(el('i', {}), el('i', {}), fox);
   const alive = () => sp.cool === c && ring.isConnected;
   const phase = (k, n) => { if (!alive()) return; if (n >= 5) { coolNext(); return; } const [w, s, sc] = [['Einatmen', 4, 1], ['Halten', 2, 1], ['Ausatmen', 6, 0.55]][k]; word.textContent = w; cnt.textContent = `Atemzug ${n + 1} von 5`; ring.style.setProperty('--s', `${s}s`); ring.style.setProperty('--sc', sc); if (k !== 1) coolTone(k ? 0 : 3); c.timer = setTimeout(() => phase((k + 1) % 3, n + (k === 2 ? 1 : 0)), s * 1000); };
   const go = el('button', { class: 'btn primary', onclick: () => { go.remove(); t.run = true; phase(0, 0); } }, 'Starten');

@@ -92,7 +92,7 @@ function fokusNeu(f, o) { const n = { ...f, ...o }; delete n.halt; localStorage.
 function fokusZu() { clearInterval(fokusTick); foStopp(); fokusLicht(false); const d = $('#dlg-focus'); if (d.open) d.close(); }
 function fokusFertig(f) {
   const h = f.hw && state.homework.find((x) => x.id === f.hw && !x.done), dlg = el('dialog', { class: 'fk-fertig' }), zu = () => dlg.close();
-  dlg.append(el('div', { class: 'dlg' }, el('h2', {}, 'Geschafft'), el('p', {}, `Du hast ${fmtDuration(f.min * f.runden)} konzentriert gearbeitet${f.was && !h ? `: ${f.was}` : ''}.`),
+  dlg.append(el('div', { class: 'dlg' }, nicoBild('jubelt', { cls: 'nico-res' }), el('h2', {}, 'Geschafft'), el('p', {}, `Du hast ${fmtDuration(f.min * f.runden)} konzentriert gearbeitet${f.was && !h ? `: ${f.was}` : ''}.`),
     h && el('p', { class: 'muted' }, `Ist „${h.text || 'die Hausaufgabe'}“ fertig?`),
     el('div', { class: 'dlg-actions' }, el('span', { class: 'spacer' }), el('button', { class: `btn ${h ? '' : 'primary'}`, type: 'button', onclick: zu }, h ? 'Noch nicht' : 'Fertig'), h && el('button', { class: 'btn primary', type: 'button', onclick: () => { zu(); toggleHomework(h.id); } }, 'Ja, abhaken'))));
   dlg.addEventListener('close', () => dlg.remove()); document.body.append(dlg); dlg.showModal();

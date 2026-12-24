@@ -17,7 +17,7 @@ function hilfeAuf() {
   closeMenu(); if (document.querySelector('dialog[open]')) return;
   const dlg = el('dialog', { class: 'hilfe', 'aria-label': 'Hilfe' });
   const zu = () => dlg.close();
-  dlg.append(el('div', { class: 'hilfe-top' }, el('h2', {}, 'Hilfe'), el('button', { class: 'nc-icon', type: 'button', 'aria-label': 'Hilfe schließen', onclick: zu }, uiIcon('x'))),
+  dlg.append(el('div', { class: 'hilfe-top' }, nicoBild('zeigt'), el('h2', {}, 'Hilfe'), el('button', { class: 'nc-icon', type: 'button', 'aria-label': 'Hilfe schließen', onclick: zu }, uiIcon('x'))),
     el('div', { class: 'hilfe-list' }, HILFE.map(([q, a, knopf, go]) => el('details', { name: 'hilfe' }, el('summary', {}, el('span', {}, q), uiIcon('chevron-down')), el('p', {}, a), knopf && el('button', { class: 'btn primary', type: 'button', onclick: () => { zu(); go(); } }, knopf)))));
   dlg.addEventListener('click', (e) => { if (e.target === dlg) zu(); });
   dlg.addEventListener('close', () => dlg.remove());

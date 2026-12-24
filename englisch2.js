@@ -161,7 +161,7 @@ function enReward(right, label) {
 }
 function enResult(card, head, right, best, t, again) {
   enPut(card, head, el('div', { class: 'ear-res' }, el('div', { class: 'geo-res-score' }, `${right}/10`),
-    el('p', {}, right >= 9 ? 'Excellent! 🦊' : right >= 6 ? 'Well done!' : 'Keep practising, das wird!'),
+    el('p', {}, right >= 9 ? 'Excellent! 🦡' : right >= 6 ? 'Well done!' : 'Keep practising, das wird!'),
     el('p', { class: 'muted small' }, `Rekord: ${best}/10`),
     t ? el('p', { class: 'fq-troph' }, `+${t} 🏆 für die Spiele-Ecke`) : el('p', { class: 'muted small' }, 'Ab 5 richtigen gibt es 🏆.'),
     el('button', { class: 'btn primary', onclick: again }, '↻ Nochmal')));
@@ -372,7 +372,7 @@ function enDialogCard() {
       el('button', { class: 'btn primary', onclick: () => { end.on = true; end.pos = -1; end.stars = []; fb.textContent = ''; step(); } }, end.role === 'none' ? '▶ Abspielen' : '▶ Dialog starten'),
       el('label', { class: 'switch-label small' }, el('input', { type: 'checkbox', checked: end.de, onchange: (e) => { end.de = e.target.checked; draw(); } }), ' Deutsch zeigen'));
     enPut(card, el('div', { class: 'row gap wrap' }, el('h2', { class: 'grow' }, '💬 Dialoge'), sel),
-      el('p', { class: 'muted small' }, 'Wähle deine Rolle. Flix liest die andere Rolle vor, und wenn du dran bist, sprichst du deinen Satz.'),
+      el('p', { class: 'muted small' }, 'Wähle deine Rolle. Nico liest die andere Rolle vor, und wenn du dran bist, sprichst du deinen Satz.'),
       roleSeg, list, ctrl, fb);
   };
   draw();

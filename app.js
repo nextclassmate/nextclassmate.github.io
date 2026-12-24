@@ -874,7 +874,7 @@ function renderHomework() {
   const list = state.homework.filter((h) => (homeworkFilter === 'done' ? h.done : !h.done));
   if (!list.length) {
     box.replaceChildren(homeworkFilter === 'open' && typeof ncEmpty === 'function'
-      ? ncEmpty(uiIcon(state.homework.length ? 'check-check' : 'notebook-pen'), state.homework.length ? 'Alles erledigt!' : 'Noch keine Hausaufgaben', state.homework.length ? 'Stark! Neue Aufgaben trägst du mit ＋ ein.' : 'Trag deine erste Aufgabe ein. Ich erinnere dich, bevor sie fällig ist.', state.homework.length ? [] : ['📐 Mathe · S. 42 Nr. 3 a–c · bis morgen', '🇬🇧 Englisch · Vokabeln Unit 4 · bis Freitag'], '＋ Hausaufgabe eintragen')
+      ? ncEmpty(nicoBild(state.homework.length ? 'jubelt' : 'daumen'), state.homework.length ? 'Alles erledigt!' : 'Noch keine Hausaufgaben', state.homework.length ? 'Stark! Neue Aufgaben trägst du mit ＋ ein.' : 'Trag deine erste Aufgabe ein. Ich erinnere dich, bevor sie fällig ist.', state.homework.length ? [] : ['📐 Mathe · S. 42 Nr. 3 a–c · bis morgen', '🇬🇧 Englisch · Vokabeln Unit 4 · bis Freitag'], '＋ Hausaufgabe eintragen')
       : el('div', { class: 'empty-state' }, homeworkFilter === 'open' ? 'Keine offenen Hausaufgaben. Tippe auf ＋, um eine einzutragen.' : 'Noch nichts erledigt.'));
     return;
   }
@@ -1943,7 +1943,7 @@ async function pushNow(force = false, leaving = false) {
   clearTimeout(pushTimer);
   syncing = true;
   // Merkt sich, welcher Stand hochgeladen wird: Kommt währenddessen eine neue Änderung
-  // (z. B. ein Kauf im Flix-Shop), bleibt "dirty" stehen und sie wird gleich nachgeschoben.
+  // (z. B. ein Kauf im Nico-Shop), bleibt "dirty" stehen und sie wird gleich nachgeschoben.
   const rev = getSync().rev || 0;
   try {
     const a = getAuth();
@@ -3530,9 +3530,9 @@ function renderHwFocus() {
 /* ---------- Einführung (Tutorial) ---------- */
 const TUTORIAL_KEY = 'schulplaner.tutorial';
 const TUT_STEPS = [
-  { art: 'titel', title: 'Willkommen bei NextClassmate', text: 'Hier findest du Erklärungen zu jedem Fach, kannst üben und deinen Schulalltag planen.' },
-  { art: 'lernen', title: 'Etwas nicht verstanden?', text: 'Tippe oben auf die Lupe und gib das Thema ein, zum Beispiel „Bruchrechnung“. Du bekommst eine Erklärung mit Beispielen und Aufgaben.' },
-  { art: 'deutsch', title: 'Nichts mehr vergessen', text: 'Unter „Plan“ trägst du Stundenplan, Hausaufgaben und Tests ein. Auf „Heute“ siehst du dann, was ansteht. Wenn du nicht weiterweißt, findest du unter „Mehr“ die Hilfe.' },
+  { art: 'hallo', title: 'Willkommen bei NextClassmate', text: 'Ich bin Nico. Hier findest du Erklärungen zu jedem Fach, kannst üben und deinen Schulalltag planen.' },
+  { art: 'liest', title: 'Etwas nicht verstanden?', text: 'Tippe oben auf die Lupe und gib das Thema ein, zum Beispiel „Bruchrechnung“. Du bekommst eine Erklärung mit Beispielen und Aufgaben.' },
+  { art: 'zeigt', title: 'Nichts mehr vergessen', text: 'Unter „Plan“ trägst du Stundenplan, Hausaufgaben und Tests ein. Auf „Heute“ siehst du dann, was ansteht. Wenn du nicht weiterweißt, findest du unter „Mehr“ die Hilfe.' },
 ];
 let tutStep = 0;
 function showTutorial(fromStart = true) {
@@ -3540,7 +3540,7 @@ function showTutorial(fromStart = true) {
   const s = TUT_STEPS[tutStep];
   const card = $('.tut-card');
   card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
-  $('#tut-art').src = `img/fach/${s.art}.webp`;
+  $('#tut-art').src = nicoSrc(s.art);
   $('#tut-title').textContent = s.title;
   $('#tut-text').textContent = s.text;
   $('#tut-dots').replaceChildren(...TUT_STEPS.map((_, i) => el('span', { class: i === tutStep ? 'on' : '' })));
@@ -4827,7 +4827,7 @@ $('#tt-share-class').addEventListener('click', () => shareClassPlan());
 
 
 /* ---------- Anleitung: App zum Home-Bildschirm hinzufügen ---------- */
-// Gezeichnete Schritte mit Flix, nur im Browser (nicht in der installierten App).
+// Gezeichnete Schritte mit Nico, nur im Browser (nicht in der installierten App).
 const IG_KEY = 'schulplaner.installguide';
 let igStep = 0, igDeferred = null;
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); igDeferred = e; });
@@ -4956,12 +4956,7 @@ function renderInstallGuide() {
   $('#ig-next').textContent = s.done ? 'Super, danke!' : 'Weiter';
   $('#ig-direct').hidden = !igDeferred || s.done;
   const fx = $('#ig-flix');
-  if (typeof FLIX_SVG === 'string') {
-    if (!fx.firstChild) { const b = el('div', { class: 'flix-fox' }); b.innerHTML = FLIX_SVG; fx.append(b); }
-    fx.dataset.mood = s.mood;
-    fx.classList.remove('react'); void fx.offsetWidth; fx.classList.add('react');
-    fx.hidden = false;
-  } else fx.hidden = true;
+  fx.replaceChildren(nicoBild('zeigt'));
   if (s.done) setTimeout(() => typeof confetti === 'function' && confetti(), 250);
   const st = $('#ig-stage');
   st.classList.remove('in'); void st.offsetWidth; st.classList.add('in');
@@ -5047,8 +5042,7 @@ function maybeAskNotify() {
   if (st.never || (st.next && Date.now() < st.next)) return;
   if (document.body.classList.contains('logged-out') || !$('#tutorial').hidden || document.querySelector('dialog[open]')) { setTimeout(maybeAskNotify, 20000); return; }
   const fx = $('#na-flix');
-  if (typeof FLIX_SVG === 'string' && !fx.firstChild) { const b = el('div', { class: 'flix-fox' }); b.innerHTML = FLIX_SVG; fx.append(b); }
-  fx.dataset.mood = 'wave';
+  fx.replaceChildren(nicoBild('hallo'));
   $('#dlg-notify-ask').showModal();
 }
 function naLater(days) {
@@ -5056,7 +5050,7 @@ function naLater(days) {
   localStorage.setItem(NA_KEY, JSON.stringify({ ...st, next: Date.now() + days * 864e5, asked: (st.asked || 0) + 1 }));
   $('#dlg-notify-ask').close();
 }
-$('#na-later').addEventListener('click', () => { naLater(3); toast('Okay, ich frag in ein paar Tagen nochmal 🦊'); });
+$('#na-later').addEventListener('click', () => { naLater(3); toast('Okay, ich frag in ein paar Tagen nochmal 🦡'); });
 $('#na-never').addEventListener('click', () => { localStorage.setItem(NA_KEY, JSON.stringify({ never: true })); $('#dlg-notify-ask').close(); toast('Alles klar. Du kannst es in den Einstellungen jederzeit einschalten.'); });
 $('#na-yes').addEventListener('click', async () => {
   try { await Notification.requestPermission(); } catch (e) { /* alte Browser */ }

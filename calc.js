@@ -256,10 +256,10 @@ function calcDraw(fromInput) {
   rs.className = `cx-res ${done ? 'done' : ''}`;
   rs.replaceChildren(...calcResNodes(forms, done && done.err ? done.err : note, done));
   // Rechenweg erst zeigen, wenn fertig gerechnet ist
-  const st = $('#cx-steps'), steps = done && !done.err ? cxSteps(raw) : null;
+  const st = $('#cx-steps'), steps = done && !done.err ? cxSteps(raw) : null, tips = done && !done.err ? erkRechnung(raw, done.value) : [];
   const way = $('#cx-way');
-  way.hidden = !steps; way.classList.toggle('on', calc.steps); way.setAttribute('aria-expanded', calc.steps ? 'true' : 'false');
-  st.replaceChildren(...(steps && calc.steps ? [el('ol', { class: 'cx-way' }, steps.map((s) => el('li', {}, el('span', { class: 'cx-eqs' }, '= ', cxRender(s.text)), el('small', {}, s.why))))] : []));
+  way.hidden = !steps && !tips.length; way.lastChild.textContent = steps ? 'Rechenweg' : 'Erklärung'; way.classList.toggle('on', calc.steps); way.setAttribute('aria-expanded', calc.steps ? 'true' : 'false');
+  st.replaceChildren(...(calc.steps ? [tips.length > 0 && el('div', { class: 'erk-tipps' }, tips.map((t) => el('p', {}, t))), steps && el('ol', { class: 'cx-way' }, steps.map((s) => erkLi(s.text, s.why, undefined, '= ')))].filter(Boolean) : []));
   calcHist();
 }
 function calcResNodes(f, note, done) {
@@ -439,13 +439,14 @@ function solveOne(raw) {
 }
 function eqResult(xs, steps, msg, approx = false, unit = '') {
   return [
-    steps.length > 0 && el('ol', { class: 'eq-steps' }, steps.map((s) => el('li', {}, s))),
     el('div', { class: 'eq-res' }, msg || xs.map((x, i) => {
       x = fixTiny(x);
       const exact = !approx || Number.isInteger(x);
       const f = asFraction(x);
       return el('div', {}, el('b', {}, `x${xs.length > 1 ? sub(i + 1) : ''} ${exact ? '=' : '≈'} ${n(x)}${unit}`), f && !unit ? el('span', { class: 'eq-as' }, '= ', cxPretty(f.text)) : null);
     })),
+    approx && erkKurz(msg ? 'In diesem Bereich passt keine Zahl.' : 'Diese Gleichung lässt sich nicht einfach umstellen. Der Rechner sucht deshalb die Stellen, an denen beide Seiten gleich groß sind.', ['Zeichne beide Seiten als Graph: Die Lösungen sind die Stellen, an denen sich die Kurven treffen.']),
+    steps.length > 0 && el('ol', { class: 'eq-steps' }, steps.map((s) => el('li', {}, s))),
   ].filter(Boolean);
 }
 const sub = (i) => String(i).split('').map((d) => '₀₁₂₃₄₅₆₇₈₉'[d]).join('');
@@ -772,7 +773,7 @@ function renderGraphInfo() {
     findRoots(d, a, b, 4000).forEach((x) => { const y = ok[i].fn(x); sx.push(`${ok[i].name} ∩ ${ok[j].name}: (${fmtNum(x, 5)} | ${fmtNum(y, 5)})`); graphPoints.push({ x, y, color: '#111827' }); });
   }
   if (sx.length) cards.push(el('div', { class: 'card fx-info' }, el('h3', {}, 'Schnittpunkte'), el('ul', {}, sx.map((t) => el('li', {}, t)))));
-  if (ok.length) cards.push(valueTable(ok));
+  if (ok.length) cards.push(valueTable(ok), el('div', { class: 'card' }, erkGraph(fns)));
   box.replaceChildren(...cards);
   drawGraph();
 }
@@ -855,7 +856,8 @@ function statsOut(text) {
     <text x="${X(max)}" y="${H - 2}" class="bp-label" text-anchor="end">${fmtNum(max)}</text></svg>`;
   const bp = el('div', { class: 'boxplot-wrap' }); bp.innerHTML = box;
   return [
-    el('div', { class: 'stats-grid' }, rows.map(([k, v]) => el('div', { class: 'stat' }, el('span', {}, k), el('b', {}, typeof v === 'number' ? (Number.isNaN(v) ? '–' : fmtNum(v, 8)) : v)))),
+    erkStatistik(s.length, mean, q(0.5)),
+    el('div', { class: 'x-out r2-num' }, rows.map(([k, v]) => erkXRow(k, typeof v === 'number' ? (Number.isNaN(v) ? '–' : fmtNum(v, 8)) : v))),
     s.length > 1 && el('h3', { class: 'mini' }, 'Boxplot'), s.length > 1 && bp,
     el('p', { class: 'muted small' }, `Sortiert: ${s.map((x) => fmtNum(x)).join('; ')}`),
   ].filter(Boolean);

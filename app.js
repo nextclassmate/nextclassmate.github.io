@@ -732,16 +732,12 @@ function renderTimetable() {
 /* Hausaufgaben */
 /* Termine */
 function eventItem(e) {
-  const days = daysBetween(todayIso(), e.date);
-  const countdown = days === 0 ? 'heute' : days === 1 ? 'morgen' : days > 0 ? `in ${days} Tagen` : '';
-  return el('li', { class: 'clickable', onclick: () => openEvent(e) },
-    el('span', { class: 'dot', style: `background:${subjectColor(e.subject)}` }),
-    el('div', { class: 'main' },
-      el('div', { class: 'title' }, e.title || EVENT_TYPES[e.type]),
-      el('div', { class: 'sub' }, [formatDate(e.date), e.subject, countdown].filter(Boolean).join(' · ')),
-    ),
-    el('span', { class: `pill ${e.type}` }, EVENT_TYPES[e.type] || 'Termin'),
-  );
+  const tage = daysBetween(todayIso(), e.date), art = EVENT_TYPES[e.type] || 'Termin', themen = topicsOf(e).join(', ');
+  // Der eigene Name zählt nur, wenn er mehr sagt als Art und Fach
+  const eigen = e.title && ![art, `${art} ${e.subject}`, `${art}: ${e.subject}`].includes(e.title) ? e.title : '';
+  return el('li', {}, el('button', { type: 'button', class: 'ev', onclick: () => openEvent(e) }, e.subject ? hwBild(e.subject) : el('img', { class: 'hw-bild', src: 'img/szene/termin.webp', alt: '' }),
+    el('span', { class: 'ev-t' }, el('b', {}, [e.subject, eigen || art].filter(Boolean).join(': ')), el('span', {}, formatDate(e.date)), themen && el('span', {}, themen)),
+    tage >= 0 && el('span', { class: `bald-n ${tage < 4 ? 'nah' : ''}` }, el('b', {}, tage === 0 ? 'heute' : tage), tage > 0 && el('i', {}, tage === 1 ? 'Tag' : 'Tage'))));
 }
 
 function renderEvents() {
@@ -761,14 +757,14 @@ function renderEvents() {
     const m = parseIso(e.date).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
     if (m !== month) {
       month = m;
-      ul = el('ul', { class: 'list' });
-      parts.push(el('h3', { class: 'group' }, m), el('div', { class: 'list-card' }, ul));
+      ul = el('ul', { class: 'ev-list' });
+      parts.push(wHead(m), ul);
     }
     ul.append(eventItem(e));
   }
   if (!upcoming.length) parts.push(el('div', { class: 'empty-state' }, 'Keine kommenden Termine.'));
   if (past.length) {
-    parts.push(el('h3', { class: 'group' }, 'Vergangen'), el('div', { class: 'list-card' }, el('ul', { class: 'list' }, past.slice(0, 20).map(eventItem))));
+    parts.push(el('details', { class: 'hw-fertig' }, el('summary', {}, `Vergangen (${past.length})`, uiIcon('chevron-down')), el('ul', { class: 'ev-list' }, past.slice(0, 20).map(eventItem))));
   }
   box.replaceChildren(...parts, ...drFerienListe());
 }
@@ -790,7 +786,7 @@ function renderSettings() {
     const locked = !state.rewards.ownedAccents.includes(b.dataset.accent);
     b.hidden = !accentZeigen(b.dataset.accent);
     b.classList.toggle('locked', locked);
-    b.textContent = locked ? '🔒' : '';
+    b.replaceChildren(...(locked ? [uiIcon('lock')] : []));
   });
   refreshAccountCard();
   $$('#theme-switch button').forEach((b) => b.classList.toggle('active', b.dataset.theme === state.settings.theme));
@@ -2105,7 +2101,8 @@ function renderGrades() {
     $('#grades-list').replaceChildren(gradeStart());
     return;
   }
-  $('#grades-list').replaceChildren(...avgs.map((a) => el('button', {
+  const leer = avgs.filter((a) => !a.count);
+  $('#grades-list').replaceChildren(...avgs.filter((a) => a.count).map((a) => el('button', {
     class: 'card grade-card', style: `--c:${subjectColor(a.name)}`, onclick: () => openGrades(a.name),
   },
   el('div', { class: 'gc-head' },
@@ -2114,11 +2111,9 @@ function renderGrades() {
     a.grades.length > 1 && trendBadge(gradeTrend(a.grades, scale)),
     el('b', { class: `g-avg ${avgClass(a.avg, scale)}` }, fmtAvg(a.avg, scale))),
   a.grades.length > 0 && (() => { const d = el('div', { class: 'gc-chart' }); d.innerHTML = subjectMiniChart(a.grades, scale, subjectColor(a.name), a.avg); return d; })(),
-  el('div', { class: 'gc-sub muted small' }, a.count
-    ? `Schriftlich ${fmtAvg(a.s, scale)} · Mündlich ${fmtAvg(a.m, scale)}`
-    : 'Noch keine Noten · tippen zum Eintragen'),
-  a.count > 0 && el('div', { class: 'gc-chips' }, a.grades.map((g) => el('span', { class: `g-chip ${g.kind}` }, String(g.value)))),
-  )));
+  el('div', { class: 'gc-sub muted small' }, `Schriftlich ${fmtAvg(a.s, scale)} · Mündlich ${fmtAvg(a.m, scale)}`),
+  el('div', { class: 'gc-chips' }, a.grades.map((g) => el('span', { class: `g-chip ${g.kind}` }, String(g.value)))))),
+  ...(leer.length ? [el('section', { class: 'gc-leer' }, el('h2', {}, 'Noch ohne Note'), el('div', { class: 'hw-faecher' }, leer.map((a) => el('button', { type: 'button', style: `--c:${subjectColor(a.name)}`, onclick: () => openGrades(a.name) }, el('i'), a.name))))] : []));
 }
 
 $$('#scale-switch button').forEach((b) => b.addEventListener('click', () => {

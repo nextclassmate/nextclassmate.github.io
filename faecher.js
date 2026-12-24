@@ -258,26 +258,27 @@ function fqModeList(subj, S) {
       el('span', { class: 'geo-mi' }, m.icon), el('b', {}, m.name), el('span', { class: 'muted small' }, m.sub),
       best ? el('span', { class: 'fq-badge done' }, '✓') : el('span', { class: 'fq-badge new' }, 'Neu'),
       best ? el('span', { class: 'fq-mstat' }, el('span', { class: 'fq-stars' }, '★'.repeat(stars(best.score)) + '☆'.repeat(3 - stars(best.score))), el('b', {}, ` ${best.score} P.`), el('span', { class: 'muted' }, ` · ${n}× gespielt`))
-        : el('span', { class: 'fq-mstat muted' }, 'Noch nicht gespielt'));
+        : uiIcon('chevron-right', 'ui-chev'));
   };
   const style = el('div', { class: 'fq-style', role: 'radiogroup', 'aria-label': 'Spielart' }, FQ_STYLES.map(([k, n, sub]) => el('button', { role: 'radio', 'aria-checked': String(fqs.style === k), class: fqs.style === k ? 'active' : '', onclick: () => { fqs.style = k; fqSave(); renderFach(subj); } },
     el('b', {}, n), el('small', {}, sub))));
   // Überblick: wie viele Quizze schon gemacht, mit welchen Punkten
   const done = S.modes.filter(bestOf), sum = done.reduce((a, m) => a + bestOf(m).score, 0);
   const filt = fqs.filt[subj] || 'alle', keep = (m) => filt === 'alle' || (filt === 'offen' ? !bestOf(m) : !!bestOf(m));
-  const over = el('div', { class: 'card fq-over' },
-    el('div', { class: 'fq-over-top' }, el('b', {}, `📊 ${done.length} von ${S.modes.length} Quizzen gemacht`), el('span', { class: 'fq-over-sum' }, `⭐ ${sum} Punkte`)),
+  // Erst wenn schon etwas gespielt wurde, gibt es Fortschritt und Filter
+  const over = done.length > 0 && el('div', { class: 'card fq-over' },
+    el('div', { class: 'fq-over-top' }, el('b', {}, `${done.length} von ${S.modes.length} Quizzen gemacht`), el('span', { class: 'fq-over-sum' }, `${sum} Punkte`)),
     el('div', { class: 'fq-prog' }, el('i', { style: `width:${Math.round(100 * done.length / (S.modes.length || 1))}%` })),
-    done.length ? el('p', { class: 'muted small' }, `Dein bestes Quiz: ${(() => { const b = [...done].sort((x, y) => bestOf(y).score - bestOf(x).score)[0]; return `${b.icon} ${b.name} (${bestOf(b).score} P.)`; })()}`) : el('p', { class: 'muted small' }, 'Spiel dein erstes Quiz, dann siehst du hier deinen Fortschritt.'),
     el('div', { class: 'fq-filt' }, [['alle', 'Alle'], ['offen', `Noch offen (${S.modes.length - done.length})`], ['gemacht', `Gemacht (${done.length})`]].map(([k, t]) =>
       el('button', { class: filt === k ? 'active' : '', onclick: () => { fqs.filt[subj] = k; renderFach(subj); } }, t))));
-  if (!grades.length) return [over, style, el('div', { class: 'geo-modes' }, S.modes.filter(keep).map(card))];
+  if (!grades.length) return [style, over || '', el('div', { class: 'geo-modes' }, S.modes.filter(keep).map(card))];
   const chips = el('div', { class: 'fq-grades', role: 'tablist', 'aria-label': 'Klassenstufe' }, ['alle', ...grades].map((g) => el('button', {
     class: String(g) === String(cur) ? 'active' : '', role: 'tab', 'aria-selected': String(g) === String(cur) ? 'true' : 'false',
     onclick: () => { fqs.grade[subj] = g; fqSave(); renderFach(subj); },
-  }, g === 'alle' ? 'Alle' : g === 'basics' ? '⭐ Basics' : `${g}.`)));
+  }, g === 'alle' ? 'Alle' : g === 'basics' ? 'Basics' : `Klasse ${g}`)));
   const show = cur === 'alle' ? grades : [cur];
-  return [over, style, el('p', { class: 'fq-grade-hint muted small' }, 'Deine Klassenstufe:'), chips, ...show.flatMap((g) => {
+  requestAnimationFrame(() => { const an = $('.active', chips); if (an) chips.scrollLeft = an.offsetLeft - chips.offsetLeft - 80; });
+  return [chips, style, over || '', ...show.flatMap((g) => {
     const ms = S.modes.filter((m) => String(m.g) === String(g) && keep(m));
     return ms.length ? [el('h2', { class: 'geo-grp' }, fqGradeName(g)), el('div', { class: 'geo-modes' }, ms.map(card))] : [];
   })];

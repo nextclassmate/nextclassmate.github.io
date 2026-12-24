@@ -48,7 +48,7 @@ nav .logo{display:flex;align-items:center;gap:10px;font-weight:750;font-size:18p
 .hero h1{font-size:clamp(38px,5vw,62px);line-height:1.03}
 .lead{font-size:clamp(19px,1.7vw,22px);line-height:1.45;color:var(--soft);margin:20px 0 30px}
 .note{font-size:15px;color:var(--soft);margin-top:16px}
-.hero img{border-radius:12px;aspect-ratio:1.15;object-fit:cover;width:100%}
+.buehne{position:relative;padding-bottom:56px} .buehne>img{border-radius:12px;aspect-ratio:1.15;object-fit:cover;width:100%} .tel{position:absolute;right:28px;bottom:0;width:35%;padding:6px;border-radius:30px;background:#15171c;box-shadow:0 22px 50px -14px rgba(20,18,30,.5)} .tel img{border-radius:24px;width:100%}
 section{padding:72px 0;border-top:1px solid var(--line)}
 .kopf{display:grid;grid-template-columns:1fr 1fr;gap:16px 56px;align-items:end;margin-bottom:44px} .kopf p,.text p,.text li{color:var(--soft)}
 .fenster{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
@@ -61,9 +61,9 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 summary{cursor:pointer;padding:18px 36px 18px 0;font-weight:650;list-style:none;position:relative} summary::-webkit-details-marker{display:none}
 summary::after{content:"";position:absolute;right:8px;top:26px;width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)} details[open] summary::after{transform:rotate(-135deg);top:30px}
 details p{padding:0 0 20px;color:var(--soft)}
-.ende .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.ende .in{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px} .ende img{height:170px;width:auto} .ende h2{flex:1 1 240px}
 footer{border-top:1px solid var(--line);font-size:15px;color:var(--soft)} footer .in{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-top:20px;padding-bottom:28px} footer span{margin-right:auto} footer a{color:inherit;padding:8px 0}
-@media(max-width:860px){nav a:not(.logo){display:none} .hero,.kopf,.paar,.faq{grid-template-columns:minmax(0,1fr)} .hero{gap:32px;padding-bottom:56px} .hero img{order:-1;aspect-ratio:1.5} section{padding:52px 0} .handy{grid-template-columns:repeat(4,240px);overflow-x:auto;margin:0 -24px;padding:0 24px 10px;scroll-snap-type:x proximity} .handy figure{scroll-snap-align:center} .text{grid-template-columns:minmax(0,1fr)} .faecher{grid-template-columns:repeat(2,minmax(0,1fr))} .btn{width:100%;justify-content:center}}
+@media(max-width:860px){nav a:not(.logo){display:none} .hero,.kopf,.paar,.faq{grid-template-columns:minmax(0,1fr)} .hero{gap:32px;padding-bottom:56px} .buehne{padding-bottom:28px} .buehne>img{aspect-ratio:1.05} .tel{right:20px;width:43%;padding:5px;border-radius:24px} .tel img{border-radius:19px} section{padding:52px 0} .handy{grid-template-columns:repeat(4,240px);overflow-x:auto;margin:0 -24px;padding:0 24px 10px;scroll-snap-type:x proximity} .handy figure{scroll-snap-align:center} .text{grid-template-columns:minmax(0,1fr)} .faecher{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px} .faecher b{font-size:15px;hyphens:auto} .faecher span{display:none} .btn{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -77,7 +77,7 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--soft)} footer
       <a class="btn" href="../">App öffnen</a>
       <p class="note">Kostenlos und ohne Werbung. Läuft im Browser auf Handy, Tablet und Computer, auch ohne Konto.</p>
     </div>
-    <img src="../img/fach/titel.webp" width="1565" height="880" fetchpriority="high" alt="Karteikasten mit bunten Reitern, daneben Bücher, geometrische Körper und ein Glaskolben">
+    <div class="buehne"><img src="../img/fach/titel.webp" width="1565" height="880" fetchpriority="high" alt="Karteikasten mit bunten Reitern, daneben Bücher, geometrische Körper und ein Glaskolben"><div class="tel"><img src="heute.webp" width="780" height="1600" alt="Die App auf dem Handy: Hausaufgaben, Lernen und Tasche in einer Liste"></div></div>
   </div>
 </header>
 <main>
@@ -85,7 +85,7 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--soft)} footer
   <div class="kopf"><h2>Ein Thema suchen und in fünf Minuten im Stoff sein</h2><p>Jeder Lernzettel erklärt genau ein Thema, mit Grafiken, Formeln und typischen Fehlern. Am Ende stehen Aufgaben mit Lösungsweg und Karteikarten, die du mit einem Tipp übernimmst.</p></div>
   <div class="paar">
     <figure><div class="fenster"><img src="lernzettel.webp" width="2560" height="1600" loading="lazy" decoding="async" alt="Lernzettel zur Ableitung mit Formeln und Inhaltsverzeichnis"></div><figcaption><b>Lernzettel</b>Kurz genug zum Lesen, genau genug für die Klausur.</figcaption></figure>
-    <figure><div class="fenster"><img src="wissen.webp" width="2560" height="1600" loading="lazy" decoding="async" alt="Übersicht der Wissensdatenbank mit Suche und Fächern"></div><figcaption><b>Wissen</b>Alles durchsuchbar, nach Fach und Klassenstufe geordnet.</figcaption></figure>
+    <figure><div class="fenster"><img src="wissen.webp" width="2560" height="1600" loading="lazy" decoding="async" alt="Übersicht der Wissensdatenbank mit Suche und Fächern"></div><figcaption><b>Lernen</b>Alles durchsuchbar, nach Fach und Klassenstufe geordnet.</figcaption></figure>
   </div>
 </div></section>
 <section id="faecher"><div class="in">
@@ -95,10 +95,10 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--soft)} footer
 <section id="schultag"><div class="in">
   <div class="kopf"><h2>Und dein Schultag gleich dazu</h2><p>Trag deinen Stundenplan und deine Tests ein. Dann weiß die App, was heute dran ist, und schlägt dir passende Lernzettel vor.</p></div>
   <div class="handy">
-    <figure><div class="fenster"><img src="heute.webp" width="780" height="1600" loading="lazy" decoding="async" alt="Tagesansicht mit laufender Stunde"></div><figcaption><b>Heute</b>Laufende Stunde, Aufgaben und Tasche für morgen</figcaption></figure>
+    <figure><div class="fenster"><img src="heute.webp" width="780" height="1600" loading="lazy" decoding="async" alt="Tagesansicht mit laufender Stunde"></div><figcaption><b>Heute</b>Was zu tun ist, in einer Liste zum Abhaken</figcaption></figure>
     <figure><div class="fenster"><img src="stundenplan.webp" width="780" height="1600" loading="lazy" decoding="async" alt="Stundenplan mit Räumen und Lehrkräften"></div><figcaption><b>Stundenplan</b>Mit Ausfall, Vertretung und A/B-Wochen</figcaption></figure>
-    <figure><div class="fenster"><img src="mix.webp" width="780" height="1600" loading="lazy" decoding="async" alt="Bereich Üben mit Karteikarten und Aufgaben"></div><figcaption><b>Üben</b>Karteikarten und acht Aufgaben mit Lösung</figcaption></figure>
-    <figure><div class="fenster"><img src="suche.webp" width="780" height="1600" loading="lazy" decoding="async" alt="Suche nach Fotosynthese"></div><figcaption><b>Suche</b>Titel, Begriffe und Synonyme auf einmal</figcaption></figure>
+    <figure><div class="fenster"><img src="mix.webp" width="780" height="1600" loading="lazy" decoding="async" alt="Bereich Üben mit Karteikarten und Aufgaben"></div><figcaption><b>Üben</b>Für den nächsten Test, mit Quiz und Karteikarten</figcaption></figure>
+    <figure><div class="fenster"><img src="heft.webp" width="780" height="1600" loading="lazy" decoding="async" alt="Hausaufgabenheft mit Handschrift"></div><figcaption><b>Hausaufgaben</b>Als Liste oder als Heft zum Umblättern</figcaption></figure>
   </div>
 </div></section>
 <section><div class="in text">
@@ -110,8 +110,8 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--soft)} footer
   <div><h3>Deine Daten</h3><p>Ohne Konto bleibt alles auf deinem Gerät. Mit Konto reichen ein Benutzername und ein Passwort, keine E-Mail-Adresse.</p></div>
 </div></section>
 <section id="fragen"><div class="in faq"><h2>Häufige Fragen</h2><div><details open><summary>Was kostet NextClassmate?</summary><p>Nichts. Die App ist kostenlos und zeigt keine Werbung. Du kannst in der App auch nichts mit echtem Geld kaufen.</p></details><details><summary>Woher kommen die Lernzettel?</summary><p>Sie sind neu für NextClassmate geschrieben, mit Hilfe von KI. Rechnungen und viele Fakten wurden nachgeprüft, nichts ist aus Büchern oder von anderen Lernseiten kopiert. Trotzdem können Fehler vorkommen. Wenn dir einer auffällt, melde ihn in den Einstellungen.</p></details><details><summary>Brauche ich ein Konto?</summary><p>Nein. Ohne Konto bleiben deine Einträge auf deinem Gerät. Mit Konto hast du sie auf allen deinen Geräten und kannst einer Klasse beitreten. Eine E-Mail-Adresse brauchst du dafür nicht, nur einen Benutzernamen und ein Passwort.</p></details><details><summary>Ab welchem Alter kann ich die App nutzen?</summary><p>Lernzettel, Übungen, Stundenplan, Hausaufgaben und Noten gehen in jedem Alter. Ein Konto und den Klassenbereich gibt es ab 16 Jahren.</p></details><details><summary>Auf welchen Geräten läuft NextClassmate?</summary><p>Auf iPhone, iPad, Android-Handy und Computer, direkt im Browser. Du musst nichts aus einem App-Store laden.</p></details><details><summary>Wie kommt die App auf meinen Home-Bildschirm?</summary><p>Auf iPhone und iPad: In Safari auf das Teilen-Symbol tippen und „Zum Home-Bildschirm“ wählen. Auf Android: Im Browser-Menü „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.</p></details><details><summary>Funktioniert die App ohne Internet?</summary><p>Ja. Nach dem ersten Öffnen kannst du alle Lernzettel, Stundenplan, Hausaufgaben, Noten und Karteikarten auch offline nutzen. Für Wetter, Klasse und das Abgleichen zwischen Geräten brauchst du Internet.</p></details><details><summary>Was passiert mit meinen Daten?</summary><p>Mit Konto liegen deine App-Daten auf einem Server in der EU, und du kannst dein Konto jederzeit selbst löschen. Bei einem Absturz sendet die App ab 16 einen Fehlerbericht ohne Namen, Noten oder Hausaufgaben. Eine Nutzungsstatistik gibt es nur, wenn du zustimmst, und unter 16 gar nicht. Alles Genaue steht in der <a href="../rechtliches.html#datenschutz">Datenschutzerklärung</a>.</p></details><details><summary>Wer steckt hinter NextClassmate?</summary><p>NextClassmate ist ein privates, nicht-kommerzielles Projekt von Leopold Beuer. Die App ist noch in der Beta-Phase, es kommen also laufend neue Funktionen dazu.</p></details></div></div></section>
-<section class="ende"><div class="in"><h2>Such dir ein Thema und fang an</h2><a class="btn" href="../#wissen">Lernzettel ansehen</a></div></section>
+<section class="ende"><div class="in"><img src="../img/nico/zeigt.webp" width="428" height="520" alt="Nico, der Dachs von NextClassmate" loading="lazy"><h2>Such dir ein Thema und fang an</h2><a class="btn" href="../#wissen">Lernzettel ansehen</a></div></section>
 </main>
-<footer><div class="in"><span>NextClassmate, ein Projekt von Leopold Beuer</span><a href="../rechtliches.html#impressum">Impressum</a><a href="../rechtliches.html#datenschutz">Datenschutz</a><a href="../rechtliches.html#nutzung">Nutzungsbedingungen</a></div></footer>
+<footer><div class="in"><picture><source srcset="../img/marke/moldoc-dunkel.webp" media="(prefers-color-scheme:dark)"><img src="../img/marke/moldoc-hell.webp" width="104" height="48" alt="M.O.L DOC"></picture><span>NextClassmate, ein Projekt von Leopold Beuer</span><a href="../rechtliches.html#impressum">Impressum</a><a href="../rechtliches.html#datenschutz">Datenschutz</a><a href="../rechtliches.html#nutzung">Nutzungsbedingungen</a></div></footer>
 </body>
 </html>

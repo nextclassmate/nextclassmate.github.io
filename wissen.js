@@ -52,9 +52,9 @@ const wInline = (t) => { const s = el('span'); s.innerHTML = WissenLesen.inline(
 async function wNeeds(a) { const t = [a.body, ...a.aufgaben.flatMap((x) => [x.q, x.a]), ...a.karten.flat()].join('\n'); await Promise.all([t.includes('$') && wKatex(), t.includes('```graph') && wMath()].filter(Boolean)).catch(() => { /* ohne Netz: Formeln als Text */ }); }
 
 /* ---------- Adressen ---------- */
-const wissenHash = () => ['wissen', wk.fach, wk.id].filter(Boolean).join('/');
+const wissenHash = () => ['wissen', wk.alle ? 'alle' : wk.fach, wk.id].filter(Boolean).join('/');
 function wissenOpen(fach, id) {
-  wk.fach = fach && W_FAECHER[fach] ? fach : null; wk.id = wk.fach && id ? id : null;
+  wk.alle = fach === 'alle'; wk.fach = fach && W_FAECHER[fach] ? fach : null; wk.id = wk.fach && id ? id : null;
   showView('wissen');
 }
 document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#wissen/"]'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); const [, f, i] = a.getAttribute('href').slice(1).split('/'); wissenOpen(f, i); });
@@ -83,17 +83,18 @@ const wSkeleton = () => el('div', { class: 'w-skel', 'aria-hidden': 'true' }, Ar
 function renderWissen() {
   const box = $('#wissen-main'), key = wissenHash();
   if (!wk.index) { box.replaceChildren(wk.fail ? wFail() : wSkeleton()); box.dataset.key = ''; wIndex().then(() => currentView === 'wissen' && renderWissen()).catch(() => { if (currentView === 'wissen') box.replaceChildren(wFail()); }); return; }
-  $('#view-title').textContent = wk.fach ? wName(wk.fach) : 'Lernen';
-  $('#top-back').hidden = !wk.fach;
-  $$('.nc-nav [data-fach]').forEach((b) => b.classList.toggle('active', b.dataset.fach === wk.fach));
+  $('#view-title').textContent = wk.fach ? wName(wk.fach) : wk.alle ? 'Alle Fächer' : 'Lernen';
+  $('#top-back').hidden = !wk.fach && !wk.alle;
+  $$('.nc-nav [data-fach]').forEach((b) => b.classList.toggle('active', b.dataset.fach === 'alle' && (wk.alle || !!wk.fach)));
+  $('.nc-nav [data-view="wissen"]').classList.toggle('active', !wk.alle && !wk.fach);
   if (wk.id) { if (box.dataset.key !== key) wArtikel(box, key); return; }
   box.dataset.key = key;
-  if (wk.fach) box.replaceChildren(...wFachseite(wk.fach).filter(Boolean)); else box.replaceChildren(...wStart());
+  if (wk.fach) box.replaceChildren(...wFachseite(wk.fach).filter(Boolean)); else box.replaceChildren(...(wk.alle ? wAlle() : wStart()));
 }
 function wStart() {
-  const w = wData(), last = w.zuletzt.map(wFind).filter(Boolean).slice(0, 3), merk = w.merk.map(wFind).filter(Boolean), tipps = drVorschlaege();
+  const w = wData(), last = w.zuletzt.map(wFind).filter(Boolean).slice(0, 3), merk = w.merk.map(wFind).filter(Boolean), tipps = drVorschlaege().slice(0, 3);
   const n = (f) => wk.index.filter((a) => a.f === f).length;
-  const mine = [...new Set(Object.keys(state.subjects || {}).map(fachOf).filter(Boolean))], rest = Object.keys(W_FAECHER).filter((f) => f !== 'lernen' && !mine.includes(f));
+  const mine = [...new Set(Object.keys(state.subjects || {}).map(fachOf).filter(Boolean))], zeig = mine.length ? mine : ['mathe', 'deutsch', 'englisch', 'bio', 'geschichte', 'physik'];
   const tile = (f) => el('a', { class: 'w-tile', href: `#wissen/${f}` }, wBild(f), el('b', {}, wName(f)), el('span', {}, wPl(n(f), 'Thema', 'Themen')));
   return [
     el('div', { class: 'w-hero' }, nicoBild('liest'), el('h2', {}, 'Was möchtest du verstehen?'),
@@ -101,11 +102,20 @@ function wStart() {
       el('p', {}, 'Zu jedem Thema bekommst du die Erklärung, ein Quiz, Aufgaben und Karteikarten, oft auch interaktive Übungen.')),
     ...(tipps.length ? [wHead('Vorschläge für dich'), el('div', { class: 'w-list' }, tipps.map(([a, grund]) => wRow(a, { fach: true, grund })))] : []),
     ...(last.length ? [wHead('Zuletzt gelesen'), el('div', { class: 'w-list' }, last.map((a) => wRow(a, { fach: true })))] : []),
-    ...(mine.length ? [wHead('Deine Fächer'), el('div', { class: 'w-tiles' }, mine.map(tile))] : []),
-    wHead(mine.length ? 'Weitere Fächer' : 'Alle Fächer'), el('div', { class: 'w-tiles' }, rest.map(tile)),
+    wHead(mine.length ? 'Deine Fächer' : 'Fächer', el('a', { class: 'nc-more', href: '#wissen/alle' }, 'Alle Fächer')), el('div', { class: 'w-tiles' }, zeig.map(tile)),
     el('a', { class: 'w-feature', href: '#wissen/lernen' }, wBild('lernen'), el('div', {}, el('h2', {}, 'Lernen lernen'), el('p', {}, 'Die meisten lernen durch Lesen und Markieren. In Studien schneidet beides schlecht ab. Hier steht, was besser wirkt und wie du es heute anfängst.'), el('span', { class: 'nc-more' }, 'Bereich öffnen', uiIcon('arrow-right')))),
     ...(merk.length ? [wHead('Gemerkt'), el('div', { class: 'w-list' }, merk.map((a) => wRow(a, { fach: true })))] : []),
   ];
+}
+
+// Alle Fächer auf einen Blick, nach Bereichen sortiert
+const W_BEREICHE = [['Mathe und Naturwissenschaften', ['mathe', 'bio', 'chemie', 'physik', 'informatik']], ['Sprachen', ['deutsch', 'englisch', 'franzoesisch', 'spanisch', 'latein']], ['Gesellschaft', ['geschichte', 'geo', 'politik', 'wirtschaft', 'philosophie', 'religion', 'psychologie']], ['Kunst, Musik und Sport', ['kunst', 'music', 'sport']], ['Für jedes Fach', ['lernen']]];
+function wAlle() {
+  const mine = Object.keys(state.subjects || {}).map(fachOf), gelesen = Object.keys(wData().gelesen);
+  return [el('p', { class: 'wa-info' }, 'Jedes Fach hat Erklärungen, Übungen, Quiz und Karteikarten. Such dir eins aus.'), ...W_BEREICHE.flatMap(([titel, l]) => [wHead(titel), el('div', { class: 'wa' }, l.map((f) => {
+    const n = wk.index.filter((a) => a.f === f).length, g = gelesen.filter((k) => k.startsWith(`${f}/`)).length;
+    return el('a', { class: 'wa-f', href: `#wissen/${f}` }, wBild(f), el('span', {}, el('b', {}, wName(f)), el('small', {}, g ? `${g} von ${n} Themen gelesen` : wPl(n, 'Thema', 'Themen'))), mine.includes(f) && el('em', {}, 'Dein Fach'), uiIcon('chevron-right', 'ui-chev'));
+  }))])];
 }
 
 /* ---------- Fachseite ---------- */
@@ -270,24 +280,6 @@ function renderUeben() {
 }
 
 /* ---------- Heute: Was sich jetzt zu lernen lohnt ---------- */
-function learnCard() {
-  const box = $('#today-learn'); if (!box) return;
-  if (!wk.index) { wIndex().then(() => currentView === 'today' && learnCard()).catch(() => {}); box.replaceChildren(); return; }
-  const test = state.events.filter((e) => e.date >= todayIso() && ['test', 'klassenarbeit', 'klausur', 'referat'].includes(e.type) && fachOf(e.subject)).sort((a, b) => a.date.localeCompare(b.date))[0];
-  const parts = [];
-  if (test && daysBetween(todayIso(), test.date) <= 21) {
-    const hits = drThemen(test).slice(0, 3), list = hits.length ? hits : wk.index.filter((a) => a.f === fachOf(test.subject) && wPasst(a)).slice(0, 2);
-    if (list.length) parts.push(tdKopf('library', `Für ${test.subject} am ${parseIso(test.date).toLocaleDateString('de-DE', { weekday: 'long' })}`, el('button', { class: 'nc-more', onclick: () => { drW.test = test.id; showView('ueben'); } }, hits.length ? 'Alles dazu' : 'Thema wählen')), el('div', { class: 'w-list' }, list.map((a) => wRow(a))));
-  }
-  const rep = wDue().slice(0, 3); if (rep.length) parts.push(tdKopf('repeat', 'Themen wiederholen'), el('div', { class: 'w-list' }, rep.map((a) => wRow(a, { fach: true }))));
-  if (!parts.length) {
-    const last = wData().zuletzt.map(wFind).filter(Boolean).slice(0, 2), mine = [...new Set(Object.keys(state.subjects).map(fachOf).filter(Boolean))], day = Math.floor(Date.now() / 864e5);
-    const pool = wk.index.filter((a) => (mine.length ? mine.includes(a.f) : a.f === 'lernen') && wPasst(a) && !wData().gelesen[`${a.f}/${a.i}`]);
-    const tip = pool.length ? pool[(day * 7) % pool.length] : null, list = [...last, tip].filter((x, i, l) => x && l.indexOf(x) === i);
-    if (list.length) parts.push(tdKopf('library', last.length ? 'Weiterlernen' : 'Vorschlag für heute'), el('div', { class: 'w-list' }, list.map((a) => wRow(a, { fach: true }))));
-  }
-  box.replaceChildren(...(parts.length ? [el('div', { class: 'card td-lern' }, parts)] : []));
-}
 // Passt der Lernzettel zur eigenen Klasse? Ohne Angabe passt alles
 function wPasst(a) { const g = parseInt(state.profile?.grade, 10); return !g || g < 5 || (a.v <= g + 1 && a.z >= g - 1); }
 
@@ -357,7 +349,7 @@ $('#top-back').addEventListener('click', () => { if (currentView === 'wissen' &&
 function fachKopf(name) {
   if (!W_FAECHER[name] || name === 'lernen') return;
   const v = $(`#view-${name}`); if (!v) return;
-  $('#top-back').hidden = false; $$('.nc-nav [data-fach]').forEach((b) => b.classList.toggle('active', b.dataset.fach === name));
+  $('#top-back').hidden = false; $$('.nc-nav [data-fach]').forEach((b) => b.classList.add('active'));
   if (!$('.nc-tabrow', v)) v.prepend(fachSuche(name), wTabs(name, 'quiz'));
 }
 { const o = showView; showView = function (name, ...a) { $$('.nc-nav [data-fach].active').forEach((b) => b.classList.remove('active')); const r = o.call(this, name, ...a); fachKopf(name); if (isPractice(name)) $('#top-back').hidden = false; return r; }; }

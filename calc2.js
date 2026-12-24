@@ -75,7 +75,7 @@ function nice(v, digits = 6) {
 const niceBare = (v) => nice(v).replace(/^≈ /, '');
 function out(rows) {
   return el('div', { class: 'x-out' }, rows.filter(Boolean).map((r) => Array.isArray(r)
-    ? el('div', { class: 'x-row' }, el('span', {}, r[0]), el('b', {}, /\^/.test(r[1]) ? cxPretty(r[1]) : r[1]))
+    ? erkXRow(r[0], /\^/.test(r[1]) ? el('b', {}, cxPretty(r[1])) : r[1])
     : typeof r === 'string' ? el('p', { class: 'x-note' }, r) : r));
 }
 function errBox(msg) { return el('p', { class: 'eq-err' }, msg); }
@@ -284,18 +284,17 @@ function anaBody(tab) {
   const cards = [];
   const view = { lo, hi, shade: null, tangent: null };
   if (tab === 'abl') {
-    cards.push(el('div', { class: 'card' }, el('h3', {}, 'Ableitungen'), out([
+    cards.push(el('div', { class: 'card' }, el('h3', {}, 'Ableitungen'), erkAnalysis('abl'), out([
       ['f(x)', fStr],
       ["f′(x)", A.d1 ? pretty(A.d1) : 'nicht symbolisch möglich'],
       ["f″(x)", A.d2 ? pretty(A.d2) : '–'],
       ["f‴(x)", A.d3 ? pretty(A.d3) : '–'],
       A.F && ['Stammfunktion F(x)', `${pretty(A.F)} + C`],
-      'Die Ableitungsregeln (Potenz-, Produkt-, Quotienten- und Kettenregel) wendet der Rechner automatisch an.',
     ])));
   }
   if (tab === 'kd') {
     const ys = A.f(0);
-    cards.push(el('div', { class: 'card' }, el('h3', {}, 'Kurvendiskussion von ', cxPretty(`f(x) = ${fStr}`)), out([
+    cards.push(el('div', { class: 'card' }, el('h3', {}, 'Kurvendiskussion von ', cxPretty(`f(x) = ${fStr}`)), erkAnalysis('kd', { A }), out([
       ['1. Ableitungen', ''],
       A.d1 && ["f′(x)", pretty(A.d1)], A.d2 && ["f″(x)", pretty(A.d2)],
       ['2. Symmetrie', A.sym],
@@ -321,7 +320,7 @@ function anaBody(tab) {
     const area = parts.reduce((s, v) => s + Math.abs(v), 0);
     const Fn = A.F && compileNode(A.F);
     view.shade = { a, b }; view.lo = Math.min(view.lo, a - 1); view.hi = Math.max(view.hi, b + 1);
-    cards.push(el('div', { class: 'card' }, el('h3', {}, `Integral von ${fmtNum(a)} bis ${fmtNum(b)}`), out([
+    cards.push(el('div', { class: 'card' }, el('h3', {}, `Integral von ${fmtNum(a)} bis ${fmtNum(b)}`), erkAnalysis('int', { a, b, val, cuts: inside.length > 0 && parts.some((v) => v < 0) && parts.some((v) => v > 0) }), out([
       A.F && ['Stammfunktion', `F(x) = ${pretty(A.F)}`],
       A.F && ['Rechnung', `F(${fmtNum(b)}) − F(${fmtNum(a)}) = ${niceBare(Fn(b))} − ${Fn(a) < 0 ? `(${niceBare(Fn(a))})` : niceBare(Fn(a))}`],
       [`∫ f(x) dx von ${fmtNum(a)} bis ${fmtNum(b)}`, nice(A.F ? Fn(b) - Fn(a) : val)],
@@ -339,7 +338,7 @@ function anaBody(tab) {
         ['Ergebnis', sameLim(r.left, r.right) ? `lim f(x) = ${limText(r.right)}` : 'Der Grenzwert existiert nicht (links ≠ rechts).'],
         Number.isFinite(A.f(x0)) ? ['Funktionswert f(' + fmtNum(x0) + ')', niceBare(A.f(x0))] : 'f ist an dieser Stelle nicht definiert (Definitionslücke).']
       : [[`lim für x → ${x0 > 0 ? '+∞' : '−∞'}`, limText(r)]];
-    cards.push(el('div', { class: 'card' }, el('h3', {}, 'Grenzwert'), out(rows)));
+    cards.push(el('div', { class: 'card' }, el('h3', {}, 'Grenzwert'), erkAnalysis('lim', { end: !Number.isFinite(x0) }), out(rows)));
   }
   if (tab === 'tan') {
     let x0;
@@ -350,7 +349,7 @@ function anaBody(tab) {
     const coef = (mm) => { const t = niceBare(mm); return t === '1' ? '' : t === '−1' ? '−' : /[/√≈]/.test(t) ? `${t.replace(/^≈ /, '')} · ` : t; };
     const lineStr = (mm, bb) => (Math.abs(bb) < 1e-12 ? `${coef(mm)}x` : `${coef(mm)}x ${bb < 0 ? '−' : '+'} ${niceBare(Math.abs(bb))}`);
     view.tangent = { m, b, x0, y0 };
-    cards.push(el('div', { class: 'card' }, el('h3', {}, `Tangente und Normale bei x₀ = ${fmtNum(x0)}`), out([
+    cards.push(el('div', { class: 'card' }, el('h3', {}, `Tangente und Normale bei x₀ = ${fmtNum(x0)}`), erkAnalysis('tan', { m }), out([
       ['Berührpunkt', `P ${pt(x0, y0)}`], ['Steigung m = f′(x₀)', niceBare(m)],
       ['Tangente', `t(x) = ${lineStr(m, b)}`],
       Math.abs(m) > 1e-12 ? ['Normale', `n(x) = ${lineStr(-1 / m, y0 + x0 / m)}`] : ['Normale', `x = ${fmtNum(x0)} (senkrecht)`],
@@ -618,7 +617,7 @@ function geoBody(task) {
         'Richtung der Schnittgeraden: n₁ × n₂');
     }
   }
-  return el('div', { class: 'card' }, out(rows));
+  return el('div', { class: 'card' }, erkVektor(task), out(rows));
 }
 
 /* =====================================================================
@@ -702,7 +701,7 @@ function matBody() {
       info.push(['Gleichungssystem A · x = b', lgs]);
     }
   }
-  return el('div', { class: 'card' }, out(info), ...blocks);
+  return el('div', { class: 'card' }, erkMatrix(sq, sq ? M.det(A) : 0), out(info), ...blocks);
 }
 const vstrN = (a) => `(${a.map((v) => fmtNum(v, 5)).join(' | ')})`;
 
@@ -747,7 +746,7 @@ function stochBody(tab) {
       [`Formel P(X = ${k})`, `(${n} über ${k}) · ${fmtNum(p)}^${k} · ${fmtNum(1 - p)}^${n - k}`],
       sd > 3 ? `Laplace-Bedingung σ > 3 erfüllt: Die Sigma-Regeln gelten, z. B. liegen etwa 95,4 % der Werte in [μ − 2σ; μ + 2σ] = [${fmtNum(mu - 2 * sd, 4)}; ${fmtNum(mu + 2 * sd, 4)}].` : null,
     ];
-    return [el('div', { class: 'card' }, out(rows)), binomChart(n, p, lo, hi, mu)];
+    return [el('div', { class: 'card' }, erkStoch('bin', { n, k, mu, pk: binomPdf(n, p, k) }), out(rows)), binomChart(n, p, lo, hi, mu)];
   }
   if (tab === 'norm') {
     const mu = v('nMu', '100'), sd = v('nSd', '15'), a = v('nA', '85'), b = v('nB', '115');
@@ -761,7 +760,7 @@ function stochBody(tab) {
       ['Standardisiert', `z = (x − μ) / σ:  z_a = ${fmtNum((a - mu) / sd, 4)},  z_b = ${fmtNum((b - mu) / sd, 4)}`],
       'Sigma-Regeln: P(μ ± σ) ≈ 68,3 %,  P(μ ± 2σ) ≈ 95,4 %,  P(μ ± 3σ) ≈ 99,7 %',
     ];
-    return [el('div', { class: 'card' }, out(rows)), normalChart(mu, sd, a, b)];
+    return [el('div', { class: 'card' }, erkStoch('norm', { a, b, pab: normalCdf(Math.min(a, b), Math.max(a, b), mu, sd) }), out(rows)), normalChart(mu, sd, a, b)];
   }
   if (tab === 'komb') {
     const n = Math.round(v('kN', '10')), k = Math.round(v('kK', '3'));
@@ -769,7 +768,7 @@ function stochBody(tab) {
     const big = (x) => (x > 1e15 ? fmtNum(x) : x.toLocaleString('de-DE'));
     const C = k <= n ? Math.round(Math.exp(lnFact(n) - lnFact(k) - lnFact(n - k))) : 0;
     const P = k <= n ? Math.round(Math.exp(lnFact(n) - lnFact(n - k))) : 0;
-    return el('div', { class: 'card' }, out([
+    return el('div', { class: 'card' }, erkStoch('komb'), out([
       [`n! = ${n}!`, n <= 170 ? big(Math.round(Math.exp(lnFact(n)))) : '(sehr groß)'],
       [`Kombination ohne Wiederholung (n über k)`, big(C)], ['   z. B. Lotto, Auswahl ohne Reihenfolge', `${n}! / (${k}! · ${n - k}!)`],
       ['Variation ohne Wiederholung (Reihenfolge wichtig)', big(P)], ['   Formel', `${n}! / (${n} − ${k})!`],
@@ -782,17 +781,16 @@ function stochBody(tab) {
     if (xsv.length !== ps.length) throw new Error('Gleich viele Werte und Wahrscheinlichkeiten eingeben.');
     const sum = ps.reduce((a, b) => a + b, 0);
     const E = xsv.reduce((s, x, i) => s + x * ps[i], 0), Var = xsv.reduce((s, x, i) => s + (x - E) ** 2 * ps[i], 0);
-    return el('div', { class: 'card' }, out([
+    return el('div', { class: 'card' }, Math.abs(sum - 1) < 1e-9 && erkStoch('zg', { E }), out([
       ['Summe der Wahrscheinlichkeiten', `${fmtNum(sum, 8)} ${Math.abs(sum - 1) < 1e-9 ? '✓' : '⚠︎ sollte 1 sein'}`],
       ['Erwartungswert E(X) = Σ x · P(X = x)', nice(E)], ['Varianz V(X) = Σ (x − E)² · P(X = x)', nice(Var)], ['Standardabweichung σ', nice(Math.sqrt(Var))],
-      'Faires Spiel: Der Erwartungswert des Gewinns ist 0.',
     ]));
   }
   if (tab === 'min') {
     const p = v('sMP', '0,2'), k = Math.round(v('sMK', '1')), a = v('sMA', '0,9');
     if (!(p > 0 && p < 1 && a > 0 && a < 1 && k >= 1)) throw new Error('p und die Wahrscheinlichkeit müssen zwischen 0 und 1 liegen, k mindestens 1.');
     let n = k; while (n < 100000 && 1 - binomCdf(n, p, k - 1) < a) n++;
-    return el('div', { class: 'card' }, out([
+    return el('div', { class: 'card' }, erkStoch('min', { n, k, pn: 1 - binomCdf(n, p, k - 1) }), out([
       [`Kleinstes n mit P(X ≥ ${k}) ≥ ${fmtNum(a)}`, `n = ${n}`],
       [`Probe: P(X ≥ ${k}) bei n = ${n}`, pct(1 - binomCdf(n, p, k - 1))],
       n > k && [`bei n = ${n - 1}`, pct(1 - binomCdf(n - 1, p, k - 1))],

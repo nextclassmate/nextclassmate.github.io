@@ -28,20 +28,20 @@
   <link rel="icon" href="icons/nc-favicon-48.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/nc-apple-180.png">
   <link rel="preload" href="vendor/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=4.9">
-  <link rel="stylesheet" href="schrift.css?v=4.9">
-  <link rel="stylesheet" href="look.css?v=4.9">
-  <link rel="stylesheet" href="sprachen.css?v=4.9">
-  <link rel="stylesheet" href="plan.css?v=4.9">
-  <link rel="stylesheet" href="faecher8.css?v=4.9">
-  <link rel="stylesheet" href="labor.css?v=4.9">
-  <link rel="stylesheet" href="lernen.css?v=4.9">
-  <link rel="stylesheet" href="spiele.css?v=4.9">
-  <link rel="stylesheet" href="heute.css?v=4.9">
-  <link rel="stylesheet" href="rechner.css?v=4.9">
-  <link rel="stylesheet" href="neu.css?v=4.9">
-  <link rel="stylesheet" href="wissen.css?v=4.9">
-  <link rel="stylesheet" href="ansicht.css?v=4.9">
+  <link rel="stylesheet" href="styles.css?v=4.10">
+  <link rel="stylesheet" href="schrift.css?v=4.10">
+  <link rel="stylesheet" href="look.css?v=4.10">
+  <link rel="stylesheet" href="sprachen.css?v=4.10">
+  <link rel="stylesheet" href="plan.css?v=4.10">
+  <link rel="stylesheet" href="faecher8.css?v=4.10">
+  <link rel="stylesheet" href="labor.css?v=4.10">
+  <link rel="stylesheet" href="lernen.css?v=4.10">
+  <link rel="stylesheet" href="spiele.css?v=4.10">
+  <link rel="stylesheet" href="heute.css?v=4.10">
+  <link rel="stylesheet" href="rechner.css?v=4.10">
+  <link rel="stylesheet" href="neu.css?v=4.10">
+  <link rel="stylesheet" href="wissen.css?v=4.10">
+  <link rel="stylesheet" href="ansicht.css?v=4.10">
   <script>
     /* iPhone und iPad vergrößern beim Antippen eines Feldes die ganze Seite und merken sich das. Dann lässt sich alles hin- und herschieben.
        maximum-scale=1 verhindert das und setzt eine alte Vergrößerung zurück. In Safari geht Zoomen mit zwei Fingern weiterhin. */
@@ -344,7 +344,15 @@
               <span id="font-pages"></span>
               <span class="spacer"></span>
               <button class="btn" id="font-share-open">Teilen</button>
-              <button class="btn primary" id="font-copy">Kopieren</button>
+              <button class="btn" id="font-copy">Kopieren</button>
+            </div>
+            <div class="card ms-gn" id="font-gn" hidden>
+              <div class="ms-gn-open"><button type="button" class="btn primary" id="font-gn-open">In GoodNotes öffnen</button><small>Dort kannst du radieren und verschieben (Beta)</small></div>
+              <div class="ms-drag" id="font-drag" hidden>
+                <div class="ms-drag-t"><b>Oder rüberziehen</b><small>Schrift gedrückt halten und in dein Heft ziehen. Als Bild, ohne Radieren.</small></div>
+                <div class="ms-drag-i"><img id="font-drag-img" alt="Deine Schrift ohne Papier, zum Rüberziehen" draggable="true"></div>
+                <div class="ms-drag-n" id="font-drag-nav" hidden><button type="button" class="ms-icon" id="font-drag-prev" aria-label="Vorherige Seite"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="font-drag-page" role="status"></span><button type="button" class="ms-icon" id="font-drag-next" aria-label="Nächste Seite"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+              </div>
             </div>
             <div class="paper-wrap" id="font-pages-wrap"></div>
           </div>
@@ -1085,85 +1093,86 @@
 
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=4.9"></script>
-  <script src="icons.js?v=4.9"></script>
-  <script src="nico.js?v=4.9"></script>
-  <script src="ferien-data.js?v=4.9"></script>
-  <script src="heute.js?v=4.9"></script>
-  <script src="heft.js?v=4.9"></script>
-  <script src="woche.js?v=4.9"></script>
-  <script src="fokus-optik.js?v=4.9"></script>
-  <script src="fokus.js?v=4.9"></script>
-  <script src="app.js?v=4.9"></script>
-  <script src="wissen-lesen.js?v=4.9"></script>
-  <script src="wissen.js?v=4.9"></script>
-  <script src="scan.js?v=4.9"></script>
-  <script src="plan.js?v=4.9"></script>
-  <script src="schrift.js?v=4.9"></script>
-  <script src="schrift-goodnotes.js?v=4.9"></script>
-  <script src="rechner.js?v=4.9"></script>
-  <script src="calc.js?v=4.9"></script>
-  <script src="calc2.js?v=4.9"></script>
-  <script src="rechner2.js?v=4.9"></script>
-  <script src="music.js?v=4.9"></script>
-  <script src="music2.js?v=4.9"></script>
-  <script src="music3.js?v=4.9"></script>
-  <script src="mathsprint.js?v=4.9"></script>
-  <script src="geo-data.js?v=4.9"></script>
-  <script src="quizarten.js?v=4.9"></script>
-  <script src="faecher.js?v=4.9"></script>
-  <script src="lernspiele.js?v=4.9"></script>
-  <script src="faecher2.js?v=4.9"></script>
-  <script src="englisch2.js?v=4.9"></script>
-  <script src="chemie.js?v=4.9"></script>
-  <script src="chemie2.js?v=4.9"></script>
-  <script src="bio2.js?v=4.9"></script>
-  <script src="bio3.js?v=4.9"></script>
-  <script src="mathe3.js?v=4.9"></script>
-  <script src="mathe4.js?v=4.9"></script>
-  <script src="deutsch3.js?v=4.9"></script>
-  <script src="faecher3.js?v=4.9"></script>
-  <script src="physik.js?v=4.9"></script>
-  <script src="faecher4.js?v=4.9"></script>
-  <script src="faecher5.js?v=4.9"></script>
-  <script src="faecher6.js?v=4.9"></script>
-  <script src="faecher7.js?v=4.9"></script>
-  <script src="sprachen.js?v=4.9"></script>
-  <script src="latein2.js?v=4.9"></script>
-  <script src="englisch3.js?v=4.9"></script>
-  <script src="deutsch4.js?v=4.9"></script>
-  <script src="franzoesisch2.js?v=4.9"></script>
-  <script src="spanisch2.js?v=4.9"></script>
-  <script src="insta.js?v=4.9"></script>
-  <script src="werkzeug.js?v=4.9"></script>
-  <script src="mathe5.js?v=4.9"></script>
-  <script src="mathe6.js?v=4.9"></script>
-  <script src="physik2.js?v=4.9"></script>
-  <script src="info2.js?v=4.9"></script>
-  <script src="chemie3.js?v=4.9"></script>
-  <script src="bio4.js?v=4.9"></script>
-  <script src="spiele.js?v=4.9"></script>
-  <script src="arcade.js?v=4.9"></script>
-  <script src="cooldown.js?v=4.9"></script>
-  <script src="vorschau.js?v=4.9"></script>
-  <script src="geo-world.js?v=4.9"></script>
-  <script src="geo.js?v=4.9"></script>
-  <script src="geo2.js?v=4.9"></script>
-  <script src="bausteine8.js?v=4.9"></script>
-  <script src="geo3.js?v=4.9"></script>
-  <script src="geschichte8.js?v=4.9"></script>
-  <script src="religion8.js?v=4.9"></script>
-  <script src="politik8.js?v=4.9"></script>
-  <script src="kunst8.js?v=4.9"></script>
-  <script src="musik8.js?v=4.9"></script>
-  <script src="fragen2.js?v=4.9"></script>
-  <script src="mascot.js?v=4.9"></script>
-  <script src="karten.js?v=4.9"></script>
-  <script src="tages.js?v=4.9"></script>
-  <script src="retention.js?v=4.9"></script>
-  <script src="entdecken.js?v=4.9"></script>
-  <script src="themen.js?v=4.9"></script>
-  <script src="dran.js?v=4.9"></script>
-  <script src="hilfe.js?v=4.9"></script>
+  <script src="config.js?v=4.10"></script>
+  <script src="icons.js?v=4.10"></script>
+  <script src="nico.js?v=4.10"></script>
+  <script src="ferien-data.js?v=4.10"></script>
+  <script src="heute.js?v=4.10"></script>
+  <script src="heft.js?v=4.10"></script>
+  <script src="woche.js?v=4.10"></script>
+  <script src="fokus-optik.js?v=4.10"></script>
+  <script src="fokus.js?v=4.10"></script>
+  <script src="app.js?v=4.10"></script>
+  <script src="wissen-lesen.js?v=4.10"></script>
+  <script src="wissen.js?v=4.10"></script>
+  <script src="scan.js?v=4.10"></script>
+  <script src="plan.js?v=4.10"></script>
+  <script src="schrift.js?v=4.10"></script>
+  <script src="schrift-goodnotes.js?v=4.10"></script>
+  <script src="rechner.js?v=4.10"></script>
+  <script src="calc.js?v=4.10"></script>
+  <script src="calc2.js?v=4.10"></script>
+  <script src="rechner2.js?v=4.10"></script>
+  <script src="rechner3.js?v=4.10"></script>
+  <script src="music.js?v=4.10"></script>
+  <script src="music2.js?v=4.10"></script>
+  <script src="music3.js?v=4.10"></script>
+  <script src="mathsprint.js?v=4.10"></script>
+  <script src="geo-data.js?v=4.10"></script>
+  <script src="quizarten.js?v=4.10"></script>
+  <script src="faecher.js?v=4.10"></script>
+  <script src="lernspiele.js?v=4.10"></script>
+  <script src="faecher2.js?v=4.10"></script>
+  <script src="englisch2.js?v=4.10"></script>
+  <script src="chemie.js?v=4.10"></script>
+  <script src="chemie2.js?v=4.10"></script>
+  <script src="bio2.js?v=4.10"></script>
+  <script src="bio3.js?v=4.10"></script>
+  <script src="mathe3.js?v=4.10"></script>
+  <script src="mathe4.js?v=4.10"></script>
+  <script src="deutsch3.js?v=4.10"></script>
+  <script src="faecher3.js?v=4.10"></script>
+  <script src="physik.js?v=4.10"></script>
+  <script src="faecher4.js?v=4.10"></script>
+  <script src="faecher5.js?v=4.10"></script>
+  <script src="faecher6.js?v=4.10"></script>
+  <script src="faecher7.js?v=4.10"></script>
+  <script src="sprachen.js?v=4.10"></script>
+  <script src="latein2.js?v=4.10"></script>
+  <script src="englisch3.js?v=4.10"></script>
+  <script src="deutsch4.js?v=4.10"></script>
+  <script src="franzoesisch2.js?v=4.10"></script>
+  <script src="spanisch2.js?v=4.10"></script>
+  <script src="insta.js?v=4.10"></script>
+  <script src="werkzeug.js?v=4.10"></script>
+  <script src="mathe5.js?v=4.10"></script>
+  <script src="mathe6.js?v=4.10"></script>
+  <script src="physik2.js?v=4.10"></script>
+  <script src="info2.js?v=4.10"></script>
+  <script src="chemie3.js?v=4.10"></script>
+  <script src="bio4.js?v=4.10"></script>
+  <script src="spiele.js?v=4.10"></script>
+  <script src="arcade.js?v=4.10"></script>
+  <script src="cooldown.js?v=4.10"></script>
+  <script src="vorschau.js?v=4.10"></script>
+  <script src="geo-world.js?v=4.10"></script>
+  <script src="geo.js?v=4.10"></script>
+  <script src="geo2.js?v=4.10"></script>
+  <script src="bausteine8.js?v=4.10"></script>
+  <script src="geo3.js?v=4.10"></script>
+  <script src="geschichte8.js?v=4.10"></script>
+  <script src="religion8.js?v=4.10"></script>
+  <script src="politik8.js?v=4.10"></script>
+  <script src="kunst8.js?v=4.10"></script>
+  <script src="musik8.js?v=4.10"></script>
+  <script src="fragen2.js?v=4.10"></script>
+  <script src="mascot.js?v=4.10"></script>
+  <script src="karten.js?v=4.10"></script>
+  <script src="tages.js?v=4.10"></script>
+  <script src="retention.js?v=4.10"></script>
+  <script src="entdecken.js?v=4.10"></script>
+  <script src="themen.js?v=4.10"></script>
+  <script src="dran.js?v=4.10"></script>
+  <script src="hilfe.js?v=4.10"></script>
 </body>
 </html>

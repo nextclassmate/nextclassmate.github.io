@@ -921,7 +921,7 @@ function renderEvents() {
   const upcoming = state.events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
   const past = state.events.filter((e) => e.date < today).sort((a, b) => b.date.localeCompare(a.date));
   if (!upcoming.length && !past.length) {
-    box.replaceChildren(typeof ncEmpty === 'function' ? ncEmpty(uiIcon('calendar-check'), 'Noch keine Termine', 'Trag Tests und Klassenarbeiten ein. Dann siehst du immer, wie viele Tage noch bleiben.', ['📝 Mathe-Klassenarbeit, noch 9 Tage', '🎤 Referat in Bio, noch 13 Tage'], '＋ Termin eintragen') : el('div', { class: 'empty-state' }, 'Noch keine Termine. Tippe auf ＋, um z. B. eine Klassenarbeit einzutragen.'));
+    box.replaceChildren(...drTermine(), ...drFerienListe());
     return;
   }
   const parts = [];
@@ -941,7 +941,7 @@ function renderEvents() {
   if (past.length) {
     parts.push(el('h3', { class: 'group' }, 'Vergangen'), el('div', { class: 'list-card' }, el('ul', { class: 'list' }, past.slice(0, 20).map(eventItem))));
   }
-  box.replaceChildren(...parts);
+  box.replaceChildren(...parts, ...drFerienListe());
 }
 
 /* Einstellungen */
@@ -950,6 +950,7 @@ function renderSettings() {
   renderNotifyInfo();
   renderPatternPicker();
   renderBackupInfo();
+  $('#set-v-klasse').textContent = state.profile?.grade ? `Klasse ${state.profile.grade}`.replace(/^Klasse (?=\D)/, '') : '';
   $('#p-name').value = state.profile?.name || '';
   $('#p-school').value = state.profile?.school || '';
   $('#p-grade-label').textContent = fillGradeSelect($('#p-grade'), state.profile?.school, state.profile?.grade, '–').label;
@@ -958,6 +959,7 @@ function renderSettings() {
   $$('#accent-picker button').forEach((b) => {
     b.classList.toggle('active', b.dataset.accent === (state.settings.accent || 'tinte'));
     const locked = !state.rewards.ownedAccents.includes(b.dataset.accent);
+    b.hidden = !accentZeigen(b.dataset.accent);
     b.classList.toggle('locked', locked);
     b.textContent = locked ? '🔒' : '';
   });
@@ -1381,12 +1383,12 @@ function openEvent(e = null, preset = null) {
   const f = $('form', dlgEvent);
   $('#event-title').textContent = e ? 'Test bearbeiten' : 'Test eintragen';
   $('#event-delete').hidden = !e;
-  f.type.value = e ? e.type : 'test';
+  f.type.value = e ? e.type : preset?.type || 'test';
   f.title.value = e ? e.title : '';
   f.subject.value = e ? e.subject : (preset?.subject || '');
   f.date.value = e ? e.date : (preset?.date || iso(addDays(new Date(), 7)));
   f.note.value = e ? e.note || '' : '';
-  dlgEvent.showModal();
+  drEventThemen(); dlgEvent.showModal();
 }
 /* ---------- Kalender: Tests und Hausaufgaben in den eigenen Kalender ---------- */
 // .ics-Datei: öffnet sich auf dem iPhone direkt im Apple-Kalender, funktioniert auch mit Outlook und Android
@@ -2499,6 +2501,10 @@ const TREES = [
   { kind: 'kirsche', icon: '🌸', name: 'Kirschblüte', price: 60 },
   { kind: 'kaktus', icon: '🌵', name: 'Kaktus', price: 20 },
 ];
+// Kleine Auswahl; früher gekaufte Farben und Hintergründe bleiben sichtbar
+const ACCENT_WAHL = ['tinte', 'gruen', 'lila', 'rot'], PATTERN_WAHL = ['keins', 'punkte', 'karo', 'wellen', 'terrazzo'];
+const accentZeigen = (a) => ACCENT_WAHL.includes(a) || state.rewards.ownedAccents.includes(a) || state.settings.accent === a;
+const patternZeigen = (k) => PATTERN_WAHL.includes(k) || state.settings.pattern === k || (PATTERNS[k].price > 0 && ownedPatterns().includes(k));
 const ACCENT_NAMES = { tinte: 'Tinte', lila: 'Lila', blau: 'Blau', gruen: 'Grün', gelb: 'Gelb', pink: 'Pink', rot: 'Rot' };
 
 function normalizeRewards(r = {}, settings = {}) {
@@ -2697,16 +2703,10 @@ function renderRewards() {
   renderPatternShop();
   $('#rewards-insta').replaceChildren(...[instaCard()].filter(Boolean));
   $('#rewards-hero').replaceChildren(
-    el('div', { class: 'lv-row' },
-      el('div', {}, el('p', { class: 'date' }, 'Deine Münzen'), el('div', { class: 'big-avg' }, `${r.coins}`)),
-      el('div', { class: 'lv-badge' }, el('b', {}, lv.level), el('span', {}, 'Level'))),
-    el('div', { class: 'lv-name' }, `${lv.name} · noch ${lv.toNext} Münzen bis Level ${lv.level + 1}`),
-    el('div', { class: 'lv-bar' }, el('span', { style: `width:${Math.round(lv.progress * 100)}%` })),
-    el('div', { class: 'chips' },
-      el('span', { class: 'chip' }, s ? `🔥 ${s} ${s === 1 ? 'Tag' : 'Tage'} in Folge` : '🔥 Starte heute eine Serie'),
-      r.freezes > 0 && el('span', { class: 'chip' }, `🧊 ${r.freezes} Serien-Retter`),
-      el('span', { class: 'chip' }, `${r.total} insgesamt verdient`),
-      r.focusMinutes > 0 && el('span', { class: 'chip' }, `⏱ ${r.focusMinutes} Min. Fokus`)),
+    el('div', { class: 'be-kopf' }, el('img', { src: 'img/szene/muenzen.webp', alt: '', width: 480, height: 480 }),
+      el('div', {}, el('p', {}, 'Deine Münzen'), el('b', { class: 'be-zahl' }, r.coins),
+        el('div', { class: 'be-level' }, el('span', {}, `Level ${lv.level}, ${lv.name}`), el('span', {}, `noch ${lv.toNext}`)), el('div', { class: 'ui-bar' }, el('i', { style: `width:${Math.round(lv.progress * 100)}%` })))),
+    el('div', { class: 'td-blick' }, [[s, s === 1 ? 'Tag in Folge' : 'Tage in Folge'], [r.total, 'Münzen verdient'], [r.focusMinutes, 'Fokus-Minuten']].map(([n, t]) => el('div', {}, el('b', {}, n), el('span', {}, t)))),
   );
   $('#shop-freeze').replaceChildren(
     el('div', { class: 'freeze-info' },
@@ -2716,7 +2716,7 @@ function renderRewards() {
         el('p', { class: 'muted small' }, 'Warst du mal nicht da? Dann rettet er automatisch deine Serie für einen Schultag.'),
         el('div', { class: 'freeze-slots' }, Array.from({ length: FREEZE_MAX }, (_, i) => el('span', { class: i < r.freezes ? 'on' : '' }, uiIcon('snowflake'))))),
       el('button', { class: 'btn primary', disabled: r.freezes >= FREEZE_MAX, onclick: buyFreeze }, r.freezes >= FREEZE_MAX ? 'Voll' : `${FREEZE_PRICE} Münzen`)));
-  $('#shop-colors').replaceChildren(...Object.keys(ACCENT_NAMES).map((a) => {
+  $('#shop-colors').replaceChildren(...Object.keys(ACCENT_NAMES).filter(accentZeigen).map((a) => {
     const owned = r.ownedAccents.includes(a);
     return el('button', { class: `shop-item ${owned ? 'owned' : ''}`, onclick: () => {
       if (owned) { state.settings.accent = a; save(); applyTheme(); render(); } else buyAccent(a);
@@ -2942,7 +2942,7 @@ function questsCard(compact = false) {
       questRing(items, q),
       el('h2', {}, 'Tagesziele'),
       el('span', { class: 'spacer' }),
-      el('span', { class: `q-count ${done === 3 ? 'all' : ''}` }, done === 3 ? 'Alles geschafft! 🎉' : 'Bonus +15 Münzen')),
+      el('span', { class: `q-count ${done === 3 ? 'all' : ''}` }, done === 3 ? 'Alles geschafft' : 'Bonus +15 Münzen')),
     el('div', { class: 'q-list' }, items.map((i) => el('button', { class: `q-item ${q[i.k] ? 'done' : ''}`, onclick: i.go },
       el('span', { class: 'q-icon' }, uiIcon(q[i.k] ? 'check' : i.icon)),
       el('span', { class: 'q-text' }, i.text),
@@ -3029,7 +3029,7 @@ function buyPattern(k) {
 }
 function renderPatternPicker() {
   const cur = state.settings.pattern || 'keins';
-  $('#pattern-picker').replaceChildren(...PATTERN_KEYS.map((k) => {
+  $('#pattern-picker').replaceChildren(...PATTERN_KEYS.filter(patternZeigen).map((k) => {
     const owned = ownedPatterns().includes(k);
     const t = patternTile(k, () => choosePattern(k), `${k === cur ? 'active' : ''} ${owned ? '' : 'locked'}`);
     if (!owned) t.append(el('span', { class: 'pat-price' }, `🔒 ${PATTERNS[k].price}`));
@@ -3037,7 +3037,7 @@ function renderPatternPicker() {
   }));
 }
 function renderPatternShop() {
-  $('#shop-patterns').replaceChildren(...PATTERN_KEYS.filter((k) => PATTERNS[k].price > 0).map((k) => {
+  $('#shop-patterns').replaceChildren(...PATTERN_KEYS.filter((k) => PATTERNS[k].price > 0 && patternZeigen(k)).map((k) => {
     const owned = ownedPatterns().includes(k);
     const t = patternTile(k, () => choosePattern(k), owned ? 'owned' : '');
     t.append(el('b', { class: 'pat-cost' }, owned ? ((state.settings.pattern === k) ? 'aktiv' : 'gekauft') : `${PATTERNS[k].price} Münzen`));

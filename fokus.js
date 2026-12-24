@@ -9,12 +9,12 @@ const fokusLaden = (k) => { try { return JSON.parse(localStorage.getItem(k)); } 
 let fokusTick = null, fokusWach = null, fokusStopp = 0;
 
 /* ---------- Einstellen ---------- */
-const fokusW = { min: 25, runden: 1, hw: null, text: '' };
+const fokusW = { min: 25, runden: 1, hw: null, text: '', optik: 'schlicht' };
 function openFocusPicker() { showView('fokus'); }
-function fokusMerken() { localStorage.setItem(FOCUS_WAHL, JSON.stringify({ min: fokusW.min, runden: fokusW.runden })); }
+function fokusMerken() { localStorage.setItem(FOCUS_WAHL, JSON.stringify({ min: fokusW.min, runden: fokusW.runden, optik: fokusW.optik })); }
 function renderFokus() {
   const box = $('#fokus-main'); if (box.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;
-  const alt = fokusLaden(FOCUS_WAHL); if (alt) { fokusW.min = Math.min(90, Math.max(5, Number(alt.min) || 25)); fokusW.runden = Math.min(4, Math.max(1, Number(alt.runden) || 1)); }
+  const alt = fokusLaden(FOCUS_WAHL); if (alt) { fokusW.min = Math.min(90, Math.max(5, Number(alt.min) || 25)); fokusW.runden = Math.min(4, Math.max(1, Number(alt.runden) || 1)); fokusW.optik = FO_ARTEN.some(([k]) => k === alt.optik) ? alt.optik : 'schlicht'; }
   const offen = state.homework.filter((h) => !h.done).sort((a, b) => a.due.localeCompare(b.due)).slice(0, 4);
   if (!offen.some((h) => h.id === fokusW.hw)) fokusW.hw = null;
   const set = (o) => { Object.assign(fokusW, o); fokusMerken(); renderFokus(); buzz(5); };
@@ -36,11 +36,14 @@ function renderFokus() {
       el('h2', {}, 'Wie viele Runden?'),
       el('div', { class: 'fk-vor', role: 'group', 'aria-label': 'Runden' }, [1, 2, 3, 4].map((n) => el('button', { type: 'button', class: fokusW.runden === n ? 'active' : '', onclick: () => set({ runden: n }) }, n))),
       fokusW.runden > 1 && el('p', { class: 'muted small' }, `Dazwischen sind je ${FOCUS_PAUSE} Minuten Pause.`),
+      el('h2', {}, 'Hintergrund'),
+      el('div', { class: 'fk-optiken', role: 'group', 'aria-label': 'Hintergrund' }, FO_ARTEN.map(([k, n]) => el('button', { type: 'button', class: fokusW.optik === k ? 'active' : '', 'aria-pressed': String(fokusW.optik === k), onclick: () => set({ optik: k }) }, el('canvas', { 'data-o': k, 'aria-hidden': 'true' }), el('span', {}, n)))),
       el('button', { type: 'button', class: 'btn primary fk-los', onclick: () => startFocus(fokusW.min, true) }, uiIcon('play'), 'Starten'), info),
     el('div', { class: 'fk-b' },
       el('h2', {}, 'Woran arbeitest du?'),
       el('div', { class: 'fk-liste' }, offen.map((h) => wahl(h.text || 'Hausaufgabe', fokusW.hw === h.id, () => { fokusW.hw = fokusW.hw === h.id ? null : h.id; fokusW.text = ''; renderFokus(); }, h.subject)), eigen),
       fokusWoche())));
+  $$('.fk-optiken canvas', box).forEach((c) => foBild(c, c.dataset.o));
 }
 function fokusWoche() {
   const mo = addDays(new Date(), -weekdayIndex(new Date())), tage = Array.from({ length: 7 }, (_, i) => iso(addDays(mo, i))), w = tage.map((d) => state.stats[d]?.focusMin || 0), max = Math.max(30, ...w), sum = w.reduce((a, b) => a + b, 0);
@@ -51,7 +54,7 @@ function fokusWoche() {
 /* ---------- Läuft ---------- */
 function startFocus(min, plan = false) {
   const h = plan && fokusW.hw && state.homework.find((x) => x.id === fokusW.hw);
-  const f = { min, end: Date.now() + min * 60000, phase: 'fokus', runde: 1, runden: plan ? fokusW.runden : 1, hw: h ? h.id : null, was: h ? `${h.subject ? `${h.subject}: ` : ''}${h.text || 'Hausaufgabe'}` : plan ? fokusW.text.trim() : '' };
+  const f = { min, end: Date.now() + min * 60000, phase: 'fokus', runde: 1, runden: plan ? fokusW.runden : 1, hw: h ? h.id : null, optik: fokusLaden(FOCUS_WAHL)?.optik || fokusW.optik, was: h ? `${h.subject ? `${h.subject}: ` : ''}${h.text || 'Hausaufgabe'}` : plan ? fokusW.text.trim() : '' };
   localStorage.setItem(FOCUS_KEY, JSON.stringify(f)); showFocus();
 }
 const fokusRest = (f) => Math.max(0, f.halt != null ? f.halt : f.end - Date.now());
@@ -68,6 +71,7 @@ function showFocus() {
   $('#fk-r-stop').textContent = pause ? 'Pause überspringen' : 'Beenden';
   $('#fk-r-end').textContent = halt ? '' : `bis ${new Date(f.end).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr`;
   $('#fk-r-dots').replaceChildren(...(f.runden > 1 ? Array.from({ length: f.runden }, (_, i) => el('i', { class: i < f.runde - 1 || (pause && i < f.runde) ? 'voll' : i === f.runde - 1 ? 'jetzt' : '' })) : []));
+  dlg.classList.toggle('bild', !!FO_MALEN[f.optik]); foStart($('#fk-optik'), f.optik, !halt);
   fokusLicht(!halt); clearInterval(fokusTick);
   const tick = () => {
     const left = fokusRest(f), s = Math.ceil(left / 1000);
@@ -85,7 +89,7 @@ function fokusWeiter(f) {
   localStorage.removeItem(FOCUS_KEY); fokusZu(); earn(fokusCoins(f.min), `${f.min} Min. Fokus geschafft`, 'focus'); render(); fokusFertig(f);
 }
 function fokusNeu(f, o) { const n = { ...f, ...o }; delete n.halt; localStorage.setItem(FOCUS_KEY, JSON.stringify(n)); showFocus(); }
-function fokusZu() { clearInterval(fokusTick); fokusLicht(false); const d = $('#dlg-focus'); if (d.open) d.close(); }
+function fokusZu() { clearInterval(fokusTick); foStopp(); fokusLicht(false); const d = $('#dlg-focus'); if (d.open) d.close(); }
 function fokusFertig(f) {
   const h = f.hw && state.homework.find((x) => x.id === f.hw && !x.done), dlg = el('dialog', { class: 'fk-fertig' }), zu = () => dlg.close();
   dlg.append(el('div', { class: 'dlg' }, el('h2', {}, 'Geschafft'), el('p', {}, `Du hast ${fmtDuration(f.min * f.runden)} konzentriert gearbeitet${f.was && !h ? `: ${f.was}` : ''}.`),
@@ -107,6 +111,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (f.phase === 'pause') return fokusWeiter(f);
     if (Date.now() - fokusStopp > 4000) { fokusStopp = Date.now(); $('#fk-r-stop').textContent = 'Wirklich beenden?'; setTimeout(() => { if ($('#fk-r-stop').textContent === 'Wirklich beenden?') $('#fk-r-stop').textContent = 'Beenden'; }, 4000); return; }
     localStorage.removeItem(FOCUS_KEY); fokusZu(); toast('Timer beendet');
+  });
+  $('#fk-r-optik').addEventListener('click', () => {
+    const f = fokusLaden(FOCUS_KEY); if (!f) return; const i = FO_ARTEN.findIndex(([k]) => k === f.optik);
+    f.optik = fokusW.optik = FO_ARTEN[(Math.max(0, i) + 1) % FO_ARTEN.length][0]; localStorage.setItem(FOCUS_KEY, JSON.stringify(f)); fokusMerken(); showFocus();
   });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && dlg.open) showFocus(); });
   showFocus(); // läuft noch ein Timer, zum Beispiel nach dem Neuladen?

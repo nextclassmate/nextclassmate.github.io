@@ -23,6 +23,11 @@ function ncTrack(k, n, force) {
   ncQ.push({ k, n: n == null ? null : String(n).slice(0, 300), v: NC_VER, w: typeof currentView === 'string' ? currentView : '' });
   clearTimeout(ncTrack.t); ncTrack.t = setTimeout(ncFlush, 5000);
 }
+// Eigenes Feedback geht sofort und einzeln raus, damit wir ehrlich sagen können, ob es angekommen ist
+async function ncFeedbackSenden(text) {
+  if (typeof sb !== 'function' || !ncCanSend() || !navigator.onLine) return false;
+  try { await sb('/rest/v1/rpc/log_events', { method: 'POST', body: { pdevice: `s-${ncSession}`, pevents: [{ k: 'feedback', n: text.slice(0, 300), v: NC_VER, w: typeof currentView === 'string' ? currentView : '' }] } }); return true; } catch (e) { return false; }
+}
 async function ncFlush() {
   if (!ncQ.length || ncOff || typeof sb !== 'function' || typeof accountsOn !== 'function' || !accountsOn() || !navigator.onLine) return;
   const batch = ncQ.splice(0, 40);
@@ -123,11 +128,12 @@ function ncFeedbackForm(dlg, mood, onDone) {
     el('p', { class: 'muted small' }, ncCanSend() ? 'Ohne Namen: Wir sehen nicht, wer es geschickt hat. Bitte schreib keine persönlichen Daten hinein.' : 'Schreib uns einfach eine E-Mail. Dein E-Mail-Programm öffnet sich mit deinem Text.'),
     ta, el('label', { class: 'nc-check' }, withCrash, ' Technische Infos mitschicken (Version, letzte Fehlermeldung)'),
     el('div', { class: 'row gap' },
-      ncCanSend() && el('button', { class: 'btn primary grow', onclick: () => {
-        const txt = ta.value.trim(); if (!txt) { ta.focus(); toast?.('Schreib kurz, was dir auffällt 🙂'); return; }
+      ncCanSend() && el('button', { class: 'btn primary grow', onclick: async (ev) => {
+        const knopf = ev.currentTarget, txt = ta.value.trim(); if (!txt) { ta.focus(); toast?.('Schreib kurz, was dir auffällt 🙂'); return; }
         let crash = ''; if (withCrash.checked) { try { const c = (JSON.parse(localStorage.getItem('schulplaner.crashes')) || [])[0]; if (c) crash = ` | Fehler: ${c.msg} @ ${c.src}`; } catch (e) { /* egal */ } }
-        ncTrack('feedback', `${mood}: ${txt}${crash}`.slice(0, 300), true); ncFlush();
-        toast?.('Danke! Dein Feedback ist angekommen 💜'); onDone();
+        knopf.disabled = true; knopf.textContent = 'Wird gesendet …';
+        const ok = await ncFeedbackSenden(`${mood}: ${txt}${crash}`); knopf.disabled = false; knopf.textContent = 'Abschicken';
+        if (ok) { toast?.('Danke! Dein Feedback ist angekommen.'); onDone(); } else toast?.('Das hat nicht geklappt. Dein Text ist noch da. Versuch es gleich nochmal oder schick ihn per E-Mail.');
       } }, 'Abschicken'),
       el('button', { class: ncCanSend() ? 'btn' : 'btn primary grow', onclick: () => { const body = `${ta.value}\n\n---\nVersion: ${NC_VER}\nGerät: ${navigator.userAgent}`; location.href = `mailto:leopold.beuer@icloud.com?subject=${encodeURIComponent('NextClassmate: Feedback')}&body=${encodeURIComponent(body)}`; onDone(); } }, 'Per E-Mail')),
     el('button', { class: 'btn nc-later', onclick: onDone }, 'Abbrechen')));

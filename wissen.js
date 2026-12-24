@@ -69,11 +69,11 @@ function wRate(key, n) {
 const wDue = () => Object.entries(wData().gelesen).filter(([, x]) => x.d <= todayIso()).sort((a, b) => a[1].d.localeCompare(b[1].d)).map(([k]) => wFind(k)).filter(Boolean);
 
 /* ---------- Bausteine ---------- */
-function wRow(a, { fach = false } = {}) {
+function wRow(a, { fach = false, grund = '' } = {}) {
   const key = `${a.f}/${a.i}`, r = wData().gelesen[key];
   return el('a', { class: 'w-row', href: `#wissen/${key}` },
     el('span', { class: 'w-row-t' }, el('b', {}, a.t), el('span', {}, a.k)),
-    el('span', { class: 'w-row-m' }, fach && el('span', {}, wName(a.f)), el('span', {}, wLevel(a)), r && el('span', { class: `w-state r${r.r}` }, W_RATE[r.r][0])));
+    el('span', { class: 'w-row-m' }, grund && el('span', { class: 'w-grund' }, grund), fach && el('span', {}, wName(a.f)), el('span', {}, wLevel(a)), r && el('span', { class: `w-state r${r.r}` }, W_RATE[r.r][0])));
 }
 const wHead = (t, extra) => el('div', { class: 'nc-h' }, el('h2', {}, t), extra);
 const wFail = () => el('div', { class: 'nc-leer' }, el('p', {}, 'Die Themen konnten nicht geladen werden. Prüfe deine Internetverbindung.'), el('button', { class: 'btn', onclick: () => render() }, 'Nochmal versuchen'));
@@ -91,7 +91,7 @@ function renderWissen() {
   if (wk.fach) box.replaceChildren(...wFachseite(wk.fach).filter(Boolean)); else box.replaceChildren(...wStart());
 }
 function wStart() {
-  const w = wData(), last = w.zuletzt.map(wFind).filter(Boolean).slice(0, 3), merk = w.merk.map(wFind).filter(Boolean), due = wDue().slice(0, 3);
+  const w = wData(), last = w.zuletzt.map(wFind).filter(Boolean).slice(0, 3), merk = w.merk.map(wFind).filter(Boolean), tipps = drVorschlaege();
   const n = (f) => wk.index.filter((a) => a.f === f).length;
   const mine = [...new Set(Object.keys(state.subjects || {}).map(fachOf).filter(Boolean))], rest = Object.keys(W_FAECHER).filter((f) => f !== 'lernen' && !mine.includes(f));
   const tile = (f) => el('a', { class: 'w-tile', href: `#wissen/${f}` }, wBild(f), el('b', {}, wName(f)), el('span', {}, wPl(n(f), 'Thema', 'Themen')));
@@ -99,7 +99,7 @@ function wStart() {
     el('div', { class: 'w-hero' }, el('h2', {}, 'Was möchtest du verstehen?'),
       el('button', { class: 'w-search', onclick: () => sucheAuf() }, uiIcon('search'), el('span', {}, 'Thema eingeben, z. B. Fotosynthese')),
       el('p', {}, 'Zu jedem Thema bekommst du die Erklärung, ein Quiz, Aufgaben und Karteikarten, oft auch interaktive Übungen.')),
-    ...(due.length ? [wHead('Heute wiederholen'), el('div', { class: 'w-list' }, due.map((a) => wRow(a, { fach: true })))] : []),
+    ...(tipps.length ? [wHead('Vorschläge für dich'), el('div', { class: 'w-list' }, tipps.map(([a, grund]) => wRow(a, { fach: true, grund })))] : []),
     ...(last.length ? [wHead('Zuletzt gelesen'), el('div', { class: 'w-list' }, last.map((a) => wRow(a, { fach: true })))] : []),
     ...(mine.length ? [wHead('Deine Fächer'), el('div', { class: 'w-tiles' }, mine.map(tile))] : []),
     wHead(mine.length ? 'Weitere Fächer' : 'Alle Fächer'), el('div', { class: 'w-tiles' }, rest.map(tile)),
@@ -245,8 +245,11 @@ function renderUeben() {
   const sel = el('select', { 'aria-label': 'Fach', onchange: (e) => { wMix.fach = e.target.value || null; } }, el('option', { value: '' }, Object.keys(state.subjects).some((s) => fachOf(s)) ? 'Meine Fächer' : 'Alle Fächer'), Object.entries(W_FAECHER).map(([k, n]) => el('option', { value: k, selected: wMix.fach === k }, n)));
   const st = el('select', { 'aria-label': 'Klassenstufe', onchange: (e) => { wMix.stufe = e.target.value; } }, Object.entries(W_STUFEN).map(([k, [n]]) => el('option', { value: k, selected: wMix.stufe === k }, k === 'alle' ? 'Alle Klassen' : n)));
   const kachel = (ic, t, sub, go, farbe) => el('button', { class: 'ue-k', style: `--c:${farbe}`, onclick: go }, uiIcon(ic), el('b', {}, t), el('span', {}, sub));
-  const tipps = enTipps(10), quiz = enSortiert(Object.keys(W_FAECHER).filter(wHasQuiz));
+  const tipps = enTipps(10), heute = drSchultag().f, quiz = enSortiert(Object.keys(W_FAECHER).filter(wHasQuiz)).sort((a, b) => heute.includes(b) - heute.includes(a));
   box.replaceChildren(...[
+    el('button', { class: 'w-search ue-suche', onclick: () => sucheAuf() }, uiIcon('search'), el('span', {}, 'Thema eingeben, z. B. Fotosynthese')),
+    drTestKarte(renderUeben),
+    ...(drFaecher() || []),
     due > 0 && el('button', { class: 'ue-dran', onclick: () => startLearn(decks(), false) }, el('b', {}, due), el('span', {}, due === 1 ? 'Karteikarte ist heute dran' : 'Karteikarten sind heute dran'), el('span', { class: 'nc-more' }, 'Lernen', uiIcon('arrow-right'))),
     el('div', { class: 'ue-kacheln' },
       kachel('shapes', 'Ausprobieren', 'Bruch-Kuchen & Co.', () => probierenAuf(null, 'werkzeug'), '#0f7a6c'),
@@ -273,10 +276,8 @@ function learnCard() {
   const test = state.events.filter((e) => e.date >= todayIso() && ['test', 'klassenarbeit', 'klausur', 'referat'].includes(e.type) && fachOf(e.subject)).sort((a, b) => a.date.localeCompare(b.date))[0];
   const parts = [];
   if (test && daysBetween(todayIso(), test.date) <= 21) {
-    const f = fachOf(test.subject), txt = [test.title, test.note, ...(typeof topicsOf === 'function' ? topicsOf(test) : [])].filter(Boolean).join(' ').replace(/klassenarbeit|test|klausur|referat|unit|kapitel/gi, '');
-    const hits = txt.trim() ? sucheIn(txt, { fach: f, oder: true }).slice(0, 3) : [];
-    const list = hits.length ? hits : wk.index.filter((a) => a.f === f && wPasst(a)).slice(0, 3);
-    if (list.length) parts.push(tdKopf('library', `Für ${test.subject} am ${parseIso(test.date).toLocaleDateString('de-DE', { weekday: 'long' })}`), el('div', { class: 'w-list' }, list.map((a) => wRow(a))));
+    const hits = drThemen(test).slice(0, 3), list = hits.length ? hits : wk.index.filter((a) => a.f === fachOf(test.subject) && wPasst(a)).slice(0, 2);
+    if (list.length) parts.push(tdKopf('library', `Für ${test.subject} am ${parseIso(test.date).toLocaleDateString('de-DE', { weekday: 'long' })}`, el('button', { class: 'nc-more', onclick: () => { drW.test = test.id; showView('ueben'); } }, hits.length ? 'Alles dazu' : 'Thema wählen')), el('div', { class: 'w-list' }, list.map((a) => wRow(a))));
   }
   const rep = wDue().slice(0, 3); if (rep.length) parts.push(tdKopf('repeat', 'Themen wiederholen'), el('div', { class: 'w-list' }, rep.map((a) => wRow(a, { fach: true }))));
   if (!parts.length) {
@@ -292,7 +293,7 @@ function wPasst(a) { const g = parseInt(state.profile?.grade, 10); return !g || 
 
 /* ---------- Suche ---------- */
 const sNorm = (t) => String(t).toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u');
-const S_ORTE = [['Stundenplan', 'calendar-days', 'timetable', 'plan stunden vertretung'], ['Hausaufgaben', 'notebook-pen', 'homework', 'aufgaben heft'], ['Tests und Termine', 'calendar-check', 'events', 'klassenarbeit klausur prufung referat lernplan'], ['Noten', 'chart-column', 'grades', 'schnitt durchschnitt zeugnis'], ['Klasse', 'message-circle', 'klasse', 'chat mitschuler'], ['Rechner', 'calculator', 'calc', 'taschenrechner gleichung graph ableitung integral matrix'], ['Meine Schrift', 'signature', 'font', 'handschrift'], ['Karteikarten', 'layers', 'cards', 'stapel lernen vokabeln'], ['Fokus-Timer', 'timer', 'fokus', 'pomodoro konzentration pause'], ['Belohnungen', 'trophy', 'rewards', 'munzen shop level'], ['Entdecken', 'shapes', 'probieren', 'ausprobieren quiz ubungen werkzeuge interaktiv'], ['Spiele', 'gamepad-2', 'spiele', 'pause'], ['Einstellungen', 'settings', 'settings', 'konto passwort dunkel farbe sicherung impressum datenschutz']];
+const S_ORTE = [['Stundenplan', 'calendar-days', 'timetable', 'plan stunden vertretung'], ['Hausaufgaben', 'notebook-pen', 'homework', 'aufgaben heft'], ['Tests und Termine', 'calendar-check', 'events', 'klassenarbeit klausur prufung referat lernplan'], ['Noten', 'chart-column', 'grades', 'schnitt durchschnitt zeugnis'], ['Klasse', 'message-circle', 'klasse', 'chat mitschuler'], ['Rechner', 'calculator', 'calc', 'taschenrechner gleichung graph ableitung integral matrix'], ['Prozent und Zinsen', 'percent', 'calc', 'dreisatz rabatt zinsrechnung', 'proz'], ['Einheiten umrechnen', 'ruler', 'calc', 'umrechnen langen flachen zeit temperatur', 'umr'], ['Geometrie-Rechner', 'triangle-right', 'calc', 'flache volumen umfang dreieck kreis', 'form'], ['Zahlen untersuchen', 'hash', 'calc', 'teiler ggt kgv primzahl primfaktoren', 'zahl'], ['Steckbrief-Aufgaben', 'target', 'calc', 'funktion bestimmen steckbriefaufgabe', 'stk'], ['Meine Schrift', 'signature', 'font', 'handschrift goodnotes'], ['Karteikarten', 'layers', 'cards', 'stapel lernen vokabeln'], ['Fokus-Timer', 'timer', 'fokus', 'pomodoro konzentration pause'], ['Belohnungen', 'trophy', 'rewards', 'munzen shop level'], ['Entdecken', 'shapes', 'probieren', 'ausprobieren quiz ubungen werkzeuge interaktiv'], ['Spiele', 'gamepad-2', 'spiele', 'pause'], ['Einstellungen', 'settings', 'settings', 'konto passwort dunkel farbe sicherung impressum datenschutz']];
 function sucheIn(q, { fach = null, oder = false } = {}) {
   const words = sNorm(q).split(/[^a-z0-9]+/).filter((w) => w.length > (oder ? 3 : 0)); if (!words.length || !wk.index) return [];
   const near = (w, t) => w.length > 4 && t.split(/[^a-z0-9]+/).some((x) => Math.abs(x.length - w.length) < 2 && x[0] === w[0] && editDistance(x, w) === 1);
@@ -319,7 +320,7 @@ function sucheAuf(q = '') {
 function sucheZeichnen() {
   const q = suQ.value.trim(), zu = () => dlgSuche.close();
   const link = (a) => { const r = wRow(a, { fach: true }); r.addEventListener('click', zu); return r; };
-  const ort = ([t, ic, v]) => el('button', { class: 'ui-row', onclick: () => { zu(); showView(v); } }, uiIcon(ic), el('span', { class: 'ui-row-t' }, el('b', {}, t)));
+  const ort = ([t, ic, v, , teil]) => el('button', { class: 'ui-row', onclick: () => { zu(); if (teil) { calc.mode = teil; saveCalc(); } showView(v); } }, uiIcon(ic), el('span', { class: 'ui-row-t' }, el('b', {}, t)));
   if (!q) {
     const last = wData().zuletzt.map(wFind).filter(Boolean).slice(0, 4);
     suOut.replaceChildren(...(last.length ? [wHead('Zuletzt gelesen'), el('div', { class: 'w-list' }, last.map(link))] : []), wHead('Fächer'), el('div', { class: 'nc-chips' }, Object.entries(W_FAECHER).map(([f, n]) => el('button', { onclick: () => { zu(); wissenOpen(f); } }, n))));
@@ -328,7 +329,8 @@ function sucheZeichnen() {
   const n = sNorm(q), fa = Object.entries(W_FAECHER).filter(([, t]) => sNorm(t).startsWith(n)), orte = S_ORTE.filter(([t, , , s]) => sNorm(t).startsWith(n) || (n.length > 2 && s.split(' ').some((w) => w.startsWith(n)))), hits = sucheIn(q).slice(0, 14), proben = n.length > 2 ? enSuche(q).slice(0, 5) : [];
   suOut.replaceChildren(...[
     fa.length > 0 && el('div', { class: 'nc-chips' }, fa.map(([f, t]) => el('button', { onclick: () => { zu(); wissenOpen(f); } }, t))),
-    hits.length > 0 && el('div', { class: 'w-list' }, hits.map(link)),
+    hits.length > 0 && themaKarte(hits[0], { fach: true, zu }),
+    hits.length > 1 && el('div', { class: 'w-list' }, hits.slice(1).map(link)),
     proben.length > 0 && wHead('Quiz und Übungen'), proben.length > 0 && el('div', { class: 'ui-group' }, proben.map((x) => { const z = enZeile(x); z.addEventListener('click', zu); return z; })),
     orte.length > 0 && wHead('In der App'), orte.length > 0 && el('div', { class: 'ui-group' }, orte.map(ort)),
     !fa.length && !hits.length && !orte.length && !proben.length && el('div', { class: 'nc-leer' }, el('p', {}, wk.index ? `Zu „${q}“ gibt es noch nichts. Versuch einen allgemeineren Begriff.` : 'Die Themen konnten nicht geladen werden.')),

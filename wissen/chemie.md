@@ -70,6 +70,149 @@ Reinstoffe bestehen aus einer Teilchensorte, Gemische aus mehreren. Beim Mischen
 - Worauf beruht das Filtrieren? :: Auf verschiedenen Teilchengrößen
 - Filtrat und Rückstand :: Filtrat läuft durch, Rückstand bleibt im Filter
 
+# Aggregatzustände und Teilchenmodell
+id: aggregatzustaende
+bereich: Stoffe und Teilchen
+stufe: 5-8
+kurz: Fest, flüssig, gasförmig: Du erklärst Schmelzen, Verdampfen und Kondensieren mit kleinsten Teilchen.
+suche: fest flüssig gasförmig, schmelzen, erstarren, verdampfen, kondensieren, sublimieren, Teilchenmodell, Siedetemperatur, Schmelztemperatur, Verdunsten, Dichteanomalie Wasser
+verwandt: chemie/stoffe-trennen, chemie/verbrennung, physik/waerme-und-temperatur
+
+Eis, Wasser und Wasserdampf sind derselbe Stoff. Nur die Teilchen sind anders angeordnet und verschieden schnell.
+
+## Das Teilchenmodell
+
+Alle Stoffe bestehen aus winzigen Teilchen, die sich ständig bewegen. Je höher die Temperatur, desto schneller. Zwischen ihnen wirken Anziehungskräfte, und dazwischen ist nichts.
+
+```svg Teilchen im festen, flüssigen und gasförmigen Zustand
+<svg viewBox="0 0 560 190">
+<rect class="s-paper" x="20" y="16" width="150" height="130" rx="8"/><rect class="s-paper" x="205" y="16" width="150" height="130" rx="8"/><rect class="s-paper" x="390" y="16" width="150" height="130" rx="8"/>
+<g class="s-a"><circle cx="50" cy="132" r="11"/><circle cx="73" cy="132" r="11"/><circle cx="96" cy="132" r="11"/><circle cx="119" cy="132" r="11"/><circle cx="142" cy="132" r="11"/><circle cx="50" cy="109" r="11"/><circle cx="73" cy="109" r="11"/><circle cx="96" cy="109" r="11"/><circle cx="119" cy="109" r="11"/><circle cx="142" cy="109" r="11"/><circle cx="50" cy="86" r="11"/><circle cx="73" cy="86" r="11"/><circle cx="96" cy="86" r="11"/><circle cx="119" cy="86" r="11"/><circle cx="142" cy="86" r="11"/></g>
+<g class="s-b"><circle cx="220" cy="131" r="11"/><circle cx="245" cy="133" r="11"/><circle cx="271" cy="129" r="11"/><circle cx="297" cy="133" r="11"/><circle cx="325" cy="130" r="11"/><circle cx="232" cy="108" r="11"/><circle cx="259" cy="105" r="11"/><circle cx="286" cy="109" r="11"/><circle cx="313" cy="106" r="11"/><circle cx="340" cy="108" r="11"/><circle cx="222" cy="85" r="11"/><circle cx="273" cy="82" r="11"/><circle cx="301" cy="84" r="11"/></g>
+<g class="s-c"><circle cx="415" cy="44" r="11"/><circle cx="500" cy="34" r="11"/><circle cx="458" cy="82" r="11"/><circle cx="520" cy="102" r="11"/><circle cx="412" cy="124" r="11"/></g>
+<text class="s-tb" x="95" y="174" text-anchor="middle">fest</text><text class="s-tb" x="280" y="174" text-anchor="middle">flüssig</text><text class="s-tb" x="465" y="174" text-anchor="middle">gasförmig</text>
+</svg>
+```
+
+| | fest | flüssig | gasförmig |
+|---|---|---|---|
+| Abstand | sehr klein | klein | sehr groß |
+| Ordnung | regelmäßig | ungeordnet | keine |
+| Bewegung | schwingen am Platz | gleiten aneinander vorbei | fliegen frei umher |
+| Form | fest | passt sich dem Gefäß an | füllt jeden Raum |
+| Zusammendrücken | kaum möglich | kaum möglich | leicht |
+
+## Die Übergänge
+
+| Von | Nach | Name |
+|---|---|---|
+| fest | flüssig | schmelzen |
+| flüssig | fest | erstarren |
+| flüssig | gasförmig | verdampfen |
+| gasförmig | flüssig | kondensieren |
+| fest | gasförmig | sublimieren |
+| gasförmig | fest | resublimieren |
+
+Wasser schmilzt bei 0 °C und siedet bei 100 °C (bei normalem Luftdruck). Eisen schmilzt erst bei 1.538 °C. Schmelz- und Siedetemperatur sind typisch für jeden Reinstoff, man kann ihn daran erkennen.
+
+> Merke: Während Eis schmilzt, bleibt die Temperatur bei 0 °C stehen, auch wenn du weiter heizt. Die Energie wird gebraucht, um die Teilchen aus ihrer Ordnung zu lösen.
+
+## Verdunsten
+
+Eine Pfütze verschwindet, obwohl sie nie 100 °C heiß wird. Einzelne schnelle Teilchen verlassen die Oberfläche, das heißt **Verdunsten**. Zurück bleiben die langsameren, die Flüssigkeit kühlt ab. Darum kühlt Schweiß die Haut.
+
+## Wasser ist anders
+
+Die meisten Stoffe ziehen sich beim Erstarren zusammen. Wasser dehnt sich um etwa 9 Prozent aus. Darum schwimmt Eis, und volle Flaschen platzen im Gefrierfach. Weil Wasser bei 4 °C am dichtesten ist, sinkt es im See nach unten, und Fische überleben unter dem Eis.
+
+> Fehler: Der weiße Nebel über dem Topf ist kein Wasserdampf. Wasserdampf ist unsichtbar. Was du siehst, sind winzige kondensierte Tröpfchen.
+
+## Aufgaben
+? Wie heißt der Vorgang? a) Raureif bildet sich aus Luftfeuchtigkeit. b) Der Badspiegel beschlägt. c) Kerzenwachs wird hart.
+! a) Resublimieren, b) Kondensieren, c) Erstarren.
+? Warum lässt sich Luft in einer Spritze zusammendrücken, Wasser aber fast nicht?
+! Bei Gasen ist zwischen den Teilchen viel leerer Raum. In Flüssigkeiten liegen sie schon dicht aneinander.
+? Du kommst nass aus dem Schwimmbad und frierst im Wind. Erkläre das.
+! Das Wasser auf der Haut verdunstet. Die schnellsten Teilchen gehen, dem Körper wird Wärme entzogen. Wind beschleunigt das, weil er feuchte Luft wegträgt.
+? Quecksilber schmilzt bei −39 °C und siedet bei 357 °C. Welchen Zustand hat es bei 20 °C und bei 400 °C?
+! Bei 20 °C flüssig, denn der Wert liegt zwischen beiden Temperaturen. Bei 400 °C gasförmig.
+
+## Karten
+- schmelzen :: Übergang von fest zu flüssig
+- kondensieren :: Übergang von gasförmig zu flüssig
+- sublimieren :: Übergang von fest direkt zu gasförmig
+- Teilchen im Gas :: Weit auseinander, frei und schnell
+- Verdunsten :: Übergang ins Gas unterhalb der Siedetemperatur an der Oberfläche
+- Warum schwimmt Eis? :: Wasser dehnt sich beim Erstarren aus, Eis hat die kleinere Dichte
+- Temperatur beim Schmelzen von Eis :: Bleibt bei 0 °C, bis alles geschmolzen ist
+
+# Luft und wichtige Gase
+id: luft-und-gase
+bereich: Stoffe und Teilchen
+stufe: 7-9
+kurz: Woraus Luft besteht, welche Eigenschaften die wichtigsten Gase haben und was Smog, Ozon und Treibhausgase sind.
+suche: Zusammensetzung der Luft, Stickstoff, Sauerstoff, Argon, Kohlenstoffdioxid, Wasserstoff, Ozon, Luftverschmutzung, Feinstaub, Stickoxide, Treibhausgas, saurer Regen
+verwandt: chemie/verbrennung, chemie/aggregatzustaende, geo/klimawandel, bio/fotosynthese
+
+Luft kannst du nicht sehen, aber wiegen: Ein Kubikmeter wiegt bei Zimmertemperatur etwa 1,2 kg. In einem Klassenzimmer stecken schnell über 200 kg Luft.
+
+## Zusammensetzung
+
+| Bestandteil trockener Luft | Anteil am Volumen |
+|---|---|
+| Stickstoff $\ce{N2}$ | etwa 78 % |
+| Sauerstoff $\ce{O2}$ | etwa 21 % |
+| Argon und andere Edelgase | etwa 0,9 % |
+| Kohlenstoffdioxid $\ce{CO2}$ | etwa 0,04 % |
+
+Dazu kommt Wasserdampf, je nach Wetter unterschiedlich viel. Luft ist ein **Gasgemisch**, kein Reinstoff.
+
+> Fehler: Wir atmen nicht vor allem Sauerstoff ein. Und wir atmen auch nicht reines Kohlenstoffdioxid aus: Ausgeatmete Luft enthält noch etwa 17 % Sauerstoff und rund 4 % Kohlenstoffdioxid.
+
+## Steckbriefe
+
+| Gas | Eigenschaften | Verwendung |
+|---|---|---|
+| Stickstoff | reagiert kaum, erstickt Flammen | Schutzgas in Chipstüten, Ausgangsstoff für Dünger |
+| Sauerstoff | brennt nicht selbst, fördert Verbrennung | Atemgeräte, Schweißen |
+| Kohlenstoffdioxid | schwerer als Luft, erstickt Flammen | Sprudel, Feuerlöscher |
+| Wasserstoff | leichtestes Gas, brennbar | Energieträger, Stahl- und Düngerherstellung |
+| Helium | sehr leicht, reagiert nicht | Ballons, Kühlung |
+
+Kohlenstoffdioxid sammelt sich am Boden, etwa in Gärkellern. Dort droht Ersticken.
+
+## Schadstoffe
+
+- **Stickoxide** aus Motoren reizen die Atemwege.
+- **Feinstaub** aus Verkehr, Heizungen und Landwirtschaft dringt tief in die Lunge.
+- **Schwefeldioxid** bildet mit Wasser **sauren Regen**. Seit Kraftwerke ihre Abgase entschwefeln, ist er in Deutschland stark zurückgegangen.
+- **Ozon** am Boden entsteht im Sommer aus Stickoxiden und anderen Abgasen bei Sonnenlicht und reizt die Lunge.
+
+> Merke: Ozon ist unten schädlich und oben lebenswichtig. In der **Ozonschicht** in etwa 15 bis 35 km Höhe hält es einen großen Teil der gefährlichen UV-Strahlung ab. Seit FCKW weltweit verboten wurden, erholt sie sich langsam.
+
+**Treibhausgase** wie Kohlenstoffdioxid und Methan halten Wärme in der Atmosphäre zurück. Vor der Industrialisierung lag der CO₂-Anteil bei etwa 0,028 Prozent, heute sind es über 0,042 Prozent. Mehr dazu beim [[geo/klimawandel|Klimawandel]].
+
+> Tipp: Ab etwa 0,1 Prozent CO₂ im Klassenzimmer sinkt die Konzentration spürbar. Kurz alle Fenster ganz öffnen hilft mehr als langes Kippen.
+
+## Aufgaben
+? Wie viel Liter Sauerstoff sind ungefähr in 50 Litern Luft?
+! 21 % von 50 l: $50 \cdot 0{,}21 = 10{,}5$ l.
+? Drei Zylinder enthalten Sauerstoff, Stickstoff und Kohlenstoffdioxid. Wie unterscheidest du sie?
+! Glimmspan: Bei Sauerstoff flammt er auf, bei den anderen erlischt er. Die beiden übrigen mit Kalkwasser prüfen: Bei Kohlenstoffdioxid wird es trüb.
+? Warum füllt man Chipstüten mit Stickstoff statt mit Luft?
+! Sauerstoff würde das Fett ranzig machen. Stickstoff reagiert kaum, die Chips bleiben länger frisch und werden vor dem Zerbrechen geschützt.
+? Ozon ist mal gut, mal schlecht. Erkläre.
+! In der Ozonschicht schützt es vor UV-Strahlung. Am Boden reizt es Augen und Lunge, deshalb gibt es im Sommer Ozonwarnungen.
+
+## Karten
+- Hauptbestandteil der Luft :: Stickstoff, etwa 78 %
+- Sauerstoffanteil der Luft :: Etwa 21 %
+- Kohlenstoffdioxidanteil der Luft :: Etwa 0,04 %
+- Leichtestes Gas :: Wasserstoff
+- Aufgabe der Ozonschicht :: Hält gefährliche UV-Strahlung ab
+- Ursache von saurem Regen :: Schwefeldioxid und Stickoxide bilden mit Wasser Säuren
+- Sauerstoff in ausgeatmeter Luft :: Noch etwa 17 %
+
 # Atombau und Periodensystem
 id: atombau-periodensystem
 bereich: Stoffe und Teilchen
@@ -212,6 +355,85 @@ Diese Kräfte bestimmen Siedetemperatur und Löslichkeit. Wasser siedet bei 100 
 - Warum ist CO₂ kein Dipol? :: Es ist gestreckt, die Teilladungen heben sich symmetrisch auf
 - Voraussetzung für Wasserstoffbrücken :: H an N, O oder F gebunden, dazu ein freies Elektronenpaar an N, O oder F
 - Warum sind Salze spröde? :: Verschobene Schichten bringen gleich geladene Ionen zusammen, sie stoßen sich ab
+
+# Feuer, Verbrennung und Löschen
+id: verbrennung
+bereich: Chemische Reaktionen
+stufe: 7-9
+kurz: Was ein Feuer braucht, was dabei chemisch passiert und welches Löschmittel wann hilft oder gefährlich ist.
+suche: Verbrennung, Verbrennungsdreieck, Oxidation, Sauerstoff, Zündtemperatur, Feuerlöscher, Fettbrand, Kohlenstoffdioxid, Kohlenstoffmonoxid, Glimmspanprobe, Kalkwasserprobe, Aktivierungsenergie
+verwandt: chemie/aggregatzustaende, chemie/reaktionsgleichungen, chemie/redoxreaktionen, chemie/luft-und-gase
+
+Ein Glas über die Kerze gestülpt, und nach kurzer Zeit geht sie aus. In diesem einfachen Versuch steckt fast alles, was die Feuerwehr wissen muss.
+
+## Das Verbrennungsdreieck
+
+```svg Fehlt eine der drei Bedingungen, geht das Feuer aus.
+<svg viewBox="0 0 560 220">
+<path class="s-c" d="M280 24L420 184L140 184Z"/>
+<text class="s-tb" x="280" y="132" text-anchor="middle">Feuer</text>
+<text class="s-t" x="196" y="96" text-anchor="end">Brennstoff</text>
+<text class="s-t" x="364" y="96">Sauerstoff</text>
+<text class="s-t" x="280" y="206" text-anchor="middle">Zündtemperatur</text>
+</svg>
+```
+
+- **Brennstoff:** Holz, Gas, Benzin, Wachs
+- **Sauerstoff**, meist aus der Luft (etwa 21 Prozent)
+- **Zündtemperatur:** Ab ihr entzündet sich ein Stoff von selbst. Bei Papier sind es ungefähr 250 °C und mehr.
+
+Auch der **Zerteilungsgrad** zählt: Ein Holzklotz brennt schwer an, Holzwolle sofort. Mehlstaub in der Luft kann sogar explodieren, weil seine Oberfläche riesig ist.
+
+## Was chemisch passiert
+
+Verbrennung ist eine **Oxidation**: Ein Stoff reagiert mit Sauerstoff. Es entstehen neue Stoffe (**Oxide**), Wärme und Licht. Die Reaktion ist **exotherm**, sie gibt mehr Energie ab, als man zum Zünden hineinsteckt.
+
+- Kohlenstoff: $\ce{C + O2 -> CO2}$
+- Magnesium: $\ce{2Mg + O2 -> 2MgO}$
+- Methan (Erdgas): $\ce{CH4 + 2O2 -> CO2 + 2H2O}$
+
+> Merke: Beim Verbrennen geht keine Masse verloren. Asche ist leichter als Holz, weil Kohlenstoffdioxid und Wasserdampf entweichen. Eisenwolle wird beim Verbrennen sogar *schwerer*, weil Sauerstoff dazukommt.
+
+Fehlt Sauerstoff, entsteht giftiges **Kohlenstoffmonoxid** (CO). Du riechst und siehst es nicht. Deshalb darf ein Grill **niemals** im Zimmer oder Zelt stehen, auch nicht zum Abkühlen.
+
+## Nachweise
+
+| Gas | Probe | Ergebnis |
+|---|---|---|
+| Sauerstoff | Glimmspanprobe | glimmender Span flammt auf |
+| Kohlenstoffdioxid | Kalkwasserprobe | Kalkwasser wird trüb |
+| Wasserstoff | Knallgasprobe | Pfeifen oder Knall |
+
+## Löschen
+
+| Methode | Was fehlt dann? |
+|---|---|
+| mit Wasser kühlen | Zündtemperatur |
+| Deckel, Löschdecke, Schaum, CO₂ | Sauerstoff |
+| Gashahn zu, Schneise im Wald | Brennstoff |
+
+> Fehler: **Fettbrand nie mit Wasser löschen!** Wasser sinkt unter das heiße Fett, verdampft schlagartig und reißt brennendes Fett mit in die Luft. Richtig: Herd aus, Deckel drauf.
+
+> Tipp: Bei einem Brand zuerst dich und andere in Sicherheit bringen, Türen schließen, dann **112** rufen. Rauch ist gefährlicher als Flammen. Bleib unten am Boden.
+
+## Aufgaben
+? Welche Bedingung wird entfernt? a) Du pustest eine Kerze aus. b) Du drehst den Gasherd ab. c) Sand auf das Lagerfeuer.
+! a) Vor allem wird die Flamme abgekühlt und der brennbare Wachsdampf weggeblasen. b) Brennstoff. c) Sauerstoff.
+? Warum brennt Holzwolle besser als ein Holzscheit gleicher Masse?
+! Ihre Oberfläche ist viel größer. Mehr Holz hat Kontakt zum Sauerstoff, und die dünnen Späne erreichen schnell die Zündtemperatur.
+? 5 g Eisenwolle werden verbrannt und wiegen danach 6,2 g. Woher kommt das zusätzliche Gewicht?
+! Vom Sauerstoff aus der Luft: 1,2 g haben sich mit dem Eisen zu Eisenoxid verbunden.
+? Wie prüfst du, ob in der Atemluft Kohlenstoffdioxid ist?
+! Mit einem Strohhalm vorsichtig in Kalkwasser ausatmen, Schutzbrille tragen und nicht ansaugen. Es wird trüb, also enthält die Luft Kohlenstoffdioxid.
+
+## Karten
+- Drei Bedingungen für Feuer :: Brennstoff, Sauerstoff, Zündtemperatur
+- Oxidation (einfach) :: Reaktion eines Stoffes mit Sauerstoff
+- exotherm :: Reaktion gibt Energie ab
+- Nachweis von Kohlenstoffdioxid :: Kalkwasser wird trüb
+- Nachweis von Sauerstoff :: Glimmspan flammt auf
+- Fettbrand löschen :: Herd aus, Deckel drauf, niemals Wasser
+- Gefahr beim Grillen in Räumen :: Giftiges Kohlenstoffmonoxid, ohne Geruch
 
 # Reaktionsgleichungen aufstellen
 id: reaktionsgleichungen

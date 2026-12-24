@@ -62,6 +62,136 @@ Ein **Sachurteil** misst eine Handlung an den Maßstäben und Möglichkeiten der
 - Werturteil :: Bewertung nach heutigen, offen genannten Maßstäben
 - Reihenfolge bei Bildquellen :: Erst beschreiben, dann deuten, dann beurteilen
 
+# Die Steinzeit
+id: steinzeit
+bereich: Frühgeschichte
+stufe: 5-6
+kurz: Vom Jäger und Sammler zum Bauern: Alt- und Jungsteinzeit im Vergleich und warum das eine Revolution war.
+suche: Altsteinzeit, Jungsteinzeit, Neandertaler, Homo sapiens, Faustkeil, Höhlenmalerei, Neolithische Revolution, Sesshaftigkeit, Ötzi, Nomaden, Jäger und Sammler
+verwandt: geschichte/aegypten, geschichte/quellen-untersuchen, bio/evolution
+
+Mehr als 99 Prozent ihrer Geschichte lebten Menschen ohne Häuser aus Stein, ohne Felder und ohne Schrift. Was wir über sie wissen, haben Archäologen aus Knochen, Werkzeugen und Bildern erschlossen.
+
+## Woher wir kommen
+
+Die ersten Menschenarten entwickelten sich in **Afrika**. Vor etwa 300.000 Jahren entstand dort auch unsere Art, der **Homo sapiens**. In Europa lebte lange der **Neandertaler**. Als Homo sapiens vor rund 45.000 Jahren hierherkam, trafen sich beide. Vor etwa 40.000 Jahren starb der Neandertaler aus, aber ein kleiner Teil seines Erbguts steckt noch in den meisten von uns.
+
+> Fehler: Menschen und Dinosaurier lebten nie zur selben Zeit. Zwischen ihnen liegen mehr als 60 Millionen Jahre.
+
+## Zwei Steinzeiten
+
+| | Altsteinzeit | Jungsteinzeit |
+|---|---|---|
+| Beginn | vor über 3 Millionen Jahren (Afrika) | vor etwa 11.000 Jahren im Nahen Osten, vor etwa 7.500 Jahren in Mitteleuropa |
+| Nahrung | jagen, fischen, sammeln | Ackerbau und Viehzucht |
+| Wohnen | Zelte, Hütten, Höhleneingänge, wandernd | feste Häuser in Dörfern |
+| Werkzeug | Faustkeil, Speer | geschliffenes Steinbeil, Sichel, Webstuhl |
+| Neu | Feuer, Kunst | Keramik, Vorräte, Privatbesitz |
+
+Das **Feuer** änderte alles: Wärme, Licht, Schutz vor Tieren und gekochtes Essen. In Höhlen wie **Lascaux** in Frankreich malten Menschen vor etwa 20.000 Jahren Pferde und Stiere. Auf der Schwäbischen Alb fand man Flöten und Figuren, die rund 40.000 Jahre alt sind.
+
+## Die Neolithische Revolution
+
+Nach der letzten Eiszeit wurde es wärmer. Im **Fruchtbaren Halbmond**, etwa vom heutigen Israel über die Südosttürkei bis in den Irak, begannen Menschen, Getreide auszusäen und Tiere zu zähmen. Sie wurden **sesshaft**. Dieser Wandel heißt **Neolithische Revolution**. Er dauerte Jahrtausende, veränderte das Leben aber von Grund auf.
+
+**Vorteile:** Vorräte, mehr Kinder überleben, Zeit für neue Berufe wie Töpfer.
+**Nachteile:** harte Arbeit, Missernten, Krankheiten durch enges Zusammenleben, Streit um Besitz.
+
+## Ötzi
+
+1991 fanden Wanderer in den Ötztaler Alpen eine Mumie im Eis. Der Mann lebte vor rund **5.300 Jahren**, am Ende der Jungsteinzeit. Er trug schon ein Beil aus **Kupfer**. Eine Pfeilspitze in der Schulter zeigt, dass er getötet wurde.
+
+> Merke: Die Zeit vor der Schrift heißt **Vor- und Frühgeschichte**. Hier gibt es nur Sachquellen, keine Texte. Vieles bleibt darum Vermutung.
+
+## Aufgaben
+? Alt- oder Jungsteinzeit? a) Tontopf b) Faustkeil c) Langhaus d) Rentierjagd e) Weizenfeld
+! Altsteinzeit: b, d. Jungsteinzeit: a, c, e.
+? Warum mussten Menschen in der Altsteinzeit umherziehen?
+! Sie folgten den Tierherden und den reifen Pflanzen. War ein Gebiet leer gejagt und abgesammelt, zogen sie weiter. Vorräte konnten sie kaum anlegen und nicht viel tragen.
+? Warum spricht man von einer Revolution, obwohl sie Jahrtausende dauerte?
+! Weil sich fast alles änderte: Nahrung, Wohnen, Arbeit, Besitz und Zusammenleben. Der Begriff meint hier die Größe des Wandels und nicht seine Geschwindigkeit.
+? Woran erkennen Forscher, dass Ötzi ermordet wurde?
+! In seiner Schulter steckt eine Pfeilspitze, die eine Ader verletzt hat. Dazu kommen eine frische Schnittwunde an der Hand und eine Kopfverletzung.
+
+## Karten
+- Homo sapiens :: Unsere Menschenart, vor etwa 300.000 Jahren in Afrika entstanden
+- Neolithische Revolution :: Übergang vom Jagen und Sammeln zu Ackerbau, Viehzucht und Sesshaftigkeit
+- sesshaft :: Dauerhaft an einem Ort wohnen
+- Fruchtbarer Halbmond :: Gebiet im Nahen Osten, in dem Ackerbau begann
+- Faustkeil :: Vielseitiges Steinwerkzeug der Altsteinzeit
+- Wann lebte Ötzi? :: Vor etwa 5.300 Jahren
+- Welche Quellen gibt es aus der Steinzeit? :: Nur Sachquellen wie Werkzeuge, Knochen und Bilder
+
+# Das alte Ägypten
+id: aegypten
+bereich: Frühgeschichte
+stufe: 5-7
+kurz: Warum am Nil eine Hochkultur entstand, wie die Gesellschaft aufgebaut war und was Pyramiden und Mumien verraten.
+suche: Ägypten, Pharao, Nil, Pyramide, Cheops, Hieroglyphen, Mumie, Totengericht, Osiris, Hochkultur, Tutanchamun, Stein von Rosette, Schreiber
+verwandt: geschichte/steinzeit, geschichte/athenische-demokratie, religion/weltreligionen
+
+*Ägypten ist ein Geschenk des Nils*, schrieb der Grieche Herodot. Links und rechts des Flusses liegt Wüste. Ohne den Nil hätte es weder Pharaonen noch Pyramiden gegeben.
+
+## Der Nil
+
+Jeden Sommer trat der Nil über die Ufer und ließ fruchtbaren schwarzen Schlamm zurück. Das Jahr hatte drei Zeiten: **Überschwemmung, Aussaat, Ernte**. Damit alle Felder Wasser bekamen, mussten Kanäle gebaut, Land vermessen und Vorräte verwaltet werden. Dafür brauchte man Planung, Schrift, Kalender und eine Regierung.
+
+> Merke: Eine **Hochkultur** erkennst du an Städten, Schrift, einer zentralen Verwaltung, Arbeitsteilung, Religion mit großen Bauten und Wissenschaft.
+
+## Die Gesellschaft
+
+```svg Aufbau der ägyptischen Gesellschaft
+<svg viewBox="0 0 560 270">
+<path class="s-c" d="M280 10L316 60L244 60Z"/>
+<path class="s-d" d="M242 64L318 64L354 114L206 114Z"/>
+<path class="s-a" d="M203 118L357 118L393 168L167 168Z"/>
+<path class="s-b" d="M164 172L396 172L456 256L104 256Z"/>
+<text class="s-tb" x="280" y="52" text-anchor="middle">Pharao</text>
+<text class="s-t" x="280" y="94" text-anchor="middle">Wesir, Priester</text>
+<text class="s-t" x="280" y="148" text-anchor="middle">Beamte, Schreiber</text>
+<text class="s-t" x="280" y="206" text-anchor="middle">Handwerker, Händler, Soldaten</text>
+<text class="s-t" x="280" y="238" text-anchor="middle">Bauern, Diener und Sklaven</text>
+</svg>
+```
+
+Der **Pharao** galt als Gott oder Sohn eines Gottes. Ihm gehörte das Land. Der **Wesir** leitete die Verwaltung. **Schreiber** lernten jahrelang die Schrift und waren angesehen. Die meisten Menschen waren **Bauern** und gaben einen Teil der Ernte ab. Frauen durften Besitz haben und erben. Einige regierten selbst, etwa **Hatschepsut**.
+
+## Hieroglyphen
+
+Die Schrift besteht aus mehreren hundert Bildzeichen. Manche stehen für ein Ding, andere für Laute. Lange konnte sie niemand mehr lesen. 1799 fand man den **Stein von Rosette** mit demselben Text in drei Schriften, darunter Griechisch. Damit entzifferte **Jean-François Champollion** sie 1822.
+
+## Leben nach dem Tod
+
+Die Ägypter glaubten an ein ewiges Leben, für das der Körper erhalten bleiben musste. Deshalb **mumifizierten** sie Tote: Organe entnehmen, mit Natronsalz trocknen, einbalsamieren, in Leinen wickeln. Das dauerte etwa 70 Tage.
+
+Im **Totengericht** wurde das Herz gegen eine Feder gewogen, das Zeichen der *Maat* (Wahrheit und Ordnung). War das Herz leicht, kam man ins Reich des **Osiris**. War es schwer von Schuld, fraß es ein Ungeheuer.
+
+## Pyramiden
+
+Die Pyramide des **Cheops** in Gizeh entstand um 2550 v. Chr. und war ursprünglich etwa 147 m hoch. Sie besteht aus über zwei Millionen Steinblöcken. Spätere Pharaonen ließen sich versteckt im **Tal der Könige** begraben. Dort fand Howard Carter 1922 das fast unberührte Grab des **Tutanchamun**.
+
+> Fehler: Die Pyramiden bauten nicht Massen von Sklaven. Funde von Arbeitersiedlungen zeigen, dass es Fachleute und dienstverpflichtete Bauern waren, die Brot, Bier und Fleisch erhielten.
+
+## Aufgaben
+? Erkläre den Satz *Ägypten ist ein Geschenk des Nils*.
+! Der Nil brachte Wasser und fruchtbaren Schlamm in die Wüste und war Verkehrsweg. Nur so gab es genug Nahrung für viele Menschen und eine Hochkultur.
+? Nenne vier Merkmale einer Hochkultur und je ein Beispiel aus Ägypten.
+! Schrift: Hieroglyphen. Verwaltung: Wesir und Beamte. Arbeitsteilung: Bauern, Handwerker, Schreiber. Große Bauten: Pyramiden und Tempel.
+? Warum war der Stein von Rosette so wichtig?
+! Er trägt denselben Text in Hieroglyphen, einer jüngeren ägyptischen Schrift und Griechisch. Griechisch konnte man lesen und so die Zeichen vergleichen.
+? Warum bekamen Tote Essen, Möbel und kleine Figuren mit ins Grab?
+! Sie sollten im Jenseits weiterleben wie auf der Erde. Die Figuren (Uschebtis) sollten dort für sie arbeiten.
+
+## Karten
+- Pharao :: König Ägyptens, galt als göttlich
+- Wesir :: Höchster Beamter, leitete die Verwaltung
+- Hieroglyphen :: Ägyptische Bilderschrift für Dinge und Laute
+- Wer entzifferte die Hieroglyphen? :: Champollion, 1822, mit dem Stein von Rosette
+- Drei Jahreszeiten am Nil :: Überschwemmung, Aussaat, Ernte
+- Totengericht :: Das Herz wird gegen die Feder der Maat gewogen
+- Cheopspyramide :: In Gizeh, um 2550 v. Chr., etwa 147 m hoch
+- Tutanchamuns Grab :: 1922 von Howard Carter entdeckt
+
 # Die Demokratie im antiken Athen
 id: athenische-demokratie
 bereich: Antike
@@ -253,6 +383,137 @@ Die **Pest** tötete ab 1347 in wenigen Jahren schätzungsweise ein Drittel der 
 - Goldene Bulle :: 1356, regelt die Königswahl durch sieben Kurfürsten
 - Investiturstreit :: Streit um die Einsetzung der Bischöfe, beigelegt 1122 in Worms
 
+# Entdeckungen und Eroberung Amerikas
+id: entdeckungen
+bereich: Frühe Neuzeit
+stufe: 7-9
+kurz: Warum Europäer um 1500 über die Meere fuhren und was das für die Menschen in Amerika und Afrika bedeutete.
+suche: Kolumbus, 1492, Vasco da Gama, Magellan, Azteken, Inka, Cortés, Pizarro, Kolonialismus, Dreieckshandel, Sklavenhandel, Neuzeit, Seeweg nach Indien, Kolumbianischer Austausch
+verwandt: geschichte/imperialismus, spanisch/spanisch-in-der-welt, geschichte/reformation-dreissigjaehriger-krieg, geschichte/kreuzzuege
+
+Am 12. Oktober 1492 landete Christoph Kolumbus auf einer Insel der Bahamas und glaubte, er sei in Asien. Für Europa begann eine neue Zeit. Für die Menschen, die dort schon lebten, begann eine Katastrophe.
+
+## Warum gerade jetzt?
+
+- **Handel:** Gewürze und Seide aus Asien waren begehrt, der Weg über Land war lang und teuer. Man suchte einen Seeweg.
+- **Technik:** Kompass, bessere Karten und die **Karavelle**, ein wendiges Schiff
+- **Macht und Glaube:** Portugal und Spanien wollten Reichtum und die Ausbreitung des Christentums.
+
+## Die großen Fahrten
+
+| Jahr | Wer? | Was? |
+|---|---|---|
+| 1488 | Bartolomeu Dias | umfährt die Südspitze Afrikas |
+| 1492 | Christoph Kolumbus | erreicht im Auftrag Spaniens Amerika |
+| 1498 | Vasco da Gama | findet den Seeweg nach Indien |
+| 1519 bis 1522 | Magellan, nach seinem Tod Elcano | erste Weltumsegelung |
+
+1494 teilten Spanien und Portugal die Welt im **Vertrag von Tordesillas** unter sich auf. Der Name *Amerika* geht auf **Amerigo Vespucci** zurück, der erkannte, dass es ein eigener Kontinent ist.
+
+> Fehler: Gebildete Menschen wussten um 1492 längst, dass die Erde eine Kugel ist. Gestritten wurde über ihre Größe. Kolumbus hielt sie für viel zu klein.
+
+## Eroberung
+
+Mit wenigen hundert Spaniern stürzte **Hernán Cortés** 1521 das Reich der **Azteken**, **Francisco Pizarro** ab 1532 das der **Inka**. Ihnen halfen:
+
+1. **einheimische Verbündete**, die von Azteken oder Inka unterworfen worden waren
+2. **Krankheiten** wie Pocken, gegen die die Menschen keine Abwehr hatten
+3. Pferde, Stahl und Feuerwaffen
+
+Krankheit, Gewalt und Zwangsarbeit töteten in etwa hundert Jahren den größten Teil der Bevölkerung, nach vielen Schätzungen bis zu 90 Prozent. Der Mönch **Bartolomé de Las Casas** klagte das schon damals an.
+
+## Eine vernetzte Welt
+
+Nach Europa kamen Kartoffel, Mais, Tomate, Kakao und viel Silber. Nach Amerika kamen Pferde, Rinder, Weizen und Zuckerrohr. Für die Plantagen verschleppten Europäer bis ins 19. Jahrhundert rund **12,5 Millionen Menschen aus Afrika**. Im **Dreieckshandel** fuhren Schiffe mit Waren nach Afrika, mit Versklavten nach Amerika und mit Zucker, Baumwolle und Tabak zurück.
+
+> Merke: *Entdeckung* ist ein Wort aus europäischer Sicht. In Amerika lebten seit mindestens 15.000 Jahren Menschen. Um das Jahr 1000 waren außerdem schon Wikinger dort gewesen.
+
+## Aufgaben
+? Warum nannte Kolumbus die Einheimischen *Indios*?
+! Er glaubte, Inseln vor Asien, also *Indien*, erreicht zu haben. Der Irrtum blieb im Namen erhalten.
+? Wie konnten so wenige Spanier so große Reiche besiegen? Nenne den Grund, der deiner Meinung nach am wichtigsten war, und begründe.
+! Gut begründen lassen sich zwei: Tausende einheimische Verbündete stellten den größten Teil des Heeres. Und die Pocken töteten viele Kämpfer und Anführer noch während der Belagerung.
+? Beschreibe die drei Seiten des Dreieckshandels.
+! Europa nach Afrika: Waffen, Stoffe, Metallwaren. Afrika nach Amerika: versklavte Menschen. Amerika nach Europa: Zucker, Tabak, Baumwolle.
+? Soll der 12. Oktober ein Feiertag sein? Nenne zwei Sichtweisen.
+! Für manche steht er für Mut und die Verbindung zweier Welten. Für viele Indigene steht er für den Beginn von Tod und Unterdrückung. Einige Länder haben den Tag deshalb umbenannt.
+
+## Karten
+- 12. Oktober 1492 :: Kolumbus landet in Amerika
+- Vasco da Gama :: Fand 1498 den Seeweg nach Indien
+- Vertrag von Tordesillas :: 1494, Spanien und Portugal teilen die Welt auf
+- Cortés :: Eroberte 1521 das Aztekenreich
+- Pizarro :: Eroberte ab 1532 das Inkareich
+- Dreieckshandel :: Handel zwischen Europa, Afrika und Amerika mit versklavten Menschen
+- Las Casas :: Mönch, der die Gewalt gegen die Indigenen anprangerte
+- Wichtigste Todesursache der Indigenen :: Eingeschleppte Krankheiten wie Pocken
+
+# Kreuzzüge und Begegnung der Kulturen
+id: kreuzzuege
+bereich: Mittelalter
+stufe: 6-9
+kurz: Warum Christen nach Jerusalem zogen, was sie dort anrichteten und was Europa von der islamischen Welt lernte.
+suche: Kreuzzüge, Papst Urban II, Clermont 1095, Jerusalem 1099, Saladin, Ritterorden, Templer, Johanniter, Akkon, islamische Kultur, Kreuzfahrerstaaten
+verwandt: geschichte/mittelalter-gesellschaft, religion/islam, religion/judentum, geschichte/quellen-untersuchen
+
+*Gott will es!* Mit diesem Ruf sollen Tausende 1095 auf den Aufruf des Papstes geantwortet haben. Fast 200 Jahre lang zogen danach christliche Heere in den Nahen Osten.
+
+## Wie es begann
+
+Jerusalem ist Juden, Christen und Muslimen heilig. Seit dem 7. Jahrhundert stand es unter muslimischer Herrschaft, christliche Pilger konnten es meist besuchen. Im 11. Jahrhundert eroberten türkische Seldschuken große Gebiete. Der Kaiser von Byzanz bat den Westen um Hilfe. **Papst Urban II.** rief 1095 in **Clermont** zum Zug nach Jerusalem auf.
+
+## Warum gingen sie mit?
+
+| Motiv | Beispiel |
+|---|---|
+| Glaube | Der Papst versprach Erlass von Sündenstrafen |
+| Land und Besitz | jüngere Söhne von Rittern ohne Erbe |
+| Abenteuer und Ruhm | Ritter wollten sich bewähren |
+| Macht | Der Papst wollte die Christenheit führen |
+| Handel | Städte wie Venedig und Genua verdienten mit |
+
+## Verlauf
+
+- **1096:** Auf dem Weg ermorden Kreuzfahrer Tausende Juden in Städten am Rhein, etwa in Worms und Mainz.
+- **1099:** Eroberung Jerusalems. Die Kreuzfahrer töten sehr viele muslimische und jüdische Bewohner. Es entstehen **Kreuzfahrerstaaten**.
+- **1187:** Sultan **Saladin** erobert Jerusalem zurück und lässt viele Bewohner gegen Lösegeld frei.
+- **1189 bis 1192:** Dritter Kreuzzug. Kaiser Friedrich Barbarossa ertrinkt unterwegs. Richard Löwenherz handelt aus, dass Pilger die Stadt besuchen dürfen.
+- **1204:** Kreuzfahrer plündern das christliche Konstantinopel.
+- **1291:** Mit **Akkon** fällt die letzte große Festung.
+
+**Ritterorden** wie Templer, Johanniter und Deutscher Orden schützten Pilger, pflegten Kranke und kämpften.
+
+## Zwei Sichten
+
+> Quelle: Der muslimische Geschichtsschreiber Ibn al-Athir beklagt um 1200, die Franken hätten in Jerusalem eine Woche lang gemordet (sinngemäß).
+
+Christliche Chronisten feierten denselben Tag als Sieg Gottes. Vergleiche immer beide Seiten und frage, was der Schreiber erreichen will.
+
+## Was blieb
+
+Zwischen den Kämpfen gab es Handel und Alltag nebeneinander. Vieles Wissen kam aus der islamischen Welt nach Europa, vor allem über **Spanien und Sizilien**: Medizin, Astronomie, die indisch-arabischen Ziffern, Papier, Zucker. Wörter wie *Algebra, Kaffee, Matratze* und *Ziffer* stammen aus dem Arabischen.
+
+> Fehler: Es war kein einfacher Kampf *Christen gegen Muslime*. Es gab Bündnisse über die Religionen hinweg, Streit innerhalb beider Lager, und 1204 kämpften Christen gegen Christen.
+
+## Aufgaben
+? Nenne ein religiöses und ein weltliches Motiv für die Teilnahme.
+! Religiös: Vergebung der Sündenstrafen. Weltlich: Land, Beute oder Ruhm.
+? Vergleiche die Eroberungen von 1099 und 1187.
+! 1099 richteten die Kreuzfahrer ein Massaker an. 1187 verzichtete Saladin darauf und ließ viele gegen Lösegeld gehen. Wer nicht zahlen konnte, wurde aber oft versklavt.
+? Warum kann man die Kreuzzüge auch für Europa selbst als Katastrophe bezeichnen?
+! 1096 wurden jüdische Gemeinden am Rhein überfallen. Viele Kreuzfahrer starben, und mit Konstantinopel wurde eine christliche Stadt zerstört.
+? Ein Politiker nennt sein Vorhaben heute einen *Kreuzzug*. Warum ist das heikel?
+! Das Wort steht für Gewalt im Namen der Religion. In der islamischen Welt weckt es Erinnerungen an Eroberung und Massaker.
+
+## Karten
+- Beginn der Kreuzzugsbewegung :: 1095, Aufruf von Papst Urban II. in Clermont
+- 1099 :: Kreuzfahrer erobern Jerusalem
+- 1187 :: Saladin erobert Jerusalem zurück
+- 1291 :: Fall Akkons, Ende der Kreuzfahrerstaaten im Heiligen Land
+- Drei Ritterorden :: Templer, Johanniter, Deutscher Orden
+- Was geschah 1204? :: Kreuzfahrer plünderten Konstantinopel
+- Wissen aus der islamischen Welt :: Medizin, Astronomie, Ziffern, Papier
+
 # Reformation und Dreißigjähriger Krieg
 id: reformation-dreissigjaehriger-krieg
 bereich: Frühe Neuzeit
@@ -384,6 +645,73 @@ Auch viele Aufklärer dachten nicht zu Ende: Rechte galten ihnen meist als Recht
 - Montesquieu :: Trennung von gesetzgebender, ausführender und richterlicher Gewalt
 - Gesellschaftsvertrag :: Herrschaft beruht auf der Zustimmung der Menschen
 - Aufgeklärter Absolutismus :: Reformen nach Vernunftgründen ohne Mitbestimmung, etwa unter Friedrich II.
+
+# Die Amerikanische Revolution
+id: amerikanische-revolution
+bereich: Revolutionen
+stufe: 8-11
+kurz: Von der Boston Tea Party zur ersten modernen Verfassung: Ursachen, Unabhängigkeit und die Lücken der Freiheit.
+suche: Amerikanische Revolution, Unabhängigkeitserklärung, 4. Juli 1776, Boston Tea Party, George Washington, Verfassung USA, checks and balances, Gewaltenteilung, Bill of Rights, 13 Kolonien
+verwandt: geschichte/franzoesische-revolution, geschichte/absolutismus-aufklaerung, englisch/american-dream, philosophie/staatsphilosophie
+
+*All men are created equal.* Der Satz von 1776 machte Weltgeschichte. Geschrieben hat ihn ein Mann, der selbst Hunderte Menschen versklavte: Thomas Jefferson.
+
+## Streit um Steuern
+
+An der Ostküste Nordamerikas lagen dreizehn britische Kolonien. Sie verwalteten vieles selbst. Nach einem teuren Krieg gegen Frankreich (bis 1763) verlangte London neue Steuern auf Papier, Tee und andere Waren. Im britischen Parlament saß aber niemand aus den Kolonien. Die Siedler riefen: ***No taxation without representation***, keine Steuern ohne Mitsprache.
+
+- **1770, Boston Massacre:** Soldaten erschießen fünf Menschen.
+- **1773, Boston Tea Party:** Kolonisten werfen über 300 Kisten Tee ins Hafenbecken.
+- **1775:** Der Krieg beginnt. **George Washington** führt die Kontinentalarmee.
+
+## Die Unabhängigkeitserklärung
+
+> Quelle: „Wir halten diese Wahrheiten für selbstverständlich: dass alle Menschen gleich geschaffen sind; dass sie von ihrem Schöpfer mit gewissen unveräußerlichen Rechten ausgestattet sind; dass dazu Leben, Freiheit und das Streben nach Glück gehören.“ (4. Juli 1776, Übersetzung)
+
+Die Gedanken stammen aus der [[geschichte/absolutismus-aufklaerung|Aufklärung]], vor allem von **John Locke**: Eine Regierung bekommt ihre Macht vom Volk. Verletzt sie dessen Rechte, darf es sie absetzen.
+
+Mit Hilfe Frankreichs siegten die Amerikaner 1781 bei Yorktown. **1783** erkannte Großbritannien die Unabhängigkeit an.
+
+## Die Verfassung von 1787
+
+| Gewalt | Organ | Kontrolle durch andere (Beispiele) |
+|---|---|---|
+| Legislative | Kongress: Senat und Repräsentantenhaus | Präsident kann ein Veto einlegen |
+| Exekutive | Präsident | Kongress bewilligt Geld, kann ihn anklagen (Impeachment) |
+| Judikative | Oberster Gerichtshof | Richter schlägt der Präsident vor, der Senat stimmt zu |
+
+Dieses gegenseitige Kontrollieren heißt **checks and balances**. 1791 kamen zehn Zusatzartikel mit Grundrechten hinzu, die **Bill of Rights**: unter anderem Meinungs-, Presse- und Religionsfreiheit.
+
+## Freiheit für wen?
+
+- **Versklavte:** rund 700.000 im Jahr 1790. Die Sklaverei endete erst 1865 nach dem Bürgerkrieg.
+- **Indigene:** verloren immer mehr Land.
+- **Frauen:** Bundesweites Wahlrecht erst 1920.
+
+> Merke: Der Anspruch war größer als die Wirklichkeit. Trotzdem konnten sich später alle Benachteiligten auf genau diesen Satz berufen, etwa Martin Luther King 1963.
+
+## Bedeutung
+
+Zum ersten Mal in der Neuzeit gab sich ein großer Staat eine geschriebene Verfassung ohne König. Das wirkte auf die [[geschichte/franzoesische-revolution|Französische Revolution]] von 1789.
+
+## Aufgaben
+? Erkläre *No taxation without representation*.
+! Die Kolonisten sollten Steuern zahlen, die ein Parlament beschloss, in dem sie nicht vertreten waren. Sie hielten das für unrecht und forderten Mitsprache.
+? Welche Idee von Locke steckt in der Unabhängigkeitserklärung?
+! Menschen haben von Natur aus Rechte wie Leben und Freiheit. Regierungen sollen sie schützen und beruhen auf der Zustimmung der Regierten. Sonst darf das Volk sie ändern.
+? Zeige an einem Beispiel, wie checks and balances funktionieren.
+! Der Kongress beschließt ein Gesetz. Der Präsident kann es mit einem Veto stoppen. Mit Zweidrittelmehrheit in beiden Kammern kann der Kongress das Veto überstimmen.
+? War die Amerikanische Revolution wirklich eine Revolution? Nenne ein Argument dafür und eines dagegen.
+! Dafür: Monarchie abgeschafft, Verfassung und Grundrechte eingeführt. Dagegen: Die Gesellschaft blieb weitgehend gleich, die reichen Männer behielten die Macht, die Sklaverei bestand weiter.
+
+## Karten
+- 4. Juli 1776 :: Unabhängigkeitserklärung der dreizehn Kolonien
+- Boston Tea Party :: 1773, Kolonisten werfen Tee aus Protest gegen Steuern ins Hafenbecken
+- Hauptverfasser der Unabhängigkeitserklärung :: Thomas Jefferson
+- checks and balances :: Gegenseitige Kontrolle der Staatsgewalten
+- Bill of Rights :: Zehn Zusatzartikel mit Grundrechten, 1791
+- Erster Präsident der USA :: George Washington
+- Ende der Sklaverei in den USA :: 1865
 
 # Die Französische Revolution
 id: franzoesische-revolution
@@ -522,7 +850,6 @@ Gründe für das Scheitern:
 - 18. Mai 1848 :: Eröffnung der Nationalversammlung in der Paulskirche
 - Kleindeutsche Lösung :: Nationalstaat ohne Österreich unter Führung Preußens
 - Hauptgrund für das Scheitern :: Das Parlament hatte keine eigenen Machtmittel gegen die Fürsten
-
 
 # Industrialisierung und Soziale Frage
 id: industrialisierung

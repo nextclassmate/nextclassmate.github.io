@@ -253,6 +253,81 @@ An den Puppenversuchen gibt es Kritik. Die Situation war künstlich, die Puppe i
 - Selbstwirksamkeit :: Vertrauen, eine Handlung selbst erfolgreich ausführen zu können
 - Enthemmender Effekt :: Bekanntes Verhalten wird häufiger, weil das Modell keine negativen Folgen erlebt
 
+# Wahrnehmung und optische Täuschungen
+id: wahrnehmung
+bereich: Denken und Gedächtnis
+stufe: 8-13
+kurz: Warum wir nicht sehen, was da ist, sondern was unser Gehirn daraus macht, mit Gestaltgesetzen und Täuschungen.
+suche: Wahrnehmung, Gestaltgesetze, optische Täuschung, Müller-Lyer, Top-down, Bottom-up, selektive Aufmerksamkeit, unsichtbarer Gorilla, Gestaltpsychologie, Konstanz
+verwandt: bio/auge-und-ohr, psychologie/gedaechtnis, kunst/komposition, wirtschaft/werbung
+
+Dein Auge liefert ein flaches, wackelndes Bild mit einem Loch darin. Trotzdem siehst du eine ruhige, räumliche Welt. Dazwischen arbeitet das Gehirn, und manchmal verrät es sich.
+
+## Empfindung und Wahrnehmung
+
+**Empfindung** ist die Aufnahme des Reizes durch die Sinne. **Wahrnehmung** ist das, was das Gehirn daraus macht. Zwei Wege wirken zusammen:
+
+| | Bottom-up | Top-down |
+|---|---|---|
+| Richtung | vom Reiz zum Gehirn | vom Wissen zum Reiz |
+| Beispiel | Ein Knall lässt dich zusammenzucken | Du liest *Slchue* und verstehst *Schule* |
+
+## Gestaltgesetze
+
+Um 1912 begannen Psychologen wie **Max Wertheimer**, Regeln zu sammeln, nach denen wir Einzelteile zu Figuren ordnen.
+
+```svg Drei Gestaltgesetze: Nähe, Ähnlichkeit und Geschlossenheit
+<svg viewBox="0 0 560 170">
+<g class="s-a"><circle cx="30" cy="35" r="9"/><circle cx="30" cy="70" r="9"/><circle cx="30" cy="105" r="9"/><circle cx="54" cy="35" r="9"/><circle cx="54" cy="70" r="9"/><circle cx="54" cy="105" r="9"/><circle cx="112" cy="35" r="9"/><circle cx="112" cy="70" r="9"/><circle cx="112" cy="105" r="9"/><circle cx="136" cy="35" r="9"/><circle cx="136" cy="70" r="9"/><circle cx="136" cy="105" r="9"/></g>
+<g class="s-a"><circle cx="220" cy="35" r="9"/><circle cx="255" cy="35" r="9"/><circle cx="290" cy="35" r="9"/><circle cx="325" cy="35" r="9"/><circle cx="220" cy="105" r="9"/><circle cx="255" cy="105" r="9"/><circle cx="290" cy="105" r="9"/><circle cx="325" cy="105" r="9"/></g>
+<g class="s-c"><rect x="211" y="61" width="18" height="18"/><rect x="246" y="61" width="18" height="18"/><rect x="281" y="61" width="18" height="18"/><rect x="316" y="61" width="18" height="18"/></g>
+<path class="s-line" d="M432 52A42 42 0 0 1 460 28M486 29A42 42 0 0 1 512 58M512 84A42 42 0 0 1 486 111M460 112A42 42 0 0 1 432 86"/>
+<text class="s-t" x="83" y="150" text-anchor="middle">Nähe</text><text class="s-t" x="272" y="150" text-anchor="middle">Ähnlichkeit</text><text class="s-t" x="472" y="150" text-anchor="middle">Geschlossenheit</text>
+</svg>
+```
+
+- **Nähe:** Was nah beieinander liegt, gehört zusammen.
+- **Ähnlichkeit:** Gleiches wird zur Gruppe.
+- **Geschlossenheit:** Lücken werden ergänzt.
+- **Gute Fortsetzung:** Linien setzen wir in ihrer Richtung fort.
+- **Figur und Grund:** Etwas steht vorn, der Rest wird Hintergrund.
+- **Prägnanz:** Wir bevorzugen die einfachste Deutung.
+
+> Beispiel: Gestaltgesetze helfen beim Lernen. Lass auf einem Lernplakat Abstand zwischen Themen (Nähe), und gib allen Definitionen dieselbe Farbe (Ähnlichkeit).
+
+## Täuschungen
+
+Bei der **Müller-Lyer-Täuschung** wirken zwei gleich lange Linien verschieden lang, nur weil die Pfeilspitzen an den Enden nach innen oder außen zeigen. Auch wer es nachgemessen hat, sieht den Unterschied weiter. Wissen schaltet die Täuschung nicht ab.
+
+**Größenkonstanz:** Ein Freund, der weggeht, wird auf deiner Netzhaut kleiner, für dich schrumpft er aber nicht. Das Gehirn rechnet die Entfernung ein. Täuschungen nutzen genau solche sinnvollen Abkürzungen aus.
+
+## Aufmerksamkeit als Scheinwerfer
+
+1999 ließen **Daniel Simons** und **Christopher Chabris** Versuchspersonen in einem Video Ballpässe zählen. Mittendrin lief eine Person im Gorillakostüm durchs Bild. Etwa die Hälfte bemerkte sie nicht. Das heißt **Unaufmerksamkeitsblindheit**.
+
+> Merke: Wahrnehmung ist **selektiv** (wir wählen aus), **konstruktiv** (wir ergänzen) und **subjektiv** (Erfahrung und Stimmung spielen mit).
+
+Darum können zwei ehrliche Zeugen denselben Unfall verschieden schildern. Und darum ist das Handy am Steuer so gefährlich, selbst wenn der Blick auf die Straße gerichtet ist.
+
+## Aufgaben
+? Welches Gestaltgesetz? a) Auf einer Webseite stehen Bild und Text dicht zusammen. b) Spieler einer Mannschaft tragen dieselbe Farbe. c) Ein Logo besteht aus unterbrochenen Linien, und du erkennst trotzdem einen Kreis.
+! a) Nähe, b) Ähnlichkeit, c) Geschlossenheit.
+? Bottom-up oder top-down? Du überliest in deinem eigenen Aufsatz einen Tippfehler.
+! Top-down. Du weißt, was dastehen soll, und siehst das Erwartete. Lass jemand anderen lesen oder lies laut.
+? Warum ist der Gorilla-Versuch für den Straßenverkehr wichtig?
+! Er zeigt, dass man etwas übersehen kann, obwohl man hinschaut, wenn die Aufmerksamkeit woanders ist. Wer telefoniert, kann einen Radfahrer übersehen.
+? Sind optische Täuschungen ein Fehler des Gehirns? Beurteile.
+! Eher eine Nebenwirkung. Die Abkürzungen führen im Alltag schnell und meist richtig zum Ziel. Nur in künstlichen Situationen führen sie in die Irre.
+
+## Karten
+- Empfindung und Wahrnehmung :: Aufnahme des Reizes; Deutung durch das Gehirn
+- Top-down-Verarbeitung :: Wissen und Erwartung steuern die Wahrnehmung
+- Gesetz der Nähe :: Nah beieinander Liegendes wird als Gruppe gesehen
+- Gesetz der Geschlossenheit :: Lücken werden zu ganzen Figuren ergänzt
+- Unaufmerksamkeitsblindheit :: Übersehen von Auffälligem, weil die Aufmerksamkeit woanders ist
+- Größenkonstanz :: Gegenstände wirken gleich groß trotz verschiedener Entfernung
+- Drei Eigenschaften der Wahrnehmung :: Selektiv, konstruktiv, subjektiv
+
 # Gedächtnis: Speichern, Vergessen, Abrufen
 id: gedaechtnis
 bereich: Denken und Gedächtnis
@@ -778,6 +853,85 @@ Wichtig für das Verständnis:
 - Warum Skalen statt Typen? :: Die meisten Menschen liegen nahe der Mitte, feste Grenzen wären willkürlich
 - Hauptkritik an Freud :: Wenige Einzelfälle, viele Aussagen nicht widerlegbar
 - Grenze der Big Five :: Sie beschreiben Unterschiede, erklären aber nicht ihre Entstehung
+
+# Gefühle verstehen
+id: emotionen
+bereich: Gesundheit
+stufe: 7-12
+kurz: Wozu Angst, Wut und Freude gut sind, wie Gefühle entstehen und was hilft, wenn sie zu stark werden.
+suche: Emotionen, Gefühle, Basisemotionen, Ekman, James-Lange, Wut, Angst, Emotionsregulation, Neubewertung, Empathie, Appraisal, Lazarus
+verwandt: psychologie/stress, psychologie/persoenlichkeit, philosophie/glueck-und-gutes-leben, lernen/klausurtag
+
+Dein Herz rast, die Hände sind kalt, du willst weg. Vor einem Referat fühlt sich das schrecklich an. Vor der Achterbahn nennst du dasselbe Kribbeln Vorfreude.
+
+## Was ein Gefühl ausmacht
+
+Eine **Emotion** hat mehrere Teile, die zusammenspielen:
+
+| Teil | Beispiel Angst |
+|---|---|
+| Körper | Herz schlägt schneller, Schwitzen |
+| Gedanke | *Das geht schief* |
+| Erleben | sich bedroht fühlen |
+| Ausdruck | aufgerissene Augen |
+| Handlungsimpuls | weglaufen, erstarren |
+
+Emotionen sind kurz und haben einen Anlass. **Stimmungen** sind schwächer, dauern länger, und oft weiß man nicht, woher sie kommen.
+
+## Wozu sie gut sind
+
+- **Angst** schützt vor Gefahr.
+- **Wut** zeigt, dass eine Grenze verletzt wurde.
+- **Trauer** hilft, Verluste zu verarbeiten, und holt Trost.
+- **Ekel** schützt vor Verdorbenem.
+- **Freude** verstärkt, was uns guttut, und verbindet.
+
+> Merke: Es gibt keine falschen Gefühle. Falsch kann nur sein, was man daraus *macht*. Wütend sein ist in Ordnung, zuschlagen nicht.
+
+Der Psychologe **Paul Ekman** beschrieb Grundgefühle, die Menschen in vielen Kulturen am Gesicht erkennen: Freude, Trauer, Wut, Angst, Ekel und Überraschung. Heute wird diskutiert, wie stark Kultur und Situation dabei mitwirken.
+
+## Wie Gefühle entstehen
+
+- **James und Lange** (um 1885): Erst reagiert der Körper, dann spüren wir das Gefühl. *Wir sind traurig, weil wir weinen.*
+- **Schachter und Singer** (1962): Körperliche Erregung plus Deutung ergibt das Gefühl. Der Versuch ließ sich später nur teilweise bestätigen.
+- **Lazarus:** Entscheidend ist die **Bewertung**. Ist das für mich wichtig? Kann ich damit umgehen?
+
+So kann dieselbe schlechte Note eine Person wütend machen, eine andere traurig und eine dritte ehrgeizig.
+
+## Mit starken Gefühlen umgehen
+
+| Strategie | So geht es | Wirkung |
+|---|---|---|
+| Benennen | *Ich bin gerade enttäuscht* | verringert oft die Stärke |
+| Neu bewerten | *Aufregung gibt mir Energie* | verändert das Gefühl selbst |
+| Körper beruhigen | länger aus- als einatmen, bewegen | senkt die Erregung |
+| Abstand | rausgehen, bis zehn zählen | verhindert vorschnelles Handeln |
+| Unterdrücken | sich nichts anmerken lassen | kostet Kraft, das Gefühl bleibt |
+
+> Tipp: **Ich-Botschaften** entschärfen Streit: *Ich bin sauer, weil ich eine halbe Stunde gewartet habe* statt *Du kommst immer zu spät!*
+
+> Fehler: *Wut muss man rauslassen*, etwa auf ein Kissen schlagen. Studien zeigen, dass das Wut eher erhält. Besser wirken Ruhe, Abstand und Reden.
+
+Hält Traurigkeit, Angst oder Leere länger als zwei Wochen an, hol dir Hilfe: bei Eltern, Schulpsychologen, in der Arztpraxis oder anonym unter 116 111. Das ist kein Zeichen von Schwäche.
+
+## Aufgaben
+? Emotion oder Stimmung? a) Schreck, als die Tür knallt b) den ganzen Tag irgendwie gereizt sein
+! a) Emotion, kurz mit klarem Anlass. b) Stimmung, länger ohne klaren Auslöser.
+? Zwei Schüler bekommen eine Drei. Eine freut sich, einer ärgert sich. Erkläre das mit Lazarus.
+! Sie bewerten verschieden. Die eine hatte eine Fünf befürchtet, der andere eine Eins erwartet. Nicht die Note, sondern die Bewertung löst das Gefühl aus.
+? Formuliere als Ich-Botschaft: *Du hörst mir nie zu!*
+! Zum Beispiel: *Ich fühle mich nicht ernst genommen, wenn du beim Reden aufs Handy schaust. Ich wünsche mir, dass du es kurz weglegst.*
+? Jemand sagt vor der Prüfung: *Mein Herz rast, ich schaffe das nicht.* Hilf mit einer Neubewertung.
+! Zum Beispiel: *Dein Herz pumpt gerade mehr Sauerstoff, dein Körper macht sich bereit. Das ist Energie, die du nutzen kannst.*
+
+## Karten
+- Emotion und Stimmung :: Kurz mit Anlass; länger, schwächer, oft ohne klaren Anlass
+- Grundgefühle nach Ekman :: Freude, Trauer, Wut, Angst, Ekel, Überraschung
+- Theorie von James und Lange :: Die Körperreaktion kommt zuerst, daraus entsteht das Gefühl
+- Lazarus :: Die Bewertung einer Situation bestimmt das Gefühl
+- Neubewertung :: Eine Situation anders deuten und so das Gefühl verändern
+- Ich-Botschaft :: Eigenes Gefühl und Grund nennen statt Vorwurf
+- Sinn der Wut :: Zeigt, dass eine Grenze verletzt wurde
 
 # Stress verstehen und bewältigen
 id: stress

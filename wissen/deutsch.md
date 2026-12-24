@@ -218,6 +218,69 @@ Mehrteilige Datumsangaben bekommen nach der neuen Fassung auch ein schließendes
 - Wie viele Kommas braucht ein eingeschobener Nebensatz? :: Zwei, eines davor und eines danach
 - Ab wann ist die neue Fassung der Regeln in Schulen verbindlich? :: Spätestens ab dem Schuljahr 2027/28
 
+# Zeitformen: Tempus im Deutschen
+id: zeitformen
+bereich: Grammatik
+stufe: 5-8
+kurz: Die sechs Zeitformen bilden und richtig einsetzen, vom Präsens bis zum Futur II, mit starken und schwachen Verben.
+suche: Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur, Tempus, Zeitformen Deutsch, starke Verben, schwache Verben, Partizip II, Vorzeitigkeit
+verwandt: deutsch/wortarten-und-satzglieder, deutsch/indirekte-rede-und-konjunktiv, deutsch/inhaltsangabe
+
+*Ich gehe, ich ging, ich bin gegangen*: Am Verb erkennst du, wann etwas passiert. Beim Erzählen, Berichten und Zusammenfassen gelten dafür feste Regeln.
+
+## Die sechs Formen
+
+| Tempus | schwach: lachen | stark: gehen | Bildung |
+|---|---|---|---|
+| Präsens | ich lache | ich gehe | Stamm + Endung |
+| Präteritum | ich lachte | ich ging | schwach mit *-te*, stark mit neuem Vokal |
+| Perfekt | ich habe gelacht | ich bin gegangen | *haben/sein* im Präsens + Partizip II |
+| Plusquamperfekt | ich hatte gelacht | ich war gegangen | *haben/sein* im Präteritum + Partizip II |
+| Futur I | ich werde lachen | ich werde gehen | *werden* + Infinitiv |
+| Futur II | ich werde gelacht haben | ich werde gegangen sein | *werden* + Partizip II + *haben/sein* |
+
+## Stark oder schwach?
+
+**Schwache Verben** behalten ihren Vokal: *sagen, sagte, gesagt*. **Starke Verben** wechseln ihn, und das Partizip endet auf *-en*: *singen, sang, gesungen*. Einige mischen beides: *bringen, brachte, gebracht*.
+
+> Tipp: Lerne starke Verben immer als Dreierreihe: *schwimmen, schwamm, geschwommen*.
+
+## Haben oder sein?
+
+Mit *sein* stehen Verben, die eine Bewegung von A nach B oder eine Veränderung ausdrücken: *Ich bin gelaufen. Die Blume ist verblüht.* Dazu kommen *sein* und *bleiben*. Fast alle anderen stehen mit *haben*.
+
+## Welche Zeit in welchem Text?
+
+- **Präsens:** Inhaltsangabe, Beschreibung, allgemeine Wahrheiten. *Wasser gefriert bei 0 °C.*
+- **Präteritum:** schriftliche Erzählung, Bericht.
+- **Perfekt:** mündliches Erzählen. *Gestern habe ich Pizza gegessen.*
+- **Plusquamperfekt:** was *vor* einer anderen vergangenen Handlung geschah.
+
+> Beispiel: *Nachdem der Regen aufgehört **hatte**, **gingen** wir los.* Erst hört der Regen auf (Plusquamperfekt), dann geht die Gruppe los (Präteritum).
+
+> Fehler: *Nachdem wir ankamen, aßen wir.* Nach *nachdem* muss die frühere Handlung eine Stufe weiter zurückliegen: *Nachdem wir angekommen **waren**, aßen wir.*
+
+Die Zukunft drückst du oft einfach mit dem Präsens und einer Zeitangabe aus: *Morgen fahre ich nach Köln.* Das Futur II beschreibt, was dann schon fertig sein wird, oder eine Vermutung: *Er wird den Bus verpasst haben.*
+
+## Aufgaben
+? Bestimme das Tempus: a) *Sie hatte gewonnen.* b) *Wir werden sehen.* c) *Er rief an.* d) *Ihr seid gerannt.*
+! a) Plusquamperfekt, b) Futur I, c) Präteritum, d) Perfekt.
+? Setze ins Präteritum: *Der Hund springt über den Zaun, läuft zur Straße und bellt.*
+! *Der Hund **sprang** über den Zaun, **lief** zur Straße und **bellte**.* Springen und laufen sind stark, bellen ist schwach.
+? Ergänze die richtige Form: *Als wir ins Kino kamen, ___ der Film schon ___ (beginnen).*
+! *... **hatte** der Film schon **begonnen**.* Der Beginn liegt vor dem Ankommen, also Plusquamperfekt.
+? Verbessere den Tempuswechsel: *Plötzlich ging das Licht aus. Tim schreit laut und rannte weg.*
+! *Plötzlich ging das Licht aus. Tim **schrie** laut und rannte weg.* Die Erzählung steht im Präteritum, dabei bleibst du.
+
+## Karten
+- Bildung des Plusquamperfekts :: *hatte* oder *war* + Partizip II
+- Schwaches Verb :: Vokal bleibt gleich, Präteritum mit *-te*: sagen, sagte, gesagt
+- Starkes Verb :: Vokal wechselt, Partizip auf *-en*: singen, sang, gesungen
+- Zeit der Inhaltsangabe :: Präsens
+- Zeit in Bericht und schriftlicher Erzählung :: Präteritum
+- Nach *nachdem* in einem Text im Präteritum :: Plusquamperfekt
+- Wann Perfekt mit *sein*? :: Bei Ortswechsel oder Veränderung, dazu bei *sein* und *bleiben*
+
 # Indirekte Rede und Konjunktiv
 id: indirekte-rede-und-konjunktiv
 bereich: Grammatik
@@ -287,6 +350,70 @@ In der indirekten Rede gibt es nur drei Zeitstufen. Entscheidend ist das Verhäl
 - *Ich habe geschlafen* in indirekter Rede (er) :: Er sagt, er habe geschlafen.
 - Wie gibt man eine Ja-Nein-Frage indirekt wieder? :: Mit *ob*
 - *morgen* in der indirekten Rede :: am nächsten Tag
+
+# Bericht und Beschreibung
+id: bericht-und-beschreibung
+bereich: Schreiben
+stufe: 5-8
+kurz: Sachlich schreiben: Bericht mit W-Fragen, Personen-, Gegenstands- und Vorgangsbeschreibung mit festem Aufbau.
+suche: Bericht schreiben, W-Fragen, Unfallbericht, Vorgangsbeschreibung, Personenbeschreibung, Gegenstandsbeschreibung, Tierbeschreibung, Bastelanleitung, sachlich
+verwandt: deutsch/inhaltsangabe, deutsch/zeitformen, deutsch/maerchen-sage-fabel
+
+Ein Unfallbericht für die Versicherung, eine Suchanzeige für die entlaufene Katze, ein Rezept: In allen drei Texten zählt nur, was stimmt und was man wissen muss. Spannung stört hier.
+
+## Was ist was?
+
+| Text | Frage | Zeitform |
+|---|---|---|
+| Bericht | Was ist passiert? | Präteritum |
+| Personen-, Tier- oder Gegenstandsbeschreibung | Wie sieht es aus? | Präsens |
+| Vorgangsbeschreibung | Wie geht das? | Präsens |
+
+## Der Bericht
+
+1. **Einleitung:** Wer? Was? Wann? Wo? In ein bis zwei Sätzen.
+2. **Hauptteil:** Wie lief es ab? Warum? In der richtigen Reihenfolge.
+3. **Schluss:** Welche Folgen gab es?
+
+> Beispiel: *Am Montag, dem 12. Oktober, stürzte die Schülerin Mia K. aus der Klasse 6b gegen 9:40 Uhr auf dem Pausenhof. Sie rutschte beim Fangenspielen auf nassem Laub aus und fiel auf das linke Handgelenk. Die Pausenaufsicht kühlte die Hand und verständigte die Eltern. In der Klinik wurde eine Prellung festgestellt.*
+
+Weglassen: wörtliche Rede, Vermutungen, Gefühle, spannende Wörter wie *plötzlich* und *zum Glück*.
+
+## Personen und Gegenstände beschreiben
+
+Geh in einer festen Richtung vor: erst der Gesamteindruck, dann von oben nach unten oder vom Großen zum Kleinen, am Ende Besonderheiten.
+
+- Genaue Adjektive: *schulterlang, hellgrau, rechteckig* statt *schön, normal, groß*
+- Abwechslung bei den Verben: *trägt, besitzt, besteht aus, befindet sich, ist versehen mit*
+- Wertungen wie *hässliche Schuhe* gehören nicht hinein.
+
+## Vorgänge beschreiben
+
+Zuerst nennst du Material und Werkzeug, dann die Schritte. Entscheide dich für eine Form und bleib dabei: *Man schneidet*, *Du schneidest* oder *Das Papier wird geschnitten*.
+
+Satzanfänge, die Ordnung schaffen: *Zuerst, danach, anschließend, währenddessen, sobald, zum Schluss*.
+
+> Fehler: *Dann ... und dann ... und dann ...* Wechsle ab und erkläre Zusammenhänge: *Sobald der Kleber trocken ist, ...*
+
+> Tipp: Lass jemanden deine Anleitung genau so ausführen, wie sie dasteht. Wo die Person fragt, fehlt etwas.
+
+## Aufgaben
+? Welche W-Fragen beantwortet dieser Satz? *Am Freitag fiel in der Turnhalle der Strom aus.*
+! Wann (am Freitag), wo (in der Turnhalle) und was (Stromausfall). Offen bleiben Warum und welche Folgen.
+? Mach den Satz sachlich: *Plötzlich krachte so ein Vollidiot mit seinem Rad voll in mein armes Fahrrad!*
+! Zum Beispiel: *Ein Radfahrer stieß gegen mein abgestelltes Fahrrad.* Keine Wertung, keine Gefühle, kein *plötzlich*.
+? Beschreibe einen Bleistift in drei Sätzen.
+! Zum Beispiel: *Der Bleistift ist etwa 17 cm lang und sechseckig. Der Holzschaft ist grün lackiert und trägt eine goldene Aufschrift. Am vorderen Ende befindet sich eine graue, spitze Mine, am hinteren ein weißer Radiergummi.*
+? Verbessere: *Du nimmst einen Topf. Dann wird Wasser eingefüllt. Dann kocht man es.*
+! Zum Beispiel: *Zuerst füllst du einen halben Liter Wasser in einen Topf. Anschließend bringst du es zum Kochen.* Eine Form (du), eine genaue Menge und verschiedene Satzanfänge.
+
+## Karten
+- W-Fragen :: Wer, was, wann, wo, wie, warum, welche Folgen
+- Zeitform im Bericht :: Präteritum
+- Zeitform in der Beschreibung :: Präsens
+- Reihenfolge in der Personenbeschreibung :: Gesamteindruck, dann von oben nach unten, dann Besonderheiten
+- Was gehört nicht in einen Bericht? :: Wörtliche Rede, Gefühle, Vermutungen, Spannung
+- Beginn einer Vorgangsbeschreibung :: Material und Werkzeug nennen
 
 # Die Inhaltsangabe
 id: inhaltsangabe
@@ -505,6 +632,78 @@ Besonders ergiebig sind Wortwahl (Fachwörter, abwertende Ausdrücke), Bilder, P
 - Was bedeutet *etwas einräumen*? :: Ein Zugeständnis an die Gegenseite machen
 - Merkmal der Glosse :: Ironie und Übertreibung mit kritischer Absicht
 - Funktion des appellierenden *Wir* :: Es schließt Sprecher und Publikum zu einer Gruppe zusammen
+
+# Die Ballade
+id: ballade
+bereich: Lyrik
+stufe: 7-9
+kurz: Warum Balladen Gedicht, Erzählung und Drama zugleich sind, und wie du eine Ballade untersuchst.
+suche: Ballade Merkmale, Erlkönig, Goethe, Schiller, Die Bürgschaft, Der Zauberlehrling, Der Handschuh, John Maynard, Fontane, lyrisch episch dramatisch
+verwandt: deutsch/metrum-und-reim, deutsch/gedichtanalyse, deutsch/stilmittel, deutsch/erzaehltexte-analysieren
+
+*Wer reitet so spät durch Nacht und Wind?* So beginnt Goethes *Erlkönig*. In acht Strophen erzählt das Gedicht eine ganze Geschichte, und das meiste davon ist Gespräch.
+
+## Drei Gattungen in einer
+
+Goethe verglich die Ballade mit einem *Ur-Ei*, weil in ihr alle drei Gattungen noch zusammen sind.
+
+| Gattung | In der Ballade |
+|---|---|
+| Lyrik | Strophen, Verse, Reim, Metrum |
+| Epik | ein Erzähler, eine abgeschlossene Handlung |
+| Dramatik | wörtliche Rede, Konflikt, Spannung bis zum Höhepunkt |
+
+## Beispiel: Erlkönig (1782)
+
+> Quelle: „Mein Sohn, was birgst du so bang dein Gesicht?“
+> „Siehst, Vater, du den Erlkönig nicht?
+> Den Erlenkönig mit Kron’ und Schweif?“
+> „Mein Sohn, es ist ein Nebelstreif.“
+
+Ein Vater reitet mit seinem Kind durch die Nacht. Das Kind sieht und hört den Erlkönig, der es locken will. Der Vater erklärt alles natürlich: Nebel, Blätter, alte Weiden. Am Ende ist das Kind tot.
+
+- **Sprecher:** Erzähler (erste und letzte Strophe), Vater, Kind, Erlkönig
+- **Steigerung:** Der Erlkönig lockt erst, am Ende droht er: *so brauch ich Gewalt*.
+- **Deutung:** Gibt es den Erlkönig, oder fiebert das Kind? Der Text lässt es offen. Man kann ihn auch als Gegensatz von Verstand (Vater) und Gefühl oder Natur (Kind) lesen.
+
+## Bekannte Balladen
+
+| Titel | Autor | Worum es geht |
+|---|---|---|
+| Der Zauberlehrling (1797) | Goethe | Ein Lehrling verzaubert einen Besen und kann ihn nicht mehr stoppen |
+| Der Handschuh (1797) | Schiller | Ein Ritter holt einen Handschuh zwischen Raubtieren hervor und verlässt dann die Dame |
+| Die Bürgschaft (1798) | Schiller | Ein Freund haftet mit seinem Leben für den anderen |
+| John Maynard (1886) | Fontane | Ein Steuermann rettet die Passagiere eines brennenden Schiffs |
+
+1797 schrieben Goethe und Schiller so viele Balladen im Austausch miteinander, dass es das **Balladenjahr** heißt.
+
+## So untersuchst du eine Ballade
+
+1. **Einleitung:** Titel, Autor, Jahr, Thema
+2. **Inhalt** strophenweise in eigenen Worten, im Präsens
+3. **Aufbau:** Einleitung, Steigerung, Höhepunkt, Ende
+4. **Form und Sprache:** Reim, Metrum, Redeanteile, Stilmittel und ihre Wirkung
+5. **Deutung:** Was will der Text zeigen?
+
+> Tipp: Markiere jede sprechende Figur in einer eigenen Farbe. Dann siehst du sofort, wie sich das Gespräch entwickelt, und kannst die Ballade gut vortragen.
+
+## Aufgaben
+? Zeige an der abgedruckten Strophe je ein Merkmal von Lyrik und Dramatik.
+! Lyrik: vier Verse mit Paarreim (*Gesicht, nicht; Schweif, Nebelstreif*). Dramatik: nur wörtliche Rede im Wechsel zwischen Vater und Kind, ohne Erzähler.
+? Wie reagiert der Vater auf die Angst des Kindes, und was sagt das über ihn?
+! Er sucht eine natürliche Erklärung (*Nebelstreif*). Er denkt vernünftig und will beruhigen, nimmt die Angst aber nicht ernst genug.
+? Der Zauberlehrling ruft: *Die ich rief, die Geister, werd ich nun nicht los.* Worauf lässt sich der Satz heute übertragen?
+! Auf alles, was jemand startet und dann nicht mehr beherrscht, zum Beispiel ein Gerücht im Klassenchat oder eine Technik, deren Folgen niemand bedacht hat.
+? Warum ist eine spannende Geschichte in Prosa mit viel Gespräch keine Ballade?
+! Es fehlt das Lyrische: Verse, Strophen, Reim oder Metrum. Eine Ballade ist immer ein Gedicht.
+
+## Karten
+- Ballade :: Gedicht, das eine dramatische Geschichte erzählt
+- Drei Gattungen in der Ballade :: Lyrik, Epik, Dramatik
+- Balladenjahr :: 1797, Goethe und Schiller schrieben viele ihrer berühmten Balladen
+- Autor von *Die Bürgschaft* :: Friedrich Schiller
+- Autor von *John Maynard* :: Theodor Fontane
+- Vier Stimmen im *Erlkönig* :: Erzähler, Vater, Kind, Erlkönig
 
 # Gedichte analysieren und interpretieren
 id: gedichtanalyse
@@ -742,6 +941,137 @@ Stell dir drei Fragen: Was fällt auf? Warum gerade hier? Was würde ohne das Mi
 - Ellipse :: Auslassung von Satzteilen
 - Hypotaxe :: Satzbau mit vielen untergeordneten Nebensätzen
 - Synästhesie :: Vermischung verschiedener Sinneseindrücke
+
+# Märchen, Sage und Fabel
+id: maerchen-sage-fabel
+bereich: Epik
+stufe: 5-7
+kurz: Drei alte Textarten sicher unterscheiden und wissen, worauf es beim Untersuchen und beim eigenen Schreiben ankommt.
+suche: Märchen Merkmale, Fabel Merkmale, Sage Merkmale, Brüder Grimm, Äsop, Lessing, Moral, Lehre, Volksmärchen, Kunstmärchen, Heldensage
+verwandt: deutsch/erzaehltexte-analysieren, deutsch/ballade, deutsch/zeitformen
+
+Lange bevor alle lesen konnten, wurden Geschichten weitererzählt. Viele Märchen, Sagen und Fabeln stammen aus dieser Zeit. Jede Textart will etwas anderes.
+
+## Die drei im Vergleich
+
+| | Märchen | Sage | Fabel |
+|---|---|---|---|
+| Ort und Zeit | unbestimmt: *Es war einmal* | bestimmter Ort, oft echte Personen | unwichtig, kaum genannt |
+| Figuren | Prinzessin, Hexe, armer Müllerssohn, sprechende Tiere | Helden, Riesen, Teufel, Ritter | Tiere mit menschlichen Eigenschaften |
+| Wunder | ganz selbstverständlich | rufen Staunen oder Angst hervor | nur, dass Tiere sprechen |
+| Ende | meist gut | oft ernst | überraschende Wende |
+| Zweck | unterhalten, Hoffnung geben | etwas erklären, an etwas erinnern | belehren |
+
+## Märchen
+
+Typisch sind feste Formeln am Anfang und Schluss, Gegensätze (gut und böse, arm und reich), magische Zahlen wie **drei, sieben und zwölf**, Zaubergegenstände, Verse und Prüfungen, die die Hauptfigur bestehen muss.
+
+Die Brüder **Jacob und Wilhelm Grimm** sammelten erzählte Märchen und gaben sie ab 1812 heraus. Solche **Volksmärchen** haben keinen bekannten Verfasser. **Kunstmärchen** hat sich eine bestimmte Person ausgedacht, etwa Hans Christian Andersen *Die kleine Meerjungfrau*.
+
+## Sage
+
+Eine Sage hat oft einen **wahren Kern**. Sie erklärt zum Beispiel, wie ein auffälliger Felsen entstand oder woher ein Ortsname kommt. *Der Rattenfänger von Hameln* ist eine Ortssage, das *Nibelungenlied* mit Siegfried erzählt eine Heldensage.
+
+## Fabel
+
+Tiere stehen für menschliche Eigenschaften: Der Fuchs ist schlau, der Löwe mächtig, der Esel gilt als dumm, die Ameise als fleißig. Der Aufbau ist oft gleich:
+
+1. **Ausgangslage:** Zwei Tiere treffen aufeinander.
+2. **Rede und Gegenrede**, oder Handlung und Reaktion
+3. **Wende:** Einer gewinnt, oft überraschend.
+4. **Lehre (Moral):** am Ende genannt oder zum Selberfinden
+
+> Beispiel: *Der Rabe und der Fuchs*: Der Fuchs lobt die Stimme des Raben. Geschmeichelt krächzt der Rabe los, und der Käse fällt ihm aus dem Schnabel. Lehre: Fall nicht auf Schmeichler herein.
+
+Bekannte Fabeldichter sind **Äsop** (Griechenland, 6. Jh. v. Chr.), **Jean de La Fontaine** und **Gotthold Ephraim Lessing**.
+
+> Tipp: Schreibst du selbst eine Fabel, dann fang mit der Lehre an. Such danach zwei Tiere aus, deren Eigenschaften gut dazu passen.
+
+> Fehler: Sprechende Tiere machen einen Text noch nicht zur Fabel. Auch im Märchen sprechen Tiere, etwa der Wolf in *Rotkäppchen*. Entscheidend sind die Kürze, der Aufbau und die Lehre.
+
+## Aufgaben
+? Welche Textart? a) *Bei Bingen am Rhein steht ein Turm, in dem einst ein geiziger Bischof lebte ...* b) *Es war einmal ein König, der hatte drei Töchter ...*
+! a) Sage: Der Ort ist bestimmt, die Geschichte erklärt einen echten Turm (den Mäuseturm). b) Märchen: Zeit und Ort bleiben offen, dazu die Zahl drei.
+? Ein Frosch bläst sich auf, um so groß wie ein Ochse zu werden, und platzt. Formuliere die Lehre.
+! Zum Beispiel: Wer unbedingt mehr sein will, als er ist, schadet sich selbst.
+? Nenne vier Märchenmerkmale in *Schneewittchen*.
+! Unbestimmte Zeit, magische Zahl (sieben Zwerge, sieben Berge), Zaubergegenstand (sprechender Spiegel), Gegensatz von gut und böse, Verse, gutes Ende. Vier davon genügen.
+? Warum benutzten Fabeldichter Tiere und nicht Menschen?
+! Tiere mit festen Eigenschaften versteht jeder sofort, deshalb kann der Text kurz sein. Außerdem ließ sich so Kritik an Mächtigen üben, ohne jemanden beim Namen zu nennen.
+
+## Karten
+- Typische Zahlen im Märchen :: Drei, sieben, zwölf
+- Wahrer Kern :: Ein echter Ort, eine Person oder ein Ereignis, auf das eine Sage zurückgeht
+- Aufbau der Fabel :: Ausgangslage, Rede und Gegenrede, Wende, Lehre
+- Volksmärchen und Kunstmärchen :: Mündlich überliefert ohne bekannten Verfasser; von einer bestimmten Person geschrieben
+- Seit wann erschienen die Märchen der Brüder Grimm? :: Ab 1812
+- Drei Fabeldichter :: Äsop, La Fontaine, Lessing
+- Moral einer Fabel :: Die Lehre, die man aus der Geschichte ziehen soll
+
+# Die Kurzgeschichte
+id: kurzgeschichte
+bereich: Epik
+stufe: 8-11
+kurz: Merkmale der Kurzgeschichte kennen, an Borcherts Nachkriegstexten verstehen und in einer Deutung verwenden.
+suche: Kurzgeschichte Merkmale, Wolfgang Borchert, Das Brot, Nachts schlafen die Ratten doch, Trümmerliteratur, Kahlschlag, offener Anfang, offenes Ende, Heinrich Böll, Wendepunkt
+verwandt: deutsch/erzaehltexte-analysieren, deutsch/inhaltsangabe, deutsch/stilmittel, geschichte/zweiter-weltkrieg
+
+Eine Kurzgeschichte wirft dich mitten in einen Moment hinein und lässt dich am Ende mit einer Frage allein. Was fehlt, ist genauso wichtig wie das, was dasteht.
+
+## Merkmale
+
+- **Unvermittelter Anfang:** keine Einleitung, oft ein Pronomen ohne Namen
+- **Ausschnitt aus dem Alltag:** meist wenige Stunden oder Minuten, ein Ort
+- **Wenige Figuren**, oft ohne Namen und kaum beschrieben
+- **Wendepunkt**, an dem sich etwas entscheidet
+- **Einfache, knappe Sprache**, oft Alltagssprache und kurze Sätze
+- **Offenes Ende**
+- **Dinge mit Bedeutung (Symbole):** Ein Brot kann für Hunger, Scham und Vertrauen stehen.
+
+> Merke: Nicht jede Kurzgeschichte zeigt alle Merkmale. Nenne nur die, die du am Text belegen kannst, und sage, was sie bewirken.
+
+## Woher sie kommt
+
+Das Vorbild ist die amerikanische *short story*, etwa von Ernest Hemingway. In Deutschland wurde die Form nach 1945 beliebt. Junge Autoren wollten nach Krieg und Propaganda einfach und ehrlich schreiben. Man spricht von **Trümmerliteratur** oder **Kahlschlagliteratur**. Wichtige Namen: Wolfgang Borchert, Heinrich Böll, Wolfdietrich Schnurre, Elisabeth Langgässer.
+
+## Beispiel: Borchert, *Das Brot* (1946)
+
+Eine Frau wacht nachts auf und findet ihren Mann in der Küche. Er behauptet, ein Geräusch gehört zu haben. Sie sieht das Messer und die Krümel und weiß, dass er heimlich Brot gegessen hat. Sie spricht es nicht an und hilft ihm sogar bei der Ausrede. Am nächsten Abend gibt sie ihm eine Scheibe von ihrem Brot ab und sagt, sie vertrage es nicht so gut.
+
+| Beobachtung | Deutung |
+|---|---|
+| Die Figuren haben keine Namen | Es könnte vielen Paaren in der Hungerzeit so gehen |
+| Wiederholungen im Gespräch | Beide reden an der Wahrheit vorbei |
+| Sie schaut vom Teller weg | Sie will ihn nicht beschämen |
+| Sie gibt ihm Brot ab | Zuneigung ist stärker als der Vorwurf |
+
+## Eine Deutung schreiben
+
+1. Einleitung mit Autor, Titel, Textart, Jahr, Thema
+2. Kurze Inhaltsangabe im Präsens
+3. Figuren und ihre Beziehung
+4. Erzählweise, Sprache, Symbole, immer mit Zitat und Wirkung
+5. Schluss: Was sagt der Text aus, auch heute noch?
+
+> Fehler: *Die Geschichte hat ein offenes Ende.* Das allein ist noch keine Analyse. Führe weiter: *Dadurch bleibt offen, ob das Paar je über die Lüge spricht, und der Leser muss selbst urteilen.*
+
+## Aufgaben
+? Eine Geschichte beginnt: *Sie stand schon wieder am Fenster.* Welches Merkmal erkennst du?
+! Den unvermittelten Anfang. Der Leser weiß nicht, wer *sie* ist, wo sie ist und was vorher war.
+? Warum spricht die Frau in *Das Brot* die Lüge nicht an? Nenne einen Grund mit Bezug zum Text.
+! Sie will ihn schützen. Sie sieht absichtlich vom Teller weg und bestätigt, das Geräusch komme von draußen. So muss er sich nicht schämen.
+? Unterscheide Kurzgeschichte und Märchen in drei Punkten.
+! Kurzgeschichte: Alltag, Anfang mitten im Geschehen, offenes Ende. Märchen: Wunder, *Es war einmal*, meist gutes und geschlossenes Ende.
+? Schreib den Satz mit Wirkung weiter: *Der Autor verwendet viele kurze Sätze ...*
+! Zum Beispiel: *..., wodurch das Gespräch stockend und angespannt wirkt. Man merkt, dass die Figuren etwas verschweigen.*
+
+## Karten
+- Unvermittelter Anfang :: Der Text beginnt mitten im Geschehen ohne Einleitung
+- Trümmerliteratur :: Literatur nach 1945 über Krieg, Rückkehr und zerstörte Städte
+- Autor von *Das Brot* :: Wolfgang Borchert, 1946
+- Vorbild der deutschen Kurzgeschichte :: Die amerikanische short story
+- Wendepunkt :: Stelle, an der sich etwas entscheidet oder die Sicht ändert
+- Symbol :: Ding, das für etwas anderes steht, etwa Brot für Vertrauen und Not
 
 # Erzähltexte analysieren
 id: erzaehltexte-analysieren

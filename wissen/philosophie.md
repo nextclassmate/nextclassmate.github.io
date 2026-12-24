@@ -82,6 +82,146 @@ Diese Form mit zwei Prämissen heißt **Syllogismus** und geht auf Aristoteles z
 - Strohmann-Argument :: Verzerrte Gegenposition, die sich leicht widerlegen lässt
 - Sein-Sollen-Fehlschluss :: Aus einer Tatsache allein wird eine Norm abgeleitet
 
+# Freundschaft
+id: freundschaft
+bereich: Ethik
+stufe: 5-9
+kurz: Was macht echte Freundschaft aus? Aristoteles, eigene Beispiele und ein Weg durch schwierige Fälle.
+suche: Freundschaft Philosophie, Aristoteles Freundschaft, Freunde, Vertrauen, Loyalität, Ehrlichkeit, Streit, Gruppenzwang, Online-Freunde
+verwandt: philosophie/luege-und-wahrheit, philosophie/glueck-und-gutes-leben, psychologie/konformitaet-und-gehorsam
+
+Hast du 300 Freunde oder drei? Das Wort benutzen wir für Leute in einer App und für den Menschen, dem wir alles erzählen. Philosophieren heißt hier: genauer hinsehen, was wir eigentlich meinen.
+
+## Drei Arten nach Aristoteles
+
+Der Grieche **Aristoteles** (384 bis 322 v. Chr.) unterschied Freundschaften nach ihrem Grund:
+
+| Art | Grund | Beispiel | Hält |
+|---|---|---|---|
+| Nutzen | Ich habe etwas davon | Sie hilft mir in Mathe, ich ihr in Englisch | solange es nützt |
+| Lust | Wir haben Spaß zusammen | Wir zocken oder trainieren zusammen | solange es Spaß macht |
+| Charakter | Ich schätze dich als Mensch | Wir wünschen einander Gutes, auch ohne Vorteil | am längsten |
+
+Die dritte Art ist für ihn die vollkommene. Sie ist selten, weil sie Zeit braucht: Man müsse erst *einen Scheffel Salz miteinander gegessen haben*, zitiert er ein Sprichwort.
+
+> Merke: Die ersten beiden sind nicht schlecht. Auch eine gute Freundschaft nützt und macht Spaß. Der Unterschied zeigt sich, wenn Nutzen und Spaß einmal ausbleiben.
+
+## Was gehört dazu?
+
+Mach den **Prüftest mit Gegenbeispielen**. Frag bei jeder Eigenschaft: Kann es Freundschaft *ohne* sie geben?
+
+- **Gegenseitigkeit:** Kann ich mit jemandem befreundet sein, der das nicht weiß? Eher nicht, dann ist es Bewunderung.
+- **Vertrauen:** Ohne es bleibt nur Bekanntschaft.
+- **Gleiche Interessen:** helfen, sind aber nicht nötig.
+- **Sich oft sehen:** Viele Freundschaften überstehen große Entfernung.
+
+## Wenn es schwierig wird
+
+Eine Freundin zeigt dir ein geklautes Shirt. Was tun? Hier stoßen zwei Werte aufeinander: **Loyalität** (zu ihr halten) und **Ehrlichkeit** oder Gerechtigkeit.
+
+1. Was ist genau passiert, und wer ist betroffen?
+2. Welche Werte stehen sich gegenüber?
+3. Welche Möglichkeiten gibt es außer Verpetzen und Schweigen?
+4. Was würde ich mir an ihrer Stelle von einem guten Freund wünschen?
+
+> Beispiel: Du sagst ihr unter vier Augen, dass du das nicht gut findest, und bietest an, beim Zurückbringen mitzukommen. Du hältst zu ihr, aber nicht zur Tat.
+
+## Freunde im Netz
+
+Kann man mit jemandem befreundet sein, den man nur online kennt? Dafür spricht, dass Vertrauen und Gespräche auch dort wachsen. Dagegen spricht, dass man nie sicher weiß, wer am anderen Ende sitzt. Eine Zahl von Followern sagt über Freundschaft jedenfalls nichts aus.
+
+> Tipp: Wer verlangt, dass du etwas gegen deinen Willen tust, *sonst sind wir keine Freunde mehr*, benutzt das Wort als Druckmittel. Freundschaft lässt ein Nein zu.
+
+## Aufgaben
+? Welche Art nach Aristoteles? a) Zwei teilen sich ein Taxi zum Training. b) Tim besucht Ole jede Woche im Krankenhaus, obwohl es langweilig ist.
+! a) Nutzen. b) Charakter: Tim geht es um Ole, nicht um Vorteil oder Spaß.
+? Finde ein Gegenbeispiel zu *Freunde streiten sich nie*.
+! Zwei Freundinnen streiten, weil eine der anderen ehrlich sagt, dass sie sie verletzt hat. Der Streit zeigt gerade, dass ihnen die Freundschaft wichtig ist.
+? Dein Freund bittet dich, vor seinen Eltern für ihn zu lügen. Wäge ab.
+! Für Loyalität spricht, dass er sich auf dich verlässt. Dagegen spricht, dass du andere täuschst und ihn vielleicht in Gefahr bringst. Es kommt darauf an, worum es geht. Bei Gefahr geht seine Sicherheit vor.
+? Kann ein Hund ein Freund sein? Begründe mit Aristoteles.
+! Zuneigung und Freude gibt es auf beiden Seiten. Nach Aristoteles gehören aber gegenseitige Achtung des Charakters und gemeinsames Nachdenken dazu, das kann ein Hund nicht. Man kann auch einen weiteren Begriff vertreten, muss ihn dann aber begründen.
+
+## Karten
+- Drei Arten der Freundschaft nach Aristoteles :: Nutzen, Lust, Charakter
+- Vollkommene Freundschaft :: Man schätzt den anderen um seiner selbst willen
+- Loyalität :: Zu jemandem halten
+- Wertekonflikt :: Zwei wichtige Werte lassen sich nicht zugleich erfüllen
+- Gegenbeispiel :: Ein Fall, der eine allgemeine Behauptung widerlegt
+- Bewunderung oder Freundschaft? :: Freundschaft beruht auf Gegenseitigkeit
+
+# Lüge und Wahrheit
+id: luege-und-wahrheit
+bereich: Ethik
+stufe: 6-10
+kurz: Wann ist etwas eine Lüge, darf man aus Freundlichkeit lügen, und was sagen Kant und die Utilitaristen dazu?
+suche: Lüge, Notlüge, Wahrheit sagen, Kant Lüge, Höflichkeitslüge, Mörder an der Tür, Täuschung, Vertrauen, Ehrlichkeit
+verwandt: philosophie/freundschaft, philosophie/kant-kategorischer-imperativ, philosophie/utilitarismus, politik/politisches-urteil
+
+*Schmeckt es dir? Ja, sehr!* Fast jeder hat schon so geantwortet, obwohl es nicht stimmte. War das schlimm?
+
+## Was ist eine Lüge?
+
+Eine Lüge hat drei Merkmale:
+
+1. Jemand sagt etwas, das er **selbst für falsch hält**.
+2. Er will, dass der andere es **glaubt**.
+3. Er tut es mit **Absicht**.
+
+| Fall | Lüge? |
+|---|---|
+| Ein Irrtum: Du sagst eine falsche Uhrzeit, weil deine Uhr falsch geht | nein, du hältst es für wahr |
+| Schauspieler auf der Bühne | nein, niemand soll getäuscht werden |
+| Ironie: *Tolles Wetter!* bei Regen | nein, der andere versteht es |
+| Etwas Wichtiges absichtlich verschweigen | meist keine Lüge im engen Sinn, kann aber täuschen |
+
+> Merke: Entscheidend ist, was der Sprecher glaubt und will. Man kann sogar lügen und aus Versehen die Wahrheit sagen.
+
+## Arten von Lügen
+
+- **Höflichkeitslüge:** um niemanden zu verletzen
+- **Notlüge:** um sich oder andere aus einer Klemme zu retten
+- **Eigennützige Lüge:** um einen Vorteil zu bekommen
+- **Schädigende Lüge:** etwa ein Gerücht über andere
+
+## Darf man lügen?
+
+**Immanuel Kant** sagt: nein, nie. Stell dir vor, *alle* würden lügen, wenn es ihnen passt. Dann würde niemand mehr etwas glauben, und auch das Lügen selbst funktionierte nicht. Selbst einem Mörder, der nach dem Versteck deines Freundes fragt, dürfe man nicht lügen. Schweigen darf man allerdings.
+
+**Utilitaristen** fragen nach den Folgen: Welche Antwort bringt allen Betroffenen insgesamt am meisten Gutes? Beim Mörder an der Tür wäre die Lüge richtig, sogar geboten. Sie müssen aber auch bedenken, dass jede Lüge Vertrauen beschädigen kann.
+
+| | Kant | Utilitarismus |
+|---|---|---|
+| Maßstab | Regel, die für alle gelten kann | Folgen für alle |
+| Höflichkeitslüge | falsch | oft erlaubt |
+| Mörder an der Tür | nicht lügen | lügen |
+
+## Ehrlich und freundlich zugleich
+
+Oft gibt es einen dritten Weg zwischen Lüge und Kränkung.
+
+> Beispiel: Statt *Dein Bild ist super* oder *Das ist hässlich*: *Die Farben gefallen mir. Beim Gesicht wirkt der Schatten noch hart.*
+
+> Tipp: Drei Fragen vor dem Sprechen: Ist es wahr? Ist es nötig, es zu sagen? Kann ich es freundlich sagen?
+
+## Aufgaben
+? Lüge oder nicht? Jana sagt: *Ich war gestern krank*, war aber im Kino.
+! Lüge. Sie weiß, dass es nicht stimmt, und will, dass man ihr glaubt.
+? Tom glaubt, dass Lea das Heft hat, und sagt dem Lehrer: *Max hat es.* Später stellt sich heraus: Max hatte es wirklich. Hat Tom gelogen?
+! Ja. Er hielt seine Aussage für falsch und wollte täuschen. Dass sie zufällig stimmt, ändert daran nichts.
+? Wende Kants Frage auf Spicken an: Was wäre, wenn alle es täten?
+! Dann sagten Noten nichts mehr über das Können aus, und Spicken brächte keinen Vorteil mehr. Als allgemeine Regel hebt es sich selbst auf, also ist es nach Kant falsch.
+? Eine Ärztin überlegt, ob sie einem Patienten eine schlimme Diagnose verschweigt. Nenne je ein Argument.
+! Für das Sagen: Er hat ein Recht, über sein Leben zu entscheiden, und muss ihr vertrauen können. Für Zurückhaltung: Die Nachricht kann ihn schwer belasten. Ein Mittelweg ist zu fragen, wie viel er wissen möchte, und behutsam zu sprechen.
+
+## Karten
+- Drei Merkmale der Lüge :: Selbst für falsch gehalten, soll geglaubt werden, mit Absicht
+- Unterschied Irrtum und Lüge :: Beim Irrtum glaubt der Sprecher selbst, was er sagt
+- Kant zur Lüge :: Immer falsch, weil sie nicht als allgemeine Regel taugt
+- Utilitarismus zur Lüge :: Kommt auf die Folgen für alle an
+- Notlüge :: Lüge, um sich oder andere aus einer schwierigen Lage zu retten
+- Mörder an der Tür :: Kants Beispiel, ob man zum Schutz eines Freundes lügen darf
+
 # Was ist ein gutes Leben?
 id: glueck-und-gutes-leben
 bereich: Ethik
@@ -241,6 +381,74 @@ Bildung füllt für Platon keine leeren Köpfe. Sie ist **Umwendung der ganzen S
 - Bildung nach Platon :: Umwendung der ganzen Seele
 - Warum droht dem Rückkehrer der Tod? :: Die Gefangenen halten ihn für verrückt. Anspielung auf Sokrates
 - Aristoteles' Einwand gegen die Ideenlehre :: Die Form existiert in den Dingen, nicht getrennt von ihnen
+
+# Tierethik: Was schulden wir Tieren?
+id: tierethik
+bereich: Ethik
+stufe: 8-13
+kurz: Haustier, Nutztier, Versuchstier: Positionen von Kant bis Singer und Regan und wie du damit argumentierst.
+suche: Tierethik, Tierrechte, Peter Singer, Tom Regan, Speziesismus, Massentierhaltung, Tierversuche, Vegetarismus, Pathozentrismus, Tierwohl, Leidensfähigkeit
+verwandt: philosophie/utilitarismus, philosophie/kant-kategorischer-imperativ, geo/landwirtschaft, religion/schoepfung
+
+Den Hund lassen wir aufs Sofa, das Schwein kommt auf den Teller. Dabei sind Schweine ähnlich klug. Gibt es dafür einen guten Grund oder nur Gewohnheit?
+
+## Wer zählt moralisch?
+
+| Ansatz | Wer zählt um seiner selbst willen? |
+|---|---|
+| Anthropozentrismus | nur Menschen |
+| Pathozentrismus | alle, die leiden können |
+| Biozentrismus | alle Lebewesen, auch Pflanzen |
+| Holismus | auch Arten, Ökosysteme, die ganze Natur |
+
+## Vier Positionen
+
+**Immanuel Kant:** Tiere sind keine Vernunftwesen, wir haben ihnen gegenüber keine direkten Pflichten. Quälen ist trotzdem falsch, weil es den Menschen verroht.
+
+**Jeremy Bentham** und **Peter Singer** (Utilitarismus): Entscheidend ist, ob ein Wesen leiden kann.
+
+> Quelle: „Die Frage ist nicht: Können sie denken? oder: Können sie sprechen?, sondern: Können sie leiden?“ (Jeremy Bentham, 1789, Übersetzung)
+
+Gleiche Interessen müssen gleich zählen. Wer Leid weniger wichtig nimmt, nur weil es ein Tier trifft, handelt nach Singer **speziesistisch**, ähnlich wie ein Rassist nach Hautfarbe urteilt. Der Vergleich ist umstritten.
+
+**Tom Regan** (Tierrechte): Viele Tiere sind *Subjekte eines Lebens* mit Wünschen, Erinnerungen und Gefühlen. Sie haben einen eigenen Wert und Rechte. Man darf sie nicht bloß als Mittel benutzen, auch nicht für einen großen Nutzen.
+
+**Vertragstheorie:** Moral beruht auf gegenseitigen Abmachungen. Tiere können keine schließen, zählen also höchstens indirekt. Kritik: Das gälte auch für Babys.
+
+## Was das Recht sagt
+
+Seit 2002 steht der Tierschutz als Staatsziel in **Artikel 20a** des Grundgesetzes. Nach dem Tierschutzgesetz darf niemand einem Tier *ohne vernünftigen Grund* Schmerzen, Leiden oder Schäden zufügen. Was ein vernünftiger Grund ist, ist genau der Streitpunkt.
+
+## Anwendung: Tierversuche
+
+| | Dafür | Dagegen |
+|---|---|---|
+| Folgen | neue Medikamente retten Leben | Ergebnisse oft schlecht übertragbar |
+| Rechte | Schutz kranker Menschen | Tier wird nur als Mittel benutzt |
+| Alternativen | noch nicht für alles vorhanden | Zellkulturen, Computermodelle |
+
+Als Leitlinie gilt das **3R-Prinzip**: *replace, reduce, refine*, also ersetzen, verringern, verfeinern. Versuche für Kosmetik sind in der EU verboten.
+
+> Fehler: *In der Natur fressen Tiere sich auch.* Das ist ein **Sein-Sollen-Fehlschluss**: Aus dem, was ist, folgt nicht, was sein soll. Außerdem kann ein Löwe nicht wählen, wir schon.
+
+## Aufgaben
+? Welcher Ansatz steckt dahinter? a) *Tierquälerei ist schlecht, weil sie Menschen brutal macht.* b) *Auch ein Baum hat einen eigenen Wert.*
+! a) Anthropozentrismus, wie bei Kant. b) Biozentrismus.
+? Wie würden Singer und Regan einen schmerzfreien Tierversuch beurteilen, der sehr viele Menschen rettet?
+! Singer könnte ihn erlauben, wenn der Nutzen überwiegt und man die gleichen Interessen gleich gewichtet. Regan lehnt ihn ab, weil das Tier nur als Mittel benutzt wird.
+? Prüfe das Argument: *Menschen haben schon immer Fleisch gegessen, also ist es in Ordnung.*
+! Es schließt von Tradition auf Richtigkeit. Auch Sklaverei gab es lange. Man braucht einen moralischen Grund, etwa zu Nutzen, Leid oder Notwendigkeit.
+? Was folgt aus dem Pathozentrismus für die Haltung von Hühnern?
+! Ihr Leid zählt direkt. Haltungsformen, die viel Leid verursachen, sind nur zu rechtfertigen, wenn gleich wichtige Interessen dafür sprechen. Ein niedriger Eierpreis dürfte dafür kaum reichen.
+
+## Karten
+- Pathozentrismus :: Moralisch zählt, wer leiden kann
+- Speziesismus :: Benachteiligung eines Wesens allein wegen seiner Art
+- Peter Singer :: Utilitarist, gleiche Berücksichtigung gleicher Interessen
+- Tom Regan :: Tiere sind Subjekte eines Lebens und haben Rechte
+- Kant zu Tieren :: Nur indirekte Pflichten, Quälen verroht den Menschen
+- Artikel 20a GG :: Tierschutz als Staatsziel seit 2002
+- 3R-Prinzip :: Replace, reduce, refine
 
 # Kant: der kategorische Imperativ
 id: kant-kategorischer-imperativ

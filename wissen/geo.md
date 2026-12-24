@@ -215,6 +215,232 @@ Rechnerisch gilt die Faustregel: Ein Monat ist arid, wenn $N < 2 \cdot T$.
 - Temperaturmaximum im Januar :: Der Ort liegt auf der Südhalbkugel
 - 1 mm Niederschlag :: 1 Liter Wasser je Quadratmeter
 
+# Deutschland im Überblick
+id: deutschland-ueberblick
+bereich: Deutschland und Europa
+stufe: 5-7
+kurz: Bundesländer mit Hauptstädten, Großlandschaften vom Meer bis zu den Alpen, Flüsse und Nachbarländer.
+suche: Bundesländer, Landeshauptstädte, Nachbarländer Deutschland, Großlandschaften, Norddeutsches Tiefland, Mittelgebirge, Alpenvorland, Alpen, Rhein, Elbe, Donau, Topografie
+verwandt: geo/karte-massstab-gradnetz, geo/europa-ueberblick, politik/foederalismus-kommune
+
+Von der Nordsee bis zur Zugspitze steigt Deutschland wie eine Treppe an. Wer die vier Stufen kennt, kann sich Flüsse, Städte und Gebirge viel leichter merken.
+
+## Die vier Großlandschaften
+
+```svg Deutschland von Norden nach Süden, stark überhöht und vereinfacht
+<svg viewBox="0 0 560 230">
+<path class="s-a" d="M10 178L50 178L50 190L10 190Z"/>
+<path class="s-b" d="M50 178L200 168L200 190L50 190Z"/>
+<path class="s-d" d="M200 168Q220 130 240 142Q260 104 285 138Q305 112 330 136Q350 118 365 150L365 190L200 190Z"/>
+<path class="s-b" d="M365 150L455 134L455 190L365 190Z"/>
+<path class="s-c" d="M455 134L478 78L492 98L514 30L532 72L550 60L550 190L455 190Z"/>
+<text class="s-tm" x="30" y="168" text-anchor="middle">Meer</text>
+<text class="s-t" x="125" y="150" text-anchor="middle">Tiefland</text>
+<text class="s-t" x="283" y="92" text-anchor="middle">Mittelgebirge</text>
+<text class="s-t" x="408" y="120" text-anchor="middle">Alpenvorland</text>
+<text class="s-t" x="470" y="26" text-anchor="middle">Alpen</text>
+<text class="s-tb" x="14" y="216">Norden</text><text class="s-tb" x="546" y="216" text-anchor="end">Süden</text>
+</svg>
+```
+
+1. **Norddeutsches Tiefland:** flach, meist unter 100 m, mit Nord- und Ostseeküste. Eiszeitgletscher formten es.
+2. **Mittelgebirge:** bewaldet, bis knapp 1.500 m, etwa Harz, Eifel, Schwarzwald, Erzgebirge, Bayerischer Wald.
+3. **Alpenvorland:** hügelig mit vielen Seen, zwischen Donau und Alpen.
+4. **Alpen:** Hochgebirge mit der **Zugspitze**, 2.962 m, dem höchsten Berg Deutschlands.
+
+## Die 16 Bundesländer
+
+| Land | Hauptstadt | Land | Hauptstadt |
+|---|---|---|---|
+| Baden-Württemberg | Stuttgart | Niedersachsen | Hannover |
+| Bayern | München | Nordrhein-Westfalen | Düsseldorf |
+| Berlin | Stadtstaat | Rheinland-Pfalz | Mainz |
+| Brandenburg | Potsdam | Saarland | Saarbrücken |
+| Bremen | Stadtstaat | Sachsen | Dresden |
+| Hamburg | Stadtstaat | Sachsen-Anhalt | Magdeburg |
+| Hessen | Wiesbaden | Schleswig-Holstein | Kiel |
+| Mecklenburg-Vorpommern | Schwerin | Thüringen | Erfurt |
+
+> Fehler: Die größte Stadt ist nicht immer die Hauptstadt. Hessen: Wiesbaden, nicht Frankfurt. Nordrhein-Westfalen: Düsseldorf, nicht Köln.
+
+Größtes Land nach Fläche ist Bayern, die meisten Menschen leben in Nordrhein-Westfalen. Insgesamt hat Deutschland rund 83 Millionen Einwohner (September 2026: 83,2 Millionen).
+
+## Flüsse
+
+- In die **Nordsee:** Rhein, Ems, Weser, Elbe
+- In die **Ostsee:** Oder
+- Ins **Schwarze Meer:** Donau, als einziger großer Fluss nach Osten
+
+Der Rhein ist die wichtigste Wasserstraße. Nebenflüsse sind unter anderem Main, Neckar und Mosel.
+
+## Neun Nachbarn
+
+Im Uhrzeigersinn: Dänemark, Polen, Tschechien, Österreich, Schweiz, Frankreich, Luxemburg, Belgien, Niederlande.
+
+> Tipp: Lerne Topografie mit einer leeren Karte. Trag ein, was du weißt, vergleiche, und wiederhole nach zwei Tagen nur die Lücken.
+
+## Aufgaben
+? Du fährst von Hamburg nach München. Welche Großlandschaften durchquerst du?
+! Norddeutsches Tiefland, Mittelgebirge und Alpenvorland. München liegt im Alpenvorland, die Alpen beginnen erst weiter südlich.
+? Nenne die Hauptstädte von Hessen, Brandenburg, Thüringen und Schleswig-Holstein.
+! Wiesbaden, Potsdam, Erfurt, Kiel.
+? Warum fließen die meisten deutschen Flüsse nach Norden, die Donau aber nicht?
+! Wasser fließt bergab. Das Land fällt von den Mittelgebirgen nach Norden zum Meer ab. Die Donau entspringt im Schwarzwald südlich der Wasserscheide und fließt im Alpenvorland nach Osten.
+? Welche drei Bundesländer sind Stadtstaaten?
+! Berlin, Hamburg und Bremen. Zu Bremen gehört auch Bremerhaven.
+
+## Karten
+- Vier Großlandschaften von Nord nach Süd :: Norddeutsches Tiefland, Mittelgebirge, Alpenvorland, Alpen
+- Höchster Berg Deutschlands :: Zugspitze, 2.962 m
+- Wohin fließt die Donau? :: Ins Schwarze Meer
+- Hauptstadt von Mecklenburg-Vorpommern :: Schwerin
+- Hauptstadt von Rheinland-Pfalz :: Mainz
+- Zahl der Bundesländer :: 16, davon drei Stadtstaaten
+- Zahl der Nachbarländer :: Neun
+- Bundesland mit den meisten Einwohnern :: Nordrhein-Westfalen
+
+# Europa im Überblick
+id: europa-ueberblick
+bereich: Deutschland und Europa
+stufe: 5-8
+kurz: Grenzen, Teilräume, Länder und Hauptstädte, Gebirge und Klima unseres Kontinents.
+suche: Europa Länder Hauptstädte, Kontinent, Ural, Nordeuropa, Südeuropa, Osteuropa, Gebirge Europa, Seeklima, Landklima, Mittelmeer, Golfstrom
+verwandt: geo/deutschland-ueberblick, geo/klimadiagramme, politik/eu-institutionen
+
+Europa ist der zweitkleinste Kontinent, hat aber mehr als 40 Staaten. Eine klare Grenze im Osten hat es nicht: Es hängt mit Asien zusammen.
+
+## Wo Europa aufhört
+
+Im Norden, Westen und Süden begrenzen Meere den Kontinent: Nordpolarmeer, Atlantik, Mittelmeer. Im Osten hat man sich auf eine Linie geeinigt: **Uralgebirge, Uralfluss, Kaspisches Meer**, dann eine umstrittene Grenze am Kaukasus, Schwarzes Meer und der **Bosporus** in Istanbul. Russland und die Türkei liegen deshalb auf zwei Kontinenten.
+
+> Merke: Europa und die **Europäische Union** sind nicht dasselbe. Die EU ist ein Zusammenschluss von 27 Staaten. Norwegen, die Schweiz und das Vereinigte Königreich liegen in Europa, gehören aber nicht zur EU.
+
+## Teilräume
+
+| Teilraum | Länder und Hauptstädte (Auswahl) |
+|---|---|
+| Nordeuropa | Norwegen (Oslo), Schweden (Stockholm), Finnland (Helsinki), Dänemark (Kopenhagen), Island (Reykjavik) |
+| Westeuropa | Frankreich (Paris), Belgien (Brüssel), Niederlande (Amsterdam), Vereinigtes Königreich (London), Irland (Dublin) |
+| Mitteleuropa | Deutschland (Berlin), Polen (Warschau), Tschechien (Prag), Österreich (Wien), Schweiz (Bern), Ungarn (Budapest) |
+| Südeuropa | Spanien (Madrid), Portugal (Lissabon), Italien (Rom), Griechenland (Athen) |
+| Südosteuropa | Kroatien (Zagreb), Serbien (Belgrad), Rumänien (Bukarest), Bulgarien (Sofia) |
+| Osteuropa | Ukraine (Kyjiw), Belarus (Minsk), Russland (Moskau) |
+
+Die Einteilung ist nicht überall gleich. Halte dich an die in deinem Atlas.
+
+## Gebirge und Gewässer
+
+- **Alpen** mit dem Mont Blanc, rund 4.800 m
+- **Pyrenäen** zwischen Spanien und Frankreich
+- **Karpaten** im Osten, **Apennin** in Italien, **Skanden** in Skandinavien
+- Längster Fluss: **Wolga** in Russland, danach die **Donau**, die durch zehn Länder fließt
+
+## Klima
+
+| | Seeklima (Dublin) | Landklima (Moskau) | Mittelmeerklima (Athen) |
+|---|---|---|---|
+| Sommer | kühl | warm | heiß und trocken |
+| Winter | mild | sehr kalt | mild und regnerisch |
+| Grund | Meer gleicht Temperaturen aus | weit weg vom Meer | im Sommer unter trockenem Hochdruck |
+
+Der **Nordatlantikstrom**, die Fortsetzung des Golfstroms, bringt warmes Wasser vor die Küsten Nordwesteuropas. Häfen in Nordnorwegen bleiben darum im Winter eisfrei.
+
+> Tipp: Wenn du Hauptstädte lernst, verbinde sie mit einem Bild: Budapest liegt an der Donau und besteht aus *Buda* und *Pest*, Brüssel steht für die EU.
+
+## Aufgaben
+? Nenne zwei Länder, die in Europa liegen, aber nicht zur EU gehören.
+! Zum Beispiel Norwegen und die Schweiz. Auch richtig: Vereinigtes Königreich, Island, Serbien, Ukraine.
+? Ordne die Hauptstädte zu: Lissabon, Oslo, Prag, Athen, Bukarest.
+! Portugal, Norwegen, Tschechien, Griechenland, Rumänien.
+? In Dublin liegen im Januar meist einige Grad über null, in Moskau deutlich darunter, obwohl beide ähnlich weit nördlich liegen. Warum?
+! Dublin hat Seeklima. Das Meer speichert Wärme und gibt sie im Winter ab. Moskau liegt weit im Landesinneren, dort kühlt der Boden stark aus.
+? Auf welchen Kontinenten liegt Istanbul?
+! Auf zweien. Der Bosporus teilt die Stadt in einen europäischen und einen asiatischen Teil.
+
+## Karten
+- Grenze zwischen Europa und Asien :: Ural, Uralfluss, Kaspisches Meer, Kaukasus, Schwarzes Meer, Bosporus
+- Zahl der EU-Staaten :: 27
+- Hauptstadt von Portugal :: Lissabon
+- Hauptstadt der Schweiz :: Bern (Bundesstadt)
+- Seeklima :: Milde Winter und kühle Sommer durch den Einfluss des Meeres
+- Längster Fluss Europas :: Wolga
+- Gebirge zwischen Spanien und Frankreich :: Pyrenäen
+
+# Küste, Gezeiten und Wattenmeer
+id: kueste-gezeiten
+bereich: Deutschland und Europa
+stufe: 5-8
+kurz: Wie Ebbe und Flut entstehen, was das Watt besonders macht und wie sich Menschen vor Sturmfluten schützen.
+suche: Ebbe, Flut, Tide, Tidenhub, Watt, Nordsee, Ostsee, Deich, Sturmflut, Hallig, Priel, Küstenschutz, Springflut, Hafen
+verwandt: geo/deutschland-ueberblick, geo/klimawandel, physik/kreisbewegung-gravitation, bio/oekosystem
+
+An der Nordsee verschwindet das Meer zweimal am Tag und kommt zweimal zurück. Zurück bleibt ein grauer Boden voller Leben: das Watt.
+
+## Ebbe und Flut
+
+| Begriff | Bedeutung |
+|---|---|
+| Flut | das Wasser steigt |
+| Ebbe | das Wasser sinkt |
+| Hochwasser | höchster Stand |
+| Niedrigwasser | tiefster Stand |
+| Tidenhub | Höhenunterschied zwischen beiden, an der deutschen Nordsee meist 2 bis 4 m |
+
+Von einem Hochwasser zum nächsten dauert es etwa **12 Stunden und 25 Minuten**. Deshalb verschieben sich die Zeiten jeden Tag um rund 50 Minuten.
+
+> Fehler: *Bei Flut ist das Wasser hoch* ist ungenau. Flut heißt, dass es *steigt*. Der hohe Stand heißt Hochwasser.
+
+## Woher kommen die Gezeiten?
+
+Der **Mond** zieht das Wasser der Erde an, auf der ihm zugewandten Seite stärker als auf der abgewandten. So entstehen zwei Flutberge, einer zum Mond hin und einer gegenüber. Die Erde dreht sich darunter hindurch. Stehen Sonne, Mond und Erde in einer Linie (Voll- und Neumond), wirkt auch die Sonne mit: Es gibt eine höhere **Springtide**. Bei Halbmond ist der Unterschied kleiner, das ist die **Nipptide**.
+
+In der Ostsee merkt man kaum etwas davon. Sie ist nur durch schmale Meerengen mit der Nordsee verbunden.
+
+## Das Wattenmeer
+
+Das Watt ist der Meeresboden, der bei Niedrigwasser frei liegt. Es ist Nationalpark und seit 2009 **UNESCO-Welterbe**. Im Schlick leben Wattwürmer, Muscheln, Krebse und winzige Algen. Millionen Zugvögel tanken hier auf ihrer Reise auf, Seehunde ruhen auf den Sandbänken.
+
+> Tipp: Geh nie allein ins Watt. **Priele**, die Wasserrinnen im Watt, laufen zuerst voll und schneiden den Rückweg ab. Nebel kommt schnell.
+
+## Leben mit dem Meer
+
+Drückt starker Sturm das Wasser zusätzlich an die Küste, entsteht eine **Sturmflut**. 1962 brachen in Hamburg die Deiche, mehr als 300 Menschen starben in der Stadt.
+
+```svg Ein Deich im Querschnitt. Die Seeseite ist flach, damit Wellen auslaufen.
+<svg viewBox="0 0 560 200">
+<path class="s-a" d="M10 120L190 120L110 160L10 160Z"/>
+<path class="s-b" d="M110 160L330 50L370 50L450 160Z"/>
+<path class="s-line" d="M10 160L550 160"/>
+<rect class="s-d" x="478" y="124" width="44" height="36"/><path class="s-c" d="M470 124L500 98L530 124Z"/>
+<text class="s-t" x="60" y="110" text-anchor="middle">Meer</text>
+<text class="s-t" x="350" y="38" text-anchor="middle">Deichkrone</text>
+<text class="s-t" x="170" y="76" text-anchor="middle">flache Seeseite</text>
+<text class="s-t" x="456" y="90" text-anchor="middle">steile Landseite</text>
+<text class="s-tm" x="300" y="130" text-anchor="middle">Sandkern mit Kleischicht und Gras</text>
+</svg>
+```
+
+Zum Küstenschutz gehören Deiche, Sperrwerke, Dünenpflege und Sandvorspülungen. Weil der Meeresspiegel durch den [[geo/klimawandel|Klimawandel]] steigt, werden Deiche erhöht. **Halligen** sind kleine Inseln ohne hohe Deiche. Dort stehen die Häuser auf künstlichen Hügeln, den **Warften**.
+
+## Aufgaben
+? Heute ist um 10:00 Uhr Hochwasser. Wann ungefähr ist das nächste Niedrigwasser und wann das nächste Hochwasser?
+! Niedrigwasser nach gut 6 Stunden, also gegen 16:15 Uhr. Hochwasser nach 12 Stunden 25 Minuten, also gegen 22:25 Uhr.
+? Warum gibt es am Ostseestrand fast keine Ebbe?
+! Die Ostsee ist ein Binnenmeer und nur durch schmale Meerengen mit der Nordsee verbunden. Die Flutwelle kommt kaum hinein, und für eigene große Gezeiten ist sie zu klein.
+? Warum ist ein Deich zur Seeseite flacher als zur Landseite?
+! Auf der langen, flachen Seite laufen die Wellen aus und verlieren Kraft. Eine steile Wand würde stärker getroffen und schneller beschädigt.
+? Nenne zwei Gründe, warum das Watt streng geschützt ist.
+! Es ist Rast- und Futterplatz für Millionen Zugvögel, und viele Tiere wie Seehunde ziehen dort ihre Jungen auf. Störungen und Verschmutzung würden sie treffen.
+
+## Karten
+- Flut :: Ansteigen des Wassers
+- Tidenhub :: Höhenunterschied zwischen Hoch- und Niedrigwasser
+- Hauptursache der Gezeiten :: Anziehungskraft des Mondes
+- Springtide :: Besonders hohe Flut bei Voll- und Neumond
+- Priel :: Wasserrinne im Watt
+- Warft :: Künstlicher Hügel, auf dem Häuser stehen
+- Abstand zweier Hochwasser :: Etwa 12 Stunden 25 Minuten
+
 # Klima- und Vegetationszonen der Erde
 id: klimazonen-vegetation
 bereich: Physische Geografie
@@ -828,6 +1054,79 @@ Seit 2015 gelten die 17 **Ziele für nachhaltige Entwicklung (SDGs)** der Verein
 - SDGs :: 17 Ziele für nachhaltige Entwicklung der Vereinten Nationen bis 2030
 - Extreme Armut nach der Weltbank :: Weniger als 3 Dollar Kaufkraft am Tag
 
+# Landwirtschaft: woher unser Essen kommt
+id: landwirtschaft
+bereich: Wirtschaftsgeografie
+stufe: 5-9
+kurz: Was wo wächst, wie Betriebe arbeiten und worin sich konventionelle und ökologische Landwirtschaft unterscheiden.
+suche: Landwirtschaft, Ackerbau, Viehzucht, Massentierhaltung, Ökolandbau, bio, Fruchtfolge, Dünger, Gülle, Löss, Börde, Sonderkulturen, Eierkennzeichnung
+verwandt: geo/deutschland-ueberblick, geo/klimazonen-vegetation, bio/oekosystem, wirtschaft/werbung
+
+Für Brot braucht es Weizen, für Käse Milch, für Pommes Kartoffeln. Etwa die Hälfte der Fläche Deutschlands wird dafür landwirtschaftlich genutzt.
+
+## Was wo wächst
+
+Drei Dinge entscheiden: **Boden, Klima und Relief** (wie steil das Land ist).
+
+| Raum | Bedingungen | Nutzung |
+|---|---|---|
+| Börden, etwa Magdeburger Börde | fruchtbarer **Löss** | Weizen, Zuckerrüben |
+| Küste und Alpenvorland | viel Regen | Grünland, Milchkühe |
+| Lüneburger Heide | sandiger Boden | Kartoffeln, mit Bewässerung |
+| Täler an Rhein und Mosel | mild, sonnige Hänge | Wein, Obst (**Sonderkulturen**) |
+
+**Löss** ist feiner Staub, den der Wind in der letzten Eiszeit herangetragen hat. Er speichert Wasser und Nährstoffe sehr gut.
+
+## Wie sich die Höfe verändert haben
+
+Um 1950 gab es in Westdeutschland weit über eine Million Betriebe, heute sind es in ganz Deutschland rund 250.000. Sie sind viel größer und auf eines spezialisiert. Maschinen, Dünger und Züchtung haben die Ernte je Hektar vervielfacht.
+
+## Konventionell und ökologisch
+
+| | konventionell | ökologisch |
+|---|---|---|
+| Dünger | auch Mineraldünger | Mist, Kompost, Pflanzen wie Klee |
+| Schädlinge | auch chemische Pflanzenschutzmittel | Nützlinge, Fruchtfolge, wenige zugelassene Mittel |
+| Tiere | mehr Tiere je Fläche | mehr Platz, Auslauf, Bio-Futter |
+| Ertrag | höher | niedriger |
+| Preis | niedriger | höher |
+
+2025 wurden 11,4 % der Landwirtschaftsfläche ökologisch bewirtschaftet. Ziel der Politik sind 30 % bis 2030.
+
+> Merke: **Fruchtfolge** heißt, jedes Jahr etwas anderes anzubauen. Das schont den Boden und stoppt Schädlinge, die nur eine Pflanze mögen. **Monokultur** bedeutet, immer dieselbe Pflanze auf großer Fläche anzubauen.
+
+## Probleme
+
+- Zu viel Gülle und Dünger: **Nitrat** gelangt ins Grundwasser.
+- Pestizide und fehlende Hecken: weniger Insekten und Vögel.
+- Enge Ställe: Streit um das Tierwohl.
+- Niedrige Preise: Viele Höfe geben auf.
+
+## Der Code auf dem Ei
+
+Die erste Ziffer verrät die Haltung: **0** Bio, **1** Freiland, **2** Bodenhaltung, **3** Käfig. Danach folgt das Land, etwa DE.
+
+> Beispiel: *1-DE-0312345* steht für ein Ei aus Freilandhaltung in Deutschland.
+
+## Aufgaben
+? Warum wachsen in der Magdeburger Börde Weizen und Zuckerrüben besonders gut?
+! Dort liegt fruchtbarer Löss, der Wasser und Nährstoffe gut speichert. Das Land ist flach, also gut mit Maschinen zu bearbeiten.
+? Auf dem Ei steht 2-NL-... Was weißt du darüber?
+! Es stammt aus Bodenhaltung in den Niederlanden.
+? Ein Bauer baut jedes Jahr Mais auf demselben Feld an. Nenne zwei Folgen.
+! Der Boden verliert einseitig Nährstoffe, und Maisschädlinge vermehren sich stark. Er braucht mehr Dünger und Pflanzenschutz.
+? Soll die Schulkantine nur noch Bio-Essen anbieten? Nenne je ein Argument dafür und dagegen.
+! Dafür: Umwelt und Tiere werden geschont. Dagegen: Das Essen wird teurer, und nicht jede Familie kann das bezahlen. Ein Mittelweg wären weniger Fleisch und ein Teil Bio.
+
+## Karten
+- Löss :: Vom Wind abgelagerter, sehr fruchtbarer feiner Staub
+- Fruchtfolge :: Jährlicher Wechsel der angebauten Pflanzen
+- Monokultur :: Anbau immer derselben Pflanze auf großer Fläche
+- Sonderkulturen :: Pflanzen mit hohem Aufwand, etwa Wein, Obst, Spargel, Hopfen
+- Eiercode 0 :: Bio-Haltung
+- Folge von zu viel Gülle :: Nitrat im Grundwasser
+- Drei natürliche Faktoren des Anbaus :: Boden, Klima, Relief
+
 # Standortfaktoren und Strukturwandel im Ruhrgebiet
 id: strukturwandel-ruhrgebiet
 bereich: Wirtschaftsgeografie
@@ -887,6 +1186,78 @@ Der Anteil der Dienstleistungen ist stark gestiegen (**Tertiärisierung**). Trot
 - Tertiärisierung :: Zunahme des Dienstleistungssektors
 - Kohlekrise :: Ab 1958, Verdrängung der Ruhrkohle durch Erdöl und Importkohle
 - Cluster :: Räumliche Ballung verwandter Betriebe und Einrichtungen
+
+# Globalisierung
+id: globalisierung
+bereich: Wirtschaftsgeografie
+stufe: 9-13
+kurz: Der Weg einer Jeans um die Welt: Ursachen, Gewinner und Verlierer der Globalisierung, und was sich steuern lässt.
+suche: Globalisierung, Welthandel, internationale Arbeitsteilung, Container, Global Player, Lieferkette, Textilindustrie, Rana Plaza, Freihandel, Zölle, Fair Trade, Lieferkettengesetz
+verwandt: geo/entwicklung-disparitaeten, geo/strukturwandel-ruhrgebiet, wirtschaft/angebot-und-nachfrage, politik/internationale-sicherheit
+
+Baumwolle aus Indien, Garn aus der Türkei, genäht in Bangladesch, verkauft in Kassel: Eine Jeans kann viele tausend Kilometer reisen, bevor du sie anziehst. Diese weltweite Verflechtung heißt **Globalisierung**.
+
+## Was gemeint ist
+
+Globalisierung ist der Prozess, in dem Wirtschaft, Politik, Kultur, Umwelt und Kommunikation über Grenzen hinweg immer enger zusammenwachsen.
+
+| Bereich | Beispiel |
+|---|---|
+| Wirtschaft | Konzerne produzieren in vielen Ländern (**Global Player**) |
+| Kultur | gleiche Serien, Musik und Fast Food weltweit |
+| Umwelt | Klimawandel kennt keine Grenzen |
+| Politik | UNO, WTO, Klimakonferenzen |
+
+## Ursachen
+
+- **Transport:** Der **Container** (seit 1956) macht Seefracht so billig, dass der Weg pro Kleidungsstück oft nur Cent kostet.
+- **Kommunikation:** Internet und Satelliten verbinden Standorte in Echtzeit.
+- **Politik:** Zölle wurden über Jahrzehnte gesenkt, die Welthandelsorganisation **WTO** besteht seit 1995. China öffnete sich ab 1978.
+- **Lohnunterschiede:** Arbeitsintensive Schritte wandern in Länder mit niedrigen Löhnen.
+
+So entsteht eine **internationale Arbeitsteilung**: Entwicklung und Marketing bleiben meist in reichen Ländern, dort liegt der größte Teil der Wertschöpfung.
+
+## Gewinner und Verlierer
+
+| | Chancen | Risiken |
+|---|---|---|
+| Industrieländer | günstige Waren, große Absatzmärkte | Verlust von Industriearbeitsplätzen |
+| Schwellenländer | Aufstieg, neue Mittelschicht | Umweltschäden, Ungleichheit |
+| Entwicklungsländer | Arbeitsplätze, Einkommen | schlechte Arbeitsbedingungen, Abhängigkeit von Rohstoffen |
+
+2013 stürzte in Bangladesch die Textilfabrik **Rana Plaza** ein. Mehr als 1.100 Menschen starben. Danach verpflichteten sich viele Marken zu Sicherheitskontrollen. Zugleich ist die Textilindustrie für das Land der wichtigste Exportzweig und gibt Millionen Menschen Arbeit, vor allem Frauen.
+
+## Zerbrechliche Ketten
+
+Enge Verflechtung macht anfällig. In der Corona-Pandemie fehlten Masken und Computerchips, 2021 blockierte ein einziges Schiff sechs Tage lang den Suezkanal. Seitdem holen manche Firmen Teile der Produktion näher heran oder verteilen sie auf mehrere Länder. Auch neue Zölle bremsen den Handel.
+
+## Steuern lässt sich etwas
+
+- **Unternehmen:** Lieferketten prüfen und offenlegen
+- **Staaten:** Regeln zu Arbeitsschutz und Lieferketten, Handelsabkommen mit Umweltstandards
+- **Verbraucher:** länger tragen, gebraucht kaufen, auf Siegel wie *Fairtrade* achten
+
+> Tipp: Stell in der Klausur nicht nur Pro und Kontra gegenüber. Frag bei jedem Argument: *Für wen* gilt das, *wo* und *in welchem Zeitraum*?
+
+> Fehler: Globalisierung ist keine Naturgewalt. Sie beruht auf Entscheidungen, etwa über Zölle, und kann auch zurückgehen.
+
+## Aufgaben
+? Nenne drei Ursachen der Globalisierung und erkläre eine genauer.
+! Container, Internet, Abbau von Zöllen. Der Container ist genormt und lässt sich mit Kränen schnell von Schiff auf Bahn und Lkw umladen. Das senkt Zeit und Kosten, und auch weite Wege lohnen sich.
+? Ein T-Shirt kostet 10 Euro. Die Näherin bekommt davon nur wenige Cent. Wer erhält den Rest?
+! Vor allem der Handel (Miete, Personal, Gewinn), die Marke für Werbung und Gewinn, dazu Mehrwertsteuer, Material, Transport und die Fabrik.
+? Soll man Kleidung aus Bangladesch boykottieren? Beurteile.
+! Ein Boykott setzt ein Zeichen, könnte aber genau die Arbeitsplätze kosten, von denen viele Familien leben. Wirksamer sind meist Druck auf Marken, verbindliche Regeln und bessere Löhne.
+? Erkläre am Suezkanal, was mit einer verletzlichen Lieferkette gemeint ist.
+! Viele Waren aus Asien nehmen denselben Weg. Ist er gesperrt, kommen Teile zu spät, und Fabriken ohne großes Lager müssen ihre Produktion anhalten.
+
+## Karten
+- Globalisierung :: Zunehmende weltweite Verflechtung von Wirtschaft, Politik, Kultur, Umwelt und Kommunikation
+- Global Player :: Unternehmen, das weltweit produziert und verkauft
+- Internationale Arbeitsteilung :: Produktionsschritte finden dort statt, wo es am günstigsten ist
+- WTO :: Welthandelsorganisation, seit 1995
+- Rana Plaza :: Eingestürzte Textilfabrik in Bangladesch, 2013, über 1.100 Tote
+- Rolle des Containers :: Senkt Zeit und Kosten des Seetransports stark
 
 # Der tropische Regenwald
 id: tropischer-regenwald

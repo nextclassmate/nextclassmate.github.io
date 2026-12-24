@@ -163,6 +163,145 @@ Völlig unregelmäßig ist *ir*: *voy, vas, va, vamos, vais, van*.
 - Ich muss lernen. :: *Tengo que estudiar.*
 - Ich bin gerade angekommen. :: *Acabo de llegar.*
 
+# Artikel, Nomen und Adjektive
+id: artikel-nomen-adjektive
+bereich: Grammatik
+stufe: 6-8
+kurz: Geschlecht erkennen, Plural bilden, Adjektive angleichen und an die richtige Stelle setzen.
+suche: el la los las, un una, Plural Spanisch, Adjektive Spanisch, Angleichung, masculino femenino, el agua, buen gran, mucho muy
+verwandt: spanisch/ser-estar-hay, spanisch/presente-verben
+
+*La casa blanca, los coches rojos*: Im Spanischen hörst du am Ende der Wörter, was zusammengehört. Artikel, Nomen und Adjektiv ziehen an einem Strang.
+
+## Geschlecht und Artikel
+
+| | bestimmt | unbestimmt |
+|---|---|---|
+| maskulin Singular | **el** libro | **un** libro |
+| feminin Singular | **la** mesa | **una** mesa |
+| maskulin Plural | **los** libros | **unos** libros |
+| feminin Plural | **las** mesas | **unas** mesas |
+
+Faustregel: *-o* ist maskulin, *-a* ist feminin. Feminin sind auch Wörter auf *-ción, -sión, -dad, -tad*: *la canción, la ciudad*.
+
+> Fehler: Ausnahmen musst du mitlernen: *el día, el mapa, el problema, el idioma*, aber *la mano, la foto, la moto*.
+
+*El agua* ist feminin, bekommt aber *el*, weil das Wort mit betontem *a* beginnt. Im Plural sieht man es wieder: *las aguas*. Das Adjektiv ist immer feminin: *el agua frí**a***.
+
+## Plural
+
+- Endung auf Vokal: + *-s*. *casa, casas*
+- Endung auf Konsonant: + *-es*. *ciudad, ciudades*
+- *-z* wird zu *-ces*. *pez, peces*
+- Der Akzent kann wegfallen: *canción, canciones*
+
+## Adjektive
+
+| Adjektiv auf | mask. | fem. | Plural |
+|---|---|---|---|
+| -o | alto | alta | altos, altas |
+| -e | grande | grande | grandes |
+| Konsonant | azul | azul | azules |
+| Nationalität | español | española | españoles, españolas |
+
+Adjektive stehen meist **hinter** dem Nomen: *una camiseta verde*. Mengenwörter stehen davor: *muchos amigos, pocas horas*.
+
+> Merke: *Bueno, malo* und *grande* verkürzen sich vor dem Nomen: *un **buen** día, un **mal** sueño, una **gran** ciudad*. *Gran* heißt dann eher *großartig*, *una ciudad grande* ist einfach groß.
+
+## Muy oder mucho?
+
+- *muy* vor Adjektiv und Adverb: *muy simpático, muy bien*
+- *mucho/-a/-os/-as* vor Nomen: *mucha gente, muchos libros*
+- *mucho* nach dem Verb: *Trabajo mucho.*
+
+## Aufgaben
+? Setze den bestimmten Artikel: *___ problema, ___ mano, ___ ciudades, ___ lápices*
+! *el problema, la mano, las ciudades, los lápices*
+? Bilde den Plural: *el profesor inglés, la canción triste, el pez azul*
+! *los profesores ingleses, las canciones tristes, los peces azules*
+? *Muy* oder *mucho*? *Tengo ___ hambre. La sopa está ___ buena. Como ___.*
+! *Tengo **mucha** hambre. La sopa está **muy** buena. Como **mucho**.* *Hambre* ist feminin.
+? Übersetze: *ein guter Freund, kaltes Wasser, viele deutsche Städte*
+! *un buen amigo, agua fría, muchas ciudades alemanas*
+
+## Karten
+- das Problem :: el problema
+- die Hand :: la mano
+- Plural von pez :: peces
+- Artikel bei agua :: el agua, aber feminin: el agua fría
+- muy und mucho :: muy vor Adjektiv oder Adverb, mucho vor Nomen oder nach Verb
+- bueno vor maskulinem Nomen :: buen: *un buen libro*
+- Geschlecht von Wörtern auf -ción :: feminin
+
+# Perfecto und ir a + Infinitiv
+id: perfecto-ir-a
+bereich: Grammatik
+stufe: 6-9
+kurz: Was heute schon passiert ist und was du vorhast: zwei einfache Zeiten, mit denen du schnell viel sagen kannst.
+suche: pretérito perfecto, haber, participio, he hecho, ir a, futuro próximo, ya todavía no, hoy, esta semana
+verwandt: spanisch/indefinido-formen, spanisch/presente-verben, spanisch/si-saetze-condicional
+
+*He comido* und *voy a comer*: Einmal ist das Essen erledigt, einmal kommt es noch. Für beide Formen brauchst du nur ein Hilfsverb und ein zweites Wort, das sich nicht ändert.
+
+## Das Perfecto
+
+*haber* im Präsens + Partizip
+
+| Person | haber | Partizip |
+|---|---|---|
+| yo | he | |
+| tú | has | habl**ado** |
+| él, ella, usted | ha | com**ido** |
+| nosotros/-as | hemos | viv**ido** |
+| vosotros/-as | habéis | |
+| ellos, ellas, ustedes | han | |
+
+Verben auf *-ar* bilden *-ado*, Verben auf *-er* und *-ir* bilden *-ido*.
+
+**Unregelmäßig:** *hacer, hecho; decir, dicho; ver, visto; escribir, escrito; poner, puesto; volver, vuelto; abrir, abierto; romper, roto.*
+
+> Merke: Das Partizip bleibt nach *haber* immer gleich, und nichts darf dazwischen: *Ella **ha llegado**. **No lo he visto.***
+
+## Wann benutzt man es?
+
+Bei einem Zeitraum, der noch läuft: *hoy, esta mañana, esta semana, este año*. Außerdem bei Erfahrungen: *¿Has estado **alguna vez** en Perú? **Nunca** he comido paella.* Und mit *ya* (schon) und *todavía no* (noch nicht).
+
+Ist der Zeitraum vorbei (*ayer, la semana pasada, en 2020*), brauchst du das [[spanisch/indefinido-formen|Indefinido]]: *Ayer **comí** pizza.*
+
+> Tipp: Das gilt für Spanien. In großen Teilen Lateinamerikas hört man auch für heute das Indefinido: *Hoy comí tarde.*
+
+## Pläne: ir a + Infinitiv
+
+*voy, vas, va, vamos, vais, van* + **a** + Infinitiv
+
+- ***Voy a llamar** a mi abuela.* Ich werde meine Oma anrufen.
+- *Mañana **vamos a jugar** al fútbol.*
+
+Signalwörter: *mañana, este fin de semana, el próximo verano*.
+
+> Fehler: Das *a* wird gern vergessen. *Voy comer* ist falsch, richtig ist *Voy **a** comer*.
+
+Pronomen stehen vor der Form von *ir* oder hängen am Infinitiv: *Lo voy a comprar* oder *Voy a comprar**lo***.
+
+## Aufgaben
+? Setze ins Perfecto: *Hoy (yo, escribir) tres correos y (nosotros, ver) una película.*
+! *Hoy **he escrito** tres correos y **hemos visto** una película.*
+? Perfecto oder Indefinido? a) *Esta mañana (yo, levantarse) tarde.* b) *Ayer (yo, levantarse) pronto.*
+! a) *me he levantado*, der Tag läuft noch b) *me levanté*, gestern ist vorbei
+? Sag, was du am Wochenende vorhast. Zwei Sätze.
+! Zum Beispiel: *El sábado voy a visitar a mis primos. El domingo voy a dormir mucho.*
+? Übersetze: *Hast du die Hausaufgaben schon gemacht? Nein, noch nicht.*
+! *¿Ya has hecho los deberes? No, todavía no.*
+
+## Karten
+- Partizip von hacer :: hecho
+- Partizip von ver :: visto
+- Partizip von decir :: dicho
+- haber im Präsens :: he, has, ha, hemos, habéis, han
+- schon / noch nicht :: ya / todavía no
+- Ich werde essen. (Plan) :: Voy a comer.
+- Zeit bei *ayer* :: Indefinido
+
 # Das Indefinido: Formen und Gebrauch
 id: indefinido-formen
 bereich: Grammatik
@@ -778,6 +917,72 @@ Bau Argumente mit Begründung und Beispiel aus und räume Gegenargumenten Platz 
 - allwissender Erzähler :: *el narrador omnisciente*
 - jedoch, deshalb, außerdem :: *sin embargo, por eso, además*
 - Ich glaube nicht, dass … :: *No creo que* + Subjuntivo
+
+# Spanisch in der Welt
+id: spanisch-in-der-welt
+bereich: Landeskunde
+stufe: 7-10
+kurz: Spaniens Regionen und Sprachen, Lateinamerika im Überblick, Feste und Unterschiede im Spanischen.
+suche: Spanien Landeskunde, Lateinamerika, Hispanoamérica, Mexiko, Argentinien, Kolumbien, Inka, Maya, Azteken, Día de Muertos, vosotros ustedes, Katalanisch
+verwandt: spanisch/spanien-buergerkrieg-transicion, geschichte/entdeckungen, geo/europa-ueberblick
+
+Rund 500 Millionen Menschen haben Spanisch als Muttersprache, die meisten davon leben nicht in Spanien. In 20 Ländern und in Puerto Rico ist es Amtssprache. Das Land mit den meisten Sprechern ist Mexiko.
+
+## Spanien
+
+Spanien ist in 17 **autonome Gemeinschaften** geteilt, dazu kommen Ceuta und Melilla in Nordafrika. Neben Spanisch (*castellano*) sind regional weitere Sprachen amtlich:
+
+- **catalán** in Katalonien, auf den Balearen und als *valenciano* in Valencia
+- **gallego** in Galicien
+- **euskera** (Baskisch) im Baskenland und in Teilen Navarras. Es ist mit keiner bekannten Sprache verwandt.
+
+Mehr als 700 Jahre lang lebten Muslime auf der Iberischen Halbinsel. 1492 fiel Granada, ihr letztes Reich. Aus dieser Zeit stammen die **Alhambra** und viele Wörter mit *al-*: *algodón* (Baumwolle), *almohada* (Kissen).
+
+## Lateinamerika
+
+Lange vor den Spaniern gab es große Kulturen: **Maya** (Mexiko und Mittelamerika), **Azteken** (Hauptstadt Tenochtitlan, heute Mexiko-Stadt) und **Inka** (Anden, Machu Picchu in Peru). Nach 1492 eroberten Spanier große Teile des Kontinents. Millionen Einheimische starben durch eingeschleppte Krankheiten, Gewalt und Zwangsarbeit. Im 19. Jahrhundert wurden die meisten Länder unabhängig.
+
+Neben Spanisch werden bis heute viele alte Sprachen gesprochen: *quechua* in den Anden, *náhuatl* in Mexiko, *guaraní* in Paraguay.
+
+> Merke: In Brasilien spricht man **Portugiesisch**. *Lateinamerika* umfasst auch Brasilien, *Hispanoamérica* nur die spanischsprachigen Länder.
+
+## Ein Spanisch, viele Klänge
+
+| | Spanien | Lateinamerika |
+|---|---|---|
+| ihr | vosotros sois | ustedes son |
+| *c* vor e, i und *z* | meist wie englisches *th* | wie *s* |
+| Auto | coche | carro, auto |
+| Handy | móvil | celular |
+| Kartoffel | patata | papa |
+
+In Argentinien sagt man statt *tú eres* meistens ***vos sos***.
+
+## Feste
+
+- **Día de Muertos** in Mexiko, 1. und 2. November: Familien schmücken Altäre und Gräber und erinnern fröhlich an ihre Toten.
+- **Las Fallas** in Valencia im März: riesige Figuren werden verbrannt.
+- **Reyes Magos** am 6. Januar: In Spanien bringen die Heiligen Drei Könige Geschenke.
+- **Nochevieja:** An Silvester isst man zu den zwölf Glockenschlägen zwölf Trauben.
+
+## Aufgaben
+? Eine Mexikanerin sagt zu ihren Freunden *¿Ustedes quieren comer?* Ist sie besonders förmlich?
+! Nein. In Lateinamerika ist *ustedes* die normale Form für *ihr*. In Spanien wäre es die Höflichkeitsform.
+? Nenne vier Sprachen, die in Spanien amtlich sind.
+! Spanisch im ganzen Land, Katalanisch, Galicisch und Baskisch in ihren Regionen.
+? Warum ist *Lateinamerikaner sprechen Spanisch* ungenau?
+! In Brasilien, dem größten Land, spricht man Portugiesisch. Außerdem sprechen viele Menschen Quechua, Guaraní oder andere Sprachen.
+? Vergleiche den Día de Muertos mit Allerheiligen in Deutschland.
+! Beide liegen Anfang November und gelten den Verstorbenen. In Deutschland ist der Tag eher still, in Mexiko bunt, mit Musik, Lieblingsessen der Toten und Totenköpfen aus Zucker.
+
+## Karten
+- Land mit den meisten Spanischsprechern :: Mexiko
+- Sprache in Brasilien :: Portugiesisch
+- euskera :: Baskisch, mit keiner bekannten Sprache verwandt
+- ihr in Lateinamerika :: ustedes
+- Hauptstadt der Azteken :: Tenochtitlan, heute Mexiko-Stadt
+- Día de Muertos :: Mexikanisches Totenfest am 1. und 2. November
+- Handy in Lateinamerika :: el celular
 
 # Spanien: Bürgerkrieg, Diktatur, Transición
 id: spanien-buergerkrieg-transicion

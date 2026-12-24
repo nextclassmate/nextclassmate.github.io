@@ -421,6 +421,81 @@ Seit 2022 müssen sich Interessenvertreter beim Bund in ein öffentliches **Lobb
 - Lobbyregister :: Öffentliches Verzeichnis der Interessenvertreter beim Bund seit 2022
 - Pluralismus :: Viele Gruppen konkurrieren gleichberechtigt um Einfluss
 
+# Recht und Gericht
+id: recht-und-gericht
+bereich: Verfassung
+stufe: 8-11
+kurz: Zivilrecht oder Strafrecht, der Ablauf eines Strafprozesses und warum für Jugendliche eigene Regeln gelten.
+suche: Strafrecht, Zivilrecht, Jugendstrafrecht, Gerichtsverhandlung, Staatsanwalt, Angeklagter, Kläger, Unschuldsvermutung, Berufung, Revision, Jugendarrest, Rechtsstaat
+verwandt: politik/grundrechte, politik/kinderrechte, politik/verfassungsorgane, wirtschaft/vertraege-und-geschaeftsfaehigkeit
+
+Ein geklautes Handy, eine nicht bezahlte Rechnung: Beides kann vor Gericht enden, aber in ganz verschiedenen Verfahren.
+
+## Zwei Arten von Streit
+
+| | Strafrecht | Zivilrecht |
+|---|---|---|
+| Wer gegen wen? | Staat gegen Beschuldigten | Bürger oder Firmen gegeneinander |
+| Wer beginnt? | Staatsanwaltschaft erhebt Anklage | Kläger reicht Klage ein |
+| Beteiligte | Angeklagter, Verteidiger, Staatsanwalt | Kläger, Beklagter, Anwälte |
+| Ziel | Strafe | Geld, Herausgabe, Unterlassung |
+| Beispiel | Diebstahl, Körperverletzung | Mietstreit, Schadensersatz |
+
+Ein Fall kann beides auslösen: Wer jemandem das Handy zerstört, kann bestraft werden *und* muss den Schaden ersetzen. Streit mit Behörden klären **Verwaltungsgerichte**.
+
+## Regeln eines Rechtsstaats
+
+- **Unschuldsvermutung:** Bis zum rechtskräftigen Urteil gilt jeder als unschuldig.
+- **Keine Strafe ohne Gesetz:** Die Tat muss vorher verboten gewesen sein.
+- **Im Zweifel für den Angeklagten** (*in dubio pro reo*)
+- **Unabhängige Richter:** Niemand darf ihnen das Urteil vorschreiben.
+- **Schweigerecht:** Niemand muss sich selbst belasten.
+
+## Ablauf eines Strafprozesses
+
+1. Aufruf der Sache, Angaben zur Person
+2. Staatsanwalt verliest die Anklage
+3. Angeklagter darf aussagen oder schweigen
+4. Beweisaufnahme mit Zeugen und Gutachten
+5. **Plädoyers** von Staatsanwaltschaft und Verteidigung
+6. Letztes Wort des Angeklagten
+7. Beratung und Urteil
+
+Gegen Urteile gibt es Rechtsmittel. In der **Berufung** wird der Fall neu verhandelt. In der **Revision** prüft ein höheres Gericht nur, ob das Recht richtig angewendet wurde.
+
+## Jugendstrafrecht
+
+Unter 14 ist man **strafunmündig**, das Jugendamt kann aber eingeschaltet werden. Von 14 bis 17 gilt Jugendstrafrecht, von 18 bis 20 kann es angewendet werden, wenn jemand noch wie ein Jugendlicher gehandelt hat. Im Vordergrund steht **Erziehung**, nicht Vergeltung.
+
+| Stufe | Beispiele |
+|---|---|
+| Erziehungsmaßregeln | Arbeitsstunden, sozialer Trainingskurs |
+| Zuchtmittel | Verwarnung, Wiedergutmachung, Arrest bis vier Wochen |
+| Jugendstrafe | Gefängnis, mindestens sechs Monate |
+
+Verhandlungen gegen Jugendliche sind nicht öffentlich. Oft hilft ein **Täter-Opfer-Ausgleich**, bei dem beide Seiten eine Lösung suchen.
+
+> Fehler: *Unter 14 kann mir nichts passieren.* Schadensersatz kann schon ab 7 Jahren fällig werden, wenn man einsehen konnte, dass man Unrecht tut.
+
+## Aufgaben
+? Straf- oder Zivilrecht? a) Ein Mieter zahlt nicht. b) Jemand besprüht eine S-Bahn. c) Ein Käufer will Geld für ein kaputtes Rad zurück.
+! a) Zivilrecht. b) Strafrecht (Sachbeschädigung), dazu zivilrechtlich Schadensersatz. c) Zivilrecht.
+? Warum darf eine Zeitung vor dem Urteil nicht einfach *der Mörder* schreiben?
+! Wegen der Unschuldsvermutung. Bis zum rechtskräftigen Urteil ist die Person ein Verdächtiger oder Angeklagter.
+? Eine 16-Jährige wird zum ersten Mal beim Ladendiebstahl erwischt. Welche Folge ist wahrscheinlich und warum?
+! Meist wird das Verfahren gegen Auflagen eingestellt, oder sie leistet Arbeitsstunden. Das Jugendstrafrecht soll erziehen und Rückfälle verhindern.
+? Was unterscheidet Berufung und Revision?
+! In der Berufung werden Tatsachen und Beweise neu geprüft. In der Revision geht es nur um Rechtsfehler.
+
+## Karten
+- Unschuldsvermutung :: Bis zum rechtskräftigen Urteil gilt man als unschuldig
+- in dubio pro reo :: Im Zweifel für den Angeklagten
+- Wer klagt im Strafprozess an? :: Die Staatsanwaltschaft
+- Kläger und Beklagter :: Parteien im Zivilprozess
+- Alter für Jugendstrafrecht :: 14 bis 17, bis 20 möglich
+- Höchstdauer des Jugendarrests :: Vier Wochen
+- Plädoyer :: Schlussvortrag von Staatsanwaltschaft oder Verteidigung
+
 # Wehrhafte Demokratie und Extremismus
 id: wehrhafte-demokratie
 bereich: Verfassung
@@ -550,6 +625,143 @@ Das Grundgesetz kennt auf Bundesebene Volksabstimmungen nur bei der Neugliederun
 - Schumpeter :: Demokratie als Methode, mit der Eliten um Stimmen konkurrieren
 - Deliberative Demokratie :: Legitimität durch öffentliche Beratung mit guten Gründen (Habermas)
 - A priori und a posteriori :: Gemeinwohl von vornherein gegeben oder erst Ergebnis des Prozesses
+
+# Mitbestimmen in der Schule
+id: mitbestimmen-schule
+bereich: Gesellschaft
+stufe: 5-8
+kurz: Klassensprecher, Klassenrat und Schülervertretung: wie Demokratie im Kleinen läuft und wie du etwas erreichst.
+suche: Klassensprecher, Klassensprecherwahl, Klassenrat, Schülervertretung, SV, SMV, Schulkonferenz, Wahlgrundsätze, Mehrheit, Kompromiss, Streitschlichtung
+verwandt: politik/kinderrechte, politik/bundestagswahl, politik/foederalismus-kommune
+
+Wohin geht der Ausflug? Wer spricht für die Klasse? In der Schule erlebst du Politik jeden Tag. Denn Politik heißt: Menschen mit verschiedenen Wünschen müssen eine gemeinsame Regel finden.
+
+## Die Klassensprecherwahl
+
+Es gelten fast dieselben Grundsätze wie bei der [[politik/bundestagswahl|Bundestagswahl]]:
+
+| Grundsatz | In der Klasse |
+|---|---|
+| allgemein | Alle aus der Klasse dürfen wählen |
+| frei | Niemand wird gedrängt oder belohnt |
+| gleich | Jede Stimme zählt gleich viel |
+| geheim | Zettel verdeckt ausfüllen und falten |
+
+Ein guter Klassensprecher hört zu, spricht auch unbequeme Dinge an und sagt die Meinung der *Klasse*, nicht nur die eigene. Er ist kein Hilfslehrer und muss niemanden verpetzen.
+
+## Der Klassenrat
+
+Im Klassenrat bespricht die Klasse regelmäßig, was alle angeht. Feste Aufgaben helfen: Leitung, Zeitwächter, Protokoll, Regelwächter.
+
+1. Anliegen vorlesen
+2. Sichtweisen hören, ohne zu unterbrechen
+3. Lösungen sammeln
+4. Einigen oder abstimmen
+5. Beschluss aufschreiben und später prüfen
+
+## Mehrheit, Kompromiss, Konsens
+
+- **Mehrheitsentscheidung:** Die meisten Stimmen gewinnen. Schnell, aber es gibt Verlierer.
+- **Kompromiss:** Jeder gibt etwas nach.
+- **Konsens:** Alle können zustimmen. Dauert länger, hält aber oft besser.
+
+> Merke: Die Mehrheit darf nicht alles. Rechte von Einzelnen gelten auch gegen eine Mehrheit. Eine Klasse kann nicht beschließen, dass jemand nicht mitkommen darf.
+
+## Über die Klasse hinaus
+
+Die Klassensprecher bilden zusammen die **Schülervertretung** (je nach Land SV, SMV oder ähnlich) und wählen Schülersprecher. In den meisten Ländern gibt es außerdem eine **Schulkonferenz** aus Lehrkräften, Eltern und Schülern. Sie entscheidet zum Beispiel über die Hausordnung oder Projekttage. Weil Schule Ländersache ist, unterscheiden sich Namen und Rechte.
+
+> Beispiel: Ihr wollt eine Tischtennisplatte. Sammelt Unterschriften, fragt nach Preisen, sprecht mit der Schülervertretung, stellt einen Antrag an die Schulkonferenz und fragt den Förderverein nach Geld.
+
+> Tipp: Formuliere Wünsche als Vorschlag mit Grund: *Wir möchten, dass die Bibliothek in der Mittagspause offen ist, weil viele dort lernen wollen. Vier Leute würden Aufsicht machen.*
+
+## Aufgaben
+? In einer Klasse wird per Handzeichen gewählt, und ein Kandidat verspricht jedem einen Schokoriegel. Welche Grundsätze sind verletzt?
+! Geheim, denn alle sehen die Stimmen. Und frei, denn die Belohnung beeinflusst die Wahl.
+? 14 wollen in den Zoo, 13 ins Museum. Nenne einen Kompromiss.
+! Zum Beispiel dieses Mal Zoo und beim nächsten Ausflug Museum, oder ein Naturkundemuseum mit lebenden Tieren.
+? Die Klasse stimmt ab, dass Ben beim Fußball nie mitspielen darf. Ist das demokratisch?
+! Nein. Demokratie schützt auch Einzelne und Minderheiten. Die Mehrheit darf niemanden ausschließen.
+? Schreib einen Antrag in zwei Sätzen, damit es mehr Fahrradständer gibt.
+! Zum Beispiel: *Wir beantragen zehn weitere Fahrradständer am Haupteingang. Morgens finden viele keinen Platz, und Räder versperren den Fluchtweg.*
+
+## Karten
+- Vier Grundsätze der Klassensprecherwahl :: Allgemein, frei, gleich, geheim
+- Kompromiss :: Einigung, bei der jeder etwas nachgibt
+- Konsens :: Lösung, der alle zustimmen können
+- Schulkonferenz :: Gremium aus Lehrkräften, Eltern und Schülern
+- Minderheitenschutz :: Rechte Einzelner gelten auch gegen den Willen der Mehrheit
+- Aufgabe des Klassensprechers :: Die Meinung der Klasse vertreten
+
+# Kinderrechte und Jugendschutz
+id: kinderrechte
+bereich: Gesellschaft
+stufe: 5-9
+kurz: Welche Rechte du hast, was du in welchem Alter darfst und an wen du dich wenden kannst.
+suche: Kinderrechte, UN-Kinderrechtskonvention, Jugendschutzgesetz, Taschengeldparagraf, ab wann darf ich, Alkohol ab 16, strafmündig, Religionsmündigkeit, Kinderarbeit, Ausgehzeiten
+verwandt: politik/mitbestimmen-schule, politik/grundrechte, politik/recht-und-gericht, wirtschaft/vertraege-und-geschaeftsfaehigkeit
+
+Rechte bekommst du nicht erst mit 18. Einige hast du seit deiner Geburt, andere kommen Schritt für Schritt dazu.
+
+## Die Kinderrechtskonvention
+
+1989 beschlossen die Vereinten Nationen die **UN-Kinderrechtskonvention**. 196 Staaten haben zugestimmt, von den UN-Mitgliedern fehlen nur die USA. In Deutschland gilt sie seit 1992 für alle unter 18.
+
+| Gruppe | Beispiele |
+|---|---|
+| Schutz | vor Gewalt, Ausbeutung und Krieg |
+| Förderung | Gesundheit, Bildung, Spiel und Freizeit |
+| Beteiligung | gehört werden, Meinung sagen, sich informieren |
+
+Der wichtigste Maßstab ist das **Kindeswohl**: Bei Entscheidungen über Kinder muss zuerst zählen, was gut für sie ist.
+
+Im Grundgesetz stehen Kinderrechte bisher nicht ausdrücklich. Darüber wird seit Jahren gestritten. Die Grundrechte gelten aber auch für Kinder. Seit 2000 steht außerdem im Bürgerlichen Gesetzbuch, dass Kinder ein Recht auf Erziehung **ohne Gewalt** haben.
+
+## Was ab wann?
+
+| Alter | Was sich ändert |
+|---|---|
+| 7 | beschränkt geschäftsfähig, Käufe vom Taschengeld sind gültig |
+| 13 | leichte Arbeit erlaubt, etwa Zeitungen austragen, mit Zustimmung der Eltern |
+| 14 | strafmündig, freie Wahl der Religion |
+| 15 | Ferienjobs in Vollzeit bis vier Wochen im Jahr, wenn man noch schulpflichtig ist |
+| 16 | Personalausweispflicht, Bier und Wein erlaubt, in einigen Ländern Wahlrecht bei Kommunal- oder Landtagswahl, Europawahl |
+| 18 | volljährig, Tabak, Vapes und Schnaps erlaubt, Bundestagswahl |
+
+## Das Jugendschutzgesetz
+
+Es richtet sich vor allem an Erwachsene: Bestraft wird der Laden oder Wirt, der sich nicht daran hält, nicht der Jugendliche.
+
+- **Kino ohne Begleitung:** unter 14 bis 20 Uhr, unter 16 bis 22 Uhr, unter 18 bis 24 Uhr, Freigabe des Films beachten
+- **Disco:** unter 16 nur in Begleitung, ab 16 bis 24 Uhr
+- **Altersfreigaben:** FSK für Filme, USK für Spiele
+
+> Tipp: Gesetze ändern sich. Lange durften 14- und 15-Jährige Bier und Wein trinken, wenn die Eltern dabei waren. Die Bundesregierung hat 2026 beschlossen, diese Ausnahme abzuschaffen. Schau nach, was gerade gilt.
+
+## Wenn Rechte verletzt werden
+
+Sprich mit Menschen, denen du vertraust: Eltern, Lehrkräfte, Schulsozialarbeit. Das **Jugendamt** berät Kinder in Not auch ohne Wissen der Eltern. Die **Nummer gegen Kummer** 116 111 ist kostenlos und anonym. Bei Gefahr gilt 110.
+
+> Merke: Rechte haben Grenzen dort, wo die Rechte anderer beginnen. Deine Meinungsfreiheit erlaubt keine Beleidigung.
+
+## Aufgaben
+? Ordne einer Gruppe zu: a) Schulbesuch b) Verbot von Kindersoldaten c) Mitreden, bei wem man nach der Trennung lebt
+! a) Förderung, b) Schutz, c) Beteiligung.
+? Eltern lesen heimlich das Tagebuch ihrer 13-jährigen Tochter. Welches Kinderrecht ist berührt?
+! Das Recht auf Privatsphäre. Eltern müssen ihr Kind schützen, sollen aber sein Vertrauen und seine Privatsphäre achten. Anders kann es sein, wenn ernste Gefahr droht.
+? Ein Kiosk verkauft einem 15-Jährigen eine E-Zigarette. Wer macht sich schuldig?
+! Der Verkäufer. Tabak und E-Zigaretten dürfen erst ab 18 abgegeben werden. Der Jugendliche begeht damit keine Straftat.
+? Sollten Kinderrechte ins Grundgesetz? Nenne je ein Argument.
+! Dafür: Sie würden sichtbarer, und Behörden müssten sie stärker beachten. Dagegen: Kinder haben die Grundrechte schon, und manche fürchten, dass der Staat stärker in Familien eingreift.
+
+## Karten
+- UN-Kinderrechtskonvention :: 1989 beschlossen, in Deutschland seit 1992 in Kraft
+- Drei Gruppen von Kinderrechten :: Schutz, Förderung, Beteiligung
+- Kindeswohl :: Was für das Kind am besten ist, wichtigster Maßstab
+- Strafmündig ab :: 14 Jahren
+- Beschränkt geschäftsfähig ab :: 7 Jahren
+- Tabak und Vapes ab :: 18 Jahren
+- Nummer gegen Kummer :: 116 111
 
 # Der Sozialstaat
 id: sozialstaat

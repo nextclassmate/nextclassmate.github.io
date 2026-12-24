@@ -226,6 +226,82 @@ print(zaehle("Banane", "n"))   # 2
 - Datentyp von `input()` :: Immer Text (`str`)
 - Zugriff in Liste und Dictionary :: Liste über die Position, Dictionary über den Schlüssel
 
+# So ist ein Computer aufgebaut
+id: computer-aufbau
+bereich: Daten und Codierung
+stufe: 5-8
+kurz: Prozessor, Arbeitsspeicher, Festplatte: was in Handy und Laptop steckt und wie die Teile zusammenarbeiten.
+suche: Hardware, Software, CPU, Prozessor, RAM, Arbeitsspeicher, SSD, Festplatte, EVA-Prinzip, Betriebssystem, Byte, Gigabyte, Dateiendung
+verwandt: informatik/binaersystem, informatik/algorithmen, informatik/sicher-im-netz
+
+Handy, Laptop, Spielkonsole und Waschmaschine haben etwas gemeinsam: In allen steckt ein Computer. Und alle arbeiten nach demselben Prinzip.
+
+## EVA
+
+**Eingabe, Verarbeitung, Ausgabe.** Du tippst auf eine Taste, der Computer berechnet etwas, auf dem Bildschirm erscheint ein Buchstabe.
+
+| Eingabe | Verarbeitung | Ausgabe |
+|---|---|---|
+| Tastatur, Maus, Mikrofon, Kamera, Touchscreen | Prozessor, Arbeitsspeicher | Bildschirm, Lautsprecher, Drucker |
+
+Ein Touchscreen ist beides: Eingabe *und* Ausgabe.
+
+## Die wichtigsten Teile
+
+| Teil | Aufgabe | Vergleich |
+|---|---|---|
+| Prozessor (CPU) | führt Befehle aus | Koch |
+| Arbeitsspeicher (RAM) | hält bereit, was gerade gebraucht wird | Arbeitsplatte |
+| Speicher (SSD, Festplatte) | bewahrt Daten dauerhaft auf | Vorratsschrank |
+| Mainboard | verbindet alle Teile | Küche mit Wegen |
+| Grafikprozessor (GPU) | berechnet Bilder, viele Aufgaben gleichzeitig | viele Helfer für einfache Arbeit |
+
+> Merke: Der Arbeitsspeicher ist schnell, aber **vergesslich**. Ohne Strom ist alles weg. Deshalb musst du speichern.
+
+## Hardware und Software
+
+**Hardware** kannst du anfassen. **Software** sind die Programme. Das **Betriebssystem** (Windows, macOS, Linux, Android, iOS) vermittelt zwischen beiden: Es startet Programme, verwaltet Dateien und verteilt Rechenzeit.
+
+## Wie viel passt hinein?
+
+Die kleinste Einheit ist ein **Bit**: 0 oder 1. Acht Bit sind ein **Byte**.
+
+| Einheit | Größe | Beispiel |
+|---|---|---|
+| Kilobyte (KB) | 1.000 Byte | kurzer Text |
+| Megabyte (MB) | 1.000 KB | Foto: etwa 3 bis 5 MB |
+| Gigabyte (GB) | 1.000 MB | Spielfilm: mehrere GB |
+| Terabyte (TB) | 1.000 GB | große Festplatte |
+
+> Beispiel: Wie viele Fotos zu 4 MB passen auf 64 GB? $64.000 : 4 = 16.000$ Fotos.
+
+## Dateien
+
+Die **Endung** verrät die Art: `.pdf` Dokument, `.jpg` und `.png` Bild, `.mp3` Ton, `.mp4` Video, `.exe` Programm für Windows. Vorsicht bei `.exe` aus unbekannten Mails.
+
+> Fehler: *Mein Handy ist langsam, ich brauche mehr Speicher.* Meist sind zu viele Apps gleichzeitig offen, das betrifft den Arbeitsspeicher. Nur wenn der dauerhafte Speicher fast voll ist, hilft Aufräumen dort.
+
+> Tipp: Wichtige Dateien gehören an mindestens zwei Orte, zum Beispiel auf den Laptop und auf einen USB-Stick. Das nennt man **Backup**.
+
+## Aufgaben
+? Eingabe- oder Ausgabegerät? Drucker, Mikrofon, Touchscreen, Kopfhörer, Kamera
+! Eingabe: Mikrofon, Kamera. Ausgabe: Drucker, Kopfhörer. Beides: Touchscreen.
+? Der Strom fällt aus, dein ungespeicherter Text ist weg, deine Fotos sind noch da. Warum?
+! Der Text lag nur im Arbeitsspeicher, der ohne Strom alles verliert. Die Fotos liegen auf SSD oder Festplatte.
+? Wie viele Lieder zu 5 MB passen auf 2 GB?
+! $2.000 : 5 = 400$ Lieder.
+? Beschreibe das EVA-Prinzip an einem Fahrkartenautomaten.
+! Eingabe: Ziel wählen und Geld einwerfen. Verarbeitung: Preis und Rückgeld berechnen. Ausgabe: Fahrkarte und Rückgeld.
+
+## Karten
+- EVA-Prinzip :: Eingabe, Verarbeitung, Ausgabe
+- CPU :: Prozessor, führt Befehle aus
+- RAM :: Arbeitsspeicher, schnell, verliert ohne Strom alles
+- SSD :: Dauerhafter Speicher ohne bewegliche Teile
+- 1 Byte :: 8 Bit
+- Betriebssystem :: Software, die Hardware und Programme verwaltet
+- Backup :: Sicherungskopie an einem zweiten Ort
+
 # Binärsystem, Hexadezimalsystem und Zeichen
 id: binaersystem
 bereich: Daten und Codierung
@@ -374,6 +450,84 @@ Für jede Zeile mit Ergebnis 1 schreibst du eine UND-Verknüpfung aller Variable
 - Zeilen einer Wahrheitstabelle mit $n$ Variablen :: $2^n$
 - Halbaddierer :: Summenbit mit XOR, Übertrag mit UND
 - Besonderheit von NAND :: Aus NAND allein lassen sich alle Verknüpfungen aufbauen
+
+# Künstliche Intelligenz verstehen
+id: kuenstliche-intelligenz
+bereich: Algorithmen
+stufe: 8-13
+kurz: Wie Maschinen aus Daten lernen, was neuronale Netze und Chatbots tun und wo ihre Grenzen liegen.
+suche: KI, künstliche Intelligenz, maschinelles Lernen, neuronales Netz, Trainingsdaten, ChatGPT, Sprachmodell, Bias, Deepfake, überwachtes Lernen, bestärkendes Lernen, Halluzination, Overfitting
+verwandt: lernen/ki, informatik/algorithmen, informatik/suchen-und-sortieren, philosophie/willensfreiheit
+
+Niemand kann genau aufschreiben, woran man eine Katze auf einem Foto erkennt. Trotzdem schaffen es Computer. Sie haben die Regeln nicht bekommen, sondern aus Beispielen gelernt.
+
+## Zwei Wege zum Programm
+
+| Klassisches Programm | Maschinelles Lernen |
+|---|---|
+| Mensch schreibt Regeln | Mensch gibt Beispiele |
+| Regeln + Daten ergeben Antwort | Daten + Antworten ergeben ein **Modell** |
+| gut nachvollziehbar | oft schwer zu durchschauen |
+
+## Drei Arten zu lernen
+
+- **Überwachtes Lernen:** Beispiele mit richtiger Lösung, etwa 10.000 Fotos mit *Katze* oder *keine Katze*
+- **Unüberwachtes Lernen:** Das System findet selbst Gruppen, etwa Kunden mit ähnlichem Verhalten.
+- **Bestärkendes Lernen:** Ausprobieren mit Belohnung, etwa beim Spielen von Go
+
+## Das neuronale Netz
+
+```svg Einfaches neuronales Netz. Jede Verbindung hat ein Gewicht, das beim Training angepasst wird.
+<svg viewBox="0 0 560 230">
+<path class="s-thin" d="M100 50L280 34M100 50L280 88M100 50L280 142M100 50L280 196M100 115L280 34M100 115L280 88M100 115L280 142M100 115L280 196M100 180L280 34M100 180L280 88M100 180L280 142M100 180L280 196M280 34L460 85M280 88L460 85M280 142L460 85M280 196L460 85M280 34L460 150M280 88L460 150M280 142L460 150M280 196L460 150"/>
+<g class="s-a"><circle cx="100" cy="50" r="17"/><circle cx="100" cy="115" r="17"/><circle cx="100" cy="180" r="17"/></g>
+<g class="s-b"><circle cx="280" cy="34" r="17"/><circle cx="280" cy="88" r="17"/><circle cx="280" cy="142" r="17"/><circle cx="280" cy="196" r="17"/></g>
+<g class="s-c"><circle cx="460" cy="85" r="17"/><circle cx="460" cy="150" r="17"/></g>
+<text class="s-t" x="100" y="222" text-anchor="middle">Eingabe</text><text class="s-t" x="280" y="228" text-anchor="middle">versteckte Schicht</text><text class="s-t" x="460" y="192" text-anchor="middle">Ausgabe</text>
+</svg>
+```
+
+Ein künstliches Neuron multipliziert Eingaben mit **Gewichten**, addiert sie und gibt das Ergebnis über eine Aktivierungsfunktion weiter. Beim **Training** vergleicht man die Ausgabe mit der richtigen Lösung und verändert die Gewichte ein kleines Stück so, dass der Fehler sinkt. Das wiederholt man sehr oft.
+
+> Merke: Man testet ein Modell immer mit Daten, die es **nicht** aus dem Training kennt. Wer nur die Übungsaufgaben auswendig lernt, kann den Stoff noch nicht. Bei KI heißt das **Overfitting**.
+
+## Sprachmodelle
+
+Chatbots beruhen auf großen Sprachmodellen. Sie berechnen, welches Textstück (**Token**) als nächstes gut passt, Schritt für Schritt. Das Grundmuster lernen sie aus riesigen Textmengen, danach werden sie mit Rückmeldungen von Menschen verbessert.
+
+Deshalb klingen Antworten überzeugend, auch wenn sie falsch sind. Erfundene Angaben heißen **Halluzinationen**. Wie du KI beim Lernen sinnvoll nutzt, steht unter [[lernen/ki|Mit KI lernen]].
+
+## Chancen und Risiken
+
+| Chancen | Risiken |
+|---|---|
+| Krankheiten früher erkennen | **Bias:** Vorurteile aus den Daten werden übernommen |
+| Übersetzen, Barrieren abbauen | **Deepfakes:** gefälschte Bilder und Stimmen |
+| langweilige Arbeit abnehmen | Arbeitsplätze verändern sich |
+| Forschung beschleunigen | hoher Strombedarf, Datenschutz |
+
+In der EU regelt der **AI Act** seit 2024 den Umgang mit KI: Je größer das Risiko, desto strenger die Regeln. Manche Anwendungen sind verboten, etwa das Bewerten von Menschen nach ihrem Sozialverhalten.
+
+> Fehler: *Die KI hat entschieden, also ist es objektiv.* Ein Modell spiegelt seine Trainingsdaten. Wurden früher vor allem Männer eingestellt, kann ein Bewerbungsfilter Frauen benachteiligen.
+
+## Aufgaben
+? Überwacht, unüberwacht oder bestärkend? a) Spamfilter mit markierten Mails b) Roboter lernt laufen durch Versuch und Irrtum c) Musikdienst gruppiert ähnliche Lieder
+! a) Überwacht, b) bestärkend, c) unüberwacht.
+? Eine KI erkennt Hunde auf Trainingsfotos zu 99 Prozent, auf neuen Fotos nur zu 60 Prozent. Was ist passiert?
+! Overfitting. Sie hat Einzelheiten der Trainingsbilder gelernt statt allgemeiner Merkmale. Mehr und vielfältigere Daten würden helfen.
+? Ein Neuron hat die Eingaben 1 und 0,5 mit den Gewichten 0,4 und −0,6. Berechne die gewichtete Summe.
+! $1 \cdot 0{,}4 + 0{,}5 \cdot (-0{,}6) = 0{,}4 - 0{,}3 = 0{,}1$
+? Soll eine KI Aufsätze benoten dürfen? Nenne je ein Argument und dein Urteil.
+! Dafür: schnelle Rückmeldung, keine schlechte Tagesform. Dagegen: Vorurteile in den Daten, fehlende Begründung, ungewöhnliche Ideen werden vielleicht schlecht bewertet. Ein mögliches Urteil: als Hilfe ja, die Note verantwortet die Lehrkraft.
+
+## Karten
+- Maschinelles Lernen :: Computer lernt Muster aus Beispielen statt aus fest geschriebenen Regeln
+- Überwachtes Lernen :: Training mit Beispielen und richtigen Lösungen
+- Overfitting :: Modell lernt Trainingsdaten auswendig und versagt bei neuen Daten
+- Bias :: Verzerrung, etwa durch einseitige Trainingsdaten
+- Halluzination :: Erfundene, überzeugend klingende Angabe einer KI
+- Token :: Textstück, mit dem ein Sprachmodell arbeitet
+- AI Act :: EU-Gesetz zu KI, strengere Regeln bei höherem Risiko
 
 # Suchen, Sortieren und Laufzeit
 id: suchen-und-sortieren
@@ -1011,6 +1165,69 @@ WHERE b.schueler_id IS NULL;
 - Zeilen zählen :: `COUNT(*)`
 - Auf fehlende Werte prüfen :: `IS NULL`
 - Schutz vor SQL-Injection :: Prepared Statements, Eingaben nie in den Befehlstext einbauen
+
+# Sicher im Netz
+id: sicher-im-netz
+bereich: Netze und Sicherheit
+stufe: 5-9
+kurz: Gute Passwörter, Phishing erkennen, Daten schützen und richtig reagieren, wenn etwas schiefgeht.
+suche: Passwort, Zwei-Faktor, Phishing, Datenschutz, Cybermobbing, Recht am eigenen Bild, Virus, Trojaner, Privatsphäre, Fake Shop, WLAN, Cookies
+verwandt: informatik/verschluesselung, informatik/netzwerke-und-internet, politik/kinderrechte, politik/politisches-urteil
+
+*Dein Paket konnte nicht zugestellt werden. Klicke hier.* Solche Nachrichten bekommt fast jeder. Die meisten Angriffe treffen nicht die Technik, sondern Menschen, die in Eile sind.
+
+## Gute Passwörter
+
+- **Lang** ist wichtiger als kompliziert: mindestens 12 Zeichen
+- Für **jeden Dienst ein eigenes**. Wird einer gehackt, sind die anderen sicher.
+- Keine Namen, Geburtstage oder Tastenfolgen wie *qwertz*
+- Mehrere zufällige Wörter hintereinander sind lang und gut zu merken.
+- Ein **Passwortmanager** merkt sich den Rest.
+
+**Zwei-Faktor-Anmeldung:** Zusätzlich zum Passwort braucht man einen Code aus einer App. Selbst wer dein Passwort kennt, kommt so nicht hinein. Neu und noch bequemer sind **Passkeys**, bei denen dein Gerät dich mit Fingerabdruck oder Gesicht anmeldet.
+
+## Phishing erkennen
+
+Phishing-Nachrichten wollen dich dazu bringen, Daten einzugeben. Warnzeichen:
+
+1. **Druck:** *Sonst wird dein Konto heute gesperrt!*
+2. **Seltsamer Absender** oder Link, etwa `paket-dhl.zustellung-info.com`
+3. Du sollst **Passwort, Code oder Geld** schicken.
+4. Es klingt zu gut: *Du hast ein iPhone gewonnen!*
+
+> Merke: Beim Link zählt, was direkt vor der Endung steht. `bank.de.sicher-login.com` gehört zu *sicher-login.com*, nicht zu *bank.de*.
+
+Rechtschreibfehler sind kein sicheres Zeichen mehr, denn KI schreibt fehlerfrei. Auch Stimmen und Videos lassen sich fälschen. Ruf im Zweifel über eine Nummer zurück, die du schon kennst.
+
+## Was du preisgibst
+
+Adresse, Schule, Urlaubszeiten und Standort gehören nicht in öffentliche Profile. Stell dein Profil auf privat. Bilder verbreiten sich weiter, auch wenn du sie löschst.
+
+**Recht am eigenen Bild:** Du darfst Fotos anderer in der Regel nur mit ihrer Erlaubnis verbreiten, auch im Klassenchat. Dasselbe Recht hast du.
+
+## Cybermobbing
+
+Nicht mitmachen, nicht weiterleiten, Betroffenen beistehen. Bist du selbst betroffen: nicht antworten, **Beweise sichern** (Screenshot mit Datum), blockieren, melden und mit einem Erwachsenen sprechen. Hilfe gibt es bei *JUUUPORT* und der Nummer gegen Kummer 116 111. Wer dich mit Bildern erpresst oder nach Nacktbildern fragt, macht sich strafbar. Du bist nicht schuld. Solche Bilder nicht weiterleiten, sondern sofort einen Erwachsenen holen und zur Polizei gehen.
+
+> Tipp: Schon geklickt? Passwort sofort ändern, auch überall sonst, wo du es benutzt. Eltern Bescheid geben, bei Bankdaten sofort die Karte sperren unter 116 116.
+
+## Aufgaben
+? Welches Passwort ist am besten und warum? a) *Fussball2013* b) *P@ssw0rt!* c) *Lampe-Igel-Rakete-Suppe*
+! c). Es ist am längsten und besteht aus zufälligen Wörtern. a) und b) stehen so oder ähnlich in Listen, die Angreifer zuerst durchprobieren.
+? Eine Freundin schreibt dir von einer fremden Nummer: *Handy kaputt, kannst du mir 50 Euro schicken?* Was tust du?
+! Kein Geld schicken. Ihre alte Nummer anrufen oder sie persönlich fragen. Das ist eine bekannte Betrugsmasche.
+? Zu welcher Seite führt `www.spiele-shop.de.gewinn24.net`?
+! Zu *gewinn24.net*. Der Teil davor ist frei wählbar und soll täuschen.
+? Jemand postet ein peinliches Foto von dir im Klassenchat. Nenne drei Schritte.
+! Screenshot machen, zum Löschen auffordern und einer Vertrauensperson Bescheid geben. Du hast das Recht am eigenen Bild.
+
+## Karten
+- Phishing :: Gefälschte Nachrichten, die Passwörter oder Geld erbeuten sollen
+- Zwei-Faktor-Anmeldung :: Passwort plus zweiter Nachweis, etwa ein Code
+- Wichtigste Eigenschaft eines Passworts :: Lang und nur einmal verwendet
+- Recht am eigenen Bild :: Fotos von dir dürfen meist nur mit deiner Erlaubnis verbreitet werden
+- Erster Schritt bei Cybermobbing :: Nicht antworten, Beweise sichern
+- Sperrnummer für Bankkarten :: 116 116
 
 # Netzwerke und das Internet
 id: netzwerke-und-internet

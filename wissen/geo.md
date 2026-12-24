@@ -415,7 +415,7 @@ Drückt starker Sturm das Wasser zusätzlich an die Küste, entsteht eine **Stur
 <text class="s-t" x="60" y="110" text-anchor="middle">Meer</text>
 <text class="s-t" x="350" y="38" text-anchor="middle">Deichkrone</text>
 <text class="s-t" x="170" y="76" text-anchor="middle">flache Seeseite</text>
-<text class="s-t" x="456" y="90" text-anchor="middle">steile Landseite</text>
+<text class="s-t" x="474" y="78" text-anchor="middle">steile Landseite</text>
 <text class="s-tm" x="300" y="130" text-anchor="middle">Sandkern mit Kleischicht und Gras</text>
 </svg>
 ```

@@ -665,7 +665,7 @@ Ein Muskel kann sich nur zusammenziehen. Von allein länger werden kann er nicht
 <ellipse class="s-c" cx="138" cy="118" rx="21" ry="46"/><path class="s-thin" d="M136 72L112 52M140 164L142 181"/>
 <ellipse class="s-b" cx="92" cy="125" rx="8" ry="62"/><path class="s-thin" d="M94 63L108 52M92 187L104 208"/>
 <circle class="s-paper" cx="110" cy="205" r="9"/>
-<text class="s-t" x="168" y="86">Bizeps</text><text class="s-tm" x="168" y="103">zieht sich zusammen</text>
+<text class="s-t" x="168" y="86">Bizeps</text><text class="s-tm" x="168" y="103">zieht sich</text><text class="s-tm" x="168" y="119">zusammen</text>
 <text class="s-t" x="76" y="96" text-anchor="end">Trizeps</text><text class="s-tm" x="76" y="113" text-anchor="end">gedehnt</text>
 <path class="s-line" d="M400 50L400 160"/><path class="s-line" d="M400 160L418 250"/>
 <ellipse class="s-b" cx="416" cy="112" rx="8" ry="54"/><path class="s-thin" d="M414 58L402 52M415 166L408 196"/>

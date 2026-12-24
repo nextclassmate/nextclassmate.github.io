@@ -146,7 +146,7 @@ Jeden Sommer trat der Nil über die Ufer und ließ fruchtbaren schwarzen Schlamm
 <path class="s-d" d="M242 64L318 64L354 114L206 114Z"/>
 <path class="s-a" d="M203 118L357 118L393 168L167 168Z"/>
 <path class="s-b" d="M164 172L396 172L456 256L104 256Z"/>
-<text class="s-tb" x="280" y="52" text-anchor="middle">Pharao</text>
+<path class="s-thin" d="M298 40L344 40"/><text class="s-tb" x="350" y="45">Pharao</text>
 <text class="s-t" x="280" y="94" text-anchor="middle">Wesir, Priester</text>
 <text class="s-t" x="280" y="148" text-anchor="middle">Beamte, Schreiber</text>
 <text class="s-t" x="280" y="206" text-anchor="middle">Handwerker, Händler, Soldaten</text>

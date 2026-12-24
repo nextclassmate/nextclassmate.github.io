@@ -478,12 +478,12 @@ Niemand kann genau aufschreiben, woran man eine Katze auf einem Foto erkennt. Tr
 ## Das neuronale Netz
 
 ```svg Einfaches neuronales Netz. Jede Verbindung hat ein Gewicht, das beim Training angepasst wird.
-<svg viewBox="0 0 560 230">
+<svg viewBox="0 0 560 244">
 <path class="s-thin" d="M100 50L280 34M100 50L280 88M100 50L280 142M100 50L280 196M100 115L280 34M100 115L280 88M100 115L280 142M100 115L280 196M100 180L280 34M100 180L280 88M100 180L280 142M100 180L280 196M280 34L460 85M280 88L460 85M280 142L460 85M280 196L460 85M280 34L460 150M280 88L460 150M280 142L460 150M280 196L460 150"/>
 <g class="s-a"><circle cx="100" cy="50" r="17"/><circle cx="100" cy="115" r="17"/><circle cx="100" cy="180" r="17"/></g>
 <g class="s-b"><circle cx="280" cy="34" r="17"/><circle cx="280" cy="88" r="17"/><circle cx="280" cy="142" r="17"/><circle cx="280" cy="196" r="17"/></g>
 <g class="s-c"><circle cx="460" cy="85" r="17"/><circle cx="460" cy="150" r="17"/></g>
-<text class="s-t" x="100" y="222" text-anchor="middle">Eingabe</text><text class="s-t" x="280" y="228" text-anchor="middle">versteckte Schicht</text><text class="s-t" x="460" y="192" text-anchor="middle">Ausgabe</text>
+<text class="s-t" x="100" y="222" text-anchor="middle">Eingabe</text><text class="s-t" x="280" y="236" text-anchor="middle">versteckte Schicht</text><text class="s-t" x="460" y="192" text-anchor="middle">Ausgabe</text>
 </svg>
 ```
 

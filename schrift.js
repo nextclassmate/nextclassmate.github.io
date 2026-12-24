@@ -753,6 +753,7 @@ function renderHandwriting() {
   const card = o.paper === 'card';
   $('#font-pages').textContent = `${pages.length} ${card ? (pages.length === 1 ? 'Karte' : 'Karten') : (pages.length === 1 ? 'Seite' : 'Seiten')} · ${card ? 'A6' : 'A4'}`;
   syncValues(o);
+  window.fontRendered?.(); // Bild zum Rüberziehen erneuern
 }
 // Antippen zeigt das Blatt groß
 function zoomPage(i) {

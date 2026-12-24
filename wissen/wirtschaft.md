@@ -75,6 +75,74 @@ Wählst du das Kino, verzichtest du auf das Spiel. Dieser entgangene Nutzen der 
 - Minimalprinzip :: Ein festes Ziel mit möglichst wenig Einsatz erreichen
 - Opportunitätskosten :: Entgangener Nutzen der besten Alternative, auf die man verzichtet
 
+# Werbung durchschauen
+id: werbung
+bereich: Märkte
+stufe: 6-10
+kurz: Mit welchen Tricks Werbung arbeitet, wie du Influencer-Werbung erkennst und wie du selbst entscheidest.
+suche: Werbung, AIDA, Marketing, Influencer, Kennzeichnungspflicht, Schleichwerbung, Zielgruppe, Preispsychologie, Greenwashing, Marke, Supermarkt Tricks, personalisierte Werbung
+verwandt: wirtschaft/taschengeld, wirtschaft/beduerfnisse-und-gueter, kunst/pop-art, psychologie/wahrnehmung
+
+*Nur noch 2 Stück verfügbar!* Dein Puls geht hoch, der Finger zuckt. Genau das soll er. Werbung verkauft selten ein Produkt, meist ein Gefühl.
+
+## Was Werbung will
+
+Sie informiert, macht eine Marke bekannt und weckt Wünsche. Jede Werbung hat eine **Zielgruppe**: Ein Energydrink wirbt anders als ein Treppenlift.
+
+## Die AIDA-Formel
+
+| Schritt | Bedeutung | Beispiel Turnschuh |
+|---|---|---|
+| **A**ttention | Aufmerksamkeit | grelles Bild, bekannter Sportler |
+| **I**nterest | Interesse | *Unsere leichteste Sohle* |
+| **D**esire | Wunsch | So cool wärst du damit |
+| **A**ction | Handlung | *Jetzt bestellen, nur heute* |
+
+## Typische Tricks
+
+- **Knappheit und Zeitdruck:** *Nur heute!*
+- **Preise mit 9 am Ende:** 9,99 Euro wirkt deutlich billiger als 10 Euro.
+- **Ankerpreis:** Der durchgestrichene hohe Preis lässt den neuen günstig wirken.
+- **Vorbilder:** Stars, Ärzte im weißen Kittel, Influencer
+- **Gruppendruck:** *Schon 2 Millionen Kunden*
+- **Im Supermarkt:** Teures auf Augenhöhe, Süßes an der Kasse, Milch oft ganz hinten
+
+## Influencer
+
+Bekommt jemand Geld oder andere Vorteile, damit er ein Produkt zeigt, muss das klar gekennzeichnet sein, etwa mit *Werbung* oder *Anzeige*. Fehlt der Hinweis, ist es **Schleichwerbung** und verboten. Influencer wirken wie Freunde, deshalb vertrauen wir ihnen mehr als einem Plakat.
+
+## Werbung, die dich kennt
+
+Apps und Seiten merken sich, was du anklickst, wie lange du schaust und wo du bist. Daraus entsteht ein Profil für **personalisierte Werbung**. In der EU dürfen große Plattformen Minderjährigen keine Werbung zeigen, die auf solchen Profilen beruht. In der Praxis klappt das nur, wenn dein Alter stimmt.
+
+> Merke: Kostet ein Dienst kein Geld, bezahlst du oft mit deinen Daten und deiner Aufmerksamkeit.
+
+## Greenwashing
+
+*Klimaneutral, natürlich, grün*: Manche Firmen stellen sich umweltfreundlicher dar, als sie sind. Frag nach: Gilt das für das Produkt oder nur die Verpackung? Gibt es Zahlen? Prüft das jemand Unabhängiges?
+
+> Tipp: Drei Fragen vor dem Kauf: Wollte ich das schon, bevor ich die Werbung gesehen habe? Was kostet es woanders? Was habe ich in einem Monat noch davon?
+
+> Fehler: *Auf mich wirkt Werbung nicht.* Das denken fast alle. Allein dass dir ein Name bekannt vorkommt, macht ihn oft sympathischer.
+
+## Aufgaben
+? Ordne die AIDA-Schritte zu: *Hunger? Der neue Crunch-Burger! Saftig, knusprig, für echte Genießer. Bis Sonntag nur 3,99 Euro!*
+! Attention: *Hunger?* Interest: *Der neue Crunch-Burger*. Desire: *Saftig, knusprig, für echte Genießer*. Action: *Bis Sonntag nur 3,99 Euro*.
+? Ein Influencer schwärmt von Kopfhörern, die ihm die Firma geschenkt und bezahlt hat, und erwähnt das nicht. Beurteile.
+! Das ist Schleichwerbung. Er bekommt eine Gegenleistung und muss den Beitrag kennzeichnen, damit die Zuschauer ihn einschätzen können.
+? Ein T-Shirt kostet statt 40 Euro nur 25 Euro. Wie viel Prozent sind das, und warum solltest du trotzdem nachdenken?
+! 15 von 40 Euro sind $15 : 40 = 0{,}375$, also 37,5 % Rabatt. Der alte Preis ist ein Anker. Entscheidend ist, ob dir das Shirt 25 Euro wert ist und du es brauchst.
+? Entwirf eine ehrliche Werbung für deine Schule in zwei Sätzen.
+! Zum Beispiel: *Unser Gebäude ist alt, aber die Theater-AG spielt jedes Jahr vor vollem Haus. Komm zum Tag der offenen Tür und frag die Schüler selbst.*
+
+## Karten
+- AIDA :: Attention, Interest, Desire, Action
+- Zielgruppe :: Menschen, die eine Werbung erreichen soll
+- Schleichwerbung :: Werbung, die nicht als Werbung gekennzeichnet ist
+- Ankerpreis :: Hoher Vergleichspreis, der ein Angebot günstig wirken lässt
+- Greenwashing :: Sich umweltfreundlicher darstellen, als man ist
+- Personalisierte Werbung :: Werbung, die auf deinem Verhalten und deinen Daten beruht
+
 # Angebot, Nachfrage und Marktgleichgewicht
 id: angebot-und-nachfrage
 bereich: Märkte
@@ -545,6 +613,71 @@ Gegen teures Öl hilft ein höherer Zins kaum direkt, denn er fördert kein zus�
 - Eurosystem :: EZB und nationale Zentralbanken der Euroländer
 - Stagflation :: Hohe Inflation bei stagnierender oder schrumpfender Wirtschaft
 - Warum entscheidet die EZB nach Prognosen? :: Weil Zinsänderungen erst nach etwa ein bis zwei Jahren voll wirken
+
+# Taschengeld einteilen
+id: taschengeld
+bereich: Arbeit und Geld
+stufe: 5-7
+kurz: Einnahmen und Ausgaben im Blick behalten, auf etwas sparen und Kostenfallen im Netz erkennen.
+suche: Taschengeld, Haushaltsplan, sparen, Einnahmen, Ausgaben, fixe Kosten, In-App-Käufe, Abo-Falle, Girokonto, Schulden, Budget
+verwandt: wirtschaft/beduerfnisse-und-gueter, wirtschaft/zinsen-sparen-kredit, wirtschaft/werbung, wirtschaft/vertraege-und-geschaeftsfaehigkeit
+
+Am Monatsanfang bist du reich, nach zehn Tagen ist alles weg? Mit einem einfachen Plan weißt du immer, was du dir leisten kannst.
+
+## Ein Plan in drei Spalten
+
+| Einnahmen | Feste Ausgaben | Wechselnde Ausgaben |
+|---|---|---|
+| Taschengeld | Handyvertrag, Vereinsbeitrag | Essen, Kino, Spiele |
+| Geldgeschenke | Streaming-Anteil | Geschenke für andere |
+| kleine Jobs | Sparbetrag | Kleidung, die du selbst zahlst |
+
+> Beispiel: Tim bekommt 30 Euro im Monat. 8 Euro gehen für das Handy weg, 7 Euro spart er. Es bleiben $30 - 8 - 7 = 15$ Euro, also etwa 3,75 Euro pro Woche.
+
+> Merke: **Zuerst sparen, dann ausgeben.** Wer nur spart, was übrig bleibt, spart meistens nichts.
+
+## Auf etwas sparen
+
+Teile den Preis durch deinen Sparbetrag.
+
+$$ \text{Monate} = \frac{\text{Preis} - \text{schon gespart}}{\text{Sparbetrag im Monat}} $$
+
+Eine Regel für spontane Wünsche: eine Nacht warten, bei teuren Dingen eine Woche. Willst du es dann noch, ist es wohl kein Impulskauf.
+
+## Wofür Banken da sind
+
+Auf einem **Girokonto** für Jugendliche landet Geld, und du kannst mit Karte zahlen. Meist kann es nicht ins Minus gehen. Mit Karte und Handy gibt man leicht mehr aus, weil man das Geld nicht weggehen sieht. Schau deshalb einmal pro Woche auf den Kontostand.
+
+## Kostenfallen
+
+- **In-App-Käufe:** Spielwährung wie Münzen oder Diamanten verschleiert den echten Preis. Rechne immer in Euro um.
+- **Lootboxen:** Du kaufst eine Überraschung und weißt nicht, was drin ist. Das funktioniert ähnlich wie Glücksspiel.
+- **Abos:** Aus *7 Tage gratis* wird automatisch ein bezahltes Abo, wenn du nicht kündigst.
+- **Später zahlen:** Rechnungen sammeln sich, und Mahnungen kosten extra. Das sind Schulden.
+
+Unter 18 brauchst du für Verträge und Abos die Zustimmung deiner Eltern. Haben sie nicht zugestimmt, können sie oft Geld zurückfordern. Mehr dazu unter [[wirtschaft/vertraege-und-geschaeftsfaehigkeit|Verträge]].
+
+> Fehler: Freunden Geld zu leihen, ohne darüber zu sprechen, wann es zurückkommt. Schreib Betrag und Datum kurz auf. Das ist kein Misstrauen, sondern verhindert Streit.
+
+> Tipp: Schreib vier Wochen lang *jede* Ausgabe auf. Danach siehst du genau, wohin dein Geld verschwindet, und änderst nur einen Punkt.
+
+## Aufgaben
+? Lea bekommt 25 Euro, zahlt 5 Euro für den Verein und will 6 Euro sparen. Wie viel bleibt pro Woche, wenn der Monat vier Wochen hat?
+! $25 - 5 - 6 = 14$ Euro, geteilt durch 4 sind das 3,50 Euro pro Woche.
+? Ein Spiel kostet 60 Euro. Du hast schon 18 Euro und sparst 7 Euro im Monat. Wie lange dauert es?
+! $(60 - 18) : 7 = 42 : 7 = 6$ Monate.
+? In einem Spiel kosten 500 Diamanten 4,99 Euro. Ein Kostüm kostet 1.200 Diamanten. Wie teuer ist es ungefähr, und was fällt dir auf?
+! $1.200 : 500 \cdot 4{,}99 \approx 11{,}98$ Euro. Kaufen kannst du aber nur 500er-Pakete, also drei Stück für 14,97 Euro. Übrig bleiben 300 Diamanten, die zum Weiterkaufen verleiten.
+? Dein Freund sagt: *Mit 20 Euro Taschengeld lohnt sich Sparen nicht.* Was antwortest du?
+! Auch 3 Euro im Monat sind 36 Euro im Jahr. Außerdem übst du, mit Geld umzugehen, bevor es um große Beträge geht.
+
+## Karten
+- Feste Ausgaben :: Kommen regelmäßig in gleicher Höhe, etwa Handyvertrag
+- Budget :: Geld, das für einen Zeitraum zur Verfügung steht
+- Wichtigste Sparregel :: Zuerst sparen, dann ausgeben
+- Lootbox :: Gekaufte Überraschung im Spiel mit unbekanntem Inhalt
+- Girokonto :: Konto für Zahlungen, Überweisungen und Karte
+- Abo-Falle :: Gratis-Test wird ohne Kündigung zum bezahlten Vertrag
 
 # Gehaltsabrechnung lesen: vom Brutto zum Netto
 id: gehaltsabrechnung

@@ -103,6 +103,152 @@ Das Tempo misst man in Schlägen pro Minute, kurz **bpm**. Bei 60 bpm dauert ein
 - Allegro und Adagio :: Schnell und langsam
 - Haltebogen :: Verbindet zwei gleich hohe Noten zu einem langen Ton
 
+# Instrumente und Orchester
+id: instrumente-orchester
+bereich: Grundlagen
+stufe: 5-7
+kurz: Instrumentenfamilien erkennen, wissen, wie der Ton entsteht, und wer im Orchester wo sitzt.
+suche: Instrumentenkunde, Streicher, Holzbläser, Blechbläser, Schlagwerk, Orchester Sitzordnung, Geige, Querflöte, Saxophon, Trompete, Dirigent, Partitur
+verwandt: music/notenwerte-und-takt, music/musik-beschreiben, physik/schall
+
+Eine Querflöte aus Metall ist ein Holzblasinstrument, ein Alphorn aus Holz ein Blechblasinstrument. Klingt verrückt, hat aber einen guten Grund: Es zählt, wie der Ton entsteht.
+
+## Die Familien
+
+| Familie | Der Ton entsteht durch | Beispiele |
+|---|---|---|
+| Streichinstrumente | Saiten, mit dem Bogen gestrichen oder gezupft | Violine, Viola, Cello, Kontrabass |
+| Holzblasinstrumente | Luft an einer Kante oder schwingendes Rohrblatt | Querflöte, Oboe, Klarinette, Fagott, Saxophon |
+| Blechblasinstrumente | schwingende Lippen im Mundstück | Trompete, Horn, Posaune, Tuba |
+| Schlaginstrumente | Schlagen, Schütteln, Reiben | Pauke, Trommel, Triangel, Xylophon |
+| Tasteninstrumente | Saiten, Luft oder Strom, über Tasten gespielt | Klavier, Orgel, Keyboard |
+| Zupfinstrumente | Saiten, mit Fingern gezupft | Gitarre, Harfe |
+
+> Merke: **Je größer das Instrument, desto tiefer der Ton.** Lange Saiten und lange Luftsäulen schwingen langsamer. Deshalb brummt der Kontrabass und die Piccoloflöte pfeift.
+
+## Das Sinfonieorchester
+
+```svg Übliche Sitzordnung, vereinfacht. Leise Instrumente sitzen vorn, laute hinten.
+<svg viewBox="0 0 560 310">
+<path class="s-d" d="M40 280A240 240 0 0 1 520 280L460 280A180 180 0 0 0 100 280Z"/>
+<path class="s-c" d="M104 280A176 176 0 0 1 456 280L400 280A120 120 0 0 0 160 280Z"/>
+<path class="s-a" d="M164 280A116 116 0 0 1 396 280L324 280A44 44 0 0 0 236 280Z"/>
+<rect class="s-paper" x="258" y="270" width="44" height="22" rx="4"/>
+<text class="s-tb" x="280" y="72" text-anchor="middle">Schlagwerk und Blech</text>
+<text class="s-tb" x="280" y="137" text-anchor="middle">Holzbläser</text>
+<text class="s-tb" x="280" y="206" text-anchor="middle">Streicher</text>
+<text class="s-t" x="202" y="262" text-anchor="middle">Violinen</text><text class="s-t" x="359" y="262" text-anchor="middle">Celli</text>
+<text class="s-tm" x="280" y="306" text-anchor="middle">Dirigent</text>
+</svg>
+```
+
+Ein großes Orchester hat 60 bis 100 Musiker, mehr als die Hälfte davon Streicher. Vor dem Konzert spielt die **Oboe** den Ton **a**, nach dem alle stimmen. Der **Konzertmeister** ist der erste Geiger.
+
+Der **Dirigent** zeigt Tempo, Einsätze und Lautstärke. Er liest die **Partitur**, in der alle Stimmen untereinander stehen: oben Holzbläser, dann Blech, Schlagwerk, unten Streicher.
+
+## Andere Besetzungen
+
+- **Streichquartett:** zwei Violinen, Viola, Cello
+- **Rockband:** Gesang, E-Gitarre, E-Bass, Schlagzeug, oft Keyboard
+- **Bigband:** Trompeten, Posaunen, Saxophone und eine Rhythmusgruppe
+- **Chor:** Sopran, Alt, Tenor, Bass
+
+> Tipp: Zum Üben mit den Ohren: Benjamin Brittens *The Young Person's Guide to the Orchestra* und Prokofjews *Peter und der Wolf* stellen die Instrumente einzeln vor.
+
+> Fehler: Das Klavier hat Saiten, wird aber nicht gezupft. Kleine Hämmer schlagen die Saiten an. Beim Cembalo dagegen werden sie gezupft.
+
+## Aufgaben
+? Zu welcher Familie gehört das Saxophon, und warum?
+! Zu den Holzblasinstrumenten. Der Ton entsteht durch ein schwingendes Rohrblatt aus Schilfrohr. Dass es aus Messing ist, spielt keine Rolle.
+? Ordne von hoch nach tief: Cello, Violine, Kontrabass, Viola.
+! Violine, Viola, Cello, Kontrabass. Das größte Instrument klingt am tiefsten.
+? Warum sitzen die Pauken hinten und die Geigen vorn?
+! Pauken sind sehr laut, eine einzelne Geige ist leise. Mit Abstand mischen sich die Lautstärken besser. Außerdem gibt es viel mehr Geigen.
+? Welche Instrumente hörst du in einer Rockband mindestens?
+! Meist Gesang, E-Gitarre, E-Bass und Schlagzeug.
+
+## Karten
+- Tonerzeugung bei Blechblasinstrumenten :: Die Lippen schwingen im Mundstück
+- Vier Streichinstrumente von hoch nach tief :: Violine, Viola, Cello, Kontrabass
+- Besetzung eines Streichquartetts :: Zwei Violinen, Viola, Cello
+- Partitur :: Noten mit allen Stimmen untereinander
+- Welches Instrument gibt den Stimmton? :: Die Oboe, Ton a
+- Vier Chorstimmen von hoch nach tief :: Sopran, Alt, Tenor, Bass
+- Großes Instrument, wie klingt es? :: Tief
+
+# Musik hören und beschreiben
+id: musik-beschreiben
+bereich: Grundlagen
+stufe: 5-9
+kurz: Vom Bauchgefühl zur Beschreibung: Tempo, Dynamik, Melodie und Klang mit Fachwörtern benennen und deuten.
+suche: Höranalyse, Dynamik, forte piano, crescendo, Tempo, allegro adagio, Artikulation, staccato legato, Programmmusik, Musik beschreiben, Klangfarbe
+verwandt: music/instrumente-orchester, music/songaufbau, music/musikepochen
+
+*Klingt traurig* ist ein Anfang, aber keine Beschreibung. Traurig klingt Musik, *weil* sie langsam, leise und tief ist oder in Moll steht. Dieses *weil* ist das Ziel.
+
+## Fünf Dinge, auf die du hörst
+
+| Bereich | Fragen | Fachwörter |
+|---|---|---|
+| Tempo | schnell, langsam, wechselnd? | adagio (langsam), andante (gehend), allegro (schnell), presto (sehr schnell) |
+| Dynamik | laut, leise, anschwellend? | p, f, crescendo, decrescendo |
+| Melodie | aufwärts, abwärts, Schritte oder Sprünge? | Motiv, Wiederholung, Sequenz |
+| Rhythmus | gleichmäßig, punktiert, synkopisch? | Takt, Synkope, Ostinato |
+| Klang | wer spielt, wie viele, wie? | Solo, Tutti, staccato, legato |
+
+## Lautstärke
+
+*pp, p, mp, mf, f, ff* steht für *pianissimo* (sehr leise), *piano*, *mezzopiano*, *mezzoforte*, *forte* und *fortissimo* (sehr laut).
+
+**Crescendo** heißt lauter werden, **decrescendo** oder **diminuendo** leiser werden. Im Notentext siehst du sich öffnende oder schließende Gabeln.
+
+## Spielweise
+
+- **legato:** gebunden, Töne fließen ineinander
+- **staccato:** kurz und getrennt, Punkt über oder unter der Note
+- **pizzicato:** gezupft bei Streichinstrumenten
+- **tremolo:** schnelle Wiederholung, klingt oft unruhig
+
+## In drei Schritten beschreiben
+
+1. **Hören:** beim ersten Mal nur Eindruck und Stimmung notieren
+2. **Belegen:** beim zweiten Mal zu jedem Bereich ein Stichwort
+3. **Verbinden:** Merkmal, Wirkung, Deutung in einem Satz
+
+> Beispiel: *Die tiefen Streicher spielen zwei Töne im Wechsel, erst langsam und leise, dann schneller und lauter (accelerando und crescendo). So entsteht das Gefühl, dass sich etwas Bedrohliches nähert.* Das passt zum Hai-Thema aus *Der weiße Hai*.
+
+## Musik, die erzählt
+
+**Programmmusik** stellt etwas Außermusikalisches dar: eine Geschichte, ein Bild, eine Landschaft.
+
+- Smetana, *Die Moldau*: Der Fluss wächst von zwei Quellen (Flöte und Klarinette) zum Strom.
+- Vivaldi, *Die vier Jahreszeiten*: Vogelgesang, Gewitter, Klirren vor Kälte
+- Mussorgski, *Bilder einer Ausstellung*
+- Saint-Saëns, *Der Karneval der Tiere*
+
+**Absolute Musik** kommt ohne solch ein Programm aus, etwa viele Sinfonien und Fugen.
+
+> Fehler: *Dur ist fröhlich, Moll ist traurig* stimmt oft, aber nicht immer. Tempo, Rhythmus und Lautstärke sind mindestens so wichtig. Ein schnelles Tanzlied in Moll klingt energisch statt traurig.
+
+## Aufgaben
+? Was bedeuten *p*, *ff* und *crescendo*?
+! *p*: leise (piano). *ff*: sehr laut (fortissimo). *crescendo*: allmählich lauter werden.
+? Du sollst ein Gewitter vertonen. Welche Mittel wählst du? Nenne vier.
+! Zum Beispiel leiser Beginn mit tiefem Paukenwirbel, Crescendo, schnelle abstürzende Läufe der Streicher für den Regen, plötzliche laute Schläge im Blech für den Donner.
+? Mach aus *Das Stück ist irgendwie unruhig* einen guten Satz.
+! Zum Beispiel: *Das schnelle Tempo, das Tremolo der Streicher und plötzliche Wechsel zwischen laut und leise lassen das Stück unruhig wirken.*
+? Ist Vivaldis *Der Winter* Programmmusik?
+! Ja. Zu den Konzerten gehören Gedichte, und die Musik ahmt Zittern, Wind und Zähneklappern nach.
+
+## Karten
+- piano und forte :: leise und laut
+- crescendo :: lauter werden
+- legato und staccato :: gebunden; kurz und getrennt
+- allegro und adagio :: schnell; langsam
+- Programmmusik :: Musik, die etwas Außermusikalisches darstellt
+- Tutti :: Alle spielen
+- Ostinato :: Sich ständig wiederholende Figur
+
 # Tonleitern und Intervalle
 id: tonleitern-und-intervalle
 bereich: Harmonielehre
@@ -760,6 +906,82 @@ Gleichzeitig entstehen Blues, Jazz, Rock und Hip-Hop, die den Alltag stärker pr
 - Rubato :: Freies Dehnen und Beschleunigen des Tempos
 - Atonalität :: Musik ohne Bezug auf einen Grundton
 - Barock endet um :: 1750, dem Todesjahr von J. S. Bach
+
+# Songs untersuchen
+id: songaufbau
+bereich: Populäre Musik
+stufe: 6-10
+kurz: Strophe, Refrain, Bridge: wie Popsongs gebaut sind, was eine Hookline tut und wie du einen Song analysierst.
+suche: Songaufbau, Strophe, Refrain, Bridge, Intro, Hookline, Liedanalyse, Popsong, Vier-Akkord-Song, Coverversion, Sampling, Rap, Flow
+verwandt: music/akkorde-und-kadenz, music/blues, music/musik-beschreiben, deutsch/gedichtanalyse
+
+Warum bekommst du manche Songs nicht mehr aus dem Kopf? Meist steckt ein klarer Bauplan dahinter, und den kannst du hören.
+
+## Die Bausteine
+
+| Teil | Aufgabe |
+|---|---|
+| Intro | Einleitung, setzt Tempo und Stimmung |
+| Strophe (Verse) | erzählt, gleiche Melodie, neuer Text |
+| Pre-Chorus | baut Spannung zum Refrain auf |
+| Refrain (Chorus) | Hauptaussage, gleicher Text, meist voller und höher |
+| Bridge | Kontrast, neue Melodie oder Akkorde, meist nur einmal |
+| Solo | Instrument im Vordergrund |
+| Outro | Schluss oder Ausblenden |
+
+```svg Typischer Ablauf eines Popsongs
+<svg viewBox="0 0 560 110">
+<rect class="s-paper" x="6" y="44" width="46" height="26"/><rect class="s-b" x="56" y="34" width="80" height="36"/><rect class="s-c" x="140" y="14" width="80" height="56"/><rect class="s-b" x="224" y="34" width="80" height="36"/><rect class="s-c" x="308" y="14" width="80" height="56"/><rect class="s-d" x="392" y="40" width="70" height="30"/><rect class="s-c" x="466" y="8" width="88" height="62"/>
+<text class="s-tm" x="29" y="90" text-anchor="middle">Intro</text><text class="s-tm" x="96" y="90" text-anchor="middle">Strophe 1</text><text class="s-tm" x="180" y="90" text-anchor="middle">Refrain</text><text class="s-tm" x="264" y="90" text-anchor="middle">Strophe 2</text><text class="s-tm" x="348" y="90" text-anchor="middle">Refrain</text><text class="s-tm" x="427" y="90" text-anchor="middle">Bridge</text><text class="s-tm" x="510" y="90" text-anchor="middle">Refrain</text>
+</svg>
+```
+
+Je höher der Kasten, desto voller klingt der Teil. Heutige Songs kürzen oft das Intro und starten manchmal gleich mit dem Refrain.
+
+## Was hängen bleibt
+
+Die **Hookline** (englisch *hook*, Haken) ist die eingängigste Stelle: kurz, einfach, oft wiederholt. Das kann eine Melodie sein, ein Rhythmus oder ein einzelnes Wort. Ein **Riff** ist eine wiederholte Figur, meist auf der Gitarre oder dem Bass.
+
+## Vier Akkorde
+
+Sehr viele Hits benutzen dieselbe Folge: **I, V, vi, IV**. In C-Dur sind das C, G, Am, F. Mehr dazu bei [[music/akkorde-und-kadenz|Akkorde und Kadenz]].
+
+## Rap
+
+Beim **Rap** steht der Sprechrhythmus im Vordergrund. Der **Flow** beschreibt, wie der Text auf dem Beat liegt. Dazu kommen Reimketten, Doppelreime und Wortspiele. HipHop entstand in den 1970er-Jahren in der New Yorker Bronx, neben Rap gehören DJing, Breakdance und Graffiti dazu.
+
+**Sampling** heißt, Ausschnitte fremder Aufnahmen zu verwenden, meist nur mit Erlaubnis. Ein **Cover** ist die Neuaufnahme eines Songs durch andere.
+
+## So untersuchst du einen Song
+
+1. Titel, Interpret, Jahr, Genre, erster Eindruck
+2. Ablauf mit Minutenangaben notieren
+3. Musik: Tempo, Besetzung, Melodie, Steigerungen
+4. Text: Wer spricht zu wem? Thema, Bilder, Reime
+5. **Passen Text und Musik zusammen**, oder widersprechen sie sich?
+
+> Beispiel: Fröhliche Musik mit traurigem Text ist oft Absicht. *Pumped Up Kicks* von Foster the People klingt leicht, handelt aber von Gewalt an Schulen.
+
+> Tipp: Zähl mit. Viele Teile dauern 8 oder 16 Takte. Wenn sich nach 8 Takten etwas ändert, beginnt meist ein neuer Abschnitt.
+
+## Aufgaben
+? Woran erkennst du beim Hören den Refrain?
+! Er kehrt mit gleichem Text und gleicher Melodie wieder, klingt meist voller und enthält oft den Titel.
+? Schreib die Folge I, V, vi, IV in G-Dur auf.
+! G, D, Em, C. Die Stufen von G-Dur sind G, Am, Bm (Hm), C, D, Em.
+? Wozu dient eine Bridge?
+! Sie bringt Abwechslung, bevor der Refrain ein letztes Mal kommt. Dadurch wirkt er wieder frisch und stärker.
+? Vergleiche ein Original mit seinem Cover. Welche drei Punkte untersuchst du?
+! Zum Beispiel Tempo, Instrumente und Gesangsstil. Danach beschreibst du, wie sich die Wirkung dadurch verändert.
+
+## Karten
+- Refrain :: Wiederkehrender Teil mit gleichem Text und gleicher Melodie
+- Bridge :: Kontrastteil, meist einmal vor dem letzten Refrain
+- Hookline :: Besonders eingängige Stelle eines Songs
+- Riff :: Kurze, ständig wiederholte Figur
+- Typische Vier-Akkord-Folge :: I, V, vi, IV
+- Flow :: Art, wie der Rap-Text rhythmisch auf dem Beat liegt
+- Sampling :: Ausschnitt einer fremden Aufnahme im eigenen Stück
 
 # Blues: Schema, Tonleiter, Geschichte
 id: blues

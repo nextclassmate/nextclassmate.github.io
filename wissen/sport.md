@@ -74,6 +74,218 @@ Bei Schwindel, Brustschmerzen oder starker Atemnot hörst du sofort auf und sags
 - Sprechtest :: Ganze Sätze möglich heißt lockere Belastung
 - Ursache von Muskelkater :: Winzige Schäden in Muskelfasern nach ungewohnter Belastung
 
+# Ballspiele: die wichtigsten Regeln
+id: ballspiele-regeln
+bereich: Sportarten
+stufe: 5-9
+kurz: Handball, Basketball, Volleyball und Fußball im Vergleich: Spielerzahl, Schritte, Zeiten und typische Fehler.
+suche: Handball Regeln, Basketball Regeln, Volleyball Regeln, Fußball Regeln, Schrittfehler, Doppeldribbling, Abseits, Rotation, Mannschaftssport
+verwandt: sport/aufwaermen-und-puls, sport/taktik-und-fairness, sport/bewegungslernen-und-biomechanik
+
+Drei Schritte sind im Handball erlaubt, im Basketball ein Fehler. Wer die Regeln durcheinanderbringt, verliert Bälle. Hier stehen die Grundregeln nebeneinander.
+
+## Auf einen Blick
+
+| | Handball | Basketball | Volleyball | Fußball |
+|---|---|---|---|---|
+| Spieler auf dem Feld | 7 mit Torwart | 5 | 6 | 11 mit Torwart |
+| Spielzeit (Erwachsene) | 2 mal 30 min | 4 mal 10 min (FIBA) | 3 Gewinnsätze bis 25 | 2 mal 45 min |
+| Punkte | 1 je Tor | 1, 2 oder 3 | 1 je Ballwechsel | 1 je Tor |
+| Ball berühren mit | Hände, bis zum Knie | Hände | ganzer Körper | alles außer Hand und Arm |
+
+Im Schulsport und in Jugendklassen gelten oft kürzere Zeiten und kleinere Felder.
+
+## Handball
+
+- Höchstens **drei Schritte** mit Ball und höchstens **drei Sekunden** halten, danach prellen, passen oder werfen
+- Nach dem Prellen und Fangen darf man nicht noch einmal prellen.
+- Den **Torraum** (6-Meter-Linie) darf nur der Torwart betreten. In der Luft darf man hineinspringen, solange der Ball vor der Landung weg ist.
+- Bei klarer Torchance und Foul: **Siebenmeter**
+
+## Basketball
+
+- Prellen mit einer Hand. Wer den Ball aufnimmt und wieder prellt, macht **Doppeldribbling**.
+- Beim Stehen bleibt ein Fuß als **Standbein** fest, mit dem anderen darf man sich drehen (Sternschritt).
+- Korbleger: nach dem Aufnehmen des Balls **zwei Schritte**, dann werfen
+- Zeiten: 3 Sekunden in der Zone des Gegners, 8 Sekunden bis über die Mittellinie, 24 Sekunden bis zum Wurf
+- Wurf von hinter der Dreierlinie: 3 Punkte, Freiwurf: 1 Punkt
+- Fast jeder Körperkontakt mit Vorteil ist ein **Foul**.
+
+## Volleyball
+
+- Höchstens **drei Berührungen** pro Team, dann muss der Ball übers Netz. Der Block zählt nicht mit.
+- Niemand spielt den Ball zweimal direkt nacheinander, außer nach einem Block.
+- Der Ball darf nicht gefangen oder geworfen werden. Das Netz darf man beim Spielen des Balls nicht berühren.
+- Gewinnt das annehmende Team den Punkt, **rotiert** es im Uhrzeigersinn und schlägt auf.
+- Sätze gehen bis 25 mit zwei Punkten Vorsprung, der fünfte bis 15.
+
+## Fußball: Abseits
+
+Ein Spieler steht im **Abseits**, wenn er bei der Ballabgabe in der gegnerischen Hälfte näher an der Torlinie ist als der Ball *und* der vorletzte Gegner. Strafbar ist es nur, wenn er ins Spiel eingreift. Bei Einwurf, Eckstoß und Abstoß gibt es kein Abseits.
+
+> Merke: Beim Abseits zählt der Moment, in dem der Ball **gespielt** wird, nicht der, in dem er ankommt.
+
+> Tipp: Beim Zuschauen lernst du Regeln schneller, wenn du vor jeder Schiedsrichterentscheidung selbst tippst: Wer bekommt den Ball und warum?
+
+## Aufgaben
+? Eine Spielerin fängt im Handball den Ball, macht vier Schritte und wirft. Was pfeift der Schiedsrichter?
+! Schrittfehler, Freiwurf für den Gegner. Erlaubt sind drei Schritte.
+? Im Basketball prellst du, nimmst den Ball in beide Hände, schaust und prellst weiter. Was ist das?
+! Doppeldribbling. Der Gegner bekommt Einwurf. Richtig wäre nach dem Aufnehmen passen oder werfen.
+? Volleyball: Annahme, Zuspiel, dann spielt die Zuspielerin den Ball noch einmal. Erlaubt?
+! Nein. Sie berührt den Ball zweimal hintereinander. Der dritte Kontakt muss von jemand anderem kommen.
+? Ein Stürmer steht bei der Ballabgabe auf gleicher Höhe mit dem vorletzten Verteidiger. Abseits?
+! Nein. Gleiche Höhe ist kein Abseits.
+
+## Karten
+- Schritte mit Ball im Handball :: Höchstens drei
+- Doppeldribbling :: Nach dem Aufnehmen des Balls erneut prellen
+- Ballberührungen pro Team im Volleyball :: Höchstens drei, der Block zählt nicht
+- Wann wird im Volleyball rotiert? :: Wenn das annehmende Team den Punkt gewinnt
+- 24-Sekunden-Regel :: Zeit im Basketball bis zum Korbwurf
+- Entscheidender Moment beim Abseits :: Die Ballabgabe
+- Strafwurf im Handball :: Siebenmeter
+
+# Sicher schwimmen
+id: schwimmen
+bereich: Sportarten
+stufe: 5-9
+kurz: Brust, Kraul und Rücken richtig ausführen, die Schwimmabzeichen kennen und Gefahren am Wasser vermeiden.
+suche: Schwimmen lernen, Brustschwimmen, Kraulen, Rückenschwimmen, Schwimmabzeichen, Seepferdchen, Bronze, Silber, Gold, Baderegeln, Wasserlage, Startsprung
+verwandt: sport/ausdauertraining, physik/dichte-druck-auftrieb, sport/aufwaermen-und-puls
+
+Wer liegt wie ein Brett, kommt leicht voran. Wer die Beine hängen lässt, schiebt eine Wand aus Wasser vor sich her. Beim Schwimmen entscheidet die Technik mehr als die Kraft.
+
+## Drei Dinge vor allem anderen
+
+1. **Wasserlage:** flach und lang, Hüfte oben, Blick bei Kraul zum Beckenboden
+2. **Atmung:** ins Wasser **ausatmen**, über Wasser nur kurz einatmen
+3. **Gleiten:** nach jedem Abstoß die Streckung halten
+
+## Die Schwimmarten
+
+| | Armzug | Beine | Atmung | Häufiger Fehler |
+|---|---|---|---|---|
+| Brust | gleichzeitig, bis auf Schulterhöhe, dann strecken | Schwunggrätsche, Füße nach außen gedreht | beim Armzug nach vorn | Kopf dauernd oben, keine Gleitphase |
+| Kraul | abwechselnd, Ellenbogen hoch | lockerer Wechselschlag aus der Hüfte | zur Seite, Ohr bleibt im Wasser | Kopf nach vorn heben |
+| Rücken | abwechselnd, Hand taucht mit dem kleinen Finger zuerst ein | Wechselschlag | gleichmäßig | im Wasser *sitzen*, Hüfte sinkt |
+| Delfin | gleichzeitig über Wasser | beide zusammen, wellenförmig | nach vorn | zu viel Kraft, zu wenig Welle |
+
+> Beispiel: Rhythmus beim Brustschwimmen: *ziehen, atmen, treten, gleiten*. Zähl beim Gleiten bis zwei.
+
+## Schwimmabzeichen
+
+| Abzeichen | Kern der Prüfung |
+|---|---|
+| Seepferdchen | Sprung vom Rand, 25 m schwimmen, Gegenstand aus schultertiefem Wasser |
+| Bronze | 15 Minuten, mindestens 200 m, einmal etwa 2 m tief tauchen, Sprung vom Startblock oder 1-m-Brett |
+| Silber | 20 Minuten, mindestens 400 m, 10 m Streckentauchen, zweimal Tieftauchen, Sprung aus 3 m oder zwei verschiedene aus 1 m |
+| Gold | 30 Minuten, mindestens 800 m, 25 m Kraul, 50 m Brust in höchstens 1:15 min, Rücken, Tauchen, Transportschwimmen |
+
+Dazu kommen immer die Baderegeln.
+
+> Merke: Das Seepferdchen macht noch keinen sicheren Schwimmer. Erst ab **Bronze** gilt man als sicher.
+
+## Baderegeln, die Leben retten
+
+- Nie allein schwimmen und Bescheid sagen, wohin du gehst
+- Vor dem Sprung ins kalte Wasser abkühlen
+- Nur springen, wo es tief genug und frei ist, nie kopfüber in unbekanntes Wasser
+- In Flüssen nicht baden, wo Schiffe fahren. Strömung ist auch für Geübte zu stark.
+- Bei Gewitter sofort raus
+
+> Tipp: Bei einem **Wadenkrampf**: auf den Rücken drehen, ruhig atmen, Fußspitze zum Schienbein ziehen, dann langsam ans Ufer.
+
+Siehst du jemanden in Not: **Hilfe rufen, 112 wählen**, etwas Schwimmendes zuwerfen. Spring nicht selbst hinterher, wenn du nicht als Rettungsschwimmer ausgebildet bist. Ertrinkende sind oft ganz still und klammern sich fest.
+
+## Aufgaben
+? Beim Kraulen sinken Leos Beine ab. Er schaut dabei nach vorn. Was rätst du ihm?
+! Blick zum Beckenboden. Hebt man den Kopf, sinkt die Hüfte. Dazu locker aus der Hüfte schlagen.
+? Warum soll man unter Wasser ausatmen?
+! Dann bleibt über Wasser mehr Zeit zum Einatmen, und verbrauchte Luft staut sich nicht. Der Rhythmus wird ruhiger.
+? Welches Abzeichen ist das? 20 Minuten, 400 m, zweimal Tieftauchen, 10 m Streckentauchen.
+! Silber.
+? Am See winkt niemand, aber ein Junge steht senkrecht im tiefen Wasser, Kopf im Nacken, ohne Laut. Wie handelst du?
+! Das kann stilles Ertrinken sein. Laut um Hilfe rufen, 112 wählen lassen, Rettungsring, Ball oder Luftmatratze zuwerfen und ihn im Blick behalten.
+
+## Karten
+- Atmung beim Schwimmen :: Unter Wasser aus, über Wasser kurz ein
+- Rhythmus Brustschwimmen :: Ziehen, atmen, treten, gleiten
+- Ab wann gilt man als sicherer Schwimmer? :: Ab dem Abzeichen Bronze
+- Bronze: Zeit und Strecke :: 15 Minuten, mindestens 200 m
+- Hilfe beim Wadenkrampf :: Rückenlage, Fußspitze zum Schienbein ziehen
+- Notruf :: 112
+- Zeichen für Ertrinken :: Oft still, senkrecht im Wasser, Kopf im Nacken
+
+# Laufen, Springen, Werfen
+id: leichtathletik
+bereich: Sportarten
+stufe: 5-10
+kurz: Sprint, Weitsprung, Hochsprung und Wurf in Phasen zerlegt, mit den Fehlern, die am meisten kosten.
+suche: Leichtathletik, Sprint, Tiefstart, Weitsprung, Hochsprung, Fosbury Flop, Kugelstoßen, Schlagball, Staffel, Bundesjugendspiele, Technik
+verwandt: sport/bewegungslernen-und-biomechanik, sport/krafttraining, sport/aufwaermen-und-puls
+
+Bei den Bundesjugendspielen zählen Zentimeter und Zehntelsekunden. Beides holst du am leichtesten mit besserer Technik.
+
+## Sprint
+
+| Phase | Worauf es ankommt |
+|---|---|
+| Start | *Auf die Plätze, Fertig*, im Tiefstart Hüfte etwas höher als die Schultern |
+| Beschleunigung | Oberkörper vorgeneigt, kräftige, länger werdende Schritte |
+| Höchstes Tempo | aufrecht, Knie hoch, auf dem Ballen |
+| Ziel | nicht vor der Linie bremsen, durchlaufen |
+
+Die Arme schwingen angewinkelt vor und zurück, nicht vor dem Körper quer.
+
+## Weitsprung
+
+1. **Anlauf:** immer gleich lang, bis zum Ende schneller werden
+2. **Absprung:** mit *einem* Bein, flach und aktiv aufsetzen, Schwungbein hochreißen
+3. **Flug:** Körper strecken, dann Beine nach vorn bringen
+4. **Landung:** Füße weit vor, nach vorn oder seitlich aufstehen
+
+> Beispiel: Anlauf festlegen: Lauf vom Balken aus rückwärts los und lass jemanden markieren, wo dein Sprungbein nach zum Beispiel 11 Schritten aufsetzt. Dort beginnst du.
+
+## Hochsprung
+
+Früher sprang man über die Latte wie eine Schere. 1968 gewann **Dick Fosbury** Olympiagold rückwärts, seitdem heißt die Technik **Fosbury-Flop**. Der Anlauf endet im Bogen, der Absprung erfolgt mit dem lattenfernen Fuß, dann überquert zuerst der Kopf und am Ende die Beine die Latte. Den Flop nur mit hoher, weicher Matte üben.
+
+## Werfen und Stoßen
+
+- **Wurf** (Schlagball, Speer): Arm weit nach hinten, Ellenbogen führt, letzte Schritte beschleunigen, gegenüberliegendes Bein vorn
+- **Stoß** (Kugel): Kugel liegt am Hals, der Arm schiebt sie hinaus, Kraft kommt aus den Beinen
+
+> Merke: Bei Wurf und Stoß arbeitet der Körper von unten nach oben: Beine, Hüfte, Rumpf, Schulter, Arm, Hand. Jeder Teil gibt seinen Schwung weiter.
+
+Ohne Luftwiderstand flöge ein Ball vom Boden aus bei **45°** am weitesten. In der Praxis sind flachere Winkel besser, weil man über dem Boden abwirft und schräg nach vorn mehr Kraft hat.
+
+## Staffel
+
+Das Holz wechselt im **Wechselraum**. Der Abgebende ruft, der Annehmende läuft schon los und streckt die Hand nach hinten. Ein guter Wechsel bringt mehr als ein schneller Läufer.
+
+> Fehler: Beim Weitsprung auf den Balken schauen. Dadurch werden die letzten Schritte kürzer und langsamer. Blick nach vorn, und den Anlauf vorher sicher einmessen.
+
+> Tipp: Sicherheit beim Werfen: Erst werfen, wenn das Feld frei ist, und Geräte nur auf Zeichen gemeinsam holen.
+
+## Aufgaben
+? Mia trippelt vor dem Balken und springt mit beiden Beinen ab. Nenne zwei Verbesserungen.
+! Anlauf vorher ausmessen, damit sie nicht abbremsen muss, und mit einem Bein abspringen, das andere als Schwungbein nutzen.
+? Warum neigt man sich beim Start nach vorn?
+! So drückt man sich schräg nach hinten ab, und die Kraft beschleunigt nach vorn. Aufrecht würde ein Teil nur nach oben wirken.
+? Was ist der Unterschied zwischen Werfen und Stoßen?
+! Beim Werfen holt der Arm hinten aus und zieht am Kopf vorbei. Beim Stoßen beginnt die Kugel am Hals und wird vom Körper weggeschoben.
+? Eine Staffel hat vier schnelle Läufer und verliert gegen eine mit langsameren. Woran kann das liegen?
+! An schlechten Wechseln: Der Annehmende läuft zu spät los oder bleibt stehen, das Holz fällt oder wird zu langsam übergeben.
+
+## Karten
+- Vier Phasen des Weitsprungs :: Anlauf, Absprung, Flug, Landung
+- Fosbury-Flop :: Hochsprungtechnik rückwärts über die Latte, bekannt seit 1968
+- Kraftfolge beim Wurf :: Beine, Hüfte, Rumpf, Schulter, Arm, Hand
+- Wechselraum :: Bereich, in dem das Staffelholz übergeben wird
+- Körperhaltung bei der Beschleunigung :: Oberkörper vorgeneigt
+- Absprung beim Weitsprung :: Mit einem Bein
+
 # Energiebereitstellung im Muskel
 id: energiebereitstellung
 bereich: Sportbiologie
@@ -514,3 +726,69 @@ Zehn Grad Unterschied ändern fast nichts, ein einziger Meter pro Sekunde mehr b
 - Günstigster Winkel beim Kugelstoßen :: Unter 45 Grad, weil der Abflug über dem Boden liegt
 - Bringen Laufbewegungen im Flug mehr Weite? :: Nein, sie stabilisieren nur die Körperlage
 - Gemischtes Üben :: Im Training schwerer, langfristig meist wirksamer
+
+# Taktik, Fairness und Doping
+id: taktik-und-fairness
+bereich: Sport und Gesellschaft
+stufe: 7-13
+kurz: Was Fair Play mehr ist als Regeln, wie Taktik im Team funktioniert und warum Doping verboten ist.
+suche: Fair Play, Fairness, Doping, WADA, NADA, Anabolika, EPO, Taktik, Manndeckung, Raumdeckung, Kommerzialisierung, Sportethik
+verwandt: sport/ballspiele-regeln, sport/trainingsprinzipien, sport/krafttraining, philosophie/gerechtigkeit
+
+Ein Stürmer gibt zu, dass er den Ball mit der Hand berührt hat, und das Tor zählt nicht. Dumm oder groß? An solchen Szenen sieht man, wozu Sport da sein soll.
+
+## Zwei Ebenen von Fairness
+
+- **Formelles Fair Play:** Regeln einhalten, Entscheidungen annehmen
+- **Informelles Fair Play:** Achtung vor dem Gegner, auf unverdiente Vorteile verzichten, Verletzten helfen
+
+> Merke: Der Gegner ist kein Feind. Ohne ihn gäbe es kein Spiel.
+
+Ein **taktisches Foul** nimmt eine Strafe bewusst in Kauf, um eine Chance zu verhindern. Es ist im Regelwerk eingeplant, verstößt aber gegen den Geist des Spiels. Darüber lässt sich gut streiten.
+
+## Taktik im Team
+
+| Begriff | Idee | Schwäche |
+|---|---|---|
+| Manndeckung | Jeder bewacht einen festen Gegner | anfällig für Laufwege und Tausch |
+| Raumdeckung | Jeder sichert eine Zone | Lücken zwischen den Zonen |
+| Überzahl | mit schnellem Umschalten mehr Spieler am Ball | Risiko, wenn der Ball verloren geht |
+| Doppelpass | anspielen, loslaufen, Rückpass | braucht genaues Timing |
+
+Gute Taktik passt zu den eigenen Stärken und zum Gegner. Im Schulsport helfen einfache Absprachen: Wer sichert hinten? Wohin läuft wer nach dem Pass?
+
+## Doping
+
+Doping ist der Verstoß gegen Anti-Doping-Regeln, vor allem der Gebrauch verbotener Mittel oder Methoden. Die Welt-Anti-Doping-Agentur **WADA** führt die Liste, in Deutschland kontrolliert die **NADA**.
+
+| Mittel | Gewünschte Wirkung | Gefahr |
+|---|---|---|
+| Anabolika | Muskelaufbau | Herz- und Leberschäden, Akne, Störung der Hormone, bei Jugendlichen Wachstumsstopp |
+| EPO | mehr rote Blutkörperchen, Ausdauer | dickes Blut, Thrombose, Schlaganfall |
+| Stimulanzien | Müdigkeit wird überdeckt | Überhitzung, Herzversagen |
+
+Warum verboten? Es gefährdet die **Gesundheit**, zerstört die **Chancengleichheit** und setzt andere unter Druck mitzumachen. Seit 2015 kann Doping in Deutschland nach dem **Anti-Doping-Gesetz** auch strafbar sein.
+
+> Fehler: *Doping betrifft nur Profis.* Auch in Fitnessstudios werden Anabolika benutzt, oft aus unsicheren Quellen und ohne ärztliche Kontrolle.
+
+## Sport und Geld
+
+Hohe Preisgelder, Sponsoren und Medien machen Sport professionell und spannend. Sie erhöhen aber auch den Druck zu gewinnen, volle Terminkalender und die Versuchung zu betrügen.
+
+## Aufgaben
+? Formell oder informell? a) Ball nach einer Verletzung des Gegners ins Aus spielen b) nicht mit dem Schiedsrichter streiten
+! a) Informell, keine Regel verlangt es. b) Formell, Entscheidungen anzunehmen gehört zu den Regeln.
+? Dein Team spielt gegen eine Mannschaft mit einem überragenden Spieler. Welche Deckung schlägst du vor?
+! Zum Beispiel Raumdeckung für alle und zusätzlich eine Manndeckung gegen diesen Spieler. So ist er bewacht, ohne dass überall Lücken entstehen.
+? Prüfe: *Wenn alle dopen dürften, wäre es wieder fair.*
+! Es gewönne, wer das meiste Geld und die größte Risikobereitschaft hat. Alle müssten ihre Gesundheit gefährden, um mithalten zu können. Fair wäre das nicht.
+? Ist ein taktisches Foul in der letzten Minute in Ordnung? Nimm Stellung.
+! Dafür spricht, dass die Regeln eine Strafe vorsehen und man sie bezahlt. Dagegen spricht, dass man absichtlich Regeln bricht und den Gegner um seine Chance bringt. Deine Begründung sollte sagen, ob dir Regel oder Geist des Spiels wichtiger ist.
+
+## Karten
+- Formelles Fair Play :: Regeln und Entscheidungen einhalten
+- Informelles Fair Play :: Achtung vor dem Gegner über die Regeln hinaus
+- Manndeckung :: Jeder Verteidiger bewacht einen bestimmten Gegner
+- WADA :: Welt-Anti-Doping-Agentur, führt die Verbotsliste
+- EPO :: Hormon, das die Bildung roter Blutkörperchen anregt
+- Drei Gründe gegen Doping :: Gesundheit, Chancengleichheit, Druck auf andere

@@ -171,6 +171,221 @@ Das Perfekt ist im Lateinischen die Erzählzeit für einzelne Ereignisse. Gib es
 - Perfekt von venire, scribere, currere :: *veni, scripsi, cucurri*
 - Person im Passivsatz :: *a/ab* + Ablativ: *a domino*
 
+# Pronomina: is, hic, ille, qui
+id: pronomina
+bereich: Formenlehre
+stufe: 6-9
+kurz: Die wichtigsten Pronomina deklinieren, im Satz richtig beziehen und den relativen Satzanschluss erkennen.
+suche: Pronomen Latein, is ea id, hic haec hoc, ille illa illud, qui quae quod, Relativpronomen, Demonstrativpronomen, relativer Satzanschluss, suus eius
+verwandt: latein/deklinationen-kasus, latein/aci, latein/uebersetzen-methode
+
+*Eius, huic, quorum*: Pronomina sind klein und stehen in fast jedem Satz. Wer sie sicher erkennt, weiß, wer mit wem etwas tut.
+
+## Das Muster
+
+Fast alle haben im Genitiv Singular *-ius* und im Dativ Singular *-i*, und zwar für alle drei Geschlechter. Der Plural folgt weitgehend der a- und o-Deklination.
+
+| | is (er, dieser) | ea | id |
+|---|---|---|---|
+| Nom. Sg. | is | ea | id |
+| Gen. | eius | eius | eius |
+| Dat. | ei | ei | ei |
+| Akk. | eum | eam | id |
+| Abl. | eo | ea | eo |
+| Nom. Pl. | ei (ii) | eae | ea |
+| Gen. | eorum | earum | eorum |
+| Dat. | eis (iis) | eis | eis |
+| Akk. | eos | eas | ea |
+| Abl. | eis | eis | eis |
+
+## Hic und ille
+
+| Kasus Sg. | hic | haec | hoc | ille | illa | illud |
+|---|---|---|---|---|---|---|
+| Nom. | hic | haec | hoc | ille | illa | illud |
+| Gen. | huius | huius | huius | illius | illius | illius |
+| Dat. | huic | huic | huic | illi | illi | illi |
+| Akk. | hunc | hanc | hoc | illum | illam | illud |
+| Abl. | hoc | hac | hoc | illo | illa | illo |
+
+*Hic* zeigt auf etwas Nahes (dieser hier), *ille* auf etwas Fernes oder Berühmtes (jener). Stehen beide zusammen, heißt *ille* oft *der Erstere* und *hic* *der Letztere*.
+
+## Das Relativpronomen
+
+| | qui | quae | quod |
+|---|---|---|---|
+| Nom. Sg. | qui | quae | quod |
+| Gen. | cuius | cuius | cuius |
+| Dat. | cui | cui | cui |
+| Akk. | quem | quam | quod |
+| Abl. | quo | qua | quo |
+| Nom. Pl. | qui | quae | quae |
+| Gen. | quorum | quarum | quorum |
+| Dat., Abl. | quibus | quibus | quibus |
+| Akk. | quos | quas | quae |
+
+> Merke: Numerus und Genus kommen vom Bezugswort, der Kasus kommt aus dem Relativsatz. *Servus, **quem** video, laborat.* Der Sklave, **den** ich sehe, arbeitet.
+
+## Relativer Satzanschluss
+
+Steht das Relativpronomen am **Satzanfang** nach einem Punkt, übersetzt du es mit *dieser* oder *er*: ***Quem** ubi vidit, risit.* Als sie **ihn** sah, lachte sie.
+
+## Suus oder eius?
+
+- *Marcus amicum **suum** videt.* Marcus sieht seinen (eigenen) Freund.
+- *Marcus amicum **eius** videt.* Marcus sieht dessen Freund, den Freund eines anderen.
+
+> Fehler: *Ea* und *quae* haben viele Bedeutungen. Entscheide nie nach der Form allein, sondern such das Bezugswort.
+
+## Aufgaben
+? Bestimme alle Möglichkeiten: *huic, eos, cuius*
+! *huic*: Dativ Singular, alle Genera. *eos*: Akkusativ Plural maskulin. *cuius*: Genitiv Singular, alle Genera.
+? Setze das Relativpronomen ein: *Puella, ___ donum do, gaudet.*
+! *cui*: *Das Mädchen, dem ich ein Geschenk gebe, freut sich.* Bezugswort feminin Singular, im Relativsatz Dativ.
+? Übersetze: *Dominus servum vocat. Qui statim venit.*
+! Der Herr ruft den Sklaven. **Dieser** kommt sofort. *Qui* ist ein relativer Satzanschluss.
+? Übersetze und erkläre den Unterschied: *Iulia matrem suam amat. Iulia matrem eius amat.*
+! Julia liebt ihre (eigene) Mutter. Julia liebt dessen oder deren Mutter, also die einer anderen Person. *Suus* bezieht sich auf das Subjekt.
+
+## Karten
+- Genitiv Singular von is, ea, id :: eius
+- Dativ Singular von hic, haec, hoc :: huic
+- Akkusativ Singular von qui, quae, quod :: quem, quam, quod
+- quorum :: deren, Genitiv Plural maskulin oder neutrum
+- Relativer Satzanschluss :: Relativpronomen am Satzanfang, übersetzt mit *dieser* oder *er*
+- suus und eius :: suus: Besitz des Subjekts; eius: Besitz eines anderen
+- hic und ille :: dieser hier; jener dort
+
+# Alltag im alten Rom
+id: roemischer-alltag
+bereich: Kultur
+stufe: 5-8
+kurz: Wohnen, Familie, Schule, Thermen und Spiele: wie Reiche, Arme und Sklaven in Rom lebten.
+suche: Rom Alltag, familia, pater familias, villa, insula, domus, Thermen, Gladiatoren, Kolosseum, Circus Maximus, Sklaven, Toga, Forum Romanum
+verwandt: latein/roemische-goetter, geschichte/roemische-republik, latein/deklinationen-kasus
+
+Um das Jahr 100 n. Chr. lebten in Rom wahrscheinlich etwa eine Million Menschen. Es war laut, eng und voll, und zwischen Marmorpalast und Mietskaserne lagen oft nur wenige Schritte.
+
+## Die familia
+
+Zur *familia* gehörten nicht nur Eltern und Kinder, sondern auch die Sklaven. An der Spitze stand der **pater familias**. Er entschied über Besitz, Heirat und lange Zeit sogar über Leben und Tod.
+
+**Sklaven** waren meist Kriegsgefangene oder als Sklaven geboren. Sie galten vor dem Gesetz als Sache. Ihr Leben war sehr verschieden: Im Bergwerk war es kurz und grausam, als Lehrer oder Schreiber besser. Manche wurden freigelassen und hießen dann *libertus*.
+
+## Wohnen
+
+| | domus | insula | villa |
+|---|---|---|---|
+| Was? | Stadthaus | Mietshaus mit mehreren Stockwerken | Landgut |
+| Wer? | reiche Familien | die meisten Bewohner | Reiche mit Landbesitz |
+| Typisch | Atrium mit Wasserbecken, Garten | enge Zimmer, oben kein Wasser, Brandgefahr | Felder, Sklaven, manchmal prächtige Bäder |
+
+## Schule
+
+Ab etwa sieben Jahren lernten Kinder, deren Eltern es bezahlen konnten, beim *ludi magister* lesen, schreiben und rechnen. Sie ritzten mit einem **stilus** in Wachstafeln. Danach folgten für wenige, meist Jungen, der *grammaticus* (Literatur, Griechisch) und der *rhetor* (Reden halten). Oft begleitete sie ein Sklave, der *paedagogus*.
+
+## Freizeit
+
+- **Thermen:** Baden, Sport und Gespräche. Der Weg führte vom *tepidarium* (lauwarm) ins *caldarium* (heiß) und ins *frigidarium* (kalt). Beheizt wurde der Boden von unten.
+- **Circus Maximus:** Wagenrennen, wohl 150.000 Zuschauer oder mehr.
+- **Kolosseum:** Gladiatorenkämpfe und Tierhetzen, eröffnet 80 n. Chr., etwa 50.000 Plätze.
+
+Der Eintritt zu den Spielen war frei. Politiker machten sich so beliebt. Der Dichter Juvenal spottete, das Volk wolle nur noch **panem et circenses**, Brot und Spiele.
+
+> Fehler: Gladiatoren kämpften nicht immer bis zum Tod. Ihre Ausbildung war teuer, und viele Kämpfe endeten mit einer Begnadigung. Viele von ihnen waren Sklaven oder Verurteilte.
+
+## Kleidung und Essen
+
+Im Alltag trug man die **tunica**. Die weiße **toga** durften nur römische Bürger tragen, Frauen trugen über der Tunika die *stola*. Einfache Leute aßen vor allem Getreidebrei und Brot, dazu Oliven, Käse und Gemüse. Bei der *cena* der Reichen lag man auf Sofas zu Tisch.
+
+> Tipp: Viele deutsche Wörter stammen aus dieser Welt: *Fenster* (fenestra), *Straße* (via strata), *Mauer* (murus), *Schule* (schola), *Familie* (familia).
+
+## Aufgaben
+? Wo wohnt eine arme Handwerkerfamilie in Rom, und welche Gefahren drohen ihr dort?
+! In einer insula. Es drohen Feuer, Einsturz und Krankheiten, denn die Häuser waren billig gebaut, eng und hatten oben kein Wasser.
+? Was bedeutet *panem et circenses*, und was kritisiert Juvenal damit?
+! Brot und Spiele. Er kritisiert, dass sich das Volk mit Essen und Unterhaltung zufriedengibt und sich nicht mehr um Politik kümmert.
+? Vergleiche eine römische Schule mit deiner in drei Punkten.
+! Zum Beispiel: Sie kostete Geld und war keine Pflicht, vor allem Jungen besuchten sie lange, man schrieb auf Wachstafeln statt in Hefte. Schläge waren üblich.
+? Warum unterscheidet sich *familia* vom Wort *Familie*?
+! Zur *familia* zählten auch die Sklaven, und alle unterstanden dem pater familias. Es ist eher eine Hausgemeinschaft.
+
+## Karten
+- pater familias :: Oberhaupt der römischen Familie mit großer Macht
+- insula :: Mietshaus mit mehreren Stockwerken
+- domus :: Stadthaus einer reichen Familie
+- caldarium :: Heißbad in den Thermen
+- panem et circenses :: Brot und Spiele
+- libertus :: Freigelassener Sklave
+- stilus :: Griffel zum Schreiben auf Wachstafeln
+- toga :: Gewand der römischen Bürger
+
+# Götter und Sagen der Römer
+id: roemische-goetter
+bereich: Kultur
+stufe: 5-8
+kurz: Die zwölf großen Götter mit ihren Aufgaben, dazu Trojas Fall, Äneas und die Gründung Roms.
+suche: römische Götter, griechische Götter, Jupiter Zeus, Juno Hera, Minerva Athene, Mythologie, Troja, Äneas, Romulus und Remus, Odysseus, Wölfin
+verwandt: latein/roemischer-alltag, deutsch/maerchen-sage-fabel, religion/weltreligionen, geschichte/roemische-republik
+
+Jupiter wirft Blitze, Neptun lässt die Erde beben, und Venus sorgt für Liebeschaos. Die Römer übernahmen viele Geschichten der Griechen und gaben den Göttern lateinische Namen.
+
+## Die großen Zwölf
+
+| Römisch | Griechisch | Zuständig für | Zeichen |
+|---|---|---|---|
+| Jupiter | Zeus | Himmel, oberster Gott | Blitz, Adler |
+| Juno | Hera | Ehe, Frauen | Pfau |
+| Neptun | Poseidon | Meer | Dreizack |
+| Minerva | Athene | Weisheit, Handwerk | Eule |
+| Mars | Ares | Krieg | Lanze, Helm |
+| Venus | Aphrodite | Liebe | Taube |
+| Apollo | Apollon | Licht, Musik, Weissagung | Leier |
+| Diana | Artemis | Jagd, Mond | Bogen, Hirschkuh |
+| Merkur | Hermes | Handel, Bote | geflügelte Schuhe |
+| Vulcanus | Hephaistos | Feuer, Schmiede | Hammer |
+| Ceres | Demeter | Ackerbau | Ähren |
+| Vesta | Hestia | Herdfeuer | Flamme |
+
+Über die Unterwelt herrscht **Pluto** (griechisch Hades).
+
+> Tipp: Götter stecken noch in unserer Sprache: *Vulkan*, *Zerealien* (Ceres), *martialisch* (Mars). Und die meisten Planeten heißen nach ihnen.
+
+## Glaube im Alltag
+
+Die Götter verhielten sich in den Sagen wie Menschen: eifersüchtig, stolz, verliebt. Man musste sie mit Opfern und Gebeten freundlich stimmen. Es galt das Prinzip **do ut des**: *Ich gebe, damit du gibst.* Zu Hause verehrte jede Familie ihre Schutzgötter, die *Lares* und *Penates*. Priester deuteten den Vogelflug, um den Willen der Götter zu erkennen.
+
+## Von Troja nach Rom
+
+1. **Das Urteil des Paris:** Der trojanische Prinz Paris wählt Venus zur schönsten Göttin. Zum Dank hilft sie ihm, Helena zu entführen, die Frau des Königs von Sparta.
+2. **Der Trojanische Krieg:** Zehn Jahre belagern die Griechen Troja. Odysseus hat die Idee mit dem **hölzernen Pferd**, in dem sich Krieger verstecken.
+3. **Äneas** flieht mit Vater und Sohn aus der brennenden Stadt und kommt nach langer Irrfahrt nach Italien. Davon erzählt Vergil in der *Aeneis*.
+4. **Romulus und Remus**, seine Nachkommen und Söhne des Mars, werden als Babys ausgesetzt und von einer **Wölfin** gesäugt. Bei der Gründung der Stadt streiten sie, Romulus tötet Remus. Die Stadt heißt nach ihm Rom.
+
+Als Gründungsjahr gilt **753 v. Chr.**
+
+> Merke: Das ist eine Sage. Archäologen fanden auf den Hügeln Roms Spuren einfacher Hütten aus dieser Zeit, aber keinen Beweis für Romulus. Für die Römer war die Sage trotzdem wichtig: Sie stammten danach von einer Göttin und einem Gott ab.
+
+## Aufgaben
+? Welcher Gott passt? a) Eine Händlerin hofft auf gute Geschäfte. b) Ein Seemann fürchtet den Sturm. c) Eine Schülerin will klug antworten.
+! a) Merkur, b) Neptun, c) Minerva.
+? Erkläre *do ut des* an einem Beispiel.
+! Ein Bauer opfert Ceres Getreide und erwartet dafür eine gute Ernte. Opfer sind eine Art Tausch mit den Göttern.
+? Warum erzählten die Römer gern, dass sie von Äneas abstammen?
+! Äneas ist der Sohn der Venus und ein berühmter Held aus Troja. So bekamen Rom und besonders die Familie Cäsars, die sich auf ihn berief, eine göttliche und alte Herkunft.
+? Ist *Romulus und Remus* ein Märchen, eine Sage oder eine Fabel? Begründe.
+! Eine Sage. Es gibt einen echten Ort, die Geschichte erklärt die Entstehung Roms, und sie hat Wunderbares wie die Wölfin.
+
+## Karten
+- Jupiter auf Griechisch :: Zeus
+- Göttin der Weisheit :: Minerva, griechisch Athene
+- do ut des :: Ich gebe, damit du gibst
+- 753 v. Chr. :: Sagenhaftes Gründungsjahr Roms
+- Äneas :: Trojanischer Held, sagenhafter Stammvater der Römer
+- Wer säugte Romulus und Remus? :: Eine Wölfin
+- Lares und Penates :: Schutzgötter von Haus und Familie
+- Gott des Handels :: Merkur, griechisch Hermes
+
 # Der AcI
 id: aci
 bereich: Satzbau

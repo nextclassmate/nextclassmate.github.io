@@ -95,6 +95,80 @@ Beim Drucken kommt Schwarz als vierte Farbe hinzu, daher CMYK.
 - Simultankontrast :: Das Auge erzeugt zu einer Farbe die Gegenfarbe in der Umgebung
 - Wirkung des Kalt-Warm-Kontrasts :: Warme Farben scheinen näher, kalte weiter entfernt
 
+# Drucken: Hochdruck, Tiefdruck, Siebdruck
+id: drucktechniken
+bereich: Grundlagen
+stufe: 5-9
+kurz: Wie Linolschnitt, Radierung und Siebdruck funktionieren und wie dir ein sauberer eigener Druck gelingt.
+suche: Linolschnitt, Holzschnitt, Radierung, Kupferstich, Siebdruck, Hochdruck, Tiefdruck, Flachdruck, Lithografie, Dürer, Kartoffeldruck, Druckgrafik
+verwandt: kunst/farbenlehre, kunst/komposition, kunst/impressionismus-expressionismus, kunst/pop-art
+
+Ein Stempel, ein Kartoffeldruck, ein T-Shirt mit Logo: Drucken heißt, ein Bild von einer Vorlage beliebig oft zu übertragen. Die Vorlage heißt **Druckstock** oder Druckplatte.
+
+## Vier Verfahren
+
+| Verfahren | Was druckt? | Techniken |
+|---|---|---|
+| Hochdruck | die erhabenen, stehen gelassenen Teile | Linolschnitt, Holzschnitt, Stempel |
+| Tiefdruck | die Vertiefungen, in denen Farbe sitzt | Kupferstich, Radierung |
+| Flachdruck | alles auf einer Ebene, Fett stößt Wasser ab | Lithografie, Offsetdruck |
+| Durchdruck | Farbe geht durch offene Stellen eines Siebs | Siebdruck, Schablone |
+
+```svg Schnitt durch die Druckplatte. Bei welchem Verfahren sitzt die Farbe wo?
+<svg viewBox="0 0 560 170">
+<path class="s-b" d="M20 60L70 60L70 90L110 90L110 60L170 60L170 90L210 90L210 60L250 60L250 120L20 120Z"/>
+<path class="s-c" d="M20 52L70 52L70 60L20 60ZM110 52L170 52L170 60L110 60ZM210 52L250 52L250 60L210 60Z"/>
+<path class="s-b" d="M310 60L360 60L372 84L384 60L440 60L452 84L464 60L540 60L540 120L310 120Z"/>
+<path class="s-c" d="M360 60L384 60L372 84ZM440 60L464 60L452 84Z"/>
+<text class="s-tb" x="135" y="34" text-anchor="middle">Hochdruck</text><text class="s-tb" x="425" y="34" text-anchor="middle">Tiefdruck</text>
+<text class="s-t" x="135" y="148" text-anchor="middle">Farbe liegt oben auf</text><text class="s-t" x="425" y="148" text-anchor="middle">Farbe sitzt in den Rillen</text>
+</svg>
+```
+
+## Linolschnitt Schritt für Schritt
+
+1. Entwurf mit klaren Flächen und Linien zeichnen
+2. **Spiegelverkehrt** auf das Linoleum übertragen, wichtig bei Schrift
+3. Alles wegschneiden, was *weiß* bleiben soll
+4. Farbe dünn und gleichmäßig aufwalzen
+5. Papier auflegen und mit Falzbein, Löffel oder Presse andrücken
+6. Vorsichtig abziehen und trocknen lassen
+
+> Merke: Beim Hochdruck druckt, was stehen bleibt. Was du wegschneidest, bleibt weiß.
+
+> Tipp: Schneide immer vom Körper weg und halte die freie Hand *hinter* das Messer. Leicht angewärmtes Linoleum lässt sich leichter schneiden.
+
+**Mehrfarbig** geht es mit mehreren Platten oder mit der **verlorenen Form**: Du druckst die hellste Farbe, schneidest weiter, druckst die nächste dunklere darüber. Danach gibt es kein Zurück, denn die Platte ist verändert.
+
+## Aus der Geschichte
+
+- **Albrecht Dürer** machte Holzschnitt und Kupferstich um 1500 zur großen Kunst, etwa mit den *Apokalyptischen Reitern*. Durch Drucke wurde er in ganz Europa bekannt.
+- Künstler der **Brücke** wie Ernst Ludwig Kirchner liebten ab 1905 den harten, kantigen Holzschnitt.
+- **Käthe Kollwitz** zeigte in Radierungen und Holzschnitten Armut und Trauer.
+- **Andy Warhol** nutzte in den 1960er-Jahren den Siebdruck für seine Serien.
+
+## Original und Auflage
+
+Auch ein Druck ist ein Original, wenn der Künstler ihn so geplant hat. Meist steht mit Bleistift darunter: *3/20*. Das heißt: Blatt 3 von insgesamt 20, dazu Titel und Unterschrift.
+
+## Aufgaben
+? Du schneidest das Wort *HALLO* richtig herum ins Linoleum. Wie sieht der Druck aus?
+! Spiegelverkehrt. Du musst es seitenverkehrt schneiden, damit es lesbar gedruckt wird.
+? Ein Motiv soll eine schwarze Figur auf weißem Grund werden. Was schneidest du weg?
+! Den ganzen Hintergrund. Die Figur bleibt stehen, nimmt Farbe an und druckt schwarz.
+? Dein Druck ist fleckig, und feine Linien sind zugelaufen. Woran kann das liegen?
+! Flecken: zu wenig oder ungleichmäßig Farbe oder zu wenig Druck. Zugelaufene Linien: zu viel Farbe oder zu flach geschnitten.
+? Warum passte der Holzschnitt gut zum Expressionismus?
+! Er erzwingt harte Kontraste und kantige, vereinfachte Formen. Damit ließen sich starke Gefühle ausdrücken.
+
+## Karten
+- Hochdruck :: Die erhabenen Teile drucken, etwa Linol- und Holzschnitt
+- Tiefdruck :: Die Vertiefungen drucken, etwa Radierung und Kupferstich
+- Durchdruck :: Farbe geht durch ein Sieb oder eine Schablone
+- Verlorene Form :: Mehrfarbiger Druck von einer Platte, die Schritt für Schritt weiter geschnitten wird
+- Bedeutung von 3/20 unter einem Druck :: Drittes Blatt einer Auflage von 20
+- Meister des Holzschnitts um 1500 :: Albrecht Dürer
+
 # Perspektive zeichnen
 id: perspektive
 bereich: Grundlagen
@@ -213,6 +287,81 @@ Um 1420 führte der Architekt Filippo Brunelleschi in Florenz vor, wie man mit F
 - Luftperspektive :: Entferntes ist heller, blauer und unschärfer
 - Bedeutungsperspektive :: Wichtige Figuren werden größer dargestellt
 - Wer führte die konstruierte Perspektive vor? :: Filippo Brunelleschi, um 1420 in Florenz
+
+# Plastik und Skulptur
+id: plastik-und-skulptur
+bereich: Grundlagen
+stufe: 7-12
+kurz: Figuren beschreiben und verstehen: Material, Haltung, Raum und Ansicht, mit Beispielen von der Antike bis heute.
+suche: Skulptur, Plastik, Bildhauerei, Standbein Spielbein, Kontrapost, Relief, Michelangelo David, Rodin, Giacometti, Allansichtigkeit, Installation, Objektkunst
+verwandt: kunst/bildanalyse, kunst/kunstepochen, kunst/komposition
+
+Um eine Figur kannst du herumgehen. Licht, Schatten und dein eigener Standort verändern, was du siehst. Deshalb reichen die Fragen aus der Bildanalyse hier nicht aus.
+
+## Wegnehmen oder hinzufügen?
+
+- **Skulptur** (im engen Sinn): Material wird **weggenommen**, etwa aus Stein oder Holz. Ein falscher Schlag lässt sich kaum rückgängig machen.
+- **Plastik**: Material wird **hinzugefügt** und geformt, etwa Ton, Wachs oder Gips. Danach kann man sie in Bronze gießen.
+- **Montage und Objekt**: Fertige Dinge werden zusammengesetzt.
+
+Im Alltag benutzt man beide Wörter oft gleich.
+
+## Wie frei steht die Figur?
+
+| Art | Merkmal |
+|---|---|
+| Vollplastik | steht frei, von allen Seiten ansehbar |
+| Hochrelief | tritt weit aus der Fläche hervor |
+| Flachrelief | tritt nur wenig hervor, wie auf Münzen |
+
+## Der Kontrapost
+
+Griechische Bildhauer entdeckten im 5. Jahrhundert v. Chr. das entspannte Stehen: Ein Bein trägt das Gewicht (**Standbein**), das andere ist locker (**Spielbein**). Das Becken kippt, die Schultern gleichen in Gegenrichtung aus. Die Figur wirkt lebendig, obwohl sie stillsteht.
+
+> Tipp: Probier es aus. Stell dich auf ein Bein, lass das andere locker, und achte auf Hüfte und Schultern.
+
+## Fragen an ein Werk
+
+1. **Material und Oberfläche:** glatt poliert, rau, mit Spuren der Finger?
+2. **Haltung und Bewegung:** ruhig, gespannt, im Fallen?
+3. **Körper und Raum:** geschlossen wie ein Block oder mit Armen und Durchbrüchen in den Raum hinein?
+4. **Ansicht:** eine Hauptansicht oder **allansichtig**?
+5. **Größe und Standort:** lebensgroß, riesig, auf einem Sockel oder auf Augenhöhe?
+6. **Wirkung und Bedeutung:** Beziehe die Antworten aufeinander.
+
+## Stationen
+
+| Werk | Künstler | Besonderheit |
+|---|---|---|
+| Doryphoros, um 440 v. Chr. | Polyklet | ideale Maße, Kontrapost |
+| David, 1501 bis 1504 | Michelangelo | über 5 m hoch, gespannter Moment vor dem Kampf |
+| Apollo und Daphne, 1622 bis 1625 | Bernini | Barock: Verwandlung mitten in der Bewegung |
+| Der Denker, ab 1880 | Auguste Rodin | raue Oberfläche, Gedanken werden Körper |
+| L'Homme qui marche, 1960 | Alberto Giacometti | dünn und zerbrechlich |
+| Nanas, ab 1965 | Niki de Saint Phalle | bunt, rund, selbstbewusst |
+
+Seit dem 20. Jahrhundert gehören auch **Readymades** dazu, also gekaufte Dinge, die zur Kunst erklärt werden, und **Installationen**, die einen ganzen Raum gestalten.
+
+> Fehler: Antike Statuen waren nicht weiß. Sie waren bunt bemalt, die Farbe ist nur verschwunden.
+
+## Aufgaben
+? Skulptur oder Plastik im engen Sinn? a) Holzfigur, geschnitzt b) Tonkopf c) Bronzepferd
+! a) Skulptur, Holz wird weggenommen. b) Plastik, Ton wird aufgebaut. c) Plastik, das Modell wurde geformt und dann gegossen.
+? Beschreibe den Kontrapost in zwei Sätzen.
+! Das Gewicht liegt auf dem Standbein, das Spielbein ist locker gebeugt. Becken und Schultern neigen sich gegeneinander, so entsteht ein leichter S-Schwung.
+? Wie wirkt eine Figur auf einem hohen Sockel im Vergleich zu einer auf dem Boden?
+! Auf dem Sockel schaut man auf, sie wirkt bedeutend und fern, wie ein Denkmal. Auf dem Boden begegnet man ihr auf Augenhöhe, sie wirkt nah und alltäglich.
+? Giacomettis dünne Figuren entstanden nach dem Zweiten Weltkrieg. Welche Deutung liegt nahe?
+! Sie wirken verletzlich und einsam. Viele sehen darin den Menschen nach Krieg und Leid, der trotzdem weitergeht.
+
+## Karten
+- Skulptur im engen Sinn :: Material wird weggenommen
+- Plastik im engen Sinn :: Material wird aufgebaut und geformt
+- Kontrapost :: Ausgleich von Standbein und Spielbein, Becken und Schultern neigen sich gegeneinander
+- Relief :: Figuren treten aus einer Fläche hervor
+- Allansichtig :: Von allen Seiten zum Betrachten gemacht
+- Readymade :: Gekaufter Gegenstand, der zur Kunst erklärt wird
+- Bildhauer des Denkers :: Auguste Rodin
 
 # Komposition: Wie ein Bild aufgebaut ist
 id: komposition
@@ -461,6 +610,72 @@ Seit der Erfindung der Fotografie (1839 öffentlich vorgestellt) muss Malerei ni
 - Romantik in der Malerei :: Gefühl, Natur, Sehnsucht, z. B. Caspar David Friedrich
 - Realismus :: Mitte des 19. Jahrhunderts, Alltag ohne Verschönerung, z. B. Courbet
 - Maler der „Berufung des Matthäus“ :: Caravaggio (1599/1600)
+
+# Pop-Art
+id: pop-art
+bereich: Kunstgeschichte
+stufe: 8-13
+kurz: Suppendosen, Comics und Stars: wie Kunst ab den 1950er-Jahren den Konsum entdeckte, und was daran kritisch ist.
+suche: Pop Art, Andy Warhol, Roy Lichtenstein, Campbell's, Marilyn, Siebdruck, Benday Dots, Konsum, Massenkultur, Keith Haring, Claes Oldenburg
+verwandt: kunst/drucktechniken, kunst/kubismus-dada-surrealismus, wirtschaft/werbung, kunst/kunstepochen
+
+1962 hängte Andy Warhol 32 Bilder von Suppendosen in eine Galerie in Los Angeles, eins für jede Sorte. Viele hielten das für einen Witz. Heute gehören sie zu den bekanntesten Kunstwerken des 20. Jahrhunderts.
+
+## Worum es ging
+
+Nach dem Krieg wuchs in den USA und Großbritannien der Wohlstand. Fernsehen, Werbung und Supermärkte prägten den Alltag. In der Kunst herrschte die **abstrakte Malerei** mit großen Gesten und Gefühlen. Die **Pop-Art** (von *popular*, beliebt) setzte dagegen, was alle kannten: Produkte, Comics, Stars.
+
+Sie begann Mitte der 1950er-Jahre in London, etwa mit einer Collage von **Richard Hamilton**, und hatte ihren Höhepunkt in den 1960ern in New York.
+
+## Merkmale
+
+- Motive aus Werbung, Medien und Konsum
+- kräftige, flächige Farben, klare schwarze Umrisse
+- Wiederholung und Serie
+- Technik der Massenproduktion: Siebdruck, Punktraster
+- unpersönlich, kaum sichtbare Handschrift
+
+## Künstler
+
+| Künstler | Typisch | Beispiel |
+|---|---|---|
+| Andy Warhol | Siebdruckserien von Produkten und Stars | *Marilyn Diptych*, 1962 |
+| Roy Lichtenstein | vergrößerte Comicbilder mit Rasterpunkten | *Whaam!*, 1963 |
+| Claes Oldenburg | Alltagsdinge riesig oder weich | *Floor Burger*, 1962 |
+| Keith Haring | Strichfiguren, später (1980er), Pop-Art und Graffiti | *Radiant Baby* |
+
+Warhol nannte sein Atelier **Factory**, also Fabrik. Helfer stellten dort die Drucke her. Damit stellte er die Frage, ob Kunst einmalig und von eigener Hand sein muss.
+
+## Lob oder Kritik?
+
+Das bleibt offen, und gerade das ist interessant.
+
+- **Als Lob gelesen:** Die Alltagswelt ist schön genug für das Museum, Kunst ist für alle da.
+- **Als Kritik gelesen:** Stars werden wie Suppendosen verkauft. Im *Marilyn Diptych* verblasst das Gesicht von Bild zu Bild, entstanden kurz nach ihrem Tod.
+
+> Merke: Pop-Art zeigt nicht einfach die Sache, sondern das **Bild** der Sache, wie die Medien es zeigen. Warhol malt nicht Marilyn, sondern ihr Pressefoto.
+
+> Fehler: *Bunt* heißt nicht automatisch Pop-Art. Entscheidend sind das Motiv aus der Massenkultur und die maschinenhafte Machart.
+
+> Tipp: Eigene Idee: Fotografiere einen Alltagsgegenstand, vereinfache ihn auf drei Farbflächen und drucke ihn viermal in anderen Farben. Vergleiche, wie sich die Wirkung ändert.
+
+## Aufgaben
+? Nenne vier Merkmale, an denen man ein Pop-Art-Bild erkennt.
+! Motiv aus Werbung oder Medien, kräftige flächige Farben, klare Umrisse, Serie oder Druckraster.
+? Warum passt der Siebdruck so gut zu Warhols Thema?
+! Er ist ein Verfahren für Massenware. Motiv und Technik sagen dasselbe: Bilder von Stars und Produkten werden endlos vervielfältigt.
+? Vergleiche Pop-Art und Dada.
+! Beide holen Alltagsdinge in die Kunst und stellen den Kunstbegriff infrage. Dada protestierte gegen Krieg und Gesellschaft, Pop-Art zeigt die Konsumwelt kühl und lässt offen, ob sie urteilt.
+? Lichtenstein vergrößerte Bilder aus Comicheften, deren Zeichner kaum genannt wurden. Beurteile das.
+! Er veränderte Ausschnitt, Größe und Zusammenhang, das kann eine eigene Leistung sein. Zugleich verdienten die ursprünglichen Zeichner nichts daran, deshalb ist die Kritik verständlich.
+
+## Karten
+- Pop-Art :: Kunstrichtung ab Mitte der 1950er mit Motiven aus Konsum und Medien
+- Andy Warhol :: Siebdruckserien, etwa Campbell's-Dosen und Marilyn
+- Roy Lichtenstein :: Comicmotive mit Rasterpunkten
+- Factory :: Warhols Atelier in New York
+- Claes Oldenburg :: Riesige oder weiche Alltagsgegenstände
+- Wogegen wandte sich die Pop-Art in der Kunst? :: Gegen die gefühlsbetonte abstrakte Malerei
 
 # Impressionismus und Expressionismus
 id: impressionismus-expressionismus

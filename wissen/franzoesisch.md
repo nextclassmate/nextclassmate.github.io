@@ -79,6 +79,156 @@ Mit *aller* + Infinitiv drückst du die nahe Zukunft aus: *Je vais appeler Léa.
 - gerade etwas getan haben :: *venir de* + Infinitiv
 - ils prennent, ils peuvent, ils veulent: Infinitive :: *prendre, pouvoir, vouloir*
 
+# Fragen stellen auf Französisch
+id: fragen-stellen
+bereich: Grammatik
+stufe: 6-8
+kurz: Drei Arten zu fragen, von locker bis förmlich, dazu die wichtigsten Fragewörter und quel in allen Formen.
+suche: est-ce que, Inversion, Intonationsfrage, Fragewörter Französisch, qui, que, où, quand, comment, pourquoi, combien, quel quelle
+verwandt: franzoesisch/present-verben, franzoesisch/artikel-verneinung, franzoesisch/adjektive
+
+*Tu viens ? Est-ce que tu viens ? Viens-tu ?* Alle drei heißen *Kommst du?* Der Unterschied liegt darin, mit wem du sprichst.
+
+## Drei Wege zur Frage
+
+| Art | Beispiel | Wo? |
+|---|---|---|
+| Stimme heben | *Tu habites ici ?* | Gespräch mit Freunden |
+| *est-ce que* | *Est-ce que tu habites ici ?* | passt fast immer |
+| Inversion | *Habites-tu ici ?* | förmlich, geschrieben |
+
+> Merke: *Est-ce que* ist wie ein Schild *Achtung, Frage*. Danach bleibt die Wortstellung ganz normal: Subjekt, Verb, Rest.
+
+Vor Vokal wird daraus *est-ce qu'*: *Est-ce **qu'elle** aime le sport ?*
+
+## Fragewörter
+
+| Französisch | Deutsch | Beispiel |
+|---|---|---|
+| qui | wer, wen | *Qui est-ce ?* |
+| qu'est-ce que | was | *Qu'est-ce que tu fais ?* |
+| où | wo, wohin | *Où est-ce que tu vas ?* |
+| quand | wann | *Quand est-ce qu'il arrive ?* |
+| comment | wie | *Comment tu t'appelles ?* |
+| pourquoi | warum | *Pourquoi est-ce que tu ris ?* |
+| combien de | wie viel, wie viele | *Combien de frères as-tu ?* |
+| à quelle heure | um wie viel Uhr | *À quelle heure commence le film ?* |
+
+> Fehler: *où* mit Akzent heißt *wo*, *ou* ohne Akzent heißt *oder*.
+
+## Quel: welcher, welche, welches
+
+*Quel* richtet sich nach dem Nomen. Alle Formen klingen gleich.
+
+| | Singular | Plural |
+|---|---|---|
+| maskulin | quel livre | quels livres |
+| feminin | quelle page | quelles pages |
+
+*Quel âge as-tu ? Quelle heure est-il ?*
+
+## Inversion genauer
+
+Verb und Pronomen tauschen den Platz und bekommen einen Bindestrich: *Parlez-vous français ?* Endet das Verb auf einen Vokal und folgt *il, elle* oder *on*, schiebst du ein *t* ein: *Aime-**t**-il le chocolat ?*
+
+## Antworten
+
+*Oui* und *non* kennst du. Auf eine verneinte Frage antwortest du mit *si*: *Tu n'aimes pas les frites ? **Si**, j'adore !* Auf *pourquoi* folgt *parce que*.
+
+## Aufgaben
+? Bilde drei Fragen aus *Tu aimes le fromage.*
+! *Tu aimes le fromage ? Est-ce que tu aimes le fromage ? Aimes-tu le fromage ?*
+? Frage nach dem fett gedruckten Teil: a) *Il va **au cinéma**.* b) *Elle arrive **à huit heures**.* c) *Ils mangent **une pizza**.*
+! a) *Où est-ce qu'il va ?* b) *À quelle heure est-ce qu'elle arrive ?* c) *Qu'est-ce qu'ils mangent ?*
+? Setze *quel* richtig ein: *___ musique, ___ sports, ___ film, ___ couleurs*
+! *quelle musique, quels sports, quel film, quelles couleurs*
+? *Tu n'as pas de portable ?* Du hast eins. Was antwortest du?
+! *Si, j'ai un portable.* Nach einer verneinten Frage widersprichst du mit *si*.
+
+## Karten
+- est-ce que :: Frageformel, danach normale Wortstellung
+- Was machst du? :: Qu'est-ce que tu fais ?
+- pourquoi / parce que :: warum / weil
+- où und ou :: wo; oder
+- si als Antwort :: Doch, nach einer verneinten Frage
+- Wie alt bist du? :: Quel âge as-tu ?
+- Isst er? (Inversion) :: Mange-t-il ?
+
+# Adjektive und ihre Stellung
+id: adjektive
+bereich: Grammatik
+stufe: 6-8
+kurz: Adjektive an das Nomen angleichen, vor oder hinter das Nomen stellen und richtig vergleichen.
+suche: Adjektive Französisch, Angleichung, accord, beau bel belle, nouveau, vieux, Stellung, Vergleich plus que, moins que, aussi que, meilleur
+verwandt: franzoesisch/artikel-verneinung, franzoesisch/fragen-stellen
+
+*Un petit chat noir*: Das kleine Adjektiv steht vorn, die Farbe hinten. Und wenn die Katze weiblich ist, ändern sich beide: *une petite chatte noire*.
+
+## Angleichen
+
+| | Singular | Plural |
+|---|---|---|
+| maskulin | un pull **vert** | des pulls **verts** |
+| feminin | une jupe **verte** | des jupes **vertes** |
+
+Regel: feminin *-e*, Plural *-s*. Endet das Adjektiv schon auf *-e*, bleibt es gleich: *un livre rouge, une voiture rouge*. Auch nach *être* wird angeglichen: *Elles sont contentes.*
+
+| Endung | maskulin | feminin |
+|---|---|---|
+| -eux | heureux | heureuse |
+| -if | sportif | sportive |
+| -er | cher | chère |
+| -on, -en | bon, italien | bonne, italienne |
+| unregelmäßig | blanc, long | blanche, longue |
+
+> Merke: *Marron* (braun) und *orange* sind eigentlich Namen von Früchten und bleiben unverändert: *des yeux marron*.
+
+## Vor oder hinter dem Nomen?
+
+**Hinter** dem Nomen steht der Normalfall, immer bei Farben, Formen und Nationalitäten: *une table ronde, un film américain*.
+
+**Davor** stehen einige kurze, häufige Adjektive: *petit, grand, bon, mauvais, beau, joli, jeune, vieux, nouveau, gros*.
+
+> Tipp: Merke dir die vorangestellten als Gegensatzpaare: *petit/grand, bon/mauvais, jeune/vieux*, dazu *beau, joli, nouveau, gros*.
+
+## Drei mit Sonderform
+
+Vor einem maskulinen Nomen mit Vokal oder stummem h brauchen drei Adjektive eine eigene Form:
+
+| maskulin | vor Vokal | feminin | Plural mask. |
+|---|---|---|---|
+| beau | un **bel** homme | belle | beaux |
+| nouveau | un **nouvel** ami | nouvelle | nouveaux |
+| vieux | un **vieil** arbre | vieille | vieux |
+
+## Vergleichen
+
+- *Léa est **plus** grande **que** Paul.* größer als
+- *Léa est **moins** sportive **que** Paul.* weniger sportlich als
+- *Léa est **aussi** drôle **que** Paul.* genauso witzig wie
+- *C'est **la plus** grande ville **du** pays.* die größte Stadt des Landes
+
+> Fehler: *Plus bon* gibt es nicht. *Besser* heißt als Adjektiv *meilleur(e)*, als Adverb *mieux*: *un meilleur film*, aber *elle chante mieux*.
+
+## Aufgaben
+? Gleiche an: *une fille (sportif), des chaussures (blanc), une (nouveau) voiture*
+! *une fille **sportive**, des chaussures **blanches**, une **nouvelle** voiture*
+? Bringe in die richtige Reihenfolge: a) *une / rouge / petite / voiture* b) *film / un / français / bon*
+! a) *une petite voiture rouge* b) *un bon film français*
+? Warum heißt es *un bel appartement*, aber *un beau quartier*?
+! *Appartement* ist maskulin und beginnt mit Vokal, deshalb *bel*. *Quartier* beginnt mit einem Konsonanten.
+? Übersetze: *Marie ist jünger als Luc, aber sie ist genauso groß wie er.*
+! *Marie est plus jeune que Luc, mais elle est aussi grande que lui.*
+
+## Karten
+- Femininform von heureux :: heureuse
+- Femininform von blanc :: blanche
+- beau vor Vokal :: bel: *un bel homme*
+- Stellung von Farbadjektiven :: Hinter dem Nomen
+- größer als :: plus grand(e) que
+- genauso groß wie :: aussi grand(e) que
+- besser (Adjektiv) :: meilleur, meilleure
+
 # Le passé composé mit avoir und être
 id: passe-compose
 bereich: Grammatik
@@ -763,6 +913,79 @@ Meinung: *à mon avis, selon moi, je suis convaincu(e) que* + Indikativ, *je ne 
 - jedoch, daher, außerdem :: *cependant, c'est pourquoi, de plus*
 - l'auteur und le narrateur :: Die reale Person, die schreibt, und die Stimme, die im Text erzählt
 - Dieses Mittel unterstreicht … :: *Ce procédé souligne …*
+
+# Frankreich und die Frankophonie
+id: frankreich-frankophonie
+bereich: Landeskunde
+stufe: 6-9
+kurz: Paris, Regionen, Schulalltag, Feste und wo auf der Welt noch Französisch gesprochen wird.
+suche: Frankreich Landeskunde, Paris, Sehenswürdigkeiten, Eiffelturm, Schule in Frankreich, collège, lycée, 14 juillet, Frankophonie, Québec, Senegal
+verwandt: franzoesisch/deutsch-franzoesische-beziehungen, geschichte/franzoesische-revolution, geo/europa-ueberblick
+
+Frankreich ist flächenmäßig das größte Land der EU. Von oben gleicht es einem Sechseck, deshalb nennen die Franzosen ihr Land auch *l'Hexagone*.
+
+## Paris
+
+Die Hauptstadt liegt an der **Seine** und ist in 20 **arrondissements** (Stadtbezirke) geteilt, die wie ein Schneckenhaus angeordnet sind.
+
+| Ort | Was es ist |
+|---|---|
+| la tour Eiffel | 330 m hoch, gebaut zur Weltausstellung 1889 |
+| le Louvre | Museum mit der *Mona Lisa* |
+| Notre-Dame | gotische Kathedrale, 2019 schwer durch Feuer beschädigt, seit Dezember 2024 wieder offen |
+| l'arc de Triomphe | Triumphbogen am Ende der Champs-Élysées |
+| Montmartre | Hügel mit der Kirche Sacré-Cœur, altes Künstlerviertel |
+
+## Regionen
+
+- **la Bretagne:** Küste im Westen, Crêpes, eigene Sprache Bretonisch
+- **l'Alsace:** an der deutschen Grenze, Hauptstadt Straßburg mit dem Europäischen Parlament
+- **la Provence:** Lavendel, Olivenöl, Mittelmeer mit Marseille
+- **les Alpes:** mit dem Mont Blanc, rund 4.800 m hoch
+
+Zu Frankreich gehören auch Gebiete in Übersee, etwa Martinique, Guadeloupe, La Réunion und Französisch-Guayana.
+
+## Schule
+
+| Schule | Alter | Klassen |
+|---|---|---|
+| école primaire | 6 bis 11 | CP, CE1, CE2, CM1, CM2 |
+| collège | 11 bis 15 | sixième, cinquième, quatrième, troisième |
+| lycée | 15 bis 18 | seconde, première, terminale |
+
+Die Klassen werden **rückwärts** gezählt: Die *sixième* entspricht unserer 6. Klasse, danach kommt die *cinquième*. Am Ende des *lycée* steht das **baccalauréat**, kurz *le bac*. Unterricht geht oft bis in den Nachmittag, gegessen wird in der *cantine*. Noten reichen von 0 bis 20, und 20 ist die beste.
+
+## Feste
+
+- **le 14 juillet:** Nationalfeiertag, erinnert an den Sturm auf die Bastille 1789, mit Militärparade und Feuerwerk
+- **la Chandeleur** am 2. Februar: Crêpe-Tag
+- **la galette des Rois** im Januar: Wer die kleine Figur (*la fève*) im Kuchen findet, trägt die Krone
+- **le poisson d'avril** am 1. April: Kinder kleben anderen Papierfische auf den Rücken
+
+## Die Frankophonie
+
+Über 300 Millionen Menschen sprechen Französisch, die meisten Sprecher im Alltag leben in Afrika. Gesprochen wird es in Belgien, Luxemburg und der Schweiz, in **Québec** (Kanada), im Maghreb sowie in West- und Zentralafrika, etwa im Senegal und in der Demokratischen Republik Kongo.
+
+> Merke: Dass in vielen afrikanischen Ländern Französisch gesprochen wird, ist eine Folge der **Kolonialzeit**. Einige Staaten haben ihm deshalb den Rang als Amtssprache wieder genommen, etwa Mali 2023.
+
+## Aufgaben
+? Deine Austauschpartnerin geht in die *quatrième*. Ist sie älter oder jünger als jemand in der *sixième*?
+! Älter. Die Zählung läuft rückwärts: sixième, cinquième, quatrième. Sie ist etwa in unserer 8. Klasse.
+? Ein Schüler bekommt 16 von 20 Punkten. Ist das gut?
+! Ja, sehr gut. 20 ist die Bestnote, ab 10 hat man bestanden, und Noten über 16 sind selten.
+? Warum wird am 14. Juli gefeiert?
+! Am 14. Juli 1789 stürmten Pariser die Bastille. Das gilt als Beginn der Französischen Revolution.
+? Erkläre, warum im Senegal Französisch gesprochen wird.
+! Der Senegal war bis 1960 französische Kolonie. Französisch blieb danach Sprache von Verwaltung und Schule. Im Alltag sprechen viele Wolof.
+
+## Karten
+- l'Hexagone :: Beiname für Frankreich wegen der sechseckigen Form
+- Fluss durch Paris :: die Seine
+- le 14 juillet :: Nationalfeiertag, Sturm auf die Bastille 1789
+- collège :: Schule für etwa 11- bis 15-Jährige
+- le bac :: Abschlussprüfung am Ende des lycée
+- Beste Note in Frankreich :: 20
+- Frankophonie :: Alle Länder und Menschen, die Französisch sprechen
 
 # Deutsch-französische Beziehungen
 id: deutsch-franzoesische-beziehungen

@@ -68,6 +68,220 @@ Manche Verben beschreiben keine Handlung, sondern einen Zustand. Sie stehen norm
 - *She is having lunch* oder *She has lunch*, wenn sie gerade isst? :: *She is having lunch.* Hier ist *have* eine Handlung.
 - Wo steht *often* bei *be*? :: Hinter der Form von *be*: *He is often late.*
 
+# Fragen und Verneinung mit do
+id: questions-negation
+bereich: Grammatik
+stufe: 5-7
+kurz: Wann du do, does und did brauchst, wie Fragen gebaut sind und wie du richtig verneinst.
+suche: do does did, Fragen auf Englisch, Verneinung, don't doesn't didn't, question words, Kurzantworten, who als Subjekt
+verwandt: englisch/simple-present-present-progressive, englisch/simple-past-present-perfect, englisch/modalverben
+
+*Do you like pizza?* Das Deutsche dreht einfach um: *Magst du Pizza?* Das Englische braucht bei den meisten Verben einen Helfer: *do*.
+
+## Mit oder ohne do?
+
+Schau zuerst, ob schon ein Hilfsverb da ist: *be, can, must, will, have got* und so weiter.
+
+- **Ja:** Hilfsverb nach vorn, bei Verneinung *not* dahinter. *Can you swim? She isn't here.*
+- **Nein:** Du brauchst *do*, *does* oder *did*. *Do you play chess? I don't play chess.*
+
+| Zeit | Person | Frage | Verneinung |
+|---|---|---|---|
+| Gegenwart | I, you, we, they | **Do** you like tea? | I **don't** like tea. |
+| Gegenwart | he, she, it | **Does** he like tea? | He **doesn't** like tea. |
+| Vergangenheit | alle | **Did** they go home? | They **didn't** go home. |
+
+> Merke: *Does* und *did* tragen das s und die Vergangenheit schon in sich. Das Hauptverb steht danach in der Grundform: *Does she **live** here? Did he **see** you?*
+
+> Fehler: *She doesn't likes dogs* und *Did you went there?* sind falsch. Richtig: *She doesn't **like** dogs. Did you **go** there?*
+
+## Der Bauplan für Fragen
+
+| Fragewort | Hilfsverb | Subjekt | Verb | Rest |
+|---|---|---|---|---|
+| Where | do | you | live | now? |
+| When | does | the film | start | tonight? |
+| What | did | Tom | buy | yesterday? |
+| | Can | we | go | out? |
+
+## Fragen nach dem Subjekt
+
+Fragst du mit *who* oder *what* nach dem Subjekt, also *Wer oder was tut es?*, dann ohne *do*.
+
+- ***Who** called you?* Wer hat dich angerufen?
+- *Who **did** you **call**?* Wen hast du angerufen?
+
+## Kurzantworten
+
+Ein bloßes *Yes* oder *No* klingt schnell unhöflich. Greif das Hilfsverb auf:
+
+*Do you like maths? Yes, I **do**. / No, I **don't**.* *Is he tired? Yes, he **is**.*
+
+> Tipp: *Have got* und *have* sind verschieden: *Have you got a pen?* ohne *do*, aber *Do you have a pen?* mit *do*. Beides ist richtig.
+
+## Aufgaben
+? Bilde Fragen: a) *She plays tennis.* b) *They are happy.* c) *He went to London.*
+! a) *Does she play tennis?* b) *Are they happy?* c) *Did he go to London?*
+? Verneine: a) *I can cook.* b) *My dad works on Sundays.* c) *We saw a bear.*
+! a) *I can't cook.* b) *My dad doesn't work on Sundays.* c) *We didn't see a bear.*
+? Verbessere: *Where you live? What means this word?*
+! *Where **do** you live? What **does** this word **mean**?*
+? Frage nach dem fett gedruckten Teil: a) **Lisa** broke the window. b) Lisa broke **the window**.
+! a) *Who broke the window?* (Subjekt, ohne *did*) b) *What did Lisa break?*
+
+## Karten
+- does :: Hilfsverb für Frage und Verneinung bei he, she, it im Simple Present
+- Form des Verbs nach did :: Grundform: *Did you see it?*
+- Wo wohnst du? :: Where do you live?
+- Wer hat das gesagt? :: Who said that?
+- Kurzantwort auf *Does she smoke?* (nein) :: No, she doesn't.
+- Frage mit can bilden :: Can nach vorn, ohne do: *Can you help me?*
+
+# Adjektive steigern, Adverbien bilden
+id: adjectives-adverbs
+bereich: Grammatik
+stufe: 6-8
+kurz: Bigger, more interesting, quickly: Du steigerst Adjektive richtig und weißt, wann ein Adverb stehen muss.
+suche: comparison of adjectives, Steigerung Englisch, er est, more most, as as, than, adverbs, ly, good well, hard hardly, fast
+verwandt: englisch/simple-present-present-progressive, englisch/questions-negation
+
+*He is a **slow** driver. He drives **slowly**.* Einmal beschreibst du eine Person, einmal eine Tätigkeit. Im Deutschen heißt beides *langsam*, im Englischen nicht.
+
+## Steigern
+
+| Adjektiv | Regel | Beispiel |
+|---|---|---|
+| eine Silbe | *-er, -est* | small, smaller, the smallest |
+| zwei Silben auf *-y* | *-ier, -iest* | happy, happier, the happiest |
+| die meisten längeren | *more, most* | famous, more famous, the most famous |
+| unregelmäßig | auswendig | good, better, the best |
+
+Schreibung: Bei kurzem Vokal und einem Konsonanten am Ende verdoppelst du: *big, bigger*. Endet das Wort auf *-e*, kommt nur *-r* dazu: *nice, nicer*.
+
+Unregelmäßig sind auch *bad, worse, the worst*, *far, farther/further, the farthest/furthest*, *much/many, more, the most* und *little, less, the least*.
+
+## Vergleichen
+
+- gleich: *Tom is **as tall as** Ben.*
+- ungleich: *Tom is **not as tall as** Max.*
+- mehr: *Max is **taller than** Tom.*
+- am meisten: *Max is **the tallest** boy in our class.*
+
+> Fehler: *Taller as* und *more bigger* gibt es nicht. Nach der Steigerung steht *than*, und du steigerst nur einmal: *bigger than*.
+
+## Adjektiv oder Adverb?
+
+- **Adjektiv:** Wie ist jemand oder etwas? *a careful girl, the soup is hot*
+- **Adverb:** Wie wird etwas getan? *She writes carefully.*
+
+Bildung: Adjektiv + *-ly*. Achte auf die Schreibung: *quick, quickly; easy, easily; terrible, terribly; fantastic, fantastically*.
+
+| Adjektiv | Adverb |
+|---|---|
+| good | **well** |
+| fast | **fast** |
+| hard | **hard** |
+| late | **late** |
+
+> Merke: *Hardly* heißt *kaum* und *lately* heißt *in letzter Zeit*. *He works hard* (er arbeitet hart) ist fast das Gegenteil von *He hardly works* (er arbeitet kaum).
+
+## Verben, die ein Adjektiv wollen
+
+Nach *be, become, look, feel, smell, taste, sound* beschreibst du das Subjekt, also Adjektiv: *The cake **smells good**. You **look tired**.*
+
+Beschreibst du dagegen die Tätigkeit, nimm das Adverb: *He looked **angrily** at me.*
+
+## Aufgaben
+? Steigere: *hot, funny, expensive, bad*.
+! *hot, hotter, the hottest*; *funny, funnier, the funniest*; *expensive, more expensive, the most expensive*; *bad, worse, the worst*.
+? Adjektiv oder Adverb? a) *She sings (beautiful).* b) *This soup tastes (good).* c) *He is a (good) player and plays (good).*
+! a) *beautifully* b) *good*, nach *taste* steht ein Adjektiv c) *a **good** player and plays **well***
+? Übersetze: *Mein Bruder ist nicht so groß wie ich, aber er ist schneller als ich.*
+! *My brother is not as tall as me, but he is faster than me.* Förmlicher: *than I am*.
+? Was ist der Unterschied? *She worked hard.* und *She hardly worked.*
+! Im ersten Satz hat sie viel gearbeitet, im zweiten kaum.
+
+## Karten
+- Steigerung von good :: good, better, the best
+- Steigerung von bad :: bad, worse, the worst
+- so groß wie :: as tall as
+- größer als :: taller than
+- Adverb zu good :: well
+- hardly :: kaum
+- Adjektiv oder Adverb nach *smell* und *taste*? :: Adjektiv: *It tastes good.*
+- Adverb zu easy :: easily
+
+# Über die Zukunft sprechen
+id: future-forms
+bereich: Grammatik
+stufe: 6-9
+kurz: Will, going to, Present Progressive oder Simple Present: Welche Form zu welcher Art von Zukunft passt.
+suche: will future, going to future, Zukunft Englisch, future tenses, Futur, spontane Entscheidung, Plan, Vorhersage, Fahrplan
+verwandt: englisch/if-saetze, englisch/simple-present-present-progressive, englisch/modalverben
+
+Das Englische hat nicht *die* Zukunft. Welche Form du nimmst, zeigt, ob du etwas geplant hast, spontan entscheidest oder nur vermutest.
+
+## Die vier Möglichkeiten
+
+| Form | Wann? | Beispiel |
+|---|---|---|
+| **will** + Grundform | Vorhersage, spontane Entscheidung, Versprechen | *I think it **will rain** tomorrow.* |
+| **going to** + Grundform | Plan, Absicht, sichtbare Anzeichen | *We**'re going to visit** Grandma.* |
+| **Present Progressive** | fest verabredeter Termin | *I**'m meeting** Sam at six.* |
+| **Simple Present** | Fahrplan, Programm | *The train **leaves** at 8:15.* |
+
+## Will
+
+*Will* ist für alle Personen gleich, kurz *'ll*, verneint *won't*. Typische Signale: *I think, I hope, probably, maybe, I promise*.
+
+> Beispiel: Es klingelt an der Tür. *I**'ll** open it!* Die Entscheidung fällt in diesem Moment.
+
+## Going to
+
+Eine Form von *be* + *going to* + Grundform. *She **is going to study** medicine.* Der Plan stand vor dem Sprechen schon fest. Auch bei Anzeichen: *Look at those clouds! It**'s going to rain**.*
+
+## Entscheiden
+
+```svg Fragen, die dich zur passenden Form führen
+<svg viewBox="0 0 560 250">
+<rect class="s-paper" x="10" y="10" width="300" height="38" rx="8"/><text class="s-t" x="160" y="34" text-anchor="middle">Fahrplan oder Programm?</text>
+<rect class="s-paper" x="10" y="72" width="300" height="38" rx="8"/><text class="s-t" x="160" y="96" text-anchor="middle">Fester Termin mit anderen?</text>
+<rect class="s-paper" x="10" y="134" width="300" height="38" rx="8"/><text class="s-t" x="160" y="158" text-anchor="middle">Plan oder sichtbares Anzeichen?</text>
+<rect class="s-a" x="370" y="10" width="180" height="38" rx="8"/><text class="s-tb" x="460" y="34" text-anchor="middle">Simple Present</text>
+<rect class="s-a" x="370" y="72" width="180" height="38" rx="8"/><text class="s-tb" x="460" y="96" text-anchor="middle">Present Progressive</text>
+<rect class="s-a" x="370" y="134" width="180" height="38" rx="8"/><text class="s-tb" x="460" y="158" text-anchor="middle">going to</text>
+<rect class="s-c" x="10" y="200" width="300" height="38" rx="8"/><text class="s-tb" x="160" y="224" text-anchor="middle">will</text>
+<path class="s-line" d="M310 29L368 29M310 91L368 91M310 153L368 153"/><path class="s-line" d="M160 48L160 70M160 110L160 132M160 172L160 198"/>
+<text class="s-tm" x="339" y="23" text-anchor="middle">ja</text><text class="s-tm" x="339" y="85" text-anchor="middle">ja</text><text class="s-tm" x="339" y="147" text-anchor="middle">ja</text>
+<text class="s-tm" x="170" y="64">nein</text><text class="s-tm" x="170" y="126">nein</text><text class="s-tm" x="170" y="190">nein</text>
+</svg>
+```
+
+> Fehler: *I will* heißt nicht *ich will*. *Ich will ein Eis* ist *I want an ice cream*.
+
+> Merke: Nach *when, before, after, as soon as* und *if* steht im Nebensatz normalerweise kein *will*: *I'll call you when I **get** home.*
+
+Die Grenze zwischen *going to* und Present Progressive ist fließend. Oft ist beides möglich.
+
+## Aufgaben
+? Setze ein: a) *Careful! You ___ (fall)!* b) *I'm thirsty. I ___ (get) some water.* c) *Our plane ___ (take off) at 9:30.*
+! a) *you're going to fall*, man sieht es kommen b) *I'll get*, spontan c) *takes off*, Flugplan
+? Übersetze: *Ich will Ärztin werden.*
+! *I want to be a doctor.* Hast du es schon fest vor: *I'm going to be a doctor.*
+? Verbessere: *I'll tell him when I will see him.*
+! *I'll tell him when I **see** him.* Im Zeitnebensatz steht kein *will*.
+? Welchen Unterschied hörst du? *I'll help you.* und *I'm going to help you.*
+! Beim ersten bietet jemand spontan Hilfe an. Beim zweiten war die Hilfe schon vorher geplant.
+
+## Karten
+- Spontane Entscheidung :: will: *I'll do it!*
+- Plan oder Absicht :: going to
+- Fester Termin :: Present Progressive: *I'm seeing the dentist on Friday.*
+- Fahrplan :: Simple Present: *The bus leaves at ten.*
+- Verneinung von will :: won't
+- ich will (Wunsch) auf Englisch :: I want
+- Zeit nach *when* und *as soon as* mit Zukunftssinn :: Simple Present, kein will
+
 # Simple Past und Present Perfect
 id: simple-past-present-perfect
 bereich: Grammatik
@@ -153,6 +367,72 @@ Oft eröffnet das Perfect ein Thema, und die Einzelheiten folgen im Simple Past:
 - Drei Verwendungen des Present Perfect :: Ergebnis in der Gegenwart, Erfahrung ohne Zeitangabe, bis jetzt andauernd
 - Was betont das Present Perfect Progressive? :: Die Dauer oder den Verlauf: *I have been waiting for an hour.*
 - go, take, write, begin: alle drei Formen :: *go, went, gone; take, took, taken; write, wrote, written; begin, began, begun*
+
+# Modalverben: can, must, should
+id: modalverben
+bereich: Grammatik
+stufe: 7-9
+kurz: Fähigkeit, Erlaubnis, Pflicht und Rat ausdrücken, dazu die Ersatzformen für Vergangenheit und Zukunft.
+suche: modal verbs, can could, must mustn't needn't, should, may might, be able to, have to, be allowed to, Ersatzformen
+verwandt: englisch/questions-negation, englisch/if-saetze, englisch/future-forms
+
+*You must go* und *You mustn't go*: Ein kleines *n't* macht hier aus einer Pflicht ein Verbot. Bei Modalverben lohnt sich Genauigkeit.
+
+## Was sie gemeinsam haben
+
+- kein *-s* bei he, she, it: *She **can** swim.*
+- danach die Grundform ohne *to*: *You **should rest**.*
+- Fragen und Verneinung ohne *do*: ***May** I come in?*
+
+## Bedeutungen
+
+| Modalverb | Bedeutung | Beispiel |
+|---|---|---|
+| can | Fähigkeit, Erlaubnis | *I can dance. Can I go now?* |
+| could | Fähigkeit früher, höfliche Bitte | *Could you help me, please?* |
+| may | höfliche Erlaubnis, Möglichkeit | *May I ask a question? It may snow.* |
+| might | unsichere Möglichkeit | *We might be late.* |
+| must | starke Pflicht, sichere Vermutung | *You must stop. He must be ill.* |
+| mustn't | Verbot | *You mustn't smoke here.* |
+| needn't | keine Pflicht | *You needn't hurry.* |
+| should | Rat | *You should see a doctor.* |
+
+> Fehler: *You mustn't come* heißt *Du **darfst nicht** kommen*. *Du musst nicht kommen* ist *You **needn't** come* oder *You **don't have to** come*.
+
+## Ersatzformen
+
+Die meisten Modalverben gibt es nicht in allen Zeiten. Dann brauchst du einen Ersatz.
+
+| Modalverb | Ersatz | Vergangenheit | Zukunft |
+|---|---|---|---|
+| can (können) | be able to | was/were able to | will be able to |
+| can, may (dürfen) | be allowed to | was/were allowed to | will be allowed to |
+| must (müssen) | have to | had to | will have to |
+
+> Beispiel: *Yesterday I **had to** stay in bed. Tomorrow I **will be able to** play again.*
+
+*Could* beschreibt eine allgemeine Fähigkeit früher: *I could read when I was five.* Ist etwas bei *einer* Gelegenheit gelungen, sagt man *was able to* oder *managed to*: *The door was locked, but we **were able to** get in.*
+
+> Tipp: Höflich bitten kannst du in Stufen: *Can you ...?* ist normal, *Could you ...?* höflicher, *Would you mind ...ing?* sehr höflich.
+
+## Aufgaben
+? *Mustn't* oder *needn't*? a) *You ___ touch that, it's hot!* b) *You ___ wash up, I've already done it.*
+! a) *mustn't*, ein Verbot b) *needn't*, es ist nicht nötig
+? Setze in die Vergangenheit: *I must do my homework and I can't go out.*
+! *I **had to** do my homework and I **couldn't** go out.* Auch möglich: *wasn't allowed to*, wenn es um Erlaubnis geht.
+? Gib einen Rat: *I'm always tired at school.*
+! Zum Beispiel: *You should go to bed earlier. You shouldn't use your phone at night.*
+? Übersetze: *Nächstes Jahr werde ich Auto fahren dürfen.*
+! *Next year I **will be allowed to** drive.* *Will may* gibt es nicht.
+
+## Karten
+- mustn't :: nicht dürfen
+- needn't, don't have to :: nicht müssen, nicht brauchen
+- Vergangenheit von must :: had to
+- Ersatzform von can für Erlaubnis :: be allowed to
+- Ersatzform von can für Fähigkeit :: be able to
+- should :: sollte, ein Rat
+- Form nach einem Modalverb :: Grundform ohne to
 
 # If-Sätze: Bedingungen ausdrücken
 id: if-saetze

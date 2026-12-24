@@ -75,6 +75,78 @@ Auf einer echten Fahrt schwankt die Geschwindigkeit. Die **Durchschnittsgeschwin
 - Durchschnittsgeschwindigkeit :: Gesamter Weg geteilt durch gesamte Zeit, Pausen zählen mit
 - Waagerechte Linie im s-t-Diagramm :: Der Körper steht still
 
+# Kraft, Hebel und Rollen
+id: hebel-und-rollen
+bereich: Mechanik
+stufe: 7-9
+kurz: Kräfte messen, Hebelgesetz anwenden und verstehen, warum Maschinen Kraft sparen, aber keine Arbeit.
+suche: Kraft, Newton, Hebel, Hebelgesetz, Drehmoment, Flaschenzug, lose Rolle, goldene Regel der Mechanik, Gewichtskraft, Ortsfaktor, Wippe, Federkraftmesser
+verwandt: physik/energie-arbeit-leistung, physik/newtonsche-gesetze, bio/skelett-und-muskeln
+
+Mit einem langen Brecheisen hebst du einen Stein, den du mit bloßen Händen nicht bewegen könntest. *Gebt mir einen festen Punkt, und ich hebe die Erde aus den Angeln*, soll Archimedes gesagt haben.
+
+## Was ist eine Kraft?
+
+Eine Kraft erkennst du an ihrer Wirkung: Sie **verformt** einen Körper oder **ändert seine Bewegung**. Sie hat Betrag, Richtung und Angriffspunkt, deshalb zeichnet man sie als Pfeil. Einheit ist das **Newton (N)**.
+
+Die Gewichtskraft berechnest du mit dem Ortsfaktor $g$:
+
+$$ F_G = m \cdot g \qquad g \approx 9{,}81\ \tfrac{\text{N}}{\text{kg}} $$
+
+Eine Tafel Schokolade (100 g) wiegt also rund 1 N.
+
+> Merke: **Masse** (kg) ist überall gleich. Die **Gewichtskraft** (N) hängt vom Ort ab. Auf dem Mond ist sie nur etwa ein Sechstel so groß.
+
+## Das Hebelgesetz
+
+Ein Hebel ist drehbar um einen Punkt. Der **Hebelarm** ist der Abstand der Kraft vom Drehpunkt. Im Gleichgewicht gilt:
+
+$$ F_1 \cdot a_1 = F_2 \cdot a_2 $$
+
+```svg Zweiseitiger Hebel im Gleichgewicht: 600 N mal 1 m links, 300 N mal 2 m rechts
+<svg viewBox="0 0 560 200">
+<path class="s-line" d="M90 90L450 90"/><path class="s-d" d="M210 92L188 140L232 140Z"/>
+<path class="s-la" d="M90 90L90 170M90 170L83 158M90 170L97 158"/><path class="s-lb" d="M450 90L450 130M450 130L443 118M450 130L457 118"/>
+<path class="s-thin" d="M90 62L210 62M90 56L90 68M210 56L210 68M210 62L450 62M450 56L450 68"/>
+<text class="s-t" x="150" y="50" text-anchor="middle">1 m</text><text class="s-t" x="330" y="50" text-anchor="middle">2 m</text>
+<text class="s-tb" x="104" y="166">600 N</text><text class="s-tb" x="464" y="130">300 N</text>
+<text class="s-t" x="210" y="162" text-anchor="middle">Drehpunkt</text>
+</svg>
+```
+
+Doppelter Hebelarm, halbe Kraft. Liegen beide Kräfte auf verschiedenen Seiten des Drehpunkts, ist es ein **zweiseitiger** Hebel (Wippe, Schere). Liegen sie auf derselben Seite, ein **einseitiger** (Schubkarre, Nussknacker).
+
+## Rollen
+
+| | Wirkung |
+|---|---|
+| feste Rolle | ändert nur die Richtung der Kraft |
+| lose Rolle | halbe Kraft, doppelter Weg |
+| Flaschenzug mit $n$ tragenden Seilen | Kraft durch $n$, Weg mal $n$ |
+
+> Merke: **Goldene Regel der Mechanik:** Was du an Kraft sparst, musst du an Weg zusetzen. Die Arbeit bleibt gleich.
+
+> Fehler: Der Hebelarm wird immer vom *Drehpunkt* aus gemessen, nicht vom Ende der Stange.
+
+## Aufgaben
+? Welche Gewichtskraft hat ein 5 kg schwerer Rucksack?
+! $F_G = 5\ \text{kg} \cdot 9{,}81\ \tfrac{\text{N}}{\text{kg}} \approx 49\ \text{N}$
+? Anna (400 N) sitzt auf der Wippe 2 m vom Drehpunkt. Wo muss Ben (500 N) sitzen, damit sie im Gleichgewicht ist?
+! $a_2 = \frac{400 \cdot 2}{500} = 1{,}6$. Ben sitzt 1,6 m vom Drehpunkt entfernt.
+? Ein Flaschenzug hat vier tragende Seile. Du hebst 800 N um 1 m. Welche Kraft brauchst du, und wie viel Seil ziehst du?
+! $800 : 4 = 200$ N, ohne Reibung. Dafür ziehst du $1 \cdot 4 = 4$ m Seil.
+? Warum sitzt die Türklinke weit weg von den Scharnieren?
+! Die Scharniere sind der Drehpunkt. Ein langer Hebelarm bedeutet, dass wenig Kraft zum Öffnen reicht.
+
+## Karten
+- Einheit der Kraft :: Newton, N
+- Gewichtskraft :: $F_G = m \cdot g$
+- Hebelgesetz :: $F_1 \cdot a_1 = F_2 \cdot a_2$
+- Goldene Regel der Mechanik :: Was man an Kraft spart, muss man an Weg zusetzen
+- Lose Rolle :: Halbe Kraft, doppelter Weg
+- Einseitiger Hebel, Beispiel :: Schubkarre oder Nussknacker
+- Masse und Gewichtskraft :: Masse ist überall gleich, Gewichtskraft hängt vom Ort ab
+
 # Beschleunigte Bewegung und freier Fall
 id: beschleunigte-bewegung
 bereich: Mechanik
@@ -527,6 +599,75 @@ Schwerelos ist die Besatzung nicht, weil dort keine Gravitation wirkt. Sie ist n
 - Zweites keplersches Gesetz :: Die Linie Sonne–Planet überstreicht in gleichen Zeiten gleiche Flächen
 - Drittes keplersches Gesetz :: $\frac{T^2}{a^3}$ ist für alle Planeten der Sonne gleich
 
+# Magnete und Magnetfeld
+id: magnetismus
+bereich: Elektrizitätslehre
+stufe: 5-8
+kurz: Pole, Elementarmagnete, Feldlinien und Kompass: Du kannst erklären, warum ein Nagel magnetisch wird.
+suche: Magnet, Nordpol, Südpol, Feldlinien, Kompass, Elementarmagnete, Eisen Nickel Cobalt, Elektromagnet, Erdmagnetfeld, Magnetismus
+verwandt: physik/magnetfeld-lorentzkraft, physik/stromkreis-widerstand, geo/karte-massstab-gradnetz
+
+Ein Magnet zieht die Büroklammer an, die Alufolie aber nicht. Und das funktioniert sogar durch die Tischplatte hindurch.
+
+## Grundregeln
+
+- Magnete ziehen Gegenstände aus **Eisen, Nickel und Cobalt** an. Kupfer, Aluminium, Holz und Plastik nicht.
+- Jeder Magnet hat zwei **Pole**, dort wirkt er am stärksten: Nordpol (meist rot) und Südpol (meist grün).
+- **Gleiche Pole stoßen sich ab, verschiedene ziehen sich an.**
+- Die Wirkung geht durch viele Stoffe hindurch und wird mit dem Abstand schnell schwächer.
+
+## Warum ein Nagel magnetisch wird
+
+Im **Modell der Elementarmagnete** stellt man sich Eisen aus winzigen Magneten vor. Normalerweise zeigen sie durcheinander, die Wirkungen heben sich auf. Streichst du mehrmals in *eine* Richtung mit einem Magneten darüber, ordnen sie sich.
+
+```svg Elementarmagnete im Eisen: links ungeordnet, rechts ausgerichtet
+<svg viewBox="0 0 560 160">
+<rect class="s-paper" x="20" y="20" width="230" height="90" rx="8"/><rect class="s-paper" x="310" y="20" width="230" height="90" rx="8"/>
+<path class="s-la" d="M45 45L75 60M75 60L64 60M75 60L69 50M120 70L108 38M108 38L104 48M108 38L117 45M150 50L182 44M182 44L173 39M182 44L175 52M225 40L210 70M210 70L209 60M210 70L219 65M70 98L44 84M44 84L55 84M44 84L49 94M135 92L104 92M104 92L112 86M104 92L112 98M160 98L186 80M186 80L175 81M186 80L181 90"/>
+<path class="s-la" d="M330 45L362 45M362 45L354 39M362 45L354 51M385 45L417 45M417 45L409 39M417 45L409 51M440 45L472 45M472 45L464 39M472 45L464 51M495 45L527 45M527 45L519 39M527 45L519 51M330 85L362 85M362 85L354 79M362 85L354 91M385 85L417 85M417 85L409 79M417 85L409 91M440 85L472 85M472 85L464 79M472 85L464 91M495 85L527 85M527 85L519 79M527 85L519 91"/>
+<text class="s-t" x="135" y="138" text-anchor="middle">nicht magnetisch</text><text class="s-t" x="425" y="138" text-anchor="middle">magnetisch</text>
+</svg>
+```
+
+Das erklärt auch: Zerbrichst du einen Magneten, entstehen zwei vollständige Magnete mit je zwei Polen. Durch starkes **Erhitzen** oder **Schläge** geraten die Elementarmagnete durcheinander, der Magnet wird schwächer.
+
+## Das Magnetfeld
+
+Der Raum um einen Magneten, in dem er wirkt, heißt **Magnetfeld**. **Feldlinien** sind ein Modell dafür. Sie verlaufen außen vom Nordpol zum Südpol, kreuzen sich nie und liegen dort dicht, wo das Feld stark ist. Mit Eisenfeilspänen kannst du ihren Verlauf sichtbar machen.
+
+## Der Kompass
+
+Auch die Erde ist von einem Magnetfeld umgeben. Eine drehbare Magnetnadel richtet sich danach aus, ihr Nordpol zeigt ungefähr nach Norden.
+
+> Merke: Weil sich verschiedene Pole anziehen, liegt in der Nähe des geografischen Nordpols ein magnetischer **Südpol**.
+
+Das Erdmagnetfeld lenkt geladene Teilchen von der Sonne ab. In Polnähe erzeugen sie **Polarlichter**.
+
+## Der Elektromagnet
+
+Fließt Strom durch eine Spule, entsteht ein Magnetfeld. Ein Eisenkern verstärkt es. Der große Vorteil: Man kann ihn **ausschalten**. Elektromagnete stecken in Schrottkränen, Lautsprechern, Türöffnern und Motoren.
+
+> Tipp: Halte starke Magnete von Karten mit Magnetstreifen und Herzschrittmachern fern. Kleine starke Magnete dürfen niemals verschluckt werden, das ist lebensgefährlich.
+
+## Aufgaben
+? Welche Gegenstände zieht ein Magnet an? Eisennagel, Alufolie, Kupferdraht, Nickelplättchen, Holzstab
+! Eisennagel und Nickelplättchen. Aluminium, Kupfer und Holz nicht.
+? Zwei Stäbe sehen gleich aus. Einer ist ein Magnet, der andere aus Eisen. Wie findest du ohne Hilfsmittel heraus, welcher der Magnet ist?
+! Halte das Ende von Stab A an die *Mitte* von Stab B. Wird er stark angezogen, ist A der Magnet, denn Magnete wirken an den Polen stark, in der Mitte kaum. Sonst ist es B.
+? Du sägst einen Stabmagneten in der Mitte durch. Hast du dann einen einzelnen Nordpol?
+! Nein. Jedes Stück hat wieder Nord- und Südpol, weil die Elementarmagnete in beiden Teilen weiter ausgerichtet sind.
+? Nenne zwei Möglichkeiten, einen Elektromagneten stärker zu machen.
+! Mehr Strom oder mehr Windungen. Auch ein Eisenkern verstärkt ihn.
+
+## Karten
+- Welche drei Metalle zieht ein Magnet an? :: Eisen, Nickel, Cobalt
+- Gleiche Pole :: Stoßen sich ab
+- Elementarmagnete :: Modell: winzige Magnete im Eisen, die geordnet oder ungeordnet sind
+- Richtung der Feldlinien außen :: Vom Nordpol zum Südpol
+- Was schwächt einen Magneten? :: Starkes Erhitzen und Schläge
+- Vorteil des Elektromagneten :: Man kann ihn ein- und ausschalten
+- Magnetischer Pol beim geografischen Nordpol :: Ein magnetischer Südpol
+
 # Stromkreise: Spannung, Strom und Widerstand
 id: stromkreis-widerstand
 bereich: Elektrizitätslehre
@@ -687,6 +828,82 @@ Eine Thermoskanne bremst alle drei: Vakuum gegen Leitung und Konvektion, eine Sp
 - Warum bleibt die Temperatur beim Schmelzen gleich? :: Die Energie löst die Bindungen zwischen den Teilchen
 - Drei Arten des Wärmetransports :: Wärmeleitung, Konvektion, Wärmestrahlung
 
+# Licht, Schatten und Spiegel
+id: licht-schatten-spiegel
+bereich: Optik
+stufe: 5-8
+kurz: Wie du etwas siehst, warum Schatten entstehen, was bei Finsternissen passiert und wie ein Spiegel Licht zurückwirft.
+suche: Lichtquelle, geradlinige Ausbreitung, Schatten, Kernschatten, Halbschatten, Mondfinsternis, Sonnenfinsternis, Mondphasen, Reflexionsgesetz, Spiegelbild, Streuung
+verwandt: physik/lichtbrechung-linsen, bio/auge-und-ohr, geo/klimazonen-vegetation
+
+In einem völlig dunklen Raum siehst du nichts, auch wenn deine Augen offen sind. Sehen kannst du nur, wenn Licht in dein Auge fällt.
+
+## Wie Sehen funktioniert
+
+**Lichtquellen** wie Sonne, Flamme und LED erzeugen selbst Licht. **Beleuchtete Körper** wie Mond, Buch und Baum werfen auftreffendes Licht zurück. Erst wenn es dein Auge erreicht, siehst du sie.
+
+Licht breitet sich **geradlinig** aus, und zwar mit rund 300.000 km pro Sekunde. Von der Sonne zur Erde braucht es etwa acht Minuten. Als Modell zeichnet man **Lichtstrahlen**.
+
+## Schatten
+
+Hinter einem undurchsichtigen Körper fehlt Licht: ein Schatten. Je näher der Körper an der Lampe steht, desto größer wird sein Schatten. Bei zwei Lampen oder einer ausgedehnten Lichtquelle gibt es:
+
+- **Kernschatten:** Hier kommt von keiner Stelle der Lichtquelle direkt Licht hin.
+- **Halbschatten:** Nur ein Teil des Lichts kommt an.
+
+## Mond und Finsternisse
+
+Der Mond leuchtet nicht selbst. Die Sonne beleuchtet immer eine Hälfte von ihm. Weil er die Erde umkreist, sehen wir davon mal mehr, mal weniger: die **Mondphasen**. Von Vollmond zu Vollmond dauert es etwa 29,5 Tage.
+
+| | Sonnenfinsternis | Mondfinsternis |
+|---|---|---|
+| Reihenfolge | Sonne, **Mond**, Erde | Sonne, **Erde**, Mond |
+| Mondphase | Neumond | Vollmond |
+| Was passiert? | Schatten des Mondes trifft die Erde | Mond wandert durch den Schatten der Erde |
+| Sichtbar | nur in einem kleinen Gebiet | überall, wo der Mond am Himmel steht |
+
+> Fehler: Mondphasen entstehen *nicht* durch den Erdschatten. Der spielt nur bei einer Mondfinsternis eine Rolle.
+
+Weil die Mondbahn leicht geneigt ist, gibt es nicht jeden Monat eine Finsternis. Schau nie ohne spezielle Schutzbrille in die Sonne, auch nicht bei einer Finsternis.
+
+## Der Spiegel
+
+```svg Reflexion am Spiegel: Einfallswinkel und Reflexionswinkel sind gleich groß.
+<svg viewBox="0 0 560 220">
+<path class="s-line" d="M80 180L480 180"/><path class="s-dash" d="M280 180L280 30"/>
+<path class="s-la" d="M130 50L280 180M280 180L430 50"/><path class="s-la" d="M212 121L196 119M212 121L208 106M352 118L337 119M352 118L349 133"/>
+<path class="s-thin" d="M280 120A60 60 0 0 0 235 141"/><path class="s-thin" d="M280 120A60 60 0 0 1 325 141"/>
+<text class="s-t" x="258" y="112" text-anchor="middle">α</text><text class="s-t" x="302" y="112" text-anchor="middle">β</text>
+<text class="s-t" x="280" y="22" text-anchor="middle">Lot</text><text class="s-t" x="280" y="204" text-anchor="middle">Spiegel</text>
+<text class="s-t" x="120" y="42" text-anchor="middle">einfallend</text><text class="s-t" x="440" y="42" text-anchor="middle">reflektiert</text>
+</svg>
+```
+
+> Merke: **Einfallswinkel gleich Reflexionswinkel**, gemessen zum **Lot**, also zur Senkrechten auf dem Spiegel.
+
+Dein Spiegelbild scheint genauso weit *hinter* dem Spiegel zu stehen wie du davor. An rauen Flächen wie Papier wird Licht in alle Richtungen zurückgeworfen, das heißt **Streuung**. Deshalb siehst du ein Blatt von überall.
+
+> Tipp: Ein Spiegel vertauscht nicht links und rechts, sondern **vorn und hinten**. Hebst du die Hand auf der Fensterseite, hebt auch dein Spiegelbild die Hand auf der Fensterseite.
+
+## Aufgaben
+? Lichtquelle oder beleuchteter Körper? Mond, Kerzenflamme, Reflektor am Rad, Blitz
+! Lichtquellen: Kerzenflamme und Blitz. Beleuchtete Körper: Mond und Reflektor.
+? Ein Lichtstrahl trifft im Winkel von 35° zum Lot auf einen Spiegel. Wie groß ist der Winkel zwischen einfallendem und reflektiertem Strahl?
+! $35° + 35° = 70°$, denn der Reflexionswinkel ist auch 35°.
+? Bei welcher Mondphase kann es eine Sonnenfinsternis geben? Begründe.
+! Bei Neumond. Nur dann steht der Mond zwischen Sonne und Erde und kann seinen Schatten auf die Erde werfen.
+? Du willst dich in einem Spiegel ganz sehen. Du bist 1,60 m groß. Wie hoch muss er mindestens sein?
+! 80 cm, also halb so hoch wie du, wenn er richtig hängt. Das Licht von den Füßen trifft den Spiegel auf halber Höhe zwischen Füßen und Augen, das vom Scheitel auf halber Höhe zwischen Scheitel und Augen.
+
+## Karten
+- Lichtgeschwindigkeit :: Rund 300.000 km pro Sekunde
+- Kernschatten :: Bereich, in den kein direktes Licht der Lichtquelle fällt
+- Reflexionsgesetz :: Einfallswinkel gleich Reflexionswinkel
+- Lot :: Senkrechte auf der Spiegelfläche
+- Reihenfolge bei der Mondfinsternis :: Sonne, Erde, Mond
+- Mondphase bei Sonnenfinsternis :: Neumond
+- Streuung :: Licht wird an rauen Flächen in viele Richtungen zurückgeworfen
+
 # Lichtbrechung und Linsen
 id: lichtbrechung-linsen
 bereich: Optik
@@ -763,6 +980,82 @@ Bei **Kurzsichtigkeit** liegt das scharfe Bild vor der Netzhaut, eine Zerstreuun
 - Reelles und virtuelles Bild :: Reell: auf einem Schirm auffangbar. Virtuell: nur durch die Linse sichtbar
 - Bedingung für Totalreflexion :: Vom dichteren zum dünneren Stoff und Winkel größer als der Grenzwinkel
 - Linse bei Kurzsichtigkeit :: Zerstreuungslinse
+
+# Schall und Töne
+id: schall
+bereich: Schwingungen und Wellen
+stufe: 5-9
+kurz: Wie Töne entstehen und sich ausbreiten, was hoch, tief, laut und leise bedeutet und wie weit das Gewitter weg ist.
+suche: Schall, Schwingung, Frequenz, Hertz, Amplitude, Tonhöhe, Lautstärke, Dezibel, Schallgeschwindigkeit, Echo, Ultraschall, Infraschall, Lärm
+verwandt: physik/schwingungen-wellen, bio/auge-und-ohr, music/instrumente-orchester
+
+Leg die Finger an den Hals und summ. Es kribbelt: Deine Stimmlippen schwingen. Jeder Ton beginnt mit etwas, das hin- und herschwingt.
+
+## Wie Schall entsteht und reist
+
+Eine Saite, ein Trommelfell oder eine Lautsprechermembran drückt die Luft vor sich zusammen und lässt sie wieder los. So wandern Verdichtungen und Verdünnungen durch die Luft. Die Luftteilchen schwingen dabei nur hin und her, sie reisen nicht mit.
+
+> Merke: Schall braucht einen Stoff, in dem er sich ausbreiten kann. Im Weltall ist es still.
+
+| Stoff | Schallgeschwindigkeit |
+|---|---|
+| Luft (20 °C) | etwa 340 m/s |
+| Wasser | etwa 1.500 m/s |
+| Stahl | etwa 5.000 bis 6.000 m/s |
+
+## Hoch und tief, laut und leise
+
+- **Frequenz:** Schwingungen pro Sekunde, gemessen in **Hertz (Hz)**. Je höher die Frequenz, desto *höher* der Ton.
+- **Amplitude:** wie weit etwas ausschwingt. Je größer, desto *lauter*.
+
+```graph
+x: 0..10
+y: -2.5..2.5
+xname: Zeit
+f: sin(2*x) | tief und leise
+f: 2*sin(5*x) | hoch und laut
+```
+
+Der Kammerton a hat 440 Hz. Junge Menschen hören etwa von 20 Hz bis 20.000 Hz. Mit dem Alter geht zuerst das Gehör für hohe Töne verloren. Darunter liegt **Infraschall**, darüber **Ultraschall**. Fledermäuse orten damit Beute, Ärzte sehen damit ein Baby im Bauch.
+
+## Lautstärke in Dezibel
+
+| Geräusch | ungefähr |
+|---|---|
+| Flüstern | 30 dB |
+| Gespräch | 60 dB |
+| starker Straßenverkehr | 80 dB |
+| Konzert, Club | 100 dB |
+| Schmerzgrenze | 120 bis 130 dB |
+
+Die Skala ist besonders: **10 dB mehr** bedeuten die zehnfache Schallintensität. Wir empfinden das ungefähr als doppelt so laut.
+
+## Wie weit ist das Gewitter weg?
+
+Den Blitz siehst du fast sofort, der Donner braucht für einen Kilometer etwa drei Sekunden.
+
+> Beispiel: Zwischen Blitz und Donner vergehen 9 Sekunden: $9 : 3 = 3$. Das Gewitter ist ungefähr 3 km entfernt. Unter 10 Sekunden solltest du sofort Schutz suchen.
+
+Trifft Schall auf eine Wand, wird er zurückgeworfen: ein **Echo**. Weiche Stoffe wie Vorhänge und Teppiche schlucken ihn.
+
+## Aufgaben
+? Eine Gitarrensaite wird fester gespannt. Was passiert mit Frequenz und Ton?
+! Sie schwingt schneller. Die Frequenz steigt, der Ton wird höher.
+? Du rufst gegen eine Felswand und hörst nach 2 Sekunden das Echo. Wie weit ist sie entfernt?
+! Der Schall legt $340 \cdot 2 = 680$ m zurück, hin und zurück. Die Wand ist also 340 m entfernt.
+? Im Film explodiert ein Raumschiff im All mit lautem Knall. Was stimmt daran nicht?
+! Im Weltall gibt es praktisch keine Luft, also keinen Stoff, der den Schall weiterträgt. Es wäre nichts zu hören.
+? Zwei Töne haben 200 Hz und 800 Hz bei gleicher Amplitude. Beschreibe den Unterschied.
+! Der zweite Ton ist höher, weil er viermal so oft pro Sekunde schwingt. Das sind genau zwei Oktaven.
+
+## Karten
+- Frequenz :: Zahl der Schwingungen pro Sekunde, in Hertz
+- Amplitude :: Größter Ausschlag, bestimmt die Lautstärke
+- Schallgeschwindigkeit in Luft :: Etwa 340 m/s
+- Hörbereich junger Menschen :: Etwa 20 bis 20.000 Hz
+- Ultraschall :: Schall über 20.000 Hz
+- Faustregel Gewitter :: Sekunden zwischen Blitz und Donner geteilt durch 3 ergibt Kilometer
+- Warum ist es im All still? :: Es fehlt ein Stoff, der den Schall überträgt
 
 # Schwingungen und Wellen
 id: schwingungen-wellen

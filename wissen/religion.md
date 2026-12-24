@@ -66,6 +66,75 @@ Ein Beispiel ist die Schöpfung. Am Anfang der Bibel stehen zwei verschiedene Er
 - Älteste Texte des Neuen Testaments :: Briefe des Paulus
 - Bedeutung von Evangelium :: Gute Nachricht
 
+# Abraham, Mose und David
+id: abraham-mose-david
+bereich: Bibel
+stufe: 5-7
+kurz: Drei große Figuren des Alten Testaments, ihre Geschichten und warum sie drei Religionen verbinden.
+suche: Abraham, Isaak, Mose, Exodus, Auszug aus Ägypten, Zehn Gebote, Sinai, David und Goliat, König David, Altes Testament, Erzväter, Pessach
+verwandt: religion/bibel, religion/judentum, religion/schoepfung, religion/weltreligionen
+
+Ein alter Mann zieht ins Unbekannte. Ein Findelkind führt ein Volk aus der Sklaverei. Ein Hirtenjunge besiegt einen Riesen. Diese Geschichten kennen Juden, Christen und Muslime.
+
+## Abraham: aufbrechen und vertrauen
+
+Gott fordert Abraham auf, seine Heimat zu verlassen, und verspricht ihm Land, Segen und viele Nachkommen, obwohl er und seine Frau **Sara** alt und kinderlos sind. Sie ziehen nach Kanaan. Später wird **Isaak** geboren. Mit der Magd Hagar hat Abraham den Sohn **Ismael**.
+
+Juden und Christen sehen sich in der Linie Isaaks, Muslime berufen sich auf Ismael. Darum heißen die drei **abrahamitische Religionen**.
+
+> Merke: Der Vertrag zwischen Gott und Menschen heißt **Bund**. Gott verspricht Schutz, die Menschen vertrauen ihm.
+
+## Mose: Befreiung
+
+1. Die Israeliten leben als Sklaven in Ägypten. Der Pharao lässt neugeborene Jungen töten.
+2. Moses Mutter legt ihn in einem Korb in den Nil. Die Tochter des Pharaos findet ihn und zieht ihn auf.
+3. Am **brennenden Dornbusch** beauftragt Gott Mose, sein Volk zu befreien, und nennt seinen Namen: *Ich bin, der ich bin.*
+4. Nach **zehn Plagen** lässt der Pharao die Israeliten ziehen. Am Schilfmeer teilt sich das Wasser.
+5. Am Berg **Sinai** erhält Mose die **Zehn Gebote**.
+6. Nach vierzig Jahren in der Wüste erreicht das Volk das versprochene Land. Mose sieht es nur von fern.
+
+An die Befreiung erinnert bis heute das jüdische **Pessachfest**.
+
+## Die Zehn Gebote
+
+| Gott und Mensch | Menschen untereinander |
+|---|---|
+| keine anderen Götter, kein Götterbild | Vater und Mutter ehren |
+| Gottes Namen nicht missbrauchen | nicht töten |
+| den Feiertag heiligen | nicht die Ehe brechen, nicht stehlen |
+| | nicht falsch aussagen, nicht neidisch begehren |
+
+Die Zählung ist in den Kirchen und im Judentum etwas verschieden.
+
+## David: klein und mutig
+
+Der Hirtenjunge **David** besiegt den Krieger **Goliat** mit Steinschleuder und Vertrauen. Später wird er König und macht **Jerusalem** zur Hauptstadt. Er macht auch schwere Fehler: Er nimmt sich Batseba, die Frau eines anderen, und lässt ihren Mann in den Tod schicken. Der Prophet Natan stellt ihn zur Rede, und David bereut. Viele Psalmen werden ihm zugeschrieben.
+
+> Tipp: Die Bibel zeigt keine perfekten Helden. Frag bei jeder Figur: Wo zweifelt sie, wo macht sie Fehler, und was lernt sie daraus?
+
+## Ist das wirklich passiert?
+
+Es sind Glaubensgeschichten, die lange mündlich weitergegeben wurden. Für David gibt es einen frühen Hinweis auf einer Steininschrift, für Abraham und Mose fehlen Belege außerhalb der Bibel. Gläubigen geht es vor allem darum, was die Geschichten über Gott und Menschen sagen: Aufbruch, Freiheit, Vertrauen.
+
+## Aufgaben
+? Warum nennt man Judentum, Christentum und Islam *abrahamitische Religionen*?
+! Alle drei berufen sich auf Abraham als Vorbild im Glauben an einen Gott.
+? Welche Gebote findest du so ähnlich in heutigen Gesetzen?
+! Nicht töten, nicht stehlen und nicht falsch aussagen. Mord, Diebstahl und Falschaussage vor Gericht sind strafbar.
+? *Das ist ein Kampf David gegen Goliat.* Was meint die Redensart? Gib ein Beispiel.
+! Ein scheinbar Schwacher tritt gegen einen viel Stärkeren an, zum Beispiel ein Dorfverein gegen einen Bundesligisten.
+? Versklavte in den USA sangen Lieder über Mose (*Go Down, Moses*). Warum?
+! Sie erkannten ihr eigenes Schicksal darin. Die Geschichte gab Hoffnung, dass auch sie befreit werden.
+
+## Karten
+- Abrahamitische Religionen :: Judentum, Christentum, Islam
+- Söhne Abrahams :: Ismael und Isaak
+- Exodus :: Auszug der Israeliten aus Ägypten
+- Wo erhält Mose die Zehn Gebote? :: Am Berg Sinai
+- Pessach :: Jüdisches Fest zur Erinnerung an die Befreiung aus Ägypten
+- David :: Hirtenjunge, besiegt Goliat, später König in Jerusalem
+- Bund :: Versprechen zwischen Gott und den Menschen
+
 # Weltreligionen im Überblick
 id: weltreligionen
 bereich: Weltreligionen
@@ -359,6 +428,80 @@ Anders als im Hinduismus gibt es kein ewiges Selbst (*Anatman*). Wiedergeburt gl
 - Anatman :: Buddhistische Lehre, dass es kein ewiges Selbst gibt
 - Bodhisattva :: Wesen, das auf dem Weg zur Erleuchtung allen anderen hilft
 
+# Feste im Kirchenjahr
+id: kirchenjahr
+bereich: Christentum
+stufe: 5-7
+kurz: Von Advent bis Ewigkeitssonntag: was Christen wann feiern und welche Geschichten dahinterstehen.
+suche: Kirchenjahr, Advent, Weihnachten, Ostern, Pfingsten, Karfreitag, Himmelfahrt, Fastenzeit, Erntedank, Feiertage, liturgische Farben, Allerheiligen
+verwandt: religion/jesus-und-die-bergpredigt, religion/bibel, religion/weltreligionen, religion/judentum
+
+Das Kirchenjahr beginnt nicht am 1. Januar, sondern am ersten Advent. Seine Feste erzählen das Leben Jesu und die Anfänge der Kirche nach.
+
+## Drei große Festkreise
+
+| Fest | Wann? | Was wird gefeiert? |
+|---|---|---|
+| Advent | vier Sonntage vor Weihnachten | Warten auf die Ankunft Jesu (lateinisch *adventus*) |
+| Weihnachten | 25. Dezember, Heiligabend am 24. | Geburt Jesu in Betlehem |
+| Epiphanias, Dreikönigstag | 6. Januar | Sterndeuter besuchen das Kind |
+| Aschermittwoch | 46 Tage vor Ostern | Beginn der Fastenzeit |
+| Gründonnerstag | vor Ostern | letztes Abendmahl |
+| Karfreitag | vor Ostern | Kreuzigung und Tod Jesu |
+| Ostern | März oder April | Auferstehung Jesu |
+| Christi Himmelfahrt | 40. Tag der Osterzeit | Jesus kehrt zu Gott zurück |
+| Pfingsten | 50. Tag der Osterzeit | Heiliger Geist kommt, Beginn der Kirche |
+
+> Merke: Das wichtigste Fest ist **Ostern**, nicht Weihnachten. Ohne den Glauben an die Auferstehung gäbe es kein Christentum.
+
+## Warum Ostern wandert
+
+Ostern ist am **ersten Sonntag nach dem ersten Vollmond im Frühling**, zwischen dem 22. März und dem 25. April. Himmelfahrt und Pfingsten wandern mit. Ostern hängt mit dem jüdischen **Pessachfest** zusammen, denn in dessen Zeit wurde Jesus gekreuzigt.
+
+Viele orthodoxe Kirchen rechnen mit dem älteren julianischen Kalender. Bei ihnen fallen Ostern und oft auch Weihnachten auf andere Tage.
+
+## Weitere Feste
+
+- **Erntedank:** meist erster Sonntag im Oktober
+- **Reformationstag:** 31. Oktober, evangelisch
+- **Allerheiligen:** 1. November, katholisch
+- **Fronleichnam:** 60. Tag der Osterzeit, katholisch
+- **Totensonntag** oder Ewigkeitssonntag: letzter Sonntag vor dem Advent, evangelisch
+
+## Farben erzählen mit
+
+| Farbe | Bedeutung | Zeit |
+|---|---|---|
+| Violett | Vorbereitung und Nachdenken | Advent, Fastenzeit |
+| Weiß | Freude, Licht | Weihnachten, Ostern |
+| Rot | Feuer, Heiliger Geist, Blut | Pfingsten |
+| Grün | Hoffnung, Wachsen | übrige Zeit |
+
+## Bräuche
+
+Vieles kam erst spät dazu. Der **Adventskranz** stammt von Johann Hinrich Wichern, der ihn 1839 für Kinder in Hamburg aufhängte. Das **Ei** steht für neues Leben. Der Osterhase und der Weihnachtsmann kommen in der Bibel nicht vor.
+
+> Fehler: Von *drei Königen* steht nichts in der Bibel. Matthäus schreibt von Sterndeutern und nennt keine Zahl. Drei wurden es wegen der drei Geschenke Gold, Weihrauch und Myrrhe.
+
+## Aufgaben
+? Bringe in die richtige Reihenfolge des Kirchenjahres: Ostern, Advent, Pfingsten, Weihnachten, Karfreitag.
+! Advent, Weihnachten, Karfreitag, Ostern, Pfingsten.
+? Ostersonntag ist am 28. März 2027. Wann ist Pfingstsonntag?
+! 49 Tage später, denn der Ostersonntag zählt als erster Tag: 16. Mai 2027.
+? Warum ist der Karfreitag ein stiller Feiertag?
+! Christen erinnern sich an den Tod Jesu am Kreuz. In den Ländern gelten deshalb besondere Regeln, zum Beispiel Einschränkungen für Tanzveranstaltungen.
+? Was könnte jemand an Weihnachten feiern, der nicht an Gott glaubt?
+! Zum Beispiel Familie, Frieden, Licht in der dunklen Zeit und das Schenken. Der religiöse Kern, die Geburt Jesu, fehlt dann.
+
+## Karten
+- Beginn des Kirchenjahres :: Erster Advent
+- Wichtigstes christliches Fest :: Ostern, Auferstehung Jesu
+- Pfingsten :: Kommen des Heiligen Geistes, Beginn der Kirche
+- Termin von Ostern :: Erster Sonntag nach dem ersten Frühlingsvollmond
+- Karfreitag :: Kreuzigung und Tod Jesu
+- Farbe der Vorbereitung :: Violett
+- Advent wörtlich :: Ankunft
+
 # Jesus und die Bergpredigt
 id: jesus-und-die-bergpredigt
 bereich: Christentum
@@ -508,6 +651,69 @@ Gemeinsam sind Bibel, Taufe, Vaterunser und Glaubensbekenntnis. Die Bewegung fü
 - Augsburger Religionsfrieden :: 1555, der Landesherr bestimmt die Konfession
 - Evangelische Sakramente :: Taufe und Abendmahl
 - Ökumene :: Bewegung für die Einheit der christlichen Kirchen
+
+# Schöpfung und Verantwortung
+id: schoepfung
+bereich: Gottesfrage
+stufe: 6-10
+kurz: Zwei biblische Schöpfungserzählungen, ihr Verhältnis zur Naturwissenschaft und was daraus für die Umwelt folgt.
+suche: Schöpfung, Genesis, Adam und Eva, Urknall, Evolution und Glaube, Kreationismus, Bewahrung der Schöpfung, Ebenbild Gottes, Schöpfungsbericht, Umwelt
+verwandt: religion/bibel, bio/evolution, philosophie/tierethik, geo/klimawandel
+
+Die Bibel beginnt mit einem Gedicht über den Anfang der Welt. Und direkt danach mit einer zweiten, ganz anderen Erzählung. Schon das zeigt: Sie will kein Protokoll sein.
+
+## Zwei Erzählungen
+
+| | Genesis 1 | Genesis 2 |
+|---|---|---|
+| Form | feierlich, sieben Tage, Refrain *Und Gott sah, dass es gut war* | erzählend, mit Garten und Gespräch |
+| Anfang | Wasser und Finsternis | trockene Erde |
+| Reihenfolge | Licht, Himmel, Land und Pflanzen, Gestirne, Tiere, Menschen | Mensch, Garten, Tiere, zweiter Mensch |
+| Menschen | Mann und Frau zugleich, **Ebenbild Gottes** | aus Erde geformt, sollen den Garten *bebauen und bewahren* |
+| Entstehung | vermutlich 6. Jh. v. Chr. | wohl älter, genaue Zeit umstritten |
+
+Genesis 1 entstand wahrscheinlich, als viele Juden in **Babylon** im Exil lebten. Dort galten Sonne und Mond als Götter. Die Bibel nennt sie nur *Lampen*. Das war eine mutige Aussage: Es gibt einen Gott, und die Welt ist gut.
+
+## Glaube und Naturwissenschaft
+
+```svg Zwei Arten von Fragen
+<svg viewBox="0 0 560 150">
+<rect class="s-a" x="10" y="14" width="260" height="122" rx="10"/><rect class="s-c" x="290" y="14" width="260" height="122" rx="10"/>
+<text class="s-tb" x="140" y="42" text-anchor="middle">Naturwissenschaft</text><text class="s-tb" x="420" y="42" text-anchor="middle">Glaube</text>
+<text class="s-t" x="140" y="70" text-anchor="middle">Wie ist es entstanden?</text><text class="s-t" x="420" y="70" text-anchor="middle">Wozu ist alles da?</text>
+<text class="s-t" x="140" y="94" text-anchor="middle">messen, prüfen, erklären</text><text class="s-t" x="420" y="94" text-anchor="middle">deuten, vertrauen, danken</text>
+<text class="s-tm" x="140" y="120" text-anchor="middle">Urknall, Evolution</text><text class="s-tm" x="420" y="120" text-anchor="middle">Sinn, Würde, Verantwortung</text>
+</svg>
+```
+
+Nach heutigem Wissen begann das Universum vor etwa **13,8 Milliarden Jahren** mit dem Urknall, die Erde ist rund 4,5 Milliarden Jahre alt. Die großen Kirchen in Deutschland sehen darin keinen Widerspruch zum Glauben. Die Idee des Urknalls stammt sogar von einem Priester und Physiker, **Georges Lemaître**.
+
+**Kreationisten** nehmen die Bibel wörtlich und lehnen die Evolution ab. Andere Menschen kommen ganz ohne Gott aus. Über das *Wozu* lässt sich mit Messungen nicht entscheiden.
+
+> Fehler: *Die Bibel sagt, die Erde ist 6000 Jahre alt.* Diese Zahl steht nirgends in der Bibel. Gelehrte haben sie später aus Lebensaltern errechnet.
+
+## Herrschen oder bewahren?
+
+In Genesis 1 heißt es, der Mensch solle über die Tiere *herrschen*. Lange wurde das als Freibrief verstanden. Heute lesen es viele wie den Auftrag eines guten Hirten, zusammen mit *bebauen und bewahren* aus Genesis 2. Auch im Islam gilt der Mensch als **Kalif**, also als Statthalter, der für die Erde verantwortlich ist. Judentum und Christentum kennen den Ruhetag, an dem auch die Natur aufatmen soll.
+
+## Aufgaben
+? Nenne zwei Unterschiede zwischen Genesis 1 und Genesis 2.
+! In Genesis 1 entsteht der Mensch am Schluss, in Genesis 2 vor den Tieren. Genesis 1 ist feierlich nach Tagen gegliedert, Genesis 2 erzählt eine Geschichte im Garten.
+? Welche Frage beantwortet eher die Naturwissenschaft, welche eher der Glaube? a) Wie alt ist die Erde? b) Hat mein Leben einen Sinn? c) Wie entstehen Arten?
+! a) und c) Naturwissenschaft, b) Glaube oder Philosophie.
+? Was folgt daraus, dass alle Menschen Ebenbild Gottes sind?
+! Jeder Mensch hat dieselbe Würde, egal welche Herkunft, welches Geschlecht oder welche Fähigkeiten er hat.
+? Plane eine Aktion zur Bewahrung der Schöpfung an deiner Schule.
+! Zum Beispiel ein Tauschregal für Kleidung, ein Wildblumenbeet oder ein plastikfreies Schulfest. Wichtig ist, wer mitmacht und woran ihr den Erfolg messt.
+
+## Karten
+- Zahl der Schöpfungserzählungen in der Genesis :: Zwei, Genesis 1 und Genesis 2
+- Ebenbild Gottes :: Aussage über die gleiche Würde aller Menschen
+- Wo entstand Genesis 1 vermutlich? :: Im babylonischen Exil, 6. Jh. v. Chr.
+- Kreationismus :: Wörtliches Verständnis der Bibel, lehnt die Evolution ab
+- Alter des Universums :: Etwa 13,8 Milliarden Jahre
+- bebauen und bewahren :: Auftrag an den Menschen in Genesis 2,15
+- Kalif im Koran :: Mensch als Statthalter mit Verantwortung für die Erde
 
 # Die Theodizee-Frage
 id: theodizee

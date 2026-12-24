@@ -127,9 +127,10 @@ function rationalRoot(a) {
 }
 
 /* ---------- 3. Rechenweg anzeigen ---------- */
-// Schritt: [Formel, Erklärung]
+// Schritt: [Formel, Beschriftung, Warum? (sonst sucht erkSchritt passend zur Beschriftung)]
 function r2Way(steps) {
-  return el('ol', { class: 'cx-way r2-way' }, steps.filter(Boolean).map(([t, why]) => el('li', {}, t && el('span', { class: 'cx-eqs' }, cxRender(t)), why && el('small', {}, why))));
+  const seen = new Set(), einmal = (t) => (!t || seen.has(t) ? null : (seen.add(t), t));   // gleiche Erklärung nur einmal anbieten
+  return el('ol', { class: 'cx-way r2-way' }, steps.filter(Boolean).map(([t, why, warum]) => erkLi(t, why, einmal(warum || erkSchritt(why, t)))));
 }
 const r2Res = (...lines) => el('div', { class: 'eq-res' }, lines.filter(Boolean).map((l) => (l instanceof Node ? l : el('div', {}, Array.isArray(l) ? [el('b', {}, cxRender(l[0])), l[1] && el('span', { class: 'eq-as' }, l[1])] : l))));
 const r2Note = (t) => el('p', { class: 'muted small' }, t);
@@ -263,7 +264,7 @@ function solveEq(raw) {
     }
     const out = roots.filter((x) => !den || Math.abs(den.reduceRight((s, c) => s * x.v + qVal(c), 0)) > 1e-9);
     if (out.length < roots.length) steps.push([null, `${roots.filter((x) => !out.includes(x)).map((x) => `${v} = ${x.t}`).join(' und ')} fällt weg, weil dort der Nenner 0 ist.`]);
-    const nodes = [out.length ? r2Res(...rootLines(out, v)) : r2Res('Keine reelle Lösung'), r2Way(steps)];
+    const nodes = [out.length ? r2Res(...rootLines(out, v)) : r2Res('Keine reelle Lösung'), erkGleichung(L, R, v, deg, out, den, out.length < roots.length), r2Way(steps)];
     if (deg > 1 && !den) {
       const f = factorText(N, v); if (f) nodes.push(el('p', { class: 'r2-extra' }, 'Faktorisiert: ', cxRender(`${f} = 0`)));
       nodes.push(el('button', { class: 'btn small-btn', onclick: () => r2ToGraph(uText(N, v).split(v).join('x')) }, uiIcon('chart-line'), ' Als Graph zeigen'));
@@ -290,7 +291,7 @@ function solveFormula(raw, L, R, vars) {
   if (left !== pw) steps.push([`${pw} = ${t}`, `Durch ${pText(a)} teilen`]);
   let last = `${want} = ${t}`;
   if (e > 1) { last = `${want} = ${e === 2 ? '√' : '∛'}(${t})`; steps.push([last, e === 2 ? 'Wurzel ziehen (bei Größen wie Längen zählt nur das Plus)' : 'Dritte Wurzel ziehen']); }
-  return [pick, r2Res([last]), r2Way(steps)];
+  return [pick, r2Res([last]), erkFormel(want), r2Way(steps)];
 }
 // Als Produkt schreiben, z. B. 2·(x − 1)·(x + 3)
 function factorText(a, v) {
@@ -348,7 +349,7 @@ function solveIneq(raw) {
     const text = runs.map((r) => (r.from === r.to ? `${v} = ${t(r.from)}` : r.from === 0 && r.to === spots.length - 1 ? null : r.from === 0 ? `${v} ${le} ${t(r.to)}` : r.to === spots.length - 1 ? `${v} ${ge} ${t(r.from)}` : `${t(r.from)} ${le} ${v} ${le} ${t(r.to)}`));
     const all = text.includes(null);
     const lines = !runs.length ? ['Keine Lösung'] : all ? ['Stimmt für jede Zahl.'] : text.map((x, i) => (i ? el('div', {}, el('span', { class: 'eq-as eq-or' }, 'oder'), el('b', {}, cxRender(x))) : [x]));
-    return [r2Res(...lines), runs.length > 0 && !all && numberLine(roots, runs, eq, spots.length - 1), r2Way(steps)].filter(Boolean);
+    return [r2Res(...lines), runs.length > 0 && !all && numberLine(roots, runs, eq, spots.length - 1), erkUngleichung(v, op, text, all, !runs.length, N.length - 1), r2Way(steps)].filter(Boolean);
   } catch (e) { return [errBox(e instanceof R2Error ? e.message : 'Das kann ich so nicht lösen. Es gehen Ungleichungen mit x, Zahlen und Hochzahlen.')]; }
 }
 function r2Svg(cls, w, h, inner, label) { const t = document.createElement('template'); t.innerHTML = `<svg viewBox="0 0 ${w} ${h}" class="${cls}" role="img" aria-label="${label}">${inner}</svg>`; return t.content.firstChild; }
@@ -400,9 +401,9 @@ function solveSys(eqs) {
     const rows = ps.map((p) => [...vars.map((v) => p.get(`${v}1`)?.c || Q0), qNeg(p.get('')?.c || Q0)]);
     const steps = rows.map((r, i) => [`${pText(pOf(...vars.map((v, k) => ({ c: r[k], m: { [v]: 1 } }))))} = ${qText(r[vars.length])}`, `Gleichung ${ROM[i]}`]);
     const g = gaussSteps(rows, vars, steps);
-    if (g.none) return [r2Res('Keine Lösung: Eine Zeile ist ein Widerspruch.'), r2Way(steps)];
-    if (g.many) return [r2Res('Unendlich viele Lösungen. Es bleibt übrig:', ...g.many.map((t) => [t])), r2Way(steps)];
-    return [r2Res(...vars.map((v, i) => { const t = qText(g.sol[i]), d = fmtNum(qVal(g.sol[i])); return [`${v} = ${t}`, t === d ? null : `${cxIsExact(qVal(g.sol[i]), d) ? '=' : '≈'} ${d}`]; })), r2Way(steps)];
+    if (g.none) return [r2Res('Keine Lösung: Eine Zeile ist ein Widerspruch.'), erkSystem(vars, 'none'), r2Way(steps)];
+    if (g.many) return [r2Res('Unendlich viele Lösungen. Es bleibt übrig:', ...g.many.map((t) => [t])), erkSystem(vars, 'many'), r2Way(steps)];
+    return [r2Res(...vars.map((v, i) => { const t = qText(g.sol[i]), d = fmtNum(qVal(g.sol[i])); return [`${v} = ${t}`, t === d ? null : `${cxIsExact(qVal(g.sol[i]), d) ? '=' : '≈'} ${d}`]; })), erkSystem(vars), r2Way(steps)];
   } catch (e) { return e instanceof R2Error ? [errBox(e.message)] : solveSystem(eqs); }
 }
 
@@ -450,7 +451,7 @@ function termOut(raw) {
         const bad = polyRoots(d, v, []); if (bad.length) rows.push([bad.map((r) => `${v} ≠ ${r.t}`).join(' ; '), 'Dort wäre der Nenner 0']);
       }
     }
-    return [el('div', { class: 'r2-rows' }, rows.map(([t, w]) => el('div', {}, el('small', {}, w), el('b', {}, cxRender(t))))), steps.length > 0 && r2Way(steps)].filter(Boolean);
+    return [el('div', { class: 'r2-rows' }, rows.map(([t, w]) => el('div', {}, el('small', {}, w), el('b', {}, cxRender(t))))), erkTerm(raw, !pConst(T.d) || rows[0][1] === 'Gekürzt', rows.some(([, w]) => /^Als Produkt/.test(w))), steps.length > 0 && r2Way(steps)].filter(Boolean);
   } catch (e) { return [errBox(e instanceof R2Error ? e.message : 'Hier gehen Buchstaben, Zahlen, Klammern, + − · : und Hochzahlen.')]; }
 }
 
@@ -493,23 +494,23 @@ const PROZ = [['w', 'Prozentwert'], ['p', 'Prozentsatz'], ['g', 'Grundwert'], ['
 function renderProz() {
   const tab = xs('pzTab', 'w'), need = (...v) => { if (v.some((x) => x === null)) r2Fail('Füll alle Felder aus.'); return v; };
   const { res, run } = r2Live(() => {
-    if (tab === 'w') { const [G, p] = need(r2Get('pzG', '80'), r2Get('pzP', '15')), W = G * p / 100; return [r2Res([`W ${r2Eq(W)} ${r2N(W)}`]), r2Way([['W = G · p/100', 'Prozentwert = Grundwert mal Prozentsatz'], [`W = ${r2P(G)} · ${r2P(p)}/100 = ${r2N(W)}`, 'Einsetzen'], [null, `Im Kopf: 1 % von ${r2N(G)} ist ${r2N(G / 100)}, 10 % sind ${r2N(G / 10)}.`]])]; }
-    if (tab === 'p') { const [G, W] = need(r2Get('pzG', '80'), r2Get('pzW', '12')); if (!G) r2Fail('Der Grundwert darf nicht 0 sein.'); const p = W / G * 100; return [r2Res([`p ${r2Eq(p)} ${r2N(p, 6)} %`]), r2Way([['p = W/G · 100', 'Prozentsatz = Prozentwert durch Grundwert, mal 100'], [`p = ${r2N(W)}/${r2N(G)} · 100 ${r2Eq(p)} ${r2N(p, 6)}`, 'Einsetzen']])]; }
-    if (tab === 'g') { const [W, p] = need(r2Get('pzW', '12'), r2Get('pzP', '15')); if (!p) r2Fail('Der Prozentsatz darf nicht 0 sein.'); const G = W / p * 100; return [r2Res([`G ${r2Eq(G)} ${r2N(G)}`]), r2Way([['G = W/p · 100', 'Erst auf 1 % rechnen, dann mal 100'], [`1 % ${r2Eq(W / p)} ${r2N(W / p)}`, `${r2N(W)} durch ${r2N(p)}`], [`G ${r2Eq(G)} ${r2N(G)}`, 'Mal 100']])]; }
+    if (tab === 'w') { const [G, p] = need(r2Get('pzG', '80'), r2Get('pzP', '15')), W = G * p / 100; return [r2Res([`W ${r2Eq(W)} ${r2N(W)}`]), erkProzent('w', { G, p, W }), r2Way([['W = G · p/100', 'Prozentwert = Grundwert mal Prozentsatz'], [`W = ${r2P(G)} · ${r2P(p)}/100 = ${r2N(W)}`, 'Einsetzen'], [null, `Im Kopf: 1 % von ${r2N(G)} ist ${r2N(G / 100)}, 10 % sind ${r2N(G / 10)}.`]])]; }
+    if (tab === 'p') { const [G, W] = need(r2Get('pzG', '80'), r2Get('pzW', '12')); if (!G) r2Fail('Der Grundwert darf nicht 0 sein.'); const p = W / G * 100; return [r2Res([`p ${r2Eq(p)} ${r2N(p, 6)} %`]), erkProzent('p', { G, p, W }), r2Way([['p = W/G · 100', 'Prozentsatz = Prozentwert durch Grundwert, mal 100'], [`p = ${r2N(W)}/${r2N(G)} · 100 ${r2Eq(p)} ${r2N(p, 6)}`, 'Einsetzen']])]; }
+    if (tab === 'g') { const [W, p] = need(r2Get('pzW', '12'), r2Get('pzP', '15')); if (!p) r2Fail('Der Prozentsatz darf nicht 0 sein.'); const G = W / p * 100; return [r2Res([`G ${r2Eq(G)} ${r2N(G)}`]), erkProzent('g', { G, p, W }), r2Way([['G = W/p · 100', 'Erst auf 1 % rechnen, dann mal 100'], [`1 % ${r2Eq(W / p)} ${r2N(W / p)}`, `${r2N(W)} durch ${r2N(p)}`], [`G ${r2Eq(G)} ${r2N(G)}`, 'Mal 100']])]; }
     if (tab === 'ch') {
       const [G, p] = need(r2Get('pzG', '80'), r2Get('pzC', '-20')), q = 1 + p / 100, N = G * q;
-      return [r2Res([`${r2N(N)}`, `Unterschied: ${r2N(N - G)}`]), r2Way([[`q = 1 ${p < 0 ? '−' : '+'} ${r2N(Math.abs(p))}/100 = ${r2N(q)}`, `${p < 0 ? 'Abnahme' : 'Zunahme'}: Es bleiben ${r2N(100 + p)} % vom Anfang`], [`${r2P(G)} · ${r2N(q)} = ${r2N(N)}`, 'Anfangswert mal Faktor'], q > 0 && p ? [`${r2N(N)} : ${r2N(q)} = ${r2N(G)}`, 'Rückwärts: durch den Faktor teilen, nicht dieselben Prozent abziehen'] : null])];
+      return [r2Res([`${r2N(N)}`, `Unterschied: ${r2N(N - G)}`]), erkProzent('ch', { G, p }), r2Way([[`q = 1 ${p < 0 ? '−' : '+'} ${r2N(Math.abs(p))}/100 = ${r2N(q)}`, `${p < 0 ? 'Abnahme' : 'Zunahme'}: Es bleiben ${r2N(100 + p)} % vom Anfang`], [`${r2P(G)} · ${r2N(q)} = ${r2N(N)}`, 'Anfangswert mal Faktor'], q > 0 && p ? [`${r2N(N)} : ${r2N(q)} = ${r2N(G)}`, 'Rückwärts: durch den Faktor teilen, nicht dieselben Prozent abziehen'] : null])];
     }
-    if (tab === 'z') { const [K, p, t] = need(r2Get('pzK', '500'), r2Get('pzP2', '3'), r2Get('pzT', '180')), Z = K * p / 100 * t / 360; return [r2Res([`Z ${r2Eq(Z)} ${r2N(Z, 7)} €`]), r2Way([['Z = K · p/100 · t/360', 'Tageszinsen, ein Zinsjahr hat 360 Tage'], [`Z = ${r2N(K)} · ${r2P(p)}/100 · ${r2N(t)}/360 ${r2Eq(Z)} ${r2N(Z, 7)}`, 'Einsetzen'], [null, `Im ganzen Jahr wären es ${r2N(K * p / 100)} €.`]])]; }
+    if (tab === 'z') { const [K, p, t] = need(r2Get('pzK', '500'), r2Get('pzP2', '3'), r2Get('pzT', '180')), Z = K * p / 100 * t / 360; return [r2Res([`Z ${r2Eq(Z)} ${r2N(Z, 7)} €`]), erkProzent('z', { t }), r2Way([['Z = K · p/100 · t/360', 'Tageszinsen, ein Zinsjahr hat 360 Tage'], [`Z = ${r2N(K)} · ${r2P(p)}/100 · ${r2N(t)}/360 ${r2Eq(Z)} ${r2N(Z, 7)}`, 'Einsetzen'], [null, `Im ganzen Jahr wären es ${r2N(K * p / 100)} €.`]])]; }
     if (tab === 'zz') {
       const [K, p, n] = need(r2Get('pzK', '500'), r2Get('pzP2', '3'), r2Get('pzJ', '10')), q = 1 + p / 100; if (n < 0 || n > 1000) r2Fail('Wähl zwischen 0 und 1000 Jahren.');
       const E = K * q ** n, two = p > 0 ? Math.log(2) / Math.log(q) : null, ys = Array.from({ length: Math.min(Math.floor(n), 60) + 1 }, (_, i) => K * q ** i), hi = Math.max(...ys);
       const plot = ys.length > 1 && hi > 0 && r2Svg('r2-bars', 320, 90, ys.map((y, i) => `<rect x="${(4 + i * 312 / ys.length).toFixed(1)}" width="${(312 / ys.length * 0.72).toFixed(1)}" y="${(84 - y / hi * 78).toFixed(1)}" height="${(y / hi * 78).toFixed(1)}" rx="1.500"/>`).join(''), 'Guthaben in jedem Jahr');
-      return [r2Res([`K${sub(Math.round(n))} ≈ ${fmtNum(Math.round(E * 100) / 100, 12)} €`, `davon Zinsen: ${fmtNum(Math.round((E - K) * 100) / 100, 12)} €`]), plot, r2Way([['K = K₀ · q^n', `q = 1 + p/100 = ${r2N(q)}`], [`K = ${r2N(K)} · ${r2N(q)}^${r2N(n)}`, 'Einsetzen'], two && two < 1000 ? [null, `Verdoppelt hat sich das Geld nach etwa ${fmtNum(two, 3)} Jahren.`] : null])];
+      return [r2Res([`K${sub(Math.round(n))} ≈ ${fmtNum(Math.round(E * 100) / 100, 12)} €`, `davon Zinsen: ${fmtNum(Math.round((E - K) * 100) / 100, 12)} €`]), plot, n > 1 && p > 0 ? erkProzent('zz', { K, p, n }) : null, r2Way([['K = K₀ · q^n', `q = 1 + p/100 = ${r2N(q)}`], [`K = ${r2N(K)} · ${r2N(q)}^${r2N(n)}`, 'Einsetzen'], two && two < 1000 ? [null, `Verdoppelt hat sich das Geld nach etwa ${fmtNum(two, 3)} Jahren.`] : null])];
     }
     const [a, b, c] = need(r2Get('d3a', '4'), r2Get('d3b', '6'), r2Get('d3c', '10')), anti = xs('d3art', 'pro') === 'anti'; if (!a || !c) r2Fail('Die Mengen dürfen nicht 0 sein.');
     const one = anti ? a * b : b / a, x = anti ? one / c : one * c, row = (l, r, w) => el('tr', {}, el('td', {}, l), el('td', {}, r), el('td', {}, w || ''));
-    return [r2Res([`x ${r2Eq(x)} ${r2N(x)}`]), el('table', { class: 'r2-d3' }, row(r2N(a), r2N(b)), row('1', r2N(one), anti ? `links : ${r2N(a)}, rechts · ${r2N(a)}` : `beide : ${r2N(a)}`), row(r2N(c), r2N(x), anti ? `links · ${r2N(c)}, rechts : ${r2N(c)}` : `beide · ${r2N(c)}`))];
+    return [r2Res([`x ${r2Eq(x)} ${r2N(x)}`]), erkProzent('d3', { anti }), el('table', { class: 'r2-d3' }, row(r2N(a), r2N(b)), row('1', r2N(one), anti ? `links : ${r2N(a)}, rechts · ${r2N(a)}` : `beide : ${r2N(a)}`), row(r2N(c), r2N(x), anti ? `links · ${r2N(c)}, rechts : ${r2N(c)}` : `beide · ${r2N(c)}`))];
   });
   const F = { G: () => r2Field('pzG', '80', tab === 'ch' ? 'Anfangswert' : 'Grundwert G (das Ganze)', run), P: () => r2Field('pzP', '15', 'Prozentsatz p', run, '%'), W: () => r2Field('pzW', '12', 'Prozentwert W (der Anteil)', run), C: () => r2Field('pzC', '-20', 'Änderung (minus = weniger)', run, '%'), K: () => r2Field('pzK', '500', 'Kapital K', run, '€'), P2: () => r2Field('pzP2', '3', 'Zinssatz p im Jahr', run, '%'), T: () => r2Field('pzT', '180', 'Tage t', run), J: () => r2Field('pzJ', '10', 'Jahre n', run) };
   const fields = { w: ['G', 'P'], p: ['G', 'W'], g: ['W', 'P'], ch: ['G', 'C'], z: ['K', 'P2', 'T'], zz: ['K', 'P2', 'J'] }[tab];
@@ -545,7 +546,7 @@ function renderUmr() {
     const how = from === to ? null : cat === 'temp' ? tempHow[from + to] : cat === 'ang' ? (from === '°' ? 'mal π, geteilt durch 180' : 'mal 180, geteilt durch π') : `1 ${big ? from : to} ${r2Eq(f)} ${r2N(f)} ${big ? to : from}, also ${big ? 'mal' : 'geteilt durch'} ${r2N(f)}`;
     return [el('div', { class: 'eq-res r2-big' }, el('b', {}, `${r2N(y)} ${to}`), how && el('span', { class: 'eq-as' }, how)),
       el('div', { class: 'r2-units' }, Object.keys(us).filter((u) => u !== from && u !== to).map((u) => el('button', { onclick: () => { setX(`ub_${cat}`, u); renderCalc(); } }, el('b', {}, r2N(conv(v, from, u), 7)), el('span', {}, u)))),
-      cat === 'time' && v * us[from] >= 60 && v * us[from] < 1e9 ? r2Note(`Als Zeitangabe: ${clock(v * us[from])}`) : null];
+      cat === 'time' && v * us[from] >= 60 && v * us[from] < 1e9 ? r2Note(`Als Zeitangabe: ${clock(v * us[from])}`) : null, erkEinheit(cat, big, from === to)];
   });
   const clock = (s) => { const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), r = cxClean(s % 60); return [d && `${d} ${d === 1 ? 'Tag' : 'Tage'}`, h && `${h} h`, m && `${m} min`, r && `${fmtNum(r, 4)} s`].filter(Boolean).join(' '); };
   const sel = (key, cur, name) => el('select', { class: 'calc-field', 'aria-label': name, onchange: (e) => { setX(key, e.target.value); renderCalc(); } }, Object.keys(us).map((u) => el('option', { value: u, selected: u === cur }, u)));
@@ -607,8 +608,8 @@ function shapeCard(id) {
     const put = (t) => t.replace(/√|[a-zα](?![a-z])/g, (c) => (c === '√' ? c : c === 'α' ? r2N(all.w, 6) : all[c] !== undefined ? r2N(all[c], 6) : c));
     const steps = [];
     if (miss) steps.push([`${from[0]} = ${from[3]}`, `Formel für ${from[1].replace(/ \w$/, '')}, nach ${miss === 'w' ? 'α' : miss} umgestellt`], [`${miss === 'w' ? 'α' : miss} ${r2Eq(all[miss])} ${r2N(all[miss], 7)}`, 'Eingesetzt und ausgerechnet']);
-    sh[2].filter((o) => given[o[0]] === undefined).forEach(([k, n, , t]) => steps.push([`${k} = ${t} = ${put(t)} ${r2Eq(all[k])} ${r2N(all[k], 7)}`, n.replace(/ \w$/, '')]));
-    return r2Way(steps);
+    sh[2].filter((o) => given[o[0]] === undefined).forEach(([k, n, , t]) => steps.push([`${k} = ${t} = ${put(t)} ${r2Eq(all[k])} ${r2N(all[k], 7)}`, n.replace(/ \w$/, ''), ERK_FORM[id]?.[k]]));
+    return [erkFigur(id), r2Way(steps)];
   });
   for (const k in names) inputs[k] = field(key(k), sh[1][k] ? demo[k] : '', { inputmode: 'decimal' }, run);
   return el('div', { class: 'card' }, el('div', { class: 'r2-shape' }, el('div', {}, el('h2', {}, sh[0]), r2Note('Trag ein, was du kennst, und lass den Rest leer. Das Leere wird ausgerechnet, auch rückwärts.')), r2Svg('r2-fig', 100, 82, sh[3], sh[0])),
@@ -656,7 +657,7 @@ function triCard() {
       const kind = [Math.abs(big - 90) < 1e-6 ? 'rechtwinklig' : big > 90 ? 'stumpfwinklig' : 'spitzwinklig', new Set([t.a, t.b, t.c].map((x) => x.toFixed(6))).size === 1 ? 'gleichseitig' : new Set([t.a, t.b, t.c].map((x) => x.toFixed(6))).size === 2 ? 'gleichschenklig' : null].filter(Boolean).join(' und ');
       return [sols.length > 1 && el('h3', {}, `Möglichkeit ${i + 1} von 2`), triSvg(t),
         el('div', { class: 'r2-units flat' }, [...['a', 'b', 'c'].map((k) => [k, r2N(t[k], 6)]), ...['α', 'β', 'γ'].map((k) => [k, `${r2N(t[k], 5)}°`]), ['Fläche', r2N(A, 6)], ['Umfang', r2N(t.a + t.b + t.c, 6)], ['Höhe auf c', r2N(2 * A / t.c, 6)]].map(([k, v]) => el('div', {}, el('b', {}, v), el('span', {}, k)))),
-        r2Note(`Das Dreieck ist ${kind}.`), r2Way([...st, [`A = 1/2 · a · b · sin(γ) ≈ ${r2N(A, 6)}`, 'Fläche']])];
+        erkDreieck(t, kind), r2Way([...st, [`A = 1/2 · a · b · sin(γ) ≈ ${r2N(A, 6)}`, 'Fläche', 'Grundseite mal Höhe durch 2. Die Höhe auf a ist b · sin(γ).']])];
     });
   });
   F.forEach(([k, d]) => { inputs[k] = field(`tri_${k}`, d, { inputmode: 'decimal' }, run); });
@@ -689,12 +690,12 @@ function renderZahl() {
       steps.push([`ggT = ${primeText(g)}${primeText(g) === String(g) ? '' : ` = ${g}`}`, 'Alles, was in jeder Zahl steckt']);
       if (k <= 1e12) steps.push([`kgV = ${primeText(k)}${primeText(k) === String(k) ? '' : ` = ${k}`}`, 'Jeder Faktor so oft, wie er höchstens vorkommt']);
       if (ns.length === 2) { let [a, b] = [Math.max(...ns), Math.min(...ns)]; const e = []; while (b && e.length < 9) { e.push(`${a} : ${b} = ${Math.floor(a / b)} Rest ${a % b}`); [a, b] = [b, a % b]; } steps.push([null, `Euklidischer Algorithmus: ${e.join(', ')}.`]); }
-      out.push(r2Res([`ggT = ${g}`], k <= Number.MAX_SAFE_INTEGER ? [`kgV = ${fmtNum(k, 15)}`] : 'Das kgV ist zu groß.', g === 1 && 'Teilerfremd: Die Zahlen haben keinen gemeinsamen Teiler.'), r2Way(steps));
+      out.push(r2Res([`ggT = ${g}`], k <= Number.MAX_SAFE_INTEGER ? [`kgV = ${fmtNum(k, 15)}`] : 'Das kgV ist zu groß.', g === 1 && 'Teilerfremd: Die Zahlen haben keinen gemeinsamen Teiler.'), k <= 1e12 ? erkZahlen(ns, g, k) : null, r2Way(steps));
     }
     ns.forEach((n) => {
       const prime = n > 1 && primes(n).length === 1, div = n <= 1e7 ? divisorsOf(n) : null, sum = [...String(n)].reduce((a, c) => a + Number(c), 0), by = [2, 3, 4, 5, 6, 8, 9, 10].filter((t) => n % t === 0), r = roman(n);
       out.push(el('div', { class: 'r2-num' }, el('h3', {}, fmtNum(n, 13)), el('div', { class: 'x-out' }, [['Primfaktoren', prime ? 'ist eine Primzahl' : cxRender(primeText(n))], div && [`Teiler (${div.length})`, div.length > 40 ? `${div.slice(0, 40).join(', ')} …` : div.join(', ')],
-        ['Teilbar durch', by.length ? by.join(', ') : 'keine der Zahlen 2 bis 10'.replace('2 bis 10', '2, 3, 4, 5, 6, 8, 9, 10')], ['Quersumme', String(sum)], ['Binär', n.toString(2)], ['Hexadezimal', n.toString(16).toUpperCase()], r && ['Römisch', r]].filter(Boolean).map(([a, b]) => el('div', { class: 'x-row' }, el('span', {}, a), el('b', {}, b))))));
+        ['Teilbar durch', by.length ? by.join(', ') : 'keine der Zahlen 2 bis 10'.replace('2 bis 10', '2, 3, 4, 5, 6, 8, 9, 10')], ['Quersumme', String(sum)], ['Binär', n.toString(2)], ['Hexadezimal', n.toString(16).toUpperCase()], r && ['Römisch', r]].filter(Boolean).map(([a, b]) => erkXRow(a, b)))));
     });
     return out;
   });
@@ -741,7 +742,7 @@ function renderSteck() {
     const f = uTrim(co), t = uText(f, 'x'), second = (x) => f.reduce((s, c, e) => s + (e > 1 ? qVal(c) * e * (e - 1) * x ** (e - 2) : 0), 0);
     const wrong = conds.find(([, x, , k]) => (k === 'max' && second(qVal(x)) > 1e-12) || (k === 'min' && second(qVal(x)) < -1e-12));
     return [r2Res([`f(x) = ${t}`]), wrong && r2Note(`Achtung: Bei x = ${qText(wrong[1])} liegt mit diesen Bedingungen ein ${wrong[3] === 'max' ? 'Tiefpunkt' : 'Hochpunkt'} statt ein ${wrong[3] === 'max' ? 'Hochpunkt' : 'Tiefpunkt'}. So eine Funktion gibt es also nicht.`.replace('statt ein ', 'statt einem ')),
-      el('button', { class: 'btn small-btn', onclick: () => r2ToGraph(t) }, uiIcon('chart-line'), ' Als Graph zeigen'), r2Way(steps)];
+      el('button', { class: 'btn small-btn', onclick: () => r2ToGraph(t) }, uiIcon('chart-line'), ' Als Graph zeigen'), erkSteck(), r2Way(steps)];
   });
   if (calc.x.stk === undefined) setX('stk', 'Hochpunkt (0|4)\nTiefpunkt (2|0)');
   const ta = el('textarea', { class: 'calc-field mono', rows: 4, spellcheck: 'false', autocapitalize: 'off', 'aria-label': 'Bedingungen', oninput: (e) => { setX('stk', e.target.value); clearTimeout(run._t); run._t = setTimeout(run, 300); } }); ta.value = calc.x.stk;

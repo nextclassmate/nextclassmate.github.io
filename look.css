@@ -144,8 +144,6 @@ dialog { border-radius: 26px; background: var(--card); box-shadow: 0 30px 80px r
 @media (min-width: 1000px) { .login .login-logo { position: fixed; left: 26px; bottom: 22px; top: auto; right: auto; padding: 0; } .login .login-logo .ml-mono { width: 62px; } .login .login-logo .ml-name { font-size: 18px; } .login .login-logo .ml-slogan { font-size: 13px; } }
 
 /* ---------- Ladebildschirm ---------- */
-.nc-boot { background: var(--bg); color: var(--muted); } .nc-boot-name { color: var(--text); font-size: 26px; font-weight: 800; letter-spacing: -.03em; text-shadow: none; } .nc-boot-name span { animation: none; }
-.nc-boot-bar { width: 120px; height: 4px; background: var(--fill); } .nc-boot-bar i { background: var(--accent); }
 
 /* Alte Bestandteile an den neuen Look angleichen */
 .q-icon .ui-i { width: 17px; height: 17px; }

@@ -111,13 +111,6 @@ function renderCards() {
     el('p', { class: 'k-lead' }, TABS[tab][1]),
     ...TABS[tab][2]());
 }
-// Karten pro Tag in dieser Woche
-function kWeek() {
-  const now = new Date(), mon = addDays(now, -((now.getDay() + 6) % 7));
-  const days = Array.from({ length: 7 }, (_, i) => { const d = iso(addDays(mon, i)), s = state.stats[d] || {}; return { d, n: (s.cards || 0) + (s.quiz || 0) }; });
-  const max = Math.max(10, ...days.map((x) => x.n)), sum = days.reduce((a, x) => a + x.n, 0);
-  return el('div', { class: 'k-week', role: 'img', 'aria-label': `Diese Woche ${sum} Karten geübt` }, days.map((x, i) => el('span', { class: x.d === todayIso() ? 'now' : '' }, el('i', { style: `height:${x.n ? Math.max(12, Math.round(100 * x.n / max)) : 5}%`, class: x.n ? 'on' : '' }), 'MDMDFSS'[i])));
-}
 function deckRow(d, tile) {
   const due = d.pack ? 0 : dueCards(d).length, sit = kCount(d)[2];
   return el('button', { type: 'button', class: 'ui-row k-row', onclick: () => { openDeckId = d.id; kt.q = ''; kt.filter = 'alle'; kt.show = 40; renderCards(); window.scrollTo(0, 0); } },
@@ -135,10 +128,10 @@ function ktOwn() {
   return [
     el('div', { class: 'card k-today' },
       el('div', { class: 'k-today-t' }, el('span', { class: 'ui-num' }, due), el('span', {}, due ? (due === 1 ? 'Karte ist heute dran' : 'Karten sind heute dran') : cards ? 'Für heute alles gelernt' : 'Noch keine Karten')),
-      kWeek(),
+      nicoBild(due ? 'liest' : 'daumen'),
       due ? el('button', { type: 'button', class: 'btn primary', onclick: () => startLearn(all, false) }, 'Jetzt lernen') : null),
     el('p', { class: 'ui-label' }, 'Deine Stapel'),
-    el('div', { class: 'ui-group' }, [...all].sort((a, b) => dueCards(b).length - dueCards(a).length).map((d) => deckRow(d, uiTile('layers', subjectColor(d.subject)))),
+    el('div', { class: 'ui-group' }, [...all].sort((a, b) => dueCards(b).length - dueCards(a).length).map((d) => deckRow(d, hwBild(d.subject))),
       el('button', { type: 'button', class: 'ui-row k-add', onclick: () => openDeck() }, uiTile('plus', 'var(--gray)'), el('span', { class: 'ui-row-t' }, el('b', {}, 'Neuer Stapel')))),
     el('details', { class: 'k-how' }, el('summary', {}, 'Wann kommt eine Karte wieder?'),
       el('p', {}, 'Weißt du eine Karte, kommt sie erst nach 1 Tag wieder, dann nach 3, 7, 14 und 30 Tagen. Weißt du sie nicht, übst du sie gleich noch einmal. So lernst du vor allem das, was noch nicht sitzt.')),
@@ -162,7 +155,7 @@ function ktVocab() {
     el('p', { class: 'ui-label' }, 'Themen'),
     el('div', { class: 'ui-group' }, packs.map((d) => deckRow(d, uiTile('book-open', L.color)))),
     el('p', { class: 'ui-label' }, `Deine eigenen ${L.name}-Vokabeln`),
-    el('div', { class: 'ui-group' }, own.map((d) => deckRow(d, uiTile('layers', subjectColor(d.subject)))),
+    el('div', { class: 'ui-group' }, own.map((d) => deckRow(d, hwBild(d.subject))),
       el('button', { type: 'button', class: 'ui-row k-add', onclick: () => kNewLang(lang) }, uiTile('camera', 'var(--gray)'), el('span', { class: 'ui-row-t' }, el('b', {}, 'Vokabelseite abfotografieren'), el('small', {}, 'Oder Liste einfügen und selbst tippen')))),
   ];
 }

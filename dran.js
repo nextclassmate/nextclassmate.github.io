@@ -29,7 +29,8 @@ function drSchultag() {
 }
 // Ein noch nicht gelesenes Thema des Fachs, jeden Tag ein anderes
 function drNaechstes(f) {
-  const l = (wk.index || []).filter((a) => a.f === f && wPasst(a) && !wData().gelesen[`${a.f}/${a.i}`]);
+  const g = parseInt(state.profile?.grade, 10), frei = (wk.index || []).filter((a) => a.f === f && wPasst(a) && !wData().gelesen[`${a.f}/${a.i}`]);
+  const genau = frei.filter((a) => a.v <= g && a.z >= g), l = genau.length ? genau : frei;
   return l.length ? l[(Math.floor(Date.now() / 864e5) * 7) % l.length] : null;
 }
 
@@ -51,7 +52,7 @@ function drTestKarte(neu) {
   const um = (a) => { e.note = (an(a) ? zeilen.filter((z) => z !== a.t) : [...zeilen, a.t]).join('\n'); drW.wahl = true; save(); neu(); };
   const alle = wk.index.filter((a) => a.f === f), passt = alle.filter((a) => wPasst(a) || an(a)), liste = drW.alle || !passt.length ? alle : passt.slice(0, 10);
   return el('section', { class: 'dr-test' },
-    el('div', { class: 'dr-kopf' }, el('div', {}, el('h2', {}, drName(e)), el('p', {}, `${drWann(e.date)}, am ${parseIso(e.date).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}`)),
+    el('div', { class: 'dr-kopf' }, el('div', {}, el('h2', {}, drName(e)), el('p', {}, `${drWann(e.date)}, ${parseIso(e.date).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'long' })}`)),
       themen.length > 0 && el('button', { class: 'nc-more', onclick: () => { drW.wahl = !drW.wahl; drW.alle = false; neu(); } }, wahl ? 'Fertig' : 'Themen ändern')),
     wahl && el('p', { class: 'dr-frage' }, 'Was kommt dran? Wähle ein oder mehrere Themen.'),
     wahl && el('div', { class: 'nc-chips dr-wahl' }, liste.map((a) => el('button', { class: an(a) ? 'active' : '', 'aria-pressed': String(an(a)), onclick: () => um(a) }, a.t)), liste.length < alle.length && el('button', { class: 'dr-mehr', onclick: () => { drW.alle = true; drW.wahl = true; neu(); } }, `Alle ${alle.length} Themen`)),

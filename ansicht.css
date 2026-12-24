@@ -151,3 +151,8 @@ dialog.focus-dlg, dialog.focus-dlg[open] { background: #12151d; color: #f3f4f8; 
   .be-kopf { grid-template-columns: 116px minmax(0, 1fr); gap: 16px; } .be-zahl { font-size: 46px; } .be-level { font-size: 14px; } .td-blick > div { padding: 11px 12px; } .cool-card { grid-template-columns: 104px minmax(0, 1fr); padding-right: 12px; } .cool-card .ui-chip { display: none; }
   .set-zeile { display: block; } .set-zeile > :last-child { margin-top: 10px; } .set-zeile .accent-picker { justify-content: flex-start; }
 }
+.set-zeile .pattern-picker { flex-basis: 470px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 640px) { .dr-kopf { flex-wrap: wrap; gap: 2px 14px; } .set-zeile .pattern-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); } .freeze-info { flex-wrap: wrap; } .freeze-info .btn { width: 100%; } }
+@media (max-width: 699px) { .pv-card:last-child:nth-child(odd) .pv-txt { padding-left: 14px; } }
+.tm-art { align-content: start; }
+#event-themen button, .dr-wahl > button { max-width: 100%; height: auto !important; padding-block: 7px !important; line-height: 1.3; }

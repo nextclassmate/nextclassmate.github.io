@@ -26,7 +26,7 @@ function ncTrack(k, n, force) {
 // Eigenes Feedback geht sofort und einzeln raus, damit wir ehrlich sagen können, ob es angekommen ist
 async function ncFeedbackSenden(text) {
   if (typeof sb !== 'function' || !ncCanSend() || !navigator.onLine) return false;
-  try { await sb('/rest/v1/rpc/log_events', { method: 'POST', body: { pdevice: ncStatsOn() ? ncDevice() : `s-${ncSession}`, pevents: [{ k: 'feedback', n: text.slice(0, 300), v: NC_VER, w: typeof currentView === 'string' ? currentView : '' }] } }); return true; } catch (e) { return false; }
+  try { await sb('/rest/v1/rpc/log_events', { method: 'POST', body: { pdevice: `s-${ncSession}`, pevents: [{ k: 'feedback', n: text.slice(0, 300), v: NC_VER, w: typeof currentView === 'string' ? currentView : '' }] } }); return true; } catch (e) { return false; }
 }
 async function ncFlush() {
   if (!ncQ.length || ncOff || typeof sb !== 'function' || typeof accountsOn !== 'function' || !accountsOn() || !navigator.onLine) return;

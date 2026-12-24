@@ -3592,11 +3592,15 @@ const ClassStore = {
       this.online = true; this.loaded = true;
       this.apply(r);
     } catch (e) {
+      this.changed = false;
       if (e.status === 404 || e.code === 'PGRST202') { this.missing = true; this.online = false; }
       else this.online = true; // offline: zwischengespeicherte Klasse zeigen
     }
     const typing = document.activeElement && document.activeElement.closest && document.activeElement.closest('.compose');
-    if (currentView === 'klasse' && !(typing && !this.changed)) renderKlasse();
+    chatBadge();
+    if (currentView !== 'klasse' || typing) return;
+    if (!this.changed && document.querySelector('.im-area')) return; // Chat: nichts Neues, also nicht neu zeichnen
+    renderKlasse();
   },
   apply(r) {
     const k = state.klasse;
@@ -3611,7 +3615,8 @@ const ClassStore = {
       k.posts = r.posts || [];
       k.pendingJoin = k.pendingJoin && k.pendingJoin !== r.code ? k.pendingJoin : null;
     }
-    if (JSON.stringify([k.cls, k.members, k.posts, k.banned]) !== before) { save(); if (currentView !== 'klasse') render(); }
+    this.changed = JSON.stringify([k.cls, k.members, k.posts, k.banned]) !== before;
+    if (this.changed) { save(); if (currentView !== 'klasse') render(); }
   },
   makeCode() {
     const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -3726,7 +3731,7 @@ const ClassStore = {
 setInterval(() => { if (document.visibilityState === 'visible' && currentView === 'klasse') ClassStore.refresh(); }, 30000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') ClassStore.refresh(); });
 let classFilter = 'all';
-let klasseTab = 'feed';
+let klasseTab = 'chat';
 let composeOpen = false;
 let composeType = 'hw';
 let composeReply = null;
@@ -3871,9 +3876,9 @@ function renderKlasse() {
     return;
   }
   // 3. In der Klasse: oben kompakt, darunter drei Bereiche
-  const posts = k.posts.filter((p) => !isQuick(p) && (classFilter === 'all' || p.type === classFilter));
-  const openQuestions = k.posts.filter((p) => p.type === 'frage' && !isQuick(p) && !k.posts.some((x) => x.replyTo === p.id));
-  const tabs = [['feed', '📰 Neues'], ['chat', '💬 Chat'], ['plan', '🗓 Plan'], ['rank', '🏆 Rang'], ['info', '👥 Klasse']];
+  const posts = k.posts.filter((p) => !isQuick(p) && !chatHidden(p.author) && (classFilter === 'all' || p.type === classFilter));
+  const openQuestions = k.posts.filter((p) => p.type === 'frage' && !isQuick(p) && !chatHidden(p.author) && !k.posts.some((x) => x.replyTo === p.id && !isQuick(x)));
+  const tabs = [['chat', 'Chat'], ['feed', 'Beiträge'], ['plan', '🗓 Plan'], ['rank', '🏆 Rang'], ['info', '👥 Klasse']];
   const header = el('div', { class: 'k-head card' },
     el('div', { class: 'k-avatar' }, (k.cls.name || '?').slice(0, 2).toUpperCase()),
     el('div', { class: 'grow k-title' },
@@ -3881,7 +3886,7 @@ function renderKlasse() {
       el('span', { class: 'muted small' }, `${k.members.length} ${k.members.length === 1 ? 'Mitglied' : 'Mitglieder'} · Code `, el('span', { class: 'k-code' }, k.cls.code))),
     el('button', { class: 'btn primary small-btn', onclick: shareInvite, 'aria-label': 'Einladungslink teilen' }, '🔗 Einladen'));
   const tabBar = el('div', { class: 'segmented k-tabs' }, tabs.map(([id, n]) =>
-    el('button', { class: klasseTab === id ? 'active' : '', onclick: () => { klasseTab = id; renderKlasse(); } }, n)));
+    el('button', { class: klasseTab === id ? 'active' : '', onclick: () => { klasseTab = id; renderKlasse(); } }, n, id === 'chat' && klasseTab !== 'chat' && chatUnread() > 0 && el('span', { class: 'im-count' }, String(chatUnread())))));
   let body = [];
   if (klasseTab === 'feed') {
     body = [
@@ -3894,14 +3899,13 @@ function renderKlasse() {
         el('div', { class: 'compose-types' }, Object.entries(POST_TYPES).map(([id, t]) => el('button', {
           class: 'ct', onclick: () => openCompose(id),
         }, el('span', {}, t.icon), t.name)))),
-      chatTeaser(),
       el('div', { class: 'feed-filter' }, [['all', 'Alle'], ['hw', 'Hausaufgaben'], ['test', 'Tests'], ['protokoll', 'Protokolle'], ['frage', 'Fragen']].map(([id, n]) =>
         el('button', { class: `chip-pick plain ${classFilter === id ? 'on' : ''}`, onclick: () => { classFilter = id; renderKlasse(); } }, n))),
       posts.length ? feedByDay(posts) : el('div', { class: 'empty-state' }, classFilter === 'all' ? 'Noch nichts hier. Teil die erste Hausaufgabe!' : 'Dazu gibt es noch nichts.'),
     ];
   } else if (klasseTab === 'chat') {
-    body = [quickChatCard()];
-} else if (klasseTab === 'plan') {
+    body = [composeOpen ? composeCard() : chatView()];
+  } else if (klasseTab === 'plan') {
     body = classPlanBody();
   } else if (klasseTab === 'rank') {
     body = [rankCard()];
@@ -3915,20 +3919,23 @@ function renderKlasse() {
       el('div', { class: 'card' },
         el('h2', {}, `Mitglieder (${k.members.length})`),
         el('ul', { class: 'k-members' }, k.members.map((m) => el('li', {}, el('span', { class: 'avatar' }, (m.name || '?').slice(0, 1).toUpperCase()), el('span', { class: 'grow' }, m.name, m.me ? ' (du)' : ''), m.name === k.cls.owner && el('span', { class: 'chip' }, 'Gründer'),
+          !m.me && el('button', { class: 'btn small-btn report', title: chatHidden(m.name) ? 'Wieder anzeigen' : 'Für mich ausblenden', 'aria-label': chatHidden(m.name) ? `${m.name} wieder anzeigen` : `${m.name} für mich ausblenden`, 'aria-pressed': String(chatHidden(m.name)), onclick: () => { chatHide(m.name, !chatHidden(m.name)); renderKlasse(); } }, uiIcon(chatHidden(m.name) ? 'eye-off' : 'eye')),
           k.cls.owner === k.username && !m.me && el('button', { class: 'btn small-btn report', title: 'Aus der Klasse entfernen', 'aria-label': `${m.name} aus der Klasse entfernen`, onclick: () => {
             if (!confirm(`${m.name} aus der Klasse entfernen und sperren? Die Beiträge werden ausgeblendet.`)) return;
             ClassStore.ban(m.name).then(() => toast(`${m.name} wurde entfernt`)).catch((x) => toast(classErrorText(x))).finally(renderKlasse);
-          } }, uiIcon('ban')))))),
+          } }, uiIcon('ban'))))),
+        k.members.length > 1 && el('p', { class: 'muted small' }, 'Mit dem Auge blendest du jemanden für dich aus. Nur du siehst diese Person nicht mehr. Bei Mobbing bitte zusätzlich melden.')),
       k.cls.desc && el('div', { class: 'card' }, el('h2', {}, 'Beschreibung'), el('p', {}, k.cls.desc)),
       el('div', { class: 'card rules' },
         el('h2', {}, 'Klassen-Regeln'),
         el('ul', {}, el('li', {}, 'Kein Mobbing, keine Beleidigungen.'), el('li', {}, 'Keine privaten Daten oder Fotos von Personen.'), el('li', {}, 'Nur Schulsachen. Unpassendes mit ⚑ melden.')),
         el('a', { href: 'rechtliches.html#nutzung', class: 'small' }, 'Alle Nutzungsbedingungen ›')),
-      el('button', { class: 'btn danger', onclick: () => { if (confirm(`Klasse „${k.cls.name}“ verlassen?`)) { ClassStore.leave().catch((x) => toast(classErrorText(x))).finally(() => { klasseTab = 'feed'; renderKlasse(); }); } } }, 'Klasse verlassen'),
+      el('button', { class: 'btn danger', onclick: () => { if (confirm(`Klasse „${k.cls.name}“ verlassen?`)) { ClassStore.leave().catch((x) => toast(classErrorText(x))).finally(() => { klasseTab = 'chat'; renderKlasse(); }); } } }, 'Klasse verlassen'),
       preview,
     ];
   }
   fill(box, header, tabBar, ...body);
+  chatMounted();
 }
 /* Klassen-Stundenplan */
 let classPlanWeek = 0; // 0 = diese Woche, 1 = nächste
@@ -4076,95 +4083,6 @@ function feedByDay(posts) {
   }
   return el('div', { class: 'feed' }, groups.map((g) => [el('p', { class: 'feed-day' }, g.label), ...g.items.map(postCard)]).flat());
 }
-/* Schnell-Chat wie in Spielen: feste Nachrichten mit einem Tipp, ohne freie Texteingabe */
-const QUICK_MSGS = ['Was haben wir auf? 📚', 'Fällt morgen was aus? 🤔', 'Kann jemand die Hausaufgabe schicken? 🙏', 'Bin heute krank 🤒', 'Wann ist der nächste Test? 📝', 'Was brauchen wir morgen? 🎒', 'Hab’s verstanden! 💡', 'Danke! 🙏', 'Viel Glück beim Test! 🍀', 'Bis morgen! 👋'];
-const QUICK_MARK = '⚡ ';
-const isQuick = (p) => typeof p.text === 'string' && p.text.startsWith(QUICK_MARK);
-let quickAt = 0;
-// Antworten auf eine Chat-Nachricht: feste Reaktionen (kein Freitext). Gespeichert als Schnell-Nachricht mit replyTo.
-const CHAT_REACTS = ['✅ Ja', '❌ Nein', '🤷 Weiß nicht', '🙋 Ich auch', '👍 Danke'];
-let reactBusy = false;
-async function chatReact(msg, label, mineR) {
-  if (reactBusy) return;
-  reactBusy = true;
-  try {
-    const same = mineR && mineR.text.slice(QUICK_MARK.length) === label;
-    if (mineR) await ClassStore.remove(mineR);
-    if (!same) { await ClassStore.post({ type: 'frage', subject: '', date: todayIso(), text: QUICK_MARK + label, replyTo: msg.id }); buzz(8); }
-  } catch (x) { toast(classErrorText(x)); }
-  finally { reactBusy = false; renderKlasse(); }
-}
-function chatReactBar(msg, reacts, open) {
-  const k = state.klasse;
-  const groups = CHAT_REACTS.map((label) => ({ label, who: reacts.filter((r) => r.text.slice(QUICK_MARK.length) === label).map((r) => r.author) }));
-  const mineR = reacts.find((r) => r.author === k.username);
-  const myLabel = mineR && mineR.text.slice(QUICK_MARK.length);
-  const shown = open ? groups : groups.filter((g) => g.who.length);
-  if (!shown.length) return null;
-  return el('div', { class: `chat-reacts ${open ? 'open' : ''}` },
-    shown.map((g) => el('button', { class: `chat-react ${myLabel === g.label ? 'on' : ''}`, title: g.who.join(', '),
-      'aria-pressed': myLabel === g.label ? 'true' : 'false',
-      'aria-label': `${g.label}${g.who.length ? ` (${g.who.length}: ${g.who.join(', ')})` : ''}`,
-      onclick: (ev) => { ev.stopPropagation(); chatReact(msg, g.label, mineR); } },
-      el('span', {}, open ? g.label : g.label.split(' ')[0]), g.who.length ? el('b', {}, String(g.who.length)) : null)),
-    open && reacts.length ? el('div', { class: 'chat-react-who muted small' }, groups.filter((g) => g.who.length).map((g) => `${g.label.split(' ')[0]} ${g.who.map((n) => n === k.username ? 'Du' : n).join(', ')}`).join(' · ')) : null);
-}
-let quickOpenAct = null;
-function chatTeaser() {
-  const k = state.klasse;
-  const last = k.posts.filter((p) => isQuick(p) && !p.replyTo).sort((a, b) => new Date(b.created || 0) - new Date(a.created || 0))[0];
-  return el('button', { class: 'card chat-teaser', onclick: () => { klasseTab = 'chat'; renderKlasse(); } },
-    el('span', { class: 'chat-head-ico' }, uiIcon('message-circle')),
-    el('span', { class: 'grow' }, el('b', {}, 'Klassen-Chat'),
-      el('span', { class: 'muted small' }, last ? `${last.author === k.username ? 'Du' : last.author}: ${last.text.slice(QUICK_MARK.length)}` : 'Schreib deiner Klasse mit einem Tipp')),
-    el('span', { class: 'chat-go' }, 'Öffnen ›'));
-}
-function quickChatCard() {
-  const k = state.klasse;
-  const ct = (p) => new Date(p.created || 0).getTime() || 0;
-  const msgs = k.posts.filter((p) => isQuick(p) && !p.replyTo).sort((a, b) => ct(a) - ct(b)).slice(-40);
-  const reactsOf = (id) => k.posts.filter((r) => r.replyTo === id && isQuick(r));
-  const items = [];
-  let lastDay = '', lastAuthor = '';
-  for (const p of msgs) {
-    const d = p.created ? iso(new Date(p.created)) : '';
-    if (d !== lastDay) { items.push(el('div', { class: 'chat-day' }, el('span', {}, d === todayIso() ? 'Heute' : d === iso(addDays(new Date(), -1)) ? 'Gestern' : formatDate(d, false)))); lastDay = d; lastAuthor = ''; }
-    const mine = p.author === k.username, first = p.author !== lastAuthor;
-    lastAuthor = p.author;
-    const tm = p.created ? new Date(p.created).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : '';
-    const canDel = mine || k.cls.owner === k.username;
-    items.push(el('div', { class: `chat-row ${mine ? 'mine' : ''} ${first ? 'first' : ''}` },
-      !mine && el('span', { class: 'avatar chat-av', style: first ? '' : 'visibility:hidden' }, (p.author || '?').slice(0, 1).toUpperCase()),
-      el('div', { class: 'chat-col' },
-        !mine && first && el('span', { class: 'chat-name' }, p.author),
-        el('div', { class: `chat-bubble ${quickOpenAct === p.id ? 'act' : ''} ${Date.now() - ct(p) < 8000 ? 'fresh' : ''}`, role: 'button', tabindex: 0, 'aria-label': `${mine ? 'Du' : p.author}: ${p.text.slice(QUICK_MARK.length)}`,
-          onclick: () => { quickOpenAct = quickOpenAct === p.id ? null : p.id; renderKlasse(); } },
-          el('span', { class: 'chat-text' }, p.text.slice(QUICK_MARK.length)), el('span', { class: 'chat-time' }, tm, mine ? ' ✓✓' : '')),
-        chatReactBar(p, reactsOf(p.id), quickOpenAct === p.id),
-        quickOpenAct === p.id && el('div', { class: 'chat-act' },
-          canDel && el('button', { class: 'btn small-btn', onclick: () => {
-            if (!confirm('Diese Nachricht löschen?')) return;
-            ClassStore.remove(p).then(() => toast('Gelöscht')).catch((x) => toast(classErrorText(x))).finally(renderKlasse);
-          } }, 'Löschen'),
-          !mine && el('button', { class: 'btn small-btn', onclick: () => openReport(p) }, 'Melden')))));
-  }
-  const area = el('div', { class: 'chat-area' }, items.length ? items : el('div', { class: 'chat-empty' }, el('span', {}, uiIcon('message-circle')), 'Noch keine Nachrichten. Schreib als Erstes was!'));
-  setTimeout(() => { area.scrollTop = area.scrollHeight; }, 0);
-  return el('div', { class: 'card quick-chat chat-card' },
-    el('div', { class: 'chat-head' }, el('span', { class: 'chat-head-ico' }, uiIcon('message-circle')),
-      el('div', { class: 'grow' }, el('b', {}, 'Klassen-Chat'), el('span', { class: 'muted small' }, `${k.members.length} ${k.members.length === 1 ? 'Mitglied' : 'Mitglieder'} · Schnell-Nachrichten`))),
-    area,
-    el('div', { class: 'chat-compose' },
-      el('div', { class: 'quick-msgs' }, QUICK_MSGS.map((m) => el('button', { class: 'quick-msg', onclick: (ev) => {
-        if (Date.now() - quickAt < 15000) { toast('Kurz warten, dann kannst du wieder schreiben ⏳'); return; }
-        quickAt = Date.now();
-        withBusy(ev.currentTarget, async () => {
-          try { await ClassStore.post({ type: 'frage', subject: '', date: todayIso(), text: QUICK_MARK + m, replyTo: null }); buzz(8); renderKlasse(); }
-          catch (x) { quickAt = 0; toast(classErrorText(x)); }
-        });
-      } }, m))),
-      el('p', { class: 'chat-hint muted small' }, 'Unten tippen = senden · Auf eine Nachricht tippen = mit Ja, Nein … antworten')));
-}
 // Entwurf merken: die Klasse lädt alle 30 Sekunden neu (und wenn man zurück in die App kommt). Ohne Entwurf war das Getippte dann weg.
 let composeDraft = null;
 function composeCard() {
@@ -4185,7 +4103,7 @@ function composeCard() {
     el('div', { class: 'compose-types' }, Object.entries(POST_TYPES).map(([id, t]) => el('button', {
       class: `ct ${composeType === id ? 'on' : ''}`, onclick: () => { composeType = id; if (id !== 'protokoll') composeReply = null; renderKlasse(); },
     }, el('span', {}, t.icon), t.name))),
-    composeReply && el('p', { class: 'reply-to small' }, `Antwort auf ${composeReply.author}: ${composeReply.subject || ''} am ${formatDate(composeReply.date, false)}`),
+    composeReply && el('p', { class: 'reply-to small' }, isQuick(composeReply) ? `Antwort auf ${composeReply.author}: ${chatText(composeReply)}` : `Antwort auf ${composeReply.author}: ${composeReply.subject || ''} am ${formatDate(composeReply.date, false)}`),
     el('div', { class: 'row gap compose-row' }, subj, date),
     text,
     el('div', { class: 'row gap' },
@@ -4206,7 +4124,7 @@ function composeCard() {
       } }, 'Posten')));
 }
 function openCompose(type, replyTo) {
-  composeType = type; composeReply = replyTo || null; composeOpen = true; klasseTab = 'feed';
+  composeType = type; composeReply = replyTo || null; composeOpen = true; if (klasseTab !== 'chat') klasseTab = 'feed';
   renderKlasse();
   setTimeout(() => { $('.compose textarea')?.focus(); $('.compose')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 50);
 }

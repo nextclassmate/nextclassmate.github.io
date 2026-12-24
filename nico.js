@@ -1,7 +1,7 @@
 /* NextClassmate – Nico, der Dachs: ein Bild je Haltung (img/nico) und sein Pullover in Wunschfarbe.
    Der Pullover liegt als eigenes Bild darüber, deshalb reicht ein Farbfilter und Fell und Augen bleiben, wie sie sind. */
 'use strict';
-const NICO_GROESSE = { kopf: [203, 300], hallo: [351, 520], zeigt: [428, 520], jubelt: [416, 520], daumen: [351, 520], liest: [351, 520], denkt: [351, 520], fokus: [351, 520], schlaeft: [351, 520] };
+const NICO_GROESSE = { kopf: [358, 300], hallo: [351, 520], zeigt: [428, 520], jubelt: [416, 520], daumen: [287, 520], liest: [287, 520], denkt: [292, 520], fokus: [294, 520], schlaeft: [286, 520] };
 const NICO_PULLI = [
   { id: 'p-blau', name: 'Blau', price: 0, f: '', c: '#2743b8' },
   { id: 'p-gruen', name: 'Grün', price: 60, f: 'hue-rotate(-88deg) saturate(.75) brightness(1.15)', c: '#1c7a4a' },

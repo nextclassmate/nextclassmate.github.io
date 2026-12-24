@@ -294,7 +294,7 @@ function flyFlixDraw(ctx, g) {
   // Papierflieger
   const f = g.flapT > 0 ? g.flapT * 0.5 : 0;
   ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(38, 9); ctx.lineTo(-30, 8); ctx.lineTo(-16, 26); ctx.fill();
-  spFlixDraw(ctx, -2, -4, 40, g.dead ? 'wow' : g.fever > 0 || g.combo > 0 ? 'happy' : 'open', true);
+  spFlixDraw(ctx, -2, -10, 42, g.dead ? 'wow' : g.fever > 0 || g.combo > 0 ? 'happy' : 'open', true);
   ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(38, 9); ctx.lineTo(-36, 2 - f); ctx.lineTo(-22, 15); ctx.fill();
   ctx.fillStyle = '#e8eef6'; ctx.beginPath(); ctx.moveTo(38, 9); ctx.lineTo(-22, 15); ctx.lineTo(-16, 26); ctx.fill();
   ctx.strokeStyle = 'rgba(71,85,105,.45)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(38, 9); ctx.lineTo(-22, 15); ctx.stroke();

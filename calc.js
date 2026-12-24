@@ -72,6 +72,7 @@ function prep(raw) {
   e = e.replace(/×|·/g, '*').replace(/÷|:/g, '/').replace(/−/g, '-').replace(/π/g, 'pi')
     .replace(/²/g, '^2').replace(/³/g, '^3').replace(/√\(/g, 'sqrt(').replace(/∛\(/g, 'cbrt(').replace(/√(\d+(?:[.,]\d+)?)/g, 'sqrt($1)')
     .replace(/(\d),(\d)/g, '$1.$2')            // 2,5 -> 2.5 (Komma als Dezimalzeichen)
+    .replace(/(^|[^a-zA-Z])([xyz])\s*(?=\()/g, '$1$2*')   // x(x − 3) ist x mal Klammer
     .replace(/;/g, ',')                         // log(8; 2) -> Trennzeichen
     .replace(/\bAns\b|\bans\b/g, `(${calc.ans})`)
     .replace(/\bln\(/g, '__LN__(').replace(/\blg\(/g, 'log10(').replace(/\blog\(/g, '__LOG__(')
@@ -144,7 +145,7 @@ function friendlyError(e, raw) {
 }
 
 /* ---------- Ansicht ---------- */
-const CALC_MODES = [['calc', 'calculator', 'Rechner'], ['eq', 'variable', 'Gleichung'], ['graph', 'chart-line', 'Graph'], ['ana', 'function-square', 'Analysis'], ['geo', 'move', 'Vektoren'], ['mat', 'grid-3x3', 'Matrix'], ['stoch', 'dice-5', 'Stochastik'], ['stats', 'chart-column', 'Statistik'], ['sprint', 'zap', 'Kopfrechnen']];
+const CALC_MODES = [['alle', 'layout-grid', 'Alle'], ['calc', 'calculator', 'Rechner'], ['eq', 'variable', 'Gleichung'], ['graph', 'chart-line', 'Graph'], ['proz', 'percent', 'Prozent'], ['umr', 'ruler', 'Umrechnen'], ['form', 'triangle-right', 'Geometrie'], ['zahl', 'hash', 'Zahlen'], ['ana', 'function-square', 'Analysis'], ['stk', 'target', 'Steckbrief'], ['geo', 'move', 'Vektoren'], ['mat', 'grid-3x3', 'Matrix'], ['stoch', 'dice-5', 'Stochastik'], ['stats', 'chart-column', 'Statistik'], ['sprint', 'zap', 'Kopfrechnen']];
 function renderCalc() {
   const box = $('#calc-main');
   if (!box) return;
@@ -157,7 +158,7 @@ function renderCalc() {
   const tabs = el('div', { class: 'calc-modes', role: 'tablist', 'aria-label': 'Bereich' }, CALC_MODES.map(([id, icon, name]) => el('button', {
     class: calc.mode === id ? 'on' : '', role: 'tab', 'aria-selected': calc.mode === id ? 'true' : 'false', onclick: () => { calc.mode = id; saveCalc(); renderCalc(); },
   }, uiIcon(icon), name)));
-  const extra = { sprint: typeof renderSprint === 'function' && renderSprint, ana: typeof renderAna === 'function' && renderAna, geo: typeof renderGeo === 'function' && renderGeo, mat: typeof renderMat === 'function' && renderMat, stoch: typeof renderStoch === 'function' && renderStoch };
+  const extra = { alle: renderAlle, proz: renderProz, umr: renderUmr, form: renderForm, zahl: renderZahl, stk: renderSteck, sprint: typeof renderSprint === 'function' && renderSprint, ana: typeof renderAna === 'function' && renderAna, geo: typeof renderGeo === 'function' && renderGeo, mat: typeof renderMat === 'function' && renderMat, stoch: typeof renderStoch === 'function' && renderStoch };
   const body = calc.mode === 'eq' ? renderEq() : calc.mode === 'graph' ? renderGraph() : calc.mode === 'stats' ? renderStats() : extra[calc.mode] ? extra[calc.mode]() : renderBasic();
   box.dataset.mode = calc.mode;
   box.replaceChildren(tabs, ...[body].flat().filter(Boolean));
@@ -377,24 +378,9 @@ function calcInsertBar(keys, target) {
 /* --- 2. Gleichungen --- */
 let eqTab = 'one';
 function renderEq() {
-  const seg = el('div', { class: 'segmented calc-sub' },
-    el('button', { class: eqTab === 'one' ? 'active' : '', onclick: () => { eqTab = 'one'; renderCalc(); } }, 'Eine Gleichung'),
-    el('button', { class: eqTab === 'sys' ? 'active' : '', onclick: () => { eqTab = 'sys'; renderCalc(); } }, 'Gleichungssystem'));
-  if (eqTab === 'sys') return [seg, renderSys()];
-  const input = el('input', { class: 'calc-field', value: calc.eq, placeholder: 'z. B. x^2 - 5x + 6 = 0', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
-  const out = el('div', { class: 'eq-out' });
-  const go = () => { calc.eq = input.value; saveCalc(); out.replaceChildren(...solveOne(input.value)); };
-  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
-  const examples = ['2x + 3 = 11', 'x^2 - 5x + 6 = 0', '3x^2 + 2x - 1 = 0', 'x^3 - 6x^2 + 11x - 6 = 0', '2^x = 32', 'sin(x) = 0,5'];
-  const card = el('div', { class: 'card' },
-    el('h2', {}, 'Gleichung lösen'),
-    el('p', { class: 'muted small' }, 'Schreib die Gleichung mit x. Bei linearen und quadratischen Gleichungen zeige ich dir den Rechenweg.'),
-    el('div', { class: 'row gap' }, input, el('button', { class: 'btn primary', onclick: go }, 'Lösen')),
-    calcInsertBar(['x', '²', '³', '^', '√(', '(', ')', '/', '='], () => input),
-    el('div', { class: 'eq-examples' }, examples.map((x) => el('button', { class: 'cx-chip', onclick: () => { input.value = x; go(); } }, cxPretty(x)))),
-    out);
-  setTimeout(go, 0);
-  return [seg, card];
+  const seg = el('div', { class: 'segmented calc-sub' }, [['one', 'Gleichung'], ['sys', 'System'], ['ineq', 'Ungleichung'], ['term', 'Term']].map(([id, name]) =>
+    el('button', { class: eqTab === id ? 'active' : '', onclick: () => { eqTab = id; renderCalc(); } }, name)));
+  return [seg, eqTab === 'sys' ? renderSys() : eqPane(eqTab)];
 }
 const n = (v) => fmtNum(v);
 function polyCoeffs(expr) {
@@ -487,12 +473,12 @@ function findRoots(f, a, b, steps = 20000) {
 function renderSys() {
   const inputs = calc.sys.map((v, i) => el('input', { class: 'calc-field', value: v, placeholder: ['z. B. 2x + 3y = 12', 'z. B. x − y = 1', '(optional) 3. Gleichung mit z'][i], autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' }));
   const out = el('div', { class: 'eq-out' });
-  const go = () => { calc.sys = inputs.map((i) => i.value); saveCalc(); out.replaceChildren(...solveSystem(calc.sys.filter((s) => s.trim()))); };
+  const go = () => { calc.sys = inputs.map((i) => i.value); saveCalc(); out.replaceChildren(...solveSys(calc.sys.filter((s) => s.trim()))); };
   inputs.forEach((i) => i.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); }));
   setTimeout(go, 0);
   return el('div', { class: 'card' },
     el('h2', {}, 'Lineares Gleichungssystem'),
-    el('p', { class: 'muted small' }, 'Zwei Gleichungen mit x und y, oder drei mit x, y und z.'),
+    el('p', { class: 'muted small' }, 'Zwei oder drei Gleichungen, die Buchstaben sind egal. Den Rechenweg mit dem Additionsverfahren siehst du darunter.'),
     el('div', { class: 'sys-inputs' }, inputs),
     calcInsertBar(['x', 'y', 'z', '+', '−', '(', ')', '/', '='], () => inputs.find((i) => i === calcField) || inputs[0]),
     el('button', { class: 'btn primary', onclick: go }, 'Lösen'), out);
@@ -534,33 +520,54 @@ function graphFns() {
     if (!src.trim()) return null;
     try {
       const c = M.compile(prep(src.replace(/^\s*[fgh]\s*\(\s*x\s*\)\s*=/, '').replace(/^\s*y\s*=/, '')));
-      const scope = angleScope({ logb, ...(typeof CALC_FNS !== 'undefined' ? CALC_FNS : {}) }, gAngle());
+      const scope = angleScope({ logb, ...(typeof CALC_FNS !== 'undefined' ? CALC_FNS : {}), ...graphPars() }, gAngle());
       const fn = (x) => { scope.x = x; const v = c.evaluate(scope); return typeof v === 'number' ? v : NaN; };
       fn(0.5);
       return { i, fn, color: GRAPH_COLORS[i], name: GRAPH_NAMES[i] };
     } catch (e) { return { i, err: friendlyError(e), color: GRAPH_COLORS[i], name: GRAPH_NAMES[i] }; }
   });
 }
+// Buchstaben wie a, b, c in einer Funktion werden zu Schiebereglern
+function graphParNames() {
+  const all = new Set();
+  calc.fx.forEach((f) => { let e; try { e = M.parse(prep(f.replace(/^\s*([fgh]\s*\(\s*x\s*\)|y)\s*=/, ''))); } catch (err) { return; }
+    e.traverse((q, path) => { if (q.isSymbolNode && path !== 'fn' && /^[a-zA-Z]$/.test(q.name) && !/^[xei]$/.test(q.name)) all.add(q.name); }); });
+  return [...all].sort().slice(0, 5);
+}
+function graphPars() { const p = (calc.x && calc.x.gPar) || {}; return Object.fromEntries(graphParNames().map((k) => [k, p[k] ?? 1])); }
+function graphSliders() {
+  const box = $('#graph-pars'), names = graphParNames();
+  if (!box || box.dataset.names === names.join()) return;
+  box.dataset.names = names.join();
+  box.replaceChildren(...names.map((k) => {
+    const val = el('output', {}, fmtNum(graphPars()[k]));
+    return el('label', {}, el('b', {}, k), el('input', { type: 'range', min: -5, max: 5, step: 0.1, value: graphPars()[k], 'aria-label': `Wert für ${k}`,
+      oninput: (e) => { calc.x.gPar = { ...calc.x.gPar, [k]: Number(e.target.value) }; val.textContent = fmtNum(Number(e.target.value)); drawGraph(); },
+      onchange: () => { saveCalc(); renderGraphInfo(); } }), val);
+  }));
+}
 function renderGraph() {
   if (!calc.view) calc.view = { cx: 0, cy: 0, scale: 40 }; // Pixel pro Einheit
   const rows = calc.fx.map((v, i) => el('label', { class: 'fx-row', style: `--c:${GRAPH_COLORS[i]}` },
     el('span', { class: 'fx-name' }, `${GRAPH_NAMES[i]}(x) =`),
-    el('input', { class: 'calc-field', value: v, placeholder: ['z. B. x^2 - 4', 'z. B. 2x + 1', 'z. B. sin(x)'][i], autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
-      oninput: (e) => { calc.fx[i] = e.target.value; saveCalc(); drawGraph(); renderGraphInfo(); } })));
+    el('input', { class: 'calc-field', value: v, placeholder: ['z. B. x^2 - 4', 'z. B. a·x + b (mit Reglern)', 'z. B. sin(x)'][i], autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
+      oninput: (e) => { calc.fx[i] = e.target.value; saveCalc(); graphSliders(); drawGraph(); renderGraphInfo(); } })));
   const canvas = el('canvas', { id: 'graph-canvas', class: 'graph-canvas', 'aria-label': 'Funktionsgraph' });
   const card = el('div', { class: 'card graph-card' },
     el('div', { class: 'fx-rows' }, rows),
     calcInsertBar(['x', '²', '³', '^', '√(', 'sin(', 'cos(', '(', ')', '/', 'π', 'e^'], () => { const all = [...rows].map((l) => $('input', l)); return all.find((i) => i === calcField) || all.find((i) => !i.value) || all[0]; }),
+    el('div', { class: 'graph-pars', id: 'graph-pars' }),
     el('div', { class: 'graph-wrap' }, canvas, el('div', { class: 'graph-tip', id: 'graph-tip', hidden: true })),
     el('div', { class: 'row gap wrap graph-tools' },
       el('div', { class: 'graph-zoom' },
         el('button', { 'aria-label': 'Vergrößern', onclick: () => zoomGraph(1.5) }, uiIcon('plus')),
         el('button', { 'aria-label': 'Verkleinern', onclick: () => zoomGraph(1 / 1.5) }, uiIcon('minus')),
         el('button', { 'aria-label': 'Ausschnitt zurücksetzen', onclick: () => { calc.view = { cx: 0, cy: 0, scale: 40 }; drawGraph(); renderGraphInfo(); } }, uiIcon('house'))),
+      el('button', { class: `btn small-btn ${calc.x.gDiff ? 'primary' : ''}`, 'aria-pressed': calc.x.gDiff ? 'true' : 'false', onclick: () => { calc.x.gDiff = !calc.x.gDiff; saveCalc(); renderCalc(); } }, 'Ableitung f′'),
       el('button', { class: 'btn small-btn', title: 'Gilt für sin, cos und tan im Graphen', onclick: () => { calc.x = calc.x || {}; calc.x.gAngle = gAngle() === 'deg' ? 'rad' : 'deg'; calc.view.cx = 0; saveCalc(); renderCalc(); } }, gAngle() === 'deg' ? 'Winkel: Grad (°)' : 'Winkel: Bogenmaß (π)')),
-    el('p', { class: 'muted small' }, 'Tippe auf eine Kurve für genaue Werte. Mit einem Finger verschieben, mit zwei Fingern zoomen.'));
+    el('p', { class: 'muted small' }, 'Tippe auf eine Kurve für genaue Werte. Mit einem Finger verschieben, mit zwei Fingern zoomen. Schreibst du a, b oder c in eine Funktion, bekommst du dafür Schieberegler.'));
   const info = el('div', { id: 'graph-info' });
-  setTimeout(() => { setupGraphEvents(canvas); renderGraphInfo(); }, 0);
+  setTimeout(() => { graphSliders(); setupGraphEvents(canvas); renderGraphInfo(); }, 0);
   return [card, info];
 }
 function graphSize() {
@@ -626,6 +633,18 @@ function drawGraph() {
       py = sy;
     }
     ctx.stroke();
+  }
+  // Ableitung gestrichelt
+  if (calc.x.gDiff) for (const g of graphFns()) {
+    if (!g || !g.fn) continue;
+    ctx.strokeStyle = g.color; ctx.lineWidth = 2; ctx.setLineDash([6, 5]); ctx.beginPath();
+    let pen = false; const dx = 1e-4;
+    for (let px = 0; px <= w; px += 1) {
+      const x = ux(px), y = (g.fn(x + dx) - g.fn(x - dx)) / (2 * dx), sy = Y(y);
+      if (!Number.isFinite(y) || Math.abs(sy) > h * 3) { pen = false; continue; }
+      if (pen) ctx.lineTo(px, sy); else { ctx.moveTo(px, sy); pen = true; }
+    }
+    ctx.stroke(); ctx.setLineDash([]);
   }
   // Beschriftung direkt an jeder Kurve, z. B. „f: sin(x)“
   const fns = graphFns();

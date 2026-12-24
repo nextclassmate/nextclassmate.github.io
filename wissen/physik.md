@@ -1127,7 +1127,7 @@ yname: Anteil in %
 f: 100*0.5^(x/8) | Iod-131, Halbwertszeit 8 Tage
 p: 8, 50 | 50 %
 p: 16, 25 | 25 %
-p: 24, 12.5 | 12,5 %
+p: 24, 12.5
 ```
 
 Die **Aktivität** $A = \lambda N$ gibt die Zerfälle pro Sekunde an, Einheit Becquerel (Bq).
@@ -1193,7 +1193,7 @@ $$ E_{\text{kin,max}} = h f - W_A $$
 ```graph
 x: 0..16
 y: -5..5
-xname: f in 10¹⁴ Hz
+xname: f in 100 THz
 yname: E in eV
 f: 0.4136*x - 1.94 | Cäsium, W_A = 1,94 eV
 f: 0.4136*x - 4.34 | Zink, W_A = 4,34 eV
@@ -1201,7 +1201,7 @@ p: 4.69, 0
 p: 10.49, 0
 ```
 
-Alle Metalle ergeben Geraden mit *derselben* Steigung $h$. Der markierte Schnittpunkt mit der Frequenzachse ist die Grenzfrequenz ($4{,}7 \cdot 10^{14}$ Hz bei Cäsium, $10{,}5 \cdot 10^{14}$ Hz bei Zink), der y-Achsenabschnitt ist $-W_A$. Der Bereich unterhalb der Achse ist nur die gedachte Verlängerung.
+Alle Metalle ergeben Geraden mit *derselben* Steigung $h$. (Zum Ablesen: $100\ \text{THz} = 10^{14}\ \text{Hz}$.) Der markierte Schnittpunkt mit der Frequenzachse ist die Grenzfrequenz ($4{,}7 \cdot 10^{14}$ Hz bei Cäsium, $10{,}5 \cdot 10^{14}$ Hz bei Zink), der y-Achsenabschnitt ist $-W_A$. Der Bereich unterhalb der Achse ist nur die gedachte Verlängerung.
 
 > Merke: Helleres Licht bedeutet mehr Photonen, also mehr Elektronen. Höhere Frequenz bedeutet energiereichere Photonen, also schnellere Elektronen.
 

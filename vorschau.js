@@ -8,6 +8,7 @@ const pvSims = {}, pvCanvases = {};
 let pvRaf = 0;
 // Etwas im Vorschau-Spiel ausführen: kurz als aktuelles Spiel einsetzen, ohne Ton und ohne Folgen
 function pvWith(g, fn) { const old = sp.game; sp.game = g; spMute = true; try { return fn(); } finally { sp.game = old; spMute = false; } }
+const pvBilder = {}, pvBild = (f) => (pvBilder[f] ||= Object.assign(new Image(), { src: `img/fach/${f}.webp` }));
 const PV = {
   fly: {
     y: 70, make: () => pvWith({ id: 'fly', demo: true, demoSky: 0 }, () => { flyNew(); sp.game.started = true; sp.game.t = 1; sp.game.banner = null; return sp.game; }),
@@ -37,43 +38,32 @@ const PV = {
     paint: (ctx, g) => brickPaint(ctx, g), move(g, x) { g.px = x; g.userT = 120; }, tap(g, x) { g.px = x; g.userT = 120; pvWith(g, () => brickShoot(g)); }, score: (g) => g.score,
   },
   snake: {
-    y: 0, make: () => ({ s: [[4, 6], [3, 6], [2, 6], [2, 7]], d: [1, 0], a: [8, 4], k: 0, t: 0, n: 0 }),
+    y: 30, make: () => pvWith({ id: 'snake', demo: true }, () => { snakeNew(); sp.game.started = true; return sp.game; }),
+    // Kürzester Weg zum Apfel, sonst irgendein freies Feld
+    weg(g) {
+      const zu = new Set(g.snake.slice(0, -1).map((q) => q.join())), frei = (p) => p[0] >= 0 && p[1] >= 2 && p[0] < SN_X && p[1] < SN_Y - 2 && !zu.has(p.join()), D = [[1, 0], [0, 1], [-1, 0], [0, -1]], h = g.snake[0], Q = [], da = new Set();
+      for (const d of D) { const p = [h[0] + d[0], h[1] + d[1]]; if (frei(p)) { Q.push([p, d]); da.add(p.join()); } } const erst = Q[0]?.[1];
+      while (Q.length) { const [p, d] = Q.shift(); if (snSame(p, g.apple)) return d; for (const e of D) { const n = [p[0] + e[0], p[1] + e[1]]; if (frei(n) && !da.has(n.join())) { da.add(n.join()); Q.push([n, d]); } } }
+      return erst;
+    },
     step(g) {
-      g.t++; if (g.userT) g.userT--; if (g.dead) return ++g.dead > 60; if (++g.k < 13) return false; g.k = 0;
-      const free = (p) => p[0] >= 0 && p[1] >= 0 && p[0] < 9 && p[1] < 10 && !g.s.slice(0, -1).some((q) => q[0] === p[0] && q[1] === p[1]);
-      if (!g.userT) { const h = g.s[0], o = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter((d) => free([h[0] + d[0], h[1] + d[1]])).sort((p, q) => Math.abs(h[0] + p[0] - g.a[0]) + Math.abs(h[1] + p[1] - g.a[1]) - Math.abs(h[0] + q[0] - g.a[0]) - Math.abs(h[1] + q[1] - g.a[1])); if (o.length) g.d = o[0]; }
-      const n = [g.s[0][0] + g.d[0], g.s[0][1] + g.d[1]]; g.prev = g.s.map((q) => [...q]); if (!free(n)) { g.dead = 1; return false; }
-      g.s.unshift(n); if (n[0] === g.a[0] && n[1] === g.a[1]) { g.n++; do { g.a = [Math.floor(Math.random() * 9), Math.floor(Math.random() * 10)]; } while (g.s.some((q) => q[0] === g.a[0] && q[1] === g.a[1])); } else g.s.pop();
-      return g.s.length > 22;
+      if (g.dead ? g.deadT > 50 : g.snake.length > 26) return true;
+      while (g.apple && (g.apple[1] < 2 || g.apple[1] > SN_Y - 3)) g.apple = snakeFree(g, 2);
+      if (g.userT) g.userT--; else if (g.st + 1 / g.speed >= 1 && !g.dead) { const d = this.weg(g); g.q = d && !snSame(d, g.dir) ? [d] : []; }
+      pvWith(g, snakeTick); g.banner = null; return false;
     },
-    paint(ctx, g) {
-      const n = 40; for (let y = 0; y < 10; y++) for (let x = 0; x < 9; x++) { ctx.fillStyle = (x + y) % 2 ? '#d8efda' : '#e4f6e4'; ctx.fillRect(x * n, y * n, n, n); }
-      const k = g.dead ? 1 : g.k / 13, P = g.s.map((q, i) => { const o = g.prev?.[i] || q; return [(o[0] + (q[0] - o[0]) * k + 0.5) * n, (o[1] + (q[1] - o[1]) * k + 0.5) * n]; });
-      const ax = (g.a[0] + 0.5) * n, ay = (g.a[1] + 0.5) * n + Math.sin(g.t / 12) * 2; ctx.fillStyle = 'rgba(40,70,10,.2)'; ctx.beginPath(); ctx.ellipse(ax, (g.a[1] + 0.88) * n, 11, 4, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#dc2f2f'; ctx.beginPath(); ctx.arc(ax - 5, ay + 1, 10, 0, 7); ctx.arc(ax + 5, ay + 1, 10, 0, 7); ctx.fill(); ctx.strokeStyle = '#6b3f1d'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ax, ay - 6); ctx.lineTo(ax + 2, ay - 15); ctx.stroke(); ctx.fillStyle = '#3c8f3c'; ctx.beginPath(); ctx.ellipse(ax + 8, ay - 13, 7, 3.4, -0.5, 0, 7); ctx.fill();
-      ctx.lineCap = ctx.lineJoin = 'round'; for (const [w, c, o] of [[30, 'rgba(40,70,10,.22)', 4], [28, g.dead ? '#64748b' : '#1f9d4d', 0], [12, g.dead ? '#94a3b8' : '#45c878', -4]]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); P.forEach(([x, y], i) => (i ? ctx.lineTo(x, y + o) : ctx.moveTo(x, y + o))); ctx.stroke(); }
-      const [hx, hy] = P[0], [dx, dy] = g.d; for (const s of [-1, 1]) { const ex = hx + dx * 5 - dy * s * 8, ey = hy + dy * 5 + dx * s * 8; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex, ey, 6, 0, 7); ctx.fill(); ctx.fillStyle = '#172554'; ctx.beginPath(); ctx.arc(ex + dx * 2, ey + dy * 2, 3, 0, 7); ctx.fill(); }
-      ctx.lineCap = 'butt';
-    },
-    tap(g, x, y) { const hx = (g.s[0][0] + 0.5) * 40, hy = (g.s[0][1] + 0.5) * 40, d = Math.abs(x - hx) > Math.abs(y - hy) ? [Math.sign(x - hx), 0] : [0, Math.sign(y - hy)]; if (d[0] !== -g.d[0] || d[1] !== -g.d[1]) g.d = d; g.userT = 110; }, score: (g) => g.n,
+    paint: (ctx, g) => snakePaint(ctx, g), tap(g, x, y) { const dx = x - snPx(g.snake[0][0]), dy = y - snPx(g.snake[0][1]); g.userT = 100; pvWith(g, () => snakeTurn(Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy) || 1])); }, score: (g) => g.score,
   },
   four: {
-    y: 0, make: () => ({ b: Array.from({ length: 6 }, () => Array(7).fill(0)), turn: 1, drop: null, wait: 20, t: 0 }),
-    put(g, c) { const r = fourDrop(g.b, c, g.turn); if (r < 0) return; g.drop = { r, c, y: -1, v: 0 }; if (fourWin(g.b, g.turn)) { g.win = fourCells(g.b, g.turn); g.wait = 110; } else if (g.b[0].every(Boolean)) { g.win = []; g.wait = 70; } else g.wait = 34; g.turn = 3 - g.turn; },
+    y: 0, make: () => pvWith({ id: 'four', demo: true }, () => { fourNew(); sp.game.wait = 20; return sp.game; }),
     step(g) {
-      g.t++; if (g.drop) { g.drop.v += 0.035; g.drop.y += g.drop.v; if (g.drop.y >= g.drop.r) g.drop = null; return false; }
-      if (--g.wait > 0) return false; if (g.win) return true;
+      const fiel = !!g.fall; pvWith(g, () => fourTick(g)); if (g.fall) return false; if (fiel) g.wait = g.wins4 ? 120 : 24;
+      if (--g.wait > 0) return false; if (g.wins4 || g.b[0].every(Boolean)) return true;
       const free = [0, 1, 2, 3, 4, 5, 6].filter((c) => !g.b[0][c]), can = (p) => free.find((c) => { const b = g.b.map((x) => [...x]); fourDrop(b, c, p); return fourWin(b, p); });
-      this.put(g, can(g.turn) ?? can(3 - g.turn) ?? fq.pick([...free, ...free.filter((c) => c > 1 && c < 5)])); return false;
+      fourPut(g, can(g.turn) ?? can(3 - g.turn) ?? fq.pick([...free, ...free.filter((c) => c > 1 && c < 5)])); return false;
     },
-    paint(ctx, g) {
-      ctx.fillStyle = '#dbe7f7'; ctx.fillRect(0, 0, PV_W, PV_H); const n = 46, x0 = 19, y0 = 70, disc = (x, y, p) => { ctx.fillStyle = p === 1 ? '#d93a3a' : '#efb81f'; ctx.beginPath(); ctx.arc(x, y, 19, 0, 7); ctx.fill(); ctx.strokeStyle = p === 1 ? '#a82424' : '#c08e0c'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 12, 0, 7); ctx.stroke(); };
-      if (g.drop) disc(x0 + (g.drop.c + 0.5) * n, y0 + (g.drop.y + 0.5) * n, g.b[g.drop.r][g.drop.c]);
-      ctx.fillStyle = '#2f62b8'; ctx.beginPath(); ctx.roundRect?.(x0 - 8, y0 - 8, n * 7 + 16, n * 6 + 16, 18); for (let r = 0; r < 6; r++) for (let c = 0; c < 7; c++) { ctx.moveTo(x0 + (c + 0.5) * n + 19, y0 + (r + 0.5) * n); ctx.arc(x0 + (c + 0.5) * n, y0 + (r + 0.5) * n, 19, 0, Math.PI * 2, true); } ctx.fill('evenodd');
-      ctx.fillStyle = '#234c91'; ctx.fillRect(x0 - 4, y0 + n * 6 + 8, 16, 40); ctx.fillRect(x0 + n * 7 - 12, y0 + n * 6 + 8, 16, 40);
-      for (let r = 0; r < 6; r++) for (let c = 0; c < 7; c++) if (g.b[r][c] && !(g.drop?.r === r && g.drop?.c === c)) disc(x0 + (c + 0.5) * n, y0 + (r + 0.5) * n, g.b[r][c]);
-      if (g.win && !g.drop) for (const [r, c] of g.win) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 4 + Math.sin(g.t / 7) * 2; ctx.beginPath(); ctx.arc(x0 + (c + 0.5) * n, y0 + (r + 0.5) * n, 17, 0, 7); ctx.stroke(); }
-    },
-    tap(g, x) { if (g.drop || g.win) return; const c = Math.max(0, Math.min(6, Math.floor((x - 19) / 46))); this.put(g, c); if (!g.win) g.wait = 50; },
+    paint(ctx, g) { ctx.fillStyle = '#e9e7e3'; ctx.fillRect(0, 0, PV_W, PV_H); ctx.save(); ctx.translate(14, 4); ctx.scale(0.912, 0.95); fourPaint(ctx, g); ctx.restore(); },
+    tap(g, x) { if (g.fall || g.wins4) return; g.wait = 50; fourPut(g, Math.max(0, Math.min(6, Math.floor((x - 20) / 45.6)))); },
   },
   ttt: {
     y: 0, make: () => ({ b: Array(9).fill(''), at: Array(9).fill(0), turn: 'X', wait: 20, t: 0 }),
@@ -88,7 +78,7 @@ const PV = {
     tap(g, x, y) { const c = Math.floor((x - 30) / 101), r = Math.floor((y - 50) / 101); if (c >= 0 && c < 3 && r >= 0 && r < 3) this.put(g, r * 3 + c); },
   },
   memo: {
-    y: 0, make: () => ({ c: fq.mix(['🦊', '🦊', '🐸', '🐸', '🐧', '🐧', '🦋', '🦋', '🐢', '🐢', '🐙', '🐙']).map((e) => ({ e, f: 0, open: false })), pick: [], wait: 30, t: 0, seen: {} }),
+    y: 0, make: () => ({ c: fq.mix(['kunst', 'kunst', 'sport', 'sport', 'chemie', 'chemie', 'physik', 'physik', 'mathe', 'mathe', 'music', 'music']).map((e) => ({ e, f: 0, open: false })), pick: [], wait: 30, t: 0, seen: {} }),
     flip(g, i) { const c = g.c[i]; if (c.open || g.pick.length > 1) return; c.open = true; g.pick.push(i); g.seen[i] = c.e; g.wait = g.pick.length > 1 ? 50 : 30; },
     step(g) {
       g.t++; for (const c of g.c) c.f += ((c.open ? 1 : 0) - c.f) * 0.2; if (--g.wait > 0) return false;
@@ -97,8 +87,8 @@ const PV = {
       const f = g.pick[0], know = f != null ? free.find((i) => g.seen[i] === g.c[f].e) : undefined; this.flip(g, know ?? fq.pick(free)); return false;
     },
     paint(ctx, g) {
-      ctx.fillStyle = '#f3dfe9'; ctx.fillRect(0, 0, PV_W, PV_H);
-      g.c.forEach((c, i) => { const x = 66 + (i % 3) * 114, y = 57 + Math.floor(i / 3) * 95, s = Math.abs(Math.cos(c.f * Math.PI)), front = c.f > 0.5, pop = c.done ? 1 + Math.max(0, 1 - (g.t - c.done) / 16) * 0.12 : 1; ctx.save(); ctx.translate(x, y); ctx.scale(Math.max(0.04, s) * pop, pop); ctx.fillStyle = 'rgba(90,20,60,.16)'; spRound(ctx, -46, -36, 92, 80, 14); ctx.fill(); ctx.fillStyle = front ? (c.done ? '#e3f6e6' : '#fff') : '#b83a78'; spRound(ctx, -46, -40, 92, 80, 14); ctx.fill(); if (front) { ctx.font = '42px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#000'; ctx.fillText(c.e, 0, 2); ctx.textBaseline = 'alphabetic'; } else { ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 2; spRound(ctx, -39, -33, 78, 66, 9); ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.75)'; spStarPath(ctx, 14); ctx.fill(); } ctx.restore(); });
+      ctx.fillStyle = '#e9e7e3'; ctx.fillRect(0, 0, PV_W, PV_H);
+      g.c.forEach((c, i) => { const x = 66 + (i % 3) * 114, y = 57 + Math.floor(i / 3) * 95, s = Math.abs(Math.cos(c.f * Math.PI)), front = c.f > 0.5, pop = c.done ? 1 + Math.max(0, 1 - (g.t - c.done) / 16) * 0.12 : 1; ctx.save(); ctx.translate(x, y); ctx.scale(Math.max(0.04, s) * pop, pop); ctx.fillStyle = 'rgba(30,35,60,.16)'; spRound(ctx, -46, -36, 92, 80, 14); ctx.fill(); ctx.fillStyle = front ? (c.done ? '#e3f6e6' : '#fff') : '#3558c2'; spRound(ctx, -46, -40, 92, 80, 14); ctx.fill(); if (front) { const im = pvBild(c.e); if (im.complete && im.naturalWidth) { spRound(ctx, -42, -36, 84, 72, 11); ctx.clip(); ctx.drawImage(im, -42, -42, 84, 84); } } else { ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 2; spRound(ctx, -39, -33, 78, 66, 9); ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.75)'; spStarPath(ctx, 14); ctx.fill(); } ctx.restore(); });
     },
     tap(g, x, y) { const c = Math.floor((x - 14) / 110), r = Math.floor(y / 96); if (c >= 0 && c < 3 && r >= 0 && r < 4) { this.flip(g, r * 3 + c); } },
   },
@@ -163,8 +153,11 @@ function spHubView() {
     el('p', { class: 'muted small grow' }, n ? 'Trophäen gibt es in den Lernspielen und für jede neue Medaille.' : 'Mit 5 richtigen Antworten in einem Lernspiel bekommst du Trophäen.'),
     n < 3 ? el('button', { class: 'btn small-btn', onclick: () => showView('mathe') }, 'Zu den Lernspielen') : null,
     el('button', { class: 'btn sp-snd', 'aria-label': sp.sound ? 'Töne ausschalten' : 'Töne einschalten', title: sp.sound ? 'Töne an' : 'Töne aus', onclick: () => { sp.sound = !sp.sound; spSave(); renderSpiele(); if (sp.sound) sfx('point'); } }, uiIcon(sp.sound ? 'volume-2' : 'volume-x')));
+  const [tid, ziel] = spTag(), fertig = spTagFertig(), tn = SP_GAMES.find((x) => x.id === tid).name, serie = fertig ? sp.day.n : 0;
+  const tag = el('button', { class: `card sp-tag ${fertig ? 'fertig' : ''}`, onclick: () => { sp.setup = tid; renderSpiele(); window.scrollTo(0, 0); } }, el('img', { src: `img/szene/${tid}.webp`, alt: '', width: 480, height: 480 }),
+    el('span', { class: 'sp-tag-t' }, el('small', {}, 'Tagesaufgabe'), el('b', {}, `${tn}: ${ziel}`), el('span', {}, fertig ? (serie > 1 ? `Geschafft, ${serie} Tage in Folge` : 'Geschafft. Morgen kommt die nächste') : `Bringt ${SP_TAG_LOHN} Trophäen`)), uiIcon(fertig ? 'check' : 'chevron-right'));
   const sect = (name, grp) => [el('p', { class: 'ui-label' }, name), el('div', { class: 'pv-grid' }, SP_GAMES.filter((x) => x.group === grp).map(spCard))];
-  return [bal, ...sect('Action', 'action'), ...sect('Knobeln', 'knobel'), el('p', { class: 'ui-label' }, 'Zum Runterkommen'), coolCard(), ...(typeof instaCard === 'function' ? [instaCard()].filter(Boolean) : [])];
+  return [bal, tag, ...sect('Action', 'action'), ...sect('Knobeln', 'knobel'), el('p', { class: 'ui-label' }, 'Zum Runterkommen'), coolCard(), ...(typeof instaCard === 'function' ? [instaCard()].filter(Boolean) : [])];
 }
 
 /* ---------- Spielseite: große Vorschau zum Ausprobieren, Extras, Medaillen, Bestenliste ---------- */
@@ -172,7 +165,7 @@ const SP_EXTRAS = {
   fly: [['Schild', 'fängt einen Treffer ab', '🛡️'], ['Magnet', 'zieht Sterne an', '🧲'], ['Wecker', 'macht alles langsamer', '⏰'], ['Genau mittig', '3× hintereinander gibt doppelte Punkte', '🔥']],
   tower: [['Genau getroffen', 'ab 3× wächst das Buch wieder', '🎯'], ['Goldbuch', 'perfekt abgelegt gibt es 5 Extrapunkte', '⭐'], ['Zeitlupe', 'nach 5 perfekten Büchern', '🐌'], ['Nico hilft', 'rettet einmal pro Runde ein Buch', '🦡']],
   brick: [['Stifte-Laser', 'das Lineal schießt von selbst', '✏️'], ['Dynamit', 'reißt alle Nachbarn mit', '🧨'], ['Rettungslinie', 'fängt den Ball einmal auf', '🛟'], ['Totenkopf und Wasser', 'ausweichen, sonst schrumpft das Lineal', '💀']],
-  snake: [['Goldapfel', 'kurze Zeit doppelte Punkte', '🌟'], ['Schnell hintereinander', 'gibt bis zu 3-fache Punkte', '⚡']],
+  snake: [['Goldapfel', 'kurze Zeit doppelte Punkte', '🌟'], ['Blaubeere', 'macht dich vier Felder kürzer', '🫐'], ['Wecker', 'macht alles langsamer', '⏰'], ['Maulwurf', 'wirft Hügel auf, weich ihnen aus', '🐾'], ['Schnell hintereinander', 'gibt bis zu 3-fache Punkte', '⚡']],
 };
 function spDetailView(id) {
   const x = SP_GAMES.find((q) => q.id === id), broke = spTrophies() < spCost(id), o = pvCanvases[`${id}-gross`], m = SP_MEDALS[id], mine = spMyBest(id), arcade = !!m;
@@ -183,6 +176,7 @@ function spDetailView(id) {
     el('h2', {}, x.name), el('p', { class: 'muted' }, x.sub), arcade ? lvl : null, go);
   const right = el('div', { class: 'pv-side' },
     id === 'memo' ? memoSetupView() : id === 'ttt' || id === 'four' ? vsSetupView(id) : null,
+    id === 'snake' ? snakeSkinCard() : null,
     SP_EXTRAS[id] ? el('div', { class: 'ui-group' }, SP_EXTRAS[id].map(([t, s, ic]) => el('div', { class: 'ui-row' }, el('span', { class: 'pv-ic' }, ic), el('span', { class: 'ui-row-t' }, el('b', {}, t), el('small', {}, s))))) : null,
     m ? el('div', { class: 'card' }, el('div', { class: 'ui-head' }, el('h2', {}, 'Medaillen'), mine ? el('span', { class: 'ui-chip' }, `Rekord ${spNum(mine)}`) : null),
       el('div', { class: 'pv-medals' }, SP_MEDAL.map((q, i) => el('div', { class: i <= spBestMedal(id) ? 'on' : '' }, el('i', {}, q.icon), el('b', {}, spNum(m[i])), el('small', {}, i <= spBestMedal(id) ? 'geschafft' : `+${q.pay} Trophäe${q.pay > 1 ? 'n' : ''}`))))) : null,

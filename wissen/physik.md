@@ -855,7 +855,7 @@ bereich: Elektrizitätslehre
 stufe: 11-12
 kurz: Feldstärke, Spannung, Kapazität: Du berechnest Kräfte auf Ladungen und das Entladen eines Kondensators.
 suche: Coulomb, Feldlinien, Feldstärke, Plattenkondensator, Kapazität, Farad, Dielektrikum, Elektronenvolt, Entladekurve, homogenes Feld
-verwandt: physik/stromkreis-widerstand, physik/magnetfeld-lorentzkraft, mathe/exponentialfunktionen
+verwandt: physik/stromkreis-widerstand, physik/magnetfeld-lorentzkraft, mathe/exponentielles-wachstum
 
 Ladungen wirken aufeinander, ohne sich zu berühren. Die Physik beschreibt das mit einem Feld: Eine Ladung verändert den Raum um sich herum, und eine zweite Ladung spürt dieses Feld.
 
@@ -1091,7 +1091,7 @@ bereich: Atom- und Kernphysik
 stufe: 9-12
 kurz: Alpha, Beta, Gamma: Du stellst Zerfallsgleichungen auf und rechnest mit Halbwertszeit und Massendefekt.
 suche: Alphastrahlung, Betastrahlung, Gammastrahlung, Halbwertszeit, Zerfallsgesetz, Isotop, Kernspaltung, Kernfusion, Massendefekt, C-14-Methode, Becquerel, Sievert, Strahlenschutz
-verwandt: chemie/atombau-periodensystem, physik/photoeffekt-quanten, mathe/exponentialfunktionen
+verwandt: chemie/atombau-periodensystem, physik/photoeffekt-quanten, mathe/exponentielles-wachstum
 
 Manche Atomkerne sind instabil und wandeln sich von selbst um. Wann ein einzelner Kern zerfällt, ist reiner Zufall. Bei sehr vielen Kernen entsteht daraus ein genaues Gesetz.
 

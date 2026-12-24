@@ -486,17 +486,17 @@ darkQuery.addEventListener('change', applyTheme);
 let currentView = 'today';
 
 // Welcher Punkt in der Leiste zu welcher Seite gehört
-const NAV_GROUP = { homework: 'timetable', events: 'timetable', grades: 'timetable', cards: 'ueben', tages: 'ueben', spiele: 'ueben' };
-const isPractice = (name) => ['cards', 'tages', 'spiele'].includes(name);
+const NAV_GROUP = { homework: 'timetable', events: 'timetable', grades: 'timetable', cards: 'ueben', tages: 'ueben', spiele: 'ueben', probieren: 'ueben', fokus: 'ueben', rewards: 'ueben' };
+const isPractice = (name) => ['cards', 'tages', 'spiele', 'probieren'].includes(name);
 let navReady = false; // erst nach dem Start wandern Seitenwechsel in den Verlauf, damit „Zurück“ funktioniert
-const viewHash = (name) => `#${name === 'wissen' && typeof wissenHash === 'function' ? wissenHash() : name}`;
+const viewHash = (name) => `#${name === 'wissen' && typeof wissenHash === 'function' ? wissenHash() : name === 'probieren' && typeof probierenHash === 'function' ? probierenHash() : name}`;
 function showView(name) {
   if (name !== currentView && typeof endPreview === 'function') endPreview(false); // Vorschau beim Wechseln beenden
   currentView = name;
   const v = $(`#view-${name}`);
   $$('.view').forEach((x) => (x.hidden = x !== v));
   $$('.nc-tabs button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === (NAV_GROUP[name] || name)));
-  $$('.nc-nav button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === (isPractice(name) ? 'ueben' : name)));
+  $$('.nc-nav button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === (['cards', 'tages'].includes(name) ? 'ueben' : name)));
   $('.nc-nav [data-go="rechner"]').classList.toggle('active', name === 'calc');
   closeMenu();
   $('#view-title').textContent = v.dataset.title;
@@ -515,7 +515,7 @@ function openHash(hash) {
   try { path = decodeURIComponent(path); } catch (e) { return false; }
   const [name, ...rest] = path.split('/');
   if (!/^[a-z]+$/.test(name) || !document.getElementById(`view-${name}`)) return false;
-  if (name === 'wissen' && typeof wissenOpen === 'function') wissenOpen(rest[0], rest[1]); else showView(name);
+  if (name === 'wissen' && typeof wissenOpen === 'function') wissenOpen(rest[0], rest[1]); else if (name === 'probieren' && typeof probierenAuf === 'function') probierenAuf(rest[0]); else showView(name);
   return true;
 }
 window.addEventListener('popstate', () => { navReady = false; if (!openHash(location.hash)) showView('today'); navReady = true; });
@@ -552,7 +552,6 @@ $$('.nc-nav button[data-view], .nc-tabs button[data-view]').forEach((b) => b.add
 }));
 $$('.nc-nav button[data-fach]').forEach((b) => b.addEventListener('click', () => wissenOpen(b.dataset.fach)));
 $('.nc-nav [data-go="rechner"]').addEventListener('click', () => { if (typeof calc !== 'undefined' && calc.mode === 'sprint') { calc.mode = 'calc'; saveCalc?.(); } showView('calc'); });
-$('.nc-nav [data-go="fokus"]').addEventListener('click', () => openFocusPicker());
 $('#settings-btn').addEventListener('click', () => showView('settings'));
 $$('.set-go').forEach((b) => b.addEventListener('click', () => showView(b.dataset.go)));
 // Gutschein-Codes (Beta: zum Testen; vor dem Start entfernen)
@@ -636,6 +635,8 @@ function render() {
   if (currentView === 'rewards') renderRewards();
   if (currentView === 'font' && typeof renderFont === 'function') renderFont(); // schrift.js lädt nach dieser Datei
   if (currentView === 'cards') renderCards();
+  if (currentView === 'fokus') renderFokus();
+  if (currentView === 'probieren' && typeof renderProbieren === 'function') renderProbieren();
   if (currentView === 'klasse') renderKlasse();
   if (currentView === 'calc' && typeof renderCalc === 'function') renderCalc();
   if (currentView === 'music' && typeof renderMusic === 'function') renderMusic();
@@ -2463,9 +2464,9 @@ function renderHolidays() {
   // Laufende Ferien stehen schon groß in der Kopfkarte, hier geht es immer um die nächsten
   card.hidden = !next;
   if (!next) return;
-  card.replaceChildren(el('div', { class: 'card holiday-card' },
-    el('div', { class: 'ui-head' }, el('span', { class: 'hol-icon', 'aria-hidden': 'true' }, next.icon),
-      el('div', { class: 'hol-main' }, el('h2', {}, current ? `Danach: ${next.name}` : next.name), el('p', { class: 'muted small' }, range(next)))),
+  card.replaceChildren(el('div', { class: `card holiday-card ${tdFalte('ferien')}` },
+    tdKopf('sun', current ? `Danach: ${next.name}` : next.name, el('span', { class: 'muted small' }, h.until === 1 ? 'morgen' : `in ${h.until} Tagen`), 'ferien'),
+    el('p', { class: 'muted small' }, range(next)),
     el('div', { class: 'hol-clock', role: 'timer', 'aria-label': nextText, 'data-start': next.start },
       ...['Tage', 'Std', 'Min', 'Sek'].map((l) => el('span', { 'aria-hidden': 'true' }, el('b', {}), el('i', {}, l))))));
   tickHoliday();
@@ -2715,7 +2716,6 @@ function renderRewards() {
         el('p', { class: 'muted small' }, 'Warst du mal nicht da? Dann rettet er automatisch deine Serie für einen Schultag.'),
         el('div', { class: 'freeze-slots' }, Array.from({ length: FREEZE_MAX }, (_, i) => el('span', { class: i < r.freezes ? 'on' : '' }, uiIcon('snowflake'))))),
       el('button', { class: 'btn primary', disabled: r.freezes >= FREEZE_MAX, onclick: buyFreeze }, r.freezes >= FREEZE_MAX ? 'Voll' : `${FREEZE_PRICE} Münzen`)));
-  $('#focus-start').replaceChildren(...FOCUS_OPTIONS.map((o) => el('button', { class: 'btn primary', onclick: () => startFocus(o.min) }, `${o.min} Min. (+${o.coins} Münzen)`)));
   $('#shop-colors').replaceChildren(...Object.keys(ACCENT_NAMES).map((a) => {
     const owned = r.ownedAccents.includes(a);
     return el('button', { class: `shop-item ${owned ? 'owned' : ''}`, onclick: () => {
@@ -2726,210 +2726,6 @@ function renderRewards() {
   }));
 }
 
-/* --- Fokus-Szene: animierter Hintergrund passend zum Geräusch --- */
-const FocusScene = {
-  raf: 0, kind: 'none', t0: 0, parts: [], w: 0, h: 0, ctx: null, progress: 0,
-  reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
-  start(kind) {
-    const c = $('#focus-scene');
-    this.ctx = c.getContext('2d');
-    this.kind = kind; this.t0 = performance.now();
-    this.resize();
-    this.seed();
-    cancelAnimationFrame(this.raf);
-    const loop = (now) => { this.draw((now - this.t0) / 1000); this.raf = requestAnimationFrame(loop); };
-    this.raf = requestAnimationFrame(loop);
-    $('#dlg-focus').dataset.scene = kind;
-  },
-  stop() { cancelAnimationFrame(this.raf); this.raf = 0; },
-  resize() {
-    const c = $('#focus-scene'), dpr = Math.min(devicePixelRatio || 1, 2);
-    this.w = innerWidth; this.h = innerHeight;
-    c.width = this.w * dpr; c.height = this.h * dpr;
-    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  },
-  seed() {
-    const { w, h } = this, R = Math.random, n = this.reduced ? 0.3 : 1;
-    const area = (w * h) / (390 * 844);
-    if (this.kind === 'rain') this.parts = Array.from({ length: Math.round(170 * area * n) }, () => ({ x: R() * w, y: R() * h, l: 10 + R() * 18, v: 500 + R() * 500, z: 0.4 + R() * 0.6 }));
-    else if (this.kind === 'forest') this.parts = Array.from({ length: Math.round(34 * n) }, () => ({ x: R() * w, y: h * (0.35 + R() * 0.6), r: 1.5 + R() * 2.2, p: R() * 6.28, s: 0.3 + R() * 0.7 }));
-    else if (this.kind === 'sea') this.parts = Array.from({ length: Math.round(30 * n) }, () => ({ x: R() * w, y: h * (0.62 + R() * 0.36), l: 6 + R() * 22, p: R() * 6.28 }));
-    else this.parts = Array.from({ length: Math.round(110 * area * n) }, () => ({ x: R() * w, y: R() * h, r: R() * 1.6 + 0.3, p: R() * 6.28, s: 0.5 + R() }));
-    this.ripples = [];
-  },
-  grad(stops) { const g = this.ctx.createLinearGradient(0, 0, 0, this.h); stops.forEach(([o, c]) => g.addColorStop(o, c)); return g; },
-  draw(t) {
-    const { ctx, w, h } = this;
-    const k = this.kind, P = this.progress;
-    if (k === 'rain') {
-      ctx.fillStyle = this.grad([[0, '#1b2440'], [1, '#2f3f63']]); ctx.fillRect(0, 0, w, h);
-      // weiche Lichter hinter der Scheibe
-      for (let i = 0; i < 5; i++) {
-        const x = w * ((i * 0.23 + 0.1) % 1), y = h * (0.3 + 0.12 * Math.sin(i * 2.1));
-        const g = ctx.createRadialGradient(x, y, 0, x, y, 120); g.addColorStop(0, `rgba(${i % 2 ? '255,190,120' : '140,180,255'},.18)`); g.addColorStop(1, 'transparent');
-        ctx.fillStyle = g; ctx.fillRect(x - 120, y - 120, 240, 240);
-      }
-      ctx.strokeStyle = 'rgba(190,210,255,.5)'; ctx.lineCap = 'round';
-      const dt = 1 / 60;
-      for (const d of this.parts) {
-        d.y += d.v * dt * d.z; d.x -= d.v * dt * 0.08 * d.z;
-        if (d.y > h) { if (Math.random() < 0.25 && this.ripples.length < 40) this.ripples.push({ x: d.x, y: h - Math.random() * h * 0.18, r: 0, a: 0.5 }); d.y = -d.l; d.x = Math.random() * w * 1.1; }
-        ctx.lineWidth = d.z * 1.4; ctx.globalAlpha = d.z;
-        ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x + d.l * 0.08, d.y - d.l); ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-      this.ripples = this.ripples.filter((r) => { r.r += 0.8; r.a -= 0.012; if (r.a <= 0) return false;
-        ctx.strokeStyle = `rgba(190,210,255,${r.a})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(r.x, r.y, r.r * 2, r.r * 0.6, 0, 0, 6.283); ctx.stroke(); return true; });
-    } else if (k === 'forest') {
-      ctx.fillStyle = this.grad([[0, '#0f2a24'], [0.55, '#1f4a35'], [1, '#0b1f18']]); ctx.fillRect(0, 0, w, h);
-      // Lichtstrahlen
-      ctx.save(); ctx.globalCompositeOperation = 'lighter';
-      for (let i = 0; i < 4; i++) {
-        const x = w * (0.15 + i * 0.25) + Math.sin(t * 0.2 + i) * 20;
-        const g = ctx.createLinearGradient(x, 0, x + 120, h * 0.8); g.addColorStop(0, 'rgba(255,240,180,.10)'); g.addColorStop(1, 'transparent');
-        ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x - 30, 0); ctx.lineTo(x + 30, 0); ctx.lineTo(x + 220, h); ctx.lineTo(x + 80, h); ctx.fill();
-      }
-      ctx.restore();
-      // Baumreihen (hinten hell, vorne dunkel), wiegen sich leicht
-      const rows = [['#2b5e45', 0.62, 70, 0.3], ['#1c4433', 0.74, 95, 0.55], ['#10291f', 0.88, 130, 1]];
-      rows.forEach(([col, base, size, par], ri) => {
-        ctx.fillStyle = col;
-        for (let x = -size; x < w + size; x += size * 0.62) {
-          const sway = Math.sin(t * 0.6 + x * 0.02 + ri) * 3 * par;
-          const hh = size * (1.4 + 0.5 * Math.sin(x * 1.7 + ri * 3));
-          const by = h * base;
-          ctx.beginPath(); ctx.moveTo(x - size * 0.45, by); ctx.lineTo(x + sway, by - hh); ctx.lineTo(x + size * 0.45, by); ctx.fill();
-        }
-        ctx.fillRect(0, h * base - 1, w, h);
-      });
-      // Glühwürmchen
-      for (const f of this.parts) {
-        const x = f.x + Math.sin(t * f.s + f.p) * 30, y = f.y + Math.cos(t * f.s * 0.8 + f.p) * 20;
-        const a = 0.35 + 0.65 * Math.max(0, Math.sin(t * 1.5 * f.s + f.p));
-        const g = ctx.createRadialGradient(x, y, 0, x, y, f.r * 6); g.addColorStop(0, `rgba(230,255,150,${a})`); g.addColorStop(1, 'transparent');
-        ctx.fillStyle = g; ctx.fillRect(x - f.r * 6, y - f.r * 6, f.r * 12, f.r * 12);
-      }
-    } else if (k === 'sea') {
-      ctx.fillStyle = this.grad([[0, '#2b2f6b'], [0.38, '#c9668a'], [0.58, '#ffb27a'], [0.6, '#2c6e94'], [1, '#0f3554']]); ctx.fillRect(0, 0, w, h);
-      // Sonne sinkt mit dem Fortschritt langsam
-      const sy = h * (0.42 + P * 0.14), sx = w * 0.5;
-      const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, 90); g.addColorStop(0, 'rgba(255,240,200,1)'); g.addColorStop(0.35, 'rgba(255,200,140,.9)'); g.addColorStop(1, 'rgba(255,170,120,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, 90, 0, 6.283); ctx.fill();
-      // Wellen
-      const layers = [[0.6, '#2f7aa3', 8, 0.5], [0.68, '#24648b', 11, 0.8], [0.78, '#1a4f73', 14, 1.1], [0.9, '#123c5b', 18, 1.5]];
-      layers.forEach(([base, col, amp, sp], i) => {
-        ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(0, h);
-        for (let x = 0; x <= w + 10; x += 10) ctx.lineTo(x, h * base + Math.sin(x * 0.012 + t * sp + i) * amp + Math.sin(x * 0.031 - t * sp * 0.7) * amp * 0.4);
-        ctx.lineTo(w, h); ctx.fill();
-      });
-      // Glitzern auf dem Wasser
-      for (const s of this.parts) {
-        const a = Math.max(0, Math.sin(t * 2 + s.p)) * 0.7;
-        ctx.strokeStyle = `rgba(255,225,180,${a})`; ctx.lineWidth = 2;
-        const x = sx + (s.x - w / 2) * 0.35;
-        ctx.beginPath(); ctx.moveTo(x - s.l / 2, s.y); ctx.lineTo(x + s.l / 2, s.y); ctx.stroke();
-      }
-    } else {
-      // Stille / Rauschen: Nachthimmel mit Polarlicht
-      ctx.fillStyle = this.grad([[0, '#0e1118'], [1, k === 'brown' ? '#2a211c' : '#18233f']]); ctx.fillRect(0, 0, w, h);
-      ctx.save(); ctx.globalCompositeOperation = 'lighter';
-      const cols = k === 'brown' ? ['rgba(255,140,90,.16)', 'rgba(200,90,160,.14)'] : ['rgba(90,255,200,.14)', 'rgba(140,110,255,.18)'];
-      cols.forEach((c, i) => {
-        ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(0, h * 0.2);
-        for (let x = 0; x <= w; x += 12) ctx.lineTo(x, h * (0.22 + i * 0.08) + Math.sin(x * 0.006 + t * 0.35 + i * 2) * 60 + Math.sin(x * 0.017 - t * 0.5) * 18);
-        ctx.lineTo(w, h * 0.65); ctx.lineTo(0, h * 0.65); ctx.fill();
-      });
-      ctx.restore();
-      for (const s of this.parts) {
-        const a = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(t * s.s + s.p));
-        ctx.fillStyle = `rgba(255,255,255,${a})`; ctx.beginPath(); ctx.arc(s.x, (s.y + t * 4 * s.s) % h, s.r, 0, 6.283); ctx.fill();
-      }
-    }
-  },
-};
-window.addEventListener('resize', () => { if (FocusScene.raf) { FocusScene.resize(); FocusScene.seed(); } });
-
-/* ---------- Fokus-Timer ---------- */
-const FOCUS_OPTIONS = [{ min: 15, coins: 15 }, { min: 25, coins: 30 }, { min: 45, coins: 60 }];
-const FOCUS_KEY = 'schulplaner.focus';
-const dlgFocus = $('#dlg-focus');
-let focusTick = null;
-let focusRaf = 0;
-function openFocusPicker() { showView('rewards'); setTimeout(() => $('#focus-h')?.scrollIntoView({ block: 'start' }), 60); }
-function startFocus(min) {
-  localStorage.setItem(FOCUS_KEY, JSON.stringify({ min, end: Date.now() + min * 60000 }));
-  showFocus();
-}
-function showFocus() {
-  let f;
-  try { f = JSON.parse(localStorage.getItem(FOCUS_KEY)); } catch (e) { f = null; }
-  if (!f) return;
-  const opt = FOCUS_OPTIONS.find((o) => o.min === f.min) || { coins: 5 };
-  $('#focus-label').textContent = `Fokus · ${f.min} Minuten`;
-  $('#focus-reward').textContent = `Halte durch: +${opt.coins} Münzen`;
-  if (!dlgFocus.open) {
-    $('#focus-done').hidden = true;
-    dlgFocus.classList.remove('done');
-    dlgFocus.showModal();
-    renderSoundPicker();
-    const snd = localStorage.getItem(SOUND_KEY) || 'none';
-    startSound(snd);
-    FocusScene.start(snd);
-  }
-  clearInterval(focusTick); cancelAnimationFrame(focusRaf);
-  const total = f.min * 60000;
-  const R = 104, bar = $('#fr-bar'), head = $('#fr-head');
-  // Ring flüssig füllen (60 Bilder pro Sekunde), Zeit jede Sekunde
-  const smooth = () => {
-    const left = Math.max(0, f.end - Date.now());
-    const p = 1 - left / total;
-    FocusScene.progress = p;
-    bar.style.strokeDashoffset = String(1000 * (1 - p));
-    const ang = p * 2 * Math.PI - Math.PI / 2;
-    head.setAttribute('cx', (120 + R * Math.cos(ang)).toFixed(2));
-    head.setAttribute('cy', (120 + R * Math.sin(ang)).toFixed(2));
-    if (left > 0) focusRaf = requestAnimationFrame(smooth);
-  };
-  smooth();
-  const tick = () => {
-    const left = Math.max(0, f.end - Date.now());
-    const m = Math.floor(left / 60000), s = Math.floor((left % 60000) / 1000);
-    $('#focus-time').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    const p = 1 - left / total;
-    $('#focus-sub').textContent = p < 0.05 ? 'Handy weg, los geht\'s' : p < 0.5 ? 'Du bist im Flow' : p < 0.85 ? 'Mehr als die Hälfte geschafft' : 'Gleich geschafft!';
-    if (left <= 0) {
-      clearInterval(focusTick);
-      localStorage.removeItem(FOCUS_KEY);
-      state.rewards.focusMinutes += f.min;
-      track('focusMin', f.min);
-      // kurzer Jubel-Moment, dann schließen
-      $('#focus-done-text').textContent = `${f.min} Minuten konzentriert · +${opt.coins} Münzen`;
-      $('#focus-done').hidden = false;
-      dlgFocus.classList.add('done');
-      confetti?.(60); buzz?.([30, 60, 30, 60, 80]);
-      setTimeout(() => {
-        dlgFocus.close();
-        earn(opt.coins, `${f.min} Min. Fokus geschafft`, 'focus');
-        render();
-      }, 2200);
-    }
-  };
-  tick();
-  focusTick = setInterval(tick, 1000);
-}
-setupDialog(dlgFocus, (action) => {
-  if (action === 'stop') {
-    clearInterval(focusTick);
-    localStorage.removeItem(FOCUS_KEY);
-    toast('Fokus abgebrochen');
-    return;
-  }
-  return false; // Tippen daneben schließt nicht
-});
-dlgFocus.addEventListener('cancel', (e) => e.preventDefault());
-// Läuft noch ein Timer (z. B. nach dem Neuladen)?
-// Laufenden Fokus nach dem Neuladen fortsetzen, aber erst wenn alles geladen ist
-document.addEventListener('DOMContentLoaded', showFocus);
 
 
 /* ---------- Pausen ---------- */
@@ -3707,8 +3503,8 @@ function weekCard() {
   const max = Math.max(1, ...days.map(score));
   const today = todayIso();
   const total = hw + cards + focus + plan;
-  return el('div', { class: 'card week-card' },
-    el('div', { class: 'q-head' }, el('h2', {}, 'Deine Woche'), el('span', { class: 'spacer' }), el('span', { class: 'muted small' }, streak() ? `🔥 ${streak()} ${streak() === 1 ? 'Tag' : 'Tage'} in Folge` : 'Starte heute deine Serie 🔥')),
+  return el('div', { class: `card week-card ${tdFalte('woche')}` },
+    tdKopf('chart-column', 'Deine Woche', el('span', { class: 'muted small' }, streak() ? `${streak()} ${streak() === 1 ? 'Tag' : 'Tage'} in Folge` : ''), 'woche'),
     el('div', { class: 'week-bars' }, days.map((d, i) => el('div', { class: `wb ${d === today ? 'today' : ''} ${d > today ? 'future' : ''}`, title: formatDate(d, false) },
       el('span', { class: 'wb-bar' }, el('i', { style: `height:${Math.max(score(d) ? 10 : 0, (score(d) / max) * 100)}%` })),
       el('span', { class: 'wb-day' }, DAY_NAMES[i].slice(0, 2))))),
@@ -3728,7 +3524,7 @@ function renderHwFocus() {
   $('#hw-focus').replaceChildren(
     uiTile('timer', 'var(--indigo)'),
     el('div', { class: 'ui-row-t' }, el('b', {}, 'Fokus-Timer'), el('small', {}, r.focusMinutes > 0 ? `Schon ${fmtDuration(r.focusMinutes)} geschafft` : 'Handy weg, Timer an')),
-    el('div', { class: 'hw-focus-btns' }, FOCUS_OPTIONS.map((o) => el('button', { type: 'button', class: 'btn small-btn', 'aria-label': `${o.min} Minuten Fokus starten, ${o.coins} Münzen`, onclick: () => startFocus(o.min) }, `${o.min} Min.`))));
+    el('button', { type: 'button', class: 'btn small-btn', onclick: () => showView('fokus') }, 'Öffnen'));
 }
 
 /* ---------- Einführung (Tutorial) ---------- */
@@ -3849,7 +3645,7 @@ function questRing(items, q) {
 const SOUNDS = [
   { id: 'none', icon: 'volume-x', name: 'Stille' },
   { id: 'rain', icon: 'cloud-rain', name: 'Regen' },
-  { id: 'forest', icon: '🌲', name: 'Wald' },
+  { id: 'forest', icon: 'tree-pine', name: 'Wald' },
   { id: 'sea', icon: 'waves', name: 'Meer' },
   { id: 'brown', icon: 'wind', name: 'Rauschen' },
 ];
@@ -3944,10 +3740,10 @@ function renderSoundPicker() {
   const cur = localStorage.getItem(SOUND_KEY) || 'none';
   $('#focus-sounds').replaceChildren(...SOUNDS.map((s) => el('button', {
     type: 'button', class: `sound-btn ${s.id === cur ? 'on' : ''}`,
-    onclick: () => { localStorage.setItem(SOUND_KEY, s.id); startSound(s.id); FocusScene.start(s.id); renderSoundPicker(); buzz(8); },
+    onclick: () => { localStorage.setItem(SOUND_KEY, s.id); startSound(s.id); renderSoundPicker(); buzz(8); },
   }, el('span', { class: 'si' }, uiIcon(s.icon)), el('span', {}, s.name))));
 }
-dlgFocus.addEventListener('close', () => { stopSound(); FocusScene.stop(); cancelAnimationFrame(focusRaf); clearInterval(focusTick); });
+$('#dlg-focus').addEventListener('close', stopSound);
 
 /* ---------- Klasse: gemeinsamer Klassen-Feed ---------- */
 // Vorschau-Modus: alles bleibt auf diesem Gerät, bis die Server-Verbindung (Supabase) steht.

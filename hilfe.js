@@ -1,7 +1,7 @@
 /* NextClassmate – Hilfe: kurze Antworten mit einem Knopf, der direkt an die richtige Stelle führt. */
 'use strict';
 const HILFE = [
-  ['Wie finde ich eine Erklärung zu einem Thema?', 'Tippe oben rechts auf die Lupe und gib das Thema ein, zum Beispiel „Dreisatz“. Oder geh unten auf „Lernzettel“ und wähle ein Fach.', 'Thema suchen', () => sucheAuf()],
+  ['Wie finde ich eine Erklärung zu einem Thema?', 'Tippe oben rechts auf die Lupe und gib das Thema ein, zum Beispiel „Dreisatz“. Oder geh unten auf „Lernen“ und wähle ein Fach. Auf der Themenseite findest du Erklärung, Übungen, Quiz und Karteikarten zusammen.', 'Thema suchen', () => sucheAuf()],
   ['Wie übe ich?', 'Tippe unten auf „Üben“, wähle Fach und Klasse und dann „Los geht’s“. Du bekommst acht Aufgaben und kannst dir zu jeder die Lösung zeigen lassen.', 'Zum Üben', () => showView('ueben')],
   ['Wie trage ich meinen Stundenplan ein?', 'Tippe unten auf „Plan“. Du kannst ein Foto von deinem Plan machen oder die Fächer selbst antippen. Prüfe danach kurz, ob alles stimmt.', 'Zum Stundenplan', () => showView('timetable')],
   ['Wie schreibe ich eine Hausaufgabe auf?', 'Tippe unten auf „Plan“, dann oben auf „Hausaufgaben“ und auf das Plus. Wenn du sie erledigt hast, hakst du sie ab.', 'Hausaufgabe aufschreiben', () => openHomework()],

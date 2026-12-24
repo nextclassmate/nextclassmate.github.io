@@ -7,19 +7,20 @@
   <meta name="robots" content="noindex">
   <link rel="icon" href="icons/icon-192.png">
   <style>
-    :root { --bg: #f6f4fd; --card: #fff; --text: #1d1730; --muted: #6b6480; --accent: #6d4ee6; --line: #e6e1f5; color-scheme: light dark; }
-    @media (prefers-color-scheme: dark) { :root { --bg: #120f1c; --card: #1c1829; --text: #f1eefa; --muted: #a59fba; --accent: #a48bff; --line: #2e2842; } }
+    @font-face { font-family: 'Schibsted Grotesk'; src: url(vendor/fonts/schibsted-grotesk.woff2) format('woff2'); font-weight: 400 900; font-display: swap; }
+    :root { --bg: #fff; --card: #fff; --text: #15171c; --muted: #5a606c; --accent: #1f3fae; --line: #e2e4e8; color-scheme: light dark; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #121417; --card: #121417; --text: #eceef1; --muted: #a0a6b1; --accent: #9db0ff; --line: #2a2e35; } }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    main { max-width: 760px; margin: 0 auto; padding: 20px 16px 60px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
     header { display: flex; align-items: center; gap: 12px; margin: 8px 0 18px; }
     header img { border-radius: 12px; }
     header a.back { margin-left: auto; color: var(--accent); font-weight: 600; text-decoration: none; }
     nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    nav.toc a { padding: 8px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; }
-    section { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 6px 22px 18px; margin-bottom: 18px; }
-    h1 { font-size: 24px; margin: 0; }
-    h2 { font-size: 22px; margin: 18px 0 8px; }
+    nav.toc a { padding: 8px 14px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; }
+    section { border-top: 1px solid var(--line); padding: 10px 0 26px; }
+    h1 { font-size: 24px; letter-spacing: -.02em; margin: 0; }
+    h2 { font-size: 28px; letter-spacing: -.02em; margin: 18px 0 8px; }
     h3 { font-size: 17px; margin: 20px 0 4px; }
     p, li { color: var(--text); }
     .muted { color: var(--muted); font-size: 14px; }
@@ -56,7 +57,7 @@
     <h3>Haftung für Inhalte</h3>
     <p>Die Inhalte dieser App wurden mit Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität (zum Beispiel von Ferienterminen oder berechneten Notendurchschnitten) kann jedoch keine Gewähr übernommen werden. Für Inhalte, die Nutzerinnen und Nutzer selbst eintragen, sind diese selbst verantwortlich.</p>
     <h3>Verwendete Schriften und Grafiken</h3>
-    <p class="muted">Länderflaggen: <a href="https://github.com/twitter/twemoji" rel="noopener">Twemoji</a> von Twitter, Inc. und weiteren, Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="noopener">CC BY 4.0</a>, als Schrift aufbereitet von TalkJS (country-flag-emoji-polyfill, MIT-Lizenz). Schrift im Hausaufgabenheft: Patrick Hand (SIL Open Font License 1.1). Symbole: <a href="https://lucide.dev" rel="noopener">Lucide</a> (ISC-Lizenz, Teile MIT-Lizenz). Rechner und Graphen: math.js (Apache-2.0). Texterkennung für Karteikarten: Tesseract.js (Apache-2.0). Die Lizenztexte liegen im Ordner <code>vendor</code>. Alle Schriften und Bibliotheken liegen direkt auf unserem Server; beim Laden werden keine Daten an fremde Anbieter geschickt.</p>
+    <p class="muted">Länderflaggen: <a href="https://github.com/twitter/twemoji" rel="noopener">Twemoji</a> von Twitter, Inc. und weiteren, Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="noopener">CC BY 4.0</a>, als Schrift aufbereitet von TalkJS (country-flag-emoji-polyfill, MIT-Lizenz). Schriften: Schibsted Grotesk, Source Serif 4 und Patrick Hand, Notenzeichen aus Bravura (alle SIL Open Font License 1.1). Formeln: KaTeX mit mhchem (MIT-Lizenz und Apache-2.0). Symbole: <a href="https://lucide.dev" rel="noopener">Lucide</a> (ISC-Lizenz, Teile MIT-Lizenz). Rechner und Graphen: math.js (Apache-2.0). Texterkennung für Karteikarten: Tesseract.js (Apache-2.0). Die Lizenztexte liegen im Ordner <code>vendor</code>. Alle Schriften und Bibliotheken liegen direkt auf unserem Server; beim Laden werden keine Daten an fremde Anbieter geschickt.</p>
     <h3>Haftung für Links</h3>
     <p>Für Inhalte externer Webseiten, auf die verlinkt wird, sind ausschließlich deren Betreiber verantwortlich. Bei Bekanntwerden von Rechtsverletzungen werden solche Links umgehend entfernt.</p>
   </section>
@@ -84,7 +85,7 @@
     <p>NextClassmate ist von leopoldbeuer-code.github.io/Schul-/ nach <a href="https://nextclassmate.github.io/">nextclassmate.github.io</a> umgezogen. Die alte Adresse leitet hierher weiter. Weil dein Browser die Daten für jede Adresse getrennt speichert, kannst du sie beim Umzug mitnehmen: Die alte Seite schickt deine auf dem Gerät gespeicherten NextClassmate-Daten direkt in deinem Browser an die neue Seite, oder du überträgst sie selbst mit einem Umzugs-Code. Dabei geht nichts über unseren Server oder an andere Dienste, es bleibt alles auf deinem Gerät. Übernommen werden nur Einträge von NextClassmate. Wenn du ein Konto hast, kannst du dich an der neuen Adresse auch einfach wieder anmelden; deine Daten auf dem Server bleiben dieselben.</p>
 
     <h3>4. Nutzung ohne Konto</h3>
-    <p>Alles, was du einträgst (Stundenplan, Hausaufgaben, Termine, Noten, Karteikarten, Lernstand und Quiz-Ergebnisse, Spielstände, Münzen und Trophäen, die Zeichen deiner eigenen Schrift, Profilangaben wie Vorname, Schulart, Klasse und Bundesland), wird nur im Speicher deines Browsers auf deinem Gerät abgelegt (localStorage). Diese Daten werden nicht an uns übertragen. Du kannst sie in den Einstellungen unter „Alle Daten löschen“ jederzeit entfernen.</p>
+    <p>Alles, was du einträgst (Stundenplan, Hausaufgaben, Termine, Noten, Karteikarten, geöffnete Lernzettel mit deiner Einschätzung und deinen Lesezeichen, Lernstand und Quiz-Ergebnisse, Spielstände, Münzen und Trophäen, die Zeichen deiner eigenen Schrift, Profilangaben wie Vorname, Schulart, Klasse und Bundesland), wird nur im Speicher deines Browsers auf deinem Gerät abgelegt (localStorage). Diese Daten werden nicht an uns übertragen. Du kannst sie in den Einstellungen unter „Alle Daten löschen“ jederzeit entfernen.</p>
 
     <h3>5. Nutzung mit Konto</h3>
     <p>Wenn du ein Konto erstellst, nutzen wir den Dienst Supabase (Supabase, Inc., 970 Toa Payoh North #07-04, Singapur 318992). Die Daten liegen in einem Rechenzentrum in der EU, in Irland (Amazon Web Services, Region eu-west-1). Gespeichert werden:</p>
@@ -177,10 +178,10 @@
     <p class="muted">Stand: Dezember 2026 · Kurz gesagt: Sei fair, nutze NextClassmate zum Lernen und respektiere die anderen.</p>
 
     <h3>1. Worum geht es?</h3>
-    <p>NextClassmate ist ein kostenloser Schulplaner für Stundenplan, Hausaufgaben, Termine, Noten und Lernkarten. Diese Bedingungen gelten zwischen dir und dem Anbieter, der im Impressum steht. Mit der Nutzung von NextClassmate stimmst du ihnen zu.</p>
+    <p>NextClassmate ist eine kostenlose Lern-App mit Lernzetteln, Übungen, Karteikarten, Stundenplan, Hausaufgaben, Terminen und Noten. Diese Bedingungen gelten zwischen dir und dem Anbieter, der im Impressum steht. Mit der Nutzung von NextClassmate stimmst du ihnen zu.</p>
 
     <h3>2. Beta-Phase</h3>
-    <p>NextClassmate ist noch in der Beta. Funktionen können sich ändern, wegfallen oder Fehler haben. Mach deshalb ab und zu eine Sicherung (Einstellungen → Sicherung). Für verlorene Daten, falsche Ferientermine oder falsch berechnete Noten wird keine Haftung übernommen, außer bei Vorsatz oder grober Fahrlässigkeit.</p>
+    <p>NextClassmate ist noch in der Beta. Funktionen können sich ändern, wegfallen oder Fehler haben. Mach deshalb ab und zu eine Sicherung (Einstellungen → Sicherung). Die Lernzettel sind sorgfältig geschrieben, können aber Fehler enthalten oder veralten. Sie ersetzen keinen Unterricht und keine Rechts-, Steuer- oder medizinische Beratung. Für Fehler in Lernzetteln, verlorene Daten, falsche Ferientermine oder falsch berechnete Noten wird keine Haftung übernommen, außer bei Vorsatz oder grober Fahrlässigkeit.</p>
 
     <h3>3. Dein Konto</h3>
     <ul>

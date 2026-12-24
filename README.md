@@ -1,10 +1,12 @@
 # NextClassmate
 
-Stundenplan, Hausaufgaben, Noten und Karteikarten als Web-App (PWA): https://nextclassmate.github.io/
+Lernzettel, Übungen, Karteikarten, Stundenplan und Noten als Web-App (PWA): https://nextclassmate.github.io/
 
 Reines HTML, CSS und JavaScript, kein Build-Schritt. GitHub Pages veröffentlicht den Branch `main` automatisch.
 
-- Neue Version: Nummer in `sw.js` und bei allen `?v=` in `index.html` erhöhen, sonst sehen Nutzer den alten Stand.
+- Neue Version: `node werkzeuge/version.cjs 4.1` trägt die Nummer überall ein und schreibt die Offline-Liste in `sw.js` neu. Ohne neue Nummer sehen Nutzer den alten Stand.
+- Lernzettel stehen in `wissen/<fach>.md`, der Aufbau in `wissen/FORMAT.md`. Nach jeder Änderung `node werkzeuge/wissen-pruefen.cjs` laufen lassen, das schreibt auch den Suchindex.
+- Gestaltung: `neu.css` und `wissen.css` werden zuletzt geladen und gelten für alles.
 - `umzug.html` holt gespeicherte Daten von der früheren Adresse. Die Datei muss bleiben, solange dort noch jemand umzieht.
 - Lokal starten: `python3 -m http.server 8000`
 - Ferientermine stehen in `ferien-data.js` und reichen bis Sommer 2029. Neue Schuljahre von https://www.kmk.org/service/ferienregelung.html ergänzen.

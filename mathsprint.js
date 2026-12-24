@@ -67,7 +67,7 @@ function sprintDraw() {
   const r = sprint.run; if (!r) return;
   const q = $('#sp-q'), i = $('#sp-in'), s = $('#sp-score'), st = $('#sp-streak');
   if (q) q.textContent = `${r.task.q} =`; if (i) i.textContent = r.input || '?';
-  if (s) s.textContent = `⭐ ${r.score}`; if (st) st.textContent = r.streak >= 2 ? `🔥 ${r.streak} in Folge` : '';
+  if (s) s.textContent = `${r.score} Punkte`; if (st) st.textContent = r.streak >= 2 ? `${r.streak} in Folge` : '';
 }
 function renderSprint() {
   const r = sprint.run;

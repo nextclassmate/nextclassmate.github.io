@@ -1,0 +1,967 @@
+# Karten lesen: Maßstab und Gradnetz
+id: karte-massstab-gradnetz
+bereich: Methoden
+stufe: 5-8
+kurz: Entfernungen aus der Karte berechnen, Orte mit Breite und Länge angeben und Zeitzonen verstehen.
+suche: Maßstab, Breitengrad, Längengrad, Äquator, Nullmeridian, Koordinaten, Zeitzone, Höhenlinien, Legende, topografische Karte
+verwandt: geo/klimadiagramme, geo/klimazonen-vegetation
+
+Eine Karte ist ein verkleinertes, vereinfachtes und erklärtes Bild der Erde von oben. Zwei Werkzeuge brauchst du dafür: den Maßstab für Entfernungen und das Gradnetz für die Lage.
+
+## Der Maßstab
+
+Der Maßstab sagt, wie stark verkleinert wurde. **1 : 25 000** bedeutet: 1 cm auf der Karte sind 25 000 cm in der Natur, also 250 m.
+
+> Tipp: Von Zentimetern zu Kilometern streichst du fünf Nullen. Bei 1 : 500 000 entspricht 1 cm genau 5 km.
+
+$$ \text{Entfernung in der Natur} = \text{Strecke auf der Karte} \cdot \text{Maßstabszahl} $$
+
+| Maßstab | 1 cm entspricht | Geeignet für |
+|---|---|---|
+| 1 : 25 000 | 250 m | Wandern |
+| 1 : 200 000 | 2 km | Radtour, Auto |
+| 1 : 5 000 000 | 50 km | Länder im Atlas |
+
+> Fehler: Ein großer Maßstab hat eine **kleine** Zahl hinter dem Doppelpunkt. 1 : 25 000 ist größer als 1 : 5 000 000, denn ein Fünfundzwanzigtausendstel ist mehr als ein Fünfmillionstel. Große Maßstäbe zeigen wenig Fläche mit vielen Einzelheiten.
+
+## Das Gradnetz
+
+```svg Breitenkreise und Meridiane
+<svg viewBox="0 0 560 250">
+<circle class="s-a" cx="150" cy="125" r="100"/>
+<path class="s-lb" d="M50 125H250"/>
+<path class="s-thin" fill="none" d="M63.4 75H236.6M63.4 175H236.6M100 38.4H200M100 211.6H200"/>
+<path class="s-lc" fill="none" d="M150 25V225"/>
+<path class="s-thin" fill="none" d="M150 25C75 60 75 190 150 225M150 25C225 60 225 190 150 225"/>
+<circle class="s-line" fill="none" cx="150" cy="125" r="100"/>
+<text class="s-tb" x="150" y="17" text-anchor="middle">Nordpol 90° N</text><text class="s-tb" x="150" y="244" text-anchor="middle">Südpol 90° S</text>
+<text class="s-t" x="262" y="130">Äquator 0°</text><text class="s-t" x="248" y="80">30° N</text><text class="s-t" x="248" y="180">30° S</text>
+<path class="s-lb" d="M370 90H400"/><text class="s-t" x="410" y="95">Breitenkreis</text>
+<path class="s-lc" d="M370 155H400"/><text class="s-t" x="410" y="160">Meridian</text>
+</svg>
+```
+
+- **Breitenkreise** verlaufen parallel zum Äquator. Gezählt wird vom Äquator (0°) bis zu den Polen (90° Nord oder Süd).
+- **Meridiane** (Längenhalbkreise) laufen von Pol zu Pol. Gezählt wird vom **Nullmeridian** durch Greenwich in London bis 180° Ost oder West.
+
+Zuerst nennst du die Breite, dann die Länge. Berlin liegt etwa bei 52° N und 13° O. Zwischen zwei ganzen Breitengraden liegen immer rund 111 km, denn der Erdumfang beträgt etwa 40 000 km und $40\,000 : 360 \approx 111$. Der Abstand der Meridiane wird dagegen zu den Polen hin kleiner.
+
+## Zeitzonen
+
+Die Erde dreht sich in 24 Stunden um 360°, also in einer Stunde um $360° : 24 = 15°$. Weil sie sich nach Osten dreht, geht die Sonne im Osten früher auf. Ortszeiten sind dort weiter. Die Grenzen der Zeitzonen folgen meist den Staatsgrenzen.
+
+## Legende und Höhenlinien
+
+Die **Legende** erklärt Farben und Zeichen. **Höhenlinien** verbinden Punkte gleicher Höhe. Liegen sie eng beieinander, ist es steil. Farben auf physischen Karten zeigen die Höhe: Grün heißt tief gelegen, nicht bewaldet.
+
+## Aufgaben
+? Auf einer Karte 1 : 50 000 misst du 7 cm bis zum See. Wie weit ist das?
+! 1 cm entspricht 50 000 cm = 500 m. $7 \cdot 500\,\text{m} = 3500\,\text{m} = 3{,}5\,\text{km}$.
+? Zwei Städte sind 120 km voneinander entfernt, auf der Karte 6 cm. Welcher Maßstab?
+! $120\,\text{km} = 12\,000\,000\,\text{cm}$. Geteilt durch 6 ergibt das 2 000 000, also 1 : 2 000 000.
+? Ein Ort liegt auf 10° N, ein anderer genau nördlich davon auf 40° N. Wie groß ist die Entfernung ungefähr?
+! Der Unterschied beträgt 30 Breitengrade. $30 \cdot 111\,\text{km} = 3330\,\text{km}$.
+? In London (0°) ist es nach Sonnenstand 12 Uhr. Wie spät ist es an einem Ort auf 45° Ost und auf 60° West?
+! $45 : 15 = 3$ Stunden später, also 15 Uhr. $60 : 15 = 4$ Stunden früher, also 8 Uhr.
+
+## Karten
+- Maßstab 1 : 100 000 :: 1 cm auf der Karte entspricht 1 km in der Natur
+- Großer Maßstab :: Kleine Zahl hinter dem Doppelpunkt, viele Einzelheiten
+- Breitenkreis :: Parallel zum Äquator, von 0° bis 90° Nord oder Süd
+- Meridian :: Halbkreis von Pol zu Pol, von 0° bis 180° Ost oder West
+- Abstand zweier Breitengrade :: Rund 111 km
+- Zeitunterschied je 15 Längengrade :: Eine Stunde
+- Höhenlinien liegen eng :: Das Gelände ist steil
+
+# Klimadiagramme auswerten
+id: klimadiagramme
+bereich: Methoden
+stufe: 6-11
+kurz: Temperatur und Niederschlag ablesen, humide und aride Monate erkennen und den Ort einer Klimazone zuordnen.
+suche: Klimadiagramm, humid, arid, Walter und Lieth, Niederschlag, Jahresmittel, Amplitude, Wetter und Klima, Trockenzeit
+verwandt: geo/klimazonen-vegetation, geo/atmosphaerische-zirkulation
+
+Ein Klimadiagramm fasst dreißig Jahre Wetter auf einer halben Seite zusammen. Mit einem festen Vorgehen kannst du daraus schließen, wo der Ort liegt und was dort wächst.
+
+## Wetter und Klima
+
+**Wetter** ist der Zustand der Atmosphäre an einem Ort zu einem Zeitpunkt. **Klima** ist der durchschnittliche Verlauf über einen langen Zeitraum, üblicherweise 30 Jahre. Ein kalter Tag sagt über das Klima deshalb nichts aus.
+
+## Aufbau
+
+```svg Berlin ist ganzjährig humid, Kairo ganzjährig arid (ältere Mittelwerte)
+<svg viewBox="0 0 560 265">
+<text class="s-tb" x="35" y="20">Berlin</text><text class="s-tm" x="239" y="20" text-anchor="end">8 °C, 581 mm</text>
+<path class="s-thin" opacity=".4" d="M35 171.0H239"/>
+<path class="s-thin" opacity=".4" d="M35 137.0H239"/>
+<path class="s-thin" opacity=".4" d="M35 103.0H239"/>
+<path class="s-thin" opacity=".4" d="M35 69.0H239"/>
+<text class="s-tm" x="30" y="209.0" text-anchor="end">0</text><text class="s-tm" x="244" y="209.0">0</text>
+<text class="s-tm" x="30" y="175.0" text-anchor="end">10</text><text class="s-tm" x="244" y="175.0">20</text>
+<text class="s-tm" x="30" y="141.0" text-anchor="end">20</text><text class="s-tm" x="244" y="141.0">40</text>
+<text class="s-tm" x="30" y="107.0" text-anchor="end">30</text><text class="s-tm" x="244" y="107.0">60</text>
+<text class="s-tm" x="30" y="73.0" text-anchor="end">40</text><text class="s-tm" x="244" y="73.0">80</text>
+<rect class="s-a" x="38" y="121.7" width="11" height="83.3"/>
+<rect class="s-a" x="55" y="148.9" width="11" height="56.1"/>
+<rect class="s-a" x="72" y="142.1" width="11" height="62.9"/>
+<rect class="s-a" x="89" y="133.6" width="11" height="71.4"/>
+<rect class="s-a" x="106" y="121.7" width="11" height="83.3"/>
+<rect class="s-a" x="123" y="104.7" width="11" height="100.3"/>
+<rect class="s-a" x="140" y="69.0" width="11" height="136.0"/>
+<rect class="s-a" x="157" y="108.1" width="11" height="96.9"/>
+<rect class="s-a" x="174" y="123.4" width="11" height="81.6"/>
+<rect class="s-a" x="191" y="131.9" width="11" height="73.1"/>
+<rect class="s-a" x="208" y="133.6" width="11" height="71.4"/>
+<rect class="s-a" x="225" y="133.6" width="11" height="71.4"/>
+<path class="s-line" d="M35 205H239"/>
+<path class="s-lb" fill="none" d="M43.5 208.4L60.5 205.0L77.5 194.8L94.5 177.8L111.5 160.8L128.5 150.6L145.5 143.8L162.5 147.2L179.5 157.4L196.5 177.8L213.5 191.4L230.5 201.6"/>
+<text class="s-tm" x="43.5" y="224" text-anchor="middle">J</text>
+<text class="s-tm" x="60.5" y="224" text-anchor="middle">F</text>
+<text class="s-tm" x="77.5" y="224" text-anchor="middle">M</text>
+<text class="s-tm" x="94.5" y="224" text-anchor="middle">A</text>
+<text class="s-tm" x="111.5" y="224" text-anchor="middle">M</text>
+<text class="s-tm" x="128.5" y="224" text-anchor="middle">J</text>
+<text class="s-tm" x="145.5" y="224" text-anchor="middle">J</text>
+<text class="s-tm" x="162.5" y="224" text-anchor="middle">A</text>
+<text class="s-tm" x="179.5" y="224" text-anchor="middle">S</text>
+<text class="s-tm" x="196.5" y="224" text-anchor="middle">O</text>
+<text class="s-tm" x="213.5" y="224" text-anchor="middle">N</text>
+<text class="s-tm" x="230.5" y="224" text-anchor="middle">D</text>
+<text class="s-tm" x="30" y="48" text-anchor="end">°C</text><text class="s-tm" x="244" y="48">mm</text>
+<text class="s-tb" x="315" y="20">Kairo</text><text class="s-tm" x="519" y="20" text-anchor="end">20 °C, 32 mm</text>
+<path class="s-thin" opacity=".4" d="M315 171.0H519"/>
+<path class="s-thin" opacity=".4" d="M315 137.0H519"/>
+<path class="s-thin" opacity=".4" d="M315 103.0H519"/>
+<path class="s-thin" opacity=".4" d="M315 69.0H519"/>
+<text class="s-tm" x="310" y="209.0" text-anchor="end">0</text><text class="s-tm" x="524" y="209.0">0</text>
+<text class="s-tm" x="310" y="175.0" text-anchor="end">10</text><text class="s-tm" x="524" y="175.0">20</text>
+<text class="s-tm" x="310" y="141.0" text-anchor="end">20</text><text class="s-tm" x="524" y="141.0">40</text>
+<text class="s-tm" x="310" y="107.0" text-anchor="end">30</text><text class="s-tm" x="524" y="107.0">60</text>
+<text class="s-tm" x="310" y="73.0" text-anchor="end">40</text><text class="s-tm" x="524" y="73.0">80</text>
+<rect class="s-a" x="318" y="196.5" width="11" height="8.5"/>
+<rect class="s-a" x="335" y="196.5" width="11" height="8.5"/>
+<rect class="s-a" x="352" y="196.5" width="11" height="8.5"/>
+<rect class="s-a" x="369" y="199.9" width="11" height="5.1"/>
+<rect class="s-a" x="386" y="199.9" width="11" height="5.1"/>
+<rect class="s-a" x="471" y="199.9" width="11" height="5.1"/>
+<rect class="s-a" x="488" y="199.9" width="11" height="5.1"/>
+<rect class="s-a" x="505" y="196.5" width="11" height="8.5"/>
+<path class="s-line" d="M315 205H519"/>
+<path class="s-lb" fill="none" d="M323.5 164.2L340.5 160.8L357.5 150.6L374.5 137.0L391.5 123.4L408.5 113.2L425.5 113.2L442.5 113.2L459.5 120.0L476.5 130.2L493.5 143.8L510.5 157.4"/>
+<text class="s-tm" x="323.5" y="224" text-anchor="middle">J</text>
+<text class="s-tm" x="340.5" y="224" text-anchor="middle">F</text>
+<text class="s-tm" x="357.5" y="224" text-anchor="middle">M</text>
+<text class="s-tm" x="374.5" y="224" text-anchor="middle">A</text>
+<text class="s-tm" x="391.5" y="224" text-anchor="middle">M</text>
+<text class="s-tm" x="408.5" y="224" text-anchor="middle">J</text>
+<text class="s-tm" x="425.5" y="224" text-anchor="middle">J</text>
+<text class="s-tm" x="442.5" y="224" text-anchor="middle">A</text>
+<text class="s-tm" x="459.5" y="224" text-anchor="middle">S</text>
+<text class="s-tm" x="476.5" y="224" text-anchor="middle">O</text>
+<text class="s-tm" x="493.5" y="224" text-anchor="middle">N</text>
+<text class="s-tm" x="510.5" y="224" text-anchor="middle">D</text>
+<text class="s-tm" x="310" y="48" text-anchor="end">°C</text><text class="s-tm" x="524" y="48">mm</text>
+<path class="s-lb" fill="none" d="M150 250H180"/><text class="s-t" x="188" y="255">Temperatur</text><rect class="s-a" x="300" y="242" width="14" height="14"/><text class="s-t" x="322" y="255">Niederschlag</text></svg>
+```
+
+- Die **Linie** zeigt die Monatsmitteltemperatur (linke Achse, °C).
+- Die **Säulen** zeigen den Monatsniederschlag (rechte Achse, mm). 1 mm entspricht 1 Liter Wasser je Quadratmeter.
+- Oben stehen Jahresmitteltemperatur und Jahresniederschlag.
+
+Beide Achsen stehen im Verhältnis **1 : 2**, neben 10 °C stehen also 20 mm. Dadurch lässt sich ablesen:
+
+> Merke: Liegt der Niederschlag über der Temperaturkurve, ist der Monat **humid** (feucht): Es fällt mehr Wasser, als verdunstet. Liegt er darunter, ist der Monat **arid** (trocken).
+
+Rechnerisch gilt die Faustregel: Ein Monat ist arid, wenn $N < 2 \cdot T$.
+
+## In fünf Schritten auswerten
+
+1. **Lage:** Ortsname, Höhe, Koordinaten
+2. **Temperatur:** Jahresmittel, wärmster und kältester Monat, **Amplitude** (Unterschied zwischen beiden)
+3. **Niederschlag:** Jahressumme, Verteilung, Maximum und Minimum
+4. **Humide und aride Monate** zählen
+5. **Zuordnen und begründen:** Klimazone, Vegetation, Nutzung
+
+## Typische Muster
+
+| Merkmal | Hinweis auf |
+|---|---|
+| Amplitude unter 5 °C, immer warm | Tropen |
+| Amplitude groß, Winter sehr kalt | Lage im Inneren eines Kontinents |
+| Maximum der Temperatur im Januar | Südhalbkugel |
+| trockener, heißer Sommer, feuchter Winter | Mittelmeerklima |
+| fast kein Niederschlag | Wüste |
+
+> Beispiel: In Mumbai fallen im Mai 11 mm, im Juli 703 mm, bei fast gleichbleibend 24 bis 30 °C. Die geringe Amplitude von 6 °C deutet auf niedere Breiten, die extreme Verteilung auf den Sommermonsun.
+
+> Fehler: Nicht jeder trockene Eindruck stimmt. Hohe Säulen werden oberhalb von 100 mm häufig gestaucht gezeichnet. Achte auf die Beschriftung der Achse.
+
+## Aufgaben
+? Ein Monat hat 22 °C und 38 mm. Humid oder arid?
+! $2 \cdot 22 = 44$ und $38 < 44$. Der Monat ist arid.
+? Manaus hat Monatswerte zwischen 26 und 28 °C und 2043 mm Jahresniederschlag, der trockenste Monat ist der August mit 38 mm bei 27 °C. Werte aus.
+! Die Amplitude beträgt nur 2 °C, der Ort liegt also in den immerwarmen Tropen. Die Niederschläge sind sehr hoch. Arid ist nur, wer unter $2T$ liegt: Im August ist $2 \cdot 27 = 54 > 38$, dieser Monat ist arid. Insgesamt passt das zum tropischen Regenwald mit kurzer Trockenphase.
+? Berechne die Temperaturamplitude von Berlin aus dem Diagramm (kältester Monat −1 °C, wärmster 18 °C).
+! $18 - (-1) = 19$ °C. Das spricht für ein Klima mit deutlichen Jahreszeiten in den mittleren Breiten.
+? Ein Diagramm zeigt 23 °C im Januar, 11 °C im Juli und die meisten Niederschläge im Juni. Wo könnte der Ort liegen?
+! Der Januar ist am wärmsten, also Südhalbkugel. Dort ist der Juni Winter. Milde, feuchte Winter und trockene Sommer sprechen für ein Klima wie am Mittelmeer, zum Beispiel in der Gegend von Kapstadt oder in Mittelchile.
+
+## Karten
+- Klima :: Durchschnittlicher Zustand der Atmosphäre über etwa 30 Jahre
+- Humid :: Niederschlag größer als Verdunstung, Säule über der Temperaturkurve
+- Arid :: Niederschlag kleiner als Verdunstung, Faustregel $N < 2T$
+- Achsenverhältnis im Klimadiagramm :: 10 °C entsprechen 20 mm
+- Amplitude :: Unterschied zwischen wärmstem und kältestem Monat
+- Temperaturmaximum im Januar :: Der Ort liegt auf der Südhalbkugel
+- 1 mm Niederschlag :: 1 Liter Wasser je Quadratmeter
+
+# Klima- und Vegetationszonen der Erde
+id: klimazonen-vegetation
+bereich: Physische Geografie
+stufe: 7-11
+kurz: Warum es Tropen und Polargebiete gibt, was in welcher Zone wächst und wie Höhe und Meer das Klima ändern.
+suche: Tropen, Subtropen, gemäßigte Zone, Tundra, Taiga, Savanne, Wüste, Regenwald, Beleuchtungszonen, Höhenstufen, Kontinentalität
+verwandt: geo/klimadiagramme, geo/atmosphaerische-zirkulation, geo/tropischer-regenwald
+
+Vom Äquator zu den Polen wird es kälter. Das liegt nicht an der Entfernung zur Sonne, sondern am Winkel ihrer Strahlen.
+
+## Die Ursache: der Einfallswinkel
+
+Trifft Sonnenlicht steil auf, verteilt sich die Energie auf eine kleine Fläche. Trifft es flach auf, verteilt sie sich auf eine große. Weil die Erdachse um rund **23,5°** geneigt ist, wandert der Bereich mit senkrechtem Sonnenstand im Jahresverlauf zwischen den **Wendekreisen**. So entstehen auch die Jahreszeiten.
+
+```svg Gleiche Strahlung, verschieden große Fläche
+<svg viewBox="0 0 560 200">
+<path class="s-d" d="M60 20H120V140H60Z"/><path class="s-line" d="M20 140H240"/><path class="s-lb" d="M60 140H120"/>
+<path class="s-thin" d="M75 30V125m-4 -7l4 7l4 -7M105 30V125m-4 -7l4 7l4 -7"/>
+<text class="s-tb" x="130" y="165" text-anchor="middle">steil: kleine Fläche</text><text class="s-t" x="130" y="185" text-anchor="middle">viel Wärme je m²</text>
+<path class="s-d" d="M320 60L350 8L520 140H400Z" /><path class="s-line" d="M310 140H545"/><path class="s-lb" d="M400 140H520"/>
+<path class="s-thin" d="M335 50L425 132m-3 -9l3 9l-9 -2M350 28L488 132m-3 -8l3 8l-9 -1"/>
+<text class="s-tb" x="430" y="165" text-anchor="middle">flach: große Fläche</text><text class="s-t" x="430" y="185" text-anchor="middle">wenig Wärme je m²</text>
+</svg>
+```
+
+## Die Zonen im Überblick
+
+| Zone | Klima | Vegetation | Nutzung und Anpassung |
+|---|---|---|---|
+| Innere Tropen | ganzjährig warm und feucht | Regenwald | Plantagen, Wanderfeldbau |
+| Wechselfeuchte Tropen | Regen- und Trockenzeit | Savannen | Hirse, Viehhaltung |
+| Trockengebiete der Subtropen und Randtropen | sehr wenig Regen | Wüste, Halbwüste | Oasen, Bewässerung |
+| Winterfeuchte Subtropen | Sommer heiß und trocken, Winter mild und feucht | Hartlaubgehölze | Oliven, Wein, Zitrusfrüchte |
+| Gemäßigte Zone | vier Jahreszeiten | Laub- und Mischwald, innen Steppe | Getreide, Kartoffeln |
+| Kaltgemäßigte Zone | lange, kalte Winter | borealer Nadelwald (Taiga) | Holzwirtschaft |
+| Subpolare Zone | kurzer, kühler Sommer, Dauerfrostboden | Tundra: Moose, Flechten, Zwergsträucher | Rentierhaltung |
+| Polare Zone | ganzjährig Frost | Eiswüste | kaum Nutzung |
+
+## Was die Zonen verschiebt
+
+- **Höhe:** Je 100 m Aufstieg sinkt die Temperatur im Mittel um etwa **0,6 °C**. In den tropischen Anden liegen deshalb verschiedene Höhenstufen übereinander.
+- **Meer:** Wasser erwärmt sich langsam und gibt Wärme langsam ab. Küsten haben milde Winter und kühle Sommer (**maritim**). Im Inneren der Kontinente sind die Unterschiede groß (**kontinental**).
+- **Meeresströmungen:** Der Nordatlantikstrom, die Fortsetzung des Golfstroms, macht Westeuropa milder, als es seiner Breite entspricht.
+- **Gebirge:** Auf der windzugewandten Seite (**Luv**) steigt Luft auf und regnet ab, auf der abgewandten (**Lee**) ist es trocken.
+
+> Merke: Vegetation ist der sichtbare Ausdruck des Klimas. Wer die Zahl der humiden Monate und die Temperatur kennt, kann die natürliche Pflanzendecke meist vorhersagen.
+
+## Aufgaben
+? Am Fuß eines Berges auf 400 m sind es 20 °C. Wie warm ist es ungefähr auf 2400 m?
+! Der Höhenunterschied beträgt 2000 m, das sind 20-mal 100 m. $20 \cdot 0{,}6 = 12$ °C. Oben sind es rund $20 - 12 = 8$ °C.
+? Berechne die Sonnenhöhe am Mittag auf 50° N am 21. Juni und am 21. Dezember. Formel: $h = 90° - \varphi + \delta$ mit $\delta = 23{,}5°$ beziehungsweise $-23{,}5°$.
+! Juni: $90° - 50° + 23{,}5° = 63{,}5°$. Dezember: $90° - 50° - 23{,}5° = 16{,}5°$. Im Winter treffen die Strahlen viel flacher auf, und der Tag ist kürzer. Beides erklärt die Kälte.
+? Warum haben Olivenbäume kleine, harte Blätter?
+! Im Mittelmeerraum fehlt gerade im heißen Sommer das Wasser. Kleine, ledrige Blätter mit Wachsschicht verdunsten wenig. So übersteht der Baum die Trockenzeit, ohne die Blätter abzuwerfen.
+? Zwei Orte liegen auf 53° N, einer in Irland, einer in Sibirien. Vergleiche ihr Klima.
+! In Irland mildern Meer und Nordatlantikstrom: milde Winter, kühle Sommer, viel Regen. In Sibirien fehlt der Einfluss des Meeres: sehr kalte Winter, warme Sommer, wenig Niederschlag. Gleiche Breite heißt also nicht gleiches Klima.
+
+## Karten
+- Ursache der Klimazonen :: Unterschiedlicher Einfallswinkel der Sonnenstrahlen durch die Kugelgestalt der Erde
+- Neigung der Erdachse :: Rund 23,5°, Ursache der Jahreszeiten
+- Temperaturabnahme mit der Höhe :: Etwa 0,6 °C je 100 m
+- Maritimes Klima :: Meeresnah, milde Winter, kühle Sommer, geringe Amplitude
+- Kontinentales Klima :: Meeresfern, kalte Winter, warme Sommer, große Amplitude
+- Luv und Lee :: Luv: dem Wind zugewandt und feucht. Lee: abgewandt und trocken.
+- Taiga und Tundra :: Taiga: borealer Nadelwald. Tundra: baumlos über Dauerfrostboden.
+
+# Die atmosphärische Zirkulation
+id: atmosphaerische-zirkulation
+bereich: Physische Geografie
+stufe: 10-13
+kurz: Warum am Äquator Regen fällt, am Wendekreis Wüsten liegen und bei uns der Wind meist aus Westen kommt.
+suche: Hadley-Zelle, Passat, ITC, innertropische Konvergenzzone, Monsun, Corioliskraft, Jetstream, Rossby-Wellen, Westwindzone, Hochdruck, Tiefdruck
+verwandt: geo/klimazonen-vegetation, geo/klimadiagramme, geo/klimawandel
+
+Die Sonne heizt die Tropen stärker als die Pole. Luft und Meer gleichen diesen Unterschied ständig aus. Aus diesem Wärmetransport entstehen die großen Wind- und Niederschlagsgürtel der Erde.
+
+## Grundlagen
+
+- **Warme Luft steigt auf**, am Boden entsteht ein thermisches **Tief** (T). Beim Aufsteigen kühlt sie ab, Wasser kondensiert, es regnet.
+- **Absinkende Luft** erwärmt sich, Wolken lösen sich auf. Am Boden herrscht **Hochdruck** (H) mit Trockenheit.
+- Wind weht am Boden vom Hoch zum Tief (**Gradientkraft**).
+- Die Erddrehung lenkt ihn ab, auf der Nordhalbkugel nach **rechts**, auf der Südhalbkugel nach **links** (**Corioliskraft**). Am Äquator ist sie null.
+
+## Drei Zellen je Halbkugel
+
+```svg Druckgürtel und Zirkulationszellen der Nordhalbkugel (Modell)
+<svg viewBox="0 0 560 290">
+<rect class="s-c" x="40" y="215" width="480" height="10"/>
+<path class="s-la" fill="none" d="M54.0 192V68m-5 8l5 -8l5 8M62.0 60H178.0m-8 -5l8 5l-8 5M186.0 68V192m-5 -8l5 8l5 -8M178.0 200H62.0m8 -5l-8 5l8 5"/>
+<path class="s-lb" fill="none" d="M346.0 192V93m-5 8l5 -8l5 8M338.0 85H222.0m8 -5l-8 5l8 5M214.0 93V192m-5 -8l5 8l5 -8M222.0 200H338.0m-8 -5l8 5l-8 5"/>
+<path class="s-lc" fill="none" d="M374.0 192V118m-5 8l5 -8l5 8M382.0 110H498.0m-8 -5l8 5l-8 5M506.0 118V192m-5 -8l5 8l5 -8M498.0 200H382.0m8 -5l-8 5l8 5"/>
+<text class="s-tb" x="120.0" y="125" text-anchor="middle">Hadley-Zelle</text><text class="s-t" x="120.0" y="145" text-anchor="middle">Passate</text>
+<text class="s-tb" x="280.0" y="138" text-anchor="middle">Ferrel-Zelle</text><text class="s-t" x="280.0" y="158" text-anchor="middle">Westwinde</text>
+<text class="s-tb" x="440.0" y="150" text-anchor="middle">Polarzelle</text><text class="s-t" x="440.0" y="170" text-anchor="middle">polare Ostwinde</text>
+<text class="s-tb" x="40.0" y="245" text-anchor="middle">T</text><text class="s-t" x="40.0" y="263" text-anchor="middle">0°</text>
+<text class="s-tb" x="200.0" y="245" text-anchor="middle">H</text><text class="s-t" x="200.0" y="263" text-anchor="middle">30°</text>
+<text class="s-tb" x="360.0" y="245" text-anchor="middle">T</text><text class="s-t" x="360.0" y="263" text-anchor="middle">60°</text>
+<text class="s-tb" x="520.0" y="245" text-anchor="middle">H</text><text class="s-t" x="520.0" y="263" text-anchor="middle">90°</text>
+<text class="s-tm" x="15.0" y="281" text-anchor="start">Innertropisch</text>
+<text class="s-tm" x="200.0" y="281" text-anchor="middle">Subtropisch</text>
+<text class="s-tm" x="360.0" y="281" text-anchor="middle">Subpolar</text>
+<text class="s-tm" x="545.0" y="281" text-anchor="end">Polar</text>
+<text class="s-tm" x="280" y="25" text-anchor="middle">Schnitt vom Äquator zum Pol, stark überhöht</text></svg>
+```
+
+**Hadley-Zelle:** An der **innertropischen Konvergenzzone (ITC)** steigt feuchtwarme Luft auf und regnet ab. In der Höhe strömt sie polwärts und sinkt um 30° ab. Dort liegen die subtropischen Hochdruckgürtel und Wüsten wie die Sahara. Am Boden weht die Luft als **Passat** zurück, durch die Ablenkung auf der Nordhalbkugel aus Nordosten, auf der Südhalbkugel aus Südosten.
+
+**Westwindzone:** In den mittleren Breiten trifft warme auf kalte Luft. Dort entstehen die wandernden Tiefdruckgebiete, die unser Wetter bestimmen. In rund 10 km Höhe weht der **Polarfrontjetstream** in Wellen um die Erde.
+
+> Tipp: Die Ferrel-Zelle ist ein statistisches Mittel. Sie wird nicht direkt durch Erwärmung angetrieben, sondern durch die beiden Nachbarzellen und die Tiefdruckwirbel.
+
+## Verlagerung und Regenzeiten
+
+Die ITC folgt mit Verzögerung dem höchsten Sonnenstand. Sie liegt im Juli nördlich, im Januar überwiegend südlich des Äquators. Daher gilt:
+
+- In Äquatornähe regnet es das ganze Jahr, oft mit zwei Höhepunkten.
+- Zu den Wendekreisen hin gibt es eine Regenzeit im Sommer und eine immer längere Trockenzeit.
+- Am Mittelmeer herrscht im Sommer das subtropische Hoch, im Winter die feuchte Westwindzone.
+
+## Der Monsun
+
+Im Sommer heizt sich die Landmasse Asiens stark auf. Die ITC verlagert sich weit nach Norden. Der Südostpassat überquert den Äquator, wird nun nach rechts abgelenkt und trifft als feuchter **Südwestmonsun** auf Indien. Am Himalaya und an den Westghats regnet er sich ab. Im Winter weht trockene Luft vom Festland zum Meer (**Wintermonsun**).
+
+> Merke: Monsun bedeutet einen jahreszeitlichen Wechsel der Windrichtung um mindestens 120°, nicht einfach starken Regen.
+
+## Aufgaben
+? Erkläre, warum die Sahara gerade am nördlichen Wendekreis liegt.
+! Dort sinkt die Luft der Hadley-Zelle ab. Beim Absinken erwärmt sie sich, die relative Feuchte nimmt ab, Wolken lösen sich auf. Der Passat bringt zudem trockene Luft vom Festland. Es fällt daher kaum Niederschlag.
+? Der Wind weht vom subtropischen Hoch zum Äquator. Leite die Richtung des Passats auf der Südhalbkugel her.
+! Ohne Ablenkung wehte er von Süden nach Norden. Auf der Südhalbkugel wird er nach links abgelenkt, von Norden also nach Westen. Er kommt damit aus Südosten: Südostpassat.
+? Mumbai erhält von Juni bis September 1994 mm von 2090 mm Jahresniederschlag. Berechne den Anteil und erkläre ihn.
+! $\frac{1994}{2090} \approx 0{,}954$, also rund 95 %. In diesen Monaten bringt der Südwestmonsun feuchte Meeresluft, die an den Westghats aufsteigt und abregnet. Im übrigen Jahr herrscht trockene Luft vom Land.
+? Welche Folgen hat ein Monsun, der schwächer ausfällt oder später kommt?
+! Landwirtschaft und Trinkwasserversorgung hängen stark vom Sommerregen ab. Fehlt er, fallen Ernten aus, Preise steigen, Stauseen und Grundwasser füllen sich nicht. Zu viel Regen in kurzer Zeit führt umgekehrt zu Überschwemmungen und Erdrutschen.
+
+## Karten
+- ITC :: Innertropische Konvergenzzone, Tiefdruckrinne, an der die Passate zusammenströmen
+- Hadley-Zelle :: Aufstieg am Äquator, Absinken um 30°, Rückstrom als Passat
+- Corioliskraft :: Ablenkung durch die Erddrehung, Nordhalbkugel rechts, Südhalbkugel links
+- Passat der Nordhalbkugel :: Weht aus Nordosten
+- Subtropischer Hochdruckgürtel :: Um 30° Breite, absinkende trockene Luft, viele Wüsten
+- Sommermonsun in Indien :: Feuchter Wind aus Südwesten
+- Jetstream :: Starkwindband in rund 10 km Höhe an der Grenze zwischen warmer und kalter Luft
+
+# Plattentektonik, Erdbeben und Vulkane
+id: plattentektonik
+bereich: Physische Geografie
+stufe: 7-12
+kurz: Wie sich Platten bewegen, was an ihren Rändern geschieht und warum manche Orte besonders gefährdet sind.
+suche: Kontinentalverschiebung, Wegener, Subduktion, Erdbeben, Vulkan, Tsunami, Mittelozeanischer Rücken, Magnitude, Hotspot, Erdkruste, Erdmantel
+verwandt: geo/fluss-verwitterung, geo/karte-massstab-gradnetz
+
+Südamerika und Afrika passen aneinander wie zwei Puzzleteile. **Alfred Wegener** schloss 1912 daraus und aus gleichen Fossilien und Gesteinen, dass die Kontinente wandern. Erklären konnte er den Antrieb nicht, deshalb setzte sich die Idee erst in den 1960er-Jahren durch.
+
+## Aufbau der Erde
+
+Die Erde besteht aus **Kruste**, **Mantel** und **Kern**. Kruste und oberster Mantel bilden die starre **Lithosphäre**. Sie ist in große und kleine **Platten** zerbrochen, die auf der zähplastischen **Asthenosphäre** gleiten. **Ozeanische Kruste** ist dünn und schwer, **kontinentale** dick und leichter.
+
+Die Platten bewegen sich einige Zentimeter im Jahr, ungefähr so schnell, wie Fingernägel wachsen. Als wichtigster Antrieb gilt heute der Zug abtauchender Platten (**Plattenzug**), dazu kommen Strömungen im Erdmantel.
+
+## Drei Arten von Plattengrenzen
+
+| Bewegung | Was geschieht | Beispiel |
+|---|---|---|
+| **auseinander** (divergierend) | Magma steigt auf, neue Kruste entsteht | Mittelatlantischer Rücken, Island |
+| **aufeinander zu** (konvergierend) | Abtauchen oder Auffaltung | Anden, Japan, Himalaya |
+| **aneinander vorbei** (Transformstörung) | Verhaken und ruckartiges Lösen | San-Andreas-Verwerfung in Kalifornien |
+
+```svg Subduktion: Die schwerere ozeanische Platte taucht unter die kontinentale
+<svg viewBox="0 0 560 270">
+<path class="s-a" d="M10 78H262L285 100L262 96H10Z"/>
+<path class="s-b" d="M10 96H255L420 235L392 250L238 124H10Z"/>
+<path class="s-d" d="M285 100L310 78L350 72L372 34L388 34L410 72L545 70V135H330Z"/>
+<path class="s-lb" d="M380 170C372 130 388 90 380 38"/>
+<circle class="s-b" cx="380" cy="178" r="13"/>
+<text class="s-t" x="120" y="66" text-anchor="middle">Ozean</text>
+<text class="s-t" x="118" y="115" text-anchor="middle">ozeanische Platte</text>
+<text class="s-t" x="475" y="108" text-anchor="middle">kontinental</text>
+<path class="s-thin" d="M283 97V45"/><text class="s-t" x="283" y="38" text-anchor="middle">Tiefseerinne</text>
+<text class="s-t" x="402" y="30">Vulkan</text>
+<text class="s-t" x="402" y="183">Aufschmelzung</text>
+<path class="s-line" d="M60 150H120m-8 -5l8 5l-8 5"/><text class="s-tm" x="90" y="172" text-anchor="middle">Bewegung</text>
+<text class="s-t" x="250" y="225" text-anchor="middle">Erdbebenherde</text><path class="s-thin" d="M300 215L325 190"/>
+</svg>
+```
+
+Bei der **Subduktion** gelangt Wasser mit der Platte in die Tiefe. Es senkt den Schmelzpunkt des Mantelgesteins, Magma steigt auf und speist explosive **Schichtvulkane**. Treffen zwei Kontinente aufeinander, taucht keiner tief ab: Es entstehen **Faltengebirge** wie Himalaya und Alpen.
+
+Vulkane gibt es auch mitten auf Platten. Über einem **Hotspot** steigt heißes Material auf. Während die Platte weiterzieht, entsteht eine Inselkette wie Hawaii.
+
+## Erdbeben und Tsunami
+
+An Plattengrenzen staut sich Spannung, bis das Gestein ruckartig nachgibt. Der Ort in der Tiefe heißt **Hypozentrum**, der Punkt darüber an der Oberfläche **Epizentrum**. Die **Magnitude** misst die Stärke. Sie ist logarithmisch: Eine Stufe mehr bedeutet zehnmal so große Bodenbewegung und rund 32-mal so viel Energie.
+
+Hebt oder senkt ein Seebeben den Meeresboden, kann ein **Tsunami** entstehen. Auf dem offenen Meer ist er kaum zu bemerken, an flachen Küsten türmt er sich auf.
+
+> Merke: Gefahr und Katastrophe sind zweierlei. Wie viele Menschen sterben, hängt stark von Bauweise, Warnsystemen und Armut ab. Vorhersagen lassen sich Erdbeben bis heute nicht.
+
+## Aufgaben
+? Der Atlantik wird um etwa 2,5 cm im Jahr breiter. Wie lange dauerte es, bis er 5000 km breit war?
+! $5000\,\text{km} = 500\,000\,000\,\text{cm}$. $500\,000\,000 : 2{,}5 = 200\,000\,000$ Jahre. Geologisch belegt sind für den mittleren Atlantik knapp 200 Millionen Jahre, die Größenordnung passt also.
+? Ein Beben hat Magnitude 6, ein anderes 8. Vergleiche die Energie.
+! Zwei Stufen Unterschied: $32 \cdot 32 = 1024$. Das stärkere Beben setzt rund tausendmal so viel Energie frei.
+? Warum gibt es im Himalaya starke Erdbeben, aber keine aktiven Schichtvulkane wie in den Anden?
+! In den Anden taucht ozeanische Kruste ab und bringt Wasser in den Mantel, der aufschmilzt. Im Himalaya stoßen zwei leichte Kontinentalplatten zusammen. Es kommt kaum Wasser in die Tiefe, die Kruste wird gestaucht und verdickt. Spannung und damit Erdbeben gibt es trotzdem.
+? Warum leben Menschen an gefährlichen Vulkanen?
+! Vulkanböden sind oft sehr fruchtbar. Dazu kommen Rohstoffe, Erdwärme und Tourismus. Ausbrüche sind selten, das Risiko erscheint im Alltag klein. Vielen fehlt auch das Geld, wegzuziehen.
+
+## Karten
+- Lithosphäre :: Starre äußere Hülle aus Kruste und oberstem Mantel
+- Subduktion :: Abtauchen der schwereren ozeanischen Platte unter eine leichtere
+- Mittelozeanischer Rücken :: Hier entsteht neue ozeanische Kruste
+- Transformstörung :: Platten gleiten aneinander vorbei, etwa an der San-Andreas-Verwerfung
+- Hypozentrum und Epizentrum :: Erdbebenherd in der Tiefe und Punkt senkrecht darüber
+- Eine Magnitude mehr :: Zehnfache Bodenbewegung, rund 32-fache Energie
+- Hotspot :: Ortsfeste Aufschmelzung unter einer wandernden Platte, Beispiel Hawaii
+
+# Wie Flüsse und Verwitterung Landschaften formen
+id: fluss-verwitterung
+bereich: Physische Geografie
+stufe: 6-10
+kurz: Verwitterung, Erosion und Ablagerung: vom Kerbtal zum Mäander, mit einem Blick auf den Hochwasserschutz.
+suche: exogene Kräfte, Erosion, Sedimentation, Mäander, Prallhang, Gleithang, Kerbtal, Delta, Hochwasser, Rheinbegradigung, Frostsprengung
+verwandt: geo/plattentektonik, geo/klimazonen-vegetation
+
+Kräfte aus dem Erdinneren bauen Gebirge auf, Kräfte von außen tragen sie wieder ab. Am sichtbarsten arbeitet das fließende Wasser.
+
+## Erst zerkleinern: Verwitterung
+
+- **Physikalisch:** Das Gestein zerfällt, ohne sich stofflich zu verändern. Bei der **Frostsprengung** dringt Wasser in Risse, gefriert, dehnt sich um rund neun Prozent aus und sprengt den Stein.
+- **Chemisch:** Das Gestein wird umgewandelt oder gelöst. Kohlensäurehaltiges Wasser löst Kalk, dadurch entstehen Höhlen und Dolinen (**Karst**).
+- **Biologisch:** Wurzeln drücken Risse auf, Säuren von Flechten greifen den Stein an.
+
+> Fehler: Verwitterung ist nicht Erosion. Verwitterung zerkleinert an Ort und Stelle, **Erosion** trägt das Material ab und nimmt es mit.
+
+## Dann transportieren: Die Arbeit des Flusses
+
+Ob ein Fluss abträgt oder ablagert, hängt vor allem von der **Fließgeschwindigkeit** ab. Schnelles Wasser bewegt Blöcke, langsames lässt sogar Schlamm sinken.
+
+| Abschnitt | Gefälle | Vorherrschend | Formen |
+|---|---|---|---|
+| Oberlauf | groß | Tiefenerosion | Kerbtal (V-Form), Klamm, Wasserfall |
+| Mittellauf | mittel | Seitenerosion und Ablagerung | Sohlental, Mäander |
+| Unterlauf | gering | Ablagerung | breite Aue, Delta oder Trichtermündung |
+
+Ein **Delta** wächst, wo ein Fluss viel Material in ein Meer mit schwachen Gezeiten trägt, zum Beispiel am Nil. Starke Gezeiten räumen die Mündung aus, dann entsteht eine **Trichtermündung** wie an der Elbe.
+
+## Mäander
+
+```svg Querschnitt durch eine Flussschlinge
+<svg viewBox="0 0 560 210">
+<path class="s-d" d="M20 40H120L150 135C200 165 300 130 420 95L540 80V180H20Z"/>
+<path class="s-a" d="M133 82L150 135C200 165 300 130 420 95L524 82Z"/>
+<text class="s-tb" x="72" y="28" text-anchor="middle">Prallhang</text><text class="s-tb" x="480" y="45" text-anchor="middle">Gleithang</text>
+<text class="s-t" x="210" y="72" text-anchor="middle">schnell, tief</text><text class="s-t" x="365" y="72" text-anchor="middle">langsam, flach</text>
+<text class="s-t" x="72" y="165" text-anchor="middle">Abtrag</text><text class="s-t" x="450" y="165" text-anchor="middle">Ablagerung</text>
+</svg>
+```
+
+In einer Kurve fließt das Wasser außen schneller. Am **Prallhang** trägt es ab, am **Gleithang** innen lagert es Sand und Kies ab. Die Schlinge wird immer enger, bis der Fluss den Hals durchbricht. Zurück bleibt ein **Altarm**.
+
+## Eingriffe des Menschen
+
+Der Oberrhein wurde ab 1817 nach Plänen von **Johann Gottfried Tulla** begradigt. Das schützte Orte vor Überschwemmung, verringerte Sümpfe und erleichterte die Schifffahrt. Zugleich fließt das Wasser schneller ab, der Fluss gräbt sich ein, der Grundwasserspiegel sinkt, und Hochwasserwellen treffen die Orte flussabwärts rascher und höher.
+
+Heute gibt man Flüssen wieder Raum: Deiche werden zurückverlegt, Rückhalteräume (**Polder**) gebaut, Auen erneuert und Flächen entsiegelt.
+
+## Aufgaben
+? Verwitterung, Erosion oder Sedimentation? a) Eis sprengt einen Fels. b) Ein Bach reißt Kies mit. c) Im Stausee setzt sich Schlamm ab.
+! a) Verwitterung (physikalisch), b) Erosion, c) Sedimentation, weil das Wasser im See fast steht.
+? Auf welcher Seite einer Flusskurve würdest du ein Haus bauen, auf welcher einen Badestrand anlegen?
+! Der Badestrand gehört an den Gleithang, dort ist es flach und sandig. Ein Haus steht nah am Prallhang unsicher, denn dort wird das Ufer abgetragen. Am Gleithang droht dagegen Überschwemmung. Sicher ist nur genügend Abstand und Höhe.
+? Die Begradigung verkürzte den Rhein zwischen Basel und Worms von rund 354 km auf rund 273 km. Berechne die Verkürzung in Prozent und nenne eine Folge.
+! $354 - 273 = 81$ km, $\frac{81}{354} \approx 0{,}229$, also rund 23 %. Bei gleichem Höhenunterschied auf kürzerer Strecke ist das Gefälle größer. Das Wasser fließt schneller, der Fluss tieft sich ein, und Hochwasser kommen rascher an.
+? Warum gibt es in Wüsten und im Hochgebirge besonders viel physikalische Verwitterung, in den feuchten Tropen besonders viel chemische?
+! Im Gebirge wechseln Frost und Tauwetter oft, in Wüsten sind die Temperaturunterschiede groß und Salze kristallisieren. Chemische Vorgänge brauchen Wasser und laufen bei Wärme schneller ab, beides ist in den feuchten Tropen gegeben.
+
+## Karten
+- Verwitterung :: Zerfall oder Umwandlung von Gestein an Ort und Stelle
+- Erosion :: Abtragung und Mitnahme von Material durch Wasser, Wind oder Eis
+- Frostsprengung :: Gefrierendes Wasser dehnt sich aus und sprengt Gestein
+- Prallhang und Gleithang :: Außen Abtrag, innen Ablagerung
+- Kerbtal :: V-förmiges Tal im Oberlauf durch starke Tiefenerosion
+- Delta :: Mündung mit Ablagerungen in ein Meer mit schwachen Gezeiten
+- Polder :: Fläche, die bei Hochwasser gezielt geflutet wird
+
+# Klimawandel: Ursachen, Folgen, Maßnahmen
+id: klimawandel
+bereich: Mensch und Umwelt
+stufe: 9-13
+kurz: Treibhauseffekt, Belege für den Einfluss des Menschen, Kipppunkte sowie Klimaschutz und Anpassung im Vergleich.
+suche: Treibhauseffekt, CO2, Erderwärmung, Pariser Abkommen, 1,5 Grad, Kipppunkte, Emissionshandel, Klimaschutz, Anpassung, Klimagerechtigkeit, Rückkopplung
+verwandt: geo/atmosphaerische-zirkulation, geo/tropischer-regenwald, geo/entwicklung-disparitaeten
+
+2024 war das wärmste Jahr seit Beginn der Messungen, rund 1,55 °C über dem Niveau von 1850 bis 1900. 2025 lag mit etwa 1,43 °C knapp darunter. Dass der Mensch die Ursache ist, bezeichnet der Weltklimarat als eindeutig.
+
+## Der Treibhauseffekt
+
+1. Kurzwelliges Sonnenlicht durchdringt die Atmosphäre und erwärmt die Erdoberfläche.
+2. Die Erde strahlt Wärme als langwellige Infrarotstrahlung ab.
+3. **Treibhausgase** nehmen einen Teil davon auf und strahlen ihn in alle Richtungen ab, auch zurück zur Erde.
+
+Dieser **natürliche** Effekt ist lebenswichtig: Ohne ihn läge die mittlere Temperatur bei etwa −18 °C statt bei rund +15 °C. Der **menschengemachte** Anteil kommt hinzu.
+
+| Gas | Wichtige Quellen |
+|---|---|
+| Kohlenstoffdioxid (CO₂) | Kohle, Öl, Gas, Zement, Entwaldung |
+| Methan (CH₄) | Rinder, Reisanbau, Erdgaslecks, Deponien |
+| Lachgas (N₂O) | Stickstoffdünger |
+
+## Woher wissen wir, dass es der Mensch ist?
+
+- Die CO₂-Konzentration stieg von rund 278 ppm (vor 1750) auf 426,8 ppm (2025). Eisbohrkerne zeigen: So hoch war sie seit mindestens 800 000 Jahren nicht.
+- Kohlenstoff aus fossilen Quellen hat eine eigene Zusammensetzung der Isotope, die sich in der Luft nachweisen lässt.
+- Die untere Atmosphäre erwärmt sich, die Stratosphäre kühlt ab. Bei einer stärkeren Sonne müssten sich beide erwärmen.
+
+## Folgen
+
+- häufigere und stärkere Hitzewellen, Starkregen und Dürren
+- **Meeresspiegelanstieg** durch schmelzendes Landeis und Ausdehnung des wärmeren Wassers, zuletzt rund 4 mm im Jahr
+- auftauender Dauerfrostboden, Verschiebung von Vegetationszonen, sterbende Korallenriffe
+- Ernteausfälle, Gesundheitsschäden, Migration
+
+**Rückkopplungen** verstärken den Prozess. Beispiel: Eis schmilzt, die dunklere Fläche nimmt mehr Wärme auf, noch mehr Eis schmilzt (**Eis-Albedo-Rückkopplung**). **Kipppunkte** sind Schwellen, nach deren Überschreiten sich ein System wie das Grönlandeis kaum umkehrbar verändert.
+
+> Fehler: Schmelzendes **Meereis** hebt den Meeresspiegel praktisch nicht, denn es schwimmt schon. Entscheidend ist das Eis auf dem Land, etwa auf Grönland.
+
+## Was tun?
+
+**Klimaschutz** (Mitigation) senkt den Ausstoß, **Anpassung** (Adaptation) mildert die Folgen. Beides ist nötig.
+
+Im **Pariser Abkommen** von 2015 vereinbarten die Staaten, die Erwärmung deutlich unter 2 °C zu halten und 1,5 °C anzustreben. Jeder Staat setzt sich sein Ziel selbst. Die EU will bis 2050 klimaneutral sein, Deutschland bis 2045. 2025 stieß Deutschland rund 649 Millionen Tonnen CO₂-Äquivalente aus, etwa 48 % weniger als 1990. Ziel für 2030 sind mindestens 65 % weniger.
+
+| Instrument | Wirkung | Kritik |
+|---|---|---|
+| Ordnungsrecht (Verbote, Grenzwerte) | wirkt sicher | wenig flexibel |
+| CO₂-Preis, Emissionshandel | senkt den Ausstoß dort, wo es am billigsten ist | trifft Ärmere härter ohne Ausgleich |
+| Förderung | beschleunigt neue Technik | kostet Steuergeld |
+
+**Klimagerechtigkeit:** Die Industrieländer haben den größten Teil des bisherigen Ausstoßes verursacht, viele Folgen treffen zuerst ärmere Länder.
+
+## Aufgaben
+? Berechne den Anstieg der CO₂-Konzentration von 278 auf 426,8 ppm in Prozent.
+! $\frac{426{,}8 - 278}{278} = \frac{148{,}8}{278} \approx 0{,}535$. Der Anstieg beträgt rund 54 %.
+? Ordne zu, Klimaschutz oder Anpassung: a) höhere Deiche, b) Windräder, c) Bäume in der Innenstadt.
+! a) Anpassung. b) Klimaschutz. c) vor allem Anpassung, denn Schatten und Verdunstung kühlen. Das gebundene CO₂ ist im Vergleich gering.
+? Deutschland will von 48 % (2025) auf 65 % Minderung (2030) kommen. Wie viele Prozentpunkte pro Jahr sind das? Vergleiche mit dem Durchschnitt seit 1990.
+! Bis 2030: $(65 - 48) : 5 = 3{,}4$ Prozentpunkte im Jahr. Seit 1990: $48 : 35 \approx 1{,}4$ Prozentpunkte. Das Tempo muss sich also mehr als verdoppeln.
+? „Deutschland verursacht nur knapp zwei Prozent der Emissionen, also bringt Klimaschutz hier nichts." Beurteile.
+! Der Anteil stimmt ungefähr. Viele Staaten haben aber jeweils kleine Anteile. Handeln sie alle nicht, bleibt ein großer Teil unvermindert. Außerdem liegt der Ausstoß pro Kopf über dem Weltdurchschnitt, hinzu kommen frühere Emissionen und importierte Güter. Deutschland kann zudem Technik entwickeln und Verhandlungen beeinflussen. Allein löst es das Problem trotzdem nicht.
+
+## Karten
+- Natürlicher Treibhauseffekt :: Hebt die mittlere Temperatur der Erde von etwa −18 °C auf rund +15 °C
+- Wichtige Treibhausgase :: Wasserdampf, Kohlenstoffdioxid, Methan, Lachgas
+- Eis-Albedo-Rückkopplung :: Weniger Eis, dunklere Fläche, mehr Erwärmung, noch weniger Eis
+- Kipppunkt :: Schwelle, ab der sich ein System kaum umkehrbar verändert
+- Mitigation und Adaptation :: Klimaschutz und Anpassung an die Folgen
+- Pariser Abkommen :: 2015, deutlich unter 2 °C bleiben, 1,5 °C anstreben
+- Warum steigt der Meeresspiegel? :: Landeis schmilzt und wärmeres Wasser dehnt sich aus
+
+# Bevölkerungsentwicklung und demografischer Übergang
+id: bevoelkerung
+bereich: Humangeografie
+stufe: 9-13
+kurz: Wachstum und Alterung verstehen: fünf Phasen, Bevölkerungspyramiden, wichtige Raten und das Beispiel Deutschland.
+suche: demografischer Übergang, Geburtenrate, Sterberate, Fertilitätsrate, Bevölkerungspyramide, Überalterung, Weltbevölkerung, Migration, demografischer Wandel
+verwandt: politik/sozialstaat, geo/entwicklung-disparitaeten, geo/stadtentwicklung
+
+Rund 8,3 Milliarden Menschen leben 2026 auf der Erde. Während manche Länder in wenigen Jahrzehnten doppelt so viele Einwohner haben werden, schrumpfen andere. Ein einfaches Modell hilft, beides zu verstehen.
+
+## Wichtige Größen
+
+- **Geburtenrate** und **Sterberate:** Geburten oder Todesfälle je 1000 Einwohner und Jahr
+- **Natürliches Wachstum:** Geburtenrate minus Sterberate
+- **Wanderungssaldo:** Zuzüge minus Fortzüge
+- **Fertilitätsrate** (zusammengefasste Geburtenziffer): Kinder, die eine Frau statistisch bekommt. Für eine ohne Wanderung stabile Bevölkerung sind in Industrieländern etwa **2,1** nötig (**Ersatzniveau**).
+
+## Das Modell des demografischen Übergangs
+
+```svg Fünf Phasen des demografischen Übergangs (Modell)
+<svg viewBox="0 0 560 290">
+<path class="s-line" fill="none" d="M50 20V230H545"/>
+<path class="s-dash" d="M148.0 25V230"/>
+<path class="s-dash" d="M246.0 25V230"/>
+<path class="s-dash" d="M344.0 25V230"/>
+<path class="s-dash" d="M442.0 25V230"/>
+<path class="s-c" stroke="none" opacity=".5" d="M50.0 49.6L59.8 49.6L69.6 49.6L79.4 49.6L89.2 49.6L99.0 49.6L108.8 49.7L118.6 49.7L128.4 49.7L138.2 49.8L148.0 49.8L157.8 49.9L167.6 50.0L177.4 50.2L187.2 50.4L197.0 50.7L206.8 51.1L216.6 51.7L226.4 52.6L236.2 53.7L246.0 55.3L255.8 57.4L265.6 60.3L275.4 64.1L285.2 69.0L295.0 75.3L304.8 83.0L314.6 92.3L324.4 102.8L334.2 114.1L344.0 125.9L353.8 137.2L363.6 147.7L373.4 157.0L383.2 164.7L393.0 171.0L402.8 175.9L412.6 179.7L422.4 182.6L432.2 184.7L442.0 186.3L451.8 187.4L461.6 188.3L461.6 183.8L451.8 183.8L442.0 183.8L432.2 183.7L422.4 183.7L412.6 183.7L402.8 183.6L393.0 183.6L383.2 183.5L373.4 183.4L363.6 183.2L353.8 183.0L344.0 182.6L334.2 182.2L324.4 181.5L314.6 180.7L304.8 179.5L295.0 177.9L285.2 175.7L275.4 172.7L265.6 168.9L255.8 163.9L246.0 157.6L236.2 150.1L226.4 141.3L216.6 131.5L206.8 121.1L197.0 110.7L187.2 100.9L177.4 92.1L167.6 84.6L157.8 78.3L148.0 73.3L138.2 69.5L128.4 66.5L118.6 64.3L108.8 62.7L99.0 61.5L89.2 60.7L79.4 60.0L69.6 59.6L59.8 59.2L50.0 59.0Z"/>
+<path class="s-la" fill="none" d="M50.0 49.6L59.8 49.6L69.6 49.6L79.4 49.6L89.2 49.6L99.0 49.6L108.8 49.7L118.6 49.7L128.4 49.7L138.2 49.8L148.0 49.8L157.8 49.9L167.6 50.0L177.4 50.2L187.2 50.4L197.0 50.7L206.8 51.1L216.6 51.7L226.4 52.6L236.2 53.7L246.0 55.3L255.8 57.4L265.6 60.3L275.4 64.1L285.2 69.0L295.0 75.3L304.8 83.0L314.6 92.3L324.4 102.8L334.2 114.1L344.0 125.9L353.8 137.2L363.6 147.7L373.4 157.0L383.2 164.7L393.0 171.0L402.8 175.9L412.6 179.7L422.4 182.6L432.2 184.7L442.0 186.3L451.8 187.4L461.6 188.3L471.4 188.9L481.2 189.3L491.0 189.6L500.8 189.8L510.6 190.0L520.4 190.1L530.2 190.2L540.0 190.2"/>
+<path class="s-lb" fill="none" d="M50.0 59.0L59.8 59.2L69.6 59.6L79.4 60.0L89.2 60.7L99.0 61.5L108.8 62.7L118.6 64.3L128.4 66.5L138.2 69.5L148.0 73.3L157.8 78.3L167.6 84.6L177.4 92.1L187.2 100.9L197.0 110.7L206.8 121.1L216.6 131.5L226.4 141.3L236.2 150.1L246.0 157.6L255.8 163.9L265.6 168.9L275.4 172.7L285.2 175.7L295.0 177.9L304.8 179.5L314.6 180.7L324.4 181.5L334.2 182.2L344.0 182.6L353.8 183.0L363.6 183.2L373.4 183.4L383.2 183.5L393.0 183.6L402.8 183.6L412.6 183.7L422.4 183.7L432.2 183.7L442.0 183.8L451.8 183.8L461.6 183.8L471.4 183.8L481.2 183.8L491.0 183.8L500.8 183.8L510.6 183.8L520.4 183.8L530.2 183.8L540.0 183.8"/>
+<text class="s-tm" x="44" y="190.0" text-anchor="end">10</text>
+<text class="s-tm" x="44" y="146.0" text-anchor="end">20</text>
+<text class="s-tm" x="44" y="102.0" text-anchor="end">30</text>
+<text class="s-tm" x="44" y="58.0" text-anchor="end">40</text>
+<text class="s-tb" x="99.0" y="250" text-anchor="middle">Phase 1</text>
+<text class="s-tb" x="197.0" y="250" text-anchor="middle">Phase 2</text>
+<text class="s-tb" x="295.0" y="250" text-anchor="middle">Phase 3</text>
+<text class="s-tb" x="393.0" y="250" text-anchor="middle">Phase 4</text>
+<text class="s-tb" x="491.0" y="250" text-anchor="middle">Phase 5</text>
+<text class="s-t" x="249.9" y="38.6">Geburten</text><text class="s-t" x="152.9" y="177.2">Sterbefälle</text><text class="s-tm" x="255.8" y="115.6">Wachstum</text>
+<text class="s-tm" x="56" y="16">je 1000 Einwohner und Jahr</text><text class="s-tm" x="545" y="278" text-anchor="end">Zeit</text></svg>
+```
+
+1. **Vortransformation:** beide Raten hoch, Bevölkerung fast gleichbleibend
+2. **Frühtransformation:** Die Sterberate sinkt durch bessere Ernährung, Hygiene und Medizin. Die Geburtenrate bleibt hoch.
+3. **Mitteltransformation:** Die Geburtenrate beginnt zu fallen, der Abstand und damit das Wachstum sind am größten.
+4. **Spättransformation:** Die Geburtenrate sinkt stark, das Wachstum lässt nach.
+5. **Posttransformation:** beide Raten niedrig, teils mehr Todesfälle als Geburten
+
+Warum sinken die Geburten später? Kinder gelten zunächst als Arbeitskräfte und Absicherung im Alter. Erst mit Bildung, vor allem von Frauen, sinkender Kindersterblichkeit, Zugang zu Verhütung und sozialer Sicherung ändert sich das.
+
+> Fehler: Das Modell beschreibt, was in Europa geschah. Es ist kein Naturgesetz. Viele Länder durchlaufen die Phasen heute schneller, und Migration, Kriege oder Seuchen kommen gar nicht vor.
+
+## Bevölkerungspyramiden
+
+| Form | Bedeutung | Typisch für |
+|---|---|---|
+| Pyramide mit breiter Basis | viele Kinder, geringe Lebenserwartung | Niger, Mali |
+| Glocke | Geburten etwa gleichbleibend | Länder im Übergang |
+| Urne | schmale Basis, viele Ältere | Deutschland, Japan |
+
+## Weltweit und in Deutschland
+
+Die Vereinten Nationen erwarten in ihrer Prognose von 2024, dass die Weltbevölkerung Mitte der 2080er-Jahre mit rund **10,3 Milliarden** ihren Höchststand erreicht. Die Fertilitätsrate liegt weltweit bei etwa 2,25. Um 1960 waren es rund 5 Kinder je Frau.
+
+In Deutschland starben 2025 rund 352 000 Menschen mehr, als geboren wurden. Zuwanderung glich das nicht aus. Die Zahl der Einwohner sank auf 83,5 Millionen, die Geburtenziffer auf 1,32. Die Folgen betreffen Rente, Pflege, Arbeitsmarkt und schrumpfende Regionen.
+
+## Aufgaben
+? Ein Land hat eine Geburtenrate von 35 ‰ und eine Sterberate von 7 ‰. Berechne das natürliche Wachstum in Prozent und die Verdopplungszeit mit der Faustformel $70 : p$.
+! $35 - 7 = 28$ je 1000, also 2,8 %. $70 : 2{,}8 = 25$. Bei gleichbleibendem Wachstum verdoppelt sich die Bevölkerung in etwa 25 Jahren.
+? In Deutschland wurden 2025 rund 654 000 Kinder geboren, 352 000 weniger als Menschen starben. Der Wanderungssaldo lag bei +235 000. Wie viele Menschen starben, und wie änderte sich die Bevölkerung nach dieser Rechnung?
+! Gestorben sind rund $654\,000 + 352\,000 = 1\,006\,000$ Menschen. Änderung: $-352\,000 + 235\,000 = -117\,000$. Die amtliche Statistik nennt rund −110 000, die kleine Differenz entsteht durch Korrekturen der Melderegister.
+? Warum wächst eine Bevölkerung noch jahrzehntelang weiter, wenn die Fertilitätsrate schon auf 2,1 gesunken ist?
+! Durch frühere hohe Geburtenzahlen gibt es sehr viele junge Menschen, die erst noch Eltern werden. Auch mit nur zwei Kindern je Paar kommen mehr Kinder zur Welt, als Ältere sterben. Man nennt das demografisches Trägheitsmoment.
+? Nenne zwei Folgen der Alterung für eine ländliche Gemeinde und je eine Maßnahme.
+! Schulen und Läden verlieren Kunden und schließen: Mehrzweckhäuser und mobile Angebote können Versorgung sichern. Ärzte fehlen, während der Bedarf an Pflege steigt: Zuschüsse für Praxen, Telemedizin und Rufbusse helfen. Beides kostet pro Kopf mehr, weil weniger Menschen die Einrichtungen nutzen.
+
+## Karten
+- Demografischer Übergang :: Wandel von hohen zu niedrigen Geburten- und Sterberaten in fünf Phasen
+- Ersatzniveau :: Etwa 2,1 Kinder je Frau
+- Phase mit dem stärksten Wachstum :: Übergang von Phase 2 zu 3: Sterberate niedrig, Geburtenrate noch hoch
+- Natürliche Wachstumsrate :: Geburtenrate minus Sterberate
+- Urnenform der Bevölkerungspyramide :: Wenige Kinder, viele Ältere, schrumpfende Bevölkerung
+- Geburtenziffer in Deutschland 2025 :: 1,32 Kinder je Frau
+- Faustformel für die Verdopplungszeit :: 70 geteilt durch die Wachstumsrate in Prozent
+
+# Stadtentwicklung und Verstädterung
+id: stadtentwicklung
+bereich: Humangeografie
+stufe: 10-13
+kurz: Stadtmodelle, Megastädte, Segregation und Gentrifizierung, dazu Leitbilder für eine nachhaltige Stadt.
+suche: Urbanisierung, Megacity, Metropolisierung, Gentrifizierung, Segregation, Suburbanisierung, Slum, Stadtmodelle, Burgess, nachhaltige Stadt, Primatstadt
+verwandt: geo/bevoelkerung, geo/strukturwandel-ruhrgebiet, geo/entwicklung-disparitaeten
+
+1950 lebte nach Angaben der Vereinten Nationen ein Fünftel der Menschheit in Großstädten und größeren Städten, 2025 waren es 45 Prozent. Zählt man kleinere Städte und Vororte mit, lebt der weit größere Teil in städtischen Gebieten. Wie Städte wachsen, entscheidet über Wohlstand und Umwelt.
+
+## Begriffe
+
+- **Verstädterung:** Wachstum des Anteils der Stadtbewohner. Der **Verstädterungsgrad** gibt diesen Anteil in Prozent an.
+- **Urbanisierung:** Ausbreitung städtischer Lebensweise, auch auf dem Land
+- **Megastadt:** ab 10 Millionen Einwohnern. 1975 gab es 8, 2025 waren es 33, davon 19 in Asien. Die größten sind Jakarta, Dhaka und Tokio.
+- **Primatstadt:** Eine Stadt überragt alle anderen eines Landes an Größe und Bedeutung, etwa Bangkok.
+
+Städte wachsen durch Geburtenüberschuss, Zuwanderung und Eingemeindung. Vom Land vertreiben Armut und fehlende Arbeit (**Push-Faktoren**), in die Stadt ziehen Jobs, Schulen und Krankenhäuser (**Pull-Faktoren**).
+
+## Modelle der Stadtstruktur
+
+```svg Drei klassische Modelle der amerikanischen Stadtforschung (vereinfacht)
+<svg viewBox="0 0 560 250">
+<circle class="s-paper" cx="95" cy="110" r="85"/>
+<circle class="s-line" cx="95" cy="110" r="85" fill="none"/>
+<circle class="s-a" cx="95" cy="110" r="65"/>
+<circle class="s-b" cx="95" cy="110" r="45"/>
+<circle class="s-c" cx="95" cy="110" r="28"/>
+<circle class="s-d" cx="95" cy="110" r="13"/>
+<path class="s-paper" d="M280 110L365.0 110.0A85 85 0 0 0 340.1 49.9Z"/>
+<path class="s-c" d="M280 110L340.1 49.9A85 85 0 0 0 287.4 25.3Z"/>
+<path class="s-b" d="M280 110L287.4 25.3A85 85 0 0 0 206.4 67.5Z"/>
+<path class="s-c" d="M280 110L206.4 67.5A85 85 0 0 0 196.3 124.8Z"/>
+<path class="s-a" d="M280 110L196.3 124.8A85 85 0 0 0 272.6 194.7Z"/>
+<path class="s-c" d="M280 110L272.6 194.7A85 85 0 0 0 322.5 183.6Z"/>
+<path class="s-b" d="M280 110L322.5 183.6A85 85 0 0 0 365.0 110.0Z"/>
+<circle class="s-line" fill="none" cx="280" cy="110" r="85"/><circle class="s-d" cx="280" cy="110" r="16"/>
+<rect class="s-paper" x="385" y="25" width="165" height="170" rx="24"/><rect class="s-line" x="385" y="25" width="165" height="170" rx="24" fill="none"/>
+<circle class="s-d" cx="440" cy="85" r="17"/>
+<circle class="s-c" cx="485" cy="70" r="20"/>
+<circle class="s-b" cx="425" cy="130" r="24"/>
+<circle class="s-a" cx="490" cy="125" r="26"/>
+<circle class="s-d" cx="520" cy="65" r="9"/>
+<circle class="s-c" cx="470" cy="175" r="14"/>
+<circle class="s-b" cx="525" cy="165" r="15"/>
+<circle class="s-d" cx="410" cy="60" r="8"/>
+<text class="s-tb" x="95" y="215" text-anchor="middle">Ringe (Burgess)</text>
+<text class="s-tb" x="280" y="215" text-anchor="middle">Sektoren (Hoyt)</text>
+<text class="s-tb" x="467" y="215" text-anchor="middle">Mehrere Kerne</text>
+<rect class="s-d" x="10" y="230" width="13" height="13"/><text class="s-tm" x="28" y="241">Zentrum</text>
+<rect class="s-c" x="105" y="230" width="13" height="13"/><text class="s-tm" x="123" y="241">Gewerbe, Industrie</text>
+<rect class="s-b" x="265" y="230" width="13" height="13"/><text class="s-tm" x="283" y="241">einfaches Wohnen</text>
+<rect class="s-a" x="415" y="230" width="13" height="13"/><text class="s-tm" x="433" y="241">mittleres Wohnen</text>
+</svg>
+```
+
+- **Ringmodell** (Burgess 1925): Die Stadt wächst vom Zentrum nach außen, Zuwanderer beginnen innen und ziehen mit sozialem Aufstieg nach außen.
+- **Sektorenmodell** (Hoyt 1939): Nutzungen breiten sich entlang von Verkehrsachsen keilförmig aus.
+- **Mehrkernemodell** (Harris und Ullman 1945): Es gibt mehrere Zentren, etwa Hafen, Flughafen und Universität.
+
+> Tipp: Modelle vereinfachen. Frag in der Klausur, was der Plan einer wirklichen Stadt mit dem Modell gemeinsam hat und wo Geschichte, Relief oder Planung es durchbrechen.
+
+## Prozesse in Städten der Industrieländer
+
+1. **Suburbanisierung:** Bevölkerung und Betriebe ziehen ins Umland. Folgen sind Pendlerverkehr und Flächenverbrauch.
+2. **Reurbanisierung:** Die Kernstadt gewinnt wieder Einwohner.
+3. **Segregation:** Gruppen leben räumlich getrennt, nach Einkommen, Alter oder Herkunft.
+4. **Gentrifizierung:** Ein günstiges Viertel wird erst von Studierenden und Kreativen entdeckt, dann saniert und aufgewertet. Mieten steigen, bisherige Bewohner werden verdrängt.
+
+## Megastädte im globalen Süden
+
+Wächst eine Stadt schneller als Wohnungen und Leitungen, entstehen **informelle Siedlungen** ohne gesicherte Rechte und mit schlechter Versorgung. Viele arbeiten im **informellen Sektor**, etwa als Straßenhändler ohne Vertrag. Diese Viertel sind aber auch Orte von Selbsthilfe und Wirtschaft. Statt Abriss gilt heute oft die **Aufwertung vor Ort** mit Wasser, Wegen und Rechtstiteln als sinnvoller.
+
+## Leitbild nachhaltige Stadt
+
+Angestrebt werden **kompakte Städte der kurzen Wege** mit gemischter Nutzung, gutem Nahverkehr und Grünflächen, die kühlen und Regen aufnehmen (**Schwammstadt**). Zielkonflikte bleiben: Dichte spart Fläche, kann aber Grün und Frischluft kosten.
+
+## Aufgaben
+? Ein Land hat 40 Millionen Einwohner, davon 26 Millionen in Städten. Berechne den Verstädterungsgrad.
+! $\frac{26}{40} = 0{,}65$, also 65 %.
+? Bringe in die Reihenfolge einer Gentrifizierung: Luxussanierung, Zuzug von Studierenden, Verdrängung, neue Cafés und Galerien, niedrige Mieten.
+! Niedrige Mieten, Zuzug von Studierenden, neue Cafés und Galerien, Luxussanierung, Verdrängung.
+? Erkläre den Unterschied zwischen Verstädterung in Europa im 19. Jahrhundert und heute in vielen Ländern des globalen Südens.
+! In Europa zog die wachsende Industrie Arbeitskräfte an. Heute wachsen viele Städte schneller als ihr Angebot an festen Arbeitsplätzen, stärker durch Geburtenüberschuss und Druck auf dem Land. Deshalb spielen informeller Sektor und informelle Siedlungen eine größere Rolle.
+? Soll eine Stadt den Abriss alter, billiger Wohnungen für einen Park genehmigen? Nenne Kriterien.
+! Ökologisch verbessert ein Park Klima und Regenaufnahme. Sozial gehen günstige Wohnungen verloren, ohne Ersatz droht Verdrängung. Wirtschaftlich steigt der Wert der Umgebung, was Mieten zusätzlich treibt. Vertretbar wäre der Plan nur mit bezahlbarem Ersatz in der Nähe und Beteiligung der Bewohner.
+
+## Karten
+- Verstädterungsgrad :: Anteil der Stadtbevölkerung an der Gesamtbevölkerung
+- Megastadt :: Stadt mit mindestens 10 Millionen Einwohnern
+- Segregation :: Räumliche Trennung von Bevölkerungsgruppen in der Stadt
+- Gentrifizierung :: Aufwertung eines Viertels mit Verdrängung ärmerer Bewohner
+- Suburbanisierung :: Verlagerung von Bevölkerung und Betrieben ins Umland
+- Push- und Pull-Faktoren :: Abstoßende Gründe am Herkunftsort, anziehende am Zielort
+- Schwammstadt :: Stadt, die Regenwasser aufnimmt, speichert und zur Kühlung nutzt
+
+# Entwicklung und globale Ungleichheit
+id: entwicklung-disparitaeten
+bereich: Humangeografie
+stufe: 9-13
+kurz: Wie man Entwicklung misst, warum Länder arm bleiben und was Zusammenarbeit leisten kann.
+suche: HDI, Entwicklungsland, globaler Süden, BNE, Modernisierungstheorie, Dependenztheorie, SDG, Nachhaltigkeitsziele, Terms of Trade, fairer Handel, Armut
+verwandt: geschichte/imperialismus, geo/bevoelkerung, geo/klimawandel
+
+Ein Kind in Island kann mit mehr als 80 Lebensjahren rechnen, eines in manchen Ländern südlich der Sahara mit weniger als 60. Wie kommen solche Unterschiede zustande, und womit misst man sie überhaupt?
+
+## Entwicklung messen
+
+Das **Bruttonationaleinkommen (BNE) pro Kopf** ist leicht zu vergleichen, sagt aber nichts über Verteilung, Gesundheit, Schattenwirtschaft oder Umwelt. Umfassender ist der **Human Development Index (HDI)** der Vereinten Nationen. Er verbindet drei Bereiche:
+
+1. **Gesundheit:** Lebenserwartung bei der Geburt
+2. **Bildung:** tatsächliche und zu erwartende Schuljahre
+3. **Lebensstandard:** BNE pro Kopf in Kaufkraft
+
+Jeder Bereich wird auf einen Wert zwischen 0 und 1 umgerechnet, der HDI ist ihr geometrisches Mittel. Ab 0,800 gilt die Entwicklung als sehr hoch, unter 0,550 als gering. Im Bericht von 2026 steht Island mit 0,975 vorn, Deutschland liegt mit 0,963 auf Rang 6.
+
+> Merke: Durchschnittswerte verdecken Unterschiede **innerhalb** eines Landes, zwischen Stadt und Land, Arm und Reich, Frauen und Männern. Man nennt solche Ungleichheiten **Disparitäten**.
+
+Als extrem arm gilt nach der Weltbank, wer weniger als 3 Dollar Kaufkraft am Tag hat. 2024 betraf das rund 817 Millionen Menschen, etwa jeden Zehnten.
+
+Statt „Entwicklungsland" sagt man heute oft **globaler Süden**. Das ist keine Himmelsrichtung, sondern beschreibt eine benachteiligte Stellung in der Weltwirtschaft.
+
+## Warum sind Länder arm? Zwei Theorien
+
+| | Modernisierungstheorie | Dependenztheorie |
+|---|---|---|
+| Ursache | innere Gründe: fehlendes Kapital, Traditionen, schwache Institutionen | äußere Gründe: Kolonialismus, ungleicher Handel, Abhängigkeit |
+| Weg | Aufholen nach dem Vorbild der Industrieländer | gerechtere Weltwirtschaft, eigene Industrie |
+| Kritik | setzt den westlichen Weg als Maßstab, blendet Kolonialgeschichte aus | erklärt den Aufstieg etwa Südkoreas schlecht, unterschätzt innere Ursachen |
+
+Heute verbindet man meist mehrere Ursachen: Geschichte, Institutionen, Korruption und Kriege, Lage, Klima und Handelsregeln.
+
+## Ungleicher Handel
+
+Viele Länder führen Rohstoffe aus und Fertigwaren ein. Die **Terms of Trade** vergleichen Ausfuhr- mit Einfuhrpreisen:
+
+$$ \text{Terms of Trade} = \frac{\text{Index der Exportpreise}}{\text{Index der Importpreise}} \cdot 100 $$
+
+Fallen sie, muss ein Land mehr Kaffee verkaufen, um dieselbe Maschine zu kaufen. Wer von einem einzigen Rohstoff abhängt, ist Preisschwankungen ausgeliefert.
+
+## Was hilft?
+
+- **Entwicklungszusammenarbeit:** Hilfe zur Selbsthilfe, Bildung, Gesundheit, Infrastruktur. Kritisch sind Abhängigkeit, Korruption und Eigeninteressen der Geber.
+- **Mikrokredite** und Förderung von Frauen
+- **Fairer Handel:** Mindestpreise und Prämien für Erzeuger, bisher mit kleinem Marktanteil
+- **Schuldenerlass** und Abbau von Handelshürden
+
+Seit 2015 gelten die 17 **Ziele für nachhaltige Entwicklung (SDGs)** der Vereinten Nationen für alle Länder, auch für reiche. Bis 2030 werden viele davon nach heutigem Stand verfehlt.
+
+## Aufgaben
+? Land A hat ein hohes BNE pro Kopf durch Öl, aber eine niedrige Schulbesuchsdauer. Land B ist ärmer, hat aber gute Schulen und Krankenhäuser. Welches kann den höheren HDI haben?
+! Land B. Einkommen ist nur einer von drei Bereichen. Beim geometrischen Mittel zieht ein sehr schwacher Bereich den Gesamtwert besonders stark nach unten.
+? Berechne einen vereinfachten HDI aus den Teilwerten 0,85 (Gesundheit), 0,72 (Bildung) und 0,70 (Einkommen).
+! $\sqrt[3]{0{,}85 \cdot 0{,}72 \cdot 0{,}70} = \sqrt[3]{0{,}4284} \approx 0{,}754$. Das entspricht einer hohen Entwicklung (0,700 bis 0,799).
+? Die Exportpreise eines Landes steigen um 10 %, die Importpreise um 25 %. Berechne die Terms of Trade und deute sie.
+! $\frac{110}{125} \cdot 100 = 88$. Der Wert ist von 100 auf 88 gefallen. Für dieselbe Menge an Exporten bekommt das Land 12 % weniger Importgüter.
+? Beurteile die Kleiderspende als Entwicklungshilfe.
+! In akuter Not hilft sie schnell. Als Dauerlösung kann billige Altkleidung einheimische Schneidereien und Textilbetriebe verdrängen, schafft aber auch Arbeit im Handel und günstige Ware für Kunden. Nachhaltiger sind Maßnahmen, die Produktion und Ausbildung im Land stärken.
+
+## Karten
+- HDI :: Index aus Lebenserwartung, Bildung und Einkommen, zwischen 0 und 1
+- Disparitäten :: Räumliche oder soziale Ungleichheiten
+- Modernisierungstheorie :: Armut hat vor allem innere Ursachen, Weg ist das Aufholen
+- Dependenztheorie :: Armut ist Folge äußerer Abhängigkeit
+- Terms of Trade :: Verhältnis der Exportpreise zu den Importpreisen
+- SDGs :: 17 Ziele für nachhaltige Entwicklung der Vereinten Nationen bis 2030
+- Extreme Armut nach der Weltbank :: Weniger als 3 Dollar Kaufkraft am Tag
+
+# Standortfaktoren und Strukturwandel im Ruhrgebiet
+id: strukturwandel-ruhrgebiet
+bereich: Wirtschaftsgeografie
+stufe: 9-13
+kurz: Warum Betriebe sind, wo sie sind, und wie eine Region nach dem Ende der Kohle neu anfängt.
+suche: Standortfaktoren, harte und weiche Standortfaktoren, Ruhrgebiet, Kohlekrise, Stahl, Tertiärisierung, Deindustrialisierung, Cluster, Sektoren, Zeche Zollverein
+verwandt: geschichte/industrialisierung, geo/stadtentwicklung, geo/klimawandel
+
+Das Ruhrgebiet war einmal eines der größten Industriegebiete Europas. 2018 schloss dort die letzte Steinkohlenzeche. An kaum einer Region lässt sich besser zeigen, wie Wirtschaft Räume prägt und wieder verändert.
+
+## Standortfaktoren
+
+**Harte** Faktoren lassen sich in Kosten messen: Rohstoffe, Löhne, Steuern, Grundstückspreise, Verkehrsanbindung, Nähe zum Absatzmarkt. **Weiche** Faktoren sind schwer messbar, beeinflussen aber Fachkräfte und Betriebe: Kultur, Schulen, Landschaft, Image, Behördenklima.
+
+Die Bedeutung ändert sich. Nach der klassischen Theorie von Alfred **Weber** (1909) suchte die Industrie den Ort mit den geringsten Transportkosten. Stahlwerke lagen darum bei der Kohle, denn sie brauchten viel davon. Für ein Softwarehaus zählen dagegen Fachkräfte, Hochschulen und Netzwerke. Ballen sich verwandte Betriebe an einem Ort, spricht man von einem **Cluster**.
+
+## Aufstieg
+
+Ab der Mitte des 19. Jahrhunderts trafen im Ruhrgebiet Steinkohle, Wasserwege, Eisenbahn und Kapital zusammen. Man förderte Kohle, verkokte sie und erzeugte daraus Eisen und Stahl (**Montanindustrie**). Hunderttausende zogen zu, viele aus den preußischen Ostprovinzen, darunter viele mit polnischer Muttersprache. Die Region wurde stark, aber einseitig (**Monostruktur**).
+
+## Krise
+
+1957 arbeiteten auf den Zechen an der Ruhr noch rund 397 000 Menschen, 1966 nur noch etwas über 200 000.
+
+- **Kohlekrise ab 1958:** Erdöl und Importkohle waren billiger, denn die Ruhrkohle lag tief und war teuer zu fördern.
+- **Stahlkrise ab Mitte der 1970er-Jahre:** weltweite Überkapazitäten, neue Anbieter, weniger Bedarf
+- **Bremsen:** Bergbauunternehmen gaben Flächen ungern an neue Betriebe ab, Subventionen verlängerten alte Strukturen, Böden waren belastet.
+
+Die Folgen waren Arbeitslosigkeit, Abwanderung, leere Stadtkassen und ein schlechter Ruf.
+
+## Neuanfang
+
+1. **Bildung:** Seit den 1960er-Jahren entstanden Hochschulen, zuerst die Ruhr-Universität Bochum (Lehrbetrieb ab 1965). Bis dahin hatte das Industrierevier keine Universität.
+2. **Neue Branchen:** Logistik in Duisburg mit einem der größten Binnenhäfen der Welt, Gesundheit, Informationstechnik, Umwelttechnik
+3. **Industriekultur:** Zeche Zollverein in Essen ist seit 2001 Welterbe.
+4. **Ökologie:** Die Emscher, früher ein offener Abwasserkanal, ist seit Ende 2021 frei von Abwasser. In Dortmund liegt auf einem ehemaligen Stahlwerksgelände der Phoenix-See.
+
+Der Anteil der Dienstleistungen ist stark gestiegen (**Tertiärisierung**). Trotzdem liegt die Arbeitslosigkeit in vielen Städten über dem Bundesdurchschnitt, und zwischen dem ärmeren Norden und dem wohlhabenderen Süden verläuft eine soziale Grenze.
+
+> Merke: Strukturwandel ist kein Austausch eins zu eins. Neue Arbeitsplätze entstehen oft an anderen Orten und für andere Qualifikationen als die weggefallenen.
+
+## Aufgaben
+? Hart oder weich? a) Gewerbesteuersatz, b) Theater und Parks, c) Autobahnanschluss, d) Ruf der Stadt
+! a) hart, b) weich, c) hart, d) weich.
+? Berechne den Rückgang der Beschäftigten im Ruhrbergbau von 397 000 (1957) auf 200 000 (1966) in Prozent.
+! $\frac{397\,000 - 200\,000}{397\,000} = \frac{197\,000}{397\,000} \approx 0{,}496$. In neun Jahren ging fast die Hälfte der Stellen verloren.
+? Erkläre, warum eine Monostruktur riskant ist.
+! Hängen Zulieferer, Handel und Steuereinnahmen an einer Branche, zieht deren Krise alle mit. Es fehlen andere Betriebe, die Entlassene aufnehmen könnten. Außerdem richten sich Ausbildung und Infrastruktur einseitig aus, was Neues erschwert.
+? War es richtig, den Steinkohlenbergbau jahrzehntelang mit Staatsgeld zu stützen?
+! Dafür spricht, dass der Rückbau sozialverträglich verlief und Zeit für den Umbau blieb. Auch die Versorgungssicherheit wurde angeführt. Dagegen spricht, dass Milliarden in eine Branche ohne Zukunft flossen und für Bildung oder neue Betriebe fehlten. Ein mögliches Urteil: Die Hilfe war sozial begründet, aber zu lange auf Erhalt statt auf Wandel gerichtet.
+
+## Karten
+- Harte Standortfaktoren :: In Kosten messbar, etwa Löhne, Steuern, Verkehrsanbindung
+- Weiche Standortfaktoren :: Schwer messbar, etwa Image, Kultur, Wohnqualität
+- Montanindustrie :: Bergbau sowie Eisen- und Stahlerzeugung
+- Monostruktur :: Einseitige Ausrichtung einer Region auf eine Branche
+- Tertiärisierung :: Zunahme des Dienstleistungssektors
+- Kohlekrise :: Ab 1958, Verdrängung der Ruhrkohle durch Erdöl und Importkohle
+- Cluster :: Räumliche Ballung verwandter Betriebe und Einrichtungen
+
+# Der tropische Regenwald
+id: tropischer-regenwald
+bereich: Mensch und Umwelt
+stufe: 7-12
+kurz: Üppiger Wald auf armen Böden: Stockwerkbau, Nährstoffkreislauf, Ursachen der Rodung und Wege zum Schutz.
+suche: Amazonas, Regenwald, Stockwerkbau, Nährstoffkreislauf, Brandrodung, Wanderfeldbau, Shifting Cultivation, Soja, Palmöl, Artenvielfalt, Mykorrhiza
+verwandt: geo/klimazonen-vegetation, geo/klimawandel, geo/klimadiagramme
+
+Nirgends an Land leben mehr Arten, und doch ist der Boden darunter meist unfruchtbar. Wer diesen Widerspruch versteht, versteht auch, warum gerodete Flächen so schnell wertlos werden.
+
+## Klima und Aufbau
+
+In den inneren Tropen ist es das ganze Jahr warm, die Monatsmittel schwanken nur um wenige Grad. Der Unterschied zwischen Tag und Nacht ist größer als der zwischen den Jahreszeiten (**Tageszeitenklima**). Meist fallen mehr als 2000 mm Regen im Jahr.
+
+Der Wald ist in **Stockwerken** aufgebaut:
+
+| Schicht | Höhe | Licht | Kennzeichen |
+|---|---|---|---|
+| Überständer | bis etwa 60 m | volles Licht | einzelne Baumriesen, Brettwurzeln |
+| Kronendach | etwa 25 bis 40 m | viel | geschlossene Decke, die meisten Tiere |
+| Untere Baumschicht | etwa 5 bis 20 m | wenig | junge Bäume, Lianen |
+| Strauch- und Bodenschicht | bis 5 m | etwa 1 bis 2 % | wenige Pflanzen, große Blätter |
+
+## Der kurzgeschlossene Nährstoffkreislauf
+
+```svg Nährstoffe im Wald und nach der Rodung
+<svg viewBox="0 0 560 270">
+<text class="s-tb" x="135" y="22" text-anchor="middle">Wald</text><text class="s-tb" x="425" y="22" text-anchor="middle">nach der Rodung</text>
+<ellipse class="s-c" cx="135" cy="70" rx="85" ry="35"/><text class="s-t" x="135" y="66" text-anchor="middle">Pflanzen speichern</text><text class="s-t" x="135" y="84" text-anchor="middle">fast alle Nährstoffe</text>
+<rect class="s-d" x="20" y="185" width="230" height="32"/><text class="s-t" x="135" y="206" text-anchor="middle">Streu, Pilze, Wurzeln</text>
+<rect class="s-b" x="20" y="217" width="230" height="40"/><text class="s-t" x="135" y="242" text-anchor="middle">nährstoffarmer Boden</text>
+<path class="s-lc" d="M85 110V177m-6 -9l6 9l6 -9M185 177V110m-6 9l6 -9l6 9"/>
+<text class="s-t" x="77" y="148" text-anchor="end">Laub</text><text class="s-t" x="195" y="148">Aufnahme</text>
+<rect class="s-b" x="310" y="185" width="230" height="72"/><text class="s-t" x="425" y="242" text-anchor="middle">nährstoffarmer Boden</text>
+<path class="s-la" d="M350 60V177m-6 -9l6 9l6 -9M395 60V177m-6 -9l6 9l6 -9"/><text class="s-t" x="372" y="50" text-anchor="middle">Regen</text>
+<path class="s-lb" d="M440 197H525m-9 -6l9 6l-9 6"/><text class="s-t" x="478" y="165" text-anchor="middle">Auswaschung</text><text class="s-t" x="478" y="145" text-anchor="middle">Abtrag und</text>
+</svg>
+```
+
+Laub und Holz zersetzen sich bei Wärme und Feuchte in kurzer Zeit. Pilze an den Wurzeln (**Mykorrhiza**) nehmen die frei werdenden Nährstoffe sofort wieder auf. Sie gelangen kaum in den Boden. Dieser ist sehr alt, tief verwittert und kann Nährstoffe schlecht festhalten. Der Reichtum steckt also in den Pflanzen, nicht im Boden.
+
+## Nutzung
+
+**Wanderfeldbau** (Shifting Cultivation): Kleine Flächen werden gerodet, die Asche düngt. Nach zwei bis vier Jahren sinken die Erträge, die Familie zieht weiter, und der Wald erholt sich über Jahrzehnte. Bei wenigen Menschen ist das nachhaltig. Werden die Pausen zu kurz, zerstört es den Boden.
+
+**Großflächige Rodung** hat andere Ursachen: Rinderweiden, Soja als Futtermittel, Palmöl, Holz, Bergbau, Straßen und Staudämme. Vieles davon geht in den Export, auch nach Europa.
+
+2025 gingen nach Satellitendaten rund **4,3 Millionen Hektar** tropischer Primärwald verloren. Das war gut ein Drittel weniger als im Rekordjahr 2024, in dem Brände besonders viel zerstörten.
+
+## Folgen und Schutz
+
+- **Örtlich:** Bodenabtrag, Verlust von Arten, Vertreibung indigener Gemeinschaften
+- **Regional:** weniger Verdunstung und damit weniger Regen, denn der Wald erzeugt einen Teil seines Regens selbst
+- **Global:** Gespeicherter Kohlenstoff gelangt als CO₂ in die Atmosphäre
+
+Schutz versprechen Reservate, gesicherte Landrechte indigener Völker, kontrollierte Lieferketten, Zertifikate und Zahlungen reicher Länder. **Agroforstwirtschaft** ahmt den Stockwerkbau nach und mischt Nutzbäume mit Feldfrüchten.
+
+> Fehler: „Der Regenwald ist die Lunge der Erde." Ein ausgewachsener Wald verbraucht durch Atmung und Zersetzung etwa so viel Sauerstoff, wie er erzeugt. Wichtig ist er als Kohlenstoffspeicher, Wasserpumpe und Lebensraum.
+
+## Aufgaben
+? Erkläre den Satz „Der Regenwald lebt nicht aus dem Boden, sondern auf dem Boden".
+! Fast alle Nährstoffe stecken in der lebenden Pflanzenmasse und der dünnen Streuschicht. Pilze und flache Wurzeln fangen sie auf, bevor der Regen sie auswäscht. Der Boden selbst liefert kaum Nachschub.
+? Warum sinken die Erträge nach einer Rodung schon nach wenigen Jahren?
+! Die Asche düngt nur kurz. Ohne Wurzelnetz und Pilze wäscht der Regen Nährstoffe aus und trägt den Oberboden ab. Der verwitterte Boden kann Dünger schlecht halten, neue Streu fällt nicht mehr an.
+? 4,3 Millionen Hektar Verlust im Jahr: Wie viele Fußballfelder (0,714 ha) sind das je Minute?
+! Ein Jahr hat $365 \cdot 24 \cdot 60 = 525\,600$ Minuten. $4\,300\,000 : 525\,600 \approx 8{,}2$ ha je Minute. $8{,}2 : 0{,}714 \approx 11{,}5$. Es sind rund 11 Fußballfelder in jeder Minute.
+? Ein Kleinbauer rodet, um seine Familie zu ernähren, ein Konzern für Futtersoja. Beurteile beide Fälle.
+! Rechtlich und ökologisch schadet jede Rodung von Primärwald. Ethisch wiegt der Fall des Kleinbauern anders, weil ihm Alternativen fehlen, und die Fläche ist klein. Der Konzern handelt aus Gewinninteresse in großem Maßstab. Wirksamer Schutz braucht deshalb Einkommen und Landrechte für die einen, Kontrollen und Regeln für Lieferketten für die anderen. Auch Verbraucher tragen über ihren Konsum Mitverantwortung.
+
+## Karten
+- Tageszeitenklima :: Temperaturunterschied zwischen Tag und Nacht größer als zwischen den Jahreszeiten
+- Kurzgeschlossener Nährstoffkreislauf :: Nährstoffe wandern direkt aus der Streu in die Pflanzen zurück
+- Mykorrhiza :: Lebensgemeinschaft von Pilzen und Wurzeln, die Nährstoffe aufnimmt
+- Shifting Cultivation :: Wanderfeldbau mit Brandrodung und langer Brache
+- Hauptursachen der großflächigen Rodung :: Rinderweiden, Soja, Palmöl, Holz, Bergbau
+- Agroforstwirtschaft :: Mischung von Bäumen und Feldfrüchten nach dem Vorbild des Stockwerkbaus
+- Warum ist der Boden arm? :: Sehr alt, tief verwittert, speichert Nährstoffe schlecht

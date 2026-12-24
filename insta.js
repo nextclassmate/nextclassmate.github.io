@@ -15,12 +15,12 @@ function instaCard() {
   if (!name || (grade && grade < INSTA_MIN_GRADE)) return null;
   const got = state.rewards.redeemed.includes(INSTA_KEY);
   return el('div', { class: 'card insta-card' },
-    el('span', { class: 'insta-ic', 'aria-hidden': 'true' }, '🦊'),
+    el('span', { class: 'insta-ic', 'aria-hidden': 'true' }, uiIcon('camera')),
     el('div', { class: 'grow' },
-      el('b', {}, 'Flix ist auf Instagram'),
+      el('b', {}, 'NextClassmate auf Instagram'),
       el('p', { class: 'muted small' }, `Neue Funktionen und kurze Videos findest du bei @${name}. Instagram ist ab 13.`)),
     el('div', { class: 'insta-btns' },
-      got ? null : el('button', { class: 'btn', onclick: instaGift }, `🎁 ${INSTA_GIFT} 🪙 abholen`),
+      got ? null : el('button', { class: 'btn', onclick: instaGift }, `${INSTA_GIFT} Münzen abholen`),
       el('a', { class: 'btn primary', href: `https://www.instagram.com/${name}/`, target: '_blank', rel: 'noopener noreferrer' }, 'Profil ansehen')));
 }
 function instaGift() {
@@ -28,6 +28,6 @@ function instaGift() {
   state.rewards.redeemed.push(INSTA_KEY);
   state.rewards.coins += INSTA_GIFT;
   save(); renderCoins(); coinBurst(INSTA_GIFT); confetti(50);
-  toast(`🎁 +${INSTA_GIFT} 🪙 von Flix geschenkt!`);
+  toast(`+${INSTA_GIFT} Münzen geschenkt`);
   render();
 }

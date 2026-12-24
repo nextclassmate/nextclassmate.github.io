@@ -1,16 +1,47 @@
 {
   "name": "NextClassmate",
   "short_name": "NextClassmate",
-  "description": "Stundenplan, Hausaufgaben, Karteikarten und Klasse",
+  "description": "Lernzettel, Übungen, Karteikarten und Stundenplan",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f3ff",
-  "theme_color": "#6d4ee6",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "shortcuts": [
+    {
+      "name": "Wissen durchsuchen",
+      "url": "./#wissen"
+    },
+    {
+      "name": "Üben",
+      "url": "./#ueben"
+    },
+    {
+      "name": "Stundenplan",
+      "url": "./#timetable"
+    }
   ]
 }

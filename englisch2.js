@@ -238,12 +238,12 @@ function enSpeakCard() {
         fb.replaceChildren(el('b', {}, st ? '⭐'.repeat(st) + ' ' : '🙈 '), `Ich habe verstanden: „${alts[0]}“. `, st >= 2 ? 'Super ausgesprochen!' : st === 1 ? 'Fast! Hör es dir nochmal an.' : 'Hör genau hin und versuch es nochmal.');
         fb.className = `nq-fb ${st >= 2 ? 'ok' : 'bad'}`;
         if (st >= 2) { buzz?.(8); next(true); } else { buzz?.([20, 40, 20]); tries++; if (tries >= 3) next(false); }
-      }, (on) => { ens.listening = on; mic.classList.toggle('rec', on); mic.textContent = on ? '🔴 Ich höre zu …' : '🎤 Jetzt sprechen'; if (on) { trk.start(); fb.textContent = 'Sprich jetzt …'; fb.className = 'nq-fb'; } },
-      (live) => { trk.live(live); fb.textContent = `🎙️ „${live}“`; fb.className = 'nq-fb'; });
+      }, (on) => { ens.listening = on; mic.classList.toggle('rec', on); mic.textContent = on ? 'Ich höre zu …' : 'Jetzt sprechen'; if (on) { trk.start(); fb.textContent = 'Sprich jetzt …'; fb.className = 'nq-fb'; } },
+      (live) => { trk.live(live); fb.textContent = `„${live}“`; fb.className = 'nq-fb'; });
     } }, '🎤 Jetzt sprechen');
     let tries = 0;
     const selfBtns = el('div', { class: 'row gap wrap en-self' },
-      el('button', { class: 'btn', onclick: () => { fb.textContent = 'Super! 👍'; fb.className = 'nq-fb ok'; next(true); } }, '✓ Hab’s gut gesagt'),
+      el('button', { class: 'btn', onclick: () => { fb.textContent = 'Super!'; fb.className = 'nq-fb ok'; next(true); } }, '✓ Hab’s gut gesagt'),
       el('button', { class: 'btn', onclick: () => { fb.textContent = 'Kein Problem, weiter geht’s.'; fb.className = 'nq-fb'; next(false); } }, '↷ Weiter'));
     if (enCanListen()) selfBtns.hidden = true;
     enPut(card, head,
@@ -339,7 +339,7 @@ function enDialogCard() {
         const fb = ui.fb;
         const got = end.stars.filter(Boolean);
         if (end.role !== 'none' && got.length && typeof earn === 'function') earn(3, `Dialog: ${d.name.replace(/^\S+ /, '')}`, null);
-        fb.textContent = '🎉 Dialog geschafft! Probier jetzt die andere Rolle.'; fb.className = 'nq-fb ok'; return;
+        fb.textContent = 'Dialog geschafft! Probier jetzt die andere Rolle.'; fb.className = 'nq-fb ok'; return;
       }
       draw();
       const { ctrl, fb, list } = ui;
@@ -357,11 +357,11 @@ function enDialogCard() {
           enListen((alts, code) => {
             if (!card.isConnected || !end.on) return;
             ui.trk?.final(alts ? alts.slice().sort((a, b) => enScore(en, [b]) - enScore(en, [a]))[0] : null);
-            if (!alts) { fb.textContent = enErrText(code) + ' Du kannst auch auf „Weiter“ tippen.'; fb.className = 'nq-fb bad'; go.classList.remove('rec'); go.textContent = '🎤 Sprechen'; return; }
+            if (!alts) { fb.textContent = enErrText(code) + ' Du kannst auch auf „Weiter“ tippen.'; fb.className = 'nq-fb bad'; go.classList.remove('rec'); go.textContent = 'Sprechen'; return; }
             const st = enStars(enScore(en, alts));
             end.stars[end.pos] = Math.max(end.stars[end.pos] || 0, st);
-            if (st >= 1) { buzz?.(8); setTimeout(step, 600); } else { fb.textContent = `Ich habe „${alts[0]}“ verstanden. Versuch es nochmal.`; fb.className = 'nq-fb bad'; go.classList.remove('rec'); go.textContent = '🎤 Sprechen'; }
-          }, (on) => { go.classList.toggle('rec', on); go.textContent = on ? '🔴 Ich höre zu …' : '🎤 Sprechen'; if (on) ui.trk?.start(); }, (live) => { ui.trk?.live(live); fb.textContent = `🎙️ „${live}“`; fb.className = 'nq-fb'; });
+            if (st >= 1) { buzz?.(8); setTimeout(step, 600); } else { fb.textContent = `Ich habe „${alts[0]}“ verstanden. Versuch es nochmal.`; fb.className = 'nq-fb bad'; go.classList.remove('rec'); go.textContent = 'Sprechen'; }
+          }, (on) => { go.classList.toggle('rec', on); go.textContent = on ? 'Ich höre zu …' : 'Sprechen'; if (on) ui.trk?.start(); }, (live) => { ui.trk?.live(live); fb.textContent = `„${live}“`; fb.className = 'nq-fb'; });
         } }, '🎤 Sprechen');
         ctrl.replaceChildren(go, el('button', { class: 'btn', onclick: () => step() }, 'Weiter ›'), el('button', { class: 'btn', onclick: () => { stop(); draw(); } }, '■ Stopp'));
       } else ctrl.replaceChildren(el('button', { class: 'btn primary', onclick: () => step() }, 'Gesagt ✓ Weiter ›'), el('button', { class: 'btn', onclick: () => { stop(); draw(); } }, '■ Stopp'));

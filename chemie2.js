@@ -325,7 +325,7 @@ function ch3dCard() {
       draw();
       setTimeout(() => { if (!card.isConnected || c3s.part !== 'quiz') return; if (Q.n >= 10) Q.done = true; else Q.q = null; draw(); }, ok ? 1200 : 2400);
     };
-    if (Q.picked) { const ok = Q.picked === q.name; fb.textContent = ok ? 'Richtig! ⭐' : `Leider nicht. Das ist ${q.name}.`; fb.className = `nq-fb ${ok ? 'ok' : 'bad'}`; }
+    if (Q.picked) { const ok = Q.picked === q.name; fb.textContent = ok ? 'Richtig!' : `Leider nicht. Das ist ${q.name}.`; fb.className = `nq-fb ${ok ? 'ok' : 'bad'}`; }
     chPut(card, head, el('p', { class: 'mq-q center' }, 'Welches Molekül ist das?'), el('p', { class: 'muted small center' }, 'Dreh das Modell und zähle die Atome. Schwarz = C, weiß = H, rot = O, blau = N.'),
       v.el, c3Controls(draw),
       el('div', { class: 'geo-opts' }, Q.opts.map((o) => el('button', { class: `geo-opt ${Q.picked ? (o === q.name ? 'ok' : o === Q.picked ? 'bad' : '') : ''}`, onclick: () => pick(o) }, o))),

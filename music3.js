@@ -179,7 +179,7 @@ function mi3ExCard(def) {
   const start = () => { mi3Ex.on = true; mi3Ex.done = false; mi3Ex.n = 0; mi3Ex.right = 0; mi3ExNext(); draw(); card.scrollIntoView?.({ behavior: 'smooth', block: 'start' }); };
   mi3Ex.ui = {
     draw,
-    result(ok, m) { fb.textContent = ok ? 'Richtig! 🎉' : `Das war ${mi3Name(m)}. ${m < mi3Ex.target ? 'Etwas höher!' : 'Etwas tiefer!'}`; fb.className = `nq-fb ${ok ? 'ok' : 'bad'}`; },
+    result(ok, m) { fb.textContent = ok ? 'Richtig!' : `Das war ${mi3Name(m)}. ${m < mi3Ex.target ? 'Etwas höher!' : 'Etwas tiefer!'}`; fb.className = `nq-fb ${ok ? 'ok' : 'bad'}`; },
   };
   draw();
   return card;

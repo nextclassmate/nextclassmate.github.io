@@ -3,12 +3,12 @@
 'use strict';
 
 const FLIX_KEY = 'schulplaner.flix';
-const flix = (() => { let s = {}; try { s = JSON.parse(localStorage.getItem(FLIX_KEY)) || {}; } catch (e) { s = {}; } return { on: s.on !== false, side: s.side === 'left' ? 'left' : 'right', lastTalk: 0, pending: null, lastAct: Date.now(), quoteDay: s.quoteDay || '' }; })();
-function saveFlix() { localStorage.setItem(FLIX_KEY, JSON.stringify({ on: flix.on, side: flix.side, quoteDay: flix.quoteDay })); }
+const flix = (() => { let s = {}; try { s = JSON.parse(localStorage.getItem(FLIX_KEY)) || {}; } catch (e) { s = {}; } return { on: s.on === true && s.v === 4, side: s.side === 'left' ? 'left' : 'right', lastTalk: 0, pending: null, lastAct: Date.now(), quoteDay: s.quoteDay || '' }; })();
+function saveFlix() { localStorage.setItem(FLIX_KEY, JSON.stringify({ v: 4, on: flix.on, side: flix.side, quoteDay: flix.quoteDay })); }
 const flixPick = (a) => a[Math.floor(Math.random() * a.length)];
 
 const FLIX_TIPS = {
-  today: ['Pack am Abend schon den Ranzen, dann ist der Morgen entspannt. 🎒', 'Hak eine Hausaufgabe ab, das gibt 10 Münzen! 🪙', 'Tipp: Mit ⇄ trägst du Ausfall oder Vertretung ein.', 'Heute schon gelernt? 15 Minuten Fokus reichen schon. ⏱'],
+  today: ['Pack am Abend schon den Ranzen, dann ist der Morgen entspannt. 🎒', 'Hak eine Hausaufgabe ab, das gibt 10 Münzen! Münzen', 'Tipp: Mit ⇄ trägst du Ausfall oder Vertretung ein.', 'Heute schon gelernt? 15 Minuten Fokus reichen schon. ⏱'],
   timetable: ['Tippe auf eine Stunde, um Fach, Lehrer und Farbe festzulegen. 🎨', 'Für Doppelstunden wählst du bei „Länge“ einfach „Block“.', 'Fällt eine Stunde jede zweite Woche aus? Stell „Regulärer Entfall“ ein.'],
   homework: ['Große Aufgabe? Zerleg sie in kleine Schritte. 🧩', 'Mit dem Fokus-Timer lernst du ungestört und sammelst Münzen.', 'Erst das Schwierigste, dann wird der Rest leicht! 💪'],
   cards: ['Kurz und oft lernen ist besser als einmal lang. 🧠', 'Fotografier deine Vokabelliste, ich mache Karten daraus! 📸', 'Was du schon kannst, kommt seltener dran.'],
@@ -374,25 +374,25 @@ function flixShopCard() {
       return el('button', { class: `fs-item ${worn ? 'worn' : ''} ${trying ? 'trying' : ''}`, 'aria-pressed': worn ? 'true' : 'false', onclick: () => {
         if (owned) { flixShopTry = null; r.flixWear[slot] = worn ? null : it.id; save(); flixRedress(); buzz?.(6); renderFlixShop(); return; }
         flixShopTry = trying ? null : { slot, id: it.id }; renderFlixShop();
-      } }, ico, el('b', {}, it.name), el('span', { class: 'fs-price' }, worn ? '✓ an' : owned ? 'anziehen' : `${it.price} 🪙`));
+      } }, ico, el('b', {}, it.name), el('span', { class: 'fs-price' }, worn ? '✓ an' : owned ? 'anziehen' : `${it.price} Münzen`));
     }))));
   const bar = tryItem ? el('div', { class: 'fs-try' },
-    el('span', { class: 'grow' }, el('b', {}, `${tryItem.name} anprobiert`), el('span', { class: 'muted small' }, ` · ${tryItem.price} 🪙, du hast ${state.rewards.coins} 🪙`)),
+    el('span', { class: 'grow' }, el('b', {}, `${tryItem.name} anprobiert`), el('span', { class: 'muted small' }, ` · ${tryItem.price} Münzen, du hast ${state.rewards.coins} Münzen`)),
     el('button', { class: 'btn', onclick: () => { flixShopTry = null; renderFlixShop(); } }, 'Zurück'),
     el('button', { class: 'btn primary', disabled: state.rewards.coins < tryItem.price, onclick: () => {
       if (!spend(tryItem.price, tryItem.name)) return;
       r.flixOwned.push(tryItem.id); r.flixWear[tryItem.slot] = tryItem.id; flixShopTry = null; save();
       flixRedress(); confetti?.(40); renderFlixShop(); renderCoins?.();
       if (typeof flixSay === 'function') flixSay(`Danke! Wie sehe ich aus? 😎`, 'love', { force: true });
-    } }, state.rewards.coins >= tryItem.price ? 'Kaufen' : `Dir fehlen ${tryItem.price - state.rewards.coins} 🪙`)) : null;
+    } }, state.rewards.coins >= tryItem.price ? 'Kaufen' : `Dir fehlen ${tryItem.price - state.rewards.coins} Münzen`)) : null;
   return el('div', { class: 'card flix-shop', id: 'flix-shop-card' },
     el('div', { class: 'fs-top' }, pv,
       el('div', { class: 'grow' }, el('h2', {}, '🦊 Flix-Shop'),
         el('p', { class: 'muted small' }, 'Kauf Flix Mützen, Brillen und mehr. Tipp ein Gadget an, um es anzuprobieren. Gekaufte Sachen kannst du jederzeit an- und ausziehen.'),
-        el('p', { class: 'fs-coins' }, `🪙 ${state.rewards.coins}`))),
+        el('p', { class: 'fs-coins' }, ` ${state.rewards.coins}`))),
     bar, items);
 }
-function renderFlixShop() { const b = document.getElementById('flix-shop'); if (b) b.replaceChildren(flixShopCard()); }
+function renderFlixShop() { const b = document.getElementById('flix-shop'); if (b) b.hidden = !flix.on; if (b && flix.on) b.replaceChildren(flixShopCard()); }
 (function hookFlixShop() {
   if (typeof renderRewards !== 'function') return;
   const orig = renderRewards;

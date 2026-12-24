@@ -144,7 +144,7 @@ const FQ_SUBJECTS = {
       { id: 'signal', icon: '🚦', name: 'Signalwörter', sub: 'Welche Zeitform passt?',
         make: () => { const [w, a] = fq.pick(EN_SIGNAL); return { text: `Signalwort „${w}“: Welche Zeitform?`, ans: a, opts: fq.mix([a, ...fq.mix(EN_TENSES.filter((x) => x !== a)).slice(0, 3)]), info: `„${w}“ → ${a}` }; } },
     ],
-    extra: () => el('button', { class: 'card fq-vocab', onclick: () => openVocab('en') }, el('span', { class: 'fq-mi' }, '🗂️'), el('span', { class: 'grow' }, el('b', {}, 'Vokabeln üben'), el('span', { class: 'muted small' }, 'Fertige Wortpakete und deine eigenen Karten')), el('span', { class: 'chat-go' }, '›')),
+    extra: () => el('button', { class: 'card fq-vocab', onclick: () => openVocab('en') }, el('span', { class: 'fq-mi' }, uiIcon('layers')), el('span', { class: 'grow' }, el('b', {}, 'Vokabeln üben'), el('span', { class: 'muted small' }, 'Fertige Wortpakete und deine eigenen Karten')), el('span', { class: 'chat-go' }, '›')),
   },
 };
 
@@ -217,7 +217,7 @@ function renderFach(subj) {
     r.n++; r.score += pts;
     const extra = [note, q.info].filter(Boolean).join(' ');
     fb.className = `geo-fb ${ok ? 'ok' : 'bad'}`;
-    if (ok) { fb.textContent = `Richtig! +${pts} ⭐ ${extra}`; setTimeout(next, r.style === 'blitz' ? 550 : note ? 2200 : 1100); return; }
+    if (ok) { fb.textContent = `Richtig! +${pts} Punkte ${extra}`; setTimeout(next, r.style === 'blitz' ? 550 : note ? 2200 : 1100); return; }
     fb.replaceChildren(el('b', {}, 'Leider nicht. '), q.type && !q.claim && q.type !== 'paare' && q.type !== 'sortieren' ? `Richtig: ${String(fqSolution(q)).replace(/\.$/, '')}. ` : '', extra);
     // Bei einem Fehler Zeit zum Lesen lassen, im Blitz geht es sofort weiter
     if (r.style === 'blitz') { setTimeout(next, 1300); return; }

@@ -246,7 +246,7 @@ function bioChainCard() {
       if (i === bic.picked.length) { bic.picked.push(i); buzz?.(5); if (bic.picked.length === chain.length) { bic.n++; if (!bic.miss) bic.right++; } draw(); }
       else { bic.miss = true; buzz?.([20, 40, 20]); const btn = e.currentTarget; btn.classList.add('shake'); setTimeout(() => btn.classList.remove('shake'), 400); fb.textContent = 'Nicht ganz: Wer wird von wem gefressen? Fang beim Erzeuger (der Pflanze) an.'; fb.className = 'nq-fb bad'; }
     } }, el('span', { class: 'bio-emo-s' }, chain[i][0]), el('small', {}, chain[i][1]))));
-    if (done) { fb.textContent = bic.miss ? 'Geschafft! Die Pfeile zeigen: „wird gefressen von“.' : 'Perfekt! Die Pfeile bedeuten: „wird gefressen von“. ⭐'; fb.className = `nq-fb ${bic.miss ? '' : 'ok'}`; }
+    if (done) { fb.textContent = bic.miss ? 'Geschafft! Die Pfeile zeigen: „wird gefressen von“.' : 'Perfekt! Die Pfeile bedeuten: „wird gefressen von“.'; fb.className = `nq-fb ${bic.miss ? '' : 'ok'}`; }
     bioPut(card, head, el('p', { class: 'muted small' }, 'Tippe die Lebewesen in der richtigen Reihenfolge an: von der Pflanze (Erzeuger) bis zum Endverbraucher.'),
       row, pool, fb,
       done ? el('div', { class: 'row gap en-ctrl' }, el('button', { class: 'btn primary', onclick: () => { if (bic.n >= BIO_CHAIN_ROUND) bic.done = true; else bioChainNew(); draw(); } }, bic.n >= BIO_CHAIN_ROUND ? 'Ergebnis ›' : 'Nächste Kette ›')) : null,

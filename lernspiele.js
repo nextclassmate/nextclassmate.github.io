@@ -914,7 +914,7 @@ const MA = {
   FQ_SUBJECTS.mathe = {
     title: 'Mathe', icon: '➗', color: '#3b82f6', intro: 'Von Brüchen bis Integrale, nach Klassenstufe. Dazu zum Ausprobieren: Bruch-Pizza, Gleichungs-Waage, Pythagoras, Körper in 3D, Trigonometrie, Funktionen-Plotter und Zufallsexperimente.',
     extra: () => el('button', { class: 'card fq-vocab', onclick: () => { if (typeof calc !== 'undefined') { calc.mode = 'sprint'; saveCalc?.(); } showView('calc'); } },
-      el('span', { class: 'fq-mi' }, '⚡'), el('span', { class: 'grow' }, el('b', {}, 'Kopfrechnen-Sprint'), el('span', { class: 'muted small' }, '60 Sekunden, so viele Aufgaben wie möglich')), el('span', { class: 'chat-go' }, '›')),
+      el('span', { class: 'fq-mi' }, uiIcon('timer')), el('span', { class: 'grow' }, el('b', {}, 'Kopfrechnen-Sprint'), el('span', { class: 'muted small' }, '60 Sekunden, so viele Aufgaben wie möglich')), el('span', { class: 'chat-go' }, '›')),
     modes: [
       { g: 5, id: 'bruchteil', icon: '🍕', name: 'Brüche', sub: 'Kürzen, erweitern, Anteile', make: MA.bruchteil },
       { g: 5, id: 'kopf', icon: '🧮', name: 'Rechnen mit Köpfchen', sub: 'Punkt vor Strich, Klammern', make: MA.kopf },

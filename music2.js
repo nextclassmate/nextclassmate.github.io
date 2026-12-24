@@ -76,7 +76,7 @@ function songCard() {
         info.replaceChildren(el('b', {}, `${'⭐'.repeat(st)} Geschafft!`), el('span', { class: 'muted' }, song.miss ? ` ${song.miss} ${song.miss === 1 ? 'falscher Ton' : 'falsche Töne'}` : ' Ohne Fehler!'));
       } else if (song.on) info.replaceChildren(el('div', { class: 'song-bar' }, el('i', { style: `width:${(done / total) * 100}%` })), el('span', { class: 'muted small' }, `Ton ${done + 1} von ${total} · Fehler: ${song.miss} · Tippe die leuchtende Taste`));
       else info.replaceChildren(el('span', { class: 'muted small' }, 'Tippe auf „Mitspielen“: Die nächste Taste leuchtet auf dem Klavier. Spielst du ohne Fehler, gibt es 3 Sterne.'));
-      startBtn.textContent = song.on && !song.done ? '↻ Neu starten' : song.done ? '↻ Nochmal' : '🎹 Mitspielen';
+      startBtn.textContent = song.on && !song.done ? '↻ Neu starten' : song.done ? '↻ Nochmal' : 'Mitspielen';
       stopBtn.hidden = !song.on || song.done;
     },
     flash() { card.classList.remove('song-miss'); void card.offsetWidth; card.classList.add('song-miss'); },

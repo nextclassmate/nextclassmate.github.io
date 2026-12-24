@@ -99,7 +99,7 @@ function d3WaCard(kind) {
       setTimeout(() => { if (!card.isConnected || d3w.free) return; if (d3w.n >= 10) d3w.done = true; else d3w.q = null; draw(); }, ok ? 1500 : 3500);
     };
     const name = isWa ? D3_WA[target][0] : D3_SG[target][0];
-    if (d3w.checked) { fb.textContent = d3w.checked.ok ? 'Richtig! ⭐' : `Nicht ganz. Grün = richtig markiert, orange = vergessen, rot = falsch.${isWa ? '' : ` Frage: ${D3_SG[target][1]}`}`; fb.className = `nq-fb ${d3w.checked.ok ? 'ok' : 'bad'}`; }
+    if (d3w.checked) { fb.textContent = d3w.checked.ok ? 'Richtig!' : `Nicht ganz. Grün = richtig markiert, orange = vergessen, rot = falsch.${isWa ? '' : ` Frage: ${D3_SG[target][1]}`}`; fb.className = `nq-fb ${d3w.checked.ok ? 'ok' : 'bad'}`; }
     const help = isWa ? { N: 'Nomen: Lebewesen, Dinge, Gefühle. Man kann einen Artikel davorsetzen und sie werden großgeschrieben.', V: 'Verben sagen, was jemand tut oder was geschieht. Man kann sie konjugieren (ich gehe, du gehst).', A: 'Adjektive sagen, wie etwas ist. Man kann sie steigern (schnell, schneller, am schnellsten).', Ar: 'Artikel stehen vor Nomen: der, die, das (bestimmt), ein, eine (unbestimmt). Auch zusammengezogen: am, im, ins enthalten einen Artikel, zählen hier aber als Präposition.', Pro: 'Pronomen stehen für ein Nomen (er, sie, wir) oder begleiten es (mein, unser, ihrem).', Pr: 'Präpositionen zeigen Verhältnisse an: Ort, Zeit, Grund (in, auf, mit, wegen, nach, am, im).', Adv: 'Adverbien sagen genauer, wann, wo oder wie etwas passiert (morgen, heute, gestern). Sie werden nicht gebeugt.', K: 'Konjunktionen verbinden Wörter oder Sätze (und, oder, aber, weil).' }[target]
       : `${D3_SG[target][0]}: Frage „${D3_SG[target][1]}“. Tippe ein Wort, dann wird das ganze Satzglied markiert.`;
     d3Put(card, head,
@@ -255,7 +255,7 @@ function d3RedeCard() {
     if (d3r.done) return d3Result(card, head, d3r.right, 'rede', 'Indirekte Rede', () => { Object.assign(d3r, { q: null, n: 0, right: 0, done: false, seen: [] }); draw(); });
     if (!d3r.q) { d3r.q = d3Pick('d3:rede', () => D3_IR[Math.floor(Math.random() * D3_IR.length)], (x) => x[0], d3r.seen); d3r.opts = fq.mix([d3r.q[1], ...d3r.q[2]]); d3r.picked = null; }
     const [dir, ans] = d3r.q, fb = el('div', { class: 'nq-fb' });
-    if (d3r.picked) { const ok = d3r.picked === ans; fb.textContent = ok ? 'Richtig! ⭐' : `Richtig ist: ${ans}`; fb.className = `nq-fb ${ok ? 'ok' : 'bad'}`; }
+    if (d3r.picked) { const ok = d3r.picked === ans; fb.textContent = ok ? 'Richtig!' : `Richtig ist: ${ans}`; fb.className = `nq-fb ${ok ? 'ok' : 'bad'}`; }
     d3Put(card, head, el('p', { class: 'muted small center' }, 'Wie lautet der Satz in indirekter Rede?'), el('p', { class: 'mq-q center d3-direct' }, dir),
       el('div', { class: 'geo-opts d3-opts' }, d3r.opts.map((o) => el('button', { class: `geo-opt ${d3r.picked ? (o === ans ? 'ok' : o === d3r.picked ? 'bad' : '') : ''}`, onclick: () => {
         if (d3r.picked) return; d3r.picked = o; d3r.n++; const ok = o === ans; if (ok) { d3r.right++; buzz?.(8); } else buzz?.([20, 40, 20]); draw();

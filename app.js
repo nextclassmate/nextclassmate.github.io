@@ -25,7 +25,7 @@ const PALETTE = ['#2563eb', '#dc2626', '#15803d', '#ea580c', '#7c3aed', '#0d9488
 function defaultState() {
   return {
     version: 1,
-    settings: { theme: 'auto', days: 5, colorsV: 3 },
+    settings: { theme: 'auto', days: 5, colorsV: 3, designV: 4, accent: 'tinte', pattern: 'keins' },
     periods: [
       { start: '08:00', end: '08:45' },
       { start: '08:50', end: '09:35' },
@@ -49,6 +49,7 @@ function defaultState() {
     decks: [],      // Karteikarten-Stapel
     changes: {},    // "datum|stunde" -> Ausfall/Vertretung
     cardStats: {},
+    wissen: { gelesen: {}, merk: [], zuletzt: [] }, // Lernzettel: gelesen und Selbsteinschätzung, Lesezeichen, zuletzt geöffnet
     stats: {},      // "datum" -> { hw, cards, quiz, focusMin, plan }
     klasse: { username: '', cls: null, members: [], posts: [], reports: [] },
   };
@@ -79,13 +80,18 @@ function harmonizeSubjects(subjects) {
   }
   return subjects;
 }
+// Ab 4.0: einmal auf die neue Farbe und ruhigen Hintergrund umstellen. Wer danach etwas anderes wählt, behält es.
+function newDesign(s) {
+  if ((s.designV || 0) >= 4) return s;
+  return { ...s, designV: 4, accent: !s.accent || s.accent === 'lila' ? 'tinte' : s.accent, pattern: 'keins' };
+}
 function normalize(data) {
   const base = defaultState();
   if (!data || typeof data !== 'object') throw new Error('Ungültige Daten');
   const oldColors = (data.settings || {}).colorsV !== 3;
   return {
     version: 1,
-    settings: { ...base.settings, ...(data.settings || {}), colorsV: 3 },
+    settings: newDesign({ ...base.settings, designV: 0, accent: undefined, ...(data.settings || {}), colorsV: 3 }),
     periods: Array.isArray(data.periods) && data.periods.length ? data.periods : base.periods,
     subjects: data.subjects && typeof data.subjects === 'object' ? (oldColors ? harmonizeSubjects(data.subjects) : data.subjects) : {},
     timetable: data.timetable && typeof data.timetable === 'object' ? data.timetable : {},
@@ -101,6 +107,7 @@ function normalize(data) {
     changes: data.changes && typeof data.changes === 'object' ? data.changes : {},
     cardStats: data.cardStats && typeof data.cardStats === 'object' ? data.cardStats : {},
     stats: data.stats && typeof data.stats === 'object' ? data.stats : {},
+    wissen: { ...base.wissen, ...(data.wissen && typeof data.wissen === 'object' ? data.wissen : {}) },
     klasse: { username: '', cls: null, members: [], posts: [], reports: [], ...(data.klasse || {}) },
     pack: data.pack && typeof data.pack === 'object' ? Object.fromEntries(Object.entries(data.pack).filter(([d]) => d >= iso(new Date(Date.now() - 3 * 864e5)))) : {},
     ...(data.planBackup && typeof data.planBackup === 'object' ? { planBackup: data.planBackup } : {}),
@@ -124,8 +131,13 @@ function save() {
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+// Emojis am Anfang oder Ende von Beschriftungen fallen weg, die Oberfläche arbeitet mit einheitlichen Symbolen.
+// Steht ein Emoji allein (Medaille, Flagge) oder kommt der Text von Nutzern (Klasse: post-text, quick-text), bleibt er, wie er ist.
+const EMO = '(?:[\\u{1F300}-\\u{1FAFF}\\u2600-\\u26A8\\u26AC-\\u27BF\\u23E9-\\u23FA\\u2B50\\u2B55\\u231A\\u231B][\\uFE0F\\u200D\\u{1F3FB}-\\u{1F3FF}]*)+';
+const EMO_START = new RegExp(`^${EMO}\\s+(?=\\S)`, 'u'), EMO_END = new RegExp(`(\\S)\\s+${EMO}$`, 'u'), EMO_KEEP = /[✓✔✕✗★☆♀♂♪♫♭♯]/u;
+const plain = (t) => (EMO_KEEP.test(t) ? t : t.replace(EMO_START, '').replace(EMO_END, '$1'));
 function el(tag, attrs = {}, ...children) {
-  const node = document.createElement(tag);
+  const node = document.createElement(tag), own = /post-text|quick-text|qa-|keep-emo/.test(attrs.class || '');
   for (const [k, v] of Object.entries(attrs)) {
     if (v == null || v === false) continue;
     if (k === 'class') node.className = v;
@@ -135,7 +147,7 @@ function el(tag, attrs = {}, ...children) {
   }
   for (const c of children.flat()) {
     if (c == null || c === false) continue;
-    node.append(c instanceof Node ? c : document.createTextNode(String(c)));
+    node.append(c instanceof Node ? c : document.createTextNode(own ? String(c) : plain(String(c))));
   }
   return node;
 }
@@ -206,7 +218,7 @@ function ensureSubject(name) {
 
 function toast(msg) {
   const t = $('#toast');
-  t.textContent = msg;
+  t.textContent = String(msg).replace(/ ?🪙/g, ' Münzen').replace(/ ?🏆/g, ' Trophäen').replace(/\s*(?:[\u{1F300}-\u{1FAFF}\u2600-\u2612\u26A1\u2B50\u2705\u2728]\uFE0F?)+/gu, '').trim();
   t.classList.add('show');
   clearTimeout(toast._t);
   // Längere Meldungen bleiben länger stehen; mit der Maus darüber oder Finger drauf pausiert die Meldung
@@ -463,8 +475,8 @@ function applyTheme() {
   const t = state.settings.theme;
   const dark = t === 'dark' || (t === 'auto' && darkQuery.matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  document.documentElement.dataset.accent = state.settings.accent || 'lila';
-  $('meta[name="theme-color"]').setAttribute('content', dark ? '#0e0b16' : '#f5f3ff');
+  document.documentElement.dataset.accent = state.settings.accent || 'tinte';
+  $('meta[name="theme-color"]').setAttribute('content', dark ? '#111316' : '#ffffff');
 }
 darkQuery.addEventListener('change', applyTheme);
 
@@ -472,49 +484,55 @@ darkQuery.addEventListener('change', applyTheme);
 
 let currentView = 'today';
 
+// Welcher Punkt in der Leiste zu welcher Seite gehört
+const NAV_GROUP = { homework: 'timetable', events: 'timetable', cards: 'ueben', tages: 'ueben', spiele: 'ueben' };
+const isPractice = (name) => ['cards', 'tages', 'spiele'].includes(name);
+let navReady = false; // erst nach dem Start wandern Seitenwechsel in den Verlauf, damit „Zurück“ funktioniert
+const viewHash = (name) => `#${name === 'wissen' && typeof wissenHash === 'function' ? wissenHash() : name}`;
 function showView(name) {
   if (name !== currentView && typeof endPreview === 'function') endPreview(false); // Vorschau beim Wechseln beenden
   currentView = name;
-  $$('.view').forEach((v) => (v.hidden = v.id !== `view-${name}`));
-  $$('.tabbar button').forEach((b) => b.classList.toggle('active', b.dataset.view === name));
-  $$('.side-menu button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === name && !b.dataset.sub));
-  $$('.side-menu button[data-go]').forEach((b) => b.classList.toggle('active', name === 'calc' && typeof calc !== 'undefined' && ((b.dataset.go === 'mathe' && calc.mode === 'sprint') || (b.dataset.go === 'rechner' && calc.mode !== 'sprint'))));
-  $('#tab-menu')?.classList.toggle('active', !['today', 'timetable', 'homework', 'klasse'].includes(name));
+  const v = $(`#view-${name}`);
+  $$('.view').forEach((x) => (x.hidden = x !== v));
+  $$('.nc-tabs button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === (NAV_GROUP[name] || name)));
+  $$('.nc-nav button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === (isPractice(name) ? 'ueben' : name)));
+  $('.nc-nav [data-go="rechner"]').classList.toggle('active', name === 'calc');
   closeMenu();
-  renderMenuAccount();
-  requestAnimationFrame(moveTabIndicator);
-  $('#view-title').textContent = $(`#view-${name}`).dataset.title;
+  $('#view-title').textContent = v.dataset.title;
+  document.body.dataset.view = name;
   $('#add-btn').hidden = !(name === 'homework' || name === 'events' || name === 'today' || name === 'cards');
-  $('#settings-btn').classList.toggle('active', name === 'settings');
-  $('#calc-btn')?.classList.toggle('active', name === 'calc');
-  try { history.replaceState(null, '', `#${name}`); } catch (e) { /* egal */ }
+  $('#coin-btn').hidden = !['rewards', 'spiele', 'tages'].includes(name);
+  $('#top-back').hidden = true;
+  const h = viewHash(name);
+  try { if (location.hash !== h) history[navReady ? 'pushState' : 'replaceState'](null, '', h); } catch (e) { /* egal */ }
   render();
   window.scrollTo(0, 0);
 }
+// Adresse öffnen: #homework, #wissen/mathe oder #wissen/mathe/pythagoras
+function openHash(hash) {
+  let path = String(hash).replace(/^#/, '');
+  try { path = decodeURIComponent(path); } catch (e) { return false; }
+  const [name, ...rest] = path.split('/');
+  if (!/^[a-z]+$/.test(name) || !document.getElementById(`view-${name}`)) return false;
+  if (name === 'wissen' && typeof wissenOpen === 'function') wissenOpen(rest[0], rest[1]); else showView(name);
+  return true;
+}
+window.addEventListener('popstate', () => { navReady = false; if (!openHash(location.hash)) showView('today'); navReady = true; });
 
-/* Seitenmenü (☰): auf dem Handy zum Ausklappen, auf iPad/Mac dauerhaft links */
-// Eingeklappt: schmale Leiste mit Symbolen. Ausgeklappt: mit Beschriftung.
-const menuWide = () => window.matchMedia('(min-width: 1100px)').matches;
-function menuPinned() { const v = localStorage.getItem('schulplaner.menuOpen'); return v == null ? menuWide() : v === '1'; }
+/* Menü: am Computer immer links, auf dem Handy als ganze Seite */
+const menuWide = () => window.matchMedia('(min-width: 1000px)').matches;
 function applyMenu(open) {
-  const m = $('#side-menu'); if (!m) return;
-  m.classList.toggle('open', open);
+  $('#side-menu').classList.toggle('open', open);
   document.body.classList.toggle('menu-open', open);
-  $('#side-scrim').hidden = !open || menuWide();
-  $('#sm-toggle')?.setAttribute('aria-expanded', String(open));
-  $('#tab-menu')?.setAttribute('aria-expanded', String(open));
+  $('#side-scrim').hidden = !open;
+  $('#tab-menu').setAttribute('aria-expanded', String(open));
 }
-function openMenu() { applyMenu(true); buzz(5); if (menuWide()) localStorage.setItem('schulplaner.menuOpen', '1'); }
-function closeMenu(force) { if (!$('#side-menu')) return; if (menuWide() && !force) return; applyMenu(false); }
-function toggleMenu() {
-  const open = !$('#side-menu').classList.contains('open');
-  if (menuWide()) localStorage.setItem('schulplaner.menuOpen', open ? '1' : '0');
-  applyMenu(open); buzz(5);
-}
+function openMenu() { if (menuWide()) return; applyMenu(true); buzz(5); }
+function closeMenu() { applyMenu(false); }
+function toggleMenu() { if ($('#side-menu').classList.contains('open')) closeMenu(); else openMenu(); }
 // Nur bei neuer Breite: Auf dem Handy ändert schon die ein- und ausfahrende Browserleiste die Höhe, das darf das Menü nicht schließen
 let menuW = window.innerWidth;
-window.addEventListener('resize', () => { if (window.innerWidth === menuW) return; menuW = window.innerWidth; applyMenu(menuWide() ? menuPinned() : false); });
-setTimeout(() => applyMenu(menuWide() ? menuPinned() : false), 0);
+window.addEventListener('resize', () => { if (window.innerWidth === menuW) return; menuW = window.innerWidth; closeMenu(); });
 // Konto oben im Menü
 function renderMenuAccount() {
   const a = getAuth(), acc = a && a.mode === 'account';
@@ -524,35 +542,16 @@ function renderMenuAccount() {
   $('#sm-acc-user').textContent = acc ? `@${a.username}` : 'Nur auf diesem Gerät';
 }
 $('#sm-account').addEventListener('click', () => { showView('settings'); setTimeout(() => $('#account-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); });
-$('#sm-toggle').addEventListener('click', toggleMenu);
+$('#sm-toggle').addEventListener('click', closeMenu);
 $('#tab-menu').addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(); });
-$('#top-menu').addEventListener('click', openMenu);
-$('#side-scrim').addEventListener('click', () => closeMenu(true));
-$$('.side-menu button[data-view]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.view === 'cards') openDeckId = null; showView(b.dataset.view); }));
-$('.side-menu [data-go="english"]').addEventListener('click', () => openVocab());
-$('.side-menu [data-go="rechner"]').addEventListener('click', () => { if (typeof calc !== 'undefined' && calc.mode === 'sprint') { calc.mode = 'calc'; saveCalc?.(); } showView('calc'); });
-$('.side-menu [data-go="flixshop"]').addEventListener('click', () => { showView('rewards'); setTimeout(() => document.getElementById('flix-shop')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); });
-// Eingeklappt: ein Tipp auf die Leiste klappt sie sofort aus (statt gleich zu wechseln). Mit Maus: drüberfahren reicht.
-(() => {
-  const m = $('#side-menu');
-  m.addEventListener('click', (e) => {
-    if (m.classList.contains('open')) return;
-    if (e.target.closest('#sm-toggle')) return;
-    e.preventDefault(); e.stopPropagation(); openMenu();
-  }, true);
-  const hover = window.matchMedia('(hover: hover) and (pointer: fine)');
-  let hoverOpened = false;
-  m.addEventListener('mouseenter', () => { if (!hover.matches || m.classList.contains('open')) return; hoverOpened = true; applyMenu(true); });
-  m.addEventListener('mouseleave', () => { if (!hover.matches || !hoverOpened) return; hoverOpened = false; if (!(menuWide() && menuPinned())) applyMenu(false); });
-})();
-// Wischen nach links schließt das Menü
-(() => { let x0 = null; const m = $('#side-menu');
-  m.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-  m.addEventListener('touchend', (e) => { if (x0 != null && e.changedTouches[0].clientX - x0 < -60) closeMenu(true); x0 = null; }, { passive: true }); })();
-$$('.tabbar button[data-view]').forEach((b) => b.addEventListener('click', () => {
-  if (b.dataset.view === 'cards' && currentView === 'cards') openDeckId = null;
-  showView(b.dataset.view);
+$('#side-scrim').addEventListener('click', closeMenu);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#side-menu').classList.contains('open')) closeMenu(); });
+$$('.nc-nav button[data-view], .nc-tabs button[data-view]').forEach((b) => b.addEventListener('click', () => {
+  if (b.dataset.view === 'wissen' && typeof wissenOpen === 'function') wissenOpen(); else showView(b.dataset.view);
 }));
+$$('.nc-nav button[data-fach]').forEach((b) => b.addEventListener('click', () => wissenOpen(b.dataset.fach)));
+$('.nc-nav [data-go="rechner"]').addEventListener('click', () => { if (typeof calc !== 'undefined' && calc.mode === 'sprint') { calc.mode = 'calc'; saveCalc?.(); } showView('calc'); });
+$('.nc-nav [data-go="fokus"]').addEventListener('click', () => openFocusPicker());
 $('#settings-btn').addEventListener('click', () => showView('settings'));
 $$('.set-go').forEach((b) => b.addEventListener('click', () => showView(b.dataset.go)));
 // Gutschein-Codes (Beta: zum Testen; vor dem Start entfernen)
@@ -608,7 +607,7 @@ $('#redeem-btn').addEventListener('click', () => {
   state.rewards.redeemed.push(code);
   state.rewards.coins += coins;
   save(); renderCoins(); coinBurst(30); confetti(70);
-  toast(`🎉 +${coins} 🪙 gutgeschrieben!`);
+  toast(`🎉 +${coins} Münzen gutgeschrieben!`);
   $('#redeem-code').value = '';
 });
 $('#redeem-code').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#redeem-btn').click(); });
@@ -626,6 +625,8 @@ function render() {
   renderSubjectOptions();
   renderHolidays();
   if (currentView === 'today') renderToday();
+  if (currentView === 'wissen' && typeof renderWissen === 'function') renderWissen();
+  if (currentView === 'ueben' && typeof renderUeben === 'function') renderUeben();
   if (currentView === 'timetable') renderTimetable();
   if (currentView === 'homework') { renderHomework(); renderHwFocus(); }
   if (currentView === 'events') renderEvents();
@@ -661,23 +662,6 @@ function dayName(d) {
   return DAY_NAMES[weekdayIndex(d)];
 }
 
-// Gleitende Markierung unter dem aktiven Tab
-// Ausblend-Rand rechts weg, sobald man ganz nach rechts gescrollt hat
-$('.tabbar').addEventListener('scroll', (e) => { const t = e.currentTarget; t.classList.toggle('end', t.scrollLeft + t.clientWidth >= t.scrollWidth - 4); }, { passive: true });
-function moveTabIndicator() {
-  const ind = $('.tab-ind');
-  const btn = $('.tabbar button.active');
-  if (!ind) return;
-  if (!btn) { ind.style.opacity = '0'; return; }
-  const bar = $('.tabbar').getBoundingClientRect(), r = btn.getBoundingClientRect();
-  ind.style.opacity = '1';
-  ind.style.width = `${r.width - 8}px`;
-  const tb = $('.tabbar');
-  ind.style.transform = `translateX(${r.left - bar.left + tb.scrollLeft + 4}px)`;
-  // bei vielen Tabs (schmales Handy) den aktiven Tab ins Bild holen
-  if (tb.scrollWidth > tb.clientWidth + 2 && (r.left < bar.left || r.right > bar.right)) tb.scrollTo({ left: tb.scrollLeft + (r.left - bar.left) - (bar.width - r.width) / 2, behavior: 'smooth' });
-}
-window.addEventListener('resize', moveTabIndicator);
 function lastLessonEnd(wd, week) {
   const ls = lessonsOfDay(wd, week);
   return ls.length ? toMinutes(lessonTimes(ls[ls.length - 1]).end) : null;
@@ -970,7 +954,7 @@ function renderSettings() {
   $('#p-land').value = state.profile?.land || '';
   $('#p-city').value = state.profile?.weatherPlace?.name || '';
   $$('#accent-picker button').forEach((b) => {
-    b.classList.toggle('active', b.dataset.accent === (state.settings.accent || 'lila'));
+    b.classList.toggle('active', b.dataset.accent === (state.settings.accent || 'tinte'));
     const locked = !state.rewards.ownedAccents.includes(b.dataset.accent);
     b.classList.toggle('locked', locked);
     b.textContent = locked ? '🔒' : '';
@@ -1706,12 +1690,6 @@ function authErrorText(e, mode) {
 
 /* --- Anmelde-Bildschirm --- */
 let loginMode = 'login';
-// Hinter der Anmeldung: dieselbe Landschaft wie auf „Heute“, passend zur Uhrzeit
-function loadLoginImage() {
-  const now = new Date();
-  $$('.login-img').forEach((n) => { if (!n.firstChild) n.innerHTML = skyScene({ hour: now.getHours() + now.getMinutes() / 60, month: now.getMonth() }); });
-}
-loadLoginImage();
 function loginPanel(id) {
   ['#login-account', '#login-reset', '#login-recovery', '#login-profile'].forEach((p) => { $(p).hidden = p !== id; });
   $('.login-legal').hidden = id === '#login-profile' || id === '#login-recovery';
@@ -1747,7 +1725,6 @@ function loginError(msg, form = '#login-account') {
   if (msg) buzz?.([20, 40, 20]);
 }
 function showLogin(prefill = '') {
-  loadLoginImage();
   document.body.classList.add('logged-out');
   $('#login').hidden = false;
   loginPanel('#login-account');
@@ -1758,10 +1735,11 @@ function showLogin(prefill = '') {
   const on = accountsOn();
   $('#login-offline-note').hidden = on;
   $('#login-offline-note').textContent = isUnder16()
-    ? '🔒 Unter 16 nutzt du NextClassmate ohne Konto. Das geht genauso gut: Alles bleibt sicher auf diesem Gerät.'
-    : '🔧 Konten werden gerade eingerichtet. Bis dahin kannst du NextClassmate schon ohne Konto nutzen, deine Daten bleiben dann auf diesem Gerät.';
+    ? 'Unter 16 nutzt du NextClassmate ohne Konto. Das geht genauso gut: Alles bleibt sicher auf diesem Gerät.'
+    : 'Konten werden gerade eingerichtet. Bis dahin kannst du NextClassmate schon ohne Konto nutzen, deine Daten bleiben dann auf diesem Gerät.';
   [f.username, f.password, f.password2, $('.login-seg'), $('#login-submit'), $('#login-hint'), $('#login-mode-head'), $('#login-switch')].forEach((n) => { if (!on) n.hidden = true; else if (n !== f.password2 && n.id !== 'login-hint') n.hidden = false; });
   if (!on) $('#login-forgot').hidden = true;
+  $('#login').classList.toggle('nur-lokal', !on);
   $('#login-local').textContent = on ? 'Ohne Konto weiter' : 'Ohne Konto starten';
   $('#login-local').classList.toggle('login-btn', !on);
   $('#login-local').classList.toggle('primary', !on);
@@ -1773,7 +1751,7 @@ function enterApp() {
   $('#login').hidden = true;
   if (isAccount()) { ClassStore.loaded = false; ClassStore.refresh(); setTimeout(collectReferrals, 1500); }
   updateShareCard();
-  showView('today');
+  if (!(startHash.length > 1 && openHash(startHash))) showView('today'); // Link auf einen Lernzettel gilt auch nach der Anmeldung
   maybeTutorial();
   setTimeout(maybeBetaNotice, 900);
 }
@@ -1890,15 +1868,15 @@ $('#recovery-image').addEventListener('click', async () => {
   const code = $('#recovery-code').textContent, user = getAuth()?.username || '';
   const c = document.createElement('canvas'); c.width = 900; c.height = 520;
   const x = c.getContext('2d');
-  const g = x.createLinearGradient(0, 0, 900, 520); g.addColorStop(0, '#7c3aed'); g.addColorStop(1, '#4f46e5');
+  const g = x.createLinearGradient(0, 0, 900, 520); g.addColorStop(0, '#1f3fae'); g.addColorStop(1, '#1f3fae');
   x.fillStyle = g; x.fillRect(0, 0, 900, 520);
   x.fillStyle = '#fff'; x.textAlign = 'center';
-  x.font = 'bold 44px system-ui, sans-serif'; x.fillText('🔑 Mein Notfall-Code', 450, 100);
+  x.font = 'bold 44px system-ui, sans-serif'; x.fillText('Mein Notfall-Code', 450, 100);
   x.font = '28px system-ui, sans-serif'; x.globalAlpha = .85; x.fillText(`NextClassmate · Benutzername: ${user}`, 450, 150); x.globalAlpha = 1;
   x.fillStyle = 'rgba(255,255,255,.15)'; x.beginPath(); x.roundRect ? x.roundRect(90, 200, 720, 130, 28) : x.rect(90, 200, 720, 130); x.fill();
   x.fillStyle = '#fff'; x.font = 'bold 58px ui-monospace, Menlo, monospace'; x.fillText(code, 450, 285);
   x.font = '26px system-ui, sans-serif'; x.fillText('Damit setzt du dein Passwort zurück, falls du es vergisst.', 450, 400);
-  x.globalAlpha = .75; x.fillText('Nicht weitergeben! 🦊', 450, 450);
+  x.globalAlpha = .75; x.fillText('Nicht weitergeben!', 450, 450);
   const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
   const file = new File([blob], 'NextClassmate-Notfall-Code.png', { type: 'image/png' });
   try {
@@ -2508,15 +2486,15 @@ function setLand(land) {
 const ACCENT_PRICE = 50;
 const TREES = [
   { kind: 'baum', icon: '🌳', name: 'Laubbaum', price: 30 },
-  { kind: 'tanne', icon: '🌲', name: 'Tanne', price: 30 },
+  { kind: 'tanne', icon: 'tree-pine', name: 'Tanne', price: 30 },
   { kind: 'palme', icon: '🌴', name: 'Palme', price: 40 },
   { kind: 'kirsche', icon: '🌸', name: 'Kirschblüte', price: 60 },
   { kind: 'kaktus', icon: '🌵', name: 'Kaktus', price: 20 },
 ];
-const ACCENT_NAMES = { lila: 'Lila', blau: 'Blau', gruen: 'Grün', gelb: 'Gelb', pink: 'Pink', rot: 'Rot' };
+const ACCENT_NAMES = { tinte: 'Tinte', lila: 'Lila', blau: 'Blau', gruen: 'Grün', gelb: 'Gelb', pink: 'Pink', rot: 'Rot' };
 
 function normalizeRewards(r = {}, settings = {}) {
-  const owned = new Set(['lila', ...(r.ownedAccents || [])]);
+  const owned = new Set(['tinte', 'lila', ...(r.ownedAccents || [])]);
   if (settings.accent) owned.add(settings.accent); // bereits gewählte Farbe bleibt
   return {
     coins: Number(r.coins) || 0,
@@ -2556,7 +2534,7 @@ function earn(amount, reason, kind) {
   if (LEARN_KINDS.includes(kind)) q.focus = true;
   if (q.hw && q.pack && q.focus && !q.bonus) {
     q.bonus = true; r.coins += 15; r.total += 15;
-    setTimeout(() => { toast('🎉 Alle Tagesziele geschafft! +15 🪙'); confetti(60); buzz([20, 40, 20, 40, 60]); }, 1200);
+    setTimeout(() => { toast('🎉 Alle Tagesziele geschafft! +15 Münzen'); confetti(60); buzz([20, 40, 20, 40, 60]); }, 1200);
   }
   if (!r.days.includes(today)) {
     r.days.push(today);
@@ -2566,7 +2544,7 @@ function earn(amount, reason, kind) {
   }
   save();
   renderCoins();
-  toast(bonus ? `+${amount} 🪙 ${reason} · Bonus +${bonus} für ${streak()} Tage in Folge!` : `+${amount} 🪙 ${reason}`);
+  toast(bonus ? `+${amount} Münzen ${reason} · Bonus +${bonus} für ${streak()} Tage in Folge!` : `+${amount} Münzen ${reason}`);
   const lv = levelInfo(r.total);
   if (lv.level > levelBefore) setTimeout(() => { toast(`⭐ Level ${lv.level}: ${lv.name}!`); confetti(50); }, 1200);
   coinBurst(amount);
@@ -2640,9 +2618,9 @@ function showRescueOffer(gap, price) {
         r.frozen.push(...gap.missed); r.freezes = Math.max(0, r.freezes - need);
         save(); box.remove(); confetti?.(30); buzz?.([20, 40, 20]); renderCoins(); render();
         toast(`🔥 Serie gerettet: ${streak()} Tage!`);
-      } }, r.coins >= price ? `Für ${price} 🪙 retten` : `Dir fehlen ${price - r.coins} 🪙`),
+      } }, r.coins >= price ? `Für ${price} Münzen retten` : `Dir fehlen ${price - r.coins} Münzen`),
       el('button', { class: 'btn', onclick: () => { box.remove(); toast('Neue Serie, neues Glück! 💪'); } }, 'Neu anfangen'),
-      el('p', { class: 'muted small' }, `Tipp: Kauf im Shop Serien-Retter auf Vorrat (${FREEZE_PRICE} 🪙). Die werden dann automatisch benutzt.`)));
+      el('p', { class: 'muted small' }, `Tipp: Kauf im Shop Serien-Retter auf Vorrat (${FREEZE_PRICE} Münzen). Die werden dann automatisch benutzt.`)));
   document.body.append(box);
 }
 function buyFreeze() {
@@ -2655,13 +2633,13 @@ function buyFreeze() {
 function renderCoins() {
   $('#coin-count').textContent = state.rewards.coins;
   const s = streak();
-  $('#streak-mini').textContent = s > 0 ? `🔥${s}` : '';
+  $('#streak-mini').textContent = s > 0 ? `${s} Tage` : '';
 }
 $('#coin-btn').addEventListener('click', () => showView('rewards'));
 
 function spend(price, what) {
   if (state.rewards.coins < price) {
-    toast(`Dir fehlen noch ${price - state.rewards.coins} 🪙`);
+    toast(`Dir fehlen noch ${price - state.rewards.coins} Münzen`);
     return false;
   }
   state.rewards.coins -= price;
@@ -2675,7 +2653,7 @@ function previewBuy({ name, price, apply, revert, buy }) {
   endPreview(false);
   apply();
   const bar = el('div', { class: 'preview-bar', role: 'dialog', 'aria-label': 'Vorschau' },
-    el('div', { class: 'pv-text' }, el('b', {}, `👀 Vorschau: ${name}`), el('span', {}, `${price} 🪙 · Du hast ${state.rewards.coins} 🪙`)),
+    el('div', { class: 'pv-text' }, el('b', {}, `👀 Vorschau: ${name}`), el('span', {}, `${price} Münzen · Du hast ${state.rewards.coins} Münzen`)),
     el('button', { class: 'btn', onclick: () => endPreview(false) }, 'Abbrechen'),
     el('button', { class: 'btn primary', onclick: () => { const ok = spend(price, name); if (!ok) return; shopPreview.bought = true; buy(); endPreview(true); confetti(40); } }, 'Kaufen'));
   document.body.append(bar);
@@ -2703,6 +2681,7 @@ function buyTree(t) {
 }
 
 function renderRewards() {
+  if (typeof renderUserGoal === 'function') renderUserGoal();
   const r = state.rewards;
   const s = streak();
   const lv = levelInfo(r.total);
@@ -2711,9 +2690,9 @@ function renderRewards() {
   $('#rewards-insta').replaceChildren(...[instaCard()].filter(Boolean));
   $('#rewards-hero').replaceChildren(
     el('div', { class: 'lv-row' },
-      el('div', {}, el('p', { class: 'date' }, 'Deine Münzen'), el('div', { class: 'big-avg' }, `🪙 ${r.coins}`)),
+      el('div', {}, el('p', { class: 'date' }, 'Deine Münzen'), el('div', { class: 'big-avg' }, `${r.coins}`)),
       el('div', { class: 'lv-badge' }, el('b', {}, lv.level), el('span', {}, 'Level'))),
-    el('div', { class: 'lv-name' }, `${lv.name} · noch ${lv.toNext} 🪙 bis Level ${lv.level + 1}`),
+    el('div', { class: 'lv-name' }, `${lv.name} · noch ${lv.toNext} Münzen bis Level ${lv.level + 1}`),
     el('div', { class: 'lv-bar' }, el('span', { style: `width:${Math.round(lv.progress * 100)}%` })),
     el('div', { class: 'chips' },
       el('span', { class: 'chip' }, s ? `🔥 ${s} ${s === 1 ? 'Tag' : 'Tage'} in Folge` : '🔥 Starte heute eine Serie'),
@@ -2723,20 +2702,20 @@ function renderRewards() {
   );
   $('#shop-freeze').replaceChildren(
     el('div', { class: 'freeze-info' },
-      el('span', { class: 'freeze-art' }, '🧊'),
+      el('span', { class: 'freeze-art' }, uiIcon('snowflake')),
       el('div', { class: 'grow' },
         el('b', {}, 'Serien-Retter'),
         el('p', { class: 'muted small' }, 'Warst du mal nicht da? Dann rettet er automatisch deine Serie für einen Schultag.'),
-        el('div', { class: 'freeze-slots' }, Array.from({ length: FREEZE_MAX }, (_, i) => el('span', { class: i < r.freezes ? 'on' : '' }, '🧊')))),
-      el('button', { class: 'btn primary', disabled: r.freezes >= FREEZE_MAX, onclick: buyFreeze }, r.freezes >= FREEZE_MAX ? 'Voll' : `${FREEZE_PRICE} 🪙`)));
-  $('#focus-start').replaceChildren(...FOCUS_OPTIONS.map((o) => el('button', { class: 'btn primary', onclick: () => startFocus(o.min) }, `${o.min} Min. (+${o.coins} 🪙)`)));
+        el('div', { class: 'freeze-slots' }, Array.from({ length: FREEZE_MAX }, (_, i) => el('span', { class: i < r.freezes ? 'on' : '' }, uiIcon('snowflake'))))),
+      el('button', { class: 'btn primary', disabled: r.freezes >= FREEZE_MAX, onclick: buyFreeze }, r.freezes >= FREEZE_MAX ? 'Voll' : `${FREEZE_PRICE} Münzen`)));
+  $('#focus-start').replaceChildren(...FOCUS_OPTIONS.map((o) => el('button', { class: 'btn primary', onclick: () => startFocus(o.min) }, `${o.min} Min. (+${o.coins} Münzen)`)));
   $('#shop-colors').replaceChildren(...Object.keys(ACCENT_NAMES).map((a) => {
     const owned = r.ownedAccents.includes(a);
     return el('button', { class: `shop-item ${owned ? 'owned' : ''}`, onclick: () => {
       if (owned) { state.settings.accent = a; save(); applyTheme(); render(); } else buyAccent(a);
     } },
     el('span', { class: 'shop-swatch', 'data-accent-swatch': a }), el('span', {}, ACCENT_NAMES[a]),
-    el('b', {}, owned ? (state.settings.accent === a ? 'aktiv' : 'gekauft') : `${ACCENT_PRICE} 🪙`));
+    el('b', {}, owned ? (state.settings.accent === a ? 'aktiv' : 'gekauft') : `${ACCENT_PRICE} Münzen`));
   }));
 }
 
@@ -2845,7 +2824,7 @@ const FocusScene = {
       }
     } else {
       // Stille / Rauschen: Nachthimmel mit Polarlicht
-      ctx.fillStyle = this.grad([[0, '#120c2e'], [1, k === 'brown' ? '#2a1838' : '#24175a']]); ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = this.grad([[0, '#0e1118'], [1, k === 'brown' ? '#2a211c' : '#18233f']]); ctx.fillRect(0, 0, w, h);
       ctx.save(); ctx.globalCompositeOperation = 'lighter';
       const cols = k === 'brown' ? ['rgba(255,140,90,.16)', 'rgba(200,90,160,.14)'] : ['rgba(90,255,200,.14)', 'rgba(140,110,255,.18)'];
       cols.forEach((c, i) => {
@@ -2869,7 +2848,7 @@ const FOCUS_KEY = 'schulplaner.focus';
 const dlgFocus = $('#dlg-focus');
 let focusTick = null;
 let focusRaf = 0;
-function openFocusPicker() { showView('rewards'); }
+function openFocusPicker() { showView('rewards'); setTimeout(() => $('#focus-h')?.scrollIntoView({ block: 'start' }), 60); }
 function startFocus(min) {
   localStorage.setItem(FOCUS_KEY, JSON.stringify({ min, end: Date.now() + min * 60000 }));
   showFocus();
@@ -2880,7 +2859,7 @@ function showFocus() {
   if (!f) return;
   const opt = FOCUS_OPTIONS.find((o) => o.min === f.min) || { coins: 5 };
   $('#focus-label').textContent = `Fokus · ${f.min} Minuten`;
-  $('#focus-reward').textContent = `Halte durch: +${opt.coins} 🪙`;
+  $('#focus-reward').textContent = `Halte durch: +${opt.coins} Münzen`;
   if (!dlgFocus.open) {
     $('#focus-done').hidden = true;
     dlgFocus.classList.remove('done');
@@ -2917,7 +2896,7 @@ function showFocus() {
       state.rewards.focusMinutes += f.min;
       track('focusMin', f.min);
       // kurzer Jubel-Moment, dann schließen
-      $('#focus-done-text').textContent = `${f.min} Minuten konzentriert · +${opt.coins} 🪙`;
+      $('#focus-done-text').textContent = `${f.min} Minuten konzentriert · +${opt.coins} Münzen`;
       $('#focus-done').hidden = false;
       dlgFocus.classList.add('done');
       confetti?.(60); buzz?.([30, 60, 30, 60, 80]);
@@ -3116,17 +3095,17 @@ function gradeBars(avgs, scale) {
 
 // Ein motivierender Satz, passend zur Lage
 function motivation(grades, avg, scale) {
-  if (!grades.length) return 'Trag deine erste Note ein, dann siehst du hier deinen Verlauf. 📈';
+  if (!grades.length) return 'Trag deine erste Note ein, dann siehst du hier deinen Verlauf.';
   const sorted = grades.slice().sort((a, b) => (a.date || '').localeCompare(b.date || ''));
   const last = gradeNumber(sorted[sorted.length - 1]);
   const prev = sorted.length > 1 ? mean(sorted.slice(0, -1).map(gradeNumber)) : null;
   const g = goodness(avg, scale);
-  if (prev != null && goodness(last, scale) > goodness(prev, scale) + 0.03) return 'Stark! Deine letzte Note ist besser als dein bisheriger Schnitt. Weiter so! 💪';
-  if (prev != null && goodness(last, scale) < goodness(prev, scale) - 0.1) return 'Eine schwächere Note passiert jedem. Mit ein paar Fokus-Runden holst du das wieder rein! 🚀';
-  if (g >= 0.8) return 'Richtig gut! Du gehörst hier zu den Besten. 🌟';
-  if (g >= 0.6) return 'Solide Leistung! Mit etwas Übung ist noch mehr drin. 👍';
-  if (g >= 0.4) return 'Du bist auf dem Weg. Kleine Schritte jeden Tag machen den Unterschied. 🌱';
-  return 'Nicht aufgeben! Frag nach, übe mit dem Fokus-Timer, und die nächste Note wird besser. 💡';
+  if (prev != null && goodness(last, scale) > goodness(prev, scale) + 0.03) return 'Stark! Deine letzte Note ist besser als dein bisheriger Schnitt. Weiter so!';
+  if (prev != null && goodness(last, scale) < goodness(prev, scale) - 0.1) return 'Eine schwächere Note passiert jedem. Mit ein paar Fokus-Runden holst du das wieder rein!';
+  if (g >= 0.8) return 'Richtig gut! Du gehörst hier zu den Besten.';
+  if (g >= 0.6) return 'Solide Leistung! Mit etwas Übung ist noch mehr drin.';
+  if (g >= 0.4) return 'Du bist auf dem Weg. Kleine Schritte jeden Tag machen den Unterschied.';
+  return 'Nicht aufgeben! Frag nach, übe mit dem Fokus-Timer, und die nächste Note wird besser.';
 }
 
 
@@ -3150,7 +3129,7 @@ function questsCard(compact = false) {
   const q = todayQuests();
   const items = [
     { k: 'hw', icon: 'notebook-pen', text: 'Eine Hausaufgabe abhaken', coins: 10, go: () => showView('homework') },
-    { k: 'pack', icon: 'backpack', text: 'Schulranzen packen', coins: 5, go: () => { showView('today'); setTimeout(() => $('#today-pack')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60); } },
+    { k: 'pack', icon: 'backpack', text: 'Tasche für morgen packen', coins: 5, go: () => { showView('today'); setTimeout(() => $('#today-pack')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60); } },
     { k: 'focus', icon: 'brain', text: 'Lernen: Karten, Quiz, Lernplan oder Fokus', coins: '5+', go: () => showView('cards') },
   ];
   if (!q.pack && daysBetween(todayIso(), iso(nextSchoolDay(new Date()))) > 3) { items[1].text = 'Ranzen hat Ferien'; q.pack = true; }
@@ -3160,7 +3139,7 @@ function questsCard(compact = false) {
       questRing(items, q),
       el('h2', {}, 'Tagesziele'),
       el('span', { class: 'spacer' }),
-      el('span', { class: `q-count ${done === 3 ? 'all' : ''}` }, done === 3 ? 'Alles geschafft! 🎉' : 'Bonus +15 🪙')),
+      el('span', { class: `q-count ${done === 3 ? 'all' : ''}` }, done === 3 ? 'Alles geschafft! 🎉' : 'Bonus +15 Münzen')),
     el('div', { class: 'q-list' }, items.map((i) => el('button', { class: `q-item ${q[i.k] ? 'done' : ''}`, onclick: i.go },
       el('span', { class: 'q-icon' }, uiIcon(q[i.k] ? 'check' : i.icon)),
       el('span', { class: 'q-text' }, i.text),
@@ -3172,7 +3151,7 @@ function coinBurst(n) {
   const target = $('#coin-btn').getBoundingClientRect();
   const count = Math.min(8, Math.max(3, Math.round(n / 3)));
   for (let i = 0; i < count; i++) {
-    const c = el('span', { class: 'fly-coin' }, '🪙');
+    const c = el('span', { class: 'fly-coin' });
     const sx = window.innerWidth / 2 + (Math.random() - 0.5) * 160;
     const sy = window.innerHeight * 0.6 + (Math.random() - 0.5) * 80;
     c.style.left = `${sx}px`; c.style.top = `${sy}px`;
@@ -3217,7 +3196,7 @@ function patternMask(k) {
   return p && p.svg ? svgUrl(p.w, p.h, p.svg) : null;
 }
 function applyPattern() {
-  const k = state.settings.pattern || 'orbs';
+  const k = state.settings.pattern || 'keins';
   const root = document.documentElement;
   root.dataset.pattern = k;
   const m = patternMask(k);
@@ -3246,7 +3225,7 @@ function buyPattern(k) {
     buy: () => { ownedPatterns().push(k); state.settings.pattern = k; save(); applyPattern(); render(); } });
 }
 function renderPatternPicker() {
-  const cur = state.settings.pattern || 'orbs';
+  const cur = state.settings.pattern || 'keins';
   $('#pattern-picker').replaceChildren(...PATTERN_KEYS.map((k) => {
     const owned = ownedPatterns().includes(k);
     const t = patternTile(k, () => choosePattern(k), `${k === cur ? 'active' : ''} ${owned ? '' : 'locked'}`);
@@ -3258,7 +3237,7 @@ function renderPatternShop() {
   $('#shop-patterns').replaceChildren(...PATTERN_KEYS.filter((k) => PATTERNS[k].price > 0).map((k) => {
     const owned = ownedPatterns().includes(k);
     const t = patternTile(k, () => choosePattern(k), owned ? 'owned' : '');
-    t.append(el('b', { class: 'pat-cost' }, owned ? ((state.settings.pattern === k) ? 'aktiv' : 'gekauft') : `${PATTERNS[k].price} 🪙`));
+    t.append(el('b', { class: 'pat-cost' }, owned ? ((state.settings.pattern === k) ? 'aktiv' : 'gekauft') : `${PATTERNS[k].price} Münzen`));
     return t;
   }));
 }
@@ -3748,27 +3727,18 @@ function renderHwFocus() {
 /* ---------- Einführung (Tutorial) ---------- */
 const TUTORIAL_KEY = 'schulplaner.tutorial';
 const TUT_STEPS = [
-  { art: '🦊', title: 'Willkommen bei NextClassmate!', text: 'Ich bin Flix, dein Lern-Fuchs! Ich zeig dir alles, folg mir einfach. In zwei Minuten kennst du dich aus. Du kannst die Einführung jederzeit in den Einstellungen nochmal ansehen.' },
-  { art: '▦', view: 'timetable', title: 'Zuerst: dein Stundenplan', text: 'Tippe auf ein leeres Feld und trag Fach, Raum und Lehrer ein. Die Farbe des Fachs wählst du direkt dort aus. Alles andere baut auf dem Plan auf.' },
-  { art: '☀︎', view: 'today', title: 'Heute', text: 'Hier siehst du deine Stunden, das Wetter, was fällig ist und was morgen in den Ranzen muss. Tippe auf eine Stunde, wenn sie ausfällt oder vertreten wird.' },
-  { art: '✎', view: 'homework', title: 'Hausaufgaben', text: 'Trag Aufgaben mit ＋ ein und hak sie ab. Mit dem Fokus-Timer arbeitest du ungestört, mit Regen-, Wald- oder Meer-Szene, und sammelst Münzen.' },
-  { art: '❏', view: 'cards', title: 'Karteikarten', text: 'Fotografier deine Vokabelliste, die App macht Karten daraus. Was du schon kannst, kommt seltener dran.' },
-  { art: '☺︎', view: 'klasse', title: 'Klasse', text: 'Teilt Hausaufgaben, Tests und euren Stundenplan mit der Klasse. Einer stellt den Plan ein, alle anderen übernehmen ihn mit einem Tipp, und Ausfälle sehen alle sofort. Dafür brauchst du ein Konto (ab 16).' },
-  { art: '★', view: 'grades', title: 'Noten', text: 'Trag Noten ein und sieh deinen Schnitt mit Diagramm für jedes Fach. Der Notenrechner sagt dir, welche Note du für dein Ziel brauchst.' },
-  { art: '✍︎', view: 'font', title: 'Deine Schrift', text: 'Nimm deine Buchstaben auf, dann schreibt die App jeden Text in deiner Handschrift, auf Wunsch etwas schöner. Stift, Papier und Größe stellst du ein und speicherst alles als PDF.' },
-  { art: '∑', view: 'calc', title: 'Mathe-Rechner', text: 'Ein Rechner für alles bis zum Abitur: Gleichungen mit Rechenweg, Graphen, Ableitungen und Integrale, Vektoren, Matrizen und Stochastik. Die letzten 10 Rechnungen merkt er sich.' },
-  { art: '♪', view: 'music', title: 'Musik', text: 'Ein Mini-Klavier mit Noten darüber. Ich erkenne Intervalle und Akkorde, transponiere für dich, und unter „Noten schreiben“ tippst du Notennamen ein, ich zeichne sie im Violin-, Bass- oder Altschlüssel.' },
-  { art: '🪙', target: '#coin-btn', title: 'Münzen und Serien', text: 'Für Hausaufgaben, gepackten Ranzen, Fokus und Lernen gibt es Münzen. Damit schaltest du Farben und Diagramme frei. Warst du mal einen Tag nicht da, rettest du deine Serie mit Münzen. Und für jeden Freund, den du einlädst, gibt es 100 Münzen.' },
+  { art: 'titel', title: 'Willkommen bei NextClassmate', text: 'Lernzettel, Übungen und dein ganzer Schulalltag in einer App. In vier Schritten kennst du dich aus.' },
+  { art: 'lernen', title: 'Wissen nachschlagen', text: 'Unter „Wissen“ findest du Lernzettel zu 20 Fächern, mit Aufgaben und Lösungen. Die Suche findet jedes Thema, auch wenn du nur ein Stichwort weißt.' },
+  { art: 'kunst', title: 'Üben, was du noch nicht kannst', text: 'Karteikarten, gemischte Aufgaben und Vokabeln kommen in wachsenden Abständen wieder dran. Du sagst, wie sicher du bist, die App plant die Wiederholung.' },
+  { art: 'deutsch', title: 'Den Alltag im Griff', text: 'Trag zuerst deinen Stundenplan ein, am schnellsten per Foto. Danach stehen Stunden, Aufgaben, Tests und passende Lernzettel auf „Heute“.' },
 ];
 let tutStep = 0;
 function showTutorial(fromStart = true) {
   if (fromStart) tutStep = 0;
   const s = TUT_STEPS[tutStep];
-  if (s.view && currentView !== s.view) showView(s.view);
   const card = $('.tut-card');
   card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
-  $('#tut-art').textContent = s.art;
-  setTimeout(() => tutFlix(s), 30);
+  $('#tut-art').src = `img/fach/${s.art}.webp`;
   $('#tut-title').textContent = s.title;
   $('#tut-text').textContent = s.text;
   $('#tut-dots').replaceChildren(...TUT_STEPS.map((_, i) => el('span', { class: i === tutStep ? 'on' : '' })));
@@ -3776,43 +3746,7 @@ function showTutorial(fromStart = true) {
   $('#tut-skip').hidden = tutStep === TUT_STEPS.length - 1;
   $('#tutorial').hidden = false;
 }
-// Flix führt durch die Einführung: Er läuft zum passenden Tab, zeigt darauf und erklärt
-function tutFlix(s) {
-  const fx = $('#tut-flix'), spot = $('#tut-spot'), card = $('.tut-card');
-  const hasFox = typeof FLIX_SVG === 'string';
-  $('#tutorial').classList.toggle('with-flix', hasFox);
-  if (!hasFox) return;
-  if (!fx.firstChild) { const b = el('div', { class: 'flix-fox' }); b.innerHTML = FLIX_SVG; fx.append(b); }
-  // Das Symbol in der Leiste links (die alte untere Leiste gibt es nicht mehr)
-  const target = s.target ? $(s.target) : s.view ? $(s.view === 'calc' ? '.side-menu [data-go="rechner"] .sm-ic' : `.side-menu button[data-view="${s.view}"] .sm-ic`) : null;
-  target?.scrollIntoView({ block: s.target ? 'nearest' : 'start' }); // nach oben, damit die Karte unten es nicht verdeckt
-  const last = tutStep === TUT_STEPS.length - 1;
-  fx.dataset.mood = tutStep === 0 ? 'wave' : last ? 'jump' : target ? 'tip' : 'happy';
-  fx.classList.remove('react'); void fx.offsetWidth; fx.classList.add('react');
-  const cr = card.getBoundingClientRect();
-  if (target) {
-    setTimeout(() => {
-      const r = target.getBoundingClientRect();
-      spot.hidden = false;
-      Object.assign(spot.style, { left: `${r.left - 4}px`, top: `${r.top - 4}px`, width: `${r.width + 8}px`, height: `${r.height + 8}px` });
-      // Flix läuft auf der Karte zu der Stelle über dem Tab
-      const x = Math.min(Math.max(r.left + r.width / 2 - cr.left - 40, 4), cr.width - 84);
-      const old = parseFloat(fx.style.left || '0');
-      fx.classList.toggle('walking', Math.abs(old - x) > 8);
-      fx.style.left = `${x}px`;
-      fx.classList.toggle('below', r.top > cr.bottom); // Ziel ist unter der Karte: Flix zeigt nach unten
-      fx.classList.toggle('above', r.bottom < cr.top);
-      setTimeout(() => fx.classList.remove('walking'), 650);
-    }, 120);
-  } else {
-    spot.hidden = true;
-    fx.classList.remove('below', 'above');
-    fx.style.left = `${cr.width / 2 - 40}px`;
-  }
-}
-window.addEventListener('resize', () => { if (!$('#tutorial').hidden) tutFlix(TUT_STEPS[tutStep]); });
 function endTutorial() {
-  $('#tut-spot').hidden = true;
   $('#tutorial').hidden = true;
   localStorage.setItem(TUTORIAL_KEY, '1');
   showView(Object.keys(state.timetable).length ? 'today' : 'timetable');
@@ -3908,11 +3842,11 @@ function questRing(items, q) {
 
 /* ---------- Fokus-Sounds (werden im Browser erzeugt, keine Dateien, keine Lizenzfragen) ---------- */
 const SOUNDS = [
-  { id: 'none', icon: '🔇', name: 'Stille' },
-  { id: 'rain', icon: '🌧', name: 'Regen' },
+  { id: 'none', icon: 'volume-x', name: 'Stille' },
+  { id: 'rain', icon: 'cloud-rain', name: 'Regen' },
   { id: 'forest', icon: '🌲', name: 'Wald' },
-  { id: 'sea', icon: '🌊', name: 'Meer' },
-  { id: 'brown', icon: '〰️', name: 'Rauschen' },
+  { id: 'sea', icon: 'waves', name: 'Meer' },
+  { id: 'brown', icon: 'wind', name: 'Rauschen' },
 ];
 const SOUND_KEY = 'schulplaner.sound';
 let audio = null;
@@ -4006,7 +3940,7 @@ function renderSoundPicker() {
   $('#focus-sounds').replaceChildren(...SOUNDS.map((s) => el('button', {
     type: 'button', class: `sound-btn ${s.id === cur ? 'on' : ''}`,
     onclick: () => { localStorage.setItem(SOUND_KEY, s.id); startSound(s.id); FocusScene.start(s.id); renderSoundPicker(); buzz(8); },
-  }, el('span', { class: 'si' }, s.icon), el('span', {}, s.name))));
+  }, el('span', { class: 'si' }, uiIcon(s.icon)), el('span', {}, s.name))));
 }
 dlgFocus.addEventListener('close', () => { stopSound(); FocusScene.stop(); cancelAnimationFrame(focusRaf); clearInterval(focusTick); });
 
@@ -4014,10 +3948,10 @@ dlgFocus.addEventListener('close', () => { stopSound(); FocusScene.stop(); cance
 // Vorschau-Modus: alles bleibt auf diesem Gerät, bis die Server-Verbindung (Supabase) steht.
 // Alle Zugriffe laufen über ClassStore, damit später nur dieser Teil ausgetauscht werden muss.
 const POST_TYPES = {
-  hw: { name: 'Hausaufgabe', icon: '✎' },
-  test: { name: 'Test', icon: '📝' },
-  protokoll: { name: 'Protokoll', icon: '📒' },
-  frage: { name: 'Was war heute?', icon: '🙋' },
+  hw: { name: 'Hausaufgabe', icon: '' },
+  test: { name: 'Test', icon: '' },
+  protokoll: { name: 'Protokoll', icon: '' },
+  frage: { name: 'Was war heute?', icon: '' },
 };
 const REPORT_REASONS = ['Beleidigung oder Mobbing', 'Spam', 'Falsche Infos', 'Private Daten oder Fotos', 'Sonstiges'];
 // Fehlertexte vom Server in einfache Sätze übersetzen
@@ -4216,9 +4150,9 @@ function shareApp() {
   const me = isAccount() && getAuth()?.username;
   const url = me ? `${APP_URL}?ref=${encodeURIComponent(me.toLowerCase())}` : APP_URL;
   shareText('NextClassmate',
-    'Schau mal, was ich gefunden habe! 🦊 NextClassmate ist eine super App für den Schulalltag, quasi dein schlauster Mitschüler: Stundenplan, Hausaufgaben, Noten und Karteikarten an einem Ort. Kostenlos und ohne Werbung.'
-      + (me ? ' Wenn du über diesen Link ein Konto erstellst, bekommst du 50 Münzen geschenkt 🪙' : '')
-      + ' Und mit dem Code LEOPOLD bekommst du noch 200 Münzen extra (Einstellungen → Gutschein-Code) 🎁 Hier kannst du direkt loslegen:',
+    'NextClassmate: Lernzettel zu 20 Fächern, Aufgaben mit Lösungsweg, Karteikarten und dein Stundenplan an einem Ort. Kostenlos und ohne Werbung.'
+      + (me ? ' Wenn du über diesen Link ein Konto erstellst, bekommst du 50 Münzen geschenkt' : '')
+      + ' Und mit dem Code LEOPOLD bekommst du noch 200 Münzen extra (Einstellungen, Gutschein-Code). Hier geht es los:',
     url, 'Text und Link kopiert ✓');
 }
 async function shareInvite() {
@@ -4348,7 +4282,7 @@ function renderKlasse() {
       openQuestions.length > 0 && el('div', { class: 'card ask-card' },
         el('h2', {}, `🙋 ${openQuestions.length} ${openQuestions.length === 1 ? 'Frage wartet' : 'Fragen warten'} auf eine Antwort`),
         openQuestions.slice(0, 3).map((q) => el('button', { class: 'ask-item', onclick: () => openCompose('protokoll', q) },
-          el('b', {}, q.subject || 'Stunde'), ` · ${formatDate(q.date, false)} · von ${q.author}`, el('span', { class: 'ask-go' }, 'Antworten +15 🪙 ›')))),
+          el('b', {}, q.subject || 'Stunde'), ` · ${formatDate(q.date, false)} · von ${q.author}`, el('span', { class: 'ask-go' }, 'Antworten +15 Münzen ›')))),
       composeOpen ? composeCard() : el('div', { class: 'k-share' },
         el('p', { class: 'k-share-title' }, 'Etwas mit der Klasse teilen'),
         el('div', { class: 'compose-types' }, Object.entries(POST_TYPES).map(([id, t]) => el('button', {
@@ -4378,7 +4312,7 @@ function renderKlasse() {
           k.cls.owner === k.username && !m.me && el('button', { class: 'btn small-btn report', title: 'Aus der Klasse entfernen', 'aria-label': `${m.name} aus der Klasse entfernen`, onclick: () => {
             if (!confirm(`${m.name} aus der Klasse entfernen und sperren? Die Beiträge werden ausgeblendet.`)) return;
             ClassStore.ban(m.name).then(() => toast(`${m.name} wurde entfernt`)).catch((x) => toast(classErrorText(x))).finally(renderKlasse);
-          } }, '⛔'))))),
+          } }, uiIcon('ban')))))),
       k.cls.desc && el('div', { class: 'card' }, el('h2', {}, 'Beschreibung'), el('p', {}, k.cls.desc)),
       el('div', { class: 'card rules' },
         el('h2', {}, 'Klassen-Regeln'),
@@ -4492,7 +4426,7 @@ function classPlanBody() {
   const k = state.klasse, snap = k.cls.timetable;
   if (!snap) {
     return [el('div', { class: 'card cp-intro' },
-      el('div', { class: 'cp-big' }, '🗓'),
+      el('div', { class: 'cp-big' }, uiIcon('calendar')),
       el('h2', {}, 'Noch kein Klassen-Stundenplan'),
       el('p', { class: 'muted small' }, 'Teil deinen Stundenplan mit der Klasse. Die anderen können ihn dann mit einem Tipp übernehmen und müssen nichts selbst eintragen. Ausfälle und Vertretungen sehen danach alle.'),
       el('button', { class: 'btn primary', onclick: shareClassPlan }, hasOwnPlan() ? '📤 Meinen Stundenplan teilen' : 'Zuerst meinen Plan eintragen'),
@@ -4574,7 +4508,7 @@ function chatTeaser() {
   const k = state.klasse;
   const last = k.posts.filter((p) => isQuick(p) && !p.replyTo).sort((a, b) => new Date(b.created || 0) - new Date(a.created || 0))[0];
   return el('button', { class: 'card chat-teaser', onclick: () => { klasseTab = 'chat'; renderKlasse(); } },
-    el('span', { class: 'chat-head-ico' }, '💬'),
+    el('span', { class: 'chat-head-ico' }, uiIcon('message-circle')),
     el('span', { class: 'grow' }, el('b', {}, 'Klassen-Chat'),
       el('span', { class: 'muted small' }, last ? `${last.author === k.username ? 'Du' : last.author}: ${last.text.slice(QUICK_MARK.length)}` : 'Schreib deiner Klasse mit einem Tipp')),
     el('span', { class: 'chat-go' }, 'Öffnen ›'));
@@ -4605,13 +4539,13 @@ function quickChatCard() {
           canDel && el('button', { class: 'btn small-btn', onclick: () => {
             if (!confirm('Diese Nachricht löschen?')) return;
             ClassStore.remove(p).then(() => toast('Gelöscht')).catch((x) => toast(classErrorText(x))).finally(renderKlasse);
-          } }, '🗑 Löschen'),
-          !mine && el('button', { class: 'btn small-btn', onclick: () => openReport(p) }, '⚑ Melden')))));
+          } }, 'Löschen'),
+          !mine && el('button', { class: 'btn small-btn', onclick: () => openReport(p) }, 'Melden')))));
   }
-  const area = el('div', { class: 'chat-area' }, items.length ? items : el('div', { class: 'chat-empty' }, el('span', {}, '💬'), 'Noch keine Nachrichten. Schreib als Erstes was!'));
+  const area = el('div', { class: 'chat-area' }, items.length ? items : el('div', { class: 'chat-empty' }, el('span', {}, uiIcon('message-circle')), 'Noch keine Nachrichten. Schreib als Erstes was!'));
   setTimeout(() => { area.scrollTop = area.scrollHeight; }, 0);
   return el('div', { class: 'card quick-chat chat-card' },
-    el('div', { class: 'chat-head' }, el('span', { class: 'chat-head-ico' }, '💬'),
+    el('div', { class: 'chat-head' }, el('span', { class: 'chat-head-ico' }, uiIcon('message-circle')),
       el('div', { class: 'grow' }, el('b', {}, 'Klassen-Chat'), el('span', { class: 'muted small' }, `${k.members.length} ${k.members.length === 1 ? 'Mitglied' : 'Mitglieder'} · Schnell-Nachrichten`))),
     area,
     el('div', { class: 'chat-compose' },
@@ -4649,7 +4583,7 @@ function composeCard() {
     el('div', { class: 'row gap compose-row' }, subj, date),
     text,
     el('div', { class: 'row gap' },
-      el('span', { class: 'muted small grow' }, composeType === 'protokoll' ? '+15 🪙 fürs Protokoll' : composeType === 'frage' ? 'Deine Klasse bekommt die Frage' : '+3 🪙 fürs Teilen'),
+      el('span', { class: 'muted small grow' }, composeType === 'protokoll' ? '+15 Münzen fürs Protokoll' : composeType === 'frage' ? 'Deine Klasse bekommt die Frage' : '+3 Münzen fürs Teilen'),
       el('button', { class: 'btn primary', onclick: (ev) => {
         const t = text.value.trim();
         if (t.length < 3) { toast('Schreib noch etwas mehr'); return; }
@@ -4680,8 +4614,8 @@ function postCard(p) {
       (mine || k.cls.owner === k.username) && el('button', { class: 'btn small-btn report', title: 'Löschen', 'aria-label': 'Nachricht löschen', onclick: () => {
         if (!confirm('Diese Nachricht löschen?')) return;
         ClassStore.remove(p).then(() => toast('Gelöscht')).catch((x) => toast(classErrorText(x))).finally(renderKlasse);
-      } }, '🗑'),
-      !mine && el('button', { class: 'btn small-btn report', title: 'Melden', 'aria-label': 'Nachricht melden', onclick: () => openReport(p) }, '⚑'));
+      } }, uiIcon('trash-2')),
+      !mine && el('button', { class: 'btn small-btn report', title: 'Melden', 'aria-label': 'Nachricht melden', onclick: () => openReport(p) }, uiIcon('flag')));
   }
   const t = POST_TYPES[p.type];
   const mine = p.author === k.username;
@@ -4705,8 +4639,8 @@ function postCard(p) {
       (mine || k.cls.owner === k.username) && el('button', { class: 'btn small-btn report', title: 'Löschen', 'aria-label': 'Beitrag löschen', onclick: () => {
         if (!confirm('Diesen Beitrag löschen?')) return;
         ClassStore.remove(p).then(() => toast('Gelöscht')).catch((x) => toast(classErrorText(x))).finally(renderKlasse);
-      } }, '🗑'),
-      !mine && el('button', { class: 'btn small-btn report', title: 'Melden', 'aria-label': 'Beitrag melden', onclick: () => openReport(p) }, '⚑')));
+      } }, uiIcon('trash-2')),
+      !mine && el('button', { class: 'btn small-btn report', title: 'Melden', 'aria-label': 'Beitrag melden', onclick: () => openReport(p) }, uiIcon('flag'))));
 }
 function takeOver(p) {
   if (p.type === 'hw') state.homework.push({ id: uid(), subject: p.subject, text: p.text, due: p.date || iso(addDays(new Date(), 1)), done: false, fromPost: p.id });
@@ -4986,7 +4920,7 @@ async function claimReferral() {
     localStorage.removeItem(REF_KEY);
     if (ok === true) {
       earn(REF_WELCOME, `Willkommensbonus · eingeladen von ${ref}`);
-      setTimeout(() => { toast(`🎁 ${ref} hat dich eingeladen: +${REF_WELCOME} 🪙`); confetti(60); }, 800);
+      setTimeout(() => { toast(`🎁 ${ref} hat dich eingeladen: +${REF_WELCOME} Münzen`); confetti(60); }, 800);
     }
   } catch (e) { /* Server noch nicht eingerichtet: später nochmal */ }
 }
@@ -4996,7 +4930,7 @@ async function collectReferrals() {
     const n = await ClassStore.rpc('collect_referrals');
     if (n > 0) {
       earn(REF_REWARD * n, n === 1 ? 'Ein Freund ist dazugekommen' : `${n} Freunde sind dazugekommen`);
-      setTimeout(() => { toast(`🎉 ${n === 1 ? 'Ein Freund hat' : n + ' Freunde haben'} sich über deinen Link angemeldet: +${REF_REWARD * n} 🪙`); confetti(80); buzz([20, 40, 20, 40, 60]); }, 600);
+      setTimeout(() => { toast(`🎉 ${n === 1 ? 'Ein Freund hat' : n + ' Freunde haben'} sich über deinen Link angemeldet: +${REF_REWARD * n} Münzen`); confetti(80); buzz([20, 40, 20, 40, 60]); }, 600);
     }
   } catch (e) { /* egal, nächstes Mal */ }
 }
@@ -5006,8 +4940,8 @@ function updateShareCard() {
   const on = accountsOn() && isAccount();
   p.hidden = !accountsOn() || isUnder16();
   p.innerHTML = on
-    ? `🪙 Für jeden Freund, der über deinen Link ein Konto erstellt, bekommst du <b>${REF_REWARD} Münzen</b> und er <b>${REF_WELCOME}</b>.`
-    : `🪙 Mit einem Konto bekommst du <b>${REF_REWARD} Münzen</b> für jeden Freund, der über deinen Link dazukommt.`;
+    ? ` Für jeden Freund, der über deinen Link ein Konto erstellt, bekommst du <b>${REF_REWARD} Münzen</b> und er <b>${REF_WELCOME}</b>.`
+    : ` Mit einem Konto bekommst du <b>${REF_REWARD} Münzen</b> für jeden Freund, der über deinen Link dazukommt.`;
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') collectReferrals(); });
 
@@ -5034,10 +4968,10 @@ $('#age-under').addEventListener('click', () => {
 if (!getAuth()) showLogin();
 else if (isAccount()) { adoptUsername(); syncNow(); }
 setTimeout(() => { if (getAuth() && document.body.classList.contains('logged-out') === false) checkStreakRescue(); }, 1200);
-const startView = location.hash.slice(1);
+const startHash = location.hash;
 showView('today');
-// Nach dem Neuladen zurück zur letzten Seite, aber erst wenn alle Dateien geladen sind (sonst bleibt sie leer)
-document.addEventListener('DOMContentLoaded', () => { if (startView && startView !== 'today' && document.getElementById(`view-${startView}`)) showView(startView); });
+// Nach dem Neuladen oder über einen Link direkt zur richtigen Seite, aber erst wenn alle Dateien geladen sind (sonst bleibt sie leer)
+document.addEventListener('DOMContentLoaded', () => { if (startHash.length > 1 && startHash !== '#today') openHash(startHash); navReady = true; });
 maybeTutorial();
 setTimeout(maybeBetaNotice, 1200);
 
@@ -5050,14 +4984,14 @@ $('#tt-share-class').addEventListener('click', () => shareClassPlan());
 
 /* ---------- Ziehen zum Aktualisieren (wichtig in der Homescreen-App ohne Neu-laden-Knopf) ---------- */
 (function pullToRefresh() {
-  const ptr = el('div', { class: 'ptr', 'aria-hidden': 'true' }, el('span', { class: 'ptr-fox' }, '🦊'), el('span', { class: 'ptr-text' }, 'Ziehen zum Aktualisieren'));
+  const ptr = el('div', { class: 'ptr', 'aria-hidden': 'true' }, el('span', { class: 'ptr-fox' }, uiIcon('refresh-cw')), el('span', { class: 'ptr-text' }, 'Ziehen zum Aktualisieren'));
   document.body.append(ptr);
   const LIMIT = 80;
   let y0 = null, dy = 0, busy = false;
   const blocked = () => busy || document.body.classList.contains('logged-out') || document.querySelector('dialog[open]') || !$('#tutorial').hidden || window.scrollY > 0;
   window.addEventListener('touchstart', (e) => {
     // nicht im Graphen, auf dem Klavier oder in Listen, die selbst scrollen
-    if (blocked() || e.touches.length !== 1 || e.target.closest('canvas, .piano, .table-wrap, .tabbar, input, textarea, .flix')) { y0 = null; return; }
+    if (blocked() || e.touches.length !== 1 || e.target.closest('canvas, .piano, .table-wrap, .nc-tabs, input, textarea, .flix')) { y0 = null; return; }
     y0 = e.touches[0].clientY; dy = 0;
   }, { passive: true });
   window.addEventListener('touchmove', (e) => {
@@ -5218,7 +5152,7 @@ function renderInstallGuide() {
   $('#ig-dots').replaceChildren(...steps.map((_, i) => el('span', { class: i === igStep ? 'on' : '' })));
   $('#ig-back').hidden = igStep === 0 || s.done;
   $('#ig-later').hidden = !!s.done;
-  $('#ig-next').textContent = s.done ? 'Super, danke! 🦊' : 'Weiter';
+  $('#ig-next').textContent = s.done ? 'Super, danke!' : 'Weiter';
   $('#ig-direct').hidden = !igDeferred || s.done;
   const fx = $('#ig-flix');
   if (typeof FLIX_SVG === 'string') {
@@ -5272,7 +5206,7 @@ function installAsk(force = false) {
   if (document.getElementById('ia-sheet')) return;
   iaSet({ n: (s.n || 0) + 1, at: Date.now() });
   const close = () => { sheet.classList.remove('in'); setTimeout(() => sheet.remove(), 250); };
-  const fox = el('div', { class: 'ia-fox' }); if (typeof FLIX_SVG === 'string') { const f = el('div', { class: 'flix-fox' }); f.innerHTML = FLIX_SVG; fox.append(f); } else fox.textContent = '🦊';
+  const fox = el('img', { class: 'ia-fox', src: 'icons/icon-192.png', alt: '', width: 48, height: 48 });
   const sheet = el('div', { class: 'ia-sheet', id: 'ia-sheet', role: 'dialog', 'aria-label': 'Zum Home-Bildschirm hinzufügen' },
     fox,
     el('div', { class: 'ia-txt' }, el('b', {}, 'NextClassmate auf deinen Home-Bildschirm?'),

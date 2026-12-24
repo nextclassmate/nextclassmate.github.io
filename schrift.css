@@ -45,6 +45,20 @@ dialog.ms-share { width: min(440px, calc(100vw - 24px)); padding: 16px 20px 8px;
 .ms-share .ui-group > :last-child { border-bottom: 0; }
 .ms-share .ui-row:disabled { opacity: .45; }
 
+/* Nach GoodNotes: rüberziehen oder als Datei öffnen */
+.ms-gn { display: grid; gap: 16px; margin: 0 0 16px; }
+.ms-gn[hidden], .ms-drag[hidden], .ms-drag-n[hidden] { display: none; }
+.ms-gn small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.ms-drag { padding-top: 14px; border-top: 1px solid var(--line); }
+.ms-drag-t b { font-size: 16px; }
+.ms-drag-i { display: grid; place-items: center; min-height: 96px; margin-top: 10px; padding: 14px; background: #fff; border: 1.5px dashed color-mix(in srgb, var(--accent) 55%, #fff); border-radius: 14px; }
+.ms-drag-i img { display: block; max-width: 100%; max-height: 180px; cursor: grab; -webkit-touch-callout: default; -webkit-user-drag: element; transition: opacity .15s; }
+.ms-drag-i img:not([src]) { visibility: hidden; }
+.ms-drag-i img.old { opacity: .35; pointer-events: none; }
+.ms-drag-n { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ms-gn-open .btn { width: 100%; min-height: 52px; font-size: 17px; }
+.ms-gn-open small { margin-top: 6px; text-align: center; }
+
 /* Werkzeugleiste: bleibt unten stehen, so sieht man jede Änderung sofort auf dem Blatt */
 .ms-dock { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 6; background: color-mix(in srgb, var(--card) 94%, transparent); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); border-radius: 22px; box-shadow: 0 0 0 .5px var(--line), var(--ms-sh); overflow: hidden; }
 .ms-panel { padding: 14px 14px 10px; border-bottom: 1px solid var(--line); max-height: 44vh; overflow-y: auto; overscroll-behavior: contain; }

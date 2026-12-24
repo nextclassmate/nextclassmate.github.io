@@ -189,16 +189,56 @@
   $('#font-copy').addEventListener('click', copyInk);
   $('#font-share-open').addEventListener('click', () => { if (hasText()) dlg.showModal(); });
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-  run('#font-goodnotes', 'GoodNotes-Datei konnte nicht erstellt werden', async (step) => {
+  async function shareGoodnotes(step) {
     const title = docTitle(), { blob: file, missing } = await buildGoodnotes(title, step);
     await shareOrDownload(file, `${title.replace(/[–—]/g, '-').replace(/[^\p{L}\d ()&+,-]+/gu, ' ').replace(/\s+/g, ' ').trim() || 'Meine Schrift'}.goodnotes`, title);
     if (missing) toast(`${missing === 1 ? 'Ein Zeichen fehlt' : `${missing} Zeichen fehlen`} in der Datei, zum Beispiel Emojis`);
+  }
+  run('#font-goodnotes', 'GoodNotes-Datei konnte nicht erstellt werden', shareGoodnotes);
+
+  /* ---------- Karte über dem Blatt: rüberziehen oder öffnen ---------- */
+  // Der Browser gibt beim Ziehen das Bild so weiter, wie es ist, also mit durchsichtigem Hintergrund.
+  // Striche oder Dateien kann eine Web-App nicht ziehen, dafür ist der Knopf da.
+  const phone = /iPhone|iPod|Android.*Mobile/.test(navigator.userAgent);
+  const dragImg = $('#font-drag-img'), openBtn = $('#font-gn-open');
+  let dragPage = 0, dragTimer = 0, dragUrl = '', dragRun = 0;
+  async function drawDrag() {
+    const my = ++dragRun, n = fontPagesLayout().pages.length;
+    dragPage = Math.min(dragPage, n - 1);
+    $('#font-drag-nav').hidden = n < 2;
+    $('#font-drag-page').textContent = `Seite ${dragPage + 1} von ${n}`;
+    $('#font-drag-prev').disabled = dragPage === 0; $('#font-drag-next').disabled = dragPage === n - 1;
+    const blob = await canvasBlob(inkImage(dragPage), 'image/png');
+    if (my !== dragRun) return;
+    const old = dragUrl;
+    dragImg.src = dragUrl = URL.createObjectURL(blob);
+    if (old) URL.revokeObjectURL(old);
+    dragImg.classList.remove('old');
+  }
+  window.fontRendered = () => {
+    const on = !!$('#font-text').value.trim();
+    $('#font-gn').hidden = !on; $('#font-drag').hidden = phone;
+    clearTimeout(dragTimer); dragRun++;
+    if (!on || phone) return;
+    dragImg.classList.add('old'); // solange lässt sich kein veraltetes Bild ziehen
+    dragTimer = setTimeout(drawDrag, 500);
+  };
+  const turn = (d) => { dragPage += d; dragImg.classList.add('old'); drawDrag(); };
+  $('#font-drag-prev').addEventListener('click', () => turn(-1));
+  $('#font-drag-next').addEventListener('click', () => turn(1));
+  openBtn.addEventListener('click', async () => {
+    const label = openBtn.textContent;
+    openBtn.disabled = true;
+    try { await shareGoodnotes((i, n) => { if (n > 3) openBtn.textContent = `Seite ${i + 1} von ${n}`; }); buzz?.(10); } catch (e) { toast('GoodNotes-Datei konnte nicht erstellt werden'); }
+    openBtn.disabled = false; openBtn.textContent = label;
   });
+
   run('#font-ink', 'Bild konnte nicht erstellt werden', async (step) => {
     const n = fontPagesLayout().pages.length, list = [];
     for (let i = 0; i < n; i++) { step(i, n); list.push(await canvasBlob(inkImage(i), 'image/png')); }
     await shareOrDownload(list, 'meine-schrift-ohne-papier.png', 'Meine Schrift');
   });
 
+  if (currentView === 'font') window.fontRendered();
   window.buildGoodnotes = buildGoodnotes; window.inkImage = inkImage;
 })();

@@ -1,0 +1,1156 @@
+# Die Zelle: Bau und Organellen
+id: zelle
+bereich: Zellbiologie
+stufe: 5-10
+kurz: Du vergleichst Tier- und Pflanzenzelle, ordnest Organellen ihre Aufgaben zu und kennst den Unterschied zu Bakterien.
+suche: Zellkern, Zellmembran, Zellwand, Mitochondrien, Chloroplasten, Vakuole, Ribosomen, Endoplasmatisches Retikulum, Golgi, Prokaryoten, Eukaryoten, Mikroskop, Endosymbiontentheorie
+verwandt: bio/diffusion-osmose, bio/zellatmung, bio/fotosynthese, bio/mitose-meiose
+
+Alle Lebewesen bestehen aus Zellen, manche aus einer einzigen, ein Mensch aus rund 30 Billionen. Wer den Aufbau einer Zelle kennt, hat den Schlüssel zu fast jedem anderen Thema der Biologie.
+
+## Tierzelle und Pflanzenzelle
+
+```svg Links eine Tierzelle, rechts eine Pflanzenzelle (vereinfacht, nicht maßstäblich)
+<svg viewBox="0 0 560 330"><text class="s-tb" x="130" y="24" text-anchor="middle">Tierzelle</text><text class="s-tb" x="430" y="24" text-anchor="middle">Pflanzenzelle</text><ellipse class="s-paper" cx="130" cy="130" rx="105" ry="85"/><ellipse class="s-line" cx="130" cy="130" rx="105" ry="85"/><circle class="s-a" cx="115" cy="120" r="32"/><ellipse class="s-b" cx="190" cy="120" rx="22" ry="11"/><ellipse class="s-b" cx="125" cy="185" rx="22" ry="11"/><rect class="s-c" x="335" y="42" width="190" height="180" rx="8"/><rect class="s-paper" x="343" y="50" width="174" height="164" rx="6"/><rect class="s-line" x="343" y="50" width="174" height="164" rx="6"/><rect class="s-d" x="405" y="90" width="98" height="108" rx="24"/><circle class="s-a" cx="374" cy="180" r="24"/><ellipse class="s-c" cx="372" cy="75" rx="21" ry="12"/><ellipse class="s-line" cx="372" cy="75" rx="21" ry="12"/><ellipse class="s-c" cx="482" cy="70" rx="21" ry="11"/><ellipse class="s-line" cx="482" cy="70" rx="21" ry="11"/><ellipse class="s-b" cx="372" cy="125" rx="20" ry="10"/><text class="s-t" x="115" y="125" text-anchor="middle">1</text><text class="s-t" x="190" y="125" text-anchor="middle">2</text><text class="s-t" x="125" y="190" text-anchor="middle">2</text><text class="s-t" x="62" y="165" text-anchor="middle">3</text><text class="s-t" x="374" y="185" text-anchor="middle">1</text><text class="s-t" x="372" y="130" text-anchor="middle">2</text><text class="s-t" x="430" y="75" text-anchor="middle">3</text><text class="s-t" x="372" y="80" text-anchor="middle">4</text><text class="s-t" x="482" y="75" text-anchor="middle">4</text><text class="s-t" x="454" y="150" text-anchor="middle">5</text><path class="s-thin" d="M530 132H542"/><text class="s-t" x="550" y="137" text-anchor="middle">6</text><text class="s-t" x="30" y="262">1 Zellkern</text><text class="s-t" x="30" y="286">2 Mitochondrium</text><text class="s-t" x="215" y="262">3 Zellplasma</text><text class="s-t" x="215" y="286">4 Chloroplast</text><text class="s-t" x="390" y="262">5 Vakuole</text><text class="s-t" x="390" y="286">6 Zellwand</text><text class="s-tm" x="30" y="314">Schwarze Umrandung der Zelle: Zellmembran</text></svg>
+```
+
+| Bestandteil | Aufgabe | Tier | Pflanze |
+|---|---|---|---|
+| Zellkern | enthält die Erbinformation (DNA), steuert die Zelle | ja | ja |
+| Zellmembran | grenzt ab, kontrolliert den Stoffaustausch | ja | ja |
+| Zellplasma | Grundsubstanz, Ort vieler Reaktionen | ja | ja |
+| Mitochondrien | Zellatmung, liefern ATP | ja | ja |
+| Ribosomen | bauen Proteine | ja | ja |
+| Zellwand (Cellulose) | Stabilität und Form | nein | ja |
+| Chloroplasten | Fotosynthese | nein | ja, in grünen Teilen |
+| große Zentralvakuole | Speicher, Innendruck | nein | ja |
+
+> Merke: Drei Dinge hat nur die Pflanzenzelle: Zellwand, Chloroplasten und eine große Zentralvakuole.
+
+> Fehler: Auch Pflanzenzellen haben Mitochondrien. Pflanzen betreiben Fotosynthese *und* Zellatmung, Tag und Nacht.
+
+## Genauer hingesehen (Oberstufe)
+
+Im Elektronenmikroskop erkennt man weitere Organellen. Sie bilden eine Art Fertigungskette:
+
+1. Am **rauen endoplasmatischen Retikulum** (ER) stellen Ribosomen Proteine her, die für Membranen oder den Export bestimmt sind.
+2. Vesikel bringen sie zum **Golgi-Apparat**. Er verändert, sortiert und verpackt sie.
+3. Vesikel verschmelzen mit der Zellmembran und geben den Inhalt ab (Exocytose).
+
+Das **glatte ER** bildet Lipide, **Lysosomen** bauen Stoffe ab, das **Cytoskelett** gibt Halt und dient als Schienennetz.
+
+## Prokaryoten und Eukaryoten
+
+Bakterien sind **Prokaryoten**. Sie haben keinen Zellkern, ihre meist ringförmige DNA liegt frei im Plasma. Mitochondrien und andere membranumhüllte Organellen fehlen, Ribosomen sind vorhanden, aber kleiner (70S statt 80S). Mit etwa 1 bis 10 µm sind sie meist deutlich kleiner als **eukaryotische** Zellen (oft 10 bis 100 µm). Zu den Eukaryoten gehören Tiere, Pflanzen, Pilze und Einzeller mit Kern.
+
+Nach der **Endosymbiontentheorie** stammen Mitochondrien und Chloroplasten von Bakterien ab, die einst in größere Zellen aufgenommen wurden. Dafür sprechen: eigene ringförmige DNA, eigene 70S-Ribosomen, eine doppelte Membran und die Vermehrung durch Teilung.
+
+## Aufgaben
+? Unter dem Mikroskop siehst du eine Zelle mit Zellwand, Zellkern und großer Vakuole, aber ohne Chloroplasten. Kann es eine Pflanzenzelle sein?
+! Ja. Chloroplasten gibt es nur in grünen Pflanzenteilen. Zellen der Zwiebelhaut oder der Wurzel haben keine, weil dort kein Licht hinkommt oder keine Fotosynthese nötig ist.
+? Das Okular vergrößert 10-fach, das Objektiv 40-fach. Eine Zelle erscheint 2 cm groß. Wie groß ist sie wirklich?
+! Gesamtvergrößerung: $10 \cdot 40 = 400$. Echte Größe: $\frac{20\ \text{mm}}{400} = 0{,}05\ \text{mm} = 50\ \text{µm}$.
+? Herzmuskelzellen enthalten sehr viele Mitochondrien, Zellen der Oberhaut wenige. Erkläre.
+! Das Herz arbeitet ununterbrochen und braucht viel ATP, das vor allem in den Mitochondrien gebildet wird. Hautzellen haben einen geringeren Energiebedarf. Der Bau passt zur Funktion.
+? Manche Antibiotika hemmen 70S-Ribosomen. Warum treffen sie Bakterien, aber kaum den Menschen? Welche Nebenwirkung wäre trotzdem denkbar?
+! Menschliche Zellen bauen Proteine im Plasma mit 80S-Ribosomen, die nicht blockiert werden. Die Mitochondrien besitzen aber eigene, bakterienähnliche Ribosomen und könnten beeinträchtigt werden.
+
+## Karten
+- Drei Merkmale, die nur Pflanzenzellen haben :: Zellwand, Chloroplasten, große Zentralvakuole
+- Aufgabe der Mitochondrien :: Zellatmung, Bildung von ATP
+- Aufgabe der Ribosomen :: Proteine herstellen
+- Aufgabe der Zellmembran :: Abgrenzung und kontrollierter Stoffaustausch
+- Prokaryoten :: Zellen ohne Zellkern, z. B. Bakterien
+- Aufgabe des Golgi-Apparats :: Proteine verändern, sortieren und verpacken
+- Endosymbiontentheorie :: Mitochondrien und Chloroplasten stammen von aufgenommenen Bakterien ab
+- Gesamtvergrößerung beim Mikroskop :: Okular mal Objektiv
+
+# Diffusion, Osmose und Stofftransport
+id: diffusion-osmose
+bereich: Zellbiologie
+stufe: 9-12
+kurz: Warum Kirschen platzen und Salat welkt: Du erklärst Osmose, Plasmolyse und den Transport durch Membranen.
+suche: Biomembran, semipermeabel, hypertonisch, hypotonisch, isotonisch, Plasmolyse, Turgor, aktiver Transport, Carrier, Kanal, Flüssig-Mosaik-Modell, Phospholipide
+verwandt: bio/zelle, bio/nervenzelle, chemie/chemische-bindung
+
+Reife Kirschen platzen nach langem Regen, gesalzene Gurkenscheiben verlieren Wasser. Beides ist derselbe Vorgang, nur in entgegengesetzter Richtung.
+
+## Diffusion
+
+Teilchen bewegen sich ständig und ungeordnet. Ohne äußeres Zutun verteilen sie sich deshalb im verfügbaren Raum, unterm Strich vom Ort hoher zum Ort niedriger Konzentration. Die Zelle muss dafür keine Energie aufwenden. Diffusion geht umso schneller, je größer der Konzentrationsunterschied, je höher die Temperatur und je kürzer der Weg ist. Bei großen Strecken ist sie sehr langsam, deshalb braucht ein großer Körper einen Blutkreislauf.
+
+## Osmose
+
+> Merke: Osmose ist die Diffusion von Wasser durch eine selektiv permeable Membran. Wasser strömt zur Seite mit der *höheren* Konzentration gelöster Teilchen.
+
+```svg Wasser passiert die Membran, gelöste Teilchen nicht. Netto strömt es nach rechts.
+<svg viewBox="0 0 560 240"><rect class="s-c" x="60" y="40" width="440" height="150"/><path class="s-dash" d="M280 40V190"/><path class="s-line" d="M60 25V190H500V25"/><circle class="s-b" cx="130" cy="80" r="10"/><circle class="s-b" cx="190" cy="150" r="10"/><circle class="s-b" cx="325" cy="65" r="10"/><circle class="s-b" cx="375" cy="80" r="10"/><circle class="s-b" cx="430" cy="65" r="10"/><circle class="s-b" cx="470" cy="100" r="10"/><circle class="s-b" cx="400" cy="125" r="10"/><circle class="s-b" cx="350" cy="165" r="10"/><circle class="s-b" cx="450" cy="160" r="10"/><path class="s-la" d="M225 110L335 110M326.9 106.1L335 110L326.9 113.9"/><text class="s-t" x="212" y="96" text-anchor="middle">Wasser</text><text class="s-t" x="170" y="212" text-anchor="middle">wenig gelöst</text><text class="s-t" x="390" y="212" text-anchor="middle">viel gelöst</text><text class="s-t" x="280" y="30" text-anchor="middle">Membran</text></svg>
+```
+
+Je nach Umgebung verhält sich eine Zelle verschieden:
+
+| Außenlösung | Bedeutung | Tierzelle | Pflanzenzelle |
+|---|---|---|---|
+| hypotonisch | außen weniger gelöst | schwillt, kann platzen | wird prall (Turgor) |
+| isotonisch | gleich viel | unverändert | schlaff |
+| hypertonisch | außen mehr gelöst | schrumpft | Membran löst sich von der Wand (**Plasmolyse**) |
+
+Die Zellwand hält dem Innendruck stand, deshalb platzen Pflanzenzellen nicht so leicht. Der **Turgor**, also der Druck des Zellinhalts gegen die Wand, hält krautige Pflanzen aufrecht.
+
+> Beispiel: Streust du Salz auf Gurkenscheiben, ist die Lösung außen hypertonisch. Wasser verlässt die Zellen, die Scheiben werden weich. Infusionen im Krankenhaus enthalten 0,9 % Kochsalz: isotonisch zum Blut, damit die roten Blutkörperchen ihre Form behalten.
+
+## Die Biomembran
+
+Nach dem **Flüssig-Mosaik-Modell** besteht sie aus einer Doppelschicht von Phospholipiden. Die wasserliebenden Köpfe zeigen nach außen, die wasserabweisenden Fettsäureschwänze nach innen. Darin schwimmen Proteine. Kleine unpolare Moleküle wie $\ce{O2}$ und $\ce{CO2}$ gelangen direkt hindurch, Ionen und große polare Stoffe wie Glucose brauchen Hilfe:
+
+| Transport | Richtung | Energie | Beispiel |
+|---|---|---|---|
+| einfache Diffusion | mit dem Gefälle | nein | Sauerstoff |
+| erleichterte Diffusion (Kanal, Carrier) | mit dem Gefälle | nein | Wasser durch Aquaporine, Glucose |
+| aktiver Transport | gegen das Gefälle | ja, meist ATP | Natrium-Kalium-Pumpe |
+| Endo- und Exocytose | Aufnahme und Abgabe in Vesikeln | ja | Botenstoffe an Synapsen |
+
+> Fehler: Wasser fließt nicht dorthin, „wo mehr Wasser ist“, sondern dorthin, wo die Konzentration der gelösten Teilchen höher ist. Merkhilfe: Salz zieht Wasser.
+
+## Aufgaben
+? Warum platzen reife Kirschen bei Dauerregen?
+! Regenwasser enthält kaum gelöste Stoffe, das Fruchtfleisch viel Zucker. Durch Osmose strömt Wasser in die Zellen. Der Druck steigt, bis die Haut reißt.
+? Rote Blutkörperchen kommen in a) destilliertes Wasser, b) 5-prozentige Kochsalzlösung. Was geschieht?
+! a) Hypotonisch: Wasser strömt ein, die Zellen platzen (Hämolyse), da sie keine Zellwand haben. b) Hypertonisch: Wasser strömt aus, sie schrumpfen.
+? Warum darf man Meerwasser nicht gegen den Durst trinken?
+! Meerwasser enthält etwa 3,5 % Salz, Körperflüssigkeit etwa 0,9 %. Die Niere kann Salz nicht so stark konzentriert ausscheiden und benötigt zusätzliches Wasser aus dem Körper. Man verliert mehr Wasser, als man aufnimmt.
+? Ein Stoff wird mit wachsender Außenkonzentration zuerst schneller, dann gleichbleibend schnell in die Zelle aufgenommen. ATP-Mangel ändert daran nichts. Welcher Transport liegt vor?
+! Kein ATP nötig: passiv. Die Sättigung zeigt, dass eine begrenzte Zahl von Transportproteinen beteiligt ist. Also erleichterte Diffusion über Carrier. Einfache Diffusion würde immer weiter ansteigen.
+
+## Karten
+- Diffusion :: Verteilung von Teilchen durch Eigenbewegung, netto von hoher zu niedriger Konzentration
+- Osmose :: Diffusion von Wasser durch eine selektiv permeable Membran
+- Hypertonische Lösung :: Enthält mehr gelöste Teilchen als die Vergleichslösung
+- Plasmolyse :: Ablösung der Zellmembran von der Zellwand durch Wasserverlust
+- Turgor :: Druck des Zellinhalts gegen die Zellwand
+- Aktiver Transport :: Gegen das Konzentrationsgefälle, unter Energieverbrauch
+- Aufbau der Biomembran :: Phospholipid-Doppelschicht mit eingelagerten Proteinen
+
+# Fotosynthese
+id: fotosynthese
+bereich: Stoffwechsel
+stufe: 7-12
+kurz: Wie Pflanzen aus Licht, Wasser und Kohlenstoffdioxid Zucker machen, von der Grundgleichung bis zum Calvin-Zyklus.
+suche: Photosynthese, Chlorophyll, Chloroplast, Lichtreaktion, Calvin-Zyklus, Dunkelreaktion, ATP, NADPH, Thylakoid, Stroma, Kompensationspunkt, Spaltöffnungen, Glucose, Sauerstoff
+verwandt: bio/zellatmung, bio/zelle, bio/oekosystem
+
+Fast jede Kalorie, die du isst, und praktisch der gesamte Sauerstoff der Luft gehen auf Fotosynthese zurück. Pflanzen, Algen und Cyanobakterien wandeln dabei Lichtenergie in chemische Energie um.
+
+## Die Grundgleichung
+
+$$ \ce{6CO2 + 6H2O ->[\text{Licht, Chlorophyll}] C6H12O6 + 6O2} $$
+
+Kohlenstoffdioxid gelangt durch die **Spaltöffnungen** ins Blatt, Wasser über die Wurzeln. Der Blattfarbstoff Chlorophyll in den Chloroplasten fängt vor allem rotes und blaues Licht ein. Grünes wird stärker reflektiert, deshalb sehen Blätter grün aus. Die Glucose wird als Stärke gespeichert, zu Cellulose verbaut oder in der Zellatmung genutzt.
+
+> Fehler: Pflanzen wachsen nicht „aus der Erde“. Der Großteil ihrer Trockenmasse stammt aus dem $\ce{CO2}$ der Luft. Der Boden liefert Wasser und Mineralstoffe.
+
+## Zwei Abschnitte (Oberstufe)
+
+```svg Lichtreaktion und Calvin-Zyklus tauschen Energieträger aus
+<svg viewBox="0 0 560 260"><rect class="s-b" x="60" y="70" width="170" height="110" rx="10"/><rect class="s-c" x="330" y="70" width="170" height="110" rx="10"/><text class="s-tb" x="145" y="118" text-anchor="middle">Lichtreaktion</text><text class="s-tm" x="145" y="140" text-anchor="middle">Thylakoidmembran</text><text class="s-tb" x="415" y="118" text-anchor="middle">Calvin-Zyklus</text><text class="s-tm" x="415" y="140" text-anchor="middle">Stroma</text><path class="s-la" d="M234 100L326 100M317.9 96.1L326 100L317.9 103.9"/><path class="s-line" d="M326 150L234 150M242.1 153.9L234 150L242.1 146.1"/><text class="s-t" x="280" y="90" text-anchor="middle">ATP, NADPH</text><text class="s-t" x="280" y="172" text-anchor="middle">ADP, NADP⁺</text><path class="s-line" d="M100 38L100 68M103.9 59.9L100 68L96.1 59.9"/><path class="s-line" d="M190 38L190 68M193.9 59.9L190 68L186.1 59.9"/><text class="s-t" x="100" y="30" text-anchor="middle">Licht</text><text class="s-t" x="190" y="30" text-anchor="middle">Wasser</text><path class="s-line" d="M145 182L145 214M148.9 205.9L145 214L141.1 205.9"/><text class="s-t" x="145" y="234" text-anchor="middle">Sauerstoff</text><path class="s-line" d="M415 38L415 68M418.9 59.9L415 68L411.1 59.9"/><text class="s-t" x="415" y="30" text-anchor="middle">Kohlenstoffdioxid</text><path class="s-line" d="M415 182L415 214M418.9 205.9L415 214L411.1 205.9"/><text class="s-t" x="415" y="234" text-anchor="middle">Zucker</text></svg>
+```
+
+**Lichtreaktion** (Thylakoidmembran): Licht regt Elektronen in den Fotosystemen II und I an. Sie laufen über eine Elektronentransportkette zu $\ce{NADP+}$, es entsteht NADPH. Die fehlenden Elektronen liefert das Wasser, das dabei gespalten wird (**Fotolyse**). So entsteht der Sauerstoff. Gleichzeitig baut sich ein Protonengefälle auf, das die ATP-Synthase antreibt.
+
+**Calvin-Zyklus** (Stroma): ATP und NADPH werden genutzt, um $\ce{CO2}$ in Zucker umzuwandeln.
+
+1. **Fixierung:** Das Enzym RubisCO bindet $\ce{CO2}$ an den Zucker RuBP mit fünf C-Atomen. Es entstehen zwei Moleküle mit drei C-Atomen (3-PGA).
+2. **Reduktion:** ATP und NADPH machen daraus den Zucker G3P.
+3. **Regeneration:** Der größte Teil des G3P wird unter ATP-Verbrauch wieder zu RuBP.
+
+Für ein Molekül Glucose braucht es rechnerisch sechs $\ce{CO2}$, 18 ATP und 12 NADPH.
+
+> Merke: Der freigesetzte Sauerstoff stammt aus dem Wasser, nicht aus dem Kohlenstoffdioxid. Nachgewiesen wurde das mit dem Isotop $\ce{^{18}O}$.
+
+## Was die Fotosynthese begrenzt
+
+Lichtstärke, $\ce{CO2}$-Gehalt, Temperatur und Wasser wirken zusammen. Es begrenzt immer der Faktor, der am knappsten ist.
+
+```graph
+x: 0..10
+y: -3..12
+xname: Lichtstärke (relativ)
+yname: CO₂-Aufnahme (relativ)
+f: 13*x/(2.5+x)-2 | Schwachlicht bis Sättigung
+p: 0.4545, 0
+```
+
+Im Dunkeln gibt die Pflanze $\ce{CO2}$ ab, denn sie atmet. Am **Lichtkompensationspunkt** (im Diagramm markiert) gleichen sich Fotosynthese und Atmung aus. Bei starkem Licht flacht die Kurve ab, weil dann ein anderer Faktor begrenzt.
+
+## Aufgaben
+? Eine Pflanze steht im geschlossenen, beleuchteten Glasgefäß mit einer Maus. Warum kann das eine Zeit lang gut gehen?
+! Die Pflanze liefert im Licht Sauerstoff und verbraucht $\ce{CO2}$, die Maus umgekehrt. Es funktioniert, solange die Pflanze netto genug Sauerstoff bildet. Nachts verbrauchen beide Sauerstoff.
+? Ein Blatt wird teilweise mit Alufolie abgedeckt, belichtet, entfärbt und mit Iodlösung behandelt. Was siehst du?
+! Belichtete Stellen färben sich blauschwarz, dort ist Stärke entstanden. Abgedeckte Stellen bleiben hell. Fotosynthese braucht Licht.
+? Im Versuch schaltet man plötzlich das Licht aus. Wie ändern sich die Mengen von 3-PGA und RuBP zunächst?
+! ATP und NADPH fehlen bald. 3-PGA wird nicht mehr reduziert und häuft sich an, solange die Fixierung noch weiterläuft. RuBP wird verbraucht, aber nicht regeneriert, und nimmt ab.
+? Im Gewächshaus wird $\ce{CO2}$ auf das Dreifache angereichert, trotzdem steigt der Ertrag an trüben Wintertagen kaum. Erkläre.
+! Dann ist Licht der begrenzende Faktor. Mehr $\ce{CO2}$ hilft erst, wenn die Lichtreaktion genug ATP und NADPH liefert.
+
+## Karten
+- Grundgleichung der Fotosynthese :: $\ce{6CO2 + 6H2O -> C6H12O6 + 6O2}$
+- Woher stammt der Sauerstoff? :: Aus der Spaltung des Wassers (Fotolyse)
+- Ort der Lichtreaktion :: Thylakoidmembran im Chloroplasten
+- Ort des Calvin-Zyklus :: Stroma des Chloroplasten
+- Produkte der Lichtreaktion :: ATP, NADPH und Sauerstoff
+- RubisCO :: Enzym, das $\ce{CO2}$ im Calvin-Zyklus an RuBP bindet
+- Lichtkompensationspunkt :: Lichtstärke, bei der Fotosynthese und Atmung gleich groß sind
+- Warum sind Blätter grün? :: Chlorophyll absorbiert vor allem rotes und blaues Licht, Grün wird stärker reflektiert
+
+# Zellatmung und Gärung
+id: zellatmung
+bereich: Stoffwechsel
+stufe: 9-12
+kurz: Vom Traubenzucker zum ATP: vier Schritte, ihre Orte und was passiert, wenn Sauerstoff fehlt.
+suche: Glykolyse, Citratzyklus, Atmungskette, oxidative Decarboxylierung, Mitochondrium, ATP, NADH, Milchsäuregärung, alkoholische Gärung, Dissimilation, Energiestoffwechsel
+verwandt: bio/fotosynthese, bio/zelle, bio/enzyme, chemie/redoxreaktionen
+
+Deine Zellen verbrennen Zucker, aber ohne Flamme. Statt alle Energie auf einmal als Wärme freizusetzen, zerlegen sie Glucose in vielen kleinen Schritten und speichern einen Teil der Energie in ATP.
+
+## Überblick
+
+$$ \ce{C6H12O6 + 6O2 -> 6CO2 + 6H2O} \qquad \text{(Energie wird frei)} $$
+
+**ATP** (Adenosintriphosphat) ist der Energieträger der Zelle. Wird eine Phosphatgruppe abgespalten, entsteht ADP, und die frei werdende Energie treibt Muskeln, Pumpen und Synthesen an. **NADH** und **FADH₂** transportieren Elektronen.
+
+## Die vier Schritte
+
+```svg Der Weg der Glucose: nur die Glykolyse läuft außerhalb des Mitochondriums ab
+<svg viewBox="0 0 560 250"><rect class="s-c" x="150" y="40" width="400" height="190" rx="24"/><text class="s-tm" x="350" y="62" text-anchor="middle">Mitochondrium</text><text class="s-tm" x="70" y="62" text-anchor="middle">Zellplasma</text><rect class="s-a" x="10" y="90" width="120" height="52" rx="7"/><text class="s-tb" x="70" y="113" text-anchor="middle">Glykolyse</text><text class="s-tm" x="70" y="132" text-anchor="middle">2 ATP</text><path class="s-line" d="M132 116L166 116M157.9 112.1L166 116L157.9 119.9"/><rect class="s-b" x="170" y="90" width="110" height="52" rx="7"/><text class="s-tb" x="225" y="113" text-anchor="middle">Oxidative</text><text class="s-tb" x="225" y="132" text-anchor="middle">Decarb.</text><path class="s-line" d="M282 116L306 116M297.9 112.1L306 116L297.9 119.9"/><rect class="s-b" x="310" y="90" width="110" height="52" rx="7"/><text class="s-tb" x="365" y="113" text-anchor="middle">Citratzyklus</text><text class="s-tm" x="365" y="132" text-anchor="middle">2 ATP</text><rect class="s-d" x="250" y="176" width="230" height="42" rx="7"/><text class="s-tb" x="340" y="202" text-anchor="middle">Atmungskette</text><text class="s-tm" x="432" y="202" text-anchor="middle">26 bis 28</text><path class="s-la" d="M365 144L365 174M368.9 165.9L365 174L361.1 165.9"/><text class="s-tm" x="376" y="163">NADH, FADH₂</text><path class="s-la" d="M70 142V197H248M225 142V197"/><text class="s-tm" x="82" y="190">NADH</text><path class="s-la" d="M239 193L248 197L239 201"/></svg>
+```
+
+| Schritt | Ort | Was passiert | Ausbeute pro Glucose |
+|---|---|---|---|
+| Glykolyse | Zellplasma | Glucose (6 C) wird zu 2 Pyruvat (je 3 C) | 2 ATP, 2 NADH |
+| Oxidative Decarboxylierung | Matrix | Pyruvat wird zu Acetyl-CoA, $\ce{CO2}$ geht ab | 2 NADH |
+| Citratzyklus | Matrix | Acetylrest wird vollständig zu $\ce{CO2}$ abgebaut | 2 ATP (oder GTP), 6 NADH, 2 FADH₂ |
+| Atmungskette | innere Membran | Elektronen gehen auf Sauerstoff über, Wasser entsteht | etwa 26 bis 28 ATP |
+
+In der **Atmungskette** wandern die Elektronen von NADH und FADH₂ über mehrere Proteinkomplexe zum Sauerstoff. Die Energie pumpt Protonen in den Raum zwischen den Membranen. Strömen sie durch die **ATP-Synthase** zurück, entsteht ATP (Chemiosmose).
+
+> Merke: Insgesamt liefert ein Molekül Glucose etwa 30 bis 32 ATP. Ältere Bücher nennen 36 oder 38. Diese Werte gingen von ganzzahligen Verhältnissen aus und gelten heute als zu hoch. Nimm in der Prüfung die Zahl aus deinem Unterricht.
+
+> Fehler: Das ausgeatmete $\ce{CO2}$ entsteht nicht aus dem eingeatmeten Sauerstoff. Es stammt aus dem Kohlenstoff der Nahrung. Der Sauerstoff wird in der Atmungskette zu Wasser.
+
+## Ohne Sauerstoff: Gärung
+
+Fehlt Sauerstoff, staut sich die Atmungskette, und NADH wird nicht mehr zu $\ce{NAD+}$. Ohne $\ce{NAD+}$ stünde auch die Glykolyse still. Die Gärung löst das Problem: Sie regeneriert $\ce{NAD+}$. Mehr ATP bringt sie nicht, es bleibt bei 2 ATP aus der Glykolyse.
+
+- **Milchsäuregärung:** Pyruvat wird zu Milchsäure (Lactat). Bei Milchsäurebakterien (Joghurt, Sauerkraut) und in stark beanspruchten Muskeln.
+- **Alkoholische Gärung:** Pyruvat wird zu Ethanol und $\ce{CO2}$. Bei Hefe (Bier, Brot).
+
+$$ \ce{C6H12O6 -> 2C2H5OH + 2CO2} $$
+
+> Beispiel: Beim Sprint reicht der Sauerstoff nicht, die Muskeln bilden zusätzlich Lactat. Der Muskelkater am nächsten Tag kommt aber nicht vom Lactat, das ist nach etwa ein bis zwei Stunden abgebaut, sondern von feinen Rissen in den Muskelfasern.
+
+## Aufgaben
+? Vergleiche Fotosynthese und Zellatmung nach Ort, Ausgangsstoffen, Produkten und Energie.
+! Fotosynthese: Chloroplast, aus $\ce{CO2}$ und Wasser werden Glucose und Sauerstoff, Lichtenergie wird chemisch gespeichert. Zellatmung: Plasma und Mitochondrium, aus Glucose und Sauerstoff werden $\ce{CO2}$ und Wasser, Energie wird in ATP und Wärme überführt.
+? Hefe wächst mit Sauerstoff viel schneller und verbraucht dabei pro Zelle weniger Zucker. Erkläre.
+! Mit Sauerstoff gewinnt sie etwa 30 ATP pro Glucose, bei der Gärung nur 2. Für dieselbe Menge ATP braucht sie bei der Gärung ungefähr das 15-Fache an Zucker.
+? Cyanid blockiert den letzten Komplex der Atmungskette. Warum ist das tödlich, obwohl genug Sauerstoff im Blut ist?
+! Die Elektronen können nicht auf Sauerstoff übergehen, die Kette staut sich, das Protonengefälle bricht zusammen. Es entsteht kaum noch ATP. Gehirn und Herz fallen zuerst aus.
+? Rechne nach: Wie viele NADH und FADH₂ entstehen bis zur Atmungskette, und wie viel ATP ergibt das mit 2,5 ATP pro NADH und 1,5 ATP pro FADH₂?
+! NADH: $2 + 2 + 6 = 10$, FADH₂: 2. $10 \cdot 2{,}5 + 2 \cdot 1{,}5 = 28$ ATP. Dazu $2 + 2$ direkt gebildete ATP, zusammen 32. Je nach Transportweg des NADH aus dem Plasma sind es nur etwa 30.
+
+## Karten
+- Gesamtgleichung der Zellatmung :: $\ce{C6H12O6 + 6O2 -> 6CO2 + 6H2O}$
+- Vier Schritte der Zellatmung :: Glykolyse, oxidative Decarboxylierung, Citratzyklus, Atmungskette
+- Ort der Glykolyse :: Zellplasma
+- Ort der Atmungskette :: Innere Mitochondrienmembran
+- Wo entsteht das meiste ATP? :: In der Atmungskette
+- ATP-Ausbeute pro Glucose mit Sauerstoff :: Etwa 30 bis 32 (ältere Angabe: 36 bis 38)
+- Wozu dient die Gärung? :: Sie regeneriert $\ce{NAD+}$, damit die Glykolyse weiterläuft
+- Produkte der alkoholischen Gärung :: Ethanol und $\ce{CO2}$
+
+# Enzyme
+id: enzyme
+bereich: Stoffwechsel
+stufe: 9-12
+kurz: Wie Enzyme arbeiten, wovon ihre Aktivität abhängt und wie du Kurven mit Hemmstoffen deutest.
+suche: Biokatalysator, aktives Zentrum, Substrat, Schlüssel-Schloss-Prinzip, Substratspezifität, Wirkungsspezifität, Michaelis-Menten, kompetitive Hemmung, allosterische Hemmung, Denaturierung, pH-Optimum
+verwandt: chemie/reaktionsgeschwindigkeit, bio/verdauung, bio/proteinbiosynthese
+
+Ohne Enzyme würde dein Stoffwechsel stillstehen: Viele Reaktionen dauerten Jahre statt Millisekunden. Enzyme sind Katalysatoren, fast immer Proteine, und sie arbeiten hochgradig gezielt.
+
+## So arbeitet ein Enzym
+
+Der umzusetzende Stoff heißt **Substrat**. Er passt in eine Tasche an der Oberfläche des Enzyms, das **aktive Zentrum**. Dort bildet sich ein Enzym-Substrat-Komplex, die Aktivierungsenergie sinkt, das Produkt entsteht und löst sich ab. Das Enzym liegt unverändert vor und beginnt von vorn.
+
+$$ \text{E} + \text{S} \rightleftharpoons \text{ES} \rightarrow \text{E} + \text{P} $$
+
+- **Substratspezifität:** Nur bestimmte Substrate passen. Früher beschrieb man das als starres Schlüssel-Schloss-Prinzip. Nach heutigem Verständnis schmiegt sich das Enzym beim Binden an (*induced fit*).
+- **Wirkungsspezifität:** Ein Enzym katalysiert nur eine bestimmte Art von Reaktion.
+
+Namen enden meist auf **-ase**: Lactase spaltet Lactose, Lipasen spalten Fette.
+
+## Wovon die Aktivität abhängt
+
+**Temperatur:** Nach der RGT-Regel verdoppelt bis verdreifacht sich die Geschwindigkeit pro 10 °C. Ab einer gewissen Temperatur, bei vielen menschlichen Enzymen oberhalb von 40 °C, verliert das Protein seine Raumstruktur. Diese **Denaturierung** ist meist nicht umkehrbar, die Kurve fällt steil ab.
+
+**pH-Wert:** Er verändert Ladungen im Protein. Jedes Enzym hat ein Optimum: Pepsin im Magen etwa pH 2, Trypsin im Dünndarm etwa pH 8.
+
+**Substratkonzentration:** Mehr Substrat bedeutet mehr Treffer, bis alle aktiven Zentren besetzt sind. Dann ist die Höchstgeschwindigkeit $v_{\max}$ erreicht. Bei halber Höchstgeschwindigkeit liest man die **Michaelis-Konstante** $K_M$ ab. Ein kleiner $K_M$ bedeutet hohe Affinität.
+
+```graph
+x: 0..20
+y: 0..110
+xname: Substratkonzentration
+yname: Geschwindigkeit in %
+f: 100*x/(2+x) | ohne Hemmstoff
+f: 100*x/(6+x) | kompetitive Hemmung
+f: 50*x/(2+x) | nicht kompetitive Hemmung
+```
+
+## Hemmung
+
+| | kompetitiv | nicht kompetitiv (allosterisch) |
+|---|---|---|
+| Ort | aktives Zentrum, Konkurrenz mit dem Substrat | andere Stelle, die Enzymform ändert sich |
+| viel Substrat | hebt die Hemmung auf | hilft nicht |
+| $v_{\max}$ | gleich | kleiner |
+| $K_M$ | größer | gleich |
+
+> Beispiel: Bei einer Methanolvergiftung gibt man unter ärztlicher Kontrolle Ethanol oder das Mittel Fomepizol. Beide blockieren die Alkoholdehydrogenase kompetitiv. So entsteht weniger von den giftigen Abbauprodukten, und Methanol wird ausgeschieden.
+
+Bei der **Endprodukthemmung** hemmt das Produkt eines Stoffwechselwegs dessen erstes Enzym. Ist genug da, stoppt die Herstellung von selbst.
+
+> Fehler: Kälte zerstört Enzyme nicht, sie verlangsamt sie nur. Nach dem Auftauen arbeiten sie weiter. Hitze dagegen denaturiert.
+
+## Aufgaben
+? Ein Enzym setzt bei 10 °C pro Minute 5 µmol um, bei 20 °C 10 µmol, bei 30 °C 20 µmol, bei 60 °C 0 µmol. Deute die Werte.
+! Bis 30 °C verdoppelt sich die Geschwindigkeit pro 10 °C, das entspricht der RGT-Regel. Bei 60 °C ist das Enzym denaturiert, das aktive Zentrum hat seine Form verloren.
+? Frische Ananas verhindert, dass Gelatine fest wird, Ananas aus der Dose nicht. Warum?
+! Frische Ananas enthält das Enzym Bromelain, das Proteine spaltet, also auch Gelatine. Beim Erhitzen der Konserve wird es denaturiert.
+? Zu einem Enzym gibst du einen Hemmstoff. Bei sehr hoher Substratkonzentration wird $v_{\max}$ trotzdem erreicht. Welche Hemmung ist es?
+! Kompetitive Hemmung. Bei großem Überschuss verdrängt das Substrat den Hemmstoff aus dem aktiven Zentrum.
+? Berechne die Geschwindigkeit bei $c(\text{S}) = 6$ mmol/L für ein Enzym mit $K_M = 2$ mmol/L und $v_{\max} = 80$ µmol/min.
+! $v = v_{\max} \cdot \frac{c}{K_M + c} = 80 \cdot \frac{6}{8} = 60\ \frac{\text{µmol}}{\text{min}}$.
+
+## Karten
+- Enzym :: Biokatalysator, meist ein Protein, senkt die Aktivierungsenergie
+- Aktives Zentrum :: Stelle am Enzym, an der das Substrat bindet und umgesetzt wird
+- Substratspezifität :: Nur bestimmte Substrate passen ins aktive Zentrum
+- Denaturierung :: Verlust der Raumstruktur durch Hitze oder extremen pH-Wert
+- Michaelis-Konstante :: Substratkonzentration bei halber Höchstgeschwindigkeit
+- Kompetitive Hemmung :: Hemmstoff konkurriert um das aktive Zentrum, viel Substrat hebt sie auf
+- Allosterische Hemmung :: Hemmstoff bindet an anderer Stelle und verändert die Enzymform
+- pH-Optimum von Pepsin :: Etwa 2
+
+# Verdauung und Ernährung
+id: verdauung
+bereich: Mensch
+stufe: 5-9
+kurz: Der Weg der Nahrung vom Mund bis zum Dickdarm: welches Organ was tut und welche Enzyme helfen.
+suche: Magen, Dünndarm, Dickdarm, Bauchspeicheldrüse, Leber, Galle, Nährstoffe, Kohlenhydrate, Fette, Eiweiße, Proteine, Amylase, Pepsin, Lipase, Darmzotten, Resorption, Kalorien
+verwandt: bio/enzyme, bio/herz-kreislauf, bio/zellatmung
+
+Ein Stück Brot ist viel zu groß, um in deine Zellen zu gelangen. Verdauen heißt: Nahrung in so kleine Moleküle zerlegen, dass sie durch die Darmwand ins Blut passen.
+
+## Was in der Nahrung steckt
+
+| Nährstoff | Bausteine | wichtig für | Energie pro Gramm |
+|---|---|---|---|
+| Kohlenhydrate | Einfachzucker wie Glucose | schnelle Energie | etwa 17 kJ (4 kcal) |
+| Proteine (Eiweiße) | Aminosäuren | Aufbau von Muskeln, Enzymen | etwa 17 kJ (4 kcal) |
+| Fette | Glycerin und Fettsäuren | Energiespeicher, Membranen | etwa 37 kJ (9 kcal) |
+
+Dazu kommen **Vitamine**, **Mineralstoffe**, **Ballaststoffe** und **Wasser**. Sie liefern keine oder kaum Energie, sind aber lebensnotwendig oder halten den Darm in Bewegung.
+
+## Der Weg der Nahrung
+
+1. **Mund:** Die Zähne zerkleinern. Speichel macht gleitfähig, das Enzym **Amylase** beginnt, Stärke zu spalten.
+2. **Speiseröhre:** Muskeln schieben den Brei in den Magen, auch im Kopfstand (Peristaltik).
+3. **Magen:** Salzsäure tötet viele Keime ab und lässt Proteine gerinnen. **Pepsin** beginnt mit der Proteinverdauung. Eine Schleimschicht schützt die Magenwand.
+4. **Dünndarm:** Hier findet der Hauptteil statt. Die **Bauchspeicheldrüse** liefert Enzyme für alle drei Nährstoffe und neutralisiert die Magensäure. **Gallenflüssigkeit** aus der Leber zerteilt Fett in feine Tröpfchen.
+5. **Dickdarm:** Wasser und Mineralstoffe werden zurückgewonnen. Bakterien verarbeiten Ballaststoffe.
+6. **Enddarm und After:** Unverdauliches wird ausgeschieden.
+
+> Merke: Verdaut wird Stärke ab dem Mund, Protein ab dem Magen, Fett hauptsächlich im Dünndarm.
+
+| Nährstoff | wichtige Enzyme | Endprodukt im Blut oder in der Lymphe |
+|---|---|---|
+| Stärke | Amylase, Maltase | Glucose |
+| Protein | Pepsin, Trypsin, Peptidasen | Aminosäuren |
+| Fett | Lipase | Fettsäuren, Monoglyceride |
+
+## Warum der Dünndarm so gut aufnimmt
+
+Die Innenwand des Dünndarms ist in Falten gelegt, darauf sitzen **Zotten**, und deren Zellen tragen winzige Ausstülpungen, die Mikrovilli. So entsteht nach neueren Messungen eine Fläche von rund 30 Quadratmetern, ältere Bücher nennen 200 und mehr. Im Inneren jeder Zotte liegen Blutgefäße und ein Lymphgefäß. Zucker und Aminosäuren gehen ins Blut und zuerst zur Leber, die meisten Fette in die Lymphe.
+
+> Fehler: Galle ist kein Enzym. Sie spaltet Fett nicht, sondern emulgiert es, also zerteilt es in Tröpfchen. Auf der größeren Oberfläche kann die Lipase besser arbeiten. Gebildet wird sie in der Leber, die Gallenblase speichert sie nur.
+
+> Beispiel: Kau ein Stück Brot zwei bis drei Minuten. Es schmeckt allmählich süß, weil Amylase die geschmacklose Stärke in Malzzucker spaltet.
+
+## Aufgaben
+? Ein Müsliriegel enthält 15 g Kohlenhydrate, 5 g Protein und 8 g Fett. Wie viel Energie liefert er ungefähr?
+! $15 \cdot 17 + 5 \cdot 17 + 8 \cdot 37 = 255 + 85 + 296 = 636\ \text{kJ}$, das sind rund 150 kcal. Fast die Hälfte stammt aus dem Fett.
+? Eine Person hat keine Gallenblase mehr. Was muss sie anfangs vielleicht beim Essen beachten?
+! Die Leber bildet weiter Galle, aber es fehlt der Vorrat für große Mengen auf einmal. Sehr fettreiche Mahlzeiten können Beschwerden machen, kleinere Portionen sind leichter verträglich.
+? Warum verdaut sich der Magen nicht selbst?
+! Eine Schleimschicht schützt die Wand vor Säure und Pepsin. Außerdem wird Pepsin als inaktive Vorstufe (Pepsinogen) abgegeben und erst durch die Säure aktiviert. Ist der Schutz gestört, kann ein Magengeschwür entstehen.
+? Menschen mit Laktoseintoleranz bekommen von Milch Bauchschmerzen und Blähungen. Erkläre.
+! Ihnen fehlt im Dünndarm genug vom Enzym Lactase. Der Milchzucker gelangt unverdaut in den Dickdarm. Dort vergären ihn Bakterien, es entstehen Gase, und Wasser strömt in den Darm.
+
+## Karten
+- Drei energieliefernde Nährstoffe :: Kohlenhydrate, Proteine, Fette
+- Wo beginnt die Verdauung von Stärke? :: Im Mund, durch Amylase
+- Aufgabe der Magensäure :: Keime abtöten, Proteine gerinnen lassen, Pepsin aktivieren
+- Aufgabe der Galle :: Fette in feine Tröpfchen zerteilen (emulgieren)
+- Wo wird Galle gebildet, wo gespeichert? :: In der Leber gebildet, in der Gallenblase gespeichert
+- Hauptort der Nährstoffaufnahme :: Dünndarm mit seinen Zotten
+- Aufgabe des Dickdarms :: Wasser und Mineralstoffe zurückgewinnen
+- Bausteine der Proteine :: Aminosäuren
+
+# Herz, Blut und Kreislauf
+id: herz-kreislauf
+bereich: Mensch
+stufe: 5-10
+kurz: Du verfolgst das Blut durch Lungen- und Körperkreislauf und kennst Herzkammern, Gefäße und Blutbestandteile.
+suche: Vorhof, Herzkammer, Arterie, Vene, Kapillare, Aorta, Lungenkreislauf, Körperkreislauf, Herzklappen, Puls, Blutdruck, rote Blutkörperchen, Hämoglobin, Blutplättchen, Gasaustausch
+verwandt: bio/verdauung, bio/immunsystem, bio/zellatmung
+
+Dein Herz schlägt rund 100 000-mal am Tag. Es versorgt jede Zelle mit Sauerstoff und Nährstoffen und holt Abfallstoffe ab. Eigentlich sind es zwei Pumpen in einem Organ.
+
+## Der doppelte Kreislauf
+
+```svg Lungenkreislauf oben, Körperkreislauf unten. Blau markiert ist sauerstoffarmes, orange sauerstoffreiches Blut.
+<svg viewBox="0 0 560 330"><rect class="s-c" x="200" y="15" width="160" height="42" rx="8"/><text class="s-tb" x="280" y="41" text-anchor="middle">Lunge</text><rect class="s-c" x="200" y="275" width="160" height="42" rx="8"/><text class="s-tb" x="280" y="301" text-anchor="middle">Körper</text><rect class="s-a" x="190" y="112" width="86" height="42"/><text class="s-t" x="233" y="138" text-anchor="middle">Vorhof</text><rect class="s-a" x="190" y="158" width="86" height="58"/><text class="s-t" x="233" y="192" text-anchor="middle">Kammer</text><rect class="s-b" x="284" y="112" width="86" height="42"/><text class="s-t" x="327" y="138" text-anchor="middle">Vorhof</text><rect class="s-b" x="284" y="158" width="86" height="58"/><text class="s-t" x="327" y="192" text-anchor="middle">Kammer</text><text class="s-tm" x="233" y="234" text-anchor="middle">rechtes Herz</text><text class="s-tm" x="327" y="234" text-anchor="middle">linkes Herz</text><path class="s-la" d="M200 296H60V133H186"/><path class="s-la" d="M177 128.500L186 133L177 137.500"/><path class="s-la" d="M190 187H130V36H196"/><path class="s-la" d="M187 31.500L196 36L187 40.500"/><path class="s-lb" d="M360 36H430V133H374"/><path class="s-lb" d="M383 128.500L374 133L383 137.500"/><path class="s-lb" d="M370 187H500V296H364"/><path class="s-lb" d="M373 291.500L364 296L373 300.500"/><text class="s-t" x="122" y="80" text-anchor="end">Lungenarterie</text><text class="s-t" x="438" y="80">Lungenvene</text><text class="s-t" x="70" y="245">Hohlvene</text><text class="s-t" x="490" y="245" text-anchor="end">Aorta</text></svg>
+```
+
+Folge dem Blut einmal rundherum:
+
+1. Sauerstoffarmes Blut kommt aus dem Körper über die **Hohlvenen** in den rechten Vorhof und weiter in die rechte Kammer.
+2. Sie pumpt es über die **Lungenarterie** in die Lunge. Dort gibt es $\ce{CO2}$ ab und nimmt Sauerstoff auf.
+3. Über die **Lungenvenen** fließt es in den linken Vorhof und die linke Kammer.
+4. Diese drückt es durch die **Aorta** in den Körper.
+
+Die linke Kammer hat die dickere Muskelwand, denn sie muss das Blut durch den ganzen Körper treiben. In Zeichnungen steht „links“ rechts, weil man das Herz wie bei einer Person sieht, die einem gegenübersteht.
+
+**Herzklappen** arbeiten wie Ventile und verhindern den Rückfluss. In der **Systole** ziehen sich die Kammern zusammen, in der **Diastole** erschlaffen und füllen sie sich. Der Blutdruck wird mit beiden Werten angegeben, zum Beispiel 120 zu 80 mmHg.
+
+## Blutgefäße
+
+| Gefäß | Richtung | Merkmale |
+|---|---|---|
+| Arterie | vom Herzen weg | dicke, elastische Wand, hoher Druck |
+| Vene | zum Herzen hin | dünnere Wand, viele mit Klappen |
+| Kapillare | verbindet beide | hauchdünn, hier findet der Stoffaustausch statt |
+
+> Fehler: Arterien führen nicht immer sauerstoffreiches Blut. Entscheidend ist die Richtung. Die *Lungenarterie* führt sauerstoffarmes, die *Lungenvene* sauerstoffreiches Blut.
+
+## Blut
+
+Ein Erwachsener hat etwa 5 bis 6 Liter Blut. Gut die Hälfte ist **Plasma**, also Wasser mit gelösten Stoffen. Der Rest sind Zellen:
+
+- **Rote Blutkörperchen** (Erythrozyten) transportieren Sauerstoff, gebunden an den eisenhaltigen Farbstoff **Hämoglobin**. Beim Menschen haben sie keinen Zellkern und leben etwa 120 Tage.
+- **Weiße Blutkörperchen** (Leukozyten) wehren Krankheitserreger ab.
+- **Blutplättchen** (Thrombozyten) helfen, Wunden zu verschließen.
+
+In den Lungenbläschen und im Gewebe wechseln Sauerstoff und $\ce{CO2}$ allein durch [[bio/diffusion-osmose|Diffusion]] die Seite.
+
+## Aufgaben
+? Bei 70 Schlägen pro Minute wirft die linke Kammer jeweils 70 mL Blut aus. Wie viel ist das pro Minute und pro Tag?
+! $70 \cdot 70\ \text{mL} = 4900\ \text{mL} = 4{,}9\ \text{L}$ pro Minute. Pro Tag: $4{,}9 \cdot 1440 \approx 7056\ \text{L}$, also rund 7000 Liter.
+? Ein Medikament wird in eine Armvene gespritzt und soll im Fuß wirken. Welchen Weg nimmt es?
+! Armvene, obere Hohlvene, rechter Vorhof, rechte Kammer, Lungenarterie, Lunge, Lungenvene, linker Vorhof, linke Kammer, Aorta, Beinarterie, Kapillaren im Fuß.
+? Bei einem Neugeborenen hat die Scheidewand zwischen den Herzkammern ein Loch. Welche Folge hat das?
+! Sauerstoffreiches Blut fließt wegen des höheren Drucks von der linken in die rechte Kammer und unnötig noch einmal durch die Lunge. Das Herz muss mehr leisten, der Körper wird schlechter versorgt. Kleine Löcher schließen sich oft von selbst.
+? Warum ist Kohlenstoffmonoxid so gefährlich?
+! Es bindet mehr als 200-mal stärker an Hämoglobin als Sauerstoff und besetzt dessen Platz. Das Blut transportiert zu wenig Sauerstoff. Da das Gas geruchlos ist, bemerkt man es nicht.
+
+## Karten
+- Weg des Blutes durch das Herz :: Rechter Vorhof, rechte Kammer, Lunge, linker Vorhof, linke Kammer, Körper
+- Arterie :: Gefäß, das vom Herzen wegführt
+- Vene :: Gefäß, das zum Herzen hinführt
+- Welche Arterie führt sauerstoffarmes Blut? :: Die Lungenarterie
+- Aufgabe der roten Blutkörperchen :: Sauerstofftransport mit Hämoglobin
+- Aufgabe der Blutplättchen :: Wundverschluss, Blutgerinnung
+- Systole und Diastole :: Zusammenziehen und Erschlaffen der Herzkammern
+- Warum ist die linke Kammerwand dicker? :: Sie pumpt gegen den höheren Druck im Körperkreislauf
+
+# Immunsystem und Impfung
+id: immunsystem
+bereich: Mensch
+stufe: 8-12
+kurz: Wie der Körper Erreger erkennt und sich an sie erinnert, und was aktive von passiver Impfung unterscheidet.
+suche: Antikörper, Antigen, B-Zellen, T-Helferzellen, T-Killerzellen, Fresszellen, Makrophagen, Gedächtniszellen, humorale Abwehr, zelluläre Abwehr, Viren, Bakterien, HIV, Allergie, Antibiotika
+verwandt: bio/herz-kreislauf, bio/zelle, bio/mutation-gentechnik
+
+Täglich treffen Millionen Keime auf deinen Körper. Dass du trotzdem selten krank wirst, liegt an einem Abwehrsystem in mehreren Stufen, das lernen kann.
+
+## Bakterien und Viren
+
+| | Bakterien | Viren |
+|---|---|---|
+| Aufbau | Zelle mit eigenem Stoffwechsel | Erbgut in Proteinhülle, keine Zelle |
+| Größe | etwa 1 bis 10 µm | meist 0,02 bis 0,3 µm |
+| Vermehrung | selbstständig durch Teilung | nur in Wirtszellen |
+| Behandlung | Antibiotika | Antibiotika wirkungslos, teils Virostatika |
+
+## Erste Linie: angeborene Abwehr
+
+Haut, Schleimhäute und Magensäure halten viele Erreger draußen. Wer durchkommt, trifft auf **Fresszellen** (Makrophagen und andere). Sie verschlingen Fremdes, egal was es ist. Diese Abwehr ist sofort bereit, aber unspezifisch. Entzündung und Fieber unterstützen sie.
+
+## Zweite Linie: erworbene Abwehr
+
+Sie erkennt Erreger an ihren **Antigenen**, das sind Oberflächenstrukturen, auf die das Immunsystem reagiert.
+
+1. Fresszellen und verwandte Zellen zeigen Bruchstücke des Erregers auf ihrer Oberfläche.
+2. Passende **T-Helferzellen** werden dadurch aktiviert und alarmieren andere Zellen mit Botenstoffen.
+3. **B-Zellen** mit passendem Rezeptor teilen sich und werden zu **Plasmazellen**. Diese geben **Antikörper** ab, die genau zu diesem Antigen passen (humorale Abwehr).
+4. **T-Killerzellen** zerstören befallene Körperzellen (zelluläre Abwehr).
+5. Ein Teil der B- und T-Zellen bleibt als **Gedächtniszellen** zurück.
+
+Antikörper haben die Form eines Y mit zwei gleichen Bindungsstellen. Sie verklumpen Erreger, blockieren sie und markieren sie für Fresszellen.
+
+> Merke: Antigen und Antikörper passen zusammen wie Schlüssel und Schloss. Das Antigen gehört zum Erreger, den Antikörper bildet dein Körper.
+
+## Das Gedächtnis
+
+```graph
+x: 0..80
+y: 0..11
+xname: Tage
+yname: Antikörper im Blut (schematisch)
+f: 2*exp(-((x-13)/5)^2) | Erstkontakt
+f: x<30 ? 0 : 9*exp(-((x-37)/(x<37 ? 2.6 : 14))^2) | Zweitkontakt ab Tag 30
+```
+
+Beim ersten Kontakt dauert es ein bis zwei Wochen, bis genug Antikörper da sind. In dieser Zeit wirst du krank. Beim zweiten Kontakt reagieren die Gedächtniszellen schneller und stärker, oft merkst du nichts. Darauf beruht die Impfung.
+
+| | aktive Impfung | passive Impfung |
+|---|---|---|
+| Was wird gegeben? | abgeschwächte oder tote Erreger, Teile davon oder ihr Bauplan (mRNA) | fertige Antikörper |
+| Wirkung | nach Tagen bis Wochen | sofort |
+| Dauer | Jahre bis lebenslang, je nach Impfstoff | Wochen bis wenige Monate |
+| Einsatz | Vorbeugung | nach möglicher Ansteckung ohne Schutz |
+
+> Fehler: Antibiotika helfen nicht gegen Erkältung oder Grippe, denn das sind Viruserkrankungen. Unnötiger Einsatz fördert außerdem resistente Bakterien.
+
+Manchmal irrt das System: Bei **Allergien** reagiert es auf harmlose Stoffe, bei **Autoimmunerkrankungen** wie Typ-1-Diabetes auf eigene Zellen. **HIV** befällt vor allem T-Helferzellen und legt damit die Schaltzentrale lahm. Unbehandelt führt das zu AIDS, mit Medikamenten lässt sich das Virus heute dauerhaft unterdrücken.
+
+## Aufgaben
+? Warum erkrankt man an Masern in der Regel nur einmal, an Grippe aber mehrfach?
+! Das Masernvirus verändert die entscheidenden Antigene kaum, die Gedächtniszellen erkennen es wieder. Grippeviren verändern ihre Oberfläche laufend durch Mutationen, das Gedächtnis passt nicht mehr genau. Deshalb wird der Impfstoff jedes Jahr angepasst.
+? Jemand tritt in einen rostigen Nagel und ist nicht gegen Tetanus geimpft. Welche Impfung ist sinnvoll?
+! Beide: Die passive Impfung schützt sofort mit fertigen Antikörpern, die gleichzeitige aktive baut dauerhaften Schutz auf (Simultanimpfung).
+? Ordne zu, ob humorale oder zelluläre Abwehr entscheidend ist: a) Bakterien im Blut, b) Körperzelle, in der sich Viren vermehren.
+! a) Humorale Abwehr: Antikörper erreichen Erreger außerhalb von Zellen. b) Zelluläre Abwehr: Antikörper gelangen nicht in die Zelle, T-Killerzellen zerstören die befallene Zelle.
+? Bakterien verdoppeln sich unter günstigen Bedingungen alle 20 Minuten. Wie viele werden aus einem Bakterium in 5 Stunden?
+! 5 h sind 15 Verdopplungen: $2^{15} = 32\,768$. Deshalb kommt es auf eine schnelle Abwehr an.
+
+## Karten
+- Antigen :: Struktur, meist auf der Oberfläche eines Erregers, auf die das Immunsystem reagiert
+- Antikörper :: Y-förmiges Protein, das genau zu einem Antigen passt
+- Plasmazellen :: Aus B-Zellen entstanden, produzieren Antikörper
+- T-Killerzellen :: Zerstören befallene Körperzellen
+- Gedächtniszellen :: Sorgen beim zweiten Kontakt für eine schnelle, starke Antwort
+- Aktive Impfung :: Körper bildet selbst Antikörper und Gedächtniszellen, lang anhaltend
+- Passive Impfung :: Fertige Antikörper, wirkt sofort, aber nur kurz
+- Warum helfen Antibiotika nicht gegen Viren? :: Viren haben keinen eigenen Stoffwechsel und keine Bakterienstrukturen als Angriffsziel
+
+# Nervenzelle und Aktionspotenzial
+id: nervenzelle
+bereich: Neurobiologie
+stufe: 9-12
+kurz: Vom Ruhepotenzial zum Aktionspotenzial und weiter über die Synapse, Schritt für Schritt erklärt.
+suche: Neuron, Axon, Dendrit, Synapse, Ruhepotenzial, Depolarisation, Repolarisation, Natrium-Kalium-Pumpe, Myelinscheide, saltatorische Erregungsleitung, Neurotransmitter, Acetylcholin
+verwandt: bio/diffusion-osmose, bio/zelle, physik/elektrisches-feld-kondensator
+
+Ein Gedanke, ein Schmerz, eine Bewegung: Alles beruht auf winzigen Spannungsänderungen an Zellmembranen. Sie laufen immer nach dem gleichen Muster ab.
+
+## Bau einer Nervenzelle
+
+```svg Eine Nervenzelle leitet Signale vom Dendriten zum Endknöpfchen
+<svg viewBox="0 0 560 220"><path class="s-line" d="M95 95L45 50M95 95L30 95M95 110L45 150M58 62L40 75M55 143L62 165"/><path class="s-line" d="M125 102H455M455 102L500 65M455 102L510 102M455 102L500 140"/><circle class="s-a" cx="105" cy="102" r="33"/><circle class="s-d" cx="105" cy="102" r="12"/><rect class="s-b" x="165" y="92" width="65" height="20" rx="9"/><rect class="s-b" x="245" y="92" width="65" height="20" rx="9"/><rect class="s-b" x="325" y="92" width="65" height="20" rx="9"/><circle class="s-c" cx="503" cy="62" r="8"/><circle class="s-c" cx="515" cy="102" r="8"/><circle class="s-c" cx="503" cy="143" r="8"/><text class="s-t" x="75" y="30" text-anchor="middle">Dendriten</text><text class="s-t" x="120" y="158">Zellkörper</text><path class="s-thin" d="M140 144L122 125"/><text class="s-t" x="277" y="72" text-anchor="middle">Myelinscheide</text><path class="s-thin" d="M277 77V91M317 114V145"/><text class="s-t" x="317" y="162" text-anchor="middle">Schnürring</text><text class="s-t" x="425" y="88" text-anchor="middle">Axon</text><text class="s-t" x="480" y="178" text-anchor="middle">Endknöpfchen</text><path class="s-la" d="M200 200L400 200M391.9 196.1L400 200L391.9 203.9"/><text class="s-t" x="190" y="205" text-anchor="end">Richtung</text></svg>
+```
+
+**Dendriten** nehmen Signale auf, der **Zellkörper** verrechnet sie, das **Axon** leitet sie weiter, an den **Endknöpfchen** gehen sie auf die nächste Zelle über.
+
+## Ruhepotenzial
+
+Zwischen Innen- und Außenseite der Membran liegt in Ruhe eine Spannung von etwa **−70 mV**, innen negativ. Zwei Ursachen:
+
+- Innen gibt es viele Kaliumionen ($\ce{K+}$) und organische Anionen, außen viele Natrium- ($\ce{Na+}$) und Chloridionen.
+- Die Membran ist in Ruhe vor allem für $\ce{K+}$ durchlässig. $\ce{K+}$ strömt entlang des Konzentrationsgefälles hinaus und lässt negative Ladung zurück.
+
+Die **Natrium-Kalium-Pumpe** hält die Unterschiede aufrecht. Pro ATP befördert sie drei $\ce{Na+}$ hinaus und zwei $\ce{K+}$ hinein.
+
+## Aktionspotenzial
+
+```graph
+x: 0..5
+y: -95..60
+xname: t in ms
+yname: Spannung in mV
+f: -70 + 105*exp(-((x-1.5)/(x<1.5 ? 0.35 : 0.42))^2) - 13*exp(-((x-2.7)/0.6)^2) | Membranspannung (schematisch)
+f: -50 | Schwelle, etwa −50 mV
+```
+
+1. **Schwelle:** Erreicht die Spannung am Axonhügel etwa −50 mV, öffnen sich spannungsgesteuerte $\ce{Na+}$-Kanäle.
+2. **Depolarisation:** $\ce{Na+}$ strömt ein, die Spannung springt auf etwa +30 mV.
+3. **Repolarisation:** $\ce{Na+}$-Kanäle schließen, $\ce{K+}$-Kanäle sind nun offen, $\ce{K+}$ strömt aus.
+4. **Hyperpolarisation:** Kurz sinkt die Spannung unter das Ruhepotenzial.
+5. **Refraktärzeit:** Die $\ce{Na+}$-Kanäle sind kurz nicht erregbar. Darum läuft das Signal nur in eine Richtung.
+
+> Merke: Alles-oder-nichts-Gesetz: Wird die Schwelle überschritten, läuft das Aktionspotenzial immer gleich hoch ab. Die Stärke eines Reizes steckt in der *Häufigkeit*, nicht in der Höhe.
+
+An Axonen mit Myelinscheide entstehen Aktionspotenziale nur an den Schnürringen. Die Erregung springt von Ring zu Ring (**saltatorisch**) und erreicht bis zu etwa 100 m/s, ohne Myelin oft nur um 1 m/s.
+
+## Synapse
+
+Das Signal muss über einen Spalt zur nächsten Zelle:
+
+1. Das Aktionspotenzial öffnet $\ce{Ca^2+}$-Kanäle im Endknöpfchen.
+2. $\ce{Ca^2+}$ lässt Vesikel mit der Membran verschmelzen, **Neurotransmitter** wie Acetylcholin gelangen in den Spalt.
+3. Sie binden an Rezeptoren der Empfängerzelle und öffnen dort Ionenkanäle.
+4. Je nach Kanal entsteht ein erregendes (EPSP) oder hemmendes Potenzial (IPSP).
+5. Enzyme bauen den Transmitter ab, oder er wird wieder aufgenommen.
+
+> Fehler: Die Natrium-Kalium-Pumpe erzeugt nicht die Repolarisation. Dafür sind geöffnete $\ce{K+}$-Kanäle verantwortlich. Die Pumpe arbeitet viel langsamer und sichert die Konzentrationen auf Dauer.
+
+## Aufgaben
+? Ein Reiz wird stärker. Was ändert sich an den Aktionspotenzialen, was nicht?
+! Ihre Höhe und Dauer bleiben gleich (Alles-oder-nichts). Ihre Anzahl pro Sekunde steigt. Die Refraktärzeit setzt eine Obergrenze.
+? Ein Signal läuft mit 80 m/s über 1,0 m vom Rückenmark zum Fuß. Wie lange braucht es? Wie lange bei 1,0 m/s?
+! $t = \frac{1{,}0}{80} = 0{,}0125\ \text{s} = 12{,}5\ \text{ms}$. Ohne Myelin bei 1,0 m/s wäre es 1 s, viel zu langsam für schnelle Reaktionen.
+? Das Gift des Kugelfischs (Tetrodotoxin) blockiert spannungsgesteuerte $\ce{Na+}$-Kanäle. Was sind die Folgen?
+! Keine Depolarisation, also keine Aktionspotenziale. Nerven können Muskeln nicht mehr ansteuern, es kommt zu Lähmungen bis hin zum Atemstillstand.
+? Bestimmte Nervengifte hemmen das Enzym, das Acetylcholin abbaut. Was geschieht an der Muskelsynapse?
+! Acetylcholin bleibt im Spalt und reizt die Rezeptoren dauerhaft. Es kommt zu Krämpfen und anschließend zu Lähmung, auch der Atemmuskulatur.
+
+## Karten
+- Ruhepotenzial :: Etwa −70 mV, innen negativ, vor allem durch ausströmendes $\ce{K+}$
+- Natrium-Kalium-Pumpe :: 3 $\ce{Na+}$ hinaus, 2 $\ce{K+}$ hinein, pro ATP
+- Depolarisation :: Einstrom von $\ce{Na+}$, Spannung wird positiv
+- Repolarisation :: Ausstrom von $\ce{K+}$ durch geöffnete Kanäle
+- Alles-oder-nichts-Gesetz :: Über der Schwelle läuft das Aktionspotenzial immer gleich ab
+- Saltatorische Erregungsleitung :: Erregung springt von Schnürring zu Schnürring, dadurch sehr schnell
+- Welches Ion löst die Transmitterausschüttung aus? :: $\ce{Ca^2+}$
+- EPSP und IPSP :: Erregendes und hemmendes Potenzial an der Empfängerzelle
+
+# Mitose und Meiose
+id: mitose-meiose
+bereich: Genetik
+stufe: 9-12
+kurz: Du unterscheidest die beiden Zellteilungen, benennst die Phasen und erklärst, wie genetische Vielfalt entsteht.
+suche: Zellteilung, Chromosom, Chromatid, diploid, haploid, Prophase, Metaphase, Anaphase, Telophase, Interphase, Crossing-over, Keimzellen, Trisomie 21, Zellzyklus, Karyogramm
+verwandt: bio/zelle, bio/dna-replikation, bio/mendel-vererbung
+
+Jeder Mensch beginnt als eine Zelle. Damit daraus ein Körper wird, braucht es Teilungen, die exakt kopieren. Damit Kinder sich von ihren Eltern unterscheiden, braucht es eine zweite Art, die halbiert und mischt.
+
+## Chromosomen
+
+Menschliche Körperzellen haben 46 Chromosomen, je 23 von Mutter und Vater. Sie sind **diploid** (2n). Zueinander gehörende Chromosomen heißen **homolog**: gleiche Gene, aber eventuell verschiedene Varianten. Ei- und Samenzellen sind **haploid** (n) mit 23 Chromosomen.
+
+Vor jeder Teilung wird die DNA verdoppelt. Ein Chromosom besteht danach aus zwei identischen **Schwesterchromatiden**, die am Centromer zusammenhängen.
+
+```svg Mitose ergibt zwei gleiche Zellen, Meiose vier verschiedene mit halbem Satz
+<svg viewBox="0 0 560 290"><text class="s-tb" x="130" y="22" text-anchor="middle">Mitose</text><text class="s-tb" x="415" y="22" text-anchor="middle">Meiose</text><circle class="s-a" cx="130" cy="65" r="28"/><text class="s-t" x="130" y="70" text-anchor="middle">2n</text><path class="s-line" d="M114 95L88 148M95.1 142.4L88 148L88.1 139"/><path class="s-line" d="M146 95L172 148M171.9 139L172 148L164.9 142.4"/><circle class="s-a" cx="80" cy="178" r="28"/><circle class="s-a" cx="180" cy="178" r="28"/><text class="s-t" x="80" y="183" text-anchor="middle">2n</text><text class="s-t" x="180" y="183" text-anchor="middle">2n</text><text class="s-t" x="130" y="238" text-anchor="middle">2 gleiche Zellen</text><circle class="s-a" cx="415" cy="65" r="28"/><text class="s-t" x="415" y="70" text-anchor="middle">2n</text><path class="s-line" d="M394 88L366 112M374.7 109.7L366 112L369.6 103.8"/><path class="s-line" d="M436 88L464 112M460.4 103.8L464 112L455.3 109.7"/><circle class="s-b" cx="350" cy="136" r="24"/><circle class="s-b" cx="480" cy="136" r="24"/><text class="s-t" x="350" y="141" text-anchor="middle">n</text><text class="s-t" x="480" y="141" text-anchor="middle">n</text><path class="s-line" d="M340 161L325 188M332.4 182.8L325 188L325.5 179"/><path class="s-line" d="M360 161L375 188M374.5 179L375 188L367.6 182.8"/><path class="s-line" d="M470 161L455 188M462.4 182.8L455 188L455.5 179"/><path class="s-line" d="M490 161L505 188M504.5 179L505 188L497.6 182.8"/><circle class="s-c" cx="318" cy="210" r="19"/><circle class="s-c" cx="382" cy="210" r="19"/><circle class="s-c" cx="448" cy="210" r="19"/><circle class="s-c" cx="512" cy="210" r="19"/><text class="s-t" x="318" y="215" text-anchor="middle">n</text><text class="s-t" x="382" y="215" text-anchor="middle">n</text><text class="s-t" x="448" y="215" text-anchor="middle">n</text><text class="s-t" x="512" y="215" text-anchor="middle">n</text><text class="s-t" x="415" y="254" text-anchor="middle">4 verschiedene Zellen</text><text class="s-tm" x="280" y="105" text-anchor="middle">Meiose I trennt Homologe</text><text class="s-tm" x="253" y="150" text-anchor="middle">Meiose II</text><text class="s-tm" x="253" y="167" text-anchor="middle">trennt</text><text class="s-tm" x="253" y="184" text-anchor="middle">Chromatiden</text></svg>
+```
+
+## Die Mitose
+
+Die meiste Zeit verbringt die Zelle in der **Interphase**: Sie wächst, arbeitet und verdoppelt in der S-Phase ihre DNA. Dann folgen:
+
+1. **Prophase:** Chromosomen verdichten sich, die Kernhülle löst sich auf, der Spindelapparat entsteht.
+2. **Metaphase:** Die Chromosomen ordnen sich in der Mitte an.
+3. **Anaphase:** Die Chromatiden werden getrennt und zu den Polen gezogen.
+4. **Telophase:** Neue Kernhüllen bilden sich, anschließend teilt sich das Plasma (Cytokinese).
+
+> Tipp: Merkwort **P-M-A-T**: Prophase, Metaphase (Mitte), Anaphase (auseinander), Telophase.
+
+## Die Meiose
+
+Sie läuft nur bei der Bildung der Keimzellen ab und umfasst zwei Teilungen nach *einer* Verdopplung.
+
+- **Meiose I (Reduktionsteilung):** Homologe Chromosomen lagern sich zu Paaren und werden getrennt. Der Chromosomensatz halbiert sich.
+- **Meiose II:** Die Chromatiden werden getrennt, ähnlich wie bei der Mitose.
+
+Für Vielfalt sorgen drei Mechanismen:
+
+- **Zufällige Verteilung** der Paare: beim Menschen $2^{23} \approx 8{,}4$ Millionen Kombinationen pro Keimzelle.
+- **Crossing-over:** Homologe Chromosomen tauschen in der Prophase I Abschnitte aus.
+- **Befruchtung:** Der Zufall bestimmt, welche Keimzellen sich treffen.
+
+| | Mitose | Meiose |
+|---|---|---|
+| Zweck | Wachstum, Erneuerung | Keimzellen |
+| Teilungen | 1 | 2 |
+| Tochterzellen | 2, diploid, erbgleich | 4, haploid, verschieden |
+| Homologe paaren sich | nein | ja |
+
+> Fehler: Nach der Meiose I sind die Zellen bereits haploid, obwohl jedes Chromosom noch aus zwei Chromatiden besteht. Gezählt werden Chromosomen, also Centromere, nicht Chromatiden.
+
+Trennt sich ein Paar nicht (**Non-Disjunction**), hat die Keimzelle ein Chromosom zu viel oder zu wenig. Ist Chromosom 21 nach der Befruchtung dreifach vorhanden, entsteht das Down-Syndrom (Trisomie 21).
+
+## Aufgaben
+? Eine Zelle hat 2n = 8 Chromosomen. Wie viele Chromosomen und Chromatiden hat sie a) in der Metaphase der Mitose, b) pro Zelle nach Meiose I, c) pro Zelle nach Meiose II?
+! a) 8 Chromosomen, 16 Chromatiden. b) 4 Chromosomen, 8 Chromatiden. c) 4 Chromosomen mit je einem Chromatid, also 4.
+? In einem Präparat siehst du Chromosomen in einer Reihe in der Zellmitte. Welche Phase ist das? Was folgt?
+! Metaphase. Danach trennt die Anaphase die Schwesterchromatiden und zieht sie zu den Polen.
+? Warum wäre es ein Problem, wenn Keimzellen durch Mitose entstünden?
+! Sie wären diploid. Nach der Befruchtung hätte das Kind 92 Chromosomen, und die Zahl würde sich in jeder Generation verdoppeln.
+? Das Krebsmittel Paclitaxel verhindert den Abbau der Spindelfasern. Warum trifft es vor allem Tumorzellen, und warum fallen auch Haare aus?
+! Ohne funktionierenden Spindelapparat bleibt die Mitose stecken, die Zelle stirbt. Tumorzellen teilen sich häufig und sind besonders betroffen. Zellen der Haarwurzeln teilen sich ebenfalls oft.
+
+## Karten
+- Diploid und haploid :: Doppelter Chromosomensatz (2n) und einfacher Satz (n)
+- Ergebnis der Mitose :: Zwei erbgleiche diploide Tochterzellen
+- Ergebnis der Meiose :: Vier genetisch verschiedene haploide Zellen
+- Was wird in der Meiose I getrennt? :: Die homologen Chromosomen
+- Was wird in der Meiose II getrennt? :: Die Schwesterchromatiden
+- Crossing-over :: Austausch von Abschnitten zwischen homologen Chromosomen in der Prophase I
+- Phasen der Mitose :: Prophase, Metaphase, Anaphase, Telophase
+- Ursache der Trisomie 21 :: Meist fehlerhafte Trennung der Chromosomen in der Meiose
+
+# Mendel und die Vererbung beim Menschen
+id: mendel-vererbung
+bereich: Genetik
+stufe: 9-12
+kurz: Kreuzungsschemata aufstellen, Wahrscheinlichkeiten berechnen und Stammbäume sicher auswerten.
+suche: mendelsche Regeln, dominant, rezessiv, Allel, Genotyp, Phänotyp, homozygot, heterozygot, Uniformitätsregel, Spaltungsregel, Stammbaumanalyse, autosomal, gonosomal, X-chromosomal, Bluter, Blutgruppen
+verwandt: bio/mitose-meiose, bio/dna-replikation, bio/evolution
+
+Gregor Mendel kreuzte im 19. Jahrhundert Tausende Erbsenpflanzen und zählte die Nachkommen. Aus den Zahlen leitete er Regeln ab, lange bevor jemand wusste, was ein Gen ist.
+
+## Die Fachsprache
+
+- **Allel:** Variante eines Gens. Jeder Mensch hat von den meisten Genen zwei.
+- **Genotyp:** die Allele, zum Beispiel Aa. **Phänotyp:** das sichtbare Merkmal.
+- **Homozygot** (reinerbig): zwei gleiche Allele, AA oder aa. **Heterozygot** (mischerbig): Aa.
+- **Dominant** (Großbuchstabe) setzt sich schon einfach vorhanden durch, **rezessiv** (Kleinbuchstabe) nur doppelt.
+
+## Die drei Regeln
+
+1. **Uniformitätsregel:** Kreuzt man zwei reinerbige Eltern, die sich in einem Merkmal unterscheiden, sind alle Nachkommen in diesem Merkmal gleich.
+2. **Spaltungsregel:** Kreuzt man diese Nachkommen untereinander, spaltet sich das Merkmal auf, beim dominant-rezessiven Erbgang im Verhältnis 3 : 1.
+3. **Unabhängigkeitsregel:** Verschiedene Merkmale werden unabhängig vererbt. Das gilt nur, wenn die Gene auf verschiedenen Chromosomen liegen oder weit voneinander entfernt sind.
+
+> Beispiel: Gelbe Erbsen (A) sind dominant über grüne (a). Kreuzung Aa × Aa:
+>
+> | | A | a |
+> |---|---|---|
+> | **A** | AA gelb | Aa gelb |
+> | **a** | Aa gelb | aa grün |
+>
+> Genotypen 1 : 2 : 1, Phänotypen 3 gelb : 1 grün.
+
+Beim **intermediären** Erbgang liegt der Mischling dazwischen: Rote und weiße Wunderblumen ergeben rosa. Bei **Kodominanz** treten beide Merkmale auf, etwa bei der Blutgruppe AB. Das AB0-System hat drei Allele: A und B sind kodominant, 0 ist rezessiv.
+
+Eine **Rückkreuzung** mit einem reinerbig rezessiven Partner (aa) verrät, ob ein dominantes Merkmal rein- oder mischerbig vorliegt.
+
+## Stammbäume auswerten
+
+```svg Zwei gesunde Eltern (1, 2) haben eine betroffene Tochter (4). Kreis: weiblich, Quadrat: männlich, gefüllt: betroffen.
+<svg viewBox="0 0 560 220"><path class="s-line" d="M205 50H345M275 50V110M165 110H385M165 110V140M275 110V140M385 110V140"/><rect class="s-paper" x="165" y="30" width="40" height="40"/><rect class="s-line" x="165" y="30" width="40" height="40"/><circle class="s-paper" cx="365" cy="50" r="20"/><circle class="s-line" cx="365" cy="50" r="20"/><rect class="s-paper" x="145" y="140" width="40" height="40"/><rect class="s-line" x="145" y="140" width="40" height="40"/><circle class="s-b" cx="275" cy="160" r="20"/><circle class="s-line" cx="275" cy="160" r="20"/><circle class="s-paper" cx="385" cy="160" r="20"/><circle class="s-line" cx="385" cy="160" r="20"/><text class="s-t" x="185" y="55" text-anchor="middle">1</text><text class="s-t" x="365" y="55" text-anchor="middle">2</text><text class="s-t" x="165" y="165" text-anchor="middle">3</text><text class="s-t" x="275" y="165" text-anchor="middle">4</text><text class="s-t" x="385" y="165" text-anchor="middle">5</text><text class="s-t" x="150" y="55" text-anchor="end">Aa</text><text class="s-t" x="398" y="55">Aa</text><text class="s-t" x="275" y="202" text-anchor="middle">aa</text></svg>
+```
+
+Geh in dieser Reihenfolge vor:
+
+1. **Dominant oder rezessiv?** Zwei Gesunde haben ein betroffenes Kind: rezessiv. Zwei Betroffene haben ein gesundes Kind: dominant.
+2. **Autosomal oder X-chromosomal?** Beim X-chromosomal-rezessiven Erbgang gibt ein betroffener Vater das X an alle Töchter weiter. Hat eine betroffene Tochter einen *gesunden* Vater, ist dieser Erbgang ausgeschlossen.
+3. **Genotypen eintragen** und auf Widersprüche prüfen.
+
+Im Bild ist die Tochter betroffen, der Vater gesund. Der Erbgang ist also autosomal-rezessiv.
+
+| Erbgang | Beispiel |
+|---|---|
+| autosomal-rezessiv | Mukoviszidose, Phenylketonurie |
+| autosomal-dominant | Chorea Huntington |
+| X-chromosomal-rezessiv | Bluterkrankheit, Rot-Grün-Schwäche |
+
+Männer haben nur ein X-Chromosom. Ein rezessives Allel darauf wirkt sich deshalb sofort aus. Frauen mit einem solchen Allel sind meist gesunde **Konduktorinnen**.
+
+> Fehler: „Dominant“ heißt nicht „häufig“ oder „gesund“. Und 25 % Wahrscheinlichkeit bedeutet nicht, dass von vier Kindern genau eines betroffen ist. Bei jedem Kind wird neu gewürfelt.
+
+## Aufgaben
+? Zwei Eltern haben die Blutgruppen A und B, ihr Kind hat 0. Welche Genotypen haben die Eltern, und welche Blutgruppen sind möglich?
+! Das Kind hat 00, also trägt jeder Elternteil ein 0: A0 und B0. Mögliche Kinder: AB, A0, B0, 00, also Gruppen AB, A, B und 0 mit je 25 %.
+? Person 5 im Stammbaum ist gesund. Mit welcher Wahrscheinlichkeit trägt sie das Allel a?
+! Aus Aa × Aa entstehen AA, Aa, Aa, aa. Da sie gesund ist, fällt aa weg. Von drei gleich wahrscheinlichen Fällen sind zwei Aa: $\frac23$.
+? Eine Konduktorin der Bluterkrankheit und ein gesunder Mann erwarten ein Kind. Wie groß ist die Wahrscheinlichkeit, dass es betroffen ist?
+! Mögliche Kinder: $X^A X^A$, $X^A X^a$, $X^A Y$, $X^a Y$. Betroffen ist nur $X^a Y$, also 25 %. Unter den Söhnen sind es 50 %, unter den Töchtern 0 %.
+? Zwei Erbsenpflanzen mit dem Genotyp AaBb werden gekreuzt (Gene unabhängig). Wie groß ist der Anteil der Nachkommen, die beide rezessiven Merkmale zeigen? Wie lautet das Phänotypenverhältnis?
+! $\frac14 \cdot \frac14 = \frac{1}{16}$. Verhältnis: $9 : 3 : 3 : 1$.
+
+## Karten
+- Allel :: Variante eines Gens
+- Genotyp und Phänotyp :: Genetische Ausstattung und sichtbares Merkmal
+- Homozygot und heterozygot :: Zwei gleiche und zwei verschiedene Allele
+- Spaltungsregel (dominant-rezessiv) :: Verhältnis der Phänotypen 3 : 1 in der zweiten Tochtergeneration
+- Zwei gesunde Eltern, betroffenes Kind: Erbgang? :: Rezessiv
+- Rückkreuzung :: Kreuzung mit aa, um AA von Aa zu unterscheiden
+- Konduktorin :: Gesunde Überträgerin eines X-chromosomal-rezessiven Allels
+- Beispiel für Kodominanz :: Blutgruppe AB
+
+# DNA: Aufbau und Replikation
+id: dna-replikation
+bereich: Genetik
+stufe: 10-12
+kurz: Doppelhelix, Basenpaarung und das semikonservative Kopieren der DNA mit allen beteiligten Enzymen.
+suche: DNS, Doppelhelix, Nukleotid, Adenin, Thymin, Guanin, Cytosin, Desoxyribose, Helicase, DNA-Polymerase, Ligase, Primer, Okazaki-Fragmente, Meselson Stahl, Chargaff, Watson Crick
+verwandt: bio/proteinbiosynthese, bio/mitose-meiose, bio/mutation-gentechnik
+
+In fast jeder deiner Zellen stecken rund zwei Meter DNA. Der Aufbau ist erstaunlich einfach und verrät sofort, wie das Molekül kopiert wird.
+
+## Aufbau
+
+Die DNA besteht aus **Nukleotiden**. Jedes enthält drei Teile: den Zucker Desoxyribose, eine Phosphatgruppe und eine der vier Basen Adenin (A), Thymin (T), Guanin (G) oder Cytosin (C).
+
+Zucker und Phosphat bilden das Rückgrat. Zwei Stränge winden sich zur **Doppelhelix**, die Basen zeigen nach innen und paaren sich über Wasserstoffbrücken.
+
+```svg Ausschnitt aus der DNA, zur Übersicht nicht verdrillt gezeichnet
+<svg viewBox="0 0 560 230"><rect class="s-d" x="80" y="45" width="400" height="16" rx="5"/><rect class="s-d" x="80" y="169" width="400" height="16" rx="5"/><rect class="s-a" x="105" y="61" width="44" height="48"/><rect class="s-b" x="105" y="121" width="44" height="48"/><rect class="s-c" x="185" y="61" width="44" height="48"/><rect class="s-paper" x="185" y="121" width="44" height="48"/><rect class="s-line" x="185" y="121" width="44" height="48"/><rect class="s-b" x="265" y="61" width="44" height="48"/><rect class="s-a" x="265" y="121" width="44" height="48"/><rect class="s-paper" x="345" y="61" width="44" height="48"/><rect class="s-line" x="345" y="61" width="44" height="48"/><rect class="s-c" x="345" y="121" width="44" height="48"/><rect class="s-a" x="425" y="61" width="44" height="48"/><rect class="s-b" x="425" y="121" width="44" height="48"/><path class="s-line" d="M121 109V121M133 109V121M197 109V121M207 109V121M217 109V121M281 109V121M293 109V121M357 109V121M367 109V121M377 109V121M441 109V121M453 109V121"/><text class="s-tb" x="127" y="90" text-anchor="middle">A</text><text class="s-tb" x="127" y="150" text-anchor="middle">T</text><text class="s-tb" x="207" y="90" text-anchor="middle">G</text><text class="s-tb" x="207" y="150" text-anchor="middle">C</text><text class="s-tb" x="287" y="90" text-anchor="middle">T</text><text class="s-tb" x="287" y="150" text-anchor="middle">A</text><text class="s-tb" x="367" y="90" text-anchor="middle">C</text><text class="s-tb" x="367" y="150" text-anchor="middle">G</text><text class="s-tb" x="447" y="90" text-anchor="middle">A</text><text class="s-tb" x="447" y="150" text-anchor="middle">T</text><text class="s-t" x="60" y="58" text-anchor="middle">5′</text><text class="s-t" x="500" y="58" text-anchor="middle">3′</text><text class="s-t" x="60" y="182" text-anchor="middle">3′</text><text class="s-t" x="500" y="182" text-anchor="middle">5′</text><text class="s-tm" x="280" y="34" text-anchor="middle">Zucker-Phosphat-Rückgrat</text><text class="s-tm" x="280" y="212" text-anchor="middle">A und T: 2 Wasserstoffbrücken, G und C: 3 Wasserstoffbrücken</text></svg>
+```
+
+> Merke: A paart mit T, G paart mit C. Die Stränge sind **komplementär** und **antiparallel**: Der eine läuft von 5′ nach 3′, der andere umgekehrt.
+
+Aus der Paarung folgt die Regel von Chargaff: Doppelsträngige DNA enthält gleich viel A wie T und gleich viel G wie C.
+
+Die Struktur veröffentlichten James Watson und Francis Crick 1953. Entscheidend dafür waren Röntgenaufnahmen von Rosalind Franklin und Raymond Gosling.
+
+| | DNA | RNA |
+|---|---|---|
+| Zucker | Desoxyribose | Ribose |
+| Basen | A, T, G, C | A, **U** (Uracil), G, C |
+| Stränge | meist zwei | meist einer |
+
+## Replikation
+
+Vor jeder Zellteilung wird die DNA verdoppelt. Jede neue Doppelhelix besteht aus einem alten und einem neuen Strang, das nennt man **semikonservativ**. Meselson und Stahl bewiesen es 1958 mit schwerem Stickstoff $\ce{^{15}N}$.
+
+1. Die **Helicase** trennt die Stränge, es entsteht die Replikationsgabel.
+2. Eine **Primase** setzt kurze RNA-Stücke als Startpunkte (**Primer**).
+3. Die **DNA-Polymerase** ergänzt passende Nukleotide, aber nur in Richtung 5′ nach 3′.
+4. Der **Leitstrang** entsteht durchgehend. Der **Folgestrang** wird stückweise in Gegenrichtung gebildet, die Teile heißen **Okazaki-Fragmente**.
+5. Die Primer werden durch DNA ersetzt, die **Ligase** verknüpft die Lücken.
+
+Die Polymerase liest Korrektur. Zusammen mit weiteren Reparatursystemen bleibt etwa ein Fehler auf eine Milliarde Basen übrig.
+
+> Fehler: Die Richtungen nicht verwechseln. Die Polymerase *liest* die Vorlage von 3′ nach 5′ und *baut* den neuen Strang von 5′ nach 3′.
+
+## Aufgaben
+? Ergänze den komplementären Strang zu 5′-ATG CCA GTT-3′ und schreibe ihn ebenfalls in Richtung 5′ nach 3′.
+! Gegenüber liegt 3′-TAC GGT CAA-5′. Umgedreht gelesen: 5′-AAC TGG CAT-3′.
+? Eine DNA enthält 22 % Adenin. Wie groß sind die Anteile der anderen Basen?
+! T ebenfalls 22 %. Für G und C bleiben $100 - 44 = 56$ %, also je 28 %.
+? Bakterien wachsen lange in $\ce{^{15}N}$ und werden dann in $\ce{^{14}N}$ umgesetzt. Welche DNA findet man nach einer und nach zwei Teilungsrunden?
+! Nach einer Runde: nur mittelschwere DNA (je ein schwerer und ein leichter Strang). Nach zwei: zur Hälfte mittelschwer, zur Hälfte leicht. Das passt nur zum semikonservativen Modell.
+? Warum schmilzt DNA mit vielen G-C-Paaren erst bei höherer Temperatur?
+! G und C sind durch drei Wasserstoffbrücken verbunden, A und T nur durch zwei. Zusätzlich stapeln sich G-C-Paare stabiler. Um die Stränge zu trennen, ist mehr Energie nötig.
+
+## Karten
+- Bestandteile eines Nukleotids :: Zucker, Phosphat, Base
+- Basenpaare der DNA :: A mit T (2 Wasserstoffbrücken), G mit C (3)
+- Antiparallel :: Die beiden Stränge laufen in entgegengesetzter Richtung (5′ nach 3′ und 3′ nach 5′)
+- Semikonservative Replikation :: Jede neue Doppelhelix enthält einen alten und einen neuen Strang
+- Helicase :: Trennt die beiden DNA-Stränge
+- DNA-Polymerase :: Baut den neuen Strang von 5′ nach 3′
+- Okazaki-Fragmente :: Teilstücke des Folgestrangs, die die Ligase verknüpft
+- Unterschiede der RNA zur DNA :: Ribose statt Desoxyribose, Uracil statt Thymin, meist einzelsträngig
+
+# Proteinbiosynthese
+id: proteinbiosynthese
+bereich: Genetik
+stufe: 10-12
+kurz: Vom Gen zum Protein: Transkription, Spleißen und Translation, mit einem Beispiel zum Mitrechnen.
+suche: Transkription, Translation, mRNA, tRNA, Ribosom, Codon, Anticodon, genetischer Code, Codesonne, Spleißen, Exon, Intron, RNA-Polymerase, Genexpression, Lac-Operon
+verwandt: bio/dna-replikation, bio/mutation-gentechnik, bio/enzyme, bio/zelle
+
+Die DNA bleibt im Zellkern, die Proteine entstehen außerhalb an den Ribosomen. Dazwischen vermittelt eine Abschrift, die mRNA. Dieser Weg heißt Proteinbiosynthese.
+
+## Überblick
+
+```svg Informationsfluss an einem kurzen Beispiel
+<svg viewBox="0 0 560 270"><text class="s-tb" x="20" y="45">DNA</text><text class="s-tm" x="20" y="63">Matrizenstrang</text><text class="s-tb" x="20" y="138">mRNA</text><text class="s-tb" x="20" y="228">Protein</text><text class="s-t" x="150" y="50">3′</text><text class="s-t" x="150" y="138">5′</text><text class="s-t" x="528" y="50">5′</text><text class="s-t" x="528" y="138">3′</text><rect class="s-a" x="170" y="28" width="80" height="34" rx="5"/><rect class="s-a" x="258" y="28" width="80" height="34" rx="5"/><rect class="s-a" x="346" y="28" width="80" height="34" rx="5"/><rect class="s-a" x="434" y="28" width="80" height="34" rx="5"/><text class="s-tb" x="210" y="50" text-anchor="middle">T A C</text><text class="s-tb" x="298" y="50" text-anchor="middle">G G A</text><text class="s-tb" x="386" y="50" text-anchor="middle">A A A</text><text class="s-tb" x="474" y="50" text-anchor="middle">A T T</text><rect class="s-b" x="170" y="116" width="80" height="34" rx="5"/><rect class="s-b" x="258" y="116" width="80" height="34" rx="5"/><rect class="s-b" x="346" y="116" width="80" height="34" rx="5"/><rect class="s-b" x="434" y="116" width="80" height="34" rx="5"/><text class="s-tb" x="210" y="138" text-anchor="middle">A U G</text><text class="s-tb" x="298" y="138" text-anchor="middle">C C U</text><text class="s-tb" x="386" y="138" text-anchor="middle">U U U</text><text class="s-tb" x="474" y="138" text-anchor="middle">U A A</text><circle class="s-c" cx="210" cy="223" r="25"/><circle class="s-c" cx="298" cy="223" r="25"/><circle class="s-c" cx="386" cy="223" r="25"/><path class="s-line" d="M235 223H273M323 223H361"/><text class="s-t" x="210" y="228" text-anchor="middle">Met</text><text class="s-t" x="298" y="228" text-anchor="middle">Pro</text><text class="s-t" x="386" y="228" text-anchor="middle">Phe</text><text class="s-t" x="474" y="228" text-anchor="middle">Stopp</text><path class="s-la" d="M298 66L298 112M301.9 103.9L298 112L294.1 103.9"/><text class="s-t" x="310" y="94">Transkription</text><path class="s-la" d="M298 154L298 194M301.9 185.9L298 194L294.1 185.9"/><text class="s-t" x="310" y="178">Translation</text></svg>
+```
+
+## Transkription: DNA wird zu mRNA
+
+1. Die **RNA-Polymerase** bindet an den **Promotor**, eine Startregion vor dem Gen.
+2. Sie öffnet die Doppelhelix und liest den **Matrizenstrang** von 3′ nach 5′.
+3. Sie baut die mRNA von 5′ nach 3′. Statt Thymin wird **Uracil** eingebaut.
+4. Am Terminator endet die Abschrift.
+
+Bei Eukaryoten entsteht zuerst eine Vorstufe. Sie wird noch im Kern bearbeitet: Eine Kappe und ein Poly-A-Schwanz schützen die Enden. Beim **Spleißen** werden die **Introns** herausgeschnitten und die **Exons** verbunden. Durch alternatives Spleißen kann ein Gen mehrere Proteine liefern. Beim Menschen reichen deshalb rund 20 000 proteincodierende Gene.
+
+## Der genetische Code
+
+Drei Basen der mRNA bilden ein **Codon** und stehen für eine Aminosäure. Aus vier Basen ergeben sich $4^3 = 64$ Codons für 20 Aminosäuren. Der Code ist:
+
+- **degeneriert:** Mehrere Codons können dieselbe Aminosäure bedeuten.
+- **eindeutig:** Jedes Codon bedeutet nur eine Aminosäure.
+- **kommafrei und nicht überlappend:** Gelesen wird lückenlos in Dreierschritten.
+- **fast universell:** Er gilt mit wenigen Ausnahmen für alle Lebewesen.
+
+Start ist meist **AUG** (Methionin), Stopp sind **UAA, UAG** und **UGA**.
+
+## Translation: mRNA wird zu Protein
+
+1. **Start:** Das Ribosom lagert sich an die mRNA an, die Start-tRNA bindet an AUG.
+2. **Verlängerung:** Jede **tRNA** trägt an einem Ende ihr **Anticodon**, am anderen die dazu passende Aminosäure. Passt das Anticodon, wird die Aminosäure an die Kette geknüpft. Das Ribosom rückt ein Codon weiter.
+3. **Ende:** Bei einem Stoppcodon löst sich die fertige Kette. Sie faltet sich zum funktionsfähigen Protein.
+
+> Fehler: Die Codesonne liest man mit der *mRNA* von innen nach außen, nicht mit der DNA und nicht mit dem Anticodon. Prüf vorher, welcher DNA-Strang gegeben ist und in welcher Richtung er steht. Achtung bei den Namen: Der *codogene* Strang ist der Matrizenstrang, der *codierende* Strang ist der andere.
+
+> Tipp: Ist der *Nicht*matrizenstrang (5′ nach 3′) gegeben, ersetzt du einfach T durch U und hast die mRNA.
+
+Nicht jedes Gen ist immer aktiv. Bakterien schalten etwa die Gene zum Abbau von Milchzucker (**lac-Operon**) nur ein, wenn Lactose da ist: Dann löst sich ein Repressor von der DNA und gibt den Weg für die Polymerase frei.
+
+## Aufgaben
+? Der Matrizenstrang lautet 3′-TAC AAA CCG ATC-5′. Gib die mRNA und die Aminosäuren an. (UUU = Phe, GGC = Gly, UAG = Stopp)
+! mRNA: 5′-AUG UUU GGC UAG-3′. Aminosäuren: Met, Phe, Gly, dann Stopp.
+? Ein Protein besteht aus 300 Aminosäuren. Wie viele Basen der reifen mRNA codieren dafür mindestens?
+! $300 \cdot 3 = 900$ Basen, dazu 3 für das Stoppcodon, also 903.
+? Vergleiche die Proteinbiosynthese von Bakterien und Menschen in zwei Punkten.
+! Bakterien haben keinen Zellkern, die Translation beginnt schon während der Transkription. Beim Menschen sind beide Schritte räumlich getrennt. Außerdem entfällt bei Bakterien in der Regel das Spleißen, weil ihre Gene fast nie Introns enthalten.
+? Welches Anticodon gehört zum Codon 5′-GCA-3′?
+! Komplementär und antiparallel: 3′-CGU-5′.
+
+## Karten
+- Transkription :: Umschreiben eines Gens in mRNA, durch die RNA-Polymerase
+- Translation :: Übersetzung der mRNA in eine Aminosäurekette am Ribosom
+- Codon :: Drei aufeinanderfolgende Basen der mRNA, stehen für eine Aminosäure
+- Startcodon :: AUG (Methionin)
+- Stoppcodons :: UAA, UAG, UGA
+- Spleißen :: Introns werden herausgeschnitten, Exons verbunden
+- Aufgabe der tRNA :: Bringt mit dem passenden Anticodon die richtige Aminosäure
+- Degenerierter Code :: Mehrere Codons stehen für dieselbe Aminosäure
+
+# Mutationen und Gentechnik
+id: mutation-gentechnik
+bereich: Genetik
+stufe: 10-13
+kurz: Welche Mutationen es gibt, wie PCR und CRISPR/Cas9 arbeiten und wie man gentechnische Eingriffe bewertet.
+suche: Punktmutation, Leserasterverschiebung, Missense, Nonsense, Mutagene, PCR, Gelelektrophorese, Restriktionsenzym, Plasmid, CRISPR, Genschere, genetischer Fingerabdruck, transgen, Sichelzellanämie, Insulin
+verwandt: bio/proteinbiosynthese, bio/dna-replikation, bio/evolution
+
+Eine Mutation ist eine dauerhafte Veränderung der DNA. Sie kann eine Krankheit auslösen, völlig folgenlos bleiben oder die Grundlage neuer Eigenschaften sein. Die Gentechnik ändert DNA gezielt.
+
+## Arten von Mutationen
+
+| Ebene | Veränderung | Beispiel |
+|---|---|---|
+| Genmutation | einzelne oder wenige Basen | Sichelzellanämie |
+| Chromosomenmutation | Teilstück fehlt, ist verdoppelt, umgedreht oder versetzt | Katzenschrei-Syndrom |
+| Genommutation | Zahl der Chromosomen | Trisomie 21 |
+
+Bei Punktmutationen kommt es auf die Folge für das Protein an:
+
+- **Stumm:** Das neue Codon steht für dieselbe Aminosäure.
+- **Missense:** Eine andere Aminosäure wird eingebaut.
+- **Nonsense:** Es entsteht ein Stoppcodon, das Protein bricht ab.
+- **Leserasterverschiebung:** Eine Base geht verloren oder kommt hinzu. Alle folgenden Codons ändern sich, meist mit schweren Folgen.
+
+> Beispiel: Bei der Sichelzellanämie wird im Gen für β-Globin aus dem Codon GAG (Glutaminsäure) GUG (Valin). Eine einzige Base verändert das Hämoglobin so, dass die roten Blutkörperchen sichelförmig werden.
+
+Auslöser sind Fehler bei der Replikation und **Mutagene** wie UV-Strahlung, Röntgenstrahlung oder Stoffe im Tabakrauch. Vererbt werden nur Mutationen in **Keimzellen**, nicht solche in Körperzellen.
+
+> Fehler: Mutationen entstehen zufällig, nicht weil ein Lebewesen sie „braucht“. Bakterien werden nicht durch das Antibiotikum resistent, sondern resistente Mutanten überleben es.
+
+## PCR: DNA vervielfältigen
+
+Die Polymerase-Kettenreaktion macht aus wenigen Molekülen Millionen. Jeder Zyklus hat drei Schritte:
+
+1. **Denaturierung** bei etwa 95 °C: Die Stränge trennen sich.
+2. **Anlagerung** bei etwa 50 bis 65 °C: Kurze Primer binden an die gesuchte Stelle.
+3. **Verlängerung** bei etwa 72 °C: Eine hitzestabile Polymerase (Taq) ergänzt die Stränge.
+
+Im Idealfall verdoppelt sich die Menge jedes Mal: Nach $n$ Zyklen sind es $2^n$ Kopien. In der **Gelelektrophorese** trennt man die Stücke dann nach Länge. DNA ist negativ geladen und wandert zum Pluspol, kurze Stücke kommen weiter. So entsteht auch der genetische Fingerabdruck.
+
+## Gene übertragen und verändern
+
+**Klassisch:** Restriktionsenzyme schneiden DNA an bestimmten Sequenzen, Ligase fügt ein Gen in ein **Plasmid** ein, Bakterien nehmen es auf. So produzieren Bakterien seit den 1980er-Jahren menschliches Insulin.
+
+**CRISPR/Cas9:** Eine **Leit-RNA** führt das Enzym **Cas9** zu einer passenden Stelle im Erbgut, die neben einer kurzen Erkennungssequenz (PAM) liegen muss. Cas9 schneidet beide Stränge. Die Zelle repariert den Bruch, dabei wird das Gen entweder ausgeschaltet oder mit einer mitgelieferten Vorlage verändert. Emmanuelle Charpentier und Jennifer Doudna erhielten dafür 2020 den Nobelpreis für Chemie. Eine erste Therapie gegen Sichelzellanämie auf dieser Grundlage wurde Ende 2023 zugelassen.
+
+## Bewerten
+
+In Prüfungen sollst du oft abwägen. Unterscheide dabei:
+
+- **Somatische Therapie** verändert Körperzellen einer behandelten Person. **Keimbahntherapie** verändert alle Nachkommen und ist in Deutschland verboten.
+- Sachargumente (Heilungschancen, ungewollte Schnitte) und Wertargumente (Selbstbestimmung, Gerechtigkeit, Schutz kommender Generationen).
+
+Ein gutes Urteil nennt beide Seiten, gewichtet sie und begründet die Entscheidung.
+
+## Aufgaben
+? Die mRNA lautet AUG GAA UGC. Welche Mutationsart liegt vor, wenn daraus a) AUG GAG UGC, b) AUG UAA UGC, c) AUG AAU GC wird? (GAA und GAG = Glu)
+! a) Stumme Mutation, GAG bedeutet ebenfalls Glu. b) Nonsense-Mutation, UAA ist ein Stoppcodon. c) Leserasterverschiebung: Ein G wurde entfernt, alle folgenden Tripletts sind verändert.
+? Wie viele Kopien entstehen im Idealfall aus einem DNA-Molekül in 30 PCR-Zyklen?
+! $2^{30} \approx 1{,}07 \cdot 10^9$, also gut eine Milliarde.
+? Warum ist der Verlust von drei Basen oft weniger schlimm als der Verlust von einer?
+! Drei Basen entsprechen einem Codon. Fehlen sie, bleibt das Leseraster erhalten, meist fehlt nur eine Aminosäure. Bei einer fehlenden Base ändert sich alles danach.
+? Auf einem Gel liegt Bande X weiter vom Startpunkt entfernt als Bande Y. Was folgt daraus?
+! X besteht aus kürzeren DNA-Stücken. Sie wandern leichter durch die Poren des Gels und legen in derselben Zeit mehr Strecke zurück.
+
+## Karten
+- Drei Ebenen von Mutationen :: Gen-, Chromosomen- und Genommutation
+- Stumme Mutation :: Neues Codon, aber gleiche Aminosäure
+- Nonsense-Mutation :: Es entsteht ein vorzeitiges Stoppcodon
+- Leserasterverschiebung :: Einfügen oder Verlust von Basen, deren Zahl nicht durch drei teilbar ist
+- Drei Schritte der PCR :: Denaturierung, Anlagerung der Primer, Verlängerung
+- Wohin wandert DNA im Gel? :: Zum Pluspol, kurze Stücke am weitesten
+- CRISPR/Cas9 :: Leit-RNA führt das Schneideenzym Cas9 an eine bestimmte DNA-Stelle
+- Welche Mutationen werden vererbt? :: Nur solche in Keimzellen
+
+# Evolution
+id: evolution
+bereich: Evolution
+stufe: 9-13
+kurz: Variation, Selektion und Artbildung verstehen, Belege nennen und Angepasstheit richtig erklären.
+suche: Darwin, Lamarck, natürliche Selektion, Mutation, Rekombination, Gendrift, Isolation, Artbildung, Homologie, Analogie, Fossilien, Stammbaum, Hardy-Weinberg, Fitness, synthetische Evolutionstheorie
+verwandt: bio/mutation-gentechnik, bio/mendel-vererbung, bio/oekosystem
+
+Warum haben Wale Fingerknochen? Warum werden Bakterien resistent? Die Evolutionstheorie beantwortet beides mit demselben Mechanismus. Charles Darwin veröffentlichte ihn 1859 in „On the Origin of Species“.
+
+## Der Mechanismus
+
+1. **Variation:** Die Individuen einer Population unterscheiden sich. Neue Varianten entstehen durch Mutation, neue Kombinationen durch Rekombination.
+2. **Vererbung:** Ein Teil der Unterschiede ist erblich.
+3. **Überproduktion:** Es gibt mehr Nachkommen, als überleben können.
+4. **Selektion:** Wer besser zur Umwelt passt, hinterlässt im Schnitt mehr Nachkommen. Seine Allele werden häufiger.
+
+> Merke: Evolution ist die Änderung der Allelhäufigkeiten in einer *Population* über Generationen. Einzelne Lebewesen entwickeln sich nicht.
+
+**Fitness** bedeutet Fortpflanzungserfolg, nicht Stärke. Neben der Selektion wirkt der Zufall: Bei der **Gendrift** ändern sich Häufigkeiten ohne Vorteil, besonders in kleinen Populationen, etwa wenn wenige Tiere eine Insel besiedeln (Gründereffekt).
+
+> Fehler: „Die Giraffe hat einen langen Hals bekommen, um an die Blätter zu kommen“ ist falsch formuliert. Richtig: Tiere mit zufällig etwas längerem Hals hatten mehr Nachkommen, über viele Generationen wurden lange Hälse häufiger. Die Vorstellung, erworbene Eigenschaften würden vererbt, geht auf Jean-Baptiste de Lamarck zurück.
+
+## Wie neue Arten entstehen
+
+Nach dem biologischen Artbegriff gehören Lebewesen zu einer Art, wenn sie sich unter natürlichen Bedingungen kreuzen und fruchtbare Nachkommen haben.
+
+**Allopatrische Artbildung** ist der häufigste Weg:
+
+1. Eine Barriere (Gebirge, Meer) trennt eine Population.
+2. Mutation, Selektion und Gendrift wirken auf beiden Seiten verschieden.
+3. Irgendwann paaren sich die Gruppen auch bei erneutem Kontakt nicht mehr erfolgreich (reproduktive Isolation).
+
+Ohne räumliche Trennung spricht man von **sympatrischer** Artbildung, etwa durch Vervielfachung des Chromosomensatzes bei Pflanzen. Entstehen aus einer Stammart viele spezialisierte Arten, heißt das **adaptive Radiation**. Bekanntes Beispiel: die Darwinfinken auf Galápagos.
+
+## Belege und Verwandtschaft
+
+```svg Vereinfachter Stammbaum der Wirbeltiere. Beschriftet sind neue gemeinsame Merkmale.
+<svg viewBox="0 0 560 270"><path class="s-line" d="M40 235L460 60M130 197.500L130 60M235 153.750L235 60M340 110L340 60"/><circle class="s-b" cx="85" cy="216.250" r="6"/><circle class="s-b" cx="182.500" cy="175.625" r="6"/><circle class="s-b" cx="287.500" cy="131.875" r="6"/><circle class="s-b" cx="400" cy="85" r="6"/><text class="s-tb" x="130" y="46" text-anchor="middle">Hai</text><text class="s-tb" x="235" y="46" text-anchor="middle">Frosch</text><text class="s-tb" x="340" y="46" text-anchor="middle">Eidechse</text><text class="s-tb" x="460" y="46" text-anchor="middle">Mensch</text><text class="s-t" x="98" y="236">Kiefer</text><text class="s-t" x="196" y="195">vier Gliedmaßen</text><text class="s-t" x="301" y="151">Embryo in schützender Eihülle (Amnion)</text><text class="s-t" x="414" y="104">Haare, Milchdrüsen</text></svg>
+```
+
+- **Fossilien** zeigen Abfolgen und Übergangsformen wie *Archaeopteryx* mit Federn und Zähnen.
+- **Homologien** sind Ähnlichkeiten durch gemeinsame Abstammung: Menschenarm, Fledermausflügel und Walflosse haben denselben Bauplan.
+- **Analogien** beruhen auf ähnlicher Anpassung ohne enge Verwandtschaft: Vogelflügel und Insektenflügel. Sie sind *kein* Beleg für Verwandtschaft.
+- **DNA-Vergleiche:** Je ähnlicher die Sequenzen, desto jünger der letzte gemeinsame Vorfahr.
+- **Rudimente** sind Reste früherer Organe, etwa das Steißbein des Menschen.
+
+## Hardy-Weinberg (Oberstufe)
+
+In einer sehr großen Population ohne Selektion, Mutation, Wanderung und mit zufälliger Paarung bleiben die Allelhäufigkeiten $p$ und $q$ konstant:
+
+$$ p + q = 1, \qquad p^2 + 2pq + q^2 = 1 $$
+
+Weichen echte Werte davon ab, wirkt ein Evolutionsfaktor.
+
+## Aufgaben
+? Formuliere evolutionsbiologisch richtig: „Der Birkenspanner wurde dunkel, weil die Bäume durch Ruß dunkel wurden.“
+! Es gab durch Mutation bereits einzelne dunkle Falter. Auf rußigen Stämmen wurden sie seltener von Vögeln gefressen als helle und hatten mehr Nachkommen. Das Allel für dunkle Färbung wurde deshalb häufiger.
+? Homolog oder analog? a) Grabhand des Maulwurfs und Grabbein der Maulwurfsgrille, b) Menschenarm und Pferdevorderbein.
+! a) Analog: verschiedene Baupläne (Knochen im Inneren gegen Außenskelett), gleiche Funktion. b) Homolog: gleicher Grundbauplan mit Oberarmknochen, Elle, Speiche und Handknochen, verschiedene Funktion.
+? Eine rezessive Krankheit tritt bei einem von 2500 Neugeborenen auf. Wie viele Menschen sind ungefähr Überträger?
+! $q^2 = \frac{1}{2500}$, also $q = 0{,}02$ und $p = 0{,}98$. $2pq = 2 \cdot 0{,}98 \cdot 0{,}02 \approx 0{,}039$, das ist etwa jeder 25. Mensch.
+? Warum sollte man ein verschriebenes Antibiotikum nicht nach eigenem Ermessen einnehmen oder weitergeben?
+! Jeder Einsatz tötet empfindliche Bakterien und lässt widerstandsfähige übrig, die sich ohne Konkurrenz vermehren. Unnötige oder falsch dosierte Einnahme verstärkt diese Selektion. Dauer und Dosis bestimmt deshalb die Ärztin oder der Arzt.
+
+## Karten
+- Definition Evolution :: Änderung der Allelhäufigkeiten einer Population über Generationen
+- Natürliche Selektion :: Besser angepasste Individuen haben im Schnitt mehr Nachkommen
+- Gendrift :: Zufällige Änderung der Allelhäufigkeiten, stark in kleinen Populationen
+- Homologie :: Ähnlichkeit durch gemeinsame Abstammung
+- Analogie :: Ähnlichkeit durch ähnliche Anpassung ohne enge Verwandtschaft
+- Allopatrische Artbildung :: Neue Arten entstehen nach räumlicher Trennung
+- Fitness in der Evolutionsbiologie :: Fortpflanzungserfolg
+- Hardy-Weinberg-Gleichung :: $p^2 + 2pq + q^2 = 1$
+
+# Ökosysteme: Nahrungsnetze, Energie, Kreisläufe
+id: oekosystem
+bereich: Ökologie
+stufe: 7-12
+kurz: Wie Energie und Stoffe durch ein Ökosystem fließen, wie Räuber und Beute zusammenhängen und was es stört.
+suche: Biotop, Biozönose, Produzenten, Konsumenten, Destruenten, Nahrungskette, Nahrungspyramide, Kohlenstoffkreislauf, Stickstoffkreislauf, Räuber-Beute, Lotka-Volterra, ökologische Nische, Konkurrenz, Treibhauseffekt, Eutrophierung, abiotische Faktoren
+verwandt: bio/fotosynthese, bio/evolution, bio/zellatmung
+
+Ein Teich, ein Wald, ein Aquarium: In jedem Ökosystem hängen alle Bewohner voneinander ab. Zwei Fragen helfen dir, es zu verstehen: Wo kommt die Energie her, und wohin gehen die Stoffe?
+
+## Grundbegriffe
+
+- **Biotop:** der Lebensraum mit seinen **abiotischen** Faktoren (Licht, Temperatur, Wasser, pH-Wert).
+- **Biozönose:** alle Lebewesen darin. Ihre Einflüsse aufeinander sind **biotische** Faktoren.
+- **Ökosystem:** Biotop und Biozönose zusammen.
+- **Ökologische Nische:** alle Ansprüche und Beziehungen einer Art, sozusagen ihr „Beruf“, nicht nur ihre „Adresse“.
+
+Nach dem **Konkurrenzausschlussprinzip** können zwei Arten mit völlig gleicher Nische nicht dauerhaft nebeneinander leben.
+
+## Energie fließt, Stoffe kreisen
+
+```svg Nahrungspyramide: Von Stufe zu Stufe bleiben nur rund 10 % der Energie
+<svg viewBox="0 0 560 270"><path class="s-c" d="M60 230L105 180H335L380 230Z"/><path class="s-a" d="M108 176L148 132H292L332 176Z"/><path class="s-b" d="M151 128L187 88H253L289 128Z"/><path class="s-d" d="M190 84L220 50L250 84Z"/><text class="s-tb" x="220" y="211" text-anchor="middle">Produzenten</text><text class="s-tb" x="220" y="160" text-anchor="middle">Pflanzenfresser</text><text class="s-tb" x="220" y="113" text-anchor="middle">Räuber</text><text class="s-t" x="395" y="211">10 000 kJ, z. B. Gras</text><text class="s-t" x="350" y="160">1000 kJ, z. B. Heuschrecke</text><text class="s-t" x="310" y="113">100 kJ, z. B. Frosch</text><text class="s-t" x="268" y="74">10 kJ, z. B. Storch (Endkonsument)</text></svg>
+```
+
+- **Produzenten** (Pflanzen, Algen) bauen mit Lichtenergie Biomasse auf.
+- **Konsumenten** fressen andere Lebewesen.
+- **Destruenten** (Bakterien, Pilze) zersetzen tote Biomasse und machen Mineralstoffe wieder verfügbar.
+
+Bei jeder Stufe geht der größte Teil der Energie durch Zellatmung als Wärme verloren oder wird nicht gefressen und verdaut. Als Faustregel bleiben etwa 10 % übrig. Deshalb sind Nahrungsketten selten länger als vier oder fünf Glieder, und deshalb braucht Fleisch viel mehr Fläche als pflanzliche Nahrung.
+
+> Merke: Energie durchströmt ein Ökosystem nur einmal und muss ständig von der Sonne nachgeliefert werden. Stoffe wie Kohlenstoff und Stickstoff werden wiederverwendet.
+
+**Kohlenstoffkreislauf:** Fotosynthese holt $\ce{CO2}$ aus der Luft, Atmung und Zersetzung geben es zurück. Durch das Verbrennen von Kohle, Öl und Gas gelangt zusätzlicher Kohlenstoff in die Luft, der Millionen Jahre gebunden war. Das verstärkt den Treibhauseffekt.
+
+## Räuber und Beute
+
+```graph
+x: 0..20
+y: 0..110
+xname: Zeit in Jahren
+yname: Anzahl (schematisch)
+f: 60+35*sin(2*pi*x/10) | Beute
+f: 32+18*sin(2*pi*(x-2)/10) | Räuber
+```
+
+Die **Lotka-Volterra-Regeln** beschreiben das Muster:
+
+1. Beide Bestände schwanken regelmäßig, der Räuber folgt der Beute zeitversetzt.
+2. Die Mittelwerte bleiben langfristig gleich.
+3. Werden beide gleich stark vermindert, erholt sich die Beute schneller als der Räuber.
+
+> Fehler: Räuber rotten ihre Beute normalerweise nicht aus. Wird sie knapp, finden sie zu wenig Nahrung, ihre Zahl sinkt, und die Beute erholt sich. Das Modell gilt aber nur vereinfacht für zwei Arten. In echten Nahrungsnetzen wirken viele Einflüsse zugleich.
+
+## Störungen
+
+Gelangt zu viel Dünger in einen See (**Eutrophierung**), vermehren sich Algen stark. Sterben sie ab, zersetzen Bakterien sie und verbrauchen dabei den Sauerstoff am Grund. Fische ersticken, der See kann „umkippen“. Artenreiche Systeme verkraften Störungen meist besser, weil mehrere Arten ähnliche Aufgaben übernehmen können.
+
+## Aufgaben
+? Gegeben ist die Kette Alge, Wasserfloh, Rotauge, Hecht. Die Algen binden 50 000 kJ. Wie viel kommt nach der 10-%-Regel beim Hecht an?
+! Drei Übergänge: $50\,000 \cdot 0{,}1^3 = 50\ \text{kJ}$.
+? In einem Garten werden Blattläuse und Marienkäfer mit einem Insektizid gleich stark dezimiert. Was erwartest du einige Wochen später?
+! Nach der dritten Lotka-Volterra-Regel erholen sich die Blattläuse schneller, denn sie vermehren sich rasch und haben weniger Feinde. Der Befall kann stärker werden als zuvor.
+? Warum ist ein Ökosystem ohne Destruenten auf Dauer nicht lebensfähig?
+! Tote Biomasse würde sich anhäufen, Mineralstoffe blieben darin gebunden. Den Pflanzen fehlten bald Stickstoff und Phosphor, damit bräche die Grundlage der Nahrungskette weg.
+? Schadstoffe wie DDT finden sich in Greifvögeln in viel höherer Konzentration als im Wasser. Erkläre.
+! Der Stoff ist fettlöslich und wird kaum abgebaut oder ausgeschieden. Auf jeder Stufe frisst ein Tier viele Beutetiere und sammelt deren Schadstoff an. Die Konzentration steigt entlang der Nahrungskette (Biomagnifikation).
+? Kohlmeise und Blaumeise leben im selben Wald. Wieso verdrängen sie sich nicht?
+! Ihre Nischen unterscheiden sich: Die leichtere Blaumeise sucht vor allem an dünnen Zweigen Nahrung, die Kohlmeise eher am Stamm, an dicken Ästen und am Boden. So sinkt die Konkurrenz (Konkurrenzvermeidung).
+
+## Karten
+- Ökosystem :: Biotop (Lebensraum) und Biozönose (Lebensgemeinschaft) zusammen
+- Produzenten, Konsumenten, Destruenten :: Bauen Biomasse auf, fressen sie, zersetzen sie
+- 10-%-Regel :: Nur etwa ein Zehntel der Energie gelangt auf die nächste Stufe
+- Ökologische Nische :: Gesamtheit der Ansprüche und Beziehungen einer Art
+- Erste Lotka-Volterra-Regel :: Räuber- und Beutebestände schwanken periodisch und zeitversetzt
+- Dritte Lotka-Volterra-Regel :: Nach gleicher Verminderung erholt sich die Beute schneller
+- Eutrophierung :: Überdüngung eines Gewässers mit Algenblüte und Sauerstoffmangel
+- Energie und Stoffe im Vergleich :: Energie fließt einmal durch, Stoffe kreisen

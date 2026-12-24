@@ -248,7 +248,7 @@ const fqGradeName = (g) => (g === 'basics' ? '⭐ Basics' : `Klasse ${g}`);
 function fqModeList(subj, S) {
   fqs.grade = fqs.grade || {};
   const grades = S.grades || [];
-  let cur = fqs.grade[subj] ?? 'alle';
+  let cur = fqs.grade[subj] ?? (grades.find((g) => String(g) === String(parseInt(state.profile?.grade, 10))) || 'alle');
   if (cur !== 'alle' && !grades.some((g) => String(g) === String(cur))) cur = 'alle';
   const bestOf = (m) => (fqs.scores[`${subj}-${m.id}`] || [])[0];
   const stars = (sc) => (sc >= 150 ? 3 : sc >= 100 ? 2 : 1);

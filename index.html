@@ -28,19 +28,20 @@
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="preload" href="vendor/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=4.1">
-  <link rel="stylesheet" href="schrift.css?v=4.1">
-  <link rel="stylesheet" href="look.css?v=4.1">
-  <link rel="stylesheet" href="sprachen.css?v=4.1">
-  <link rel="stylesheet" href="plan.css?v=4.1">
-  <link rel="stylesheet" href="faecher8.css?v=4.1">
-  <link rel="stylesheet" href="labor.css?v=4.1">
-  <link rel="stylesheet" href="lernen.css?v=4.1">
-  <link rel="stylesheet" href="spiele.css?v=4.1">
-  <link rel="stylesheet" href="heute.css?v=4.1">
-  <link rel="stylesheet" href="rechner.css?v=4.1">
-  <link rel="stylesheet" href="neu.css?v=4.1">
-  <link rel="stylesheet" href="wissen.css?v=4.1">
+  <link rel="stylesheet" href="styles.css?v=4.2">
+  <link rel="stylesheet" href="schrift.css?v=4.2">
+  <link rel="stylesheet" href="look.css?v=4.2">
+  <link rel="stylesheet" href="sprachen.css?v=4.2">
+  <link rel="stylesheet" href="plan.css?v=4.2">
+  <link rel="stylesheet" href="faecher8.css?v=4.2">
+  <link rel="stylesheet" href="labor.css?v=4.2">
+  <link rel="stylesheet" href="lernen.css?v=4.2">
+  <link rel="stylesheet" href="spiele.css?v=4.2">
+  <link rel="stylesheet" href="heute.css?v=4.2">
+  <link rel="stylesheet" href="rechner.css?v=4.2">
+  <link rel="stylesheet" href="neu.css?v=4.2">
+  <link rel="stylesheet" href="wissen.css?v=4.2">
+  <link rel="stylesheet" href="ansicht.css?v=4.2">
   <script>
     /* iPhone und iPad vergrößern beim Antippen eines Feldes die ganze Seite und merken sich das. Dann lässt sich alles hin- und herschieben.
        maximum-scale=1 verhindert das und setzt eine alte Vergrößerung zurück. In Safari geht Zoomen mit zwei Fingern weiterhin. */
@@ -218,6 +219,7 @@
       <div class="td-grid">
         <div class="td-a">
           <div id="today-hero"></div>
+          <div id="today-blick"></div>
           <div id="today-day"></div>
           <div id="today-hw"></div>
           <div id="today-testlist"></div>
@@ -232,7 +234,7 @@
     </section>
 
     <!-- Wissen: Lernzettel, Suche, Lernen lernen (wissen.js) -->
-    <section id="view-wissen" class="view" data-title="Lernzettel" hidden>
+    <section id="view-wissen" class="view" data-title="Lernen" hidden>
       <div id="wissen-main"></div>
     </section>
 
@@ -427,11 +429,6 @@
       <div id="flix-shop"></div>
       <div id="rewards-insta"></div>
       <div class="card">
-        <h2 id="focus-h">Fokus-Timer</h2>
-        <p class="muted small">Lernen ohne Ablenkung, mit fester Zeit. Wenn du durchhältst, bekommst du Münzen.</p>
-        <div class="row gap wrap" id="focus-start"></div>
-      </div>
-      <div class="card">
         <h2>So verdienst du Münzen</h2>
         <ul class="list compact earn-list">
           <li><span class="earn">+10</span> Hausaufgabe abhaken</li>
@@ -451,6 +448,16 @@
         <h3 class="mini">App-Farben</h3>
         <div class="shop-grid" id="shop-colors"></div>
       </div>
+    </section>
+
+    <!-- Fokus-Timer (fokus.js) -->
+    <section id="view-fokus" class="view" data-title="Fokus-Timer" hidden>
+      <div id="fokus-main"></div>
+    </section>
+
+    <!-- Alles zum Ausprobieren und Üben (entdecken.js) -->
+    <section id="view-probieren" class="view" data-title="Entdecken" hidden>
+      <div id="probieren-main"></div>
     </section>
 
     <!-- Karteikarten -->
@@ -589,7 +596,7 @@
 
       <p class="ui-label">Extras</p>
       <div class="ui-group">
-        <button class="ui-row set-go" data-go="rewards"><i data-ic="trophy" data-tile="#ffb300"></i><span class="ui-row-t"><b>Belohnungen</b><small>Level, Shop und Fokus</small></span><span class="ui-chev"><i data-ic="chevron-right"></i></span></button>
+        <button class="ui-row set-go" data-go="rewards"><i data-ic="trophy" data-tile="#ffb300"></i><span class="ui-row-t"><b>Belohnungen</b><small>Level, Münzen und Shop</small></span><span class="ui-chev"><i data-ic="chevron-right"></i></span></button>
         <button class="ui-row" id="share-app" type="button"><i data-ic="share" data-tile="var(--blue)"></i><span class="ui-row-t"><b>Freunden zeigen</b><small>Mit dem Code LEOPOLD gibt es 200 Münzen</small></span><span class="ui-chev"><i data-ic="chevron-right"></i></span></button>
         <p class="set-note" id="share-reward" hidden></p>
         <details class="set">
@@ -624,7 +631,7 @@
       </div>
       <div class="set-foot">
         <img src="icons/icon-192.png" alt="" width="44" height="44">
-        <p class="muted small center">NextClassmate · Version 4.1 <span class="beta-badge">Beta</span></p>
+        <p class="muted small center">NextClassmate · Version 4.2 <span class="beta-badge">Beta</span></p>
       </div>
       </div>
     </section>
@@ -632,7 +639,7 @@
 
   <nav class="nc-tabs" aria-label="Hauptbereiche">
     <button data-view="today" class="active"><i data-ic="house"></i><span>Heute</span></button>
-    <button data-view="wissen"><i data-ic="library"></i><span>Lernzettel</span></button>
+    <button data-view="wissen"><i data-ic="library"></i><span>Lernen</span></button>
     <button data-view="ueben"><i data-ic="layers"></i><span>Üben</span></button>
     <button data-view="timetable"><i data-ic="calendar-days"></i><span>Plan</span></button>
     <button id="tab-menu" aria-label="Alle Bereiche" aria-expanded="false"><i data-ic="menu"></i><span>Mehr</span></button>
@@ -647,8 +654,11 @@
     <button class="nn-search" id="nn-search"><i data-ic="search"></i><span>Suchen</span><kbd>/</kbd></button>
     <div class="nn-scroll">
       <button data-view="today"><i data-ic="house"></i><span>Heute</span></button>
-      <button data-view="wissen"><i data-ic="library"></i><span>Lernzettel</span></button>
+      <button data-view="wissen"><i data-ic="library"></i><span>Lernen</span></button>
       <button data-view="ueben"><i data-ic="layers"></i><span>Üben</span></button>
+      <button data-view="probieren"><i data-ic="shapes"></i><span>Entdecken</span></button>
+      <button data-view="spiele"><i data-ic="gamepad-2"></i><span>Spiele</span></button>
+      <button data-view="rewards"><i data-ic="trophy"></i><span>Belohnungen</span></button>
       <p class="nn-sec">Planen</p>
       <button data-view="timetable"><i data-ic="calendar-days"></i><span>Stundenplan</span></button>
       <button data-view="homework"><i data-ic="notebook-pen"></i><span>Hausaufgaben</span></button>
@@ -658,7 +668,7 @@
       <p class="nn-sec">Werkzeuge</p>
       <button data-go="rechner"><i data-ic="calculator"></i><span>Rechner</span></button>
       <button data-view="font"><i data-ic="signature"></i><span>Meine Schrift</span></button>
-      <button data-go="fokus"><i data-ic="timer"></i><span>Fokus-Timer</span></button>
+      <button data-view="fokus"><i data-ic="timer"></i><span>Fokus-Timer</span></button>
       <button data-hilfe><i data-ic="circle-help"></i><span>Hilfe</span></button>
       <p class="nn-sec">Fächer</p>
       <div class="nn-faecher">
@@ -862,27 +872,15 @@
 
   <!-- Dialog: Fokus-Timer -->
   <dialog id="dlg-focus" class="focus-dlg">
-    <canvas id="focus-scene" class="focus-scene" aria-hidden="true"></canvas>
-    <form method="dialog" class="focus-ui">
-      <p class="focus-label" id="focus-label">Fokus</p>
-      <div class="focus-ring" id="focus-ring">
-        <svg viewBox="0 0 240 240" aria-hidden="true">
-          <defs><linearGradient id="fr-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="#fff" stop-opacity=".55"/></linearGradient></defs>
-          <circle cx="120" cy="120" r="104" class="fr-track"/>
-          <circle cx="120" cy="120" r="104" class="fr-bar" id="fr-bar" pathLength="1000"/>
-          <circle cx="120" cy="16" r="7" class="fr-head" id="fr-head"/>
-        </svg>
-        <div class="fr-center">
-          <span id="focus-time">25:00</span>
-          <small id="focus-sub">Du schaffst das</small>
-        </div>
+    <form method="dialog" class="fk-run">
+      <header><span id="fk-r-phase">Fokus</span><b id="fk-r-task"></b></header>
+      <div class="fk-ring">
+        <svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="112"/><circle cx="120" cy="120" r="112" id="fk-r-bar" pathLength="1000"/></svg>
+        <div><time id="focus-time" role="timer">25:00</time><small id="fk-r-end"></small></div>
       </div>
-      <p class="focus-reward" id="focus-reward"></p>
-      <div class="sound-row" id="focus-sounds" aria-label="Hintergrund-Geräusch"></div>
-      <div class="focus-actions">
-        <button value="stop" class="btn focus-stop">Abbrechen</button>
-      </div>
-      <div class="focus-done" id="focus-done" hidden><b>Geschafft!</b><span id="focus-done-text"></span></div>
+      <div class="fk-dots" id="fk-r-dots" aria-hidden="true"></div>
+      <div class="fk-btns"><button type="button" class="btn fk-main" id="fk-r-pause"></button><button type="button" class="btn" id="fk-r-stop">Beenden</button></div>
+      <div class="sound-row" id="focus-sounds" role="group" aria-label="Hintergrundgeräusch"></div>
     </form>
   </dialog>
 
@@ -1110,76 +1108,79 @@
 
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=4.1"></script>
-  <script src="icons.js?v=4.1"></script>
-  <script src="ferien-data.js?v=4.1"></script>
-  <script src="heute.js?v=4.1"></script>
-  <script src="app.js?v=4.1"></script>
-  <script src="wissen-lesen.js?v=4.1"></script>
-  <script src="wissen.js?v=4.1"></script>
-  <script src="scan.js?v=4.1"></script>
-  <script src="plan.js?v=4.1"></script>
-  <script src="schrift.js?v=4.1"></script>
-  <script src="rechner.js?v=4.1"></script>
-  <script src="calc.js?v=4.1"></script>
-  <script src="calc2.js?v=4.1"></script>
-  <script src="music.js?v=4.1"></script>
-  <script src="music2.js?v=4.1"></script>
-  <script src="music3.js?v=4.1"></script>
-  <script src="mathsprint.js?v=4.1"></script>
-  <script src="geo-data.js?v=4.1"></script>
-  <script src="quizarten.js?v=4.1"></script>
-  <script src="faecher.js?v=4.1"></script>
-  <script src="lernspiele.js?v=4.1"></script>
-  <script src="faecher2.js?v=4.1"></script>
-  <script src="englisch2.js?v=4.1"></script>
-  <script src="chemie.js?v=4.1"></script>
-  <script src="chemie2.js?v=4.1"></script>
-  <script src="bio2.js?v=4.1"></script>
-  <script src="bio3.js?v=4.1"></script>
-  <script src="mathe3.js?v=4.1"></script>
-  <script src="mathe4.js?v=4.1"></script>
-  <script src="deutsch3.js?v=4.1"></script>
-  <script src="faecher3.js?v=4.1"></script>
-  <script src="physik.js?v=4.1"></script>
-  <script src="faecher4.js?v=4.1"></script>
-  <script src="faecher5.js?v=4.1"></script>
-  <script src="faecher6.js?v=4.1"></script>
-  <script src="faecher7.js?v=4.1"></script>
-  <script src="sprachen.js?v=4.1"></script>
-  <script src="latein2.js?v=4.1"></script>
-  <script src="englisch3.js?v=4.1"></script>
-  <script src="deutsch4.js?v=4.1"></script>
-  <script src="franzoesisch2.js?v=4.1"></script>
-  <script src="spanisch2.js?v=4.1"></script>
-  <script src="insta.js?v=4.1"></script>
-  <script src="werkzeug.js?v=4.1"></script>
-  <script src="mathe5.js?v=4.1"></script>
-  <script src="mathe6.js?v=4.1"></script>
-  <script src="physik2.js?v=4.1"></script>
-  <script src="info2.js?v=4.1"></script>
-  <script src="chemie3.js?v=4.1"></script>
-  <script src="bio4.js?v=4.1"></script>
-  <script src="spiele.js?v=4.1"></script>
-  <script src="arcade.js?v=4.1"></script>
-  <script src="cooldown.js?v=4.1"></script>
-  <script src="vorschau.js?v=4.1"></script>
-  <script src="geo-world.js?v=4.1"></script>
-  <script src="geo.js?v=4.1"></script>
-  <script src="geo2.js?v=4.1"></script>
-  <script src="bausteine8.js?v=4.1"></script>
-  <script src="geo3.js?v=4.1"></script>
-  <script src="geschichte8.js?v=4.1"></script>
-  <script src="religion8.js?v=4.1"></script>
-  <script src="politik8.js?v=4.1"></script>
-  <script src="kunst8.js?v=4.1"></script>
-  <script src="musik8.js?v=4.1"></script>
-  <script src="fragen2.js?v=4.1"></script>
-  <script src="mascot.js?v=4.1"></script>
-  <script src="flix2.js?v=4.1"></script>
-  <script src="karten.js?v=4.1"></script>
-  <script src="tages.js?v=4.1"></script>
-  <script src="retention.js?v=4.1"></script>
-  <script src="hilfe.js?v=4.1"></script>
+  <script src="config.js?v=4.2"></script>
+  <script src="icons.js?v=4.2"></script>
+  <script src="ferien-data.js?v=4.2"></script>
+  <script src="heute.js?v=4.2"></script>
+  <script src="fokus.js?v=4.2"></script>
+  <script src="app.js?v=4.2"></script>
+  <script src="wissen-lesen.js?v=4.2"></script>
+  <script src="wissen.js?v=4.2"></script>
+  <script src="scan.js?v=4.2"></script>
+  <script src="plan.js?v=4.2"></script>
+  <script src="schrift.js?v=4.2"></script>
+  <script src="rechner.js?v=4.2"></script>
+  <script src="calc.js?v=4.2"></script>
+  <script src="calc2.js?v=4.2"></script>
+  <script src="music.js?v=4.2"></script>
+  <script src="music2.js?v=4.2"></script>
+  <script src="music3.js?v=4.2"></script>
+  <script src="mathsprint.js?v=4.2"></script>
+  <script src="geo-data.js?v=4.2"></script>
+  <script src="quizarten.js?v=4.2"></script>
+  <script src="faecher.js?v=4.2"></script>
+  <script src="lernspiele.js?v=4.2"></script>
+  <script src="faecher2.js?v=4.2"></script>
+  <script src="englisch2.js?v=4.2"></script>
+  <script src="chemie.js?v=4.2"></script>
+  <script src="chemie2.js?v=4.2"></script>
+  <script src="bio2.js?v=4.2"></script>
+  <script src="bio3.js?v=4.2"></script>
+  <script src="mathe3.js?v=4.2"></script>
+  <script src="mathe4.js?v=4.2"></script>
+  <script src="deutsch3.js?v=4.2"></script>
+  <script src="faecher3.js?v=4.2"></script>
+  <script src="physik.js?v=4.2"></script>
+  <script src="faecher4.js?v=4.2"></script>
+  <script src="faecher5.js?v=4.2"></script>
+  <script src="faecher6.js?v=4.2"></script>
+  <script src="faecher7.js?v=4.2"></script>
+  <script src="sprachen.js?v=4.2"></script>
+  <script src="latein2.js?v=4.2"></script>
+  <script src="englisch3.js?v=4.2"></script>
+  <script src="deutsch4.js?v=4.2"></script>
+  <script src="franzoesisch2.js?v=4.2"></script>
+  <script src="spanisch2.js?v=4.2"></script>
+  <script src="insta.js?v=4.2"></script>
+  <script src="werkzeug.js?v=4.2"></script>
+  <script src="mathe5.js?v=4.2"></script>
+  <script src="mathe6.js?v=4.2"></script>
+  <script src="physik2.js?v=4.2"></script>
+  <script src="info2.js?v=4.2"></script>
+  <script src="chemie3.js?v=4.2"></script>
+  <script src="bio4.js?v=4.2"></script>
+  <script src="spiele.js?v=4.2"></script>
+  <script src="arcade.js?v=4.2"></script>
+  <script src="cooldown.js?v=4.2"></script>
+  <script src="vorschau.js?v=4.2"></script>
+  <script src="geo-world.js?v=4.2"></script>
+  <script src="geo.js?v=4.2"></script>
+  <script src="geo2.js?v=4.2"></script>
+  <script src="bausteine8.js?v=4.2"></script>
+  <script src="geo3.js?v=4.2"></script>
+  <script src="geschichte8.js?v=4.2"></script>
+  <script src="religion8.js?v=4.2"></script>
+  <script src="politik8.js?v=4.2"></script>
+  <script src="kunst8.js?v=4.2"></script>
+  <script src="musik8.js?v=4.2"></script>
+  <script src="fragen2.js?v=4.2"></script>
+  <script src="mascot.js?v=4.2"></script>
+  <script src="flix2.js?v=4.2"></script>
+  <script src="karten.js?v=4.2"></script>
+  <script src="tages.js?v=4.2"></script>
+  <script src="retention.js?v=4.2"></script>
+  <script src="entdecken.js?v=4.2"></script>
+  <script src="themen.js?v=4.2"></script>
+  <script src="hilfe.js?v=4.2"></script>
 </body>
 </html>

@@ -254,25 +254,24 @@ function renderUeben() {
   if (!wMix.stufe) wMix.stufe = wMeineStufe();
   const sel = el('select', { 'aria-label': 'Fach', onchange: (e) => { wMix.fach = e.target.value || null; } }, el('option', { value: '' }, Object.keys(state.subjects).some((s) => fachOf(s)) ? 'Meine Fächer' : 'Alle Fächer'), Object.entries(W_FAECHER).map(([k, n]) => el('option', { value: k, selected: wMix.fach === k }, n)));
   const st = el('select', { 'aria-label': 'Klassenstufe', onchange: (e) => { wMix.stufe = e.target.value; } }, Object.entries(W_STUFEN).map(([k, [n]]) => el('option', { value: k, selected: wMix.stufe === k }, k === 'alle' ? 'Alle Klassen' : n)));
-  const kachel = (ic, t, sub, go, farbe) => el('button', { class: 'ue-k', style: `--c:${farbe}`, onclick: go }, uiIcon(ic), el('b', {}, t), el('span', {}, sub));
-  const tipps = enTipps(10), heute = drSchultag().f, quiz = enSortiert(Object.keys(W_FAECHER).filter(wHasQuiz)).sort((a, b) => heute.includes(b) - heute.includes(a));
+  const kachel = (bild, t, sub, go) => el('button', { class: 'ue-k', onclick: go }, el('span', { class: 'ue-bild' }, typeof bild === 'string' ? el('img', { src: `img/${bild}.webp`, alt: '', decoding: 'async' }) : bild), el('b', {}, t), el('span', {}, sub));
+  const tipps = enTipps(10), heute = drSchultag().f, eigene = [...new Set(Object.keys(state.subjects).map((x) => fachOf(x)))], alle = enSortiert(Object.keys(W_FAECHER).filter(wHasQuiz)).sort((a, b) => heute.includes(b) - heute.includes(a));
+  const quiz = (alle.some((f) => eigene.includes(f)) ? alle.filter((f) => eigene.includes(f)) : alle).slice(0, 6);
   box.replaceChildren(...[
     el('button', { class: 'w-search ue-suche', onclick: () => sucheAuf() }, uiIcon('search'), el('span', {}, 'Thema eingeben, z. B. Fotosynthese')),
     drTestKarte(renderUeben),
-    ...(drFaecher() || []),
     due > 0 && el('button', { class: 'ue-dran', onclick: () => startLearn(decks(), false) }, el('b', {}, due), el('span', {}, due === 1 ? 'Karteikarte ist heute dran' : 'Karteikarten sind heute dran'), el('span', { class: 'nc-more' }, 'Lernen', uiIcon('arrow-right'))),
     el('div', { class: 'ue-kacheln' },
-      kachel('shapes', 'Ausprobieren', 'Bruch-Kuchen & Co.', () => probierenAuf(null, 'werkzeug'), '#0f7a6c'),
-      kachel('circle-help', 'Quiz', 'Zu jedem Fach', () => probierenAuf(null, 'quiz'), '#1f3fb0'),
-      kachel('gamepad-2', 'Spiele', 'Für die Pause', () => showView('spiele'), '#a63a6b'),
-      kachel('layers', 'Karteikarten', decks().length ? wPl(decks().length, 'Stapel', 'Stapel') : 'Eigene Karten', () => { openDeckId = null; kt.tab = 'karten'; showView('cards'); }, '#a65a12'),
-      kachel('languages', 'Vokabeln', '4 Sprachen', () => openVocab(), '#5b45a8'),
-      kachel('target', '10 Fragen', done ? 'Heute geschafft' : 'Jeden Tag neu', () => tcOpen(), '#b3372f'),
-      kachel('trophy', 'Belohnungen', `${state.rewards.coins} Münzen`, () => showView('rewards'), '#8a6400'),
-      kachel('timer', 'Fokus-Timer', 'Ungestört lernen', () => showView('fokus'), '#33566e')),
+      kachel('wz/kuchen', 'Ausprobieren', 'Interaktiv lernen', () => probierenAuf(null, 'werkzeug')),
+      kachel(nicoBild('denkt'), 'Quiz', 'Zu jedem Fach', () => probierenAuf(null, 'quiz')),
+      kachel('fach/lernen', 'Karteikarten', decks().length ? wPl(decks().length, 'Stapel', 'Stapel') : 'Eigene Karten', () => { openDeckId = null; kt.tab = 'karten'; showView('cards'); }),
+      kachel('fach/englisch', 'Vokabeln', '4 Sprachen', () => openVocab()),
+      kachel('szene/termin', '10 Fragen', done ? 'Heute geschafft' : 'Jeden Tag neu', () => tcOpen()),
+      kachel('szene/tower', 'Spiele', 'Für die Pause', () => showView('spiele'))),
+    ...(drFaecher() || []),
     wHead('Zum Ausprobieren', el('button', { class: 'nc-more', onclick: () => probierenAuf(null, 'werkzeug') }, 'Alle ansehen')),
     el('div', { class: 'en-reihe' }, tipps.map((x) => enKarte(x))),
-    wHead('Quiz nach Fach', el('button', { class: 'nc-more', onclick: () => probierenAuf(null, 'quiz') }, 'Alle ansehen')),
+    wHead('Quiz nach Fach', el('button', { class: 'nc-more', onclick: () => probierenAuf(null, 'quiz') }, 'Alle Fächer')),
     el('div', { class: 'ue-faecher' }, quiz.map((f) => el('button', { onclick: () => showView(f) }, wBild(f), el('span', {}, wName(f))))),
     el('div', { class: 'ue-mix' }, el('div', {}, el('h2', {}, 'Aufgaben mit Lösungsweg'), el('p', {}, 'Acht gemischte Aufgaben. Erst selbst lösen, dann vergleichen.')), el('div', { class: 'ue-sel' }, sel, st), el('button', { class: 'btn primary', onclick: mixStart }, 'Los geht’s')),
     ...(rep.length ? [wHead('Themen wiederholen'), el('div', { class: 'w-list' }, rep.slice(0, 5).map((a) => wRow(a, { fach: true })))] : []),

@@ -152,7 +152,7 @@ const spNum = (n) => Number(n || 0).toLocaleString('de-DE');
 function spCard(x) {
   const b = spHasBoard(x.id) ? spBoard(x.id) : null, top = (b?.wb?.top || []).slice(0, 3), mine = spMyBest(x.id), m = spBestMedal(x.id), open = () => { sp.setup = x.id; renderSpiele(); window.scrollTo(0, 0); };
   return el('button', { class: 'pv-card', style: `--c:${x.c}`, onclick: open, 'aria-label': `${x.name}: ${x.sub}` },
-    el('span', { class: 'pv-art' }, pvCanvas(x.id), m >= 0 ? el('span', { class: 'pv-medal' }, SP_MEDAL[m].icon) : null, el('span', { class: 'pv-cost', title: 'Kosten pro Runde' }, uiIcon('trophy'), String(spCost(x.id)))),
+    el('span', { class: 'pv-art' }, el('img', { src: `img/szene/${x.id}.webp`, alt: '', loading: 'lazy', decoding: 'async', width: 480, height: 480 }), m >= 0 ? el('span', { class: 'pv-medal' }, SP_MEDAL[m].icon) : null, el('span', { class: 'pv-cost', title: 'Kosten pro Runde' }, uiIcon('trophy'), String(spCost(x.id)))),
     el('span', { class: 'pv-txt' }, el('b', {}, x.name),
       top.length ? el('span', { class: 'pv-top' }, top.map((p, i) => el('span', { class: p.me ? 'me' : '' }, el('i', {}, `${i + 1}`), el('span', { class: 'pv-name' }, p.name), el('em', {}, spNum(p.best)))))
         : el('small', {}, mine ? `Dein Rekord: ${spNum(mine)}` : sp.wins[x.id] ? `${sp.wins[x.id]}× gewonnen` : x.sub)));
@@ -164,7 +164,7 @@ function spHubView() {
     n < 3 ? el('button', { class: 'btn small-btn', onclick: () => showView('mathe') }, 'Zu den Lernspielen') : null,
     el('button', { class: 'btn sp-snd', 'aria-label': sp.sound ? 'Töne ausschalten' : 'Töne einschalten', title: sp.sound ? 'Töne an' : 'Töne aus', onclick: () => { sp.sound = !sp.sound; spSave(); renderSpiele(); if (sp.sound) sfx('point'); } }, uiIcon(sp.sound ? 'volume-2' : 'volume-x')));
   const sect = (name, grp) => [el('p', { class: 'ui-label' }, name), el('div', { class: 'pv-grid' }, SP_GAMES.filter((x) => x.group === grp).map(spCard))];
-  return [bal, ...sect('Action', 'action'), el('p', { class: 'ui-label' }, 'Zum Runterkommen'), coolCard(), ...sect('Knobeln', 'knobel'), ...(typeof instaCard === 'function' ? [instaCard()].filter(Boolean) : [])];
+  return [bal, ...sect('Action', 'action'), ...sect('Knobeln', 'knobel'), el('p', { class: 'ui-label' }, 'Zum Runterkommen'), coolCard(), ...(typeof instaCard === 'function' ? [instaCard()].filter(Boolean) : [])];
 }
 
 /* ---------- Spielseite: große Vorschau zum Ausprobieren, Extras, Medaillen, Bestenliste ---------- */

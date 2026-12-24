@@ -1,0 +1,862 @@
+# Deklinationen und Kasus
+id: deklinationen-kasus
+bereich: Formenlehre
+stufe: 5-8
+kurz: Alle fünf Deklinationen auf einen Blick und was die sechs Fälle im Satz leisten.
+suche: Deklination, a-Deklination, o-Deklination, konsonantische Deklination, Kasus, Ablativ, Genitiv, KNG-Kongruenz, Fälle, Endungen
+verwandt: latein/konjugationen-zeiten, latein/uebersetzen-methode, latein/ablativus-absolutus
+
+*Puella canem amat* und *Canem puella amat* heißen beide: Das Mädchen liebt den Hund. Wer wen liebt, sagt im Lateinischen nicht die Reihenfolge, sondern die Endung. Deshalb lohnt es sich, Endungen wirklich zu können.
+
+## Die häufigsten Muster
+
+| | a: *puella* | o: *dominus* | o, Neutrum: *templum* | kons.: *consul* |
+|---|---|---|---|---|
+| Nom. Sg. | puell**a** | domin**us** | templ**um** | consul |
+| Gen. | puell**ae** | domin**i** | templ**i** | consul**is** |
+| Dat. | puell**ae** | domin**o** | templ**o** | consul**i** |
+| Akk. | puell**am** | domin**um** | templ**um** | consul**em** |
+| Abl. | puell**ā** | domin**o** | templ**o** | consul**e** |
+| Nom. Pl. | puell**ae** | domin**i** | templ**a** | consul**es** |
+| Gen. | puell**arum** | domin**orum** | templ**orum** | consul**um** |
+| Dat. | puell**is** | domin**is** | templ**is** | consul**ibus** |
+| Akk. | puell**as** | domin**os** | templ**a** | consul**es** |
+| Abl. | puell**is** | domin**is** | templ**is** | consul**ibus** |
+
+Der **Vokativ** (Anrede) gleicht dem Nominativ. Nur Wörter auf *-us* der o-Deklination haben eine eigene Form: *domine!*
+
+Seltener, aber wichtig:
+
+- **u-Deklination:** *manus, manūs, manui, manum, manu*; Plural *manūs, manuum, manibus, manūs, manibus*
+- **e-Deklination:** *res, rei, rei, rem, re*; Plural *res, rerum, rebus, res, rebus*
+
+> Merke: Im **Neutrum** sind Nominativ und Akkusativ immer gleich, im Plural enden beide auf **-a**: *templa, corpora, nomina*.
+
+Lerne jedes Nomen mit Genitiv und Geschlecht: *rex, regis m.* Erst der Genitiv verrät den Stamm (*reg-*) und die Deklination.
+
+## Was die Fälle leisten
+
+| Fall | Frage | Aufgabe |
+|---|---|---|
+| Nominativ | wer oder was? | Subjekt, Prädikatsnomen |
+| Genitiv | wessen? | Zugehörigkeit |
+| Dativ | wem oder wofür? | Empfänger, Vorteil, Besitzer bei *esse* |
+| Akkusativ | wen oder was? wohin? | direktes Objekt, Richtung, Dauer |
+| Ablativ | womit? woher? wo? wann? | Umstände aller Art |
+
+Der **Ablativ** hat im Deutschen kein Gegenstück. Prüfe vier Möglichkeiten:
+
+1. Mittel: *gladio pugnat*, er kämpft **mit** dem Schwert
+2. Trennung oder Herkunft: *ex urbe venit*, er kommt **aus** der Stadt
+3. Ort oder Zeit: *in foro*, **auf** dem Forum; *prima hora*, **in** der ersten Stunde
+4. Grund oder Art: *magna voce*, **mit** lauter Stimme
+
+## KNG-Kongruenz
+
+Ein Adjektiv stimmt mit seinem Nomen in **Kasus, Numerus und Genus** überein. Die Endungen müssen deshalb nicht gleich aussehen: *consul bonus, cum consule bono, nauta clarus*.
+
+> Fehler: *Agricola bona* ist falsch. *Agricola* (Bauer) gehört zur a-Deklination, ist aber männlich, also *agricola bonus*. Ebenso *nauta* und *poeta*.
+
+> Tipp: Mehrdeutige Endungen löst du über den Satz. *Puellae* kann vier Formen sein. Steht daneben *cantant*, ist es sehr wahrscheinlich das Subjekt im Plural.
+
+## Aufgaben
+? Bestimme alle Möglichkeiten: *puellis, templa, consules, manu*.
+! *puellis*: Dativ oder Ablativ Plural. *templa*: Nominativ oder Akkusativ Plural (auch Vokativ). *consules*: Nominativ oder Akkusativ Plural (auch Vokativ). *manu*: Ablativ Singular.
+? Setze in den Plural: *dominus servum vocat*.
+! *domini servos vocant.* Subjekt, Objekt und Verb wechseln in den Plural.
+? Passe *magnus, -a, -um* an: a) *urbem* b) *corpora* c) *in periculo*
+! a) *urbem **magnam*** (*urbs* ist weiblich), b) *corpora **magna*** (Neutrum Plural), c) *in **magno** periculo* (Ablativ Singular Neutrum).
+? Übersetze und bestimme den Ablativ: *Servi dominum saxis necant.*
+! *Die Sklaven töten den Herrn mit Steinen.* *Saxis* ist Ablativ Plural und nennt das Mittel (ablativus instrumentalis).
+
+## Karten
+- Nominativ und Akkusativ Plural Neutrum :: Beide enden auf -a: *templa, corpora*
+- Genitiv Plural der a- und o-Deklination :: *-arum, -orum*
+- KNG-Kongruenz :: Übereinstimmung in Kasus, Numerus und Genus
+- Welcher Fall steht auf die Frage womit? :: Ablativ, meist ohne Präposition: *gladio*
+- Stamm und Deklination erkennst du an … :: dem Genitiv Singular: *rex, regis*
+- puellae: vier Möglichkeiten :: Gen. Sg., Dat. Sg., Nom. Pl., Vok. Pl.
+- Drei männliche Wörter der a-Deklination :: *agricola, nauta, poeta*
+
+# Konjugationen und Zeiten
+id: konjugationen-zeiten
+bereich: Formenlehre
+stufe: 6-9
+kurz: Verbformen wie Bausteine zerlegen: Stamm, Tempuszeichen, Personalendung, im Aktiv und im Passiv.
+suche: Konjugation, Perfekt, Imperfekt, Plusquamperfekt, Futur, Passiv, Personalendungen, Verbformen bestimmen, PPP, Stammformen
+verwandt: latein/deklinationen-kasus, latein/konjunktiv-nebensaetze, latein/aci
+
+*Laudabantur* ist ein ganzer Satz: Sie wurden gelobt. Lateinische Verbformen sind gebaut wie ein Zug aus Wagen. Wer die Wagen kennt, muss nicht hundert Formen auswendig lernen.
+
+## Der Bauplan
+
+```svg Verbformen bestehen aus Bausteinen
+<svg viewBox="0 0 560 210">
+<text class="s-tm" x="105" y="22" text-anchor="middle">Stamm</text>
+<text class="s-tm" x="265" y="22" text-anchor="middle">Tempuszeichen</text>
+<text class="s-tm" x="425" y="22" text-anchor="middle">Personalendung</text>
+<rect class="s-a" x="30" y="34" width="150" height="44" rx="6"/><text class="s-tb" x="105" y="61" text-anchor="middle">lauda-</text>
+<rect class="s-b" x="190" y="34" width="150" height="44" rx="6"/><text class="s-tb" x="265" y="61" text-anchor="middle">-ba-</text>
+<rect class="s-c" x="350" y="34" width="150" height="44" rx="6"/><text class="s-tb" x="425" y="61" text-anchor="middle">-nt</text>
+<text class="s-t" x="30" y="100">laudabant: sie lobten (Imperfekt)</text>
+<rect class="s-a" x="30" y="124" width="150" height="44" rx="6"/><text class="s-tb" x="105" y="151" text-anchor="middle">laudav-</text>
+<rect class="s-b" x="190" y="124" width="150" height="44" rx="6"/><text class="s-tb" x="265" y="151" text-anchor="middle">-era-</text>
+<rect class="s-c" x="350" y="124" width="150" height="44" rx="6"/><text class="s-tb" x="425" y="151" text-anchor="middle">-nt</text>
+<text class="s-t" x="30" y="190">laudaverant: sie hatten gelobt (Plusquamperfekt)</text>
+</svg>
+```
+
+## Personalendungen
+
+| | Aktiv | Passiv | Perfekt Aktiv |
+|---|---|---|---|
+| ich | -o, -m | -or, -r | -i |
+| du | -s | -ris | -isti |
+| er, sie, es | -t | -tur | -it |
+| wir | -mus | -mur | -imus |
+| ihr | -tis | -mini | -istis |
+| sie | -nt | -ntur | -erunt |
+
+## Die Zeiten im Indikativ
+
+| Zeit | Bauplan | 1. Sg. Aktiv | 1. Sg. Passiv |
+|---|---|---|---|
+| Präsens | Präsensstamm + Endung | *laudo* | *laudor* |
+| Imperfekt | Präsensstamm + *-ba-* | *laudabam* | *laudabar* |
+| Futur I | *-b-* oder *-a-/-e-* | *laudabo* | *laudabor* |
+| Perfekt | Perfektstamm + eigene Endung | *laudavi* | *laudatus sum* |
+| Plusquamperfekt | Perfektstamm + *-era-* | *laudaveram* | *laudatus eram* |
+| Futur II | Perfektstamm + *-er(i)-* | *laudavero* | *laudatus ero* |
+
+> Merke: Das Futur I hat zwei Muster. a- und e-Konjugation nehmen *-b-*: *laudabo, laudabis, monebit*. Die übrigen nehmen *-a-* und *-e-*: *regam, reges, reget; audiam, audies, audiet*.
+
+> Fehler: *Regit* ist Präsens (er lenkt), *reget* Futur (er wird lenken). Bei *monet* dagegen ist das *e* Teil des Stamms, die Form ist Präsens. Du musst also wissen, zu welcher Konjugation das Verb gehört.
+
+Im Perfekt Passiv richtet sich das Partizip nach dem Subjekt: *puella laudata est, pueri laudati sunt*. *Laudatus est* heißt **er wurde gelobt** oder **er ist gelobt worden**, nicht *er wird gelobt*.
+
+## Wie der Perfektstamm entsteht
+
+| Bildung | Beispiel |
+|---|---|
+| *v*-Perfekt | *laudare, laudavi* |
+| *u*-Perfekt | *monere, monui* |
+| *s*-Perfekt | *scribere, scripsi; dicere, dixi* |
+| Dehnung | *venire, vēni; capere, cepi* |
+| Reduplikation | *currere, cucurri; dare, dedi* |
+| ohne Änderung | *defendere, defendi* |
+
+## Übersetzen
+
+Das Perfekt ist im Lateinischen die Erzählzeit für einzelne Ereignisse. Gib es im Deutschen meist mit dem **Präteritum** wieder: *venit et vidit*, er kam und sah. Das Imperfekt schildert Dauer, Gewohnheit oder Versuch und wird ebenfalls zum Präteritum.
+
+> Tipp: Lern die Stammformen laut und im Rhythmus: *scribo, scribere, scripsi, scriptum*. Mit diesen vier Formen kannst du jede andere bilden.
+
+## Aufgaben
+? Zerlege und übersetze: *monebamus, audiverunt, capientur*.
+! *mone-ba-mus*: wir mahnten (Imperfekt Aktiv). *audiv-erunt*: sie hörten (Perfekt Aktiv). *capi-e-ntur*: sie werden gefangen werden (Futur I Passiv).
+? Bilde zu *laudat* alle anderen Zeiten im Aktiv, gleiche Person.
+! *laudabat, laudabit, laudavit, laudaverat, laudaverit.*
+? Präsens oder Futur? *dicet, videt, mittes, timent, audient*
+! *dicet* Futur, *videt* Präsens, *mittes* Futur, *timent* Präsens, *audient* Futur. *Videre* und *timere* gehören zur e-Konjugation, dort ist das *e* Stammvokal.
+? Setze ins Passiv: *Dominus servas vocavit.*
+! *Servae a domino **vocatae sunt**.* Das Objekt wird Subjekt, die Person steht mit *a* + Ablativ, das Partizip richtet sich nach *servae*.
+
+## Karten
+- Tempuszeichen Imperfekt :: *-ba-*
+- Tempuszeichen Plusquamperfekt Aktiv :: *-era-* am Perfektstamm
+- Personalendungen Passiv :: -(o)r, -ris, -tur, -mur, -mini, -ntur
+- Endungen Perfekt Aktiv :: -i, -isti, -it, -imus, -istis, -erunt
+- Futur I bei a- und e-Konjugation, bei den anderen :: *-b-*; *-a-/-e-*
+- laudatus est :: er wurde gelobt, er ist gelobt worden
+- Perfekt von venire, scribere, currere :: *veni, scripsi, cucurri*
+- Person im Passivsatz :: *a/ab* + Ablativ: *a domino*
+
+# Der AcI
+id: aci
+bereich: Satzbau
+stufe: 7-9
+kurz: Akkusativ mit Infinitiv erkennen, das Zeitverhältnis bestimmen und mit einem dass-Satz übersetzen.
+suche: Accusativus cum infinitivo, Infinitiv, dass-Satz, Zeitverhältnis, Gleichzeitigkeit, Vorzeitigkeit, se, NcI, Verben des Sagens
+verwandt: latein/konjugationen-zeiten, latein/participium-coniunctum, latein/uebersetzen-methode, englisch/reported-speech
+
+Im Deutschen gibt es ihn in Resten: *Ich höre **dich singen**.* Im Lateinischen steht der AcI nach allen Verben des Sagens, Denkens und Wahrnehmens und ist die häufigste satzwertige Konstruktion überhaupt.
+
+## So ist er gebaut
+
+```svg Aus dem Akkusativ wird das Subjekt, aus dem Infinitiv das Prädikat
+<svg viewBox="0 0 560 220">
+<rect class="s-paper" x="20" y="20" width="120" height="46" rx="6"/><text class="s-tb" x="80" y="48" text-anchor="middle">Marcus videt</text>
+<rect class="s-a" x="170" y="20" width="150" height="46" rx="6"/><text class="s-tb" x="245" y="48" text-anchor="middle">amicum</text>
+<rect class="s-b" x="350" y="20" width="150" height="46" rx="6"/><text class="s-tb" x="425" y="48" text-anchor="middle">venire</text>
+<text class="s-tm" x="80" y="86" text-anchor="middle">Auslöser</text>
+<text class="s-tm" x="245" y="86" text-anchor="middle">Akkusativ</text>
+<text class="s-tm" x="425" y="86" text-anchor="middle">Infinitiv</text>
+<path class="s-line" d="M80 98V138m-5 -8l5 8l5 -8M245 98V138m-5 -8l5 8l5 -8M425 98V138m-5 -8l5 8l5 -8"/>
+<rect class="s-paper" x="20" y="146" width="120" height="46" rx="6"/><text class="s-t" x="80" y="174" text-anchor="middle">Marcus sieht,</text>
+<rect class="s-a" x="170" y="146" width="150" height="46" rx="6"/><text class="s-t" x="245" y="174" text-anchor="middle">dass der Freund</text>
+<rect class="s-b" x="350" y="146" width="150" height="46" rx="6"/><text class="s-t" x="425" y="174" text-anchor="middle">kommt.</text>
+</svg>
+```
+
+**Auslöser** sind vor allem:
+
+- Sagen: *dicere, narrare, respondere, negare*
+- Denken und Wissen: *putare, credere, scire, intellegere*
+- Wahrnehmen: *videre, audire, sentire*
+- Gefühl: *gaudere, dolere*
+- Unpersönliches: *constat* (es steht fest), *apparet, oportet*
+
+## Das Zeitverhältnis
+
+Der Infinitiv sagt nicht, *wann* etwas geschieht, sondern nur, ob vorher, gleichzeitig oder nachher, gemessen am Hauptverb.
+
+| Infinitiv | Aktiv | Passiv | Verhältnis |
+|---|---|---|---|
+| Präsens | *laudare* | *laudari* | gleichzeitig |
+| Perfekt | *laudavisse* | *laudatum esse* | vorzeitig |
+| Futur | *laudaturum esse* | *laudatum iri* (selten) | nachzeitig |
+
+> Beispiel
+> - *Dicit eum **venire**.* Er sagt, dass er kommt.
+> - *Dicit eum **venisse**.* Er sagt, dass er gekommen ist.
+> - *Dixit eum **venire**.* Er sagte, dass er kam (komme).
+> - *Dixit eum **venisse**.* Er sagte, dass er gekommen war (sei).
+> - *Dixit eum **venturum esse**.* Er sagte, dass er kommen werde.
+
+Partizipien im Infinitiv richten sich nach dem Akkusativ: *Scio urb**em** capt**am** esse.* Oft fehlt das *esse*: *Scio urbem captam.*
+
+## Se oder eum?
+
+*Se* bezieht sich auf das Subjekt des Hauptsatzes, *eum, eam, eos* auf jemand anderen:
+
+- *Marcus dicit **se** aegrotum esse.* Marcus sagt, dass **er** (selbst) krank ist.
+- *Marcus dicit **eum** aegrotum esse.* Marcus sagt, dass **er** (ein anderer) krank ist.
+
+> Merke: *Se* wird im AcI nie mit *sich* übersetzt, wenn es der Subjektsakkusativ ist, sondern mit *er, sie, es* oder im Plural *sie*.
+
+## Übersetzungen, die besser klingen
+
+Der *dass*-Satz ist immer ein guter erster Schritt. Danach darfst du freier werden:
+
+- *Hostes appropinquare nuntiavit.* Er meldete **das Herannahen** der Feinde.
+- *Constat Romam pulchram esse.* **Bekanntlich** ist Rom schön.
+
+> Fehler: Stehen zwei Akkusative im AcI, ist einer Subjekt, der andere Objekt: *Scio Caesarem Gallos vicisse.* Grammatisch wäre beides denkbar, Stellung und Sinn entscheiden: Cäsar besiegte die Gallier.
+
+## Der NcI
+
+Steht das Hauptverb im Passiv, wird der Akkusativ zum Nominativ: *Homerus caecus fuisse **dicitur**.* Homer soll blind gewesen sein. *Dicitur* und *traditur* übersetzt du hier am besten mit *soll* oder *man sagt*.
+
+## Aufgaben
+? Unterstreiche in Gedanken Akkusativ und Infinitiv, dann übersetze: *Magister discipulos multa scire gaudet.*
+! Akkusativ *discipulos*, Infinitiv *scire*, dazu das Objekt *multa*. *Der Lehrer freut sich, dass die Schüler vieles wissen.*
+? Übersetze: *Nuntius narravit oppidum deletum esse.*
+! *Der Bote erzählte, dass die Stadt zerstört worden war (sei).* Infinitiv Perfekt Passiv, also vorzeitig zur Vergangenheit.
+? Worin unterscheiden sich *Iulia putat se pulchram esse* und *Iulia putat eam pulchram esse*?
+! Im ersten Satz hält Iulia **sich selbst** für schön, im zweiten eine **andere** Frau.
+? Bilde einen AcI: *Constat: Romani multa bella gesserunt.*
+! *Constat **Romanos** multa bella **gessisse**.* Der Nominativ wird Akkusativ, das Perfekt wird Infinitiv Perfekt. *Es steht fest, dass die Römer viele Kriege geführt haben.*
+
+## Karten
+- AcI: Bestandteile :: Auslösendes Verb, Akkusativ (wird Subjekt), Infinitiv (wird Prädikat)
+- Infinitiv Präsens im AcI :: gleichzeitig zum Hauptverb
+- Infinitiv Perfekt im AcI :: vorzeitig
+- Infinitiv Futur im AcI :: nachzeitig: *laudaturum esse*
+- se im AcI :: bezieht sich auf das Subjekt des Hauptsatzes: er, sie (selbst)
+- constat + AcI :: es steht fest, dass … / bekanntlich
+- NcI: Homerus caecus fuisse dicitur. :: Homer soll blind gewesen sein.
+
+# Participium coniunctum
+id: participium-coniunctum
+bereich: Satzbau
+stufe: 8-10
+kurz: Partizipien, die sich auf ein Satzglied beziehen: erkennen, Zeitverhältnis klären, passend auflösen.
+suche: pc, Partizip, PPA, PPP, PFA, verbundenes Partizip, Sinnrichtung, temporal kausal konzessiv, Partizipialkonstruktion
+verwandt: latein/ablativus-absolutus, latein/aci, latein/uebersetzen-methode, englisch/relativsaetze-partizipien
+
+Ein Partizip ist halb Verb, halb Adjektiv. Es kann Objekte haben wie ein Verb und richtet sich in Kasus, Numerus und Genus nach einem Nomen. Dadurch steckt in einem einzigen Wort oft ein ganzer Nebensatz.
+
+## Drei Partizipien
+
+| Partizip | Form | Bedeutung | Verhältnis |
+|---|---|---|---|
+| PPA (Präsens Aktiv) | *laudans, laudantis* | lobend | gleichzeitig |
+| PPP (Perfekt Passiv) | *laudatus, -a, -um* | gelobt | vorzeitig |
+| PFA (Futur Aktiv) | *laudaturus, -a, -um* | einer, der loben wird | nachzeitig |
+
+Ein aktives Partizip für die Vergangenheit fehlt. Nur **Deponentien** haben eines: *profectus* heißt *aufgebrochen*, *locutus* heißt *einer, der gesprochen hat*.
+
+## Woran du ein PC erkennst
+
+1. Suche ein Partizip.
+2. Suche sein Bezugswort in **KNG-Kongruenz**. Ist es Subjekt, Objekt oder ein anderer Teil des Satzes, liegt ein *participium coniunctum* vor.
+3. Alles, was zwischen Bezugswort und Partizip steht, gehört meist dazu. Diese **geschlossene Wortstellung** funktioniert wie eine Klammer.
+
+> Beispiel: *Milites [ab hostibus circumventi] tamen fortiter pugnaverunt.*
+> Bezugswort *milites*, Partizip *circumventi* (PPP), dazwischen der Handelnde *ab hostibus*.
+> *Obwohl die Soldaten von den Feinden umzingelt worden waren, kämpften sie dennoch tapfer.*
+
+## Vier Wege der Übersetzung
+
+*Marcus per silvam ambulans lupum videt.*
+
+| Weg | Übersetzung |
+|---|---|
+| wörtlich | Marcus, durch den Wald spazierend, sieht einen Wolf. |
+| Relativsatz | Marcus, der durch den Wald spaziert, sieht einen Wolf. |
+| Nebensatz | Während Marcus durch den Wald spaziert, sieht er einen Wolf. |
+| Beiordnung | Marcus spaziert durch den Wald und sieht dabei einen Wolf. |
+
+Die wörtliche Fassung ist nur ein Zwischenschritt. Manchmal passt auch ein Ausdruck mit Nomen: *beim Spaziergang durch den Wald*.
+
+## Die Sinnrichtung
+
+Das Latein nennt die logische Verbindung nicht. Du erschließt sie aus dem Zusammenhang:
+
+| Sinnrichtung | Konjunktion | Hinweis |
+|---|---|---|
+| temporal | während, als, nachdem | fast immer möglich |
+| kausal | weil, da | Partizip nennt einen Grund |
+| konzessiv | obwohl | oft *tamen* im Hauptsatz |
+| modal | indem, wobei | Art und Weise |
+| konditional | wenn, falls | Bedingung |
+
+> Merke: Das PPP ist **passiv und vorzeitig**. *Urbem captam deleverunt* heißt: Sie zerstörten die Stadt, **nachdem sie erobert worden war**, oder besser: Sie eroberten die Stadt und zerstörten sie.
+
+> Fehler: Das Zeitverhältnis hängt vom Hauptverb ab. Zu *Marcus ambulans lupum **vidit*** (Vergangenheit) gehört *während er spazieren **ging***, nicht *geht*.
+
+> Tipp: Das PFA drückt häufig eine Absicht aus: *Legati pacem petituri venerunt.* Gesandte kamen, um Frieden zu erbitten.
+
+## Aufgaben
+? Bestimme Bezugswort und Partizip und übersetze: *Servus a domino vocatus celeriter venit.*
+! *Servus … vocatus*, PPP, Nominativ Singular. *Nachdem der Sklave vom Herrn gerufen worden ist, kommt er schnell.* Als Perfekt gelesen (*venit* mit langem e): *Nachdem er gerufen worden war, kam er schnell.* Beides ist ohne Zusammenhang möglich.
+? Welche Sinnrichtung passt? *Puer periculum timens tamen in flumen desiluit.*
+! Konzessiv, das zeigt *tamen*. *Obwohl der Junge die Gefahr fürchtete, sprang er dennoch in den Fluss.* Das PPA ist gleichzeitig.
+? Übersetze auf drei Arten: *Mater filium dormientem spectat.*
+! Relativsatz: *Die Mutter betrachtet ihren Sohn, der schläft.* Nebensatz: *Die Mutter betrachtet ihren Sohn, während er schläft.* Mit Partizip: *Die Mutter betrachtet ihren schlafenden Sohn.* *Dormientem* gehört zum Objekt *filium*, nicht zur Mutter.
+? Warum ist *morituri te salutant* mit *die Sterbenden grüßen dich* ungenau übersetzt?
+! *Morituri* ist PFA, also nachzeitig: *Die, die sterben werden (dem Tod geweiht sind), grüßen dich.* Die Sterbenden hieße *morientes*.
+
+## Karten
+- PPA: Zeitverhältnis und Richtung :: gleichzeitig, aktiv
+- PPP: Zeitverhältnis und Richtung :: vorzeitig, passiv
+- PFA: Zeitverhältnis und Richtung :: nachzeitig, aktiv, oft mit Absicht
+- Woran erkennst du das Bezugswort? :: An der KNG-Kongruenz
+- Fünf Sinnrichtungen :: temporal, kausal, konzessiv, modal, konditional
+- Welches Wort weist auf konzessiv hin? :: *tamen* (dennoch)
+- Vier Übersetzungswege :: wörtlich, Relativsatz, Nebensatz mit Konjunktion, Beiordnung
+
+# Ablativus absolutus
+id: ablativus-absolutus
+bereich: Satzbau
+stufe: 8-11
+kurz: Nomen und Partizip im Ablativ als eigener Gedanke: sicher erkennen und in gutes Deutsch bringen.
+suche: abl abs, Ablativ mit Prädikativum, AmP, urbe capta, Cicerone consule, nominaler Ablativus absolutus, satzwertige Konstruktion
+verwandt: latein/participium-coniunctum, latein/deklinationen-kasus, latein/caesar-de-bello-gallico
+
+*Urbe capta milites praedam fecerunt.* Zwei Wörter im Ablativ ersetzen einen ganzen Nebensatz: *Nachdem die Stadt erobert worden war*. Cäsar baut damit Vorgeschichten in einen einzigen Satz ein.
+
+## Woraus er besteht
+
+Ein Nomen im Ablativ und ein Partizip im Ablativ, das zu ihm passt. Zusammen bilden sie einen eigenen Gedanken, der vom Rest des Satzes gelöst (*absolutus*) ist: Das Nomen ist im Hauptsatz weder Subjekt noch Objekt.
+
+| | Participium coniunctum | Ablativus absolutus |
+|---|---|---|
+| Bezugswort | Teil des übrigen Satzes | steht für sich |
+| Kasus | jeder | nur Ablativ |
+| Beispiel | *Milites **victi** fugiunt.* | ***Militibus victis** dux fugit.* |
+| Wer flieht? | die besiegten Soldaten | der Feldherr, nachdem die Soldaten besiegt worden sind |
+
+## Zeitverhältnis
+
+| Partizip | Verhältnis | Beispiel | Übersetzung |
+|---|---|---|---|
+| PPA | gleichzeitig | *sole oriente* | während die Sonne aufgeht, bei Sonnenaufgang |
+| PPP | vorzeitig | *signo dato* | nachdem das Zeichen gegeben worden ist |
+
+```svg Zeitverhältnis beim Ablativus absolutus
+<svg viewBox="0 0 560 190">
+<path class="s-line" d="M20 92H540m-8 -5l8 5l-8 5"/>
+<rect class="s-a" x="40" y="44" width="180" height="34" rx="6"/>
+<text class="s-t" x="130" y="66" text-anchor="middle">signo dato (PPP)</text>
+<rect class="s-b" x="290" y="44" width="210" height="34" rx="6"/>
+<text class="s-t" x="395" y="66" text-anchor="middle">sole oriente (PPA)</text>
+<rect class="s-c" x="290" y="106" width="210" height="34" rx="6"/>
+<text class="s-t" x="395" y="128" text-anchor="middle">Haupthandlung: pugnant</text>
+<text class="s-tm" x="130" y="164" text-anchor="middle">vorher</text>
+<text class="s-tm" x="395" y="164" text-anchor="middle">zur gleichen Zeit</text>
+<text class="s-tb" x="20" y="24">Zeitachse</text>
+</svg>
+```
+
+## Vom Latein zum Deutschen
+
+1. Ablativpaar einklammern: *[Urbe capta] milites praedam fecerunt.*
+2. Hauptsatz übersetzen: *Die Soldaten machten Beute.*
+3. Ablativ auflösen: Nomen wird Subjekt, Partizip wird Prädikat, Konjunktion nach Sinn: *Nachdem die Stadt erobert worden war, …*
+4. Glätten.
+
+Dafür stehen dir drei Wege offen:
+
+- **Nebensatz:** *Nachdem die Stadt erobert worden war, machten die Soldaten Beute.*
+- **Beiordnung:** *Die Stadt wurde erobert, und dann machten die Soldaten Beute.*
+- **Nomen mit Präposition:** *Nach der Eroberung der Stadt machten die Soldaten Beute.*
+
+Die Sinnrichtungen sind dieselben wie beim [[latein/participium-coniunctum|Participium coniunctum]]: temporal, kausal, konzessiv, modal, konditional.
+
+> Tipp: Das PPP ist passiv, der Handelnde ist aber oft das Subjekt des Hauptsatzes. *Caesar his rebus cognitis profectus est* klingt aktiv besser: *Nachdem Cäsar dies erfahren hatte, brach er auf.*
+
+## Ohne Partizip
+
+*Esse* hat im klassischen Latein kein Partizip Präsens. Deshalb gibt es Ablative aus zwei Nomen oder Nomen und Adjektiv, den **nominalen Ablativus absolutus**:
+
+| Latein | Deutsch |
+|---|---|
+| *Cicerone consule* | unter dem Konsulat Ciceros |
+| *Hannibale duce* | unter Hannibals Führung |
+| *me invito* | gegen meinen Willen |
+| *patre vivo* | zu Lebzeiten des Vaters |
+
+Sie sind gleichzeitig zu verstehen.
+
+> Fehler: Nicht jeder Ablativ mit Partizip ist ein Ablativus absolutus. In *cum militibus captis* gehört der Ablativ zur Präposition *cum*: *mit den gefangenen Soldaten*. Prüfe zuerst, ob der Ablativ von etwas abhängt.
+
+> Merke: Fällt die Konstruktion weg und bleibt ein vollständiger Satz übrig, spricht das für einen Ablativus absolutus.
+
+## Aufgaben
+? Übersetze auf drei Arten: *Bello finito omnes gaudebant.*
+! *Nachdem der Krieg beendet worden war, freuten sich alle.* / *Der Krieg wurde beendet, und alle freuten sich.* / *Nach dem Ende des Krieges freuten sich alle.*
+? PC oder Ablativus absolutus? a) *Hostes victi pacem petunt.* b) *Hostibus victis Romani gaudent.*
+! a) PC: *victi* gehört zum Subjekt *hostes*. *Die besiegten Feinde bitten um Frieden.* b) Ablativus absolutus: Subjekt ist *Romani*. *Weil (nachdem) die Feinde besiegt worden sind, freuen sich die Römer.*
+? Übersetze: *Omnibus tacentibus Caesar verba fecit.*
+! *Während alle schwiegen, hielt Cäsar eine Rede.* Das PPA ist gleichzeitig, *verba facere* heißt eine Rede halten.
+? Übersetze: *Cicerone consule coniuratio Catilinae detecta est.* In welchem Jahr war das?
+! *Unter dem Konsulat Ciceros wurde die Verschwörung Catilinas aufgedeckt.* Es war das Jahr 63 v. Chr. Römer datierten nach den amtierenden Konsuln, meist mit beiden Namen.
+
+## Karten
+- Bestandteile des Ablativus absolutus :: Nomen im Ablativ + Partizip (oder Nomen, Adjektiv) im Ablativ
+- PPA, PPP im Abl. abs. :: gleichzeitig; vorzeitig
+- urbe capta :: nachdem die Stadt erobert worden ist (war), nach der Eroberung der Stadt
+- Hannibale duce :: unter Hannibals Führung
+- me invito :: gegen meinen Willen
+- Unterschied zum PC :: Das Bezugswort ist kein Teil des übrigen Satzes.
+- his rebus cognitis :: nachdem er dies erfahren hatte, auf diese Nachricht hin
+
+# Gerundium und Gerundivum
+id: gerundium-gerundiv
+bereich: Satzbau
+stufe: 9-11
+kurz: Das nd in zwei Rollen: substantivierter Infinitiv oder Adjektiv, bis hin zu Carthago delenda est.
+suche: Gerundiv, nd-Formen, esse + Gerundivum, ad + Gerundium, causa, dativus auctoris, delenda est, ars amandi, nd-Fügung
+verwandt: latein/participium-coniunctum, latein/konjugationen-zeiten, englisch/gerund-infinitive
+
+*Agenda, Legende, Memorandum, Propaganda*: Alles lateinische nd-Formen. Eine *Agenda* sind *Dinge, die getan werden müssen*. Damit kennst du die wichtigste Bedeutung bereits.
+
+## Das Gerundium: ein Verb als Nomen
+
+Der Infinitiv kann Subjekt sein: *Legere iucundum est*, Lesen ist angenehm. Für die übrigen Fälle springt das Gerundium ein. Es ist Neutrum Singular und aktiv:
+
+| Kasus | Form | Beispiel | Deutsch |
+|---|---|---|---|
+| Genitiv | *legendi* | *ars legendi* | die Kunst **zu lesen** |
+| Dativ (selten) | *legendo* | *legendo operam dare* | sich dem **Lesen** widmen |
+| Akkusativ | *ad legendum* | *paratus ad legendum* | bereit **zum Lesen** |
+| Ablativ | *legendo* | *legendo discimus* | **durch Lesen** lernen wir |
+
+Häufige Wendungen: *legendi causa* (um zu lesen), *in legendo* (beim Lesen), *cupidus discendi* (lernbegierig).
+
+## Das Gerundivum: ein Verbaladjektiv
+
+*Legendus, -a, -um* hat alle Formen von *bonus*, richtet sich nach einem Nomen und ist passiv. Es kommt in drei Rollen vor.
+
+### 1. Mit esse: müssen
+
+*Carthago delenda **est**.* Karthago **muss zerstört werden**. Wer handeln muss, steht im **Dativ**: *Hic liber **mihi** legendus est*, dieses Buch muss **von mir** gelesen werden, besser: **Ich muss** dieses Buch lesen.
+
+Ohne Subjekt steht das Neutrum: *Nunc **agendum est**.* Jetzt muss gehandelt werden.
+
+> Fehler: Verneint heißt es **nicht dürfen**: *Hoc non faciendum est*, das **darf nicht** getan werden. Nur selten passt *braucht nicht*.
+
+### 2. Als Attribut: Ersatz für das Gerundium
+
+Hat das Gerundium ein Objekt, nimmt das Latein lieber die Fügung mit Gerundivum. Beides übersetzt du gleich:
+
+- *cupidus urbem videndi* (Gerundium + Objekt)
+- *cupidus urbis videndae* (Gerundivum): begierig, die Stadt zu sehen
+
+Ebenso *ad pacem petendam* (um Frieden zu erbitten) und *in libris legendis* (beim Lesen von Büchern).
+
+### 3. Prädikativ: Zweck
+
+Nach Verben wie *dare, tradere, curare* nennt es das Ziel: *Caesar pontem faciendum curat.* Cäsar **lässt** eine Brücke **bauen**.
+
+## Auseinanderhalten
+
+| Prüfung | Gerundium | Gerundivum |
+|---|---|---|
+| Endungen | nur -i, -o, -um | alle wie *bonus* |
+| Bezugswort in KNG | nein | ja, außer beim unpersönlichen *agendum est* |
+| Bedeutung | aktiv | passiv |
+
+> Merke: Steht *-nd-* mit einer Form von *esse*, prüfe zuerst *müssen*. Steht es mit *ad* oder *causa*, übersetze mit *um zu*.
+
+> Tipp: Verwechsle *-nd-* nicht mit dem PPA auf *-nt-*: *laudantis* (des Lobenden) und *laudandi* (des Lobens, zu loben).
+
+## Aufgaben
+? Übersetze: a) *spes vincendi* b) *Docendo discimus.* c) *ad audiendum venerunt*
+! a) die Hoffnung **zu siegen** (auf den Sieg), b) **Durch Lehren** lernen wir, c) sie kamen, **um zuzuhören**. Alle drei sind Gerundien.
+? Übersetze: *Pacta sunt servanda.* und *Epistula tibi scribenda est.*
+! *Verträge müssen eingehalten werden.* und *Du musst einen Brief schreiben.* *Tibi* ist Dativ des Handelnden (dativus auctoris).
+? Wandle in eine Fügung mit Gerundivum um: *consilium urbem delendi*.
+! *consilium urbis delendae*, der Plan, die Stadt zu zerstören. Das Nomen tritt in den Kasus des Gerundiums (Genitiv), das Gerundivum passt sich an.
+? Übersetze: *Iniuria non toleranda est.*
+! *Unrecht **darf nicht** geduldet werden.* Verneintes Müssen wird im Deutschen zu *nicht dürfen*.
+
+## Karten
+- Gerundium :: Substantivierter Infinitiv in den übrigen Fällen: *legendi, legendo, ad legendum*
+- Gerundivum :: Verbaladjektiv mit *-nd-*, passiv, richtet sich nach einem Nomen
+- Gerundivum + esse :: müssen: *delenda est*, sie muss zerstört werden
+- non + Gerundivum + esse :: nicht dürfen
+- Wer muss handeln? :: Dativ: *mihi legendus est*, ich muss lesen
+- legendi causa, ad legendum :: um zu lesen
+- pontem faciendum curat :: er lässt eine Brücke bauen
+- in libris legendis :: beim Lesen von Büchern
+
+# Der Konjunktiv im Haupt- und Nebensatz
+id: konjunktiv-nebensaetze
+bereich: Satzbau
+stufe: 8-11
+kurz: Formen erkennen und entscheiden, wann der Konjunktiv im Deutschen sichtbar wird: ut, ne, cum und mehr.
+suche: ut mit Konjunktiv, cum mit Konjunktiv, ne, consecutio temporum, Hortativ, Irrealis, Optativ, indirekte Frage, Coniunctivus
+verwandt: latein/konjugationen-zeiten, latein/uebersetzen-methode, franzoesisch/subjonctif, spanisch/subjuntivo
+
+*Gaudeamus igitur!* Lasst uns also fröhlich sein! Im Hauptsatz verändert der lateinische Konjunktiv die Bedeutung. Im Nebensatz steht er oft nur, weil die Konjunktion ihn verlangt, und wird mit dem Indikativ übersetzt.
+
+## Formen
+
+| Zeit | Bildung | Beispiel |
+|---|---|---|
+| Präsens | *-e-* in der a-Konjugation, sonst *-a-* | *laudem, moneam, regam, audiam* |
+| Imperfekt | Infinitiv Präsens + Endung | *laudarem, regerem* |
+| Perfekt | Perfektstamm + *-eri-* | *laudaverim* |
+| Plusquamperfekt | Infinitiv Perfekt + Endung | *laudavissem* |
+
+*Esse*: *sim, essem, fuerim, fuissem*. Im Passiv: *lauder, laudarer, laudatus sim, laudatus essem*.
+
+> Fehler: *Laudet* ist Konjunktiv Präsens, *monet* Indikativ, *reget* Futur. Die Endung *-et* sagt erst etwas, wenn du die Konjugation kennst.
+
+## Im Hauptsatz
+
+| Name | Beispiel | Übersetzung |
+|---|---|---|
+| Hortativ (1. Pl.) | *Eamus!* | Lasst uns gehen! |
+| Jussiv (3. Person) | *Veniat!* | Er soll kommen! |
+| Optativ | *Utinam veniat!* | Hoffentlich kommt er! |
+| Prohibitiv | *Ne timueris!* | Fürchte dich nicht! |
+| Deliberativ | *Quid faciam?* | Was soll ich tun? |
+| Potentialis | *Dicat aliquis …* | Jemand könnte sagen … |
+| Irrealis | *Venirem, si possem.* | Ich käme, wenn ich könnte. |
+
+Beim **Irrealis** steht der Konjunktiv Imperfekt für die Gegenwart, das Plusquamperfekt für die Vergangenheit: *Venissem, si potuissem.* Ich wäre gekommen, wenn ich gekonnt hätte.
+
+## Im Nebensatz
+
+| Einleitung | Bedeutung mit Konjunktiv |
+|---|---|
+| *ut* (final) | damit, um zu; nach Verben des Bittens *dass* |
+| *ut* (konsekutiv) | sodass, dass; oft mit *tam, ita, tantus* davor |
+| *ne* | damit nicht; nach Verben des Fürchtens *dass* |
+| *cum* | als, nachdem / weil / obwohl |
+| Fragewort, *num, -ne* | indirekte Frage: ob, wer, warum … |
+| *qui, quae, quod* | Relativsatz mit Nebensinn, z. B. *der … soll* |
+
+> Merke: *Cum* mit **Indikativ** heißt meist *(immer) wenn* oder *als* (zeitlich genau dann). *Ut* mit **Indikativ** heißt *wie* oder *sobald*.
+
+> Beispiel
+> - *Tam fessus erat, **ut dormiret**.* Er war so müde, **dass er schlief**. (Folge)
+> - *Venit, **ut dormiret**.* Er kam, **um zu schlafen**. (Zweck)
+> - *Timeo, **ne veniat**.* Ich fürchte, **dass er kommt**. (kein *nicht*!)
+
+## Welche Zeit im Nebensatz? Consecutio temporum
+
+| Hauptsatz | gleichzeitig | vorzeitig | nachzeitig |
+|---|---|---|---|
+| Präsens, Futur | Konj. Präsens | Konj. Perfekt | *-urus sim* |
+| Vergangenheit | Konj. Imperfekt | Konj. Plusquamperfekt | *-urus essem* |
+
+*Quaero, quid **agas***: Ich frage, was du tust. *Quaero, quid **egeris***: was du getan hast. *Quaesivi, quid **ageres***: Ich fragte, was du tatst (tust).
+
+> Tipp: *Cum* + Konjunktiv Plusquamperfekt ist in Erzähltexten der Klassiker: *Cum hoc audivisset, …* Als er das gehört hatte, … Übersetze hier keinesfalls mit *hätte*.
+
+## Aufgaben
+? Bestimme die Funktion und übersetze: a) *Amemus patriam!* b) *Quid respondeam?* c) *Utinam ne pluat!*
+! a) Hortativ: *Lasst uns die Heimat lieben!* b) Deliberativ: *Was soll ich antworten?* c) Optativ: *Hoffentlich regnet es nicht!*
+? Übersetze: *Dux milites hortatur, ut fortiter pugnent.*
+! *Der Feldherr ermahnt die Soldaten, tapfer zu kämpfen* (dass sie tapfer kämpfen sollen). *Ut* leitet einen Wunschsatz ein, der Konjunktiv Präsens ist gleichzeitig.
+? Übersetze: *Cum hostes appropinquarent, cives portas clauserunt.* Welche Sinnrichtungen sind möglich?
+! *Als (weil) die Feinde sich näherten, schlossen die Bürger die Tore.* Temporal und kausal passen beide, konzessiv ergibt hier wenig Sinn. Der Konjunktiv Imperfekt zeigt Gleichzeitigkeit.
+? Real oder irreal? a) *Si hoc dicis, erras.* b) *Si hoc diceres, errares.* c) *Si hoc dixisses, erravisses.*
+! a) Real: *Wenn du das sagst, irrst du dich.* b) Irrealis der Gegenwart: *Wenn du das sagtest, würdest du dich irren.* c) Irrealis der Vergangenheit: *Wenn du das gesagt hättest, hättest du dich geirrt.*
+
+## Karten
+- Konjunktiv Imperfekt: Bildung :: Infinitiv Präsens Aktiv + Personalendung: *laudare-m*
+- Eamus! :: Lasst uns gehen! (Hortativ)
+- ut + Konjunktiv: zwei Hauptbedeutungen :: damit, um zu (final); sodass, dass (konsekutiv)
+- timere, ne … :: fürchten, dass …
+- cum + Konjunktiv: drei Bedeutungen :: als/nachdem, weil, obwohl
+- Konjunktiv Imperfekt im Hauptsatz :: Irrealis der Gegenwart: *venirem*, ich käme
+- Signalwörter für konsekutives ut :: *tam, ita, sic, tantus, talis*
+- Ne timueris! :: Fürchte dich nicht! (*ne* + Konjunktiv Perfekt)
+
+# Lateinische Sätze übersetzen: ein sicherer Weg
+id: uebersetzen-methode
+bereich: Übersetzen
+stufe: 7-12
+kurz: Vom Prädikat zum fertigen Satz: eine feste Reihenfolge, die auch bei langen Perioden trägt.
+suche: Übersetzungsmethode, Konstruktionsmethode, Pendelmethode, Einrückmethode, Satzanalyse, Hyperbaton, Wörterbuch, Klausur Latein, Periode
+verwandt: latein/aci, latein/participium-coniunctum, latein/konjunktiv-nebensaetze, latein/caesar-de-bello-gallico
+
+Die meisten Fehler entstehen, bevor das erste deutsche Wort dasteht: Man rät aus drei bekannten Vokabeln einen Satz zusammen. Eine feste Reihenfolge kostet anfangs Zeit und spart sie später mehrfach.
+
+## Vor dem ersten Satz
+
+Lies Überschrift, Einleitung und Angaben zum Text. Wer handelt, wo, worum geht es? Achte auf Eigennamen und wiederkehrende Wörter. Eine Erwartung hilft, solange du bereit bist, sie zu verwerfen.
+
+## Schritt für Schritt
+
+1. **Prädikate suchen** und Konjunktionen, Relativpronomen und Fragewörter markieren.
+2. **Haupt- und Nebensätze trennen.** Jeder Nebensatz hat ein eigenes Prädikat.
+3. **Prädikat des Hauptsatzes bestimmen:** Person, Zahl, Zeit, Modus, Aktiv oder Passiv.
+4. **Subjekt suchen:** ein Nominativ, der dazu passt. Gibt es keinen, steckt es in der Endung.
+5. **Ergänzungen:** Verlangt das Verb Akkusativ, Dativ oder einen AcI?
+6. **Konstruktionen einklammern:** AcI, PC, Ablativus absolutus.
+7. **Rest einfügen:** Attribute, Adverbien, Angaben.
+8. **Prüfen und glätten:** Stimmen Zeit und Numerus? Ergibt der Satz Sinn?
+
+## Ein Satz in Ebenen
+
+Bei langen Sätzen hilft die **Einrückmethode**. Der Hauptsatz steht ganz oben, jeder Nebensatz eine Stufe tiefer:
+
+```svg Der Hauptsatz läuft um die Nebensätze herum
+<svg viewBox="0 0 560 220">
+<rect class="s-a" x="20" y="20" width="110" height="42" rx="6"/><text class="s-tb" x="75" y="46" text-anchor="middle">Milites,</text>
+<rect class="s-a" x="318" y="20" width="222" height="42" rx="6"/><text class="s-tb" x="429" y="46" text-anchor="middle">auxilium petiverunt.</text>
+<path class="s-dash" d="M130 41H318"/>
+<rect class="s-b" x="60" y="86" width="220" height="42" rx="6"/><text class="s-t" x="170" y="112" text-anchor="middle">qui castra defendebant,</text>
+<rect class="s-c" x="180" y="150" width="220" height="42" rx="6"/><text class="s-t" x="290" y="176" text-anchor="middle">cum hostes viderent,</text>
+<text class="s-tm" x="224" y="34" text-anchor="middle">Hauptsatz</text>
+<text class="s-tm" x="292" y="112">Relativsatz zu milites</text>
+<text class="s-tm" x="412" y="176">Grund oder Zeit</text>
+</svg>
+```
+
+*Milites, qui castra defendebant, cum hostes viderent, auxilium petiverunt.*
+
+Hauptsatz zuerst: *Die Soldaten baten um Hilfe.* Dann der Relativsatz: *die das Lager verteidigten*. Dann der Nebensatz: *als sie die Feinde sahen*. Fertig: **Als die Soldaten, die das Lager verteidigten, die Feinde sahen, baten sie um Hilfe.**
+
+> Merke: Übersetze erst grammatisch genau, dann gut deutsch. Lange Perioden darfst du in zwei Sätze teilen, solange die logische Verbindung erhalten bleibt.
+
+## Wörterbuch mit Verstand
+
+Schlag erst nach, wenn du die Form bestimmt hast. *Petere* bietet unter anderem *angreifen, aufsuchen, erbitten, streben nach*. Welche Bedeutung passt, entscheiden Objekt und Zusammenhang: *auxilium petere* um Hilfe bitten, *urbem petere* die Stadt ansteuern oder angreifen.
+
+> Fehler: Typische Verwechslungen kosten viele Punkte
+> - *quod*: weil, dass oder das, welches
+> - *cum* + Ablativ: mit; *cum* + Verb: als, weil, obwohl, wenn
+> - *liberi* (Kinder, Freie), *libri* (Bücher), *libertas* (Freiheit)
+> - *parare* (vorbereiten), *parere* mit langem e (gehorchen), *parcere* (schonen)
+
+> Tipp: Dichter und Redner trennen zusammengehörige Wörter gern (**Hyperbaton**): *magna cum laude*. Findet ein Adjektiv keinen Nachbarn, such weiter hinten nach dem Nomen in gleicher KNG-Form.
+
+## Aufgaben
+? Bestimme zuerst Prädikat und Subjekt, dann übersetze: *Filiam regis pulchram iuvenis Romanus amabat.*
+! Prädikat *amabat* (3. Sg. Imperfekt), Subjekt *iuvenis Romanus* (Nominativ), Objekt *filiam pulchram*, dazu *regis*. *Ein junger Römer liebte die schöne Tochter des Königs.* Wer der Wortstellung folgt, vertauscht leicht die Rollen.
+? Welche Bedeutung hat *cum* jeweils? a) *cum amicis venit* b) *cum venisset, gaudebamus*
+! a) Präposition mit Ablativ: *mit Freunden*. b) Konjunktion mit Konjunktiv Plusquamperfekt: *als (weil) er gekommen war, freuten wir uns*.
+? Zerlege in Haupt- und Nebensätze: *Caesar, postquam de adventu hostium certior factus est, copias, quas in castris habebat, eduxit.*
+! Hauptsatz: *Caesar copias eduxit.* Nebensatz 1: *postquam … certior factus est* (temporal). Nebensatz 2: *quas in castris habebat* (Relativsatz zu *copias*). *Nachdem Cäsar von der Ankunft der Feinde benachrichtigt worden war, führte er die Truppen, die er im Lager hatte, hinaus.*
+? *Vincere scis, Hannibal, victoria uti nescis.* Übersetze. (*uti* + Ablativ: nutzen)
+! *Zu siegen verstehst du, Hannibal, den Sieg zu nutzen verstehst du nicht.* *Uti* ist ein Deponens und verlangt den Ablativ *victoria*. Livius legt den Satz Maharbal nach der Schlacht bei Cannae in den Mund.
+
+## Karten
+- Womit beginnst du beim Übersetzen? :: Mit dem Prädikat des Hauptsatzes
+- Woran erkennst du Nebensätze? :: An Konjunktion, Relativpronomen oder Fragewort und einem eigenen Prädikat
+- Kein Nominativ im Satz: Wo ist das Subjekt? :: In der Personalendung des Verbs
+- Hyperbaton :: Trennung zusammengehöriger Wörter: *magna cum laude*
+- auxilium petere, urbem petere :: um Hilfe bitten; die Stadt ansteuern oder angreifen
+- certiorem facere, certior fieri :: benachrichtigen; benachrichtigt werden
+- quod: drei Möglichkeiten :: weil; dass; das, welches (Relativpronomen)
+
+# Hexameter und Distichon
+id: hexameter-distichon
+bereich: Dichtung
+stufe: 9-13
+kurz: Verse von Vergil und Ovid richtig lesen: Längen bestimmen, Füße einteilen, Wirkung deuten.
+suche: Metrik, Skandieren, Daktylus, Spondeus, Pentameter, Elision, Zäsur, Ovid Metamorphosen, Vergil Aeneis, Catull, Versmaß
+verwandt: latein/caesar-de-bello-gallico, latein/uebersetzen-methode, englisch/shakespeare-sonett
+
+Deutsche Verse leben von betonten und unbetonten Silben, lateinische von **langen und kurzen**. Das klingt fremd, folgt aber klaren Regeln. In der Oberstufe gehört das Skandieren zu fast jeder Dichterlektüre.
+
+## Der Hexameter
+
+Er hat sechs Versfüße. Jeder ist ein **Daktylus** (lang, kurz, kurz) oder ein **Spondeus** (lang, lang). Der fünfte ist fast immer ein Daktylus. Der sechste hat nur zwei Silben, die letzte darf lang oder kurz sein.
+
+```svg Ovid, Metamorphosen 1,1
+<svg viewBox="0 0 560 190">
+<rect class="s-a" x="14" y="50" width="84" height="54" rx="6"/>
+<rect class="s-a" x="104" y="50" width="84" height="54" rx="6"/>
+<rect class="s-b" x="194" y="50" width="84" height="54" rx="6"/>
+<rect class="s-b" x="284" y="50" width="84" height="54" rx="6"/>
+<rect class="s-a" x="374" y="50" width="84" height="54" rx="6"/>
+<rect class="s-b" x="464" y="50" width="84" height="54" rx="6"/>
+<text class="s-t" x="56" y="82" text-anchor="middle">In nova</text>
+<text class="s-t" x="146" y="82" text-anchor="middle">fert ani-</text>
+<text class="s-t" x="236" y="82" text-anchor="middle">mus mu-</text>
+<text class="s-t" x="326" y="82" text-anchor="middle">tatas</text>
+<text class="s-t" x="416" y="82" text-anchor="middle">dicere</text>
+<text class="s-t" x="506" y="82" text-anchor="middle">formas</text>
+<text class="s-tb" x="56" y="38" text-anchor="middle">– ∪ ∪</text>
+<text class="s-tb" x="146" y="38" text-anchor="middle">– ∪ ∪</text>
+<text class="s-tb" x="236" y="38" text-anchor="middle">– –</text>
+<text class="s-tb" x="326" y="38" text-anchor="middle">– –</text>
+<text class="s-tb" x="416" y="38" text-anchor="middle">– ∪ ∪</text>
+<text class="s-tb" x="506" y="38" text-anchor="middle">– –</text>
+<path class="s-la" d="M236 98V128"/>
+<text class="s-t" x="236" y="146" text-anchor="middle">Zäsur nach animus</text>
+<text class="s-tm" x="14" y="176">Übersetzt: Von Gestalten, in neue Körper verwandelt, drängt es mich zu erzählen.</text>
+</svg>
+```
+
+Der Satz geht im nächsten Vers mit *corpora* weiter, dem Bezugswort zu *nova*. Solche weiten Sperrungen sind typisch.
+
+## Wann ist eine Silbe lang?
+
+1. **Naturlänge:** Sie enthält einen langen Vokal oder einen Diphthong (*ae, au, oe*).
+2. **Positionslänge:** Auf den Vokal folgen zwei oder mehr Konsonanten, auch über die Wortgrenze: *fert animus*, das *e* steht vor *rt*. *X* zählt doppelt, *h* gar nicht, *qu* einfach.
+3. Ein Vokal direkt vor einem anderen Vokal ist meist kurz: *De-us*.
+
+Bei Verschlusslaut + *l* oder *r* (*patris*) hat der Dichter die Wahl.
+
+> Merke: **Elision:** Endet ein Wort auf Vokal oder Vokal + *m* und beginnt das nächste mit Vokal oder *h*, fällt die Endsilbe weg: *quare id* wird *quar'id*. Vor *est* verliert dagegen *est* sein *e*: *sata est* wird *satast*.
+
+## So skandierst du
+
+1. Elisionen markieren.
+2. Hinten anfangen: Die letzten fünf Silben sind fast immer lang, kurz, kurz, lang, beliebig.
+3. Sichere Längen eintragen.
+4. Die Lücken mit Daktylen und Spondeen füllen.
+5. Die **Zäsur** suchen, ein Wortende im Fuß, meist nach der ersten Silbe des dritten.
+
+## Distichon
+
+Auf einen Hexameter folgt ein **Pentameter**. Er besteht aus zwei Hälften mit fester Pause in der Mitte. In der zweiten Hälfte stehen immer Daktylen:
+
+> Quelle: *Militat omnis amans, et habet sua castra Cupido;*
+> *Attice, crede mihi, militat omnis amans.* (Ovid, Amores 1,9)
+> Jeder Liebende ist Soldat, auch Cupido hat sein Lager. Glaub mir, Atticus: Jeder Liebende ist Soldat.
+
+Das ist das Versmaß der Liebeselegie und des Epigramms. Epos und Lehrgedicht stehen im reinen Hexameter.
+
+## Klang deuten
+
+Viele Daktylen wirken schnell, viele Spondeen schwer. Vergil lässt Pferde galoppieren: *Quadripedante putrem sonitu quatit ungula campum* (Aeneis 8,596), fünf Daktylen hintereinander.
+
+> Fehler: *Dieser Vers hat viele Spondeen, also ist er traurig* überzeugt nicht. Das Metrum verstärkt einen Inhalt, der schon da ist. Deute beides zusammen.
+
+> Tipp: Lies laut und klopf die Längen mit. Nach zwanzig Versen hört das Ohr, wo etwas nicht stimmt.
+
+## Aufgaben
+? Skandiere: *Arma virumque cano, Troiae qui primus ab oris* (Vergil, Aeneis 1,1).
+! *Arma vi | rumque ca | no, Tro | iae qui | primus ab | oris*. Daktylus, Daktylus, Spondeus, Spondeus, Daktylus, Schlussfuß. Die Zäsur liegt nach *cano*. Es ist dasselbe Schema wie im ersten Vers der Metamorphosen.
+? Wo musst du elidieren? *Odi et amo. Quare id faciam, fortasse requiris.* (Catull 85)
+! *Od(i) et amo. Quar(e) id faciam …* Bei *faciam, fortasse* nicht, denn *fortasse* beginnt mit einem Konsonanten.
+? Skandiere: *Aurea prima sata est aetas, quae vindice nullo* (Ovid, Metamorphosen 1,89).
+! *Aurea | prima sa | tast ae | tas, quae | vindice | nullo*. Daktylus, Daktylus, Spondeus, Spondeus, Daktylus, Schlussfuß. *Sata est* verschmilzt zu *satast*.
+? Beschreibe die Wirkung: *Illi inter sese magna vi bracchia tollunt* (Vergil, Georgica 4,174: Zyklopen heben beim Schmieden abwechselnd kraftvoll die Arme).
+! *Ill(i) in | ter se | se mag | na vi | bracchia | tollunt*. Die ersten vier Füße sind Spondeen, der Vers geht schwer und langsam. Das passt zum Gewicht der Hämmer und zur Anstrengung.
+
+## Karten
+- Daktylus, Spondeus :: lang kurz kurz; lang lang
+- Hexameter :: Sechs Füße, der fünfte fast immer ein Daktylus
+- Pentameter :: Zwei Hälften mit Pause, in der zweiten nur Daktylen
+- Elegisches Distichon :: Hexameter + Pentameter
+- Elision :: Wegfall einer Endsilbe auf Vokal oder -m vor Vokal oder h
+- Positionslänge :: Kurzer Vokal vor zwei oder mehr Konsonanten, Silbe zählt lang
+- Zäsur :: Einschnitt durch ein Wortende innerhalb eines Versfußes
+- In welchem Versmaß stehen Aeneis und Metamorphosen? :: Hexameter
+
+# Cäsar: De bello Gallico
+id: caesar-de-bello-gallico
+bereich: Autoren
+stufe: 9-11
+kurz: Krieg, Politik und Selbstdarstellung: was in Cäsars Bericht steht, wie er wirkt und was er verschweigt.
+suche: Caesar, Gallischer Krieg, Commentarii, Helvetier, Vercingetorix, Alesia, Gallia est omnis divisa, Propaganda, bellum iustum, Triumvirat
+verwandt: latein/ablativus-absolutus, latein/uebersetzen-methode, latein/hexameter-distichon, englisch/stilmittel-englisch
+
+Cäsar schreibt klar, knapp und scheinbar sachlich über Cäsar. Genau das macht den Text spannend: Er ist Kriegsbericht und politische Werbung zugleich.
+
+## Der Autor und sein Problem
+
+Gaius Iulius Cäsar (100 bis 44 v. Chr.) verbündete sich 60 v. Chr. mit Pompeius und Crassus zum sogenannten **ersten Triumvirat** und wurde 59 Konsul. Danach erhielt er als Prokonsul Provinzen, darunter das südliche Gallien. Er hatte Schulden, Gegner im Senat und brauchte Erfolge. Der Krieg brachte ihm Geld, Ruhm und ein ergebenes Heer.
+
+Die *Commentarii de bello Gallico* bestehen aus acht Büchern. Sieben stammen von Cäsar, das achte ergänzte sein Offizier Aulus Hirtius.
+
+## Verlauf
+
+| Jahr v. Chr. | Ereignis |
+|---|---|
+| 58 | Sieg über die Helvetier bei Bibracte, dann über den Germanen Ariovist |
+| 57 | Feldzug gegen die Belger |
+| 56 | Seesieg über die Veneter |
+| 55 | Brücke über den Rhein, erste Fahrt nach Britannien |
+| 54 | zweite Fahrt nach Britannien, Aufstand unter Ambiorix |
+| 52 | Aufstand des Vercingetorix, Niederlage bei Gergovia, Sieg bei Alesia |
+| 51 bis 50 | letzte Kämpfe, Abschluss der Eroberung |
+
+Vercingetorix ergab sich und wurde 46 v. Chr. nach Cäsars Triumphzug in Rom hingerichtet.
+
+## Der berühmte Anfang
+
+> Quelle: *Gallia est omnis divisa in partes tres, quarum unam incolunt Belgae, aliam Aquitani, tertiam, qui ipsorum lingua Celtae, nostra Galli appellantur.* (BG 1,1)
+> Gallien ist insgesamt in drei Teile gegliedert. Den einen bewohnen die Belger, den zweiten die Aquitaner, den dritten die, die in ihrer eigenen Sprache Kelten, in unserer Gallier heißen.
+
+Der Satz ordnet ein unbekanntes Land mit einem Griff. Ein Leser in Rom bekommt das Gefühl: Hier weiß einer Bescheid.
+
+## Wie Cäsar überzeugt
+
+- **Dritte Person:** Er schreibt *Caesar*, nicht *ego*. Das klingt wie der Bericht eines neutralen Beobachters.
+- **Rechtfertigung:** Kriege erscheinen als Verteidigung, als Schutz von Bundesgenossen oder als Antwort auf Unrecht. Damit greift er die Idee des *bellum iustum* auf, des gerechten Krieges.
+- **Tempo:** Ablativi absoluti und historisches Präsens lassen ihn schnell und entschlossen wirken.
+- **Starke Gegner:** Je tapferer die Feinde, desto größer der Sieg.
+- **Auswahl:** Rückschläge erklärt er oft mit Fehlern anderer oder mit widrigen Umständen.
+
+> Beispiel: *Caesari cum id **nuntiatum esset**, … **maturat** ab urbe proficisci.* (BG 1,7)
+> *Als Cäsar dies gemeldet worden war, bricht er eilig von Rom auf.* Auf die Meldung folgt sofort die Tat, noch dazu im Präsens.
+
+> Merke: Trenne drei Ebenen: Was ist geschehen? Was behauptet Cäsar? Was soll der Leser denken? Zahlen von Gegnern und Toten gelten in der Forschung als stark übertrieben.
+
+Für die gallische Seite war der Krieg eine Katastrophe mit sehr vielen Toten und Versklavten. Schriftliche Zeugnisse der Gallier darüber fehlen, Archäologie kann das nur teilweise ausgleichen.
+
+> Fehler: *Veni, vidi, vici* steht nicht im *Bellum Gallicum*. Der Ausspruch gehört zum Sieg bei Zela in Kleinasien im Jahr 47 v. Chr.
+
+> Tipp: Lerne militärischen Grundwortschatz am Stück: *castra ponere* (ein Lager aufschlagen), *proelium committere* (eine Schlacht beginnen), *impetum facere* (angreifen), *se recipere* (sich zurückziehen), *obsides dare* (Geiseln stellen).
+
+## Aufgaben
+? Warum schreibt Cäsar über sich in der dritten Person? Nenne zwei Wirkungen.
+! Der Text wirkt objektiv, weil kein *ich* wertet. Zugleich wird der Name ständig wiederholt und prägt sich ein. Lob klingt weniger eitel, wenn scheinbar ein anderer erzählt.
+? Übersetze: *Horum omnium fortissimi sunt Belgae.* (BG 1,1) Was nützt Cäsar diese Aussage?
+! *Von diesen allen sind die Belger die tapfersten.* Wer die Tapfersten besiegt, wie Cäsar 57 v. Chr., steigert den eigenen Ruhm. Das Lob des Gegners ist also auch Eigenlob.
+? Übersetze: *His rebus cognitis Caesar castra movit.*
+! *Nachdem Cäsar dies erfahren hatte, brach er das Lager ab (zog er weiter).* *His rebus cognitis* ist ein vorzeitiger Ablativus absolutus, *castra movere* eine feste Wendung.
+? Ein Mitschüler sagt: *Cäsar ist als Quelle wertlos, weil er lügt.* Nimm Stellung.
+! Zu einfach. Als Bericht über Tatsachen ist er parteiisch und muss an anderen Quellen und Funden geprüft werden. Vieles, etwa zu Orten und Abläufen, ist aber brauchbar. Und als Quelle dafür, wie ein römischer Politiker sich darstellen wollte, ist er hervorragend.
+
+## Karten
+- Zeitraum des Gallischen Krieges :: 58 bis 50 v. Chr.
+- Erstes Triumvirat :: Bündnis von Cäsar, Pompeius und Crassus, 60 v. Chr.
+- Wer schrieb das achte Buch? :: Aulus Hirtius
+- Vercingetorix :: Anführer des Aufstands von 52 v. Chr., Niederlage bei Alesia
+- bellum iustum :: Gerechter Krieg, der als Verteidigung oder Vergeltung begründet wird
+- castra ponere, castra movere :: ein Lager aufschlagen; das Lager abbrechen, aufbrechen
+- proelium committere :: eine Schlacht beginnen
+- Wirkung der dritten Person :: Der Text erscheint sachlich und neutral.

@@ -81,14 +81,6 @@ function renderHero(now) {
       null)].filter(Boolean));
 }
 
-/* ---------- Eine Hausaufgabe zum Abhaken ---------- */
-function miniHomework(h, showSubject = false) {
-  return el('li', { class: `mini-hw clickable ${h.done ? 'done' : ''}`, onclick: () => openHomework(h) },
-    el('button', { class: `check small ${h.done ? 'on' : ''}`, 'aria-label': h.done ? 'Als offen markieren' : 'Als erledigt markieren', onclick: (e) => { e.stopPropagation(); toggleHomework(h.id); } }, h.done ? '✓' : ''),
-    el('div', { class: 'main' },
-      showSubject && el('span', { class: 'hw-subject', style: `color:color-mix(in srgb, ${subjectColor(h.subject)} 80%, var(--text))` }, h.subject || 'Ohne Fach'),
-      el('span', { class: 'title' }, h.text || '(ohne Text)')));
-}
 
 /* ---------- Der Schultag als Zeitleiste ---------- */
 function lessonRow(l, date, isToday, mins) {
@@ -97,7 +89,6 @@ function lessonRow(l, date, isToday, mins) {
   const isNow = isToday && mins >= a && mins < b && !off, past = isToday && mins >= b;
   const newSubj = ch?.type === 'vertretung' && ch.subject && !sameSubject(ch.subject, subject) ? ch.subject : null;
   const shown = newSubj || subject, room = (ch?.type === 'vertretung' && ch.room) || l.cell.room, teacher = (ch?.type === 'vertretung' && ch.teacher) || l.cell.teacher;
-  const hw = state.homework.filter((h) => h.due === date && sameSubject(h.subject, subject));
   return el('li', { class: `tl ${isNow ? 'now' : ''} ${past ? 'past' : ''} ${off ? 'off' : ''}`, style: `--c:${subjectColor(shown)}` },
     el('div', { class: 'tl-time' }, el('b', {}, t.start), el('span', {}, t.end)),
     el('div', { class: 'tl-card' },
@@ -107,8 +98,7 @@ function lessonRow(l, date, isToday, mins) {
         off && el('span', { class: 'ui-chip', style: '--c:var(--red)' }, 'Fällt aus'), ch?.type === 'vertretung' && el('span', { class: 'ui-chip', style: '--c:var(--orange)' }, 'Vertretung')),
       el('button', { class: 'tl-add', 'aria-label': `Hausaufgabe für ${subject} eintragen`, title: 'Hausaufgabe eintragen', onclick: () => openHomework(null, { subject, due: nextLessonDate(subject, parseIso(date)) || iso(addDays(parseIso(date), 1)) }) }, uiIcon('plus')),
       isNow && el('div', { class: 'ui-bar tl-bar' }, el('i', { style: `width:${(mins - a) / (b - a) * 100}%` })),
-      ch?.note && el('p', { class: 'tl-note' }, ch.note),
-      hw.length > 0 && el('ul', { class: 'tl-hw' }, hw.map((h) => miniHomework(h)))));
+      ch?.note && el('p', { class: 'tl-note' }, ch.note)));
 }
 // Noch kein Stundenplan: die vier häufigsten Wünsche, ohne dass man vorher etwas einrichten muss
 function todayStart() {
@@ -131,18 +121,58 @@ function tdKopf(icon, titel, rechts, falte) {
   return h;
 }
 const tdFalte = (k) => `td-falte ${tdOffen.has(k) ? 'offen' : ''}`;
-// Das Wichtigste in Zahlen; ein Tipp führt direkt hin
-function tdBlick() {
-  const offen = state.homework.filter((h) => !h.done), morgen = offen.filter((h) => h.due <= iso(nextSchoolDay(new Date()))).length;
-  const test = state.events.filter((e) => e.date >= todayIso()).sort((a, b) => a.date.localeCompare(b.date))[0], n = test && daysBetween(todayIso(), test.date);
-  const due = decks().reduce((x, d) => x + dueCards(d).length, 0);
-  const k = (z, t, s, go, leer) => el('button', { class: leer ? 'leer' : '', onclick: go }, el('b', {}, z), el('span', {}, t), el('small', {}, s));
-  return el('div', { class: 'td-blick' },
-    k(offen.length, offen.length === 1 ? 'Hausaufgabe' : 'Hausaufgaben', morgen ? `${morgen} bis zum nächsten Schultag` : 'nichts Dringendes', () => showView('homework'), !offen.length),
-    test ? k(n === 0 ? 'Heute' : n, n === 0 ? 'ist ein Test' : n === 1 ? 'Tag bis zum Test' : 'Tage bis zum Test', test.subject || test.title || EVENT_TYPES[test.type] || 'Test', () => showView('events')) : k('–', 'Kein Test', 'eintragen', () => openEvent(), true),
-    k(due, due === 1 ? 'Karteikarte' : 'Karteikarten', due ? 'jetzt wiederholen' : 'nichts dran', () => { if (due) startLearn(decks(), false); else showView('cards'); }, !due));
+/* ---------- Zu tun: Hausaufgaben, Lernplan, Karten und Tasche in einer Liste ---------- */
+let tdTasche = false, tdAlle = false;
+function tdAufgaben(packTag) {
+  const heute = todayIso(), bis = iso(packTag), out = [];
+  const zeile = (o) => out.push(o);
+  // Hausaufgaben bis zum nächsten Schultag; Erledigtes bleibt bis dahin sichtbar
+  state.homework.filter((h) => (h.done ? h.due >= heute : true) && h.due <= bis).sort((a, b) => a.due.localeCompare(b.due)).forEach((h) => zeile({ fertig: h.done, bild: hwBild(h.subject), t: h.text || 'Hausaufgabe', s: [h.subject, h.due < heute ? 'überfällig' : dayWhen(parseIso(h.due)).replace(/^für /, '')].filter(Boolean).join(' · '), spaet: !h.done && h.due < heute, haken: () => toggleHomework(h.id), auf: () => openHomework(h) }));
+  // Lernen für den nächsten Test
+  const test = typeof drTests === 'function' && drTests().find((e) => daysBetween(heute, e.date) <= 14);
+  if (test) {
+    const plan = studyPlan(test), dran = plan?.days[plan.todayIdx]?.topics || [], themen = topicsOf(test), wann = `${EVENT_TYPES[test.type] || 'Test'} ${drWann(test.date)}`, gelernt = (test.learned || []).includes(heute);
+    const auf = () => { drW.test = test.id; drW.wahl = !themen.length; showView('ueben'); };
+    if (!themen.length) zeile({ bild: hwBild(test.subject), t: `${test.subject}: Themen auswählen`, s: wann, auf });
+    else if (dran.length) zeile({ fertig: gelernt, bild: hwBild(test.subject), t: `Lernen: ${dran.join(', ')}`, s: `${test.subject} · ${wann}`, auf, haken: () => { test.learned = Array.isArray(test.learned) ? test.learned : []; if (gelernt) test.learned = test.learned.filter((d) => d !== heute); else { test.learned.push(heute); if (test.lohn !== heute) { test.lohn = heute; track('plan'); earn(5, 'Für den Test gelernt', 'plan'); } } save(); render(); } });
+  }
+  const karten = decks().reduce((x, d) => x + dueCards(d).length, 0);
+  if (karten) zeile({ icon: 'layers', t: `${karten} ${karten === 1 ? 'Karteikarte' : 'Karteikarten'} wiederholen`, s: 'Heute dran', auf: () => startLearn(decks(), false) });
+  // Ein Lernvorschlag: Wiederholung, sonst etwas Neues aus den heutigen Fächern
+  if (typeof wk !== 'undefined' && wk.index) { const v = drVorschlaege().find(([, g]) => !test || !g.includes(drWann(test.date))); if (v) zeile({ bild: hwBild(wName(v[0].f)), t: v[0].t, s: `Vorschlag · ${wName(v[0].f)}`, vorschlag: true, auf: () => themaAuf(v[0]) }); }
+  return out;
 }
-let tdGanz = false; // Handy: auch vergangene Stunden zeigen
+function tdTun(packTag) {
+  const l = tdAufgaben(packTag), pack = tdPack(packTag), zaehlt = l.filter((x) => x.haken), offen = l.filter((x) => !x.fertig), fertig = l.filter((x) => x.fertig), n = zaehlt.filter((x) => x.fertig).length + (pack?.alle ? 1 : 0), von = zaehlt.length + (pack ? 1 : 0);
+  const reihe = (x) => el('li', { class: `tu ${x.fertig ? 'fertig' : ''}` }, x.bild || el('span', { class: 'hw-bild leer' }, uiIcon(x.icon)),
+    el('button', { type: 'button', class: 'tu-t', onclick: x.auf }, el('b', {}, x.t), el('span', { class: x.spaet ? 'late' : '' }, x.s)),
+    x.haken ? el('button', { type: 'button', class: `hw-check ${x.fertig ? 'on' : ''}`, 'aria-label': `${x.t}: ${x.fertig ? 'als offen markieren' : 'als erledigt markieren'}`, onclick: x.haken }, uiIcon('check')) : uiIcon('chevron-right', 'ui-chev'));
+  const alle = [...offen, ...fertig], zeig = tdAlle || alle.length < 7 ? alle : alle.slice(0, 5);
+  return el('section', { class: 'card td-tun' },
+    el('div', { class: 'td-h' }, el('h2', {}, 'Zu tun'), von > 0 && el('span', { class: n === von ? 'voll' : '' }, n === von ? 'Alles geschafft' : `${n} von ${von} geschafft`)),
+    von > 0 && el('div', { class: 'ui-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(von), 'aria-valuenow': String(n) }, el('i', { style: `width:${n / von * 100}%` })),
+    el('ul', {}, zeig.map(reihe), zeig.length < alle.length && el('li', {}, el('button', { type: 'button', class: 'nc-link', onclick: () => { tdAlle = true; renderToday(); } }, `${alle.length - zeig.length} ${zeig.length >= offen.length ? 'erledigte' : 'weitere'} anzeigen`)), pack?.zeile),
+    el('div', { class: 'td-neu' }, el('button', { type: 'button', class: 'btn', onclick: () => openHomework() }, uiIcon('plus'), 'Hausaufgabe'), el('button', { type: 'button', class: 'btn', onclick: () => openEvent() }, uiIcon('plus'), 'Test')));
+}
+// Tasche packen: eine Zeile, die sich aufklappen lässt
+function tdPack(tag) {
+  const date = iso(tag), subjects = effectiveSubjects(lessonsOfDay(weekdayIndex(tag), weekOf(tag)), date);
+  if (!subjects.length || daysBetween(todayIso(), date) > 3) return null;
+  const inhalt = packCard(tag), pk = state.pack[date], items = packItems(date, subjects), n = items.filter((i) => pk.checked[i.key]).length, alle = n === items.length;
+  return { alle, zeile: el('li', { class: `tu-tasche ${tdTasche ? 'offen' : ''}`, id: 'today-pack' }, el('div', { class: `tu ${alle ? 'fertig' : ''}` }, el('span', { class: 'hw-bild leer' }, uiIcon('backpack')),
+    el('button', { type: 'button', class: 'tu-t', 'aria-expanded': String(tdTasche), onclick: () => { tdTasche = !tdTasche; renderToday(); } }, el('b', {}, 'Tasche packen'), el('span', {}, alle ? 'Alles drin' : `${n} von ${items.length} eingepackt, für ${dayWhen(tag)}`)), uiIcon('chevron-down', 'ui-chev')), tdTasche && inhalt) };
+}
+
+/* ---------- Kommt bald: die nächsten Tests und Termine ---------- */
+function tdBald() {
+  const l = state.events.filter((e) => e.date >= todayIso()).sort((a, b) => a.date.localeCompare(b.date));
+  if (!l.length) return null;
+  return el('section', { class: 'card td-bald' }, el('div', { class: 'td-h' }, el('h2', {}, 'Kommt bald'), el('button', { type: 'button', class: 'nc-more', onclick: () => showView('events') }, 'Alle')),
+    el('ul', {}, l.slice(0, 3).map((e) => { const n = daysBetween(todayIso(), e.date); return el('li', { class: 'tu' }, el('span', { class: 'bald-n' }, el('b', {}, n === 0 ? 'heute' : n), n > 0 && el('i', {}, n === 1 ? 'Tag' : 'Tage')),
+      el('button', { type: 'button', class: 'tu-t', onclick: () => viewTest(e) }, el('b', {}, e.subject || e.title || 'Termin'), el('span', {}, `${EVENT_TYPES[e.type] || 'Termin'} · ${formatDate(e.date)}`)), uiIcon('chevron-right', 'ui-chev')); })));
+}
+
+let tdGanz = false; // auch vergangene Stunden zeigen
 function renderToday() {
   const now = new Date(), mins = nowMinutes();
   renderHero(now);
@@ -150,75 +180,22 @@ function renderToday() {
   let day1 = new Date(now);
   const lastEnd = lastLessonEnd(weekdayIndex(day1), weekOf(day1));
   if (weekdayIndex(day1) >= state.settings.days || holidayOn(iso(now)) || (lastEnd !== null && mins > lastEnd)) day1 = nextSchoolDay(now);
-  const d1 = iso(day1), isToday = d1 === iso(now), hasPlan = Object.keys(state.timetable).length > 0;
-  const packDay = isToday ? nextSchoolDay(now) : day1, d2 = iso(packDay);
+  const d1 = iso(day1), isToday = d1 === iso(now), hasPlan = Object.keys(state.timetable).length > 0, packDay = isToday ? nextSchoolDay(now) : day1;
   const w1 = weekOf(day1), lessons = lessonsOfDay(weekdayIndex(day1), w1), far = daysBetween(iso(now), d1) > 3;
-
-  /* Schultag */
-  const rows = [], vorbei = isToday ? lessons.filter((l) => mins >= toMinutes(lessonTimes(l).end)).length : 0;
+  const vorbei = isToday ? lessons.filter((l) => mins >= toMinutes(lessonTimes(l).end)).length : 0, rows = [];
   lessons.forEach((l, i) => {
     const prev = lessons[i - 1];
-    if (prev && !(i === vorbei && !tdGanz)) { const gap = toMinutes(lessonTimes(l).start) - toMinutes(lessonTimes(prev).end); if (gap >= 15) rows.push(el('li', { class: `tl-gap ${i < vorbei ? 'weg' : ''}` }, el('span', {}, gap >= 60 ? 'Freistunde' : 'Pause'), el('small', {}, `${gap} Min.`))); }
-    rows.push(lessonRow(l, d1, isToday, mins));
+    if (prev && (i > vorbei || tdGanz) && toMinutes(lessonTimes(l).start) - toMinutes(lessonTimes(prev).end) >= 60) rows.push(el('li', { class: 'tl-gap' }, 'Freistunde'));
+    if (i >= vorbei || tdGanz) rows.push(lessonRow(l, d1, isToday, mins));
   });
-  if (vorbei && vorbei < lessons.length) rows.unshift(el('li', { class: 'tl-vorbei' }, el('button', { class: 'nc-link', onclick: () => { tdGanz = !tdGanz; renderToday(); } }, tdGanz ? 'Vergangene ausblenden' : vorbei === 1 ? '1 Stunde ist vorbei, anzeigen' : `${vorbei} Stunden sind vorbei, anzeigen`)));
-  const extra = state.homework.filter((h) => h.due === d1 && !lessons.some((l) => sameSubject(l.cell.subject, h.subject)));
-  const dayTitle = isToday ? 'Heute' : far ? `Erster Schultag, ${formatDate(d1, false)}` : `${dayName(day1)}`;
-  $('#today-blick').replaceChildren(...(hasPlan || state.homework.length || state.events.length ? [tdBlick()] : []));
-  $('#today-day').replaceChildren(!hasPlan ? todayStart() : el('div', { class: `card td-day ${tdGanz || vorbei === lessons.length ? 'ganz' : ''}` },
-    tdKopf('calendar-days', isToday ? 'Stundenplan' : dayTitle, el('span', { class: 'muted small' }, [lessons.length && `${lessonTimes(lessons[0]).start} bis ${lessonTimes(lessons[lessons.length - 1]).end}`, w1 && `${w1}-Woche`].filter(Boolean).join(' · '))),
-    el('div', { class: 'test-list' }, state.events.filter((e) => e.date === d1).map((e) => testItem(e))),
-    rows.length ? el('ul', { class: 'tl-list' }, rows)
-      : el('div', { class: 'td-empty' }, el('p', {}, hasPlan ? `Für ${dayWhen(day1)} ist kein Unterricht eingetragen.` : 'Trag deinen Stundenplan ein, dann steht hier dein ganzer Tag.'), el('button', { class: 'btn', onclick: () => showView('timetable') }, 'Zum Stundenplan')),
-    extra.length > 0 && el('div', {}, el('h3', { class: 'mini' }, 'Weitere Aufgaben'), el('ul', { class: 'list compact' }, extra.map((h) => miniHomework(h, true)))),
-    rows.length > 0 && el('p', { class: 'td-hint' }, 'Tippe auf eine Stunde, um Ausfall oder Vertretung einzutragen.')));
-
-  /* Schulranzen, Aufgaben für den nächsten Schultag, Überfälliges */
-  $('#today-pack').replaceChildren(packCard(packDay));
-  const overdue = state.homework.filter((h) => !h.done && h.due < todayIso()).sort((a, b) => a.due.localeCompare(b.due));
-  const hw2 = d2 === d1 ? [] : state.homework.filter((h) => h.due === d2).sort((a, b) => Number(a.done) - Number(b.done));
-  $('#today-hw').replaceChildren(...(overdue.length || hw2.length ? [el('div', { class: 'card' },
-    tdKopf('notebook-pen', 'Hausaufgaben', el('button', { class: 'nc-more', onclick: () => showView('homework') }, 'Alle ansehen')),
-    overdue.length > 0 && el('h3', { class: 'mini danger-title' }, 'Überfällig'), overdue.length > 0 && el('ul', { class: 'list compact' }, overdue.map((h) => miniHomework(h, true))),
-    hw2.length > 0 && el('h3', { class: 'mini' }, `Für ${dayWhen(packDay)}`), hw2.length > 0 && el('ul', { class: 'list compact' }, hw2.map((h) => miniHomework(h, true))))] : []));
-
-  renderTodayTests();
-  if (typeof learnCard === 'function') learnCard();
-  $('#today-week').replaceChildren(...(Object.keys(state.stats || {}).length ? [weekCard()] : []));
-}
-
-/* ---------- Tests mit Lernplan ---------- */
-let openPlan = null; // welcher Lernplan aufgeklappt ist
-function renderTodayTests() {
-  const tests = state.events.filter((e) => e.date >= todayIso()).sort((a, b) => a.date.localeCompare(b.date));
-  const limit = iso(addDays(new Date(), 21));
-  const plans = new Map(tests.filter((e) => PLAN_TYPES.includes(e.type) && e.date > todayIso() && e.date <= limit).map((e) => [e.id, studyPlan(e)]).filter(([, p]) => p));
-  if (openPlan === null || (openPlan && !plans.has(openPlan))) openPlan = [...plans.keys()][0] || null;
-  $('#today-testlist').replaceChildren(el('div', { class: 'card td-tests' },
-    tdKopf('calendar-check', 'Tests', el('button', { class: 'nc-more', onclick: () => openEvent() }, 'Eintragen')),
-    !tests.length && el('p', { class: 'muted' }, 'Trag deinen nächsten Test ein, dann bekommst du einen Lernplan für jeden Tag davor.'),
-    ...tests.slice(0, 4).map((e) => {
-      const n = daysBetween(todayIso(), e.date), plan = plans.get(e.id), on = plan && openPlan === e.id;
-      return el('div', { class: `tp ${on ? 'open' : ''}`, style: `--c:${subjectColor(e.subject)}` },
-        el('button', { class: 'tp-head', 'aria-expanded': plan ? String(!!on) : null, onclick: () => { if (!plan) return viewTest(e); openPlan = on ? '' : e.id; renderTodayTests(); } },
-          el('span', { class: 'tp-n' }, el('b', {}, n || '!'), el('i', {}, n === 0 ? 'heute' : n === 1 ? 'Tag' : 'Tage')),
-          el('span', { class: 'ui-row-t' }, el('b', {}, e.subject || e.title || 'Test'), el('small', {}, `${EVENT_TYPES[e.type] || 'Test'} · ${formatDate(e.date)}`)),
-          el('span', { class: 'ui-chev' }, uiIcon(plan ? 'chevron-down' : 'chevron-right'))),
-        on && planBody(e, plan));
-    })));
-}
-function planBody(e, plan) {
-  e.learned = Array.isArray(e.learned) ? e.learned : [];
-  const today = todayIso(), day = plan.days[plan.todayIdx], done = e.learned.includes(today);
-  const deck = state.decks.find((d) => sameSubject(d.subject, e.subject) && d.cards.length);
-  return el('div', { class: 'tp-body' },
-    el('div', { class: 'plan-days' }, plan.days.map((d) => el('span', { class: `pd ${d.date === today ? 'today' : ''} ${e.learned.includes(d.date) ? 'done' : ''} ${d.date < today && !e.learned.includes(d.date) ? 'missed' : ''}`, title: `${formatDate(d.date, false)}: ${d.topics.join(', ') || 'frei'}` },
-      el('i', {}, DAY_SHORT[weekdayIndex(parseIso(d.date))]), el('span', {}, e.learned.includes(d.date) ? '✓' : d.topics.length ? '•' : '–')))),
-    el('p', { class: 'tp-today' }, el('b', {}, 'Heute: '), day?.topics.length ? day.topics.join(', ') : 'Nichts geplant. Wer mag, wiederholt kurz.'),
-    el('div', { class: 'tp-act' },
-      el('button', { class: `btn small-btn ${done ? '' : 'primary'}`, disabled: done, onclick: () => { e.learned.push(today); track('plan'); save(); earn(5, 'Für den Test gelernt', 'plan'); render(); } }, done ? 'Heute gelernt ✓' : 'Heute gelernt'),
-      deck && el('button', { class: 'btn small-btn', onclick: () => startQuiz(deck) }, 'Quiz'),
-      el('button', { class: 'btn small-btn', onclick: () => viewTest(e) }, 'Themen')));
+  $('#today-tun').replaceChildren(...(hasPlan || state.homework.length || state.events.length ? [tdTun(packDay)] : []));
+  if (typeof wk !== 'undefined' && !wk.index) wIndex().then(() => currentView === 'today' && renderToday()).catch(() => {});
+  $('#today-day').replaceChildren(!hasPlan ? todayStart() : el('section', { class: 'card td-day' },
+    el('div', { class: 'td-h' }, el('h2', {}, isToday ? 'Stundenplan' : far ? `Erster Schultag, ${formatDate(d1, false)}` : `Stundenplan ${dayName(day1)}`), el('button', { type: 'button', class: 'nc-more', onclick: () => showView('timetable') }, 'Ganze Woche')),
+    rows.length ? el('ul', { class: 'tl-list' }, rows) : el('p', { class: 'muted' }, `Für ${dayWhen(day1)} ist kein Unterricht eingetragen.`),
+    vorbei > 0 && vorbei < lessons.length && el('button', { type: 'button', class: 'nc-link', onclick: () => { tdGanz = !tdGanz; renderToday(); } }, tdGanz ? 'Vergangene ausblenden' : vorbei === 1 ? 'Vergangene Stunde anzeigen' : `${vorbei} vergangene Stunden anzeigen`)));
+  const bald = tdBald(); $('#today-bald').replaceChildren(...(bald ? [bald] : []));
+  $('#today-week').classList.remove('ruhig'); $('#today-week').replaceChildren(...(hasPlan || Object.keys(state.stats || {}).length ? [weekCard()] : []));
 }
 
 /* ---------- Schulranzen: antippen, und es wandert in die Tasche ---------- */
@@ -244,14 +221,13 @@ function packCard(day) {
   if (!subjects.length || daysBetween(todayIso(), date) > 3) return el('div', { hidden: true });
   state.pack = state.pack || {};
   const pk = state.pack[date] || (state.pack[date] = { checked: {}, extra: [] });
-  const items = packItems(date, subjects), n = items.filter((i) => pk.checked[i.key]).length, all = n === items.length;
+  const items = packItems(date, subjects);
   const finish = () => { if (state.rewards.packed[date]) return; state.rewards.packed[date] = true; earn(5, 'Tasche gepackt', 'pack'); };
   const toggle = (it) => { pk.checked[it.key] = !pk.checked[it.key]; buzz(6); if (packItems(date, subjects).every((i) => pk.checked[i.key])) finish(); save(); render(); };
-  return el('div', { class: `card td-pack ${tdFalte('pack')}` },
-    tdKopf('backpack', `Einpacken für ${dayWhen(day)}`, el('button', { class: 'nc-link', 'aria-expanded': String(packEdit), onclick: () => { packEdit = !packEdit; render(); } }, packEdit ? 'Fertig' : 'Anpassen'), 'pack'),
+  return el('div', { class: 'td-pack' },
     packEdit ? packEditor(date, subjects, pk) : el('div', { class: 'pk-items' }, items.map((it) => { const on = !!pk.checked[it.key];
       return el('button', { class: `pk-it ${on ? 'on' : ''}`, role: 'checkbox', 'aria-checked': String(on), style: `--c:${it.subject ? subjectColor(it.subject) : 'var(--muted)'}`, onclick: () => toggle(it) }, el('span', { class: 'pk-ic' }, on ? uiIcon('check') : ''), el('span', {}, it.text)); })),
-    !packEdit && el('p', { class: 'td-hint' }, all ? 'Alles drin.' : `${n} von ${items.length} eingepackt`));
+    el('button', { class: 'nc-link', 'aria-expanded': String(packEdit), onclick: () => { packEdit = !packEdit; render(); } }, packEdit ? 'Fertig' : 'Liste anpassen'));
 }
 function packEditor(date, subjects, pk) {
   const extra = el('input', { placeholder: 'Zum Beispiel Elternbrief', 'aria-label': 'Etwas nur für diesen Tag', enterkeyhint: 'done' });

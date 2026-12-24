@@ -730,177 +730,6 @@ function renderTimetable() {
 }
 
 /* Hausaufgaben */
-let homeworkFilter = 'week';
-let heftMonday = null; // Montag der angezeigten Woche
-$$('#view-homework .segmented button').forEach((b) => b.addEventListener('click', () => {
-  homeworkFilter = b.dataset.filter;
-  $$('#view-homework .segmented button').forEach((x) => x.classList.toggle('active', x === b));
-  renderHomework();
-}));
-
-const checkBtn = (h, cls = 'hw-check') => el('button', {
-  type: 'button', class: `${cls} ${h.done ? 'on' : ''}`, style: `--c:${subjectColor(h.subject)}`, 'aria-label': `${h.subject || 'Aufgabe'}: ${h.done ? 'als offen markieren' : 'als erledigt markieren'}`,
-  onclick: (e) => { e.stopPropagation(); toggleHomework(h.id); },
-}, uiIcon('check'));
-// Eine Aufgabe als Zeile, in der Woche und in den Listen gleich. when: Datum mit anzeigen
-function homeworkItem(h, when = true) {
-  const today = todayIso(), late = !h.done && h.due < today, vt = h.kind === 'vortrag';
-  return el('li', { class: `hw-row ${h.done ? 'done' : ''}`, style: `--c:${subjectColor(h.subject)}` },
-    checkBtn(h),
-    el('button', { type: 'button', class: 'hw-main', onclick: () => openHomework(h) },
-      el('span', { class: 'hw-subj' }, h.subject || 'Ohne Fach', vt && el('span', { class: 'hw-tag' }, uiIcon('mic'), 'Vortrag')),
-      el('span', { class: 'hw-text' }, h.text || 'Ohne Text')),
-    (when || vt) && el('span', { class: `hw-when ${late ? 'late' : ''}` }, vt && !h.done ? vtCountdown(h.due) : relativeDay(h.due)),
-    vt && h.steps && !h.done && el('div', { class: 'vt-steps-inline' },
-      h.steps.map((st, i) => el('button', { type: 'button', class: `vt-step ${st.done ? 'on' : ''} ${!st.done && st.date < today ? 'late' : ''}`,
-        onclick: () => toggleVtStep(h, i) }, st.done && uiIcon('check'), st.t.replace(/^\P{L}+/u, ''), !st.done && el('small', {}, ` ${relativeDay(st.date)}`)))),
-  );
-}
-function testRow(e) {
-  return el('li', { class: 'hw-row test', style: `--c:${subjectColor(e.subject)}` },
-    uiTile('file-text', 'var(--orange)'),
-    el('button', { type: 'button', class: 'hw-main', onclick: () => viewTest(e) },
-      el('span', { class: 'hw-subj' }, [e.subject, EVENT_TYPES[e.type] || 'Test'].filter(Boolean).join(' · ')),
-      el('span', { class: 'hw-text' }, topicsOf(e).join(', ') || 'Themen eintragen')),
-    uiIcon('chevron-right', 'ui-chev'));
-}
-
-function vtCountdown(due) {
-  const n = daysBetween(todayIso(), due);
-  return n < 0 ? relativeDay(due) : n === 0 ? 'heute' : n === 1 ? 'morgen' : `in ${n} Tagen`;
-}
-function toggleHomework(id) {
-  const h = state.homework.find((x) => x.id === id);
-  if (!h) return;
-  h.done = !h.done;
-  if (h.done) buzz([10, 30, 18]);
-  // Münzen nur einmal pro Hausaufgabe
-  if (h.done && !h.rewarded) {
-    h.rewarded = true;
-    track('hw');
-    earn(10, 'Hausaufgabe erledigt', 'hw');
-  } else if (h.done) toast('Erledigt ✓');
-  save();
-  render();
-}
-
-function heftDayData(monday, d, week) {
-  const date = addDays(monday, d);
-  const ds = iso(date);
-  const lessons = lessonsOfDay(d, week);
-  const order = (h) => { const i = lessons.findIndex((l) => sameSubject(l.cell.subject, h.subject)); return i < 0 ? 99 : i; };
-  const hw = state.homework.filter((h) => h.due === ds).sort((a, b) => Number(a.done) - Number(b.done) || order(a) - order(b));
-  const tests = state.events.filter((e) => e.date === ds);
-  return { d, date, ds, hw, tests, hours: schoolHours(ds, lessons), isToday: ds === todayIso(), open: hw.filter((h) => !h.done).length };
-}
-// Unterricht von–bis an einem Tag (ausgefallene Stunden zählen nicht)
-function schoolHours(ds, lessons) {
-  const held = lessons.filter((l) => changeOf(ds, l)?.type !== 'ausfall');
-  if (!held.length) return '';
-  const t = held.map(lessonTimes);
-  const short = (x) => x.replace(/^0/, '');
-  return `${short(t.reduce((a, b) => (a.start < b.start ? a : b)).start)}–${short(t.reduce((a, b) => (a.end > b.end ? a : b)).end)}`;
-}
-function renderHeftWeek(box) {
-  const today = new Date();
-  if (!heftMonday) heftMonday = mondayOf(weekdayIndex(today) >= state.settings.days ? addDays(today, 7) : today);
-  const week = weekOf(heftMonday), last = addDays(heftMonday, state.settings.days - 1);
-  const style = state.settings.heftStyle === 'paper' ? 'paper' : 'modern';
-  const month = (d) => d.toLocaleDateString('de-DE', { month: 'long' });
-  const label = `${heftMonday.getDate()}.${heftMonday.getMonth() === last.getMonth() ? '' : ` ${month(heftMonday)}`} bis ${last.getDate()}. ${month(last)}`;
-  const days = Array.from({ length: state.settings.days }, (_, d) => heftDayData(heftMonday, d, week));
-  const all = days.flatMap((x) => x.hw), done = all.filter((h) => h.done).length;
-  const off = Math.round(daysBetween(iso(mondayOf(today)), iso(heftMonday)) / 7);
-  const go = (n) => { heftMonday = n ? addDays(heftMonday, 7 * n) : null; renderHomework(); };
-  const pick = (v) => { state.settings.heftStyle = v; save(); renderHomework(); };
-  const head = el('div', { class: 'card heft-top' },
-    el('div', { class: 'heft-nav' },
-      el('button', { type: 'button', class: 'heft-arrow', 'aria-label': 'Vorige Woche', onclick: () => go(-1) }, uiIcon('chevron-left')),
-      el('button', { type: 'button', class: 'heft-label', title: 'Zu dieser Woche', onclick: () => go(0) }, el('b', {}, label), el('small', {}, [off === 0 ? 'Diese Woche' : off === 1 ? 'Nächste Woche' : off === -1 ? 'Letzte Woche' : `KW ${isoWeekNo(heftMonday)}`, week && `${week}-Woche`].filter(Boolean).join(' · '))),
-      el('button', { type: 'button', class: 'heft-arrow', 'aria-label': 'Nächste Woche', onclick: () => go(1) }, uiIcon('chevron-right'))),
-    // Wochenleiste: Tage antippen springt hin
-    el('div', { class: 'heft-strip', style: `--days:${days.length}` }, days.map((x) => el('button', {
-      type: 'button', class: `${x.isToday ? 'today' : ''} ${x.hw.length && !x.open ? 'clear' : ''}`, 'aria-label': `${DAY_NAMES[x.d]}: ${x.open} offen${x.tests.length ? `, ${x.tests.length} Test` : ''}`,
-      onclick: () => document.getElementById(`hw-day-${x.d}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
-    }, el('small', {}, DAY_NAMES[x.d].slice(0, 2)), el('b', {}, x.date.getDate()),
-    el('span', { class: 'dots' }, x.hw.length && !x.open ? uiIcon('check') : x.hw.filter((h) => !h.done).slice(0, 3).map((h) => el('i', { style: `--c:${subjectColor(h.subject)}` })), x.tests.length ? el('i', { class: 'test' }) : null)))),
-    el('div', { class: 'heft-prog' },
-      el('div', { class: 'ui-bar' }, el('i', { style: `width:${all.length ? done / all.length * 100 : 0}%;--c:var(--green)` })),
-      el('span', {}, !all.length ? 'Noch nichts auf' : done === all.length ? 'Alles geschafft' : `${done} von ${all.length} erledigt`),
-      el('div', { class: 'segmented heft-style' },
-        [['modern', 'list-checks', 'Liste'], ['paper', 'notebook', 'Heft']].map(([v, ic, n]) => el('button', { type: 'button', class: style === v ? 'active' : '', 'aria-label': `Ansicht: ${n}`, title: n, onclick: () => pick(v) }, uiIcon(ic))))));
-  box.replaceChildren(head, style === 'paper' ? heftPaper(days, label) : heftModern(days));
-}
-const heftAdd = (x, cls = 'heft-add') => el('button', { type: 'button', class: cls, 'aria-label': `Aufgabe für ${DAY_NAMES[x.d]} eintragen`, onclick: () => openHomework(null, { due: x.ds }) }, uiIcon('plus'));
-
-// Liste: jeder Tag eine Gruppe, Tage ohne Aufgaben bleiben schmal
-function heftModern(days) {
-  return el('div', { class: 'hw-week' }, days.map((x) => {
-    const empty = !x.hw.length && !x.tests.length;
-    return el('section', { class: `hw-day ${x.isToday ? 'today' : ''} ${empty ? 'empty' : ''}`, id: `hw-day-${x.d}` },
-      el('header', {},
-        el('h3', {}, DAY_NAMES[x.d], x.isToday && el('span', {}, 'Heute')),
-        el('small', {}, [x.date.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }), x.hours && `${x.hours} Uhr`].filter(Boolean).join(' · ')),
-        heftAdd(x)),
-      empty ? el('p', { class: 'hw-none' }, 'Nichts auf') : el('ul', { class: 'ui-group hw-list' }, x.tests.map(testRow), x.hw.map((h) => homeworkItem(h, false))));
-  }));
-}
-
-// Heft: aufgeschlagenes Hausaufgabenheft. Links der Tag, dann Fach und Aufgabe auf Linien, mit Handschrift
-function heftPaper(days, label) {
-  const LINES = 4;
-  const day = (x) => {
-    const rows = [
-      ...x.tests.map((e) => el('div', { class: 'hb-row test', role: 'button', tabindex: 0, onclick: () => viewTest(e) },
-        el('span', { class: 'hb-subj' }, subjectShort(e.subject || '')), el('span', { class: 'hb-text' }, `${EVENT_TYPES[e.type] || 'Test'}!${topicsOf(e).length ? ` ${topicsOf(e).join(', ')}` : ''}`), el('span'))),
-      ...x.hw.map((h) => el('div', { class: `hb-row ${h.done ? 'done' : ''}`, onclick: () => openHomework(h) },
-        el('span', { class: 'hb-subj' }, subjectShort(h.subject || '')), el('span', { class: 'hb-text' }, el('span', {}, h.text || '')), checkBtn(h, 'hb-check'))),
-    ];
-    const free = Math.max(1, LINES - rows.length);
-    return el('section', { class: `hb-day ${x.isToday ? 'today' : ''}`, id: `hw-day-${x.d}` },
-      el('div', { class: 'hb-side' }, el('b', {}, x.date.getDate()), el('span', {}, DAY_NAMES[x.d])),
-      el('div', { class: 'hb-lines' }, rows,
-        Array.from({ length: free }, (_, i) => el('button', { type: 'button', class: 'hb-row free', tabindex: i ? -1 : 0, 'aria-label': i ? null : `Aufgabe für ${DAY_NAMES[x.d]} eintragen`, 'aria-hidden': i ? 'true' : null, onclick: () => openHomework(null, { due: x.ds }) }, el('span'), el('span', { class: 'hb-plus' }, i ? '' : uiIcon('plus')), el('span')))));
-  };
-  const page = (list, side) => el('div', { class: `hb-page ${side}` },
-    el('div', { class: 'hb-head' }, el('span', {}, side === 'l' ? `Woche vom ${label}` : ''), el('span', {}, 'Fach'), el('span', {}, 'Aufgabe'), el('span', {}, uiIcon('check'))), list.map(day));
-  return el('div', { class: 'hb' }, page(days.slice(0, 3), 'l'), page(days.slice(3), 'r'));
-}
-
-function renderHomework() {
-  const box = $('#homework-list');
-  const today = todayIso();
-  if (homeworkFilter === 'week') { renderHeftWeek(box); return; }
-  const list = state.homework.filter((h) => (homeworkFilter === 'done' ? h.done : !h.done));
-  if (!list.length) {
-    box.replaceChildren(homeworkFilter === 'open' && typeof ncEmpty === 'function'
-      ? ncEmpty(nicoBild(state.homework.length ? 'jubelt' : 'daumen'), state.homework.length ? 'Alles erledigt!' : 'Noch keine Hausaufgaben', state.homework.length ? 'Stark! Neue Aufgaben trägst du mit ＋ ein.' : 'Trag deine erste Aufgabe ein. Ich erinnere dich, bevor sie fällig ist.', state.homework.length ? [] : ['📐 Mathe · S. 42 Nr. 3 a–c · bis morgen', '🇬🇧 Englisch · Vokabeln Unit 4 · bis Freitag'], '＋ Hausaufgabe eintragen')
-      : el('div', { class: 'empty-state' }, homeworkFilter === 'open' ? 'Keine offenen Hausaufgaben. Tippe auf ＋, um eine einzutragen.' : 'Noch nichts erledigt.'));
-    return;
-  }
-  if (homeworkFilter === 'done') {
-    list.sort((a, b) => b.due.localeCompare(a.due));
-    box.replaceChildren(el('div', {}, el('ul', { class: 'ui-group hw-list' }, list.map((h) => homeworkItem(h)))));
-    return;
-  }
-  list.sort((a, b) => a.due.localeCompare(b.due));
-  const groups = [
-    ['Überfällig', (h) => h.due < today, 'overdue'],
-    ['Heute', (h) => h.due === today],
-    ['Morgen', (h) => daysBetween(today, h.due) === 1],
-    ['Diese Woche', (h) => { const d = daysBetween(today, h.due); return d > 1 && d < 7; }],
-    ['Später', (h) => daysBetween(today, h.due) >= 7],
-  ];
-  const parts = [];
-  for (const [name, test, cls] of groups) {
-    const items = list.filter(test);
-    if (!items.length) continue;
-    parts.push(el('h3', { class: `ui-label ${cls || ''}` }, name));
-    parts.push(el('div', {}, el('ul', { class: 'ui-group hw-list' }, items.map((h) => homeworkItem(h)))));
-  }
-  box.replaceChildren(...parts);
-}
-
 /* Termine */
 function eventItem(e) {
   const days = daysBetween(todayIso(), e.date);
@@ -2932,7 +2761,7 @@ function questsCard(compact = false) {
   const q = todayQuests();
   const items = [
     { k: 'hw', icon: 'notebook-pen', text: 'Eine Hausaufgabe abhaken', coins: 10, go: () => showView('homework') },
-    { k: 'pack', icon: 'backpack', text: 'Tasche für morgen packen', coins: 5, go: () => { showView('today'); setTimeout(() => $('#today-pack')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60); } },
+    { k: 'pack', icon: 'backpack', text: 'Tasche für morgen packen', coins: 5, go: () => { showView('today'); tdTasche = true; renderToday(); setTimeout(() => $('#today-pack')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60); } },
     { k: 'focus', icon: 'brain', text: 'Lernen: Karten, Quiz, Lernplan oder Fokus', coins: '5+', go: () => showView('cards') },
   ];
   if (!q.pack && daysBetween(todayIso(), iso(nextSchoolDay(new Date()))) > 3) { items[1].text = 'Ranzen hat Ferien'; q.pack = true; }
@@ -3494,30 +3323,6 @@ function checkAnswer(given, correct) {
 // Ansicht „Lernen“, Lernrunden und Kartenquiz: siehe karten.js
 
 /* ---------- Wochenrückblick ---------- */
-function weekCard() {
-  const mon = mondayOf(new Date());
-  const days = Array.from({ length: 7 }, (_, i) => iso(addDays(mon, i)));
-  const sum = (k) => days.reduce((n, d) => n + (state.stats[d]?.[k] || 0), 0);
-  const hw = sum('hw'), cards = sum('cards') + sum('quiz'), focus = sum('focusMin'), plan = sum('plan');
-  const score = (d) => { const s = state.stats[d] || {}; return (s.hw || 0) * 3 + (s.cards || 0) * 0.3 + (s.quiz || 0) * 0.3 + (s.focusMin || 0) * 0.2 + (s.plan || 0) * 4; };
-  const max = Math.max(1, ...days.map(score));
-  const today = todayIso();
-  const total = hw + cards + focus + plan;
-  return el('div', { class: `card week-card ${tdFalte('woche')}` },
-    tdKopf('chart-column', 'Deine Woche', el('span', { class: 'muted small' }, streak() ? `${streak()} ${streak() === 1 ? 'Tag' : 'Tage'} in Folge` : ''), 'woche'),
-    el('div', { class: 'week-bars' }, days.map((d, i) => el('div', { class: `wb ${d === today ? 'today' : ''} ${d > today ? 'future' : ''}`, title: formatDate(d, false) },
-      el('span', { class: 'wb-bar' }, el('i', { style: `height:${Math.max(score(d) ? 10 : 0, (score(d) / max) * 100)}%` })),
-      el('span', { class: 'wb-day' }, DAY_NAMES[i].slice(0, 2))))),
-    total
-      ? el('div', { class: 'week-stats' },
-        el('div', {}, el('b', {}, hw), el('span', {}, 'Hausaufgaben')),
-        el('div', {}, el('b', {}, cards), el('span', {}, 'Karten geübt')),
-        el('div', {}, el('b', {}, fmtDuration(focus)), el('span', {}, 'Fokus')),
-        el('div', {}, el('b', {}, plan), el('span', {}, 'Lerntage')))
-      : el('p', { class: 'muted small' }, 'Hier siehst du, was du diese Woche geschafft hast. Hak eine Hausaufgabe ab oder lerne ein paar Karten, dann geht’s los.'));
-}
-
-
 /* ---------- Fokus-Karte bei den Hausaufgaben ---------- */
 function renderHwFocus() {
   const r = state.rewards;

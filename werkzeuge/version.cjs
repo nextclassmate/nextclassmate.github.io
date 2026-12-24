@@ -7,15 +7,14 @@ if (!/^\d+\.\d+(\.\d+)?$/.test(v || '')) { console.error('Aufruf: node werkzeuge
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8'), write = (f, t) => fs.writeFileSync(path.join(root, f), t);
 const dir = (d, re) => fs.readdirSync(path.join(root, d)).filter((f) => re.test(f)).sort().map((f) => `./${d}/${f}`);
 
-const old = (read('sw.js').match(/const VERSION = 'v([\d.]+)'/) || [])[1];
 let html = read('index.html').replace(/(\.(?:js|css))\?v=[\d.]+/g, `$1?v=${v}`);
-if (old) html = html.split(`Version ${old}`).join(`Version ${v}`);
+html = html.replace(/(NextClassmate · Version )[\d.]+/, `$1${v}`);
 write('index.html', html);
 
 const shell = ['./', './index.html',
   ...[...html.matchAll(/(?:src|href)="([\w./-]+\.(?:js|css)\?v=[\d.]+)"/g)].map((m) => `./${m[1]}`),
   `./wissen/index.json?v=${v}`, ...dir('wissen', /\.md$/).filter((f) => !f.endsWith('FORMAT.md')).map((f) => `${f}?v=${v}`),
-  ...dir('img/fach', /\.webp$/), ...dir('img/wz', /\.webp$/), ...dir('img/szene', /\.webp$/),  ...dir('img/nico', /\.webp$/), ...dir('vendor/fonts', /\.woff2$/),
+  ...dir('img/fach', /\.webp$/), ...dir('img/wz', /\.webp$/), ...dir('img/szene', /\.webp$/),  ...dir('img/nico', /\.webp$/), ...dir('img/marke', /\.webp$/), ...dir('vendor/fonts', /\.woff2$/),
   './vendor/katex/katex.min.css', './vendor/katex/katex.min.js', './vendor/katex/mhchem.min.js',
   ...dir('vendor/katex/fonts', /(Main|Math|Size\d|AMS)-.*\.woff2$/),
   './vendor/patrick-hand/patrick-hand-latin-400-normal.woff2', './vendor/mathjs/math.min.js?v=15.3.0', './vendor/flags/TwemojiCountryFlags.woff2',

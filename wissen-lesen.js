@@ -11,6 +11,18 @@
   };
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+  /* SVG-Blöcke entschärfen, bevor sie als HTML eingefügt werden: kein Skript, keine
+     Event-Handler (onload, onclick …), keine javascript:-Verweise und keine fremden
+     Inhalte (foreignObject/iframe …). Normale Zeichnungen (Pfade, Formen, Text, Farben,
+     Verläufe) bleiben unangetastet. Schutz für den Fall, dass hier je von Nutzern
+     erstellte oder geteilte Lernzettel gerendert werden. */
+  const cleanSvg = (s) => String(s)
+    .replace(/<\s*(script|foreignObject|iframe|object|embed|handler|set)\b[\s\S]*?<\/\s*\1\s*>/gi, '')
+    .replace(/<\s*\/?\s*(script|foreignObject|iframe|object|embed|handler|set)\b[^>]*>/gi, '')
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/((?:xlink:)?href|src)\s*=\s*(["'])\s*(?:javascript|vbscript)\s*:[^"']*\2/gi, '$1="#"')
+    .replace(/((?:xlink:)?href|src)\s*=\s*(?:javascript|vbscript)\s*:[^\s>]*/gi, '$1="#"');
+
   /* ---------- Datei in einzelne Lernzettel zerlegen ---------- */
   function lesen(text, fach) {
     const out = [];
@@ -109,7 +121,7 @@
         const buf = []; i++; while (i < L.length && !/^```/.test(L[i])) buf.push(L[i++]); i++;
         const cap = m[2] ? `<figcaption>${inline(m[2], tex)}</figcaption>` : '';
         if (m[1] === 'graph') out.push(graph(buf.join('\n'), opt.rechne));
-        else if (m[1] === 'svg') out.push(`<figure class="w-fig">${buf.join('\n')}${cap}</figure>`);
+        else if (m[1] === 'svg') out.push(`<figure class="w-fig">${cleanSvg(buf.join('\n'))}${cap}</figure>`);
         else out.push(`<pre class="w-code"><code>${esc(buf.join('\n'))}</code></pre>`);
       } else if ((m = l.match(/^(#{2,3}) (.+)$/))) { const n = m[1].length; out.push(`<h${n} id="${slug(m[2])}">${inline(m[2], tex)}</h${n}>`); i++; }
       else if (/^\$\$/.test(l)) {

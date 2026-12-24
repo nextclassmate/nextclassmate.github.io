@@ -469,7 +469,7 @@ function chBuilder(m, onChange, opts = {}) {
   const palette = el('div', { class: 'ch-palette' }, Object.keys(CH_ATOM).map((s) => el('button', { class: 'ch-ball big', style: `--ac:${CH_ATOM[s].c};--at:${CH_ATOM[s].t}`, 'aria-label': `${chEl(s)?.name} hinzufügen`, onclick: () => addAtom(s) }, s, el('small', {}, `${CH_ATOM[s].v}`))));
   const tools = el('div', { class: 'row gap wrap en-ctrl ch-lab-tools' },
     el('button', { class: 'btn small-btn', onclick: () => { if (!hist.length) return; const h = JSON.parse(hist.pop()); m.atoms = h.atoms; m.bonds = h.bonds; sel = null; draw(); } }, '↶ Zurück'),
-    el('button', { class: 'btn small-btn', onclick: () => { if (sel != null) removeAtom(sel); } }, '🗑️ Atom löschen'),
+    el('button', { class: 'btn small-btn', onclick: () => { if (sel != null) removeAtom(sel); } }, 'Atom löschen'),
     el('button', { class: 'btn small-btn', onclick: () => { if (!m.atoms.length) return; snap(); m.atoms = []; m.bonds = []; sel = null; draw(); } }, '↺ Alles leeren'),
     ...(opts.extraTools || []));
   wrap.append(svgBox, status, palette, tools);

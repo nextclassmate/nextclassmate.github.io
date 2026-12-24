@@ -144,7 +144,7 @@ const FQ_SUBJECTS = {
       { id: 'signal', icon: '🚦', name: 'Signalwörter', sub: 'Welche Zeitform passt?',
         make: () => { const [w, a] = fq.pick(EN_SIGNAL); return { text: `Signalwort „${w}“: Welche Zeitform?`, ans: a, opts: fq.mix([a, ...fq.mix(EN_TENSES.filter((x) => x !== a)).slice(0, 3)]), info: `„${w}“ → ${a}` }; } },
     ],
-    extra: () => el('button', { class: 'card fq-vocab', onclick: () => openVocab('en') }, el('span', { class: 'fq-mi' }, '🗂️'), el('span', { class: 'grow' }, el('b', {}, 'Vokabeln üben'), el('span', { class: 'muted small' }, 'Fertige Wortpakete und deine eigenen Karten')), el('span', { class: 'chat-go' }, '›')),
+    extra: () => el('button', { class: 'card fq-vocab', onclick: () => openVocab('en') }, el('span', { class: 'fq-mi' }, uiIcon('layers')), el('span', { class: 'grow' }, el('b', {}, 'Vokabeln üben'), el('span', { class: 'muted small' }, 'Fertige Wortpakete und deine eigenen Karten')), el('span', { class: 'chat-go' }, '›')),
   },
 };
 

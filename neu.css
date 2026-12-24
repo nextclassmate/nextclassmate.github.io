@@ -227,3 +227,21 @@ dialog.focus-dlg { background: #0e1118; } .focus-dlg .focus-ring::before { backd
 .sound-btn svg { width: 20px; height: 20px; } @media (max-width: 500px) { .dlg-actions .btn { padding-inline: 14px; } }
 .tt-time span, .tl-time, .tl-time *, #focus-time, .cp-time, .tm-list *, .geo-clock b, .g-avg { font-variant-numeric: lining-nums proportional-nums !important; } .g-avg { font-family: var(--font); }
 .tl-bar { margin: 0 0 12px; }
+/* Werkzeug-Reiter in den Fächern */
+.mus-tabs.segmented { display: flex !important; flex-wrap: wrap; gap: 8px; background: none !important; padding: 0; border: 0; border-radius: 0; margin: 0 0 20px; overflow: visible; } .mus-tabs.segmented button { flex: 0 0 auto; width: auto; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 8px; background: none; box-shadow: none; color: var(--text); } .mus-tabs .en-ti { display: none; } .mus-tabs .en-tl, .mus-tabs button { font-size: 15px; font-weight: 550; white-space: nowrap; }
+.mus-tabs.segmented button.active { background: var(--text); border-color: var(--text); color: var(--bg); }
+.fq-over-top b + *, .fq-over-top > :last-child { color: var(--muted) !important; font-weight: 550; }
+.tc-subs button { border-radius: 8px; background: none; border: 1px solid var(--line-2); color: var(--muted); box-shadow: none; } .tc-subs button.on { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+.calc, .calc-body, #calc-main .card, .cx { box-shadow: none !important; }
+.mus-tabs.segmented button { display: inline-flex; align-items: center; justify-content: center; line-height: 1.2; } .mus-tabs.segmented { flex-wrap: wrap !important; }
+#music-main > .mus-tabs button { flex: 0 0 auto; }
+.cx-body { box-shadow: none; border: 1px solid var(--line-2); border-radius: 14px; } .ck { border-radius: 8px !important; } .ck.eq { box-shadow: none; } .cx-screen { border-radius: 8px; } .calc-modes { justify-content: flex-start !important; } .calc-modes button { border-radius: 8px; }
+.greet { color: var(--text) !important; } #klasse-main .card .btn { margin: 4px 8px 4px 0; }
+.freeze-info { background: none; border: 1px solid var(--line-2); border-radius: 10px; } .freeze-art svg { width: 28px; height: 28px; color: var(--accent); } .freeze-slots { color: var(--muted); }
+:root[data-theme="dark"] .ck.num { background: var(--fill); }
+.cx-screen { background: var(--fill-2) !important; border: 1px solid var(--line); }
+#klasse-main .segmented button { border: 0; border-radius: 0; background: none; box-shadow: none; border-bottom: 2.5px solid transparent; margin-bottom: -1px; min-height: 46px; flex: none; padding: 0; } #klasse-main .segmented button.active { border-bottom-color: var(--accent); color: var(--text); font-weight: 700; }
+:is(h3.group, h3.mini, .post-type, .k-share-title, .feed-day, .focus-label, .lv-badge span, .hero .now .k) { text-transform: none; letter-spacing: 0; font-size: 14px; }
+.chip-pick.plain { border-radius: 8px; background: none; border: 1px solid var(--line-2); color: var(--text); } .chip-pick.plain.on { background: var(--text); border-color: var(--text); color: var(--bg); } .chat-head-ico svg { width: 20px; height: 20px; }
+.cp-big svg, .chat-empty svg { width: 34px; height: 34px; color: var(--muted); } .chat-head-ico { color: var(--accent-ink, var(--bg)); } .post .small-btn svg, #klasse-main .small-btn svg { width: 17px; height: 17px; vertical-align: -3px; }
+.freeze-slots svg { width: 18px; height: 18px; }

@@ -2702,11 +2702,11 @@ function renderRewards() {
   );
   $('#shop-freeze').replaceChildren(
     el('div', { class: 'freeze-info' },
-      el('span', { class: 'freeze-art' }, '🧊'),
+      el('span', { class: 'freeze-art' }, uiIcon('snowflake')),
       el('div', { class: 'grow' },
         el('b', {}, 'Serien-Retter'),
         el('p', { class: 'muted small' }, 'Warst du mal nicht da? Dann rettet er automatisch deine Serie für einen Schultag.'),
-        el('div', { class: 'freeze-slots' }, Array.from({ length: FREEZE_MAX }, (_, i) => el('span', { class: i < r.freezes ? 'on' : '' }, '🧊')))),
+        el('div', { class: 'freeze-slots' }, Array.from({ length: FREEZE_MAX }, (_, i) => el('span', { class: i < r.freezes ? 'on' : '' }, uiIcon('snowflake'))))),
       el('button', { class: 'btn primary', disabled: r.freezes >= FREEZE_MAX, onclick: buyFreeze }, r.freezes >= FREEZE_MAX ? 'Voll' : `${FREEZE_PRICE} Münzen`)));
   $('#focus-start').replaceChildren(...FOCUS_OPTIONS.map((o) => el('button', { class: 'btn primary', onclick: () => startFocus(o.min) }, `${o.min} Min. (+${o.coins} Münzen)`)));
   $('#shop-colors').replaceChildren(...Object.keys(ACCENT_NAMES).map((a) => {
@@ -3948,10 +3948,10 @@ dlgFocus.addEventListener('close', () => { stopSound(); FocusScene.stop(); cance
 // Vorschau-Modus: alles bleibt auf diesem Gerät, bis die Server-Verbindung (Supabase) steht.
 // Alle Zugriffe laufen über ClassStore, damit später nur dieser Teil ausgetauscht werden muss.
 const POST_TYPES = {
-  hw: { name: 'Hausaufgabe', icon: '✎' },
-  test: { name: 'Test', icon: '📝' },
-  protokoll: { name: 'Protokoll', icon: '📒' },
-  frage: { name: 'Was war heute?', icon: '🙋' },
+  hw: { name: 'Hausaufgabe', icon: '' },
+  test: { name: 'Test', icon: '' },
+  protokoll: { name: 'Protokoll', icon: '' },
+  frage: { name: 'Was war heute?', icon: '' },
 };
 const REPORT_REASONS = ['Beleidigung oder Mobbing', 'Spam', 'Falsche Infos', 'Private Daten oder Fotos', 'Sonstiges'];
 // Fehlertexte vom Server in einfache Sätze übersetzen
@@ -4312,7 +4312,7 @@ function renderKlasse() {
           k.cls.owner === k.username && !m.me && el('button', { class: 'btn small-btn report', title: 'Aus der Klasse entfernen', 'aria-label': `${m.name} aus der Klasse entfernen`, onclick: () => {
             if (!confirm(`${m.name} aus der Klasse entfernen und sperren? Die Beiträge werden ausgeblendet.`)) return;
             ClassStore.ban(m.name).then(() => toast(`${m.name} wurde entfernt`)).catch((x) => toast(classErrorText(x))).finally(renderKlasse);
-          } }, '⛔'))))),
+          } }, uiIcon('ban')))))),
       k.cls.desc && el('div', { class: 'card' }, el('h2', {}, 'Beschreibung'), el('p', {}, k.cls.desc)),
       el('div', { class: 'card rules' },
         el('h2', {}, 'Klassen-Regeln'),
@@ -4426,7 +4426,7 @@ function classPlanBody() {
   const k = state.klasse, snap = k.cls.timetable;
   if (!snap) {
     return [el('div', { class: 'card cp-intro' },
-      el('div', { class: 'cp-big' }, '🗓'),
+      el('div', { class: 'cp-big' }, uiIcon('calendar')),
       el('h2', {}, 'Noch kein Klassen-Stundenplan'),
       el('p', { class: 'muted small' }, 'Teil deinen Stundenplan mit der Klasse. Die anderen können ihn dann mit einem Tipp übernehmen und müssen nichts selbst eintragen. Ausfälle und Vertretungen sehen danach alle.'),
       el('button', { class: 'btn primary', onclick: shareClassPlan }, hasOwnPlan() ? '📤 Meinen Stundenplan teilen' : 'Zuerst meinen Plan eintragen'),
@@ -4508,7 +4508,7 @@ function chatTeaser() {
   const k = state.klasse;
   const last = k.posts.filter((p) => isQuick(p) && !p.replyTo).sort((a, b) => new Date(b.created || 0) - new Date(a.created || 0))[0];
   return el('button', { class: 'card chat-teaser', onclick: () => { klasseTab = 'chat'; renderKlasse(); } },
-    el('span', { class: 'chat-head-ico' }, '💬'),
+    el('span', { class: 'chat-head-ico' }, uiIcon('message-circle')),
     el('span', { class: 'grow' }, el('b', {}, 'Klassen-Chat'),
       el('span', { class: 'muted small' }, last ? `${last.author === k.username ? 'Du' : last.author}: ${last.text.slice(QUICK_MARK.length)}` : 'Schreib deiner Klasse mit einem Tipp')),
     el('span', { class: 'chat-go' }, 'Öffnen ›'));
@@ -4539,13 +4539,13 @@ function quickChatCard() {
           canDel && el('button', { class: 'btn small-btn', onclick: () => {
             if (!confirm('Diese Nachricht löschen?')) return;
             ClassStore.remove(p).then(() => toast('Gelöscht')).catch((x) => toast(classErrorText(x))).finally(renderKlasse);
-          } }, '🗑 Löschen'),
-          !mine && el('button', { class: 'btn small-btn', onclick: () => openReport(p) }, '⚑ Melden')))));
+          } }, 'Löschen'),
+          !mine && el('button', { class: 'btn small-btn', onclick: () => openReport(p) }, 'Melden')))));
   }
-  const area = el('div', { class: 'chat-area' }, items.length ? items : el('div', { class: 'chat-empty' }, el('span', {}, '💬'), 'Noch keine Nachrichten. Schreib als Erstes was!'));
+  const area = el('div', { class: 'chat-area' }, items.length ? items : el('div', { class: 'chat-empty' }, el('span', {}, uiIcon('message-circle')), 'Noch keine Nachrichten. Schreib als Erstes was!'));
   setTimeout(() => { area.scrollTop = area.scrollHeight; }, 0);
   return el('div', { class: 'card quick-chat chat-card' },
-    el('div', { class: 'chat-head' }, el('span', { class: 'chat-head-ico' }, '💬'),
+    el('div', { class: 'chat-head' }, el('span', { class: 'chat-head-ico' }, uiIcon('message-circle')),
       el('div', { class: 'grow' }, el('b', {}, 'Klassen-Chat'), el('span', { class: 'muted small' }, `${k.members.length} ${k.members.length === 1 ? 'Mitglied' : 'Mitglieder'} · Schnell-Nachrichten`))),
     area,
     el('div', { class: 'chat-compose' },
@@ -4614,8 +4614,8 @@ function postCard(p) {
       (mine || k.cls.owner === k.username) && el('button', { class: 'btn small-btn report', title: 'Löschen', 'aria-label': 'Nachricht löschen', onclick: () => {
         if (!confirm('Diese Nachricht löschen?')) return;
         ClassStore.remove(p).then(() => toast('Gelöscht')).catch((x) => toast(classErrorText(x))).finally(renderKlasse);
-      } }, '🗑'),
-      !mine && el('button', { class: 'btn small-btn report', title: 'Melden', 'aria-label': 'Nachricht melden', onclick: () => openReport(p) }, '⚑'));
+      } }, uiIcon('trash-2')),
+      !mine && el('button', { class: 'btn small-btn report', title: 'Melden', 'aria-label': 'Nachricht melden', onclick: () => openReport(p) }, uiIcon('flag')));
   }
   const t = POST_TYPES[p.type];
   const mine = p.author === k.username;
@@ -4639,8 +4639,8 @@ function postCard(p) {
       (mine || k.cls.owner === k.username) && el('button', { class: 'btn small-btn report', title: 'Löschen', 'aria-label': 'Beitrag löschen', onclick: () => {
         if (!confirm('Diesen Beitrag löschen?')) return;
         ClassStore.remove(p).then(() => toast('Gelöscht')).catch((x) => toast(classErrorText(x))).finally(renderKlasse);
-      } }, '🗑'),
-      !mine && el('button', { class: 'btn small-btn report', title: 'Melden', 'aria-label': 'Beitrag melden', onclick: () => openReport(p) }, '⚑')));
+      } }, uiIcon('trash-2')),
+      !mine && el('button', { class: 'btn small-btn report', title: 'Melden', 'aria-label': 'Beitrag melden', onclick: () => openReport(p) }, uiIcon('flag'))));
 }
 function takeOver(p) {
   if (p.type === 'hw') state.homework.push({ id: uid(), subject: p.subject, text: p.text, due: p.date || iso(addDays(new Date(), 1)), done: false, fromPost: p.id });

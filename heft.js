@@ -73,7 +73,7 @@ function hwListe() {
     teile.push(gruppe(i === 0 ? 'Für heute' : i === 1 ? 'Für morgen' : `Für ${lang}`, i < 2 ? `${lang}, ${dat}` : dat, [...tests.map(testRow), ...hw.map((h) => homeworkItem(h, false))]));
   }
   const rest = offen.filter((h) => daysBetween(heute, h.due) > 7); if (rest.length) teile.push(gruppe('Später', '', rest.map((h) => homeworkItem(h))));
-  if (!offen.length) teile.push(el('div', { class: 'hw-leer' }, nicoBild(fertig.length ? 'jubelt' : 'daumen'), el('div', {}, el('h2', {}, fertig.length ? 'Alles erledigt' : 'Noch keine Hausaufgaben'), el('p', {}, fertig.length ? 'Du hast gerade nichts auf.' : 'Tippe oben auf ein Fach. Deine Aufgabe steht dann hier, bis du sie abhakst.'))));
+  if (!offen.length) teile.push(el('div', { class: 'hw-leer' }, nicoBild(fertig.length ? 'jubelt' : 'daumen'), el('div', {}, el('h2', {}, fertig.length ? 'Alles erledigt' : 'Noch keine Hausaufgaben'), el('p', {}, fertig.length ? 'Du hast gerade nichts auf.' : 'Trag oben deine erste Aufgabe ein. Sie steht dann hier, bis du sie abhakst.'))));
   if (fertig.length) teile.push(el('details', { class: 'hw-fertig', open: hwErledigt || null, ontoggle: (e) => { hwErledigt = e.currentTarget.open; } }, el('summary', {}, `Erledigt (${fertig.length})`, uiIcon('chevron-down')), el('ul', { class: 'hw-list' }, fertig.slice(0, 40).map((h) => homeworkItem(h)))));
   return teile;
 }

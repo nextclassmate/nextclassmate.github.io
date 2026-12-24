@@ -7,9 +7,8 @@ if (!/^\d+\.\d+(\.\d+)?$/.test(v || '')) { console.error('Aufruf: node werkzeuge
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8'), write = (f, t) => fs.writeFileSync(path.join(root, f), t);
 const dir = (d, re) => fs.readdirSync(path.join(root, d)).filter((f) => re.test(f)).sort().map((f) => `./${d}/${f}`);
 
-const old = (read('sw.js').match(/const VERSION = 'v([\d.]+)'/) || [])[1];
 let html = read('index.html').replace(/(\.(?:js|css))\?v=[\d.]+/g, `$1?v=${v}`);
-if (old) html = html.split(`Version ${old}`).join(`Version ${v}`);
+html = html.replace(/(NextClassmate · Version )[\d.]+/, `$1${v}`);
 write('index.html', html);
 
 const shell = ['./', './index.html',

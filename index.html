@@ -2,6 +2,13 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
+  <!-- Content-Security-Policy: Schutzschicht gegen eingeschleusten Code (XSS).
+       Es laufen nur Skripte von dieser Seite selbst ('self'), kein Inline-Code.
+       'wasm-unsafe-eval' + blob: braucht die Texterkennung (Tesseract, WebAssembly im Worker).
+       style-src 'unsafe-inline' braucht KaTeX (Formeln) für seine Inline-Stile.
+       connect-src: eigene Seite + Supabase (Konten/Sync) + open-meteo (Wetter).
+       WICHTIG: Ändert sich die Supabase-Adresse in config.js, hier die connect-src anpassen. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob: data:; connect-src 'self' https://nidludwxirhuhipxrvei.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
   <title>NextClassmate – Your smartest classmate.</title>
   <meta name="description" content="Lernzettel zu 20 Fächern, Übungen mit Lösungen, Karteikarten, Stundenplan und Noten. Kostenlos und ohne Werbung.">
@@ -43,37 +50,10 @@
   <link rel="stylesheet" href="wissen.css?v=4.12">
   <link rel="stylesheet" href="ansicht.css?v=4.12">
   <link rel="stylesheet" href="chat.css?v=4.12">
-  <script>
-    /* iPhone und iPad vergrößern beim Antippen eines Feldes die ganze Seite und merken sich das. Dann lässt sich alles hin- und herschieben.
-       maximum-scale=1 verhindert das und setzt eine alte Vergrößerung zurück. In Safari geht Zoomen mit zwei Fingern weiterhin. */
-    (function () {
-      var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      if (!ios) return;
-      var app = navigator.standalone === true, meta = document.querySelector('meta[name="viewport"]');
-      var fest = 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, viewport-fit=cover' + (app ? ', user-scalable=no' : '');
-      meta.content = fest;
-      if (!app) return;
-      document.documentElement.classList.add('ios-app');
-      ['gesturestart', 'gesturechange'].forEach(function (n) { document.addEventListener(n, function (e) { e.preventDefault(); }, { passive: false }); });
-      // Sollte doch einmal eine Vergrößerung hängen bleiben: Vorgabe neu setzen, dann springt die Ansicht auf 100 % zurück
-      function zurueck() {
-        if (!window.visualViewport || visualViewport.scale < 1.01) return;
-        meta.content = fest.replace('maximum-scale=1', 'maximum-scale=1.001');
-        setTimeout(function () { meta.content = fest; }, 60);
-      }
-      addEventListener('load', function () { setTimeout(zurueck, 300); });
-      addEventListener('focusout', function () { setTimeout(zurueck, 300); });
-      if (window.visualViewport) visualViewport.addEventListener('resize', function () { setTimeout(zurueck, 300); });
-    })();
-    /* Farbe sofort setzen, damit beim Laden nichts hell aufblitzt */
-    try { var s = (JSON.parse(localStorage.getItem('schulplaner.v1')) || {}).settings || {}, t = s.theme || 'auto';
-      document.documentElement.dataset.theme = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-      document.documentElement.dataset.accent = (s.designV >= 4 && s.accent) || 'tinte'; } catch (e) {}
-  </script>
+  <script src="boot.js?v=4.12"></script>
 </head>
 <body>
   <div id="nc-boot" class="nc-boot" aria-label="NextClassmate lädt" role="status"><img src="icons/nc-192.png" alt="" width="132" height="132"><b class="nc-boot-name">NextClassmate</b><span class="nc-boot-bar"><i></i></span><span class="nc-boot-md"><small>von</small><i role="img" aria-label="M.O.L DOC"></i></span></div>
-  <script>window.ncBootT0 = Date.now();</script>
   <!-- Altersabfrage beim ersten Öffnen -->
   <div id="age-gate" class="age-gate" hidden>
     <div class="login-img" aria-hidden="true"></div>

@@ -20,6 +20,7 @@ const SHELL = [
   './wissen.css?v=4.12',
   './ansicht.css?v=4.12',
   './chat.css?v=4.12',
+  './boot.js?v=4.12',
   './config.js?v=4.12',
   './icons.js?v=4.12',
   './nico.js?v=4.12',

@@ -100,7 +100,7 @@ function wStart() {
     el('div', { class: 'w-hero' }, nicoBild('liest'), el('h2', {}, 'Was möchtest du verstehen?'),
       el('button', { class: 'w-search', onclick: () => sucheAuf() }, uiIcon('search'), el('span', {}, 'Thema eingeben, z. B. Fotosynthese')),
       el('p', {}, 'Zu jedem Thema bekommst du die Erklärung, ein Quiz, Aufgaben und Karteikarten, oft auch interaktive Übungen.')),
-    ...(tipps.length ? [wHead('Vorschläge für dich'), el('div', { class: 'w-list' }, tipps.map(([a, grund]) => wRow(a, { fach: true, grund })))] : []),
+    ...(tipps.length ? [wHead('Vorschläge für dich'), el('div', { class: 'w-tipps' }, tipps.map(([a, grund]) => el('a', { class: 'w-tipp', href: `#wissen/${a.f}/${a.i}` }, wBild(a.f), el('span', {}, el('em', {}, grund), el('b', {}, a.t), el('small', {}, `${wName(a.f)}, ${wLevel(a)}`)))))] : []),
     ...(last.length ? [wHead('Zuletzt gelesen'), el('div', { class: 'w-list' }, last.map((a) => wRow(a, { fach: true })))] : []),
     wHead(mine.length ? 'Deine Fächer' : 'Fächer', el('a', { class: 'nc-more', href: '#wissen/alle' }, 'Alle Fächer')), el('div', { class: 'w-tiles' }, zeig.map(tile)),
     el('a', { class: 'w-feature', href: '#wissen/lernen' }, wBild('lernen'), el('div', {}, el('h2', {}, 'Lernen lernen'), el('p', {}, 'Die meisten lernen durch Lesen und Markieren. In Studien schneidet beides schlecht ab. Hier steht, was besser wirkt und wie du es heute anfängst.'), el('span', { class: 'nc-more' }, 'Bereich öffnen', uiIcon('arrow-right')))),

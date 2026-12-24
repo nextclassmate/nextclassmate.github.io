@@ -96,7 +96,7 @@ function wStart() {
   const mine = [...new Set(Object.keys(state.subjects || {}).map(fachOf).filter(Boolean))], rest = Object.keys(W_FAECHER).filter((f) => f !== 'lernen' && !mine.includes(f));
   const tile = (f) => el('a', { class: 'w-tile', href: `#wissen/${f}` }, wBild(f), el('b', {}, wName(f)), el('span', {}, wPl(n(f), 'Thema', 'Themen')));
   return [
-    el('div', { class: 'w-hero' }, el('h2', {}, 'Was möchtest du verstehen?'),
+    el('div', { class: 'w-hero' }, nicoBild('liest'), el('h2', {}, 'Was möchtest du verstehen?'),
       el('button', { class: 'w-search', onclick: () => sucheAuf() }, uiIcon('search'), el('span', {}, 'Thema eingeben, z. B. Fotosynthese')),
       el('p', {}, 'Zu jedem Thema bekommst du die Erklärung, ein Quiz, Aufgaben und Karteikarten, oft auch interaktive Übungen.')),
     ...(tipps.length ? [wHead('Vorschläge für dich'), el('div', { class: 'w-list' }, tipps.map(([a, grund]) => wRow(a, { fach: true, grund })))] : []),
@@ -225,7 +225,7 @@ async function mixStart() {
 function mixCard() {
   if (wMix.list === 'laden') return [wSkeleton()];
   const p = wMix.list[wMix.n], end = () => { wMix.list = null; renderUeben(); window.scrollTo(0, 0); };
-  if (!p) return [el('div', { class: 'mix' }, el('h2', {}, wMix.list.length ? `${wMix.ok} von ${wMix.list.length} richtig` : 'Keine Aufgaben für diese Auswahl'), el('p', {}, 'Gemischte Aufgaben fühlen sich schwerer an als ein Thema am Stück. Genau dadurch lernst du zu erkennen, welcher Weg passt.'),
+  if (!p) return [el('div', { class: 'mix' }, wMix.list.length ? nicoErgebnis(wMix.ok, wMix.list.length) : nicoBild('denkt', { cls: 'nico-res' }), el('h2', {}, wMix.list.length ? `${wMix.ok} von ${wMix.list.length} richtig` : 'Keine Aufgaben für diese Auswahl'), el('p', {}, 'Gemischte Aufgaben fühlen sich schwerer an als ein Thema am Stück. Genau dadurch lernst du zu erkennen, welcher Weg passt.'),
     el('div', { class: 'nc-btns' }, el('button', { class: 'btn primary', onclick: mixStart }, 'Neue Runde'), el('button', { class: 'btn', onclick: end }, 'Fertig')))];
   const q = el('div', { class: 'w-q' }), s = el('div', { class: 'w-a', hidden: true }), act = el('div', { class: 'nc-btns' }); q.append(...wHtml(p.x.q)); s.append(...wHtml(p.x.a));
   const go = (ok) => { if (ok) wMix.ok++; else { const k = `${p.a.fach}/${p.a.id}`; if (!wData().gelesen[k] || wData().gelesen[k].r === 2) wRate(k, 0); } wMix.n++; if (wMix.n >= wMix.list.length) { track('quiz', wMix.list.length); save(); earn(5, 'Aufgaben geübt', null); } renderUeben(); window.scrollTo(0, 0); };
@@ -333,7 +333,7 @@ function sucheZeichnen() {
     hits.length > 1 && el('div', { class: 'w-list' }, hits.slice(1).map(link)),
     proben.length > 0 && wHead('Quiz und Übungen'), proben.length > 0 && el('div', { class: 'ui-group' }, proben.map((x) => { const z = enZeile(x); z.addEventListener('click', zu); return z; })),
     orte.length > 0 && wHead('In der App'), orte.length > 0 && el('div', { class: 'ui-group' }, orte.map(ort)),
-    !fa.length && !hits.length && !orte.length && !proben.length && el('div', { class: 'nc-leer' }, el('p', {}, wk.index ? `Zu „${q}“ gibt es noch nichts. Versuch einen allgemeineren Begriff.` : 'Die Themen konnten nicht geladen werden.')),
+    !fa.length && !hits.length && !orte.length && !proben.length && el('div', { class: 'nc-leer' }, nicoBild('denkt', { cls: 'nico-res' }), el('p', {}, wk.index ? `Zu „${q}“ gibt es noch nichts. Versuch einen allgemeineren Begriff.` : 'Die Themen konnten nicht geladen werden.')),
   ].filter(Boolean));
   suOut.scrollTop = 0;
 }

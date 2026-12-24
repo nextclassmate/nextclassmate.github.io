@@ -170,7 +170,7 @@ function spHubView() {
 /* ---------- Spielseite: große Vorschau zum Ausprobieren, Extras, Medaillen, Bestenliste ---------- */
 const SP_EXTRAS = {
   fly: [['Schild', 'fängt einen Treffer ab', '🛡️'], ['Magnet', 'zieht Sterne an', '🧲'], ['Wecker', 'macht alles langsamer', '⏰'], ['Genau mittig', '3× hintereinander gibt doppelte Punkte', '🔥']],
-  tower: [['Genau getroffen', 'ab 3× wächst das Buch wieder', '🎯'], ['Goldbuch', 'perfekt abgelegt gibt es 5 Extrapunkte', '⭐'], ['Zeitlupe', 'nach 5 perfekten Büchern', '🐌'], ['Flix hilft', 'rettet einmal pro Runde ein Buch', '🦊']],
+  tower: [['Genau getroffen', 'ab 3× wächst das Buch wieder', '🎯'], ['Goldbuch', 'perfekt abgelegt gibt es 5 Extrapunkte', '⭐'], ['Zeitlupe', 'nach 5 perfekten Büchern', '🐌'], ['Nico hilft', 'rettet einmal pro Runde ein Buch', '🦡']],
   brick: [['Stifte-Laser', 'das Lineal schießt von selbst', '✏️'], ['Dynamit', 'reißt alle Nachbarn mit', '🧨'], ['Rettungslinie', 'fängt den Ball einmal auf', '🛟'], ['Totenkopf und Wasser', 'ausweichen, sonst schrumpft das Lineal', '💀']],
   snake: [['Goldapfel', 'kurze Zeit doppelte Punkte', '🌟'], ['Schnell hintereinander', 'gibt bis zu 3-fache Punkte', '⚡']],
 };

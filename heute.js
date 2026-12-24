@@ -71,8 +71,10 @@ function renderHero(now) {
   const sub = [week && `${week}-Woche`, wx && `${wx.temp}°, ${wx.text}${wx.rain >= 60 ? ', Regenjacke mitnehmen' : ''}`].filter(Boolean).join(' · ');
   $('#today-hero').replaceChildren(...[
     sub && el('p', { class: 'td-sub', title: wx ? `Wetter in ${wx.place}` : null }, sub),
-    el('div', { class: 'td-now', style: `--c:${s.color}` },
+    el('div', { class: `td-now ${s.hol ? 'frei' : ''}`, style: `--c:${s.color}` },
       el('div', { class: 'td-now-t' }, !s.setup && el('span', {}, s.k), el('h2', {}, s.v), s.d && el('p', {}, s.d)),
+      s.big == null && nicoBild(s.setup ? 'hallo' : s.k === 'Geschafft' ? 'jubelt' : 'schlaeft'),
+      s.hol && nicoBild('schlaeft'),
       s.big != null && el('div', { class: 'td-now-n' }, el('b', {}, s.big), el('span', {}, s.unit)),
       s.pct != null && el('div', { class: 'ui-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(Math.round(s.pct * 100)) }, el('i', { style: `width:${Math.max(3, s.pct * 100)}%` })),
       s.foot && el('p', { class: 'td-now-foot' }, s.foot.join(' · ')),

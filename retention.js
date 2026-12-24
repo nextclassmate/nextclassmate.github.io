@@ -44,7 +44,7 @@ function ncCrash(msg, src) {
   list.unshift({ at: new Date().toISOString(), msg: String(msg).slice(0, 200), src: String(src || '').slice(0, 120), v: NC_VER, view: typeof currentView === 'string' ? currentView : '' });
   localStorage.setItem('schulplaner.crashes', JSON.stringify(list.slice(0, 20)));
   ncTrack('crash', `${String(msg).slice(0, 200)} @ ${src || ''}`, true);
-  if (!ncCrash.shown && typeof toast === 'function') { ncCrash.shown = true; toast('Hoppla, da hat etwas nicht geklappt 🦊 Deine Daten sind sicher. Wenn etwas hängt, lade die Seite neu.'); }
+  if (!ncCrash.shown && typeof toast === 'function') { ncCrash.shown = true; toast('Hoppla, da hat etwas nicht geklappt 🦡 Deine Daten sind sicher. Wenn etwas hängt, lade die Seite neu.'); }
 }
 addEventListener('error', (e) => { if (!e.message || /ResizeObserver loop/.test(e.message)) return; ncCrash(e.message, `${(e.filename || '').split('/').pop().split('?')[0]}:${e.lineno}`); });
 addEventListener('unhandledrejection', (e) => { const r = e.reason; if (r && typeof r === 'object' && 'status' in r) return; if (r?.name === 'AbortError' || r?.name === 'NotAllowedError') return; ncCrash(r?.message || String(r), 'promise'); });
@@ -112,7 +112,7 @@ function ncAskRating() {
     el('button', { class: 'btn nc-later', onclick: () => { done('later'); close(); } }, 'Später')));
   const step2 = () => dlg.replaceChildren(el('div', { class: 'nc-sheet-in' },
     el('div', { class: 'nc-big' }, '💜'), el('h2', {}, 'Danke, das freut uns riesig!'), el('p', { class: 'muted' }, 'Am meisten hilft es, wenn du NextClassmate deinen Freunden aus der Klasse zeigst.'),
-    el('button', { class: 'btn primary wide-btn', onclick: async () => { ncTrack('rating', 'share'); try { if (navigator.share) await navigator.share({ title: 'NextClassmate', text: 'Stundenplan, Hausaufgaben und Lernspiele in einer App 🦊', url: APP_URL }); else { await navigator.clipboard.writeText(APP_URL); toast?.('Link kopiert ✓'); } } catch (e) { /* abgebrochen */ } close(); } }, '📤 Mit Freunden teilen'),
+    el('button', { class: 'btn primary wide-btn', onclick: async () => { ncTrack('rating', 'share'); try { if (navigator.share) await navigator.share({ title: 'NextClassmate', text: 'Stundenplan, Hausaufgaben und Lernspiele in einer App 🦡', url: APP_URL }); else { await navigator.clipboard.writeText(APP_URL); toast?.('Link kopiert ✓'); } } catch (e) { /* abgebrochen */ } close(); } }, '📤 Mit Freunden teilen'),
     el('button', { class: 'btn nc-later', onclick: close }, 'Fertig')));
   step1(); document.body.append(dlg); dlg.showModal(); if (typeof sfx === 'function') sfx('win');
   dlg.addEventListener('cancel', (e) => { e.preventDefault(); if (!localStorage.getItem('schulplaner.rated')) done('later'); close(); });
@@ -186,7 +186,7 @@ function ncOpenFeedback(mood = 'idea') {
       if (document.body.classList.contains('logged-out')) return;
       const st = typeof streak === 'function' ? streak() : 0;
       const open = (state?.homework || []).filter((h) => !h.done).length;
-      toast?.(st >= 2 ? `🔥 ${st} Tage in Folge! Schön, dass du wieder da bist.` : `🦊 Willkommen zurück! ${open ? `Du hast ${open} offene ${open === 1 ? 'Aufgabe' : 'Aufgaben'}.` : 'Heute schon ein Quiz? Jede gute Runde bringt 🏆.'}`);
+      toast?.(st >= 2 ? `🔥 ${st} Tage in Folge! Schön, dass du wieder da bist.` : `🦡 Willkommen zurück! ${open ? `Du hast ${open} offene ${open === 1 ? 'Aufgabe' : 'Aufgaben'}.` : 'Heute schon ein Quiz? Jede gute Runde bringt 🏆.'}`);
     }, 2500);
   }
 })();

@@ -120,7 +120,7 @@ function earCard() {
     const head = el('div', { class: 'row gap wrap' }, el('h2', { class: 'grow' }, '👂 Gehörtraining'), lvSeg);
     if (ear.done) {
       const t = ear.right >= 9 ? 2 : ear.right >= 7 ? 1 : 0;
-      card.replaceChildren(head, el('div', { class: 'ear-res' }, el('div', { class: 'geo-res-score' }, `${ear.right}/${EAR_ROUND}`), el('p', {}, ear.right >= 9 ? 'Super Ohren! 🦊' : ear.right >= 6 ? 'Gut gehört!' : 'Weiter üben, das wird!'),
+      card.replaceChildren(head, el('div', { class: 'ear-res' }, el('div', { class: 'geo-res-score' }, `${ear.right}/${EAR_ROUND}`), el('p', {}, ear.right >= 9 ? 'Super Ohren! 🦡' : ear.right >= 6 ? 'Gut gehört!' : 'Weiter üben, das wird!'),
         t ? el('p', { class: 'fq-troph' }, `+${t} 🏆 für die Spiele-Ecke`) : el('p', { class: 'muted small' }, 'Ab 7 richtigen gibt es 🏆.'),
         el('button', { class: 'btn primary', onclick: () => { ear.n = 0; ear.right = 0; ear.done = false; earNext(); draw(); earPlay(); } }, '↻ Nochmal')));
       return;

@@ -314,7 +314,7 @@ function ifSortCard() {
 }
 
 /* =====================  🔐 GEHEIMSCHRIFT (CAESAR)  ===================== */
-const IF_SECRETS = ['INFORMATIK MACHT SPASS', 'DER SCHATZ LIEGT UNTER DER EICHE', 'TREFFEN UM DREI AM BRUNNEN', 'ALAN TURING KNACKTE DIE ENIGMA', 'HEUTE KEINE HAUSAUFGABEN', 'DER FUCHS HEISST FLIX'];
+const IF_SECRETS = ['INFORMATIK MACHT SPASS', 'DER SCHATZ LIEGT UNTER DER EICHE', 'TREFFEN UM DREI AM BRUNNEN', 'ALAN TURING KNACKTE DIE ENIGMA', 'HEUTE KEINE HAUSAUFGABEN', 'DER DACHS HEISST NICO'];
 const ifc = { text: 'HALLO KLASSE', k: 3, mode: 'enc', q: null, guess: 0, n: 0, right: 0, done: false };
 const ifCaesar = (t, k) => t.toUpperCase().replace(/[A-Z]/g, (c) => String.fromCharCode(((c.charCodeAt(0) - 65 + k + 260) % 26) + 65));
 function ifCaesarCard() {

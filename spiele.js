@@ -24,11 +24,11 @@ function spBadge() { const b = document.getElementById('sp-troph-menu'); if (b) 
 
 const SP_GAMES = [
   { id: 'brick', icon: '🧱', name: 'Kreide-Knaller', sub: 'Zerschlag die Kreidesteine. Jedes 5. Level kommt der Tafelschwamm.', c: '#1f7a55', group: 'action' },
-  { id: 'fly', icon: '🦊', name: 'Flix fliegt', sub: 'Im Papierflieger zwischen den Buntstiften durch.', c: '#2f8fdc', group: 'action' },
+  { id: 'fly', icon: '🦡', name: 'Nico fliegt', sub: 'Im Papierflieger zwischen den Buntstiften durch.', c: '#2f8fdc', group: 'action' },
   { id: 'tower', icon: '📚', name: 'Bücherturm', sub: 'Stapel Bücher vom Schulhof bis ins Weltall.', c: '#d9702b', group: 'action' },
   { id: 'snake', icon: '🐍', name: 'Schlange', sub: 'Sammle Äpfel und stoß nirgends an.', c: '#2f9e55', group: 'action' },
-  { id: 'four', icon: '🔴', name: 'Vier in einer Reihe', sub: 'Gegen Flix oder zu zweit auf einem Gerät.', c: '#2f62b8', group: 'knobel' },
-  { id: 'ttt', icon: '⭕', name: 'Tic-Tac-Toe', sub: 'Drei in einer Reihe, gegen Flix oder zu zweit.', c: '#6b46b8', group: 'knobel' },
+  { id: 'four', icon: '🔴', name: 'Vier in einer Reihe', sub: 'Gegen Nico oder zu zweit auf einem Gerät.', c: '#2f62b8', group: 'knobel' },
+  { id: 'ttt', icon: '⭕', name: 'Tic-Tac-Toe', sub: 'Drei in einer Reihe, gegen Nico oder zu zweit.', c: '#6b46b8', group: 'knobel' },
   { id: 'memo', icon: '🃏', name: 'Paare finden', sub: 'Karten umdrehen, merken und Paare sammeln.', c: '#b83a78', group: 'knobel' },
 ];
 // Kleine Töne (ohne Dateien), abschaltbar
@@ -60,8 +60,8 @@ function sfx(kind) {
     }
   } catch (e) { /* kein Ton möglich */ }
 }
-// Flix kommentiert das Spiel
-const SP_SAY = { win: ['Wow, gut gespielt! 🎉', 'Du bist echt stark!', 'Okay, okay, du hast gewonnen 😅'], lose: ['Hehe, diesmal ich! 😎', 'Revanche? 🦊', 'Knapp! Nochmal?'], move: ['Hmm …', 'Gute Idee!', 'Jetzt wird’s spannend!', 'Pass auf! 👀', 'Na warte!'] };
+// Nico kommentiert das Spiel
+const SP_SAY = { win: ['Wow, gut gespielt! 🎉', 'Du bist echt stark!', 'Okay, okay, du hast gewonnen 😅'], lose: ['Hehe, diesmal ich! 😎', 'Revanche? 🦡', 'Knapp! Nochmal?'], move: ['Hmm …', 'Gute Idee!', 'Jetzt wird’s spannend!', 'Pass auf! 👀', 'Na warte!'] };
 const spSay = (k) => { if (sp.game) sp.game.say = fq.pick(SP_SAY[k]); };
 const sp = (() => { let s = {}; try { s = JSON.parse(localStorage.getItem('schulplaner.spiele')) || {}; } catch (e) { s = {}; } return { best: s.best || {}, wins: s.wins || {}, medals: s.medals || {}, streak: s.streak || {}, level: s.level || 'leicht', sound: s.sound !== false, garden: Array.isArray(s.garden) ? s.garden : [], coolDay: s.coolDay || {}, game: null }; })();
 function spSave() { localStorage.setItem('schulplaner.spiele', JSON.stringify({ best: sp.best, wins: sp.wins, medals: sp.medals, streak: sp.streak, level: sp.level, sound: sp.sound, garden: sp.garden, coolDay: sp.coolDay })); }
@@ -135,7 +135,7 @@ function spEnd(text, win) {
       setTimeout(() => { sfx('medal'); spConfetti(120); }, 700);
     }
   }
-  // Siegesserie gegen Flix: jeder 3. Sieg in Folge gibt 1 🏆 zurück
+  // Siegesserie gegen Nico: jeder 3. Sieg in Folge gibt 1 🏆 zurück
   const vsFlix = (['ttt', 'four'].includes(g.id) && !g.duo) || (g.id === 'memo' && g.vs);
   if (vsFlix) {
     sp.streak[g.id] = win ? (sp.streak[g.id] || 0) + 1 : 0; g.streak = sp.streak[g.id]; spSave();
@@ -157,8 +157,8 @@ function renderSpiele() {
   const top = el('div', { class: 'geo-head' }, el('button', { class: 'btn small-btn', 'aria-label': 'Spiel verlassen', title: 'Zurück', onclick: () => { const id = g.id; spStop(); sp.setup = id; renderSpiele(); } }, uiIcon('chevron-left')),
     canFs ? el('button', { class: 'btn small-btn sp-fs-btn', 'aria-label': 'Ganzer Bildschirm', title: 'Ganzer Bildschirm', onclick: () => spFullscreen() }, document.fullscreenElement ? '🗗' : '⛶') : null, el('b', { class: 'grow' }, info.name), el('span', { class: 'geo-stats' }, `${spTrophies()} 🏆`));
   const body = ({ ttt: tttView, memo: memoView, four: fourView, snake: snakeView, fly: flyView, tower: towerView, brick: brickView })[g.id]();
-  if (g.say && ['ttt', 'four'].includes(g.id)) body.prepend(el('div', { class: 'sp-say' }, el('span', {}, '🦊'), el('b', {}, g.say)));
-  const end = g.over ? el('div', { class: 'card sp-over' }, SP_MEDALS[g.id] ? spResultView(g, info) : null, g.streak >= 2 ? el('div', { class: 'sp-streak' }, `🔥 ${g.streak} Siege in Folge gegen Flix!${g.streakPay ? ' +1 🏆' : ` Noch ${3 - (g.streak % 3)} bis +1 🏆`}`) : null, el('b', {}, g.result),
+  if (g.say && ['ttt', 'four'].includes(g.id)) body.prepend(el('div', { class: 'sp-say' }, nicoBild('kopf'), el('b', {}, g.say)));
+  const end = g.over ? el('div', { class: 'card sp-over' }, SP_MEDALS[g.id] ? spResultView(g, info) : null, g.streak >= 2 ? el('div', { class: 'sp-streak' }, `🔥 ${g.streak} Siege in Folge gegen Nico!${g.streakPay ? ' +1 🏆' : ` Noch ${3 - (g.streak % 3)} bis +1 🏆`}`) : null, el('b', {}, g.result),
     el('div', { class: 'sp-over-btns' }, el('button', { class: 'btn', onclick: () => { spStop(); renderSpiele(); } }, 'Fertig'),
       el('button', { class: 'btn primary', disabled: spTrophies() < spCost(g.id), onclick: () => spStart(g.id) }, spTrophies() < spCost(g.id) ? spLack(g.id) : `Nochmal (${spCost(g.id)} 🏆)`))) : null;
   const board = g.over && (['fly', 'tower', 'snake', 'brick'].includes(g.id) || (g.id === 'memo' && !g.vs)) && typeof worldBoardCard === 'function' ? worldBoardCard(g, 'P.') : null;
@@ -211,7 +211,7 @@ function spCountUp(e) {
   requestAnimationFrame(step);
 }
 
-/* ---------- Tic-Tac-Toe (gegen Flix) ---------- */
+/* ---------- Tic-Tac-Toe (gegen Nico) ---------- */
 const TTT_LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
 const tttWin = (b) => { for (const [a, c, d] of TTT_LINES) if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a]; return b.every(Boolean) ? 'draw' : null; };
 const tttLine = (b) => TTT_LINES.find(([a, c, d]) => b[a] && b[a] === b[c] && b[a] === b[d]) || [];
@@ -228,7 +228,7 @@ function vsSetupView(game) {
   const key = game === 'ttt' ? 'tttMode' : 'fourMode';
   const opt = (id, icon, name, sub) => el('button', { class: `memo-opt ${sp[key] === id ? 'on' : ''}`, onclick: () => { sp[key] = id; localStorage.setItem(`schulplaner.${game}`, id); renderSpiele(); } }, el('b', {}, name), el('span', {}, sub));
   return el('div', { class: 'card memo-setup' }, el('h3', { class: 'mini' }, 'Gegen wen spielst du?'),
-    el('div', { class: 'memo-opts' }, opt('easy', '🙂', 'Flix leicht', 'Flix macht auch mal Fehler'), opt('hard', '😈', game === 'ttt' ? 'Flix schwer' : 'Flix gut', game === 'ttt' ? 'Flix spielt perfekt' : 'Flix denkt mit und stellt Fallen'), opt('duo', '👥', 'Zu zweit', 'Auf diesem Gerät')));
+    el('div', { class: 'memo-opts' }, opt('easy', '🙂', 'Nico leicht', 'Nico macht auch mal Fehler'), opt('hard', '😈', game === 'ttt' ? 'Nico schwer' : 'Nico gut', game === 'ttt' ? 'Nico spielt perfekt' : 'Nico denkt mit und stellt Fallen'), opt('duo', '👥', 'Zu zweit', 'Auf diesem Gerät')));
 }
 sp.fourMode = (() => { const v = localStorage.getItem('schulplaner.four'); return ['easy', 'hard', 'duo'].includes(v) ? v : 'easy'; })();
 function tttBest(b, me) {
@@ -254,7 +254,7 @@ function tttCheck() {
     return true;
   }
   if (w !== 'draw') spSay(w === 'X' ? 'win' : 'lose'); else g.say = 'Unentschieden! Wir sind gleich gut 🤝';
-  spEnd(w === 'X' ? '🎉 Du hast gewonnen!' : w === 'O' ? '🦊 Flix hat gewonnen.' : '🤝 Unentschieden.', w === 'X'); return true;
+  spEnd(w === 'X' ? '🎉 Du hast gewonnen!' : w === 'O' ? '🦡 Nico hat gewonnen.' : '🤝 Unentschieden.', w === 'X'); return true;
 }
 // Zeichen als Strich gezeichnet, damit sie wie mit dem Stift gemalt erscheinen
 function tttSign(v) {
@@ -263,7 +263,7 @@ function tttSign(v) {
 function tttView() {
   const g = sp.game;
   const hint = g.duo ? el('div', { class: 'memo-score' }, el('span', { class: `memo-pl ${!g.over && g.turn === 'X' ? 'on' : ''}` }, '✕ Spieler 1'), el('span', { class: 'muted small' }, g.over ? '' : 'ist dran'), el('span', { class: `memo-pl ${!g.over && g.turn === 'O' ? 'on' : ''}` }, '◯ Spieler 2'))
-    : el('p', { class: 'muted small sp-hint' }, g.over ? '' : `Du bist ✕, Flix ist ◯ (${g.mode === 'hard' ? 'schwer' : 'leicht'}).`);
+    : el('p', { class: 'muted small sp-hint' }, g.over ? '' : `Du bist ✕, Nico ist ◯ (${g.mode === 'hard' ? 'schwer' : 'leicht'}).`);
   return el('div', { class: 'card sp-play' }, hint,
     el('div', { class: 'ttt' }, g.b.map((v, i) => el('button', { class: `ttt-c ${v ? `on ${v}` : ''} ${(g.line || []).includes(i) ? 'win' : ''} ${g.lastO === i || g.lastX === i ? 'pop' : ''}`, 'aria-label': `Feld ${i + 1}`, disabled: !!v || g.over, onclick: () => {
       if (g.over || g.b[i]) return;
@@ -275,7 +275,7 @@ function tttView() {
 }
 
 /* ---------- Paare finden ---------- */
-// Themen: Bilder-Paare oder Wissens-Paare (z. B. Land und Hauptstadt). Allein oder gegen Flix.
+// Themen: Bilder-Paare oder Wissens-Paare (z. B. Land und Hauptstadt). Allein oder gegen Nico.
 const MEMO_THEMES = [
   { id: 'tiere', icon: '🦊', name: 'Tiere', pics: ['🦊', '🐼', '🐸', '🦁', '🐙', '🦄', '🐝', '🐢', '🐧', '🦋', '🐬', '🦒'] },
   { id: 'essen', icon: '🍕', name: 'Essen', pics: ['🍕', '🍩', '🍉', '🍔', '🌮', '🍓', '🧁', '🥨', '🍦', '🥐', '🍇', '🌽'] },
@@ -297,7 +297,7 @@ function memoSetupView() {
     el('h3', { class: 'mini' }, 'Größe'),
     el('div', { class: 'memo-opts' }, MEMO_SIZES.map((z) => chip(m.size === z.n, z.name, () => { m.size = z.n; }, z.sub))),
     el('h3', { class: 'mini' }, 'Mitspieler'),
-    el('div', { class: 'memo-opts' }, chip(!m.vs, '🙋 Allein', () => { m.vs = false; }, 'Wenig Züge, schnell sein'), chip(m.vs, '🦊 Gegen Flix', () => { m.vs = true; }, sp.level === 'schwer' ? 'Flix merkt sich fast alles' : 'Flix vergisst manchmal')));
+    el('div', { class: 'memo-opts' }, chip(!m.vs, '🙋 Allein', () => { m.vs = false; }, 'Wenig Züge, schnell sein'), chip(m.vs, '🦡 Gegen Nico', () => { m.vs = true; }, sp.level === 'schwer' ? 'Nico merkt sich fast alles' : 'Nico vergisst manchmal')));
 }
 function memoNew() {
   const g = sp.game, m = sp.memo, th = MEMO_THEMES.find((t) => t.id === m.theme) || MEMO_THEMES[0], np = m.size / 2;
@@ -333,7 +333,7 @@ function memoFlip(i, who) {
     }, who === 'flix' ? 1000 : 850);
   }
 }
-// Flix ist dran: nimmt ein Paar, das er sich gemerkt hat, sonst rät er
+// Nico ist dran: nimmt ein Paar, das er sich gemerkt hat, sonst rät er
 function memoFlixTurn(g) {
   if (sp.game !== g || g.over) return;
   g.turn = 'flix'; g.lock = true;
@@ -357,8 +357,8 @@ function memoFinish() {
   const g = sp.game, np = g.cards.length / 2, sec = Math.floor((Date.now() - g.t0) / 1000);
   if (g.vs) {
     g.score = g.mine * 10;
-    if (g.mine > g.flix) { spSay('win'); spEnd(`🎉 Gewonnen! Du ${g.mine} : ${g.flix} Flix`, true); }
-    else if (g.mine < g.flix) { spSay('lose'); spEnd(`🦊 Flix gewinnt ${g.flix} : ${g.mine}`, false); }
+    if (g.mine > g.flix) { spSay('win'); spEnd(`🎉 Gewonnen! Du ${g.mine} : ${g.flix} Nico`, true); }
+    else if (g.mine < g.flix) { spSay('lose'); spEnd(`🦡 Nico gewinnt ${g.flix} : ${g.mine}`, false); }
     else spEnd(`🤝 Unentschieden ${g.mine} : ${g.flix}`, false);
     return;
   }
@@ -370,13 +370,13 @@ function memoFinish() {
 function memoView() {
   const g = sp.game, np = g.cards.length / 2;
   const stats = g.vs
-    ? el('div', { class: 'memo-score' }, el('span', { class: `memo-pl ${g.turn === 'me' && !g.over ? 'on' : ''}` }, `🙋 Du: ${g.mine}`), el('span', { class: 'muted small' }, g.over ? '' : g.turn === 'me' ? 'Du bist dran' : 'Flix ist dran …'), el('span', { class: `memo-pl ${g.turn === 'flix' && !g.over ? 'on' : ''}` }, `🦊 Flix: ${g.flix}`))
+    ? el('div', { class: 'memo-score' }, el('span', { class: `memo-pl ${g.turn === 'me' && !g.over ? 'on' : ''}` }, `🙋 Du: ${g.mine}`), el('span', { class: 'muted small' }, g.over ? '' : g.turn === 'me' ? 'Du bist dran' : 'Nico ist dran …'), el('span', { class: `memo-pl ${g.turn === 'flix' && !g.over ? 'on' : ''}` }, `🦡 Nico: ${g.flix}`))
     : el('div', { class: 'memo-score' }, el('span', {}, `🃏 ${g.moves} Züge`), el('span', { id: 'memo-time' }, `⏱ ${memoTime(g)}`), el('span', {}, `✅ ${g.cards.filter((c) => c.done).length / 2}/${np}`));
   const grid = el('div', { class: `memo memo-${g.cols}` }, g.cards.map((c, i) => el('button', {
     class: `memo-c ${c.open || c.done ? 'open' : ''} ${c.done ? 'done' : ''} ${c.justDone ? 'match' : ''} ${c.miss ? 'miss' : ''} ${c.by === 'flix' ? 'by-flix' : ''}`,
     'aria-label': c.open || c.done ? c.t : 'Verdeckte Karte',
     onclick: () => { if (g.lock || g.over || c.open || c.done || (g.vs && g.turn !== 'me')) return; memoFlip(i, 'me'); },
-  }, el('span', { class: 'memo-in' }, el('span', { class: 'memo-back' }, el('i', {}, '🦊')), el('span', { class: `memo-front ${c.pic ? '' : 'txt'} ${c.sec ? 'sec' : ''}` }, c.t)))));
+  }, el('span', { class: 'memo-in' }, el('span', { class: 'memo-back' }, nicoBild('kopf')), el('span', { class: `memo-front ${c.pic ? '' : 'txt'} ${c.sec ? 'sec' : ''}` }, c.t)))));
   return el('div', { class: 'card sp-play' }, stats, g.pop ? el('div', { class: 'memo-pop' }, g.pop) : null, grid,
     el('p', { class: 'muted small sp-hint' }, g.theme.pics ? '' : 'Finde die Paare, die zusammengehören.'));
 }
@@ -395,7 +395,7 @@ function fourWin(b, p) {
   }
   return false;
 }
-function fourScore(b) { // einfache Bewertung für Flix (2) gegen dich (1)
+function fourScore(b) { // einfache Bewertung für Nico (2) gegen dich (1)
   let s = 0;
   for (let r = 0; r < F_H; r++) for (let c = 0; c < F_W; c++) for (const [dr, dc] of [[0, 1], [1, 0], [1, 1], [1, -1]]) {
     const cells = [0, 1, 2, 3].map((k) => b[r + dr * k]?.[c + dc * k]); if (cells.some((x) => x === undefined)) continue;
@@ -428,7 +428,7 @@ function fourAi() {
   const r = fourDrop(g.b, col, 2); g.last = [r, col]; g.turn = 1; sfx('pop');
   if (Math.random() < 0.3) spSay('move');
 }
-// Guter Flix: denkt 5 Züge voraus (Minimax mit Alpha-Beta), Mitte zuerst
+// Guter Nico: denkt 5 Züge voraus (Minimax mit Alpha-Beta), Mitte zuerst
 function fourSearch(board) {
   const order = [3, 2, 4, 1, 5, 0, 6].filter((c) => c < F_W);
   const nega = (b, depth, alpha, beta, p) => {
@@ -477,7 +477,7 @@ function fourCheck() {
     return false;
   }
   if (fourWin(b, 1)) { sp.game.wins4 = fourCells(b, 1); spSay('win'); spEnd('🎉 Vier in einer Reihe! Du hast gewonnen!', true); return true; }
-  if (fourWin(b, 2)) { sp.game.wins4 = fourCells(b, 2); spSay('lose'); spEnd('🦊 Flix hat vier in einer Reihe.', false); return true; }
+  if (fourWin(b, 2)) { sp.game.wins4 = fourCells(b, 2); spSay('lose'); spEnd('🦡 Nico hat vier in einer Reihe.', false); return true; }
   if (b[0].every(Boolean)) { spEnd('🤝 Unentschieden, das Feld ist voll.', false); return true; }
   return false;
 }
@@ -491,7 +491,7 @@ function fourView() {
     if (!fourCheck()) { g.turn = 2; renderSpiele(); setTimeout(() => { if (sp.game !== g) return; fourAi(); if (!fourCheck()) renderSpiele(); }, 450); }
   };
   const hint = g.duo ? el('div', { class: 'memo-score' }, el('span', { class: `memo-pl ${!g.over && g.turn === 1 ? 'on' : ''}` }, '🔴 Spieler 1'), el('span', { class: 'muted small' }, g.over ? '' : 'ist dran'), el('span', { class: `memo-pl ${!g.over && g.turn === 2 ? 'on' : ''}` }, '🟡 Spieler 2'))
-    : el('p', { class: 'muted small sp-hint' }, g.over ? '' : g.turn === 1 ? `Du bist 🔴, Flix ist 🟡 (${g.mode === 'hard' ? 'gut' : 'leicht'}). Tipp auf eine Spalte.` : 'Flix überlegt …');
+    : el('p', { class: 'muted small sp-hint' }, g.over ? '' : g.turn === 1 ? `Du bist 🔴, Nico ist 🟡 (${g.mode === 'hard' ? 'gut' : 'leicht'}). Tipp auf eine Spalte.` : 'Nico überlegt …');
   return el('div', { class: 'card sp-play' }, hint,
     el('div', { class: 'four', style: `--w:${F_W}` }, [...Array(F_W).keys()].map((c) => el('button', { class: 'four-col', 'aria-label': `Spalte ${c + 1}`, disabled: g.over || (!g.duo && g.turn !== 1) || !!g.b[0][c], onclick: () => play(c) },
       g.b.map((row, r) => el('span', { class: `four-c ${row[c] === 1 ? 'p1' : row[c] === 2 ? 'p2' : ''} ${g.last && g.last[0] === r && g.last[1] === c ? 'last drop' : ''} ${(g.wins4 || []).some(([y, x]) => y === r && x === c) ? 'win' : ''}`, style: `--r:${r + 1}` }))))));

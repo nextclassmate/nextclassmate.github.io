@@ -156,3 +156,19 @@ dialog.focus-dlg, dialog.focus-dlg[open] { background: #12151d; color: #f3f4f8; 
 @media (max-width: 699px) { .pv-card:last-child:nth-child(odd) .pv-txt { padding-left: 14px; } }
 .tm-art { align-content: start; }
 #event-themen button, .dr-wahl > button { max-width: 100%; height: auto !important; padding-block: 7px !important; line-height: 1.3; }
+
+/* ---------- Nico, der Dachs ---------- */
+.nico { position: relative; display: inline-block; line-height: 0; } .nico img { display: block; width: auto; height: 100%; } .nico .nico-p { position: absolute; inset: 0; width: 100%; } .nico[data-pose="kopf"] img { width: 100%; height: auto; }
+.nico-res { height: 150px; margin-bottom: 14px; } .geo-res-main .nico-res, .nc-leer .nico-res { display: block; width: max-content; margin-inline: auto; } .nc-empty-ic .nico { height: 130px; }
+.flix-fox { width: auto; height: 96px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .22)); } .flix-fox .fx-all { display: block; height: 100%; transform-origin: 50% 100%; } .flix-fox .nico { height: 100%; }
+.tut-art { object-fit: contain; padding: 22px 0 0; background: #e4e8f4; } :root[data-theme="dark"] .tut-art { background: #2a3044; }
+#view-today .td-now .nico { height: 112px; align-self: end; margin-bottom: -26px; } #view-today .td-now.frei { grid-template-columns: minmax(0, 1fr) auto auto; } #view-today .td-now.frei .nico { margin-bottom: 0; height: 96px; }
+.w-hero { position: relative; } .w-hero > .nico { position: absolute; right: 0; bottom: 0; height: 150px; }
+.hilfe-top .nico { height: 74px; margin: -6px 12px -10px 0; } .hilfe-top h2 { flex: 1; }
+.ig-flix, #na-flix { display: block !important; width: auto !important; height: 84px !important; filter: none; } .ig-flix .nico { height: 100%; }
+.sp-say .nico { width: 40px; } .sp-say b { background: color-mix(in srgb, var(--accent) 12%, transparent); } .memo-back .nico { width: 62%; } .memo-c.done.by-flix .memo-front { background: color-mix(in srgb, var(--accent) 14%, var(--card)); border-color: var(--accent); } .cool-fox { width: 44%; } .cool-fox .nico { display: block; } .cool-fox .nico img:first-child { width: 100%; height: auto; }
+.nico-shop { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; align-items: center; } .nico-shop > .nico { height: 210px; } .nico-shop h2 { margin: 0; } .nico-shop p { margin: 2px 0 14px; }
+.nico-farben { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin-bottom: 12px; } .nico-farben button { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 0 9px; align-items: center; min-height: 50px; padding: 6px 10px; border: 1px solid var(--line-2); border-radius: 10px; background: none; color: var(--text); font: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; } .nico-farben i { width: 22px; height: 22px; border-radius: 50%; grid-row: 1 / 3; } .nico-farben small { color: var(--muted); font-weight: 500; font-size: 12.5px; } .nico-farben .on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+@media (max-width: 640px) { .w-hero > .nico { height: 92px; bottom: auto; top: -14px; } .nico-shop { grid-template-columns: 108px minmax(0, 1fr); gap: 14px; align-items: start; } .nico-shop > .nico { height: auto; width: 108px; } .nico-shop > .nico img { width: 100%; height: auto; } .nico-farben { grid-template-columns: 1fr 1fr; } .nico-farben button { padding: 6px 8px; } }
+@media (max-width: 640px) { .w-hero > .nico { display: none; } #view-today .td-now .nico { height: 96px; margin-bottom: 0; } #view-today .td-now.frei .nico { height: 80px; } .nico-shop > div { display: contents; } .nico-shop > .nico { grid-row: 1 / 3; } .nico-shop h2 { align-self: end; } .nico-shop p { align-self: start; margin: 0; } .nico-farben, .nico-shop .nc-btns { grid-column: 1 / -1; } }
+.memo-back { background: #dfe4f3; box-shadow: inset 0 0 0 1px #c3cbe4; } .memo-back .nico { width: 74%; }

@@ -14,7 +14,7 @@ function m3Result(card, head, right, key, label, again) {
   if (t && typeof earnTrophy === 'function') earnTrophy(t, label);
   if (typeof earn === 'function') earn(right >= 9 ? 6 : right >= 7 ? 4 : 2, `${label}: ${right}/10`, null);
   if (right >= 9) confetti?.(70);
-  m3Put(card, head, el('div', { class: 'ear-res' }, el('div', { class: 'geo-res-score' }, `${right}/10`), el('p', {}, right >= 9 ? 'Mathe-Profi! 🦊' : right >= 6 ? 'Gut gemacht!' : 'Weiter üben, das wird!'),
+  m3Put(card, head, el('div', { class: 'ear-res' }, el('div', { class: 'geo-res-score' }, `${right}/10`), el('p', {}, right >= 9 ? 'Mathe-Profi! 🦡' : right >= 6 ? 'Gut gemacht!' : 'Weiter üben, das wird!'),
     el('p', { class: 'muted small' }, `Rekord: ${m3Best(key)}/10`), t ? el('p', { class: 'fq-troph' }, `+${t} 🏆 für die Spiele-Ecke`) : el('p', { class: 'muted small' }, 'Ab 5 richtigen gibt es 🏆.'),
     el('button', { class: 'btn primary', onclick: again }, '↻ Nochmal')));
 }

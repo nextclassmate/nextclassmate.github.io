@@ -88,7 +88,7 @@ function thQuiz(box, a, { mehr = [], fertig }) {
     if (!f) {
       const key = `${a.fach}/${a.id}`; track('quiz', liste.length); save();
       if (!thBelohnt.has(key) && ok >= liste.length / 2) { thBelohnt.add(key); earn(5, 'Quiz geschafft', null); }
-      box.replaceChildren(...[el('div', { class: 'th-quiz' }, el('h2', {}, `${ok} von ${liste.length} richtig`),
+      box.replaceChildren(...[el('div', { class: 'th-quiz' }, nicoErgebnis(ok, liste.length), el('h2', {}, `${ok} von ${liste.length} richtig`),
         el('p', {}, ok === liste.length ? 'Alles gewusst. Wiederhole das Thema in ein paar Tagen noch einmal.' : falsch.length === 1 ? 'Eine Frage lohnt sich noch einmal.' : `${falsch.length} Fragen lohnen sich noch einmal.`),
         el('div', { class: 'nc-btns' }, falsch.length > 0 && el('button', { class: 'btn primary', onclick: () => { const s = new Set(falsch.map((y) => y.q)); los(thFragen(a).filter((y) => s.has(y.q))); } }, 'Fehler wiederholen'), el('button', { class: 'btn', onclick: () => los(thFragen(a)) }, 'Neue Runde'))),
       fertig(), mehr.length > 0 && wHead('Mehr Quizze dazu'), mehr.length > 0 && el('div', { class: 'ui-group' }, mehr.map(enZeile))].filter(Boolean));

@@ -1,4 +1,4 @@
-/* NextClassmate – Spiele-Ecke, Action-Spiele: Flix fliegt, Bücherturm und Kreide-Knaller.
+/* NextClassmate – Spiele-Ecke, Action-Spiele: Nico fliegt, Bücherturm und Kreide-Knaller.
    Jedes Spiel hat drei Teile: …New (Start), …Tick (ein Spielschritt) und …Paint (zeichnen).
    Dieselben Teile laufen auch stumm in den bewegten Vorschaubildern (vorschau.js), dann ist g.demo gesetzt. */
 'use strict';
@@ -22,31 +22,19 @@ function spGlow(ctx, x, y, r, c, a = 1) {
   }
   const old = ctx.globalAlpha; ctx.globalAlpha = old * a; ctx.drawImage(s, x - r, y - r, r * 2, r * 2); ctx.globalAlpha = old;
 }
-// Der echte Flix als Bild, samt gekaufter Mütze, Brille und Co.
+// Nico als Bild für die Spielfelder
 const spFlixImgs = {};
 function spFlix(mood = 'open') {
-  let wear = {}; try { wear = flixGear().flixWear; } catch (e) { /* noch nicht geladen */ }
-  const key = `${mood}|${JSON.stringify(wear)}`;
-  if (spFlixImgs[key]) return spFlixImgs[key];
-  const box = document.createElement('div'); box.innerHTML = FLIX_SVG;
-  try { flixDress(box, wear); } catch (e) { /* ohne Kleidung */ }
-  const svg = box.querySelector('svg');
-  svg.querySelectorAll('.fx-prop, .fx-shadow, animate').forEach((n) => n.remove());
-  const [eye, mouth] = { open: ['open', 'smile'], happy: ['happy', 'laugh'], wow: ['wide', 'o'], sad: ['closed', 'sad'] }[mood] || ['open', 'smile'];
-  svg.querySelectorAll('.fx-e').forEach((n) => { if (!n.classList.contains(`fx-e-${eye}`)) n.remove(); });
-  svg.querySelectorAll('.fx-m').forEach((n) => { if (!n.classList.contains(`fx-m-${mouth}`)) n.remove(); });
-  svg.querySelectorAll('.fx-line path').forEach((n) => { for (const [k, v] of [['fill', 'none'], ['stroke', '#1c0a03'], ['stroke-width', '2.8'], ['stroke-linecap', 'round']]) n.setAttribute(k, v); });
-  svg.querySelectorAll('.fx-brow').forEach((n) => { for (const [k, v] of [['fill', 'none'], ['stroke', '#5c1f08'], ['stroke-width', '2.4'], ['stroke-linecap', 'round']]) n.setAttribute(k, v); });
-  svg.querySelectorAll('.fx-blush').forEach((n) => { n.setAttribute('fill', '#fb7185'); n.setAttribute('opacity', mood === 'happy' ? '.75' : '.35'); });
-  svg.setAttribute('width', '240'); svg.setAttribute('height', '240');
-  const img = new Image(); img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(svg))}`;
-  return (spFlixImgs[key] = img);
+  const pose = { kopf: 'kopf', happy: 'jubelt', wow: 'denkt', sad: 'denkt' }[mood] || 'hallo';
+  if (!spFlixImgs[pose]) { spFlixImgs[pose] = new Image(); spFlixImgs[pose].src = nicoSrc(pose); }
+  return spFlixImgs[pose];
 }
-// Flix zeichnen: Mitte (x, y), Breite w. head = nur der Kopf
+// Nico zeichnen: Mitte (x, y), Höhe w. head = nur der Kopf
 function spFlixDraw(ctx, x, y, w, mood, head) {
-  const img = spFlix(mood);
-  if (!img.complete || !img.naturalWidth) { ctx.font = `${Math.round(w * 0.9)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🦊', x, y); ctx.textBaseline = 'alphabetic'; return; }
-  if (head) ctx.drawImage(img, 32, 0, 176, 168, x - w / 2, y - w * 0.52, w, w * 0.955); else ctx.drawImage(img, x - w / 2, y - w / 2, w, w);
+  const img = spFlix(head ? 'kopf' : mood);
+  if (!img.complete || !img.naturalWidth) return;
+  const f = w / (head ? img.naturalWidth : img.naturalHeight), b = img.naturalWidth * f, h = img.naturalHeight * f;
+  ctx.drawImage(img, x - b / 2, y - h / 2, b, h);
 }
 function spRound(ctx, x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, Math.min(r, w / 2, h / 2)); else ctx.rect(x, y, w, h); }
 const spShade = (hex, t) => spMix(hex, t < 0 ? '#000000' : '#ffffff', Math.abs(t));
@@ -102,8 +90,8 @@ function spMissionDraw(ctx, g, W, y) {
 }
 const spPunkte = (n) => `${n} ${n === 1 ? 'Punkt' : 'Punkte'}`;
 
-/* ---------- Flix fliegt ---------- */
-// Flix sitzt im Papierflieger. Tippen lässt ihn steigen. Zwischen den Buntstiften durch, nirgends anstoßen.
+/* ---------- Nico fliegt ---------- */
+// Nico sitzt im Papierflieger. Tippen lässt ihn steigen. Zwischen den Buntstiften durch, nirgends anstoßen.
 const FLY_W = 360, FLY_H = 540, FLY_X = 90, FLY_R = 15, FLY_GAP = 200;
 const FLY_COLS = ['#f43f5e', '#f59e0b', '#8b5cf6', '#10b981', '#3b82f6'];
 const FLY_ITEMS = { shield: { icon: '🛡️', name: 'Schutzschild!', c: '#38bdf8' }, magnet: { icon: '🧲', name: 'Sternen-Magnet!', c: '#f43f5e' }, slow: { icon: '⏰', name: 'Zeitlupe!', c: '#a78bfa' }, fever: { icon: '🔥', name: 'Doppelte Punkte!', c: '#f59e0b' } };
@@ -136,7 +124,7 @@ function flyTick() {
   const g = sp.game;
   spFxTick(g); if (g.banner) g.banner.t++; if (g.flapT > 0) g.flapT--;
   g.pops.forEach((q) => { q.y -= 0.9; q.life--; }); g.pops = g.pops.filter((q) => q.life > 0);
-  if (g.dead) { // Flix trudelt zu Boden, dann kommt das Ergebnis
+  if (g.dead) { // Nico trudelt zu Boden, dann kommt das Ergebnis
     g.deadT++; g.vy = Math.min(g.vy + 0.5, 12); g.y = Math.min(g.y + g.vy, FLY_H - 44); g.spin = (g.spin || 0) + 0.25;
     return g.deadT > 55;
   }
@@ -336,7 +324,7 @@ function flyPencil(ctx, x, y, up, n) {
 function flyView() {
   const g = sp.game, cv = spCanvas('fly-cv', FLY_W, FLY_H);
   cv.addEventListener('pointerdown', (e) => { e.preventDefault(); flyFlap(); });
-  spFlix(); spFlix('happy'); spFlix('wow'); setTimeout(flyDraw, 0); setTimeout(() => { if (sp.game === g && !g.started) flyDraw(); }, 250);
+  spFlix('kopf'); setTimeout(flyDraw, 0); setTimeout(() => { if (sp.game === g && !g.started) flyDraw(); }, 250);
   return el('div', { class: 'card sp-play' },
     el('p', { class: 'muted small sp-hint' }, `${sp.best.fly ? `Rekord: ${sp.best.fly} · ` : ''}3× genau mittig durch = 🔥 doppelte Punkte`),
     el('div', { class: 'arcade-wrap' }, cv, g.over ? null : el('div', { class: 'arcade-hint', id: 'fly-hint' }, g.started ? 'Tippen zum Weiterfliegen' : 'Tippen zum Fliegen')));
@@ -372,9 +360,9 @@ function towerPlace(g) {
   let left = Math.max(c.x, top.x), right = Math.min(c.x + c.w, top.x + top.w);
   const by = TW_H - 40 - (n - g.cam) * TW_BH - TW_BH / 2;
   if (right - left <= 0) {
-    if (g.save) { // einmal pro Runde fängt Flix ein daneben gegangenes Buch auf
+    if (g.save) { // einmal pro Runde fängt Nico ein daneben gegangenes Buch auf
       g.save = false; g.perfect = 0; const w = Math.max(40, top.w * 0.75); left = top.x + (top.w - w) / 2; right = left + w;
-      towerMood(g, 'wow'); sfx('fever'); spBuzz([20, 40, 20]); spShake(g, 8); spFlash(g, '#fb923c', 0.3); spBanner(g, 'Gerettet!', 'Flix hat das Buch aufgefangen. Das geht nur 1×!', '#fdba74');
+      towerMood(g, 'wow'); sfx('fever'); spBuzz([20, 40, 20]); spShake(g, 8); spFlash(g, '#fb923c', 0.3); spBanner(g, 'Gerettet!', 'Nico hat das Buch aufgefangen. Das geht nur 1×!', '#fdba74');
       spBurst(g, (left + right) / 2, by, ['#fb923c', '#fff', '#fde047'], 24, 5, { star: true, grav: 0.06 });
     } else { g.falling.push({ ...c, y: n, vy: 0, vx: g.dir * 1.5, rot: 0, vr: g.dir * 0.06 }); g.cur = null; g.dead = true; towerMood(g, 'sad'); g.moodT = 999; sfx('crash'); spShake(g, 14); spFlash(g, '#ef4444', 0.35); spBuzz([30, 40, 30]); towerFinish(g); return; }
   } else if (Math.abs(c.x - top.x) < 5) { // perfekt getroffen
@@ -475,7 +463,7 @@ function towerPaint(ctx, g) {
     if (c.gold) spGlow(ctx, c.x + c.w / 2, y - TW_HOVER - 12, c.w * 0.6 + 20, '#fde047', 0.6);
     towerBook(ctx, c, y - TW_HOVER);
   }
-  // Flix schaut von seiner Wolke aus zu
+  // Nico schaut von seiner Wolke aus zu
   if (!g.demo || g.demoFlix) { const fy = 122 + Math.sin(now / 700) * 4 - (g.mood === 'happy' && g.moodT > 25 ? Math.abs(Math.sin(g.moodT / 5)) * 12 : 0); spCloud(ctx, 48, 156, 1.05, 0.95, space * 0.4); spFlixDraw(ctx, 48, fy, 58, g.mood); }
   if (g.flash > 0) { ctx.fillStyle = `rgba(255,255,255,${g.flash / 34})`; ctx.fillRect(0, 0, W, H); }
   spFxDraw(ctx, g, W, H);
@@ -484,7 +472,7 @@ function towerPaint(ctx, g) {
   if (!g.demo) {
     spText(ctx, String(g.score), W / 2, 58, 42, '#fff', 6, 'rgba(15,23,42,.45)', 900);
     if (g.perfect >= 2) spText(ctx, `Perfekt ×${g.perfect}${g.perfect >= 3 ? ' 🔥' : ''}`, W / 2, 82, 15, '#fde047');
-    if (g.save && g.started) { ctx.font = `700 11px ${SP_FONT}`; ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(15,23,42,.5)'; spRound(ctx, W - 92, 12, 82, 22, 11); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText('🦊 1× retten', W - 20, 27); }
+    if (g.save && g.started) { ctx.font = `700 11px ${SP_FONT}`; ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(15,23,42,.5)'; spRound(ctx, W - 92, 12, 82, 22, 11); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText('🦡 1× retten', W - 20, 27); }
     spMissionDraw(ctx, g, W, H - 14); spBannerDraw(ctx, g, W, H * 0.4);
   }
   ctx.restore();
@@ -506,7 +494,7 @@ const BR_COL = ['#f4617a', '#fb9a52', '#f5cf3d', '#62d58a', '#54b9f0', '#a48bf5'
 const BR_LEVELS = [
   { name: 'Aufwärmen', map: ['11111111', '111GG111', '11111111', '11111111'] },
   { name: 'Herz', map: ['.11..11.', '11111111', '111TT111', '.1G11G1.', '..1111..', '...11...'] },
-  { name: 'Flix schaut zu', map: ['1......1', '11....11', '11111111', '1T1111T1', '11122111', '.11GG11.', '..1221..'] },
+  { name: 'Nico schaut zu', map: ['1......1', '11....11', '11111111', '1T1111T1', '11122111', '.11GG11.', '..1221..'] },
   { name: 'Schachbrett', map: ['2.2.2.2.', '.1.G.1.1', '1.1.1.1.', '.T.1.1.T', '1.1.G.1.', '.1.1.1.1'] },
   { name: 'Der Tafelschwamm', boss: true, map: ['........', '........', '........', '........', '........', '1.G..G.1', '11.TT.11'] },
   { name: 'Rakete', map: ['...22...', '..1221..', '..1GG1..', '..1111..', '.111111.', '1.1TT1.1', '1..11..1'] },

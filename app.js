@@ -1524,7 +1524,7 @@ function loginPanel(id) {
   $('.login-legal').hidden = id === '#login-profile' || id === '#login-recovery';
 }
 function setLoginMode(mode) {
-  loginMode = mode;
+  loginMode = mode; $('#login-account').classList.remove('zu');
   const f = $('#login-account');
   $$('.login-seg button').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
   f.password2.hidden = mode !== 'signup';
@@ -1562,6 +1562,8 @@ function showLogin(prefill = '') {
   setLoginMode(prefill || localStorage.getItem('schulplaner.hadAccount') ? 'login' : 'signup');
   // Ohne Supabase-Werte: nur "Ohne Konto starten" anbieten
   const on = accountsOn();
+  // Wer neu ist, sieht erst nur die Auswahl. Das Formular klappt nach dem Antippen auf
+  f.classList.toggle('zu', on && !prefill && !localStorage.getItem('schulplaner.hadAccount'));
   $('#login-offline-note').hidden = on;
   $('#login-offline-note').textContent = isUnder16()
     ? 'Unter 16 nutzt du NextClassmate ohne Konto. Das geht genauso gut: Alles bleibt sicher auf diesem Gerät.'
@@ -3789,15 +3791,14 @@ function renderKlasse() {
     if (!k.cls) { fill(box, el('div', { class: 'empty-state' }, 'Klasse wird geladen …')); return; }
   }
   if (accountsOn() && !isAccount()) {
-    fill(box, el('div', { class: 'hero klasse-hero' },
-      el('p', { class: 'date' }, 'Klasse'),
-      el('p', { class: 'greet' }, 'Zusammen schafft man mehr'),
-      el('p', { class: 'hero-motivate' }, 'Teilt Hausaufgaben, Tests und den Stundenplan mit eurer Klasse. Dafür brauchst du ein kostenloses Konto, damit deine Mitschüler wissen, wer etwas gepostet hat.')),
-      el('div', { class: 'card' },
-        el('h2', {}, '👤 Konto erstellen'),
-        el('p', { class: 'muted small' }, 'Nur Benutzername und Passwort, keine E-Mail. Deine Daten bleiben erhalten.'),
-        el('button', { class: 'btn primary', onclick: () => { showLogin(); setLoginMode('signup'); } }, '✨ Konto erstellen'),
-        el('button', { class: 'btn', onclick: () => { showLogin(); setLoginMode('login'); } }, 'Ich habe schon ein Konto')));
+    const vorteil = (ic, t, sub) => el('li', {}, uiIcon(ic), el('span', {}, el('b', {}, t), sub));
+    fill(box, el('div', { class: 'kl-neu' }, nicoBild('hallo'),
+      el('div', {}, el('h2', {}, 'Zusammen schafft man mehr'),
+        el('ul', {}, vorteil('message-circle', 'Klassenchat', 'Fragen stellen und Fotos von der Tafel teilen'), vorteil('notebook-pen', 'Hausaufgaben teilen', 'Einer trägt sie ein, alle haben sie'), vorteil('calendar-check', 'Tests und Ausfälle', 'Niemand verpasst mehr etwas')),
+        el('div', { class: 'kl-btns' },
+          el('button', { class: 'btn primary', onclick: () => { showLogin(); setLoginMode('signup'); } }, 'Konto erstellen'),
+          el('button', { class: 'btn', onclick: () => { showLogin(); setLoginMode('login'); } }, 'Ich habe schon ein Konto')),
+        el('p', { class: 'muted small' }, 'Damit deine Mitschüler wissen, wer etwas schreibt. Nur Benutzername und Passwort, keine E-Mail.'))));
     return;
   }
   if (k.banned && !k.cls) {

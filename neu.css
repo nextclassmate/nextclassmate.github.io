@@ -206,3 +206,10 @@ dialog { border-radius: 14px; border: 1px solid var(--line); background: var(--b
 #calc-main .btn, .ms-icon { border-radius: 8px; }
 #account-actions, .set-actions, #klasse-main .card { gap: 10px; }
 .ring-track { stroke: var(--line-2); } .ring-val { stroke: var(--accent); } .ring-text b { color: var(--text); } .ring-text span { color: var(--muted); }
+.ue-top > *, .ue-sel > * { min-width: 0; } .ue-top { grid-template-columns: minmax(0, 1fr); } @media (min-width: 800px) { .ue-top { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ring-val { filter: none; } .cp-icon { display: none; } .chart-pick { min-height: 48px; border-radius: 8px !important; box-shadow: none !important; background: none !important; border: 1px solid var(--line-2) !important; transform: none !important; color: var(--text) !important; } .chart-pick.on { border-color: var(--accent) !important; color: var(--accent) !important; font-weight: 700; }
+.tt-tools .btn { font-size: 15px; gap: 6px; padding-inline: 6px; } .tt-tools .btn svg { width: 17px; height: 17px; flex: none; } .tt-time span { font-family: var(--font) !important; letter-spacing: -.02em; }
+#view-settings .ui-row > svg:first-child, #view-settings .ui-row > .ui-tile { color: var(--muted) !important; } #view-settings > * { max-width: 720px; margin-left: 0; margin-right: 0; }
+.hw-check, .check { box-shadow: none !important; outline: 0; }
+.flix.left:not(.tut-flix):not(.ig-flix) { left: calc(var(--nav) + 8px); } @media (max-width: 999px) { .flix.left:not(.tut-flix):not(.ig-flix) { left: 6px; } }
+.hero.klasse-hero h2, .hero h2 { color: var(--text) !important; } .kl-btns, #klasse-main .card .btn + .btn { margin-top: 8px; } .fq-pts, .fq-points { color: var(--text); }

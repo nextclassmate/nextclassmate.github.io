@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NextClassmate: Lernzettel, Übungen und Stundenplan in einer kostenlosen App</title>
-<meta name="description" content="Über 270 Lernzettel zu 20 Fächern mit Aufgaben und Lösungsweg, dazu Karteikarten, Stundenplan, Hausaufgaben und Notenrechner. Kostenlos, ohne Werbung, auch ohne Konto.">
+<title>NextClassmate: die kostenlose Lern-App für die Schule</title>
+<meta name="description" content="NextClassmate (Next Classmate) erklärt über 270 Themen aus 20 Fächern, mit Quiz, Aufgaben und Karteikarten, dazu Stundenplan, Hausaufgaben und Noten. Ohne Werbung und ohne Konto.">
 <link rel="canonical" href="https://nextclassmate.github.io/info/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NextClassmate">
@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="../icons/nc-apple-180.png">
 <link rel="preload" href="../vendor/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"NextClassmate","alternateName":"Next Classmate","url":"https://nextclassmate.github.io/","image":"https://nextclassmate.github.io/icons/nc-512.png","description":"Über 270 Lernzettel zu 20 Fächern mit Aufgaben und Lösungsweg, dazu Karteikarten, Stundenplan, Hausaufgaben und Notenrechner. Kostenlos, ohne Werbung, auch ohne Konto.","applicationCategory":"EducationalApplication","operatingSystem":"iOS, iPadOS, Android, Windows, macOS","browserRequirements":"JavaScript","inLanguage":"de","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Leopold Beuer"}}
+{"@context":"https://schema.org","@type":"WebApplication","@id":"https://nextclassmate.github.io/#app","name":"NextClassmate","alternateName":"Next Classmate","url":"https://nextclassmate.github.io/","image":"https://nextclassmate.github.io/icons/nc-512.png","description":"Über 270 Lernzettel zu 20 Fächern mit Aufgaben und Lösungsweg, dazu Karteikarten, Stundenplan, Hausaufgaben und Notenrechner. Kostenlos, ohne Werbung, auch ohne Konto.","applicationCategory":"EducationalApplication","operatingSystem":"iOS, iPadOS, Android, Windows, macOS","browserRequirements":"JavaScript","sameAs":["https://www.instagram.com/nextclassmate/"],"inLanguage":"de","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","@id":"https://nextclassmate.github.io/leopold-beuer/#person","name":"Leopold Beuer","url":"https://nextclassmate.github.io/leopold-beuer/"},"publisher":{"@type":"Organization","@id":"https://nextclassmate.github.io/leopold-beuer/#moldoc","name":"M.O.L DOC","url":"https://nextclassmate.github.io/leopold-beuer/"}}
 </script>
 <style>
 @font-face{font-family:"Schibsted Grotesk";src:url(../vendor/fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
@@ -44,74 +44,118 @@ p{margin:0;max-width:60ch;text-wrap:pretty}
 nav{display:flex;align-items:center;gap:4px 28px;min-height:72px}
 nav a{color:var(--ink);text-decoration:none;font-size:16px;font-weight:550} nav a:not(.logo):hover{color:var(--accent)}
 nav .logo{display:flex;align-items:center;gap:10px;font-weight:750;font-size:18px;letter-spacing:-.02em;margin-right:auto} nav .logo img{border-radius:8px}
-.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;padding-top:20px;padding-bottom:88px}
-.hero h1{font-size:clamp(38px,5vw,62px);line-height:1.03}
-.lead{font-size:clamp(19px,1.7vw,22px);line-height:1.45;color:var(--soft);margin:20px 0 30px}
+.hero{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center;padding-top:24px;padding-bottom:72px}
+.hero h1{font-size:clamp(42px,5.6vw,72px);line-height:1}
+.lead{font-size:clamp(19px,1.7vw,22px);line-height:1.45;color:var(--soft);margin:22px 0 30px}
 .note{font-size:15px;color:var(--soft);margin-top:16px}
-.buehne{position:relative;padding-bottom:56px} .buehne>img{border-radius:12px;aspect-ratio:1.15;object-fit:cover;width:100%} .tel{position:absolute;right:28px;bottom:0;width:35%;padding:6px;border-radius:30px;background:#15171c;box-shadow:0 22px 50px -14px rgba(20,18,30,.5)} .tel img{border-radius:24px;width:100%}
-section{padding:72px 0;border-top:1px solid var(--line)}
-.kopf{display:grid;grid-template-columns:1fr 1fr;gap:16px 56px;align-items:end;margin-bottom:44px} .kopf p,.text p,.text li{color:var(--soft)}
-.fenster{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
-.paar{display:grid;grid-template-columns:1fr 1fr;gap:28px} .paar figure{margin:0} figcaption{margin-top:14px;color:var(--soft);font-size:16px} figcaption b{color:var(--ink);display:block;font-size:18px}
-.faecher{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:26px 18px}
-.faecher a{color:inherit;text-decoration:none;display:block} .faecher img{border-radius:10px;margin-bottom:10px} .faecher b{display:block;font-size:17px;line-height:1.25} .faecher span{font-size:14.5px;color:var(--soft);display:block;line-height:1.35;margin-top:2px} .faecher a:hover b{color:var(--accent)}
-.handy{display:grid;grid-template-columns:repeat(4,1fr);gap:28px} .handy figure{margin:0} .handy .fenster{border-radius:22px}
-.text{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 48px} .text h3{font-size:20px;letter-spacing:-.015em;margin-bottom:8px} .text p{font-size:16.5px}
+.btns{display:flex;flex-wrap:wrap;gap:12px} .btn.hell{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.buehne{position:relative;padding-bottom:64px} .buehne>img{border-radius:18px;aspect-ratio:1.1;object-fit:cover;object-position:32% 50%;width:100%}
+.tel{padding:6px;border-radius:32px;background:#15171c;box-shadow:0 26px 60px -18px rgba(20,18,30,.55)} .tel img{border-radius:26px;width:100%}
+.buehne .tel{position:absolute;bottom:0;right:30px;width:34%} .buehne .tel.hinten{right:calc(30px + 27%);bottom:44px;width:30%;transform:rotate(-5deg)}
+.zahlen{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-top:1px solid var(--line);padding-top:30px;padding-bottom:44px} .zahlen b{display:block;font-size:clamp(30px,3.4vw,44px);line-height:1.1;letter-spacing:-.03em} .zahlen span{color:var(--soft);font-size:16px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+.kopf{max-width:720px;margin-bottom:44px} .kopf p{color:var(--soft);margin-top:14px;font-size:19px}
+.quiz{background:var(--fill)} .quiz .in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:56px;align-items:center} .quiz .nico{width:100%;max-width:260px;justify-self:center;aspect-ratio:.82;object-fit:contain}
+.karte{background:var(--bg);border-radius:18px;padding:30px 32px;min-height:392px;display:flex;flex-direction:column} .karte .fach{color:var(--soft);font-size:15.5px} .karte h3{margin:6px 0 22px;font-size:clamp(23px,2.4vw,29px);line-height:1.2}
+.wahl{display:grid;gap:10px} .wahl button{font:inherit;font-weight:600;text-align:left;color:var(--ink);background:none;border:1px solid var(--line);border-radius:12px;padding:13px 18px;cursor:pointer} .wahl button:not(:disabled):hover{border-color:var(--accent)} .wahl .gut{border-color:#2b8a57;background:rgba(43,138,87,.14)} .wahl .falsch{border-color:#cf3a2f;background:rgba(207,58,47,.1)}
+.wort{min-height:27px;margin-top:16px;color:var(--soft)} .karte .btn{align-self:flex-start;margin-top:auto;border:0;font:inherit;font-weight:650;cursor:pointer}
+.weg{display:grid;gap:96px} .weg article{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center} .weg article:nth-child(even)>div:first-child{order:2}
+.weg .zeit{color:var(--accent);font-weight:650} .weg h3{font-size:clamp(28px,3.2vw,40px);margin:8px 0 14px} .weg p{color:var(--soft);font-size:19px} .platz{border-radius:22px;background:#dcdad6;padding:44px 0 0;display:flex;justify-content:center;overflow:hidden;height:500px} .platz .tel{width:276px;align-self:flex-start}
+.fenster{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.faecher{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:26px 16px} .faecher a{color:inherit;text-decoration:none;display:block} .faecher img{border-radius:14px;margin-bottom:10px} .faecher b{display:block;font-size:16px;line-height:1.25;hyphens:auto} .faecher span{display:none} .faecher a:hover b{color:var(--accent)}
+.bunt{display:grid;grid-template-columns:repeat(4,1fr);gap:16px} .bunt a{color:inherit;text-decoration:none} .bunt span{display:block;border-radius:16px;overflow:hidden;background:#dcdad6;aspect-ratio:1} .bunt img{width:100%;height:100%;object-fit:cover} .bunt b{display:block;margin-top:10px;font-size:17px}
+.text{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 40px} .text h3{font-size:20px;letter-spacing:-.015em;margin-bottom:8px} .text p{font-size:16.5px;color:var(--soft)}
 .faq{display:grid;grid-template-columns:1fr 1.6fr;gap:24px 56px} details{border-bottom:1px solid var(--line)} details:first-child{border-top:1px solid var(--line)}
 summary{cursor:pointer;padding:18px 36px 18px 0;font-weight:650;list-style:none;position:relative} summary::-webkit-details-marker{display:none}
 summary::after{content:"";position:absolute;right:8px;top:26px;width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)} details[open] summary::after{transform:rotate(-135deg);top:30px}
 details p{padding:0 0 20px;color:var(--soft)}
 .ende .in{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px} .ende img{height:170px;width:auto} .ende h2{flex:1 1 240px}
-footer{border-top:1px solid var(--line);font-size:15px;color:var(--soft)} footer .in{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-top:20px;padding-bottom:28px} footer span{margin-right:auto} footer a{color:inherit;padding:8px 0}
-@media(max-width:860px){nav a:not(.logo){display:none} .hero,.kopf,.paar,.faq{grid-template-columns:minmax(0,1fr)} .hero{gap:32px;padding-bottom:56px} .buehne{padding-bottom:28px} .buehne>img{aspect-ratio:1.05} .tel{right:20px;width:43%;padding:5px;border-radius:24px} .tel img{border-radius:19px} section{padding:52px 0} .handy{grid-template-columns:repeat(4,240px);overflow-x:auto;margin:0 -24px;padding:0 24px 10px;scroll-snap-type:x proximity} .handy figure{scroll-snap-align:center} .text{grid-template-columns:minmax(0,1fr)} .faecher{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px} .faecher b{font-size:15px;hyphens:auto} .faecher span{display:none} .btn{width:100%;justify-content:center}}
+footer{border-top:1px solid var(--line);font-size:15px;color:var(--soft)} footer .in{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-top:20px;padding-bottom:28px} footer span{margin-right:auto;flex:0 1 auto;padding:6px 0} footer picture{margin-right:8px} footer a{color:inherit;padding:8px 0}
+.fuss{display:grid;gap:4px} footer picture img{width:120px;height:auto}
+@media(max-width:860px){nav a:not(.logo){display:none} .hero,.faq,.quiz .in,.weg article{grid-template-columns:minmax(0,1fr)} .hero{gap:36px;padding-bottom:48px} .btn{width:100%;justify-content:center} .buehne{padding-bottom:36px} .buehne .tel{right:16px;width:40%;padding:4px;border-radius:23px} .buehne .tel img{border-radius:19px} .buehne .tel.hinten{right:calc(16px + 34%);width:36%;bottom:26px}
+.zahlen{grid-template-columns:1fr 1fr} section{padding:60px 0} .kopf{margin-bottom:30px} .quiz .in{gap:0} .quiz .nico{max-width:none;width:150px;margin-bottom:-14px} .karte{padding:24px 20px;min-height:430px} .weg{gap:60px} .weg article{gap:24px} .weg article:nth-child(even)>div:first-child{order:0} .platz{height:400px;padding-top:32px} .platz .tel{width:240px}
+.faecher{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px} .faecher b{font-size:15px} .bunt{grid-template-columns:1fr 1fr;gap:18px 12px} .text{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header>
-  <nav class="in" aria-label="Seite"><a class="logo" href="../"><img src="../icons/nc-klein-96.png" width="34" height="34" alt="">NextClassmate</a><a href="#wissen">Lernzettel</a><a href="#faecher">Fächer</a><a href="#schultag">Schultag</a><a href="#fragen">Fragen</a></nav>
+  <nav class="in" aria-label="Seite"><a class="logo" href="../"><img src="../icons/nc-klein-96.png" width="34" height="34" alt="">NextClassmate</a><a href="#schultag">Schultag</a><a href="#faecher">Fächer</a><a href="#spielen">Ausprobieren</a><a href="#fragen">Fragen</a></nav>
   <div class="in hero">
     <div>
-      <h1>Verstehen, üben, behalten.</h1>
-      <p class="lead">Über 270 Lernzettel zu 20 Fächern, Aufgaben mit Lösungsweg und dein Stundenplan in einer App. Für die Mittelstufe, das Abitur und danach.</p>
-      <a class="btn" href="../">App öffnen</a>
-      <p class="note">Kostenlos und ohne Werbung. Läuft im Browser auf Handy, Tablet und Computer, auch ohne Konto.</p>
+      <h1>Schule, aber mit Plan.</h1>
+      <p class="lead">NextClassmate zeigt dir, was heute zu tun ist, erklärt dir den Stoff und übt mit dir, bis er sitzt.</p>
+      <div class="btns"><a class="btn" href="../">App öffnen</a><a class="btn hell" href="#probe">Drei Fragen ausprobieren</a></div>
+      <p class="note">Kostenlos, ohne Werbung und auch ohne Konto. Läuft auf Handy, Tablet und Computer.</p>
     </div>
-    <div class="buehne"><img src="../img/fach/titel.webp" width="1565" height="880" fetchpriority="high" alt="Karteikasten mit bunten Reitern, daneben Bücher, geometrische Körper und ein Glaskolben"><div class="tel"><img src="heute.webp" width="780" height="1600" alt="Die App auf dem Handy: Hausaufgaben, Lernen und Tasche in einer Liste"></div></div>
+    <div class="buehne"><img src="../img/fach/titel.webp" width="1900" height="1069" fetchpriority="high" alt="Karteikasten mit bunten Reitern, daneben Bücher, geometrische Körper und ein Glaskolben"><div class="tel hinten"><img src="heft.webp" width="780" height="1600" alt="Hausaufgabenheft mit Handschrift"></div><div class="tel"><img src="heute.webp" width="780" height="1600" alt="Die Seite Heute mit allem, was zu tun ist"></div></div>
   </div>
+  <div class="in zahlen"><div><b>270+</b><span>Themen, einfach erklärt</span></div><div><b>20</b><span>Fächer von Mathe bis Musik</span></div><div><b>5 bis 13</b><span>Klassenstufen</span></div><div><b>0 €</b><span>und keine Werbung</span></div></div>
 </header>
 <main>
-<section id="wissen"><div class="in">
-  <div class="kopf"><h2>Ein Thema suchen und in fünf Minuten im Stoff sein</h2><p>Jeder Lernzettel erklärt genau ein Thema, mit Grafiken, Formeln und typischen Fehlern. Am Ende stehen Aufgaben mit Lösungsweg und Karteikarten, die du mit einem Tipp übernimmst.</p></div>
-  <div class="paar">
-    <figure><div class="fenster"><img src="lernzettel.webp" width="2560" height="1600" loading="lazy" decoding="async" alt="Lernzettel zur Ableitung mit Formeln und Inhaltsverzeichnis"></div><figcaption><b>Lernzettel</b>Kurz genug zum Lesen, genau genug für die Klausur.</figcaption></figure>
-    <figure><div class="fenster"><img src="wissen.webp" width="2560" height="1600" loading="lazy" decoding="async" alt="Übersicht der Wissensdatenbank mit Suche und Fächern"></div><figcaption><b>Lernen</b>Alles durchsuchbar, nach Fach und Klassenstufe geordnet.</figcaption></figure>
+<section class="quiz" id="probe"><div class="in">
+  <img class="nico" id="nico" src="../img/nico/zeigt.webp" width="428" height="520" alt="Nico, der Dachs von NextClassmate">
+  <div class="karte" id="karte" aria-live="polite"><p class="fach">Drei Fragen mit Nico</p><h3>So fühlt sich Üben an.</h3><p>In der App gibt es zu jedem Thema ein Quiz, Aufgaben mit Lösungsweg und Karteikarten.</p></div>
+</div></section>
+<section id="schultag"><div class="in">
+  <div class="kopf"><h2>Ein Tag mit NextClassmate</h2></div>
+  <div class="weg">
+    <article><div><span class="zeit">Morgens</span><h3>Du siehst sofort, was ansteht.</h3><p>Welche Stunde läuft, was du noch erledigen musst und was in die Tasche gehört. Alles in einer Liste zum Abhaken.</p></div><div class="platz"><div class="tel"><img src="heute.webp" width="780" height="1600" alt="Die Seite Heute"></div></div></article>
+    <article><div><span class="zeit">Nachmittags</span><h3>Hausaufgaben wie im Heft.</h3><p>Trag ein, was du aufhast, und blättere mit dem Finger durch die Wochen. Wer es schlichter mag, nimmt die Liste.</p></div><div class="platz"><div class="tel"><img src="heft.webp" width="780" height="1600" loading="lazy" decoding="async" alt="Das Hausaufgabenheft"></div></div></article>
+    <article><div><span class="zeit">Vor dem Test</span><h3>Der Stoff kommt zu dir.</h3><p>Trag deinen Test mit Thema ein. Dann bekommst du Erklärung, Übungen, Quiz und Karten genau dazu, verteilt auf die Tage davor.</p></div><div class="platz"><div class="tel"><img src="mix.webp" width="780" height="1600" loading="lazy" decoding="async" alt="Die Seite Üben"></div></div></article>
+    <article><div><span class="zeit">Danach</span><h3>Deine Noten im Blick.</h3><p>Noten von 1 bis 6 oder Punkte von 0 bis 15. Du siehst, wo du stehst und welche Note du für dein Ziel brauchst.</p></div><div class="platz"><div class="tel"><img src="noten.webp" width="780" height="1600" loading="lazy" decoding="async" alt="Die Seite Noten mit Netzdiagramm"></div></div></article>
   </div>
 </div></section>
 <section id="faecher"><div class="in">
-  <div class="kopf"><h2>20 Fächer und das Lernen selbst</h2><p>Der Bereich „Lernen lernen“ zeigt, was in Studien wirklich hilft: sich abfragen, verteilt lernen, Aufgaben mischen.</p></div>
+  <div class="kopf"><h2>20 Fächer und das Lernen selbst</h2><p>Tippe ein Fach an und lies los. Jedes Thema passt in ein paar Minuten, mit Bildern, Beispielen und typischen Fehlern.</p></div>
   <ul class="faecher"><li><a href="../#wissen/lernen"><img src="../img/fach/lernen.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><b>Lernen lernen</b><span>Methoden mit Studienlage</span></a></li><li><a href="../#wissen/mathe"><img src="../img/fach/mathe.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><b>Mathe</b><span>Brüche bis Integrale</span></a></li><li><a href="../#wissen/deutsch"><img src="../img/fach/deutsch.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><b>Deutsch</b><span>Rechtschreibung bis Faust</span></a></li><li><a href="../#wissen/englisch"><img src="../img/fach/englisch.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><b>Englisch</b><span>Zeiten bis Shakespeare</span></a></li><li><a href="../#wissen/franzoesisch"><img src="../img/fach/franzoesisch.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><b>Französisch</b><span>Subjonctif, Geschichte</span></a></li><li><a href="../#wissen/spanisch"><img src="../img/fach/spanisch.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><b>Spanisch</b><span>ser, estar, Transición</span></a></li><li><a href="../#wissen/latein"><img src="../img/fach/latein.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><b>Latein</b><span>AcI, Hexameter, Cäsar</span></a></li><li><a href="../#wissen/bio"><img src="../img/fach/bio.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><b>Biologie</b><span>Zelle bis Evolution</span></a></li><li><a href="../#wissen/chemie"><img src="../img/fach/chemie.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><b>Chemie</b><span>Atombau bis Titration</span></a></li><li><a href="../#wissen/physik"><img src="../img/fach/physik.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><b>Physik</b><span>Kräfte bis Quanten</span></a></li><li><a href="../#wissen/informatik"><img src="../img/fach/informatik.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><b>Informatik</b><span>Python, SQL, Netzwerke</span></a></li><li><a href="../#wissen/geschichte"><img src="../img/fach/geschichte.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><b>Geschichte</b><span>Athen bis Wiedervereinigung</span></a></li><li><a href="../#wissen/geo"><img src="../img/fach/geo.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><b>Geografie</b><span>Klima, Platten, Städte</span></a></li><li><a href="../#wissen/politik"><img src="../img/fach/politik.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><b>Politik</b><span>Grundgesetz bis EU</span></a></li><li><a href="../#wissen/wirtschaft"><img src="../img/fach/wirtschaft.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><b>Wirtschaft</b><span>Steuern, Verträge, Märkte</span></a></li><li><a href="../#wissen/philosophie"><img src="../img/fach/philosophie.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><b>Philosophie</b><span>Platon bis Utilitarismus</span></a></li><li><a href="../#wissen/religion"><img src="../img/fach/religion.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><b>Religion</b><span>Weltreligionen, Ethik</span></a></li><li><a href="../#wissen/psychologie"><img src="../img/fach/psychologie.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><b>Psychologie</b><span>Gedächtnis bis Stress</span></a></li><li><a href="../#wissen/kunst"><img src="../img/fach/kunst.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><b>Kunst</b><span>Epochen, Perspektive, Farbe</span></a></li><li><a href="../#wissen/music"><img src="../img/fach/music.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><b>Musik</b><span>Akkorde, Formen, Blues</span></a></li><li><a href="../#wissen/sport"><img src="../img/fach/sport.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><b>Sport</b><span>Training und Bewegung</span></a></li></ul>
 </div></section>
-<section id="schultag"><div class="in">
-  <div class="kopf"><h2>Und dein Schultag gleich dazu</h2><p>Trag deinen Stundenplan und deine Tests ein. Dann weiß die App, was heute dran ist, und schlägt dir passende Lernzettel vor.</p></div>
-  <div class="handy">
-    <figure><div class="fenster"><img src="heute.webp" width="780" height="1600" loading="lazy" decoding="async" alt="Tagesansicht mit laufender Stunde"></div><figcaption><b>Heute</b>Was zu tun ist, in einer Liste zum Abhaken</figcaption></figure>
-    <figure><div class="fenster"><img src="stundenplan.webp" width="780" height="1600" loading="lazy" decoding="async" alt="Stundenplan mit Räumen und Lehrkräften"></div><figcaption><b>Stundenplan</b>Mit Ausfall, Vertretung und A/B-Wochen</figcaption></figure>
-    <figure><div class="fenster"><img src="mix.webp" width="780" height="1600" loading="lazy" decoding="async" alt="Bereich Üben mit Karteikarten und Aufgaben"></div><figcaption><b>Üben</b>Für den nächsten Test, mit Quiz und Karteikarten</figcaption></figure>
-    <figure><div class="fenster"><img src="heft.webp" width="780" height="1600" loading="lazy" decoding="async" alt="Hausaufgabenheft mit Handschrift"></div><figcaption><b>Hausaufgaben</b>Als Liste oder als Heft zum Umblättern</figcaption></figure>
-  </div>
+<section id="spielen"><div class="in">
+  <div class="kopf"><h2>Anfassen statt nur lesen</h2><p>Schneide einen Kuchen in Brüche, bau Atome oder mach Pause mit einem Spiel.</p></div>
+  <div class="bunt"><a href="../#probieren"><span><img src="../img/wz/kuchen.webp" alt="" loading="lazy"></span><b>Bruch-Kuchen</b></a><a href="../#probieren"><span style="background:#0a0f1f"><img style="transform:scale(1.25)" src="../img/wz/planeten.webp" alt="" loading="lazy"></span><b>Sonnensystem</b></a><a href="../#spiele"><span><img src="../img/szene/tower.webp" alt="" loading="lazy"></span><b>Bücherturm</b></a><a href="../#spiele"><span><img src="../img/szene/snake.webp" alt="" loading="lazy"></span><b>Schlange</b></a></div>
 </div></section>
 <section><div class="in text">
-  <div><h3>Karteikarten</h3><p>Was du kannst, kommt seltener. Was wackelt, kommt bald wieder. Stapel legst du selbst an, aus einem Foto deiner Vokabelliste oder aus einem Lernzettel.</p></div>
-  <div><h3>Noten</h3><p>Noten 1 bis 6 oder Punkte 0 bis 15, schriftlich und mündlich frei gewichtet. Der Rechner sagt dir, welche Note du für dein Ziel brauchst.</p></div>
-  <div><h3>Klasse</h3><p>Hausaufgaben, Tests und Ausfälle mit der eigenen Klasse teilen. Nur mit Einladungscode, mit Konto und ab 16 Jahren.</p></div>
-  <div><h3>Werkzeuge</h3><p>Rechner mit Funktionsgraphen, Formelsammlung, Periodensystem, Karten, Klavier und viele weitere in den Fächern.</p></div>
+  <div><h3>Rechner</h3><p>Er rechnet nicht nur, er erklärt auch den Weg. Mit Funktionsgraphen, Gleichungen und Formeln.</p></div>
   <div><h3>Meine Schrift</h3><p>Schreib dein Alphabet einmal auf. Danach schreibt die App getippte Texte in deiner Handschrift.</p></div>
+  <div><h3>Klasse</h3><p>Hausaufgaben, Tests und Ausfälle mit der eigenen Klasse teilen. Nur mit Einladungscode, mit Konto und ab 16 Jahren.</p></div>
   <div><h3>Deine Daten</h3><p>Ohne Konto bleibt alles auf deinem Gerät. Mit Konto reichen ein Benutzername und ein Passwort, keine E-Mail-Adresse.</p></div>
 </div></section>
-<section id="fragen"><div class="in faq"><h2>Häufige Fragen</h2><div><details open><summary>Was kostet NextClassmate?</summary><p>Nichts. Die App ist kostenlos und zeigt keine Werbung. Du kannst in der App auch nichts mit echtem Geld kaufen.</p></details><details><summary>Woher kommen die Lernzettel?</summary><p>Sie sind neu für NextClassmate geschrieben, mit Hilfe von KI. Rechnungen und viele Fakten wurden nachgeprüft, nichts ist aus Büchern oder von anderen Lernseiten kopiert. Trotzdem können Fehler vorkommen. Wenn dir einer auffällt, melde ihn in den Einstellungen.</p></details><details><summary>Brauche ich ein Konto?</summary><p>Nein. Ohne Konto bleiben deine Einträge auf deinem Gerät. Mit Konto hast du sie auf allen deinen Geräten und kannst einer Klasse beitreten. Eine E-Mail-Adresse brauchst du dafür nicht, nur einen Benutzernamen und ein Passwort.</p></details><details><summary>Ab welchem Alter kann ich die App nutzen?</summary><p>Lernzettel, Übungen, Stundenplan, Hausaufgaben und Noten gehen in jedem Alter. Ein Konto und den Klassenbereich gibt es ab 16 Jahren.</p></details><details><summary>Auf welchen Geräten läuft NextClassmate?</summary><p>Auf iPhone, iPad, Android-Handy und Computer, direkt im Browser. Du musst nichts aus einem App-Store laden.</p></details><details><summary>Wie kommt die App auf meinen Home-Bildschirm?</summary><p>Auf iPhone und iPad: In Safari auf das Teilen-Symbol tippen und „Zum Home-Bildschirm“ wählen. Auf Android: Im Browser-Menü „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.</p></details><details><summary>Funktioniert die App ohne Internet?</summary><p>Ja. Nach dem ersten Öffnen kannst du alle Lernzettel, Stundenplan, Hausaufgaben, Noten und Karteikarten auch offline nutzen. Für Wetter, Klasse und das Abgleichen zwischen Geräten brauchst du Internet.</p></details><details><summary>Was passiert mit meinen Daten?</summary><p>Mit Konto liegen deine App-Daten auf einem Server in der EU, und du kannst dein Konto jederzeit selbst löschen. Bei einem Absturz sendet die App ab 16 einen Fehlerbericht ohne Namen, Noten oder Hausaufgaben. Eine Nutzungsstatistik gibt es nur, wenn du zustimmst, und unter 16 gar nicht. Alles Genaue steht in der <a href="../rechtliches.html#datenschutz">Datenschutzerklärung</a>.</p></details><details><summary>Wer steckt hinter NextClassmate?</summary><p>NextClassmate ist ein privates, nicht-kommerzielles Projekt von Leopold Beuer. Die App ist noch in der Beta-Phase, es kommen also laufend neue Funktionen dazu.</p></details></div></div></section>
-<section class="ende"><div class="in"><img src="../img/nico/zeigt.webp" width="428" height="520" alt="Nico, der Dachs von NextClassmate" loading="lazy"><h2>Such dir ein Thema und fang an</h2><a class="btn" href="../#wissen">Lernzettel ansehen</a></div></section>
+<section id="fragen"><div class="in faq"><h2>Häufige Fragen</h2><div><details open><summary>Was kostet NextClassmate?</summary><p>Nichts. Die App ist kostenlos und zeigt keine Werbung. Du kannst in der App auch nichts mit echtem Geld kaufen.</p></details><details><summary>Woher kommen die Lernzettel?</summary><p>Sie sind neu für NextClassmate geschrieben, mit Hilfe von KI. Rechnungen und viele Fakten wurden nachgeprüft, nichts ist aus Büchern oder von anderen Lernseiten kopiert. Trotzdem können Fehler vorkommen. Wenn dir einer auffällt, melde ihn in den Einstellungen.</p></details><details><summary>Brauche ich ein Konto?</summary><p>Nein. Ohne Konto bleiben deine Einträge auf deinem Gerät. Mit Konto hast du sie auf allen deinen Geräten und kannst einer Klasse beitreten. Eine E-Mail-Adresse brauchst du dafür nicht, nur einen Benutzernamen und ein Passwort.</p></details><details><summary>Ab welchem Alter kann ich die App nutzen?</summary><p>Lernzettel, Übungen, Stundenplan, Hausaufgaben und Noten gehen in jedem Alter. Ein Konto und den Klassenbereich gibt es ab 16 Jahren.</p></details><details><summary>Auf welchen Geräten läuft NextClassmate?</summary><p>Auf iPhone, iPad, Android-Handy und Computer, direkt im Browser. Du musst nichts aus einem App-Store laden.</p></details><details><summary>Wie kommt die App auf meinen Home-Bildschirm?</summary><p>Auf iPhone und iPad: In Safari auf das Teilen-Symbol tippen und „Zum Home-Bildschirm“ wählen. Auf Android: Im Browser-Menü „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.</p></details><details><summary>Funktioniert die App ohne Internet?</summary><p>Ja. Nach dem ersten Öffnen kannst du alle Lernzettel, Stundenplan, Hausaufgaben, Noten und Karteikarten auch offline nutzen. Für Wetter, Klasse und das Abgleichen zwischen Geräten brauchst du Internet.</p></details><details><summary>Was passiert mit meinen Daten?</summary><p>Mit Konto liegen deine App-Daten auf einem Server in der EU, und du kannst dein Konto jederzeit selbst löschen. Bei einem Absturz sendet die App ab 16 einen Fehlerbericht ohne Namen, Noten oder Hausaufgaben. Eine Nutzungsstatistik gibt es nur, wenn du zustimmst, und unter 16 gar nicht. Alles Genaue steht in der <a href="../rechtliches.html#datenschutz">Datenschutzerklärung</a>.</p></details><details><summary>Wer steckt hinter NextClassmate?</summary><p>NextClassmate, manchmal auch „Next Classmate“ geschrieben, ist ein privates, nicht-kommerzielles Projekt von <a href="../leopold-beuer/">Leopold Beuer</a>. Die App ist noch in der Beta-Phase, es kommen also laufend neue Funktionen dazu.</p></details></div></div></section>
+<section class="ende"><div class="in"><img src="../img/nico/jubelt.webp" width="428" height="520" alt="Nico jubelt" loading="lazy"><h2>Bereit? Dann los.</h2><a class="btn" href="../">App öffnen</a></div></section>
 </main>
-<footer><div class="in"><picture><source srcset="../img/marke/moldoc-dunkel.webp" media="(prefers-color-scheme:dark)"><img src="../img/marke/moldoc-hell.webp" width="104" height="48" alt="M.O.L DOC"></picture><span>NextClassmate, ein Projekt von Leopold Beuer</span><a href="../rechtliches.html#impressum">Impressum</a><a href="../rechtliches.html#datenschutz">Datenschutz</a><a href="../rechtliches.html#nutzung">Nutzungsbedingungen</a></div></footer>
+<footer><div class="in"><picture><source srcset="../img/marke/moldoc-dunkel.webp" media="(prefers-color-scheme:dark)"><img src="../img/marke/moldoc-hell.webp" width="120" height="55" alt="M.O.L DOC"></picture><span>NextClassmate ist ein Projekt von <a href="../leopold-beuer/">Leopold Beuer, M.O.L DOC</a></span><a href="../rechtliches.html#impressum">Impressum</a><a href="../rechtliches.html#datenschutz">Datenschutz</a><a href="../rechtliches.html#nutzung">Nutzungsbedingungen</a></div></footer>
+<script>
+(function () {
+  var F = [
+    ['Biologie', 'Was brauchen Pflanzen für die Fotosynthese?', ['Licht, Wasser und Kohlenstoffdioxid', 'Sauerstoff und Zucker', 'Nur Wasser und Erde'], 0, 'Aus Wasser und Kohlenstoffdioxid entstehen mit Licht Zucker und Sauerstoff.'],
+    ['Mathe', 'Wie viel sind 15 % von 80?', ['8', '12', '15'], 1, '10 % sind 8, 5 % sind 4. Zusammen sind das 12.'],
+    ['Geschichte', 'Wann fiel die Berliner Mauer?', ['1961', '1990', '1989'], 2, 'Am 9. November 1989. Gebaut wurde sie 1961, die Wiedervereinigung war 1990.']
+  ], karte = document.getElementById('karte'), nico = document.getElementById('nico'), n = -1, ok = 0;
+  ['jubelt', 'denkt', 'daumen', 'liest'].forEach(function (p) { new Image().src = '../img/nico/' + p + '.webp'; });
+  function pose(p) { nico.src = '../img/nico/' + p + '.webp'; }
+  function neu(tag, text, cls) { var e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; }
+  function knopf(text, fn) { var b = neu('button', text, 'btn'); b.type = 'button'; b.onclick = fn; return b; }
+  function weiter() {
+    n++; if (n === F.length) return ende();
+    var f = F[n], box = neu('div', '', 'wahl'), wort = neu('p', '', 'wort'); pose('denkt');
+    f[2].forEach(function (t, i) {
+      var b = neu('button', t); b.type = 'button'; box.append(b);
+      b.onclick = function () {
+        var gut = i === f[3]; if (gut) ok++;
+        [].forEach.call(box.children, function (x, j) { x.disabled = true; if (j === f[3]) x.className = 'gut'; });
+        if (!gut) b.className = 'falsch'; pose(gut ? 'jubelt' : 'liest');
+        wort.textContent = (gut ? 'Richtig! ' : 'Nicht ganz. ') + f[4];
+        karte.append(knopf(n < 2 ? 'Nächste Frage' : 'Fertig', weiter));
+      };
+    });
+    karte.replaceChildren(neu('p', 'Frage ' + (n + 1) + ' von 3, ' + f[0], 'fach'), neu('h3', f[1]), box, wort);
+  }
+  function ende() {
+    pose(ok > 1 ? 'jubelt' : 'daumen'); var a = neu('a', 'Mehr davon in der App', 'btn'); a.href = '../#ueben';
+    karte.replaceChildren(neu('p', 'Geschafft', 'fach'), neu('h3', ok + ' von 3 richtig'), neu('p', ok === 3 ? 'Stark! In der App warten Fragen, die zu deiner Klasse passen.' : 'Dafür ist Üben da. In der App kommt genau das wieder, was noch nicht sitzt.'), a);
+  }
+  weiter();
+})();
+</script>
 </body>
 </html>

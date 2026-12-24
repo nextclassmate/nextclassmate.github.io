@@ -143,8 +143,6 @@ dialog { border-radius: 14px; border: 1px solid var(--line); background: var(--b
 .hero { background: none !important; color: var(--text); border-radius: 0; padding: 4px 0 24px; box-shadow: none; } .hero::before, .hero::after { display: none; } .hero * { color: inherit; }
 
 /* ---------- Laden, Anmeldung, Alter, Einführung ---------- */
-.nc-boot { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: var(--bg); transition: opacity .3s; } .nc-boot.done { opacity: 0; pointer-events: none; } .nc-boot::before, .nc-boot::after { display: none; }
-.nc-boot img { border-radius: 16px; animation: none; } .nc-boot-name { font-size: 20px; font-weight: 750; letter-spacing: -.02em; color: var(--text); background: none; -webkit-text-fill-color: currentColor; } .nc-boot-bar { width: 96px; height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; } .nc-boot-bar i { display: block; width: 40%; height: 100%; background: var(--accent); animation: ncBar 1s ease-in-out infinite alternate; } @keyframes ncBar { from { transform: translateX(-20%); } to { transform: translateX(170%); } }
 .login, .age-gate { background: var(--bg); position: fixed; inset: 0; z-index: 80; overflow-y: auto; display: block; padding: 0; } .login[hidden], .age-gate[hidden] { display: none; } .age-gate { z-index: 90; }
 .login::before, .login::after, .age-gate::before, .age-gate::after { display: none; }
 .login-img, .age-gate .login-img { position: relative; inset: auto; height: 34vh; min-height: 190px; background: #dcdad6 url(img/fach/titel.webp) 52% 60% / cover no-repeat; }

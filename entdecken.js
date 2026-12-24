@@ -87,7 +87,7 @@ function renderProbieren() {
     const g = parseInt(state.profile?.grade, 10);
     out.replaceChildren(...enSortiert([...new Set(l.map((x) => x.f))]).flatMap((f) => { const m = l.filter((x) => x.f === f);
       if (enW.t === 'quiz') m.sort((a, b) => Math.abs((+a.g || 5) - (g || 5)) - Math.abs((+b.g || 5) - (g || 5)));
-      const kurz = !enW.f && m.length > 4 ? m.slice(0, 4) : m;
+      const wieviel = enW.t !== 'quiz' && innerWidth >= 1100 ? 5 : 4, kurz = !enW.f && m.length > wieviel ? m.slice(0, wieviel) : m;
       return [wHead(wName(f), kurz.length < m.length && el('button', { class: 'nc-more', onclick: () => { enW.f = f; renderProbieren(); window.scrollTo(0, 0); } }, `Alle ${m.length}`)), enW.t === 'quiz' ? el('div', { class: 'ui-group' }, kurz.map(enZeile)) : el('div', { class: 'en-gitter' }, kurz.map(enKarte))]; }));
   };
   const setzen = (o) => { Object.assign(enW, o); renderProbieren(); };

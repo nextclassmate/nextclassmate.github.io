@@ -89,17 +89,6 @@
   <!-- Anmeldung -->
   <div id="login" class="login" hidden>
     <div class="login-img" id="login-img"></div>
-    <div class="login-logo" aria-label="M.O.L DOC – From Vibe to Venture – by Leopold Beuer">
-      <svg class="ml-mono" viewBox="0 0 200 110" aria-hidden="true">
-        <defs><linearGradient id="mlSilver" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#e9e6f5"/><stop offset=".55" stop-color="#b9b3cf"/><stop offset="1" stop-color="#f4f2fb"/>
-        </linearGradient></defs>
-        <text x="100" y="92" text-anchor="middle" font-family="'Cormorant Garamond','Playfair Display',Didot,'Bodoni 72',Georgia,'Times New Roman',serif" font-size="104" font-weight="500" letter-spacing="-10" fill="url(#mlSilver)">MD</text>
-      </svg>
-      <div class="ml-name">M&thinsp;.&thinsp;O&thinsp;.&thinsp;L&ensp;DOC</div>
-      <div class="ml-slogan"><span></span>FROM VIBE TO VENTURE<span></span></div>
-      <div class="ml-by">by Leopold Beuer</div>
-    </div>
     <div class="login-sheet">
       <div class="login-brand">
         <img src="icons/icon-192.png" alt="" width="52" height="52">
@@ -115,7 +104,7 @@
           <h2 id="login-mode-title">Konto erstellen</h2>
           <p id="login-mode-sub">Neu bei NextClassmate? Denk dir einen Benutzernamen und ein Passwort aus.</p>
         </div>
-        <p id="login-offline-note" class="login-note" hidden>🔧 Konten werden gerade eingerichtet. Bis dahin kannst du NextClassmate schon ohne Konto nutzen, deine Daten bleiben dann auf diesem Gerät.</p>
+        <p id="login-offline-note" class="login-note" hidden>Konten werden gerade eingerichtet. Bis dahin kannst du NextClassmate schon ohne Konto nutzen, deine Daten bleiben dann auf diesem Gerät.</p>
         <input name="username" placeholder="Benutzername" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="20" required>
         <input name="password" type="password" placeholder="Passwort" autocomplete="current-password" minlength="8" required>
         <input name="password2" type="password" placeholder="Passwort wiederholen" autocomplete="new-password" hidden>
@@ -184,6 +173,17 @@
       <p class="login-legal">
         <a href="rechtliches.html#impressum">Impressum</a> · <a href="rechtliches.html#datenschutz">Datenschutz</a> · <a href="rechtliches.html#nutzung">Nutzungsbedingungen</a>
       </p>
+      <div class="login-logo" aria-label="M.O.L DOC – From Vibe to Venture – by Leopold Beuer">
+        <svg class="ml-mono" viewBox="0 0 200 110" aria-hidden="true">
+          <defs><linearGradient id="mlSilver" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="currentColor"/><stop offset="1" stop-color="currentColor"/>
+          </linearGradient></defs>
+          <text x="100" y="92" text-anchor="middle" font-family="'Cormorant Garamond','Playfair Display',Didot,'Bodoni 72',Georgia,'Times New Roman',serif" font-size="104" font-weight="500" letter-spacing="-10" fill="url(#mlSilver)">MD</text>
+        </svg>
+        <div class="ml-name">M&thinsp;.&thinsp;O&thinsp;.&thinsp;L&ensp;DOC</div>
+        <div class="ml-slogan"><span></span>FROM VIBE TO VENTURE<span></span></div>
+        <div class="ml-by">by Leopold Beuer</div>
+      </div>
     </div>
   </div>
 
@@ -774,7 +774,7 @@
         <div class="g-meta"><input name="label" placeholder="Wofür? z. B. Klassenarbeit 1 (optional)" autocomplete="off"><label class="g-date-new" title="Wann hast du die Note bekommen?">📅<input name="gdate" type="date"></label></div>
       </div>
       <details class="g-calc" id="g-calc">
-        <summary>🎯 Welche Note brauche ich?</summary>
+        <summary>Welche Note brauche ich?</summary>
         <div class="calc-row">
           <label>Mein Ziel-Schnitt<input type="number" id="calc-target" step="0.1" inputmode="decimal"></label>
           <label>Nächste Note ist
@@ -878,7 +878,7 @@
       <div class="focus-actions">
         <button value="stop" class="btn focus-stop">Abbrechen</button>
       </div>
-      <div class="focus-done" id="focus-done" hidden><b>🎉 Geschafft!</b><span id="focus-done-text"></span></div>
+      <div class="focus-done" id="focus-done" hidden><b>Geschafft!</b><span id="focus-done-text"></span></div>
     </form>
   </dialog>
 
@@ -890,7 +890,7 @@
       <div class="ig-stage" id="ig-stage"></div>
       <p class="ig-text" id="ig-text"></p>
       <div class="ig-dots" id="ig-dots"></div>
-      <button type="button" class="btn ig-direct" id="ig-direct" hidden>⚡ Direkt installieren</button>
+      <button type="button" class="btn ig-direct" id="ig-direct" hidden>Direkt installieren</button>
       <div class="dlg-actions"><button type="button" class="btn" id="ig-later">Später</button><span class="spacer"></span>
         <button type="button" class="btn" id="ig-back">Zurück</button><button type="button" class="btn primary" id="ig-next">Weiter</button></div>
     </div>
@@ -899,11 +899,11 @@
   <dialog id="dlg-notify-ask" class="ig-dlg">
     <div class="dlg">
       <div class="ig-head"><div class="ig-flix flix" id="na-flix" aria-hidden="true"></div>
-        <div><h2>Soll ich dich erinnern? 🔔</h2></div></div>
+        <div><h2>Soll ich dich erinnern?</h2></div></div>
       <p>Ich kann dir Bescheid sagen, wenn <b>morgen Hausaufgaben fällig</b> sind oder <b>ein Test</b> ansteht. Und am App-Symbol siehst du, wie viele Aufgaben noch offen sind.</p>
-      <div class="na-demo"><img src="icons/icon-192.png" alt="" width="36" height="36"><div><b>NextClassmate</b><span>Morgen: Mathe-Hausaufgabe und Englisch-Test 📚</span></div></div>
+      <div class="na-demo"><img src="icons/icon-192.png" alt="" width="36" height="36"><div><b>NextClassmate</b><span>Morgen: Mathe-Hausaufgabe und Englisch-Test</span></div></div>
       <div class="na-actions">
-        <button type="button" class="btn primary" id="na-yes">🔔 Ja, Erinnerungen einschalten</button>
+        <button type="button" class="btn primary" id="na-yes">Ja, Erinnerungen einschalten</button>
         <div class="row gap"><button type="button" class="btn grow" id="na-later">Später</button><button type="button" class="btn grow" id="na-never">Nie wieder fragen</button></div>
       </div>
     </div>
@@ -911,7 +911,7 @@
 
   <dialog id="dlg-password">
     <form method="dialog" class="dlg">
-      <h2>🔑 Passwort ändern</h2>
+      <h2>Passwort ändern</h2>
       <p class="muted small">Dein Passwort wird nur verschlüsselt gespeichert. Darum kann es niemand anzeigen, auch die App nicht. Du kannst dir aber ein neues geben.</p>
       <label>Neues Passwort<input name="pw1" type="password" autocomplete="new-password" minlength="8"></label>
       <label>Nochmal eingeben<input name="pw2" type="password" autocomplete="new-password" minlength="8"></label>
@@ -922,14 +922,14 @@
 
   <dialog id="dlg-beta" class="beta-dlg">
     <form method="dialog" class="dlg">
-      <div class="beta-head"><span class="beta-fox">🦊</span><h2>Willkommen in der Beta! <span class="beta-badge">Beta</span></h2></div>
-      <p>NextClassmate ist noch ganz neu und in der <b>Beta-Phase</b>. Das heißt: Es kann noch Fehler geben, und manches ändert sich noch.</p>
+      <div class="beta-head"><h2>NextClassmate ist in der Beta-Phase</h2></div>
+      <p>Es kann noch Fehler geben, und manches ändert sich noch.</p>
       <ul class="beta-list">
-        <li>💾 <b>Sichere ab und zu deine Daten:</b> Mit einem Konto passiert das automatisch, sonst unter Einstellungen → Sicherung.</li>
-        <li>🐞 <b>Fehler gefunden oder eine Idee?</b> Unter Einstellungen → „Fehler melden oder Idee schicken“. Jede Meldung hilft!</li>
-        <li>✨ Neue Funktionen kommen regelmäßig dazu.</li>
+        <li><b>Sichere ab und zu deine Daten:</b> Mit einem Konto passiert das automatisch, sonst unter Einstellungen, Sicherung.</li>
+        <li><b>Fehler gefunden oder eine Idee?</b> In den Einstellungen unter „Fehler melden oder Idee schicken“. Jede Meldung hilft.</li>
+        <li>Neue Funktionen kommen regelmäßig dazu.</li>
       </ul>
-      <div class="dlg-actions"><span class="spacer"></span><button value="ok" class="btn primary">Verstanden, los geht’s!</button></div>
+      <div class="dlg-actions"><span class="spacer"></span><button value="ok" class="btn primary">Verstanden</button></div>
     </form>
   </dialog>
 
@@ -941,7 +941,7 @@
       <h3 class="mini">Themen</h3>
       <ul id="tv-topics" class="tv-topics"></ul>
       <div class="cal-row"><span class="muted small">In den Kalender:</span>
-        <button type="button" class="btn small-btn" id="tv-ics">📅 iPhone/Apple</button>
+        <button type="button" class="btn small-btn" id="tv-ics">iPhone/Apple</button>
         <button type="button" class="btn small-btn" id="tv-gcal">Google</button></div>
       <div class="dlg-actions">
         <button value="edit" class="btn">Bearbeiten</button>
@@ -1047,7 +1047,7 @@
         </div>
       </div>
       <label>Notiz (optional)<input name="note" autocomplete="off" placeholder="z. B. Aufgaben in der Bibliothek"></label>
-      <label class="check-label" id="chg-class-wrap" hidden><input type="checkbox" name="forClass" checked> Für die ganze Klasse teilen 👥</label>
+      <label class="check-label" id="chg-class-wrap" hidden><input type="checkbox" name="forClass" checked> Für die ganze Klasse teilen</label>
       <div class="dlg-actions">
         <span class="spacer"></span>
         <button value="cancel" class="btn">Abbrechen</button>

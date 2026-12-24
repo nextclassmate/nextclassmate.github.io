@@ -313,7 +313,7 @@ function renderGeografie() {
     const ok = o === q.ans; const pts = geoScore(ok);
     e.currentTarget.classList.add(ok ? 'ok' : 'bad');
     if (!ok) $$('.geo-opt', opts).find((b) => b.textContent === q.ans)?.classList.add('ok');
-    fb.textContent = ok ? `Richtig! +${pts} ⭐ ${q.info}` : `Leider nicht. ${q.info}`;
+    fb.textContent = ok ? `Richtig! +${pts} Punkte ${q.info}` : `Leider nicht. ${q.info}`;
     fb.className = `geo-fb ${ok ? 'ok' : 'bad'}`;
     if (q.country && mapBox) drawMap({ ok: q.country, label: q.country });
     next(ok ? 1200 : 2600);

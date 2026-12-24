@@ -428,7 +428,7 @@ function noteWriterCard() {
   const songName = el('input', { class: 'calc-field', placeholder: 'Name deines Liedes', value: comp.cur || '', maxlength: 40 });
   const songList = el('div', { class: 'song-list' });
   const drawSongs = () => songList.replaceChildren(...comp.songs.map((sg) => el('div', { class: `song ${comp.cur === sg.name ? 'on' : ''}` },
-    el('button', { class: 'song-open', onclick: () => { comp.cur = sg.name; songName.value = sg.name; inp.value = sg.text; mus.clef = sg.clef || mus.clef; comp.tempo = sg.tempo || comp.tempo; tempo.value = comp.tempo; tempoVal.textContent = String(comp.tempo); compSave(); update(); drawSongs(); } }, '🎵 ', sg.name),
+    el('button', { class: 'song-open', onclick: () => { comp.cur = sg.name; songName.value = sg.name; inp.value = sg.text; mus.clef = sg.clef || mus.clef; comp.tempo = sg.tempo || comp.tempo; tempo.value = comp.tempo; tempoVal.textContent = String(comp.tempo); compSave(); update(); drawSongs(); } }, '', sg.name),
     el('button', { class: 'icon-btn', 'aria-label': `${sg.name} löschen`, onclick: () => { if (!confirm(`„${sg.name}“ löschen?`)) return; comp.songs = comp.songs.filter((x) => x !== sg); if (comp.cur === sg.name) comp.cur = null; compSave(); drawSongs(); } }, '🗑'))));
   const saveSong = () => {
     const name = songName.value.trim() || `Lied ${comp.songs.length + 1}`;
@@ -498,7 +498,7 @@ function noteQuizCard() {
     if (letter === nq.cur.letter) {
       nq.right++; nq.streak++;
       if (nq.streak > nq.best) { nq.best = nq.streak; nqSave(); }
-      btn.classList.add('ok'); fb.textContent = ['Richtig! 🎉', 'Super! ⭐', 'Genau! 👍', 'Klasse! 🦊'][nq.total % 4] + ` Das ist ${octLabel(nq.cur)}.`; fb.className = 'nq-fb ok';
+      btn.classList.add('ok'); fb.textContent = ['Richtig!', 'Super!', 'Genau!', 'Klasse!'][nq.total % 4] + ` Das ist ${octLabel(nq.cur)}.`; fb.className = 'nq-fb ok';
       if (nq.streak % 10 === 0 && typeof earn === 'function') { earn(3, `${nq.streak} Noten richtig`, null); if (typeof earnTrophy === 'function') earnTrophy(1, 'Notenquiz'); }
       buzz?.(8); draw('ok');
       setTimeout(() => { nqNext(); btns.forEach((b) => b.classList.remove('ok', 'bad')); fb.textContent = ''; fb.className = 'nq-fb'; draw(); }, 900);

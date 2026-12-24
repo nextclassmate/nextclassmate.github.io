@@ -217,7 +217,7 @@ function renderFach(subj) {
     r.n++; r.score += pts;
     const extra = [note, q.info].filter(Boolean).join(' ');
     fb.className = `geo-fb ${ok ? 'ok' : 'bad'}`;
-    if (ok) { fb.textContent = `Richtig! +${pts} ⭐ ${extra}`; setTimeout(next, r.style === 'blitz' ? 550 : note ? 2200 : 1100); return; }
+    if (ok) { fb.textContent = `Richtig! +${pts} Punkte ${extra}`; setTimeout(next, r.style === 'blitz' ? 550 : note ? 2200 : 1100); return; }
     fb.replaceChildren(el('b', {}, 'Leider nicht. '), q.type && !q.claim && q.type !== 'paare' && q.type !== 'sortieren' ? `Richtig: ${String(fqSolution(q)).replace(/\.$/, '')}. ` : '', extra);
     // Bei einem Fehler Zeit zum Lesen lassen, im Blitz geht es sofort weiter
     if (r.style === 'blitz') { setTimeout(next, 1300); return; }

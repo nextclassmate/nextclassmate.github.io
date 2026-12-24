@@ -20,7 +20,7 @@ function earnTrophy(n, reason) {
   return n;
 }
 const spTrophies = () => Number(state?.rewards?.trophies) || 0;
-function spBadge() { const b = document.getElementById('sp-troph-menu'); if (b) b.textContent = `${spTrophies()} 🏆`; }
+function spBadge() { const b = document.getElementById('sp-troph-menu'); if (b) b.textContent = `${spTrophies()} Trophäen`; }
 
 const SP_GAMES = [
   { id: 'brick', icon: '🧱', name: 'Kreide-Knaller', sub: 'Zerschlag die Kreidesteine. Jedes 5. Level kommt der Tafelschwamm.', c: '#1f7a55', group: 'action' },

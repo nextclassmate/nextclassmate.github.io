@@ -272,7 +272,7 @@ function fnCard() {
     if (fnS.done) return m3Result(card, head, fnS.right, 'fn', 'Graph-Rätsel', () => { Object.assign(fnS, { q: null, n: 0, right: 0, done: false, seen: [] }); draw(); });
     if (!fnS.q) { fnS.q = chPickNew('m3:fn', fnQuestion, (x) => x.key, fnS.seen); fnS.picked = null; }
     const q = fnS.q, F = FN[q.fam], fb = el('div', { class: 'nq-fb' });
-    if (fnS.picked) { const ok = fnS.picked === q.ans; fb.textContent = ok ? 'Richtig! ⭐' : `Richtig wäre: ${q.ans}`; fb.className = `nq-fb ${ok ? 'ok' : 'bad'}`; }
+    if (fnS.picked) { const ok = fnS.picked === q.ans; fb.textContent = ok ? 'Richtig!' : `Richtig wäre: ${q.ans}`; fb.className = `nq-fb ${ok ? 'ok' : 'bad'}`; }
     m3Put(card, head, el('p', { class: 'mq-q center' }, 'Welche Gleichung gehört zu diesem Graphen?'), fnPlot([{ f: F.f(q.p), cls: 'main' }], { pi: F.pi }),
       el('div', { class: 'geo-opts m3-eq-opts' }, q.opts.map((o) => el('button', { class: `geo-opt ${fnS.picked ? (o === q.ans ? 'ok' : o === fnS.picked ? 'bad' : '') : ''}`, onclick: () => {
         if (fnS.picked) return; fnS.picked = o; fnS.n++; const ok = o === q.ans; if (ok) { fnS.right++; buzz?.(8); } else buzz?.([20, 40, 20]); draw();

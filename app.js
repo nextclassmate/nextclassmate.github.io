@@ -218,7 +218,7 @@ function ensureSubject(name) {
 
 function toast(msg) {
   const t = $('#toast');
-  t.textContent = msg;
+  t.textContent = String(msg).replace(/ ?🪙/g, ' Münzen').replace(/ ?🏆/g, ' Trophäen').replace(/\s*(?:[\u{1F300}-\u{1FAFF}\u2600-\u2612\u26A1\u2B50\u2705\u2728]\uFE0F?)+/gu, '').trim();
   t.classList.add('show');
   clearTimeout(toast._t);
   // Längere Meldungen bleiben länger stehen; mit der Maus darüber oder Finger drauf pausiert die Meldung
@@ -607,7 +607,7 @@ $('#redeem-btn').addEventListener('click', () => {
   state.rewards.redeemed.push(code);
   state.rewards.coins += coins;
   save(); renderCoins(); coinBurst(30); confetti(70);
-  toast(`🎉 +${coins} 🪙 gutgeschrieben!`);
+  toast(`🎉 +${coins} Münzen gutgeschrieben!`);
   $('#redeem-code').value = '';
 });
 $('#redeem-code').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#redeem-btn').click(); });
@@ -1735,10 +1735,11 @@ function showLogin(prefill = '') {
   const on = accountsOn();
   $('#login-offline-note').hidden = on;
   $('#login-offline-note').textContent = isUnder16()
-    ? '🔒 Unter 16 nutzt du NextClassmate ohne Konto. Das geht genauso gut: Alles bleibt sicher auf diesem Gerät.'
-    : '🔧 Konten werden gerade eingerichtet. Bis dahin kannst du NextClassmate schon ohne Konto nutzen, deine Daten bleiben dann auf diesem Gerät.';
+    ? 'Unter 16 nutzt du NextClassmate ohne Konto. Das geht genauso gut: Alles bleibt sicher auf diesem Gerät.'
+    : 'Konten werden gerade eingerichtet. Bis dahin kannst du NextClassmate schon ohne Konto nutzen, deine Daten bleiben dann auf diesem Gerät.';
   [f.username, f.password, f.password2, $('.login-seg'), $('#login-submit'), $('#login-hint'), $('#login-mode-head'), $('#login-switch')].forEach((n) => { if (!on) n.hidden = true; else if (n !== f.password2 && n.id !== 'login-hint') n.hidden = false; });
   if (!on) $('#login-forgot').hidden = true;
+  $('#login').classList.toggle('nur-lokal', !on);
   $('#login-local').textContent = on ? 'Ohne Konto weiter' : 'Ohne Konto starten';
   $('#login-local').classList.toggle('login-btn', !on);
   $('#login-local').classList.toggle('primary', !on);
@@ -1867,15 +1868,15 @@ $('#recovery-image').addEventListener('click', async () => {
   const code = $('#recovery-code').textContent, user = getAuth()?.username || '';
   const c = document.createElement('canvas'); c.width = 900; c.height = 520;
   const x = c.getContext('2d');
-  const g = x.createLinearGradient(0, 0, 900, 520); g.addColorStop(0, '#7c3aed'); g.addColorStop(1, '#4f46e5');
+  const g = x.createLinearGradient(0, 0, 900, 520); g.addColorStop(0, '#1f3fae'); g.addColorStop(1, '#1f3fae');
   x.fillStyle = g; x.fillRect(0, 0, 900, 520);
   x.fillStyle = '#fff'; x.textAlign = 'center';
-  x.font = 'bold 44px system-ui, sans-serif'; x.fillText('🔑 Mein Notfall-Code', 450, 100);
+  x.font = 'bold 44px system-ui, sans-serif'; x.fillText('Mein Notfall-Code', 450, 100);
   x.font = '28px system-ui, sans-serif'; x.globalAlpha = .85; x.fillText(`NextClassmate · Benutzername: ${user}`, 450, 150); x.globalAlpha = 1;
   x.fillStyle = 'rgba(255,255,255,.15)'; x.beginPath(); x.roundRect ? x.roundRect(90, 200, 720, 130, 28) : x.rect(90, 200, 720, 130); x.fill();
   x.fillStyle = '#fff'; x.font = 'bold 58px ui-monospace, Menlo, monospace'; x.fillText(code, 450, 285);
   x.font = '26px system-ui, sans-serif'; x.fillText('Damit setzt du dein Passwort zurück, falls du es vergisst.', 450, 400);
-  x.globalAlpha = .75; x.fillText('Nicht weitergeben! 🦊', 450, 450);
+  x.globalAlpha = .75; x.fillText('Nicht weitergeben!', 450, 450);
   const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
   const file = new File([blob], 'NextClassmate-Notfall-Code.png', { type: 'image/png' });
   try {
@@ -2485,7 +2486,7 @@ function setLand(land) {
 const ACCENT_PRICE = 50;
 const TREES = [
   { kind: 'baum', icon: '🌳', name: 'Laubbaum', price: 30 },
-  { kind: 'tanne', icon: '🌲', name: 'Tanne', price: 30 },
+  { kind: 'tanne', icon: 'tree-pine', name: 'Tanne', price: 30 },
   { kind: 'palme', icon: '🌴', name: 'Palme', price: 40 },
   { kind: 'kirsche', icon: '🌸', name: 'Kirschblüte', price: 60 },
   { kind: 'kaktus', icon: '🌵', name: 'Kaktus', price: 20 },
@@ -2533,7 +2534,7 @@ function earn(amount, reason, kind) {
   if (LEARN_KINDS.includes(kind)) q.focus = true;
   if (q.hw && q.pack && q.focus && !q.bonus) {
     q.bonus = true; r.coins += 15; r.total += 15;
-    setTimeout(() => { toast('🎉 Alle Tagesziele geschafft! +15 🪙'); confetti(60); buzz([20, 40, 20, 40, 60]); }, 1200);
+    setTimeout(() => { toast('🎉 Alle Tagesziele geschafft! +15 Münzen'); confetti(60); buzz([20, 40, 20, 40, 60]); }, 1200);
   }
   if (!r.days.includes(today)) {
     r.days.push(today);
@@ -2543,7 +2544,7 @@ function earn(amount, reason, kind) {
   }
   save();
   renderCoins();
-  toast(bonus ? `+${amount} 🪙 ${reason} · Bonus +${bonus} für ${streak()} Tage in Folge!` : `+${amount} 🪙 ${reason}`);
+  toast(bonus ? `+${amount} Münzen ${reason} · Bonus +${bonus} für ${streak()} Tage in Folge!` : `+${amount} Münzen ${reason}`);
   const lv = levelInfo(r.total);
   if (lv.level > levelBefore) setTimeout(() => { toast(`⭐ Level ${lv.level}: ${lv.name}!`); confetti(50); }, 1200);
   coinBurst(amount);
@@ -2617,9 +2618,9 @@ function showRescueOffer(gap, price) {
         r.frozen.push(...gap.missed); r.freezes = Math.max(0, r.freezes - need);
         save(); box.remove(); confetti?.(30); buzz?.([20, 40, 20]); renderCoins(); render();
         toast(`🔥 Serie gerettet: ${streak()} Tage!`);
-      } }, r.coins >= price ? `Für ${price} 🪙 retten` : `Dir fehlen ${price - r.coins} 🪙`),
+      } }, r.coins >= price ? `Für ${price} Münzen retten` : `Dir fehlen ${price - r.coins} Münzen`),
       el('button', { class: 'btn', onclick: () => { box.remove(); toast('Neue Serie, neues Glück! 💪'); } }, 'Neu anfangen'),
-      el('p', { class: 'muted small' }, `Tipp: Kauf im Shop Serien-Retter auf Vorrat (${FREEZE_PRICE} 🪙). Die werden dann automatisch benutzt.`)));
+      el('p', { class: 'muted small' }, `Tipp: Kauf im Shop Serien-Retter auf Vorrat (${FREEZE_PRICE} Münzen). Die werden dann automatisch benutzt.`)));
   document.body.append(box);
 }
 function buyFreeze() {
@@ -2632,13 +2633,13 @@ function buyFreeze() {
 function renderCoins() {
   $('#coin-count').textContent = state.rewards.coins;
   const s = streak();
-  $('#streak-mini').textContent = s > 0 ? `🔥${s}` : '';
+  $('#streak-mini').textContent = s > 0 ? `${s} Tage` : '';
 }
 $('#coin-btn').addEventListener('click', () => showView('rewards'));
 
 function spend(price, what) {
   if (state.rewards.coins < price) {
-    toast(`Dir fehlen noch ${price - state.rewards.coins} 🪙`);
+    toast(`Dir fehlen noch ${price - state.rewards.coins} Münzen`);
     return false;
   }
   state.rewards.coins -= price;
@@ -2652,7 +2653,7 @@ function previewBuy({ name, price, apply, revert, buy }) {
   endPreview(false);
   apply();
   const bar = el('div', { class: 'preview-bar', role: 'dialog', 'aria-label': 'Vorschau' },
-    el('div', { class: 'pv-text' }, el('b', {}, `👀 Vorschau: ${name}`), el('span', {}, `${price} 🪙 · Du hast ${state.rewards.coins} 🪙`)),
+    el('div', { class: 'pv-text' }, el('b', {}, `👀 Vorschau: ${name}`), el('span', {}, `${price} Münzen · Du hast ${state.rewards.coins} Münzen`)),
     el('button', { class: 'btn', onclick: () => endPreview(false) }, 'Abbrechen'),
     el('button', { class: 'btn primary', onclick: () => { const ok = spend(price, name); if (!ok) return; shopPreview.bought = true; buy(); endPreview(true); confetti(40); } }, 'Kaufen'));
   document.body.append(bar);
@@ -2689,9 +2690,9 @@ function renderRewards() {
   $('#rewards-insta').replaceChildren(...[instaCard()].filter(Boolean));
   $('#rewards-hero').replaceChildren(
     el('div', { class: 'lv-row' },
-      el('div', {}, el('p', { class: 'date' }, 'Deine Münzen'), el('div', { class: 'big-avg' }, `🪙 ${r.coins}`)),
+      el('div', {}, el('p', { class: 'date' }, 'Deine Münzen'), el('div', { class: 'big-avg' }, `${r.coins}`)),
       el('div', { class: 'lv-badge' }, el('b', {}, lv.level), el('span', {}, 'Level'))),
-    el('div', { class: 'lv-name' }, `${lv.name} · noch ${lv.toNext} 🪙 bis Level ${lv.level + 1}`),
+    el('div', { class: 'lv-name' }, `${lv.name} · noch ${lv.toNext} Münzen bis Level ${lv.level + 1}`),
     el('div', { class: 'lv-bar' }, el('span', { style: `width:${Math.round(lv.progress * 100)}%` })),
     el('div', { class: 'chips' },
       el('span', { class: 'chip' }, s ? `🔥 ${s} ${s === 1 ? 'Tag' : 'Tage'} in Folge` : '🔥 Starte heute eine Serie'),
@@ -2706,15 +2707,15 @@ function renderRewards() {
         el('b', {}, 'Serien-Retter'),
         el('p', { class: 'muted small' }, 'Warst du mal nicht da? Dann rettet er automatisch deine Serie für einen Schultag.'),
         el('div', { class: 'freeze-slots' }, Array.from({ length: FREEZE_MAX }, (_, i) => el('span', { class: i < r.freezes ? 'on' : '' }, '🧊')))),
-      el('button', { class: 'btn primary', disabled: r.freezes >= FREEZE_MAX, onclick: buyFreeze }, r.freezes >= FREEZE_MAX ? 'Voll' : `${FREEZE_PRICE} 🪙`)));
-  $('#focus-start').replaceChildren(...FOCUS_OPTIONS.map((o) => el('button', { class: 'btn primary', onclick: () => startFocus(o.min) }, `${o.min} Min. (+${o.coins} 🪙)`)));
+      el('button', { class: 'btn primary', disabled: r.freezes >= FREEZE_MAX, onclick: buyFreeze }, r.freezes >= FREEZE_MAX ? 'Voll' : `${FREEZE_PRICE} Münzen`)));
+  $('#focus-start').replaceChildren(...FOCUS_OPTIONS.map((o) => el('button', { class: 'btn primary', onclick: () => startFocus(o.min) }, `${o.min} Min. (+${o.coins} Münzen)`)));
   $('#shop-colors').replaceChildren(...Object.keys(ACCENT_NAMES).map((a) => {
     const owned = r.ownedAccents.includes(a);
     return el('button', { class: `shop-item ${owned ? 'owned' : ''}`, onclick: () => {
       if (owned) { state.settings.accent = a; save(); applyTheme(); render(); } else buyAccent(a);
     } },
     el('span', { class: 'shop-swatch', 'data-accent-swatch': a }), el('span', {}, ACCENT_NAMES[a]),
-    el('b', {}, owned ? (state.settings.accent === a ? 'aktiv' : 'gekauft') : `${ACCENT_PRICE} 🪙`));
+    el('b', {}, owned ? (state.settings.accent === a ? 'aktiv' : 'gekauft') : `${ACCENT_PRICE} Münzen`));
   }));
 }
 
@@ -2823,7 +2824,7 @@ const FocusScene = {
       }
     } else {
       // Stille / Rauschen: Nachthimmel mit Polarlicht
-      ctx.fillStyle = this.grad([[0, '#120c2e'], [1, k === 'brown' ? '#2a1838' : '#24175a']]); ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = this.grad([[0, '#0e1118'], [1, k === 'brown' ? '#2a211c' : '#18233f']]); ctx.fillRect(0, 0, w, h);
       ctx.save(); ctx.globalCompositeOperation = 'lighter';
       const cols = k === 'brown' ? ['rgba(255,140,90,.16)', 'rgba(200,90,160,.14)'] : ['rgba(90,255,200,.14)', 'rgba(140,110,255,.18)'];
       cols.forEach((c, i) => {
@@ -2858,7 +2859,7 @@ function showFocus() {
   if (!f) return;
   const opt = FOCUS_OPTIONS.find((o) => o.min === f.min) || { coins: 5 };
   $('#focus-label').textContent = `Fokus · ${f.min} Minuten`;
-  $('#focus-reward').textContent = `Halte durch: +${opt.coins} 🪙`;
+  $('#focus-reward').textContent = `Halte durch: +${opt.coins} Münzen`;
   if (!dlgFocus.open) {
     $('#focus-done').hidden = true;
     dlgFocus.classList.remove('done');
@@ -2895,7 +2896,7 @@ function showFocus() {
       state.rewards.focusMinutes += f.min;
       track('focusMin', f.min);
       // kurzer Jubel-Moment, dann schließen
-      $('#focus-done-text').textContent = `${f.min} Minuten konzentriert · +${opt.coins} 🪙`;
+      $('#focus-done-text').textContent = `${f.min} Minuten konzentriert · +${opt.coins} Münzen`;
       $('#focus-done').hidden = false;
       dlgFocus.classList.add('done');
       confetti?.(60); buzz?.([30, 60, 30, 60, 80]);
@@ -3094,17 +3095,17 @@ function gradeBars(avgs, scale) {
 
 // Ein motivierender Satz, passend zur Lage
 function motivation(grades, avg, scale) {
-  if (!grades.length) return 'Trag deine erste Note ein, dann siehst du hier deinen Verlauf. 📈';
+  if (!grades.length) return 'Trag deine erste Note ein, dann siehst du hier deinen Verlauf.';
   const sorted = grades.slice().sort((a, b) => (a.date || '').localeCompare(b.date || ''));
   const last = gradeNumber(sorted[sorted.length - 1]);
   const prev = sorted.length > 1 ? mean(sorted.slice(0, -1).map(gradeNumber)) : null;
   const g = goodness(avg, scale);
-  if (prev != null && goodness(last, scale) > goodness(prev, scale) + 0.03) return 'Stark! Deine letzte Note ist besser als dein bisheriger Schnitt. Weiter so! 💪';
-  if (prev != null && goodness(last, scale) < goodness(prev, scale) - 0.1) return 'Eine schwächere Note passiert jedem. Mit ein paar Fokus-Runden holst du das wieder rein! 🚀';
-  if (g >= 0.8) return 'Richtig gut! Du gehörst hier zu den Besten. 🌟';
-  if (g >= 0.6) return 'Solide Leistung! Mit etwas Übung ist noch mehr drin. 👍';
-  if (g >= 0.4) return 'Du bist auf dem Weg. Kleine Schritte jeden Tag machen den Unterschied. 🌱';
-  return 'Nicht aufgeben! Frag nach, übe mit dem Fokus-Timer, und die nächste Note wird besser. 💡';
+  if (prev != null && goodness(last, scale) > goodness(prev, scale) + 0.03) return 'Stark! Deine letzte Note ist besser als dein bisheriger Schnitt. Weiter so!';
+  if (prev != null && goodness(last, scale) < goodness(prev, scale) - 0.1) return 'Eine schwächere Note passiert jedem. Mit ein paar Fokus-Runden holst du das wieder rein!';
+  if (g >= 0.8) return 'Richtig gut! Du gehörst hier zu den Besten.';
+  if (g >= 0.6) return 'Solide Leistung! Mit etwas Übung ist noch mehr drin.';
+  if (g >= 0.4) return 'Du bist auf dem Weg. Kleine Schritte jeden Tag machen den Unterschied.';
+  return 'Nicht aufgeben! Frag nach, übe mit dem Fokus-Timer, und die nächste Note wird besser.';
 }
 
 
@@ -3138,7 +3139,7 @@ function questsCard(compact = false) {
       questRing(items, q),
       el('h2', {}, 'Tagesziele'),
       el('span', { class: 'spacer' }),
-      el('span', { class: `q-count ${done === 3 ? 'all' : ''}` }, done === 3 ? 'Alles geschafft! 🎉' : 'Bonus +15 🪙')),
+      el('span', { class: `q-count ${done === 3 ? 'all' : ''}` }, done === 3 ? 'Alles geschafft! 🎉' : 'Bonus +15 Münzen')),
     el('div', { class: 'q-list' }, items.map((i) => el('button', { class: `q-item ${q[i.k] ? 'done' : ''}`, onclick: i.go },
       el('span', { class: 'q-icon' }, uiIcon(q[i.k] ? 'check' : i.icon)),
       el('span', { class: 'q-text' }, i.text),
@@ -3150,7 +3151,7 @@ function coinBurst(n) {
   const target = $('#coin-btn').getBoundingClientRect();
   const count = Math.min(8, Math.max(3, Math.round(n / 3)));
   for (let i = 0; i < count; i++) {
-    const c = el('span', { class: 'fly-coin' }, '🪙');
+    const c = el('span', { class: 'fly-coin' });
     const sx = window.innerWidth / 2 + (Math.random() - 0.5) * 160;
     const sy = window.innerHeight * 0.6 + (Math.random() - 0.5) * 80;
     c.style.left = `${sx}px`; c.style.top = `${sy}px`;
@@ -3236,7 +3237,7 @@ function renderPatternShop() {
   $('#shop-patterns').replaceChildren(...PATTERN_KEYS.filter((k) => PATTERNS[k].price > 0).map((k) => {
     const owned = ownedPatterns().includes(k);
     const t = patternTile(k, () => choosePattern(k), owned ? 'owned' : '');
-    t.append(el('b', { class: 'pat-cost' }, owned ? ((state.settings.pattern === k) ? 'aktiv' : 'gekauft') : `${PATTERNS[k].price} 🪙`));
+    t.append(el('b', { class: 'pat-cost' }, owned ? ((state.settings.pattern === k) ? 'aktiv' : 'gekauft') : `${PATTERNS[k].price} Münzen`));
     return t;
   }));
 }
@@ -3841,11 +3842,11 @@ function questRing(items, q) {
 
 /* ---------- Fokus-Sounds (werden im Browser erzeugt, keine Dateien, keine Lizenzfragen) ---------- */
 const SOUNDS = [
-  { id: 'none', icon: '🔇', name: 'Stille' },
-  { id: 'rain', icon: '🌧', name: 'Regen' },
+  { id: 'none', icon: 'volume-x', name: 'Stille' },
+  { id: 'rain', icon: 'cloud-rain', name: 'Regen' },
   { id: 'forest', icon: '🌲', name: 'Wald' },
-  { id: 'sea', icon: '🌊', name: 'Meer' },
-  { id: 'brown', icon: '〰️', name: 'Rauschen' },
+  { id: 'sea', icon: 'waves', name: 'Meer' },
+  { id: 'brown', icon: 'wind', name: 'Rauschen' },
 ];
 const SOUND_KEY = 'schulplaner.sound';
 let audio = null;
@@ -3939,7 +3940,7 @@ function renderSoundPicker() {
   $('#focus-sounds').replaceChildren(...SOUNDS.map((s) => el('button', {
     type: 'button', class: `sound-btn ${s.id === cur ? 'on' : ''}`,
     onclick: () => { localStorage.setItem(SOUND_KEY, s.id); startSound(s.id); FocusScene.start(s.id); renderSoundPicker(); buzz(8); },
-  }, el('span', { class: 'si' }, s.icon), el('span', {}, s.name))));
+  }, el('span', { class: 'si' }, uiIcon(s.icon)), el('span', {}, s.name))));
 }
 dlgFocus.addEventListener('close', () => { stopSound(); FocusScene.stop(); cancelAnimationFrame(focusRaf); clearInterval(focusTick); });
 
@@ -4149,9 +4150,9 @@ function shareApp() {
   const me = isAccount() && getAuth()?.username;
   const url = me ? `${APP_URL}?ref=${encodeURIComponent(me.toLowerCase())}` : APP_URL;
   shareText('NextClassmate',
-    'Schau mal, was ich gefunden habe! 🦊 NextClassmate ist eine super App für den Schulalltag, quasi dein schlauster Mitschüler: Stundenplan, Hausaufgaben, Noten und Karteikarten an einem Ort. Kostenlos und ohne Werbung.'
-      + (me ? ' Wenn du über diesen Link ein Konto erstellst, bekommst du 50 Münzen geschenkt 🪙' : '')
-      + ' Und mit dem Code LEOPOLD bekommst du noch 200 Münzen extra (Einstellungen → Gutschein-Code) 🎁 Hier kannst du direkt loslegen:',
+    'NextClassmate: Lernzettel zu 20 Fächern, Aufgaben mit Lösungsweg, Karteikarten und dein Stundenplan an einem Ort. Kostenlos und ohne Werbung.'
+      + (me ? ' Wenn du über diesen Link ein Konto erstellst, bekommst du 50 Münzen geschenkt' : '')
+      + ' Und mit dem Code LEOPOLD bekommst du noch 200 Münzen extra (Einstellungen, Gutschein-Code). Hier geht es los:',
     url, 'Text und Link kopiert ✓');
 }
 async function shareInvite() {
@@ -4281,7 +4282,7 @@ function renderKlasse() {
       openQuestions.length > 0 && el('div', { class: 'card ask-card' },
         el('h2', {}, `🙋 ${openQuestions.length} ${openQuestions.length === 1 ? 'Frage wartet' : 'Fragen warten'} auf eine Antwort`),
         openQuestions.slice(0, 3).map((q) => el('button', { class: 'ask-item', onclick: () => openCompose('protokoll', q) },
-          el('b', {}, q.subject || 'Stunde'), ` · ${formatDate(q.date, false)} · von ${q.author}`, el('span', { class: 'ask-go' }, 'Antworten +15 🪙 ›')))),
+          el('b', {}, q.subject || 'Stunde'), ` · ${formatDate(q.date, false)} · von ${q.author}`, el('span', { class: 'ask-go' }, 'Antworten +15 Münzen ›')))),
       composeOpen ? composeCard() : el('div', { class: 'k-share' },
         el('p', { class: 'k-share-title' }, 'Etwas mit der Klasse teilen'),
         el('div', { class: 'compose-types' }, Object.entries(POST_TYPES).map(([id, t]) => el('button', {
@@ -4582,7 +4583,7 @@ function composeCard() {
     el('div', { class: 'row gap compose-row' }, subj, date),
     text,
     el('div', { class: 'row gap' },
-      el('span', { class: 'muted small grow' }, composeType === 'protokoll' ? '+15 🪙 fürs Protokoll' : composeType === 'frage' ? 'Deine Klasse bekommt die Frage' : '+3 🪙 fürs Teilen'),
+      el('span', { class: 'muted small grow' }, composeType === 'protokoll' ? '+15 Münzen fürs Protokoll' : composeType === 'frage' ? 'Deine Klasse bekommt die Frage' : '+3 Münzen fürs Teilen'),
       el('button', { class: 'btn primary', onclick: (ev) => {
         const t = text.value.trim();
         if (t.length < 3) { toast('Schreib noch etwas mehr'); return; }
@@ -4919,7 +4920,7 @@ async function claimReferral() {
     localStorage.removeItem(REF_KEY);
     if (ok === true) {
       earn(REF_WELCOME, `Willkommensbonus · eingeladen von ${ref}`);
-      setTimeout(() => { toast(`🎁 ${ref} hat dich eingeladen: +${REF_WELCOME} 🪙`); confetti(60); }, 800);
+      setTimeout(() => { toast(`🎁 ${ref} hat dich eingeladen: +${REF_WELCOME} Münzen`); confetti(60); }, 800);
     }
   } catch (e) { /* Server noch nicht eingerichtet: später nochmal */ }
 }
@@ -4929,7 +4930,7 @@ async function collectReferrals() {
     const n = await ClassStore.rpc('collect_referrals');
     if (n > 0) {
       earn(REF_REWARD * n, n === 1 ? 'Ein Freund ist dazugekommen' : `${n} Freunde sind dazugekommen`);
-      setTimeout(() => { toast(`🎉 ${n === 1 ? 'Ein Freund hat' : n + ' Freunde haben'} sich über deinen Link angemeldet: +${REF_REWARD * n} 🪙`); confetti(80); buzz([20, 40, 20, 40, 60]); }, 600);
+      setTimeout(() => { toast(`🎉 ${n === 1 ? 'Ein Freund hat' : n + ' Freunde haben'} sich über deinen Link angemeldet: +${REF_REWARD * n} Münzen`); confetti(80); buzz([20, 40, 20, 40, 60]); }, 600);
     }
   } catch (e) { /* egal, nächstes Mal */ }
 }
@@ -4939,8 +4940,8 @@ function updateShareCard() {
   const on = accountsOn() && isAccount();
   p.hidden = !accountsOn() || isUnder16();
   p.innerHTML = on
-    ? `🪙 Für jeden Freund, der über deinen Link ein Konto erstellt, bekommst du <b>${REF_REWARD} Münzen</b> und er <b>${REF_WELCOME}</b>.`
-    : `🪙 Mit einem Konto bekommst du <b>${REF_REWARD} Münzen</b> für jeden Freund, der über deinen Link dazukommt.`;
+    ? ` Für jeden Freund, der über deinen Link ein Konto erstellt, bekommst du <b>${REF_REWARD} Münzen</b> und er <b>${REF_WELCOME}</b>.`
+    : ` Mit einem Konto bekommst du <b>${REF_REWARD} Münzen</b> für jeden Freund, der über deinen Link dazukommt.`;
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') collectReferrals(); });
 
@@ -4983,7 +4984,7 @@ $('#tt-share-class').addEventListener('click', () => shareClassPlan());
 
 /* ---------- Ziehen zum Aktualisieren (wichtig in der Homescreen-App ohne Neu-laden-Knopf) ---------- */
 (function pullToRefresh() {
-  const ptr = el('div', { class: 'ptr', 'aria-hidden': 'true' }, el('span', { class: 'ptr-fox' }, '🦊'), el('span', { class: 'ptr-text' }, 'Ziehen zum Aktualisieren'));
+  const ptr = el('div', { class: 'ptr', 'aria-hidden': 'true' }, el('span', { class: 'ptr-fox' }, uiIcon('refresh-cw')), el('span', { class: 'ptr-text' }, 'Ziehen zum Aktualisieren'));
   document.body.append(ptr);
   const LIMIT = 80;
   let y0 = null, dy = 0, busy = false;
@@ -5151,7 +5152,7 @@ function renderInstallGuide() {
   $('#ig-dots').replaceChildren(...steps.map((_, i) => el('span', { class: i === igStep ? 'on' : '' })));
   $('#ig-back').hidden = igStep === 0 || s.done;
   $('#ig-later').hidden = !!s.done;
-  $('#ig-next').textContent = s.done ? 'Super, danke! 🦊' : 'Weiter';
+  $('#ig-next').textContent = s.done ? 'Super, danke!' : 'Weiter';
   $('#ig-direct').hidden = !igDeferred || s.done;
   const fx = $('#ig-flix');
   if (typeof FLIX_SVG === 'string') {
@@ -5205,7 +5206,7 @@ function installAsk(force = false) {
   if (document.getElementById('ia-sheet')) return;
   iaSet({ n: (s.n || 0) + 1, at: Date.now() });
   const close = () => { sheet.classList.remove('in'); setTimeout(() => sheet.remove(), 250); };
-  const fox = el('div', { class: 'ia-fox' }); if (typeof FLIX_SVG === 'string') { const f = el('div', { class: 'flix-fox' }); f.innerHTML = FLIX_SVG; fox.append(f); } else fox.textContent = '🦊';
+  const fox = el('img', { class: 'ia-fox', src: 'icons/icon-192.png', alt: '', width: 48, height: 48 });
   const sheet = el('div', { class: 'ia-sheet', id: 'ia-sheet', role: 'dialog', 'aria-label': 'Zum Home-Bildschirm hinzufügen' },
     fox,
     el('div', { class: 'ia-txt' }, el('b', {}, 'NextClassmate auf deinen Home-Bildschirm?'),

@@ -36,15 +36,15 @@ function flixBoxCard() {
   const coins = state?.rewards?.coins || 0;
   return el('div', { class: 'fs-box' },
     el('span', { class: 'fs-box-ic' }, '🎁'),
-    el('span', { class: 'grow' }, el('b', {}, 'Überraschungsbox'), el('span', { class: 'muted small' }, left.length ? ` · ${FLIX_BOX} 🪙 für ein zufälliges Gadget, manchmal eins für 300 🪙!` : ' · Du hast schon alle Gadgets! 🏆')),
+    el('span', { class: 'grow' }, el('b', {}, 'Überraschungsbox'), el('span', { class: 'muted small' }, left.length ? ` · ${FLIX_BOX} Münzen für ein zufälliges Gadget, manchmal eins für 300 Münzen!` : ' · Du hast schon alle Gadgets! 🏆')),
     el('button', { class: 'btn primary', disabled: !left.length || coins < FLIX_BOX, onclick: (e) => {
       if (!left.length || !spend(FLIX_BOX, 'Überraschungsbox')) return;
       const it = left[Math.floor(Math.random() * left.length)];
       r.flixOwned.push(it.id); r.flixWear[it.slot] = it.id; save();
       const card = e.currentTarget.closest('.fs-box'); card?.classList.add('open');
       if (typeof sfx === 'function') sfx('fever');
-      setTimeout(() => { flixRedress(); confetti?.(it.price >= 200 ? 120 : 60); renderFlixShop(); renderCoins?.(); toast?.(`🎁 ${it.name}! ${it.price > FLIX_BOX ? `Wert ${it.price} 🪙, du hast ${it.price - FLIX_BOX} 🪙 gespart!` : ''}`); if (typeof flixSay === 'function') flixSay(`Wow, ${it.name}! 😍`, 'love', { force: true }); }, 650);
-    } }, !left.length ? 'Alles gesammelt' : coins >= FLIX_BOX ? 'Öffnen' : `Dir fehlen ${FLIX_BOX - coins} 🪙`));
+      setTimeout(() => { flixRedress(); confetti?.(it.price >= 200 ? 120 : 60); renderFlixShop(); renderCoins?.(); toast?.(`🎁 ${it.name}! ${it.price > FLIX_BOX ? `Wert ${it.price} Münzen, du hast ${it.price - FLIX_BOX} Münzen gespart!` : ''}`); if (typeof flixSay === 'function') flixSay(`Wow, ${it.name}! 😍`, 'love', { force: true }); }, 650);
+    } }, !left.length ? 'Alles gesammelt' : coins >= FLIX_BOX ? 'Öffnen' : `Dir fehlen ${FLIX_BOX - coins} Münzen`));
 }
 if (typeof flixShopCard === 'function') {
   const orig = flixShopCard;

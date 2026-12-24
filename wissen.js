@@ -195,7 +195,7 @@ async function mixStart() {
   const fs = wMix.fach ? [wMix.fach] : [...new Set(Object.keys(state.subjects).map(fachOf).filter(Boolean))].slice(0, 6);
   wMix.list = 'laden'; renderUeben();
   try {
-    await wIndex(); const lists = await Promise.all((fs.length ? fs : ['mathe', 'deutsch', 'bio']).map(wFile));
+    await wIndex(); const lists = (await Promise.allSettled((fs.length ? fs : ['mathe', 'deutsch', 'bio']).map(wFile))).filter((r) => r.status === 'fulfilled').map((r) => r.value); if (!lists.length) throw new Error('offline');
     let pool = lists.flat().filter((a) => W_STUFEN[wMix.stufe][1]({ v: a.von, z: a.bis })).flatMap((a) => a.aufgaben.map((x) => ({ a, x })));
     const by = {}; shuffle(pool).forEach((p) => (by[p.a.id] = by[p.a.id] || []).push(p)); // reihum aus verschiedenen Themen
     const q = shuffle(Object.values(by)), out = []; while (out.length < 8 && q.some((l) => l.length)) for (const l of q) { if (l.length && out.length < 8) out.push(l.shift()); }

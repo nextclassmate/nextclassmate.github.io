@@ -1751,7 +1751,7 @@ function enterApp() {
   $('#login').hidden = true;
   if (isAccount()) { ClassStore.loaded = false; ClassStore.refresh(); setTimeout(collectReferrals, 1500); }
   updateShareCard();
-  showView('today');
+  if (!(startHash.length > 1 && openHash(startHash))) showView('today'); // Link auf einen Lernzettel gilt auch nach der Anmeldung
   maybeTutorial();
   setTimeout(maybeBetaNotice, 900);
 }

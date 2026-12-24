@@ -225,3 +225,5 @@ dialog.focus-dlg { background: #0e1118; } .focus-dlg .focus-ring::before { backd
 .nur-lokal :is(.nc-try, .nc-or), .login-sheet:has(> #login-profile:not([hidden]), > #login-recovery:not([hidden]), > #login-reset:not([hidden])) .nc-onb { display: none; } .nur-lokal .login-links { flex-direction: column; } .nur-lokal .login-links #login-local { color: var(--on-accent); text-align: center; }
 .login-links > * { display: inline-flex; align-items: center; line-height: 1.2; } .login-note { background: none; padding: 0; color: var(--muted); font-size: 15px; }
 .sound-btn svg { width: 20px; height: 20px; } @media (max-width: 500px) { .dlg-actions .btn { padding-inline: 14px; } }
+.tt-time span, .tl-time, .tl-time *, #focus-time, .cp-time, .tm-list *, .geo-clock b, .g-avg { font-variant-numeric: lining-nums proportional-nums !important; } .g-avg { font-family: var(--font); }
+.tl-bar { margin: 0 0 12px; }

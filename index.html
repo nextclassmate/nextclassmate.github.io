@@ -28,19 +28,19 @@
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="preload" href="vendor/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=4.0">
-  <link rel="stylesheet" href="schrift.css?v=4.0">
-  <link rel="stylesheet" href="look.css?v=4.0">
-  <link rel="stylesheet" href="sprachen.css?v=4.0">
-  <link rel="stylesheet" href="plan.css?v=4.0">
-  <link rel="stylesheet" href="faecher8.css?v=4.0">
-  <link rel="stylesheet" href="labor.css?v=4.0">
-  <link rel="stylesheet" href="lernen.css?v=4.0">
-  <link rel="stylesheet" href="spiele.css?v=4.0">
-  <link rel="stylesheet" href="heute.css?v=4.0">
-  <link rel="stylesheet" href="rechner.css?v=4.0">
-  <link rel="stylesheet" href="neu.css?v=4.0">
-  <link rel="stylesheet" href="wissen.css?v=4.0">
+  <link rel="stylesheet" href="styles.css?v=4.1">
+  <link rel="stylesheet" href="schrift.css?v=4.1">
+  <link rel="stylesheet" href="look.css?v=4.1">
+  <link rel="stylesheet" href="sprachen.css?v=4.1">
+  <link rel="stylesheet" href="plan.css?v=4.1">
+  <link rel="stylesheet" href="faecher8.css?v=4.1">
+  <link rel="stylesheet" href="labor.css?v=4.1">
+  <link rel="stylesheet" href="lernen.css?v=4.1">
+  <link rel="stylesheet" href="spiele.css?v=4.1">
+  <link rel="stylesheet" href="heute.css?v=4.1">
+  <link rel="stylesheet" href="rechner.css?v=4.1">
+  <link rel="stylesheet" href="neu.css?v=4.1">
+  <link rel="stylesheet" href="wissen.css?v=4.1">
   <script>
     /* iPhone und iPad vergrößern beim Antippen eines Feldes die ganze Seite und merken sich das. Dann lässt sich alles hin- und herschieben.
        maximum-scale=1 verhindert das und setzt eine alte Vergrößerung zurück. In Safari geht Zoomen mit zwei Fingern weiterhin. */
@@ -232,7 +232,7 @@
     </section>
 
     <!-- Wissen: Lernzettel, Suche, Lernen lernen (wissen.js) -->
-    <section id="view-wissen" class="view" data-title="Wissen" hidden>
+    <section id="view-wissen" class="view" data-title="Lernzettel" hidden>
       <div id="wissen-main"></div>
     </section>
 
@@ -278,7 +278,7 @@
     </section>
 
     <!-- Hausaufgaben -->
-    <section id="view-homework" class="view" data-title="Aufgaben" hidden>
+    <section id="view-homework" class="view" data-title="Hausaufgaben" hidden>
       <div class="segmented" role="tablist">
         <button data-filter="week" class="active">Woche</button>
         <button data-filter="open">Offen</button>
@@ -289,7 +289,7 @@
     </section>
 
     <!-- Termine -->
-    <section id="view-events" class="view" data-title="Termine" hidden>
+    <section id="view-events" class="view" data-title="Tests und Termine" hidden>
       <div id="events-list"></div>
     </section>
 
@@ -583,6 +583,7 @@
           <summary class="ui-row"><i data-ic="swatch-book" data-tile="var(--teal)"></i><span class="ui-row-t"><b>Hintergrund</b></span><span class="ui-chev"><i data-ic="chevron-right"></i></span></summary>
           <div class="set-body"><div class="pattern-picker" id="pattern-picker"></div></div>
         </details>
+        <label class="ui-row"><i data-ic="a-large-small" data-tile="var(--blue)"></i><span class="ui-row-t"><b>Große Schrift</b><small>Alles etwas größer und leichter zu lesen</small></span><input type="checkbox" id="gross-toggle" class="switch"></label>
         <label class="ui-row"><i data-ic="cat" data-tile="var(--orange)"></i><span class="ui-row-t"><b>Flix anzeigen</b><small>Der Fuchs unten in der Ecke</small></span><input type="checkbox" id="flix-toggle" class="switch"></label>
       </div>
 
@@ -615,6 +616,7 @@
 
       <p class="ui-label">Hilfe und Rechtliches</p>
       <div class="ui-group" id="legal-card">
+        <button class="ui-row" type="button" data-hilfe><i data-ic="circle-help" data-tile="var(--blue)"></i><span class="ui-row-t"><b>Hilfe</b><small>So geht’s, Schritt für Schritt</small></span><span class="ui-chev"><i data-ic="chevron-right"></i></span></button>
         <button class="ui-row" id="feedback-btn" type="button"><i data-ic="message-square" data-tile="var(--cyan)"></i><span class="ui-row-t"><b>Fehler melden oder Idee schicken</b></span><span class="ui-chev"><i data-ic="chevron-right"></i></span></button>
         <a class="ui-row" href="rechtliches.html#impressum"><i data-ic="building" data-tile="var(--gray)"></i><span class="ui-row-t"><b>Impressum</b><small>Wer hinter NextClassmate steht</small></span><span class="ui-chev"><i data-ic="chevron-right"></i></span></a>
         <a class="ui-row" href="rechtliches.html#datenschutz"><i data-ic="lock" data-tile="var(--gray)"></i><span class="ui-row-t"><b>Datenschutz</b><small>Was mit deinen Daten passiert</small></span><span class="ui-chev"><i data-ic="chevron-right"></i></span></a>
@@ -622,7 +624,7 @@
       </div>
       <div class="set-foot">
         <img src="icons/icon-192.png" alt="" width="44" height="44">
-        <p class="muted small center">NextClassmate · Version 4.0 <span class="beta-badge">Beta</span></p>
+        <p class="muted small center">NextClassmate · Version 4.1 <span class="beta-badge">Beta</span></p>
       </div>
       </div>
     </section>
@@ -630,10 +632,10 @@
 
   <nav class="nc-tabs" aria-label="Hauptbereiche">
     <button data-view="today" class="active"><i data-ic="house"></i><span>Heute</span></button>
-    <button data-view="wissen"><i data-ic="library"></i><span>Wissen</span></button>
+    <button data-view="wissen"><i data-ic="library"></i><span>Lernzettel</span></button>
     <button data-view="ueben"><i data-ic="layers"></i><span>Üben</span></button>
     <button data-view="timetable"><i data-ic="calendar-days"></i><span>Plan</span></button>
-    <button id="tab-menu" aria-label="Alle Bereiche" aria-expanded="false"><i data-ic="menu"></i><span>Alles</span></button>
+    <button id="tab-menu" aria-label="Alle Bereiche" aria-expanded="false"><i data-ic="menu"></i><span>Mehr</span></button>
   </nav>
 
   <div class="nc-scrim" id="side-scrim" hidden></div>
@@ -645,17 +647,19 @@
     <button class="nn-search" id="nn-search"><i data-ic="search"></i><span>Suchen</span><kbd>/</kbd></button>
     <div class="nn-scroll">
       <button data-view="today"><i data-ic="house"></i><span>Heute</span></button>
-      <button data-view="wissen"><i data-ic="library"></i><span>Wissen</span></button>
+      <button data-view="wissen"><i data-ic="library"></i><span>Lernzettel</span></button>
       <button data-view="ueben"><i data-ic="layers"></i><span>Üben</span></button>
       <p class="nn-sec">Planen</p>
       <button data-view="timetable"><i data-ic="calendar-days"></i><span>Stundenplan</span></button>
-      <button data-view="homework"><i data-ic="notebook-pen"></i><span>Aufgaben</span></button>
+      <button data-view="homework"><i data-ic="notebook-pen"></i><span>Hausaufgaben</span></button>
+      <button data-view="events"><i data-ic="calendar-check"></i><span>Tests und Termine</span></button>
       <button data-view="grades"><i data-ic="chart-column"></i><span>Noten</span></button>
       <button data-view="klasse"><i data-ic="message-circle"></i><span>Klasse</span></button>
       <p class="nn-sec">Werkzeuge</p>
       <button data-go="rechner"><i data-ic="calculator"></i><span>Rechner</span></button>
       <button data-view="font"><i data-ic="signature"></i><span>Meine Schrift</span></button>
       <button data-go="fokus"><i data-ic="timer"></i><span>Fokus-Timer</span></button>
+      <button data-hilfe><i data-ic="circle-help"></i><span>Hilfe</span></button>
       <p class="nn-sec">Fächer</p>
       <div class="nn-faecher">
         <button data-fach="lernen">Lernen lernen</button>
@@ -771,7 +775,7 @@
           <button type="button" data-kind="muendlich">Mündlich</button>
         </div>
         <div class="g-values" id="g-values"></div>
-        <div class="g-meta"><input name="label" placeholder="Wofür? z. B. Klassenarbeit 1 (optional)" autocomplete="off"><label class="g-date-new" title="Wann hast du die Note bekommen?">📅<input name="gdate" type="date"></label></div>
+        <div class="g-meta"><input name="label" placeholder="Wofür? z. B. Klassenarbeit 1 (optional)" autocomplete="off"><label class="g-date-new" title="Wann hast du die Note bekommen?"><input name="gdate" type="date"></label></div>
       </div>
       <details class="g-calc" id="g-calc">
         <summary>Welche Note brauche ich?</summary>
@@ -922,12 +926,11 @@
 
   <dialog id="dlg-beta" class="beta-dlg">
     <form method="dialog" class="dlg">
-      <div class="beta-head"><h2>NextClassmate ist in der Beta-Phase</h2></div>
-      <p>Es kann noch Fehler geben, und manches ändert sich noch.</p>
+      <div class="beta-head"><h2>Gut zu wissen</h2></div>
+      <p>NextClassmate ist noch neu (Beta). Es kann also Fehler geben.</p>
       <ul class="beta-list">
         <li><b>Sichere ab und zu deine Daten:</b> Mit einem Konto passiert das automatisch, sonst unter Einstellungen, Sicherung.</li>
         <li><b>Fehler gefunden oder eine Idee?</b> In den Einstellungen unter „Fehler melden oder Idee schicken“. Jede Meldung hilft.</li>
-        <li>Neue Funktionen kommen regelmäßig dazu.</li>
       </ul>
       <div class="dlg-actions"><span class="spacer"></span><button value="ok" class="btn primary">Verstanden</button></div>
     </form>
@@ -1107,75 +1110,76 @@
 
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=4.0"></script>
-  <script src="icons.js?v=4.0"></script>
-  <script src="ferien-data.js?v=4.0"></script>
-  <script src="heute.js?v=4.0"></script>
-  <script src="app.js?v=4.0"></script>
-  <script src="wissen-lesen.js?v=4.0"></script>
-  <script src="wissen.js?v=4.0"></script>
-  <script src="scan.js?v=4.0"></script>
-  <script src="plan.js?v=4.0"></script>
-  <script src="schrift.js?v=4.0"></script>
-  <script src="rechner.js?v=4.0"></script>
-  <script src="calc.js?v=4.0"></script>
-  <script src="calc2.js?v=4.0"></script>
-  <script src="music.js?v=4.0"></script>
-  <script src="music2.js?v=4.0"></script>
-  <script src="music3.js?v=4.0"></script>
-  <script src="mathsprint.js?v=4.0"></script>
-  <script src="geo-data.js?v=4.0"></script>
-  <script src="quizarten.js?v=4.0"></script>
-  <script src="faecher.js?v=4.0"></script>
-  <script src="lernspiele.js?v=4.0"></script>
-  <script src="faecher2.js?v=4.0"></script>
-  <script src="englisch2.js?v=4.0"></script>
-  <script src="chemie.js?v=4.0"></script>
-  <script src="chemie2.js?v=4.0"></script>
-  <script src="bio2.js?v=4.0"></script>
-  <script src="bio3.js?v=4.0"></script>
-  <script src="mathe3.js?v=4.0"></script>
-  <script src="mathe4.js?v=4.0"></script>
-  <script src="deutsch3.js?v=4.0"></script>
-  <script src="faecher3.js?v=4.0"></script>
-  <script src="physik.js?v=4.0"></script>
-  <script src="faecher4.js?v=4.0"></script>
-  <script src="faecher5.js?v=4.0"></script>
-  <script src="faecher6.js?v=4.0"></script>
-  <script src="faecher7.js?v=4.0"></script>
-  <script src="sprachen.js?v=4.0"></script>
-  <script src="latein2.js?v=4.0"></script>
-  <script src="englisch3.js?v=4.0"></script>
-  <script src="deutsch4.js?v=4.0"></script>
-  <script src="franzoesisch2.js?v=4.0"></script>
-  <script src="spanisch2.js?v=4.0"></script>
-  <script src="insta.js?v=4.0"></script>
-  <script src="werkzeug.js?v=4.0"></script>
-  <script src="mathe5.js?v=4.0"></script>
-  <script src="mathe6.js?v=4.0"></script>
-  <script src="physik2.js?v=4.0"></script>
-  <script src="info2.js?v=4.0"></script>
-  <script src="chemie3.js?v=4.0"></script>
-  <script src="bio4.js?v=4.0"></script>
-  <script src="spiele.js?v=4.0"></script>
-  <script src="arcade.js?v=4.0"></script>
-  <script src="cooldown.js?v=4.0"></script>
-  <script src="vorschau.js?v=4.0"></script>
-  <script src="geo-world.js?v=4.0"></script>
-  <script src="geo.js?v=4.0"></script>
-  <script src="geo2.js?v=4.0"></script>
-  <script src="bausteine8.js?v=4.0"></script>
-  <script src="geo3.js?v=4.0"></script>
-  <script src="geschichte8.js?v=4.0"></script>
-  <script src="religion8.js?v=4.0"></script>
-  <script src="politik8.js?v=4.0"></script>
-  <script src="kunst8.js?v=4.0"></script>
-  <script src="musik8.js?v=4.0"></script>
-  <script src="fragen2.js?v=4.0"></script>
-  <script src="mascot.js?v=4.0"></script>
-  <script src="flix2.js?v=4.0"></script>
-  <script src="karten.js?v=4.0"></script>
-  <script src="tages.js?v=4.0"></script>
-  <script src="retention.js?v=4.0"></script>
+  <script src="config.js?v=4.1"></script>
+  <script src="icons.js?v=4.1"></script>
+  <script src="ferien-data.js?v=4.1"></script>
+  <script src="heute.js?v=4.1"></script>
+  <script src="app.js?v=4.1"></script>
+  <script src="wissen-lesen.js?v=4.1"></script>
+  <script src="wissen.js?v=4.1"></script>
+  <script src="scan.js?v=4.1"></script>
+  <script src="plan.js?v=4.1"></script>
+  <script src="schrift.js?v=4.1"></script>
+  <script src="rechner.js?v=4.1"></script>
+  <script src="calc.js?v=4.1"></script>
+  <script src="calc2.js?v=4.1"></script>
+  <script src="music.js?v=4.1"></script>
+  <script src="music2.js?v=4.1"></script>
+  <script src="music3.js?v=4.1"></script>
+  <script src="mathsprint.js?v=4.1"></script>
+  <script src="geo-data.js?v=4.1"></script>
+  <script src="quizarten.js?v=4.1"></script>
+  <script src="faecher.js?v=4.1"></script>
+  <script src="lernspiele.js?v=4.1"></script>
+  <script src="faecher2.js?v=4.1"></script>
+  <script src="englisch2.js?v=4.1"></script>
+  <script src="chemie.js?v=4.1"></script>
+  <script src="chemie2.js?v=4.1"></script>
+  <script src="bio2.js?v=4.1"></script>
+  <script src="bio3.js?v=4.1"></script>
+  <script src="mathe3.js?v=4.1"></script>
+  <script src="mathe4.js?v=4.1"></script>
+  <script src="deutsch3.js?v=4.1"></script>
+  <script src="faecher3.js?v=4.1"></script>
+  <script src="physik.js?v=4.1"></script>
+  <script src="faecher4.js?v=4.1"></script>
+  <script src="faecher5.js?v=4.1"></script>
+  <script src="faecher6.js?v=4.1"></script>
+  <script src="faecher7.js?v=4.1"></script>
+  <script src="sprachen.js?v=4.1"></script>
+  <script src="latein2.js?v=4.1"></script>
+  <script src="englisch3.js?v=4.1"></script>
+  <script src="deutsch4.js?v=4.1"></script>
+  <script src="franzoesisch2.js?v=4.1"></script>
+  <script src="spanisch2.js?v=4.1"></script>
+  <script src="insta.js?v=4.1"></script>
+  <script src="werkzeug.js?v=4.1"></script>
+  <script src="mathe5.js?v=4.1"></script>
+  <script src="mathe6.js?v=4.1"></script>
+  <script src="physik2.js?v=4.1"></script>
+  <script src="info2.js?v=4.1"></script>
+  <script src="chemie3.js?v=4.1"></script>
+  <script src="bio4.js?v=4.1"></script>
+  <script src="spiele.js?v=4.1"></script>
+  <script src="arcade.js?v=4.1"></script>
+  <script src="cooldown.js?v=4.1"></script>
+  <script src="vorschau.js?v=4.1"></script>
+  <script src="geo-world.js?v=4.1"></script>
+  <script src="geo.js?v=4.1"></script>
+  <script src="geo2.js?v=4.1"></script>
+  <script src="bausteine8.js?v=4.1"></script>
+  <script src="geo3.js?v=4.1"></script>
+  <script src="geschichte8.js?v=4.1"></script>
+  <script src="religion8.js?v=4.1"></script>
+  <script src="politik8.js?v=4.1"></script>
+  <script src="kunst8.js?v=4.1"></script>
+  <script src="musik8.js?v=4.1"></script>
+  <script src="fragen2.js?v=4.1"></script>
+  <script src="mascot.js?v=4.1"></script>
+  <script src="flix2.js?v=4.1"></script>
+  <script src="karten.js?v=4.1"></script>
+  <script src="tages.js?v=4.1"></script>
+  <script src="retention.js?v=4.1"></script>
+  <script src="hilfe.js?v=4.1"></script>
 </body>
 </html>

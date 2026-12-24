@@ -476,6 +476,7 @@ function applyTheme() {
   const dark = t === 'dark' || (t === 'auto' && darkQuery.matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   document.documentElement.dataset.accent = state.settings.accent || 'tinte';
+  document.documentElement.classList.toggle('gross', !!state.settings.gross);
   $('meta[name="theme-color"]').setAttribute('content', dark ? '#111316' : '#ffffff');
 }
 darkQuery.addEventListener('change', applyTheme);
@@ -485,7 +486,7 @@ darkQuery.addEventListener('change', applyTheme);
 let currentView = 'today';
 
 // Welcher Punkt in der Leiste zu welcher Seite gehört
-const NAV_GROUP = { homework: 'timetable', events: 'timetable', cards: 'ueben', tages: 'ueben', spiele: 'ueben' };
+const NAV_GROUP = { homework: 'timetable', events: 'timetable', grades: 'timetable', cards: 'ueben', tages: 'ueben', spiele: 'ueben' };
 const isPractice = (name) => ['cards', 'tages', 'spiele'].includes(name);
 let navReady = false; // erst nach dem Start wandern Seitenwechsel in den Verlauf, damit „Zurück“ funktioniert
 const viewHash = (name) => `#${name === 'wissen' && typeof wissenHash === 'function' ? wissenHash() : name}`;
@@ -872,7 +873,7 @@ function renderHomework() {
   const list = state.homework.filter((h) => (homeworkFilter === 'done' ? h.done : !h.done));
   if (!list.length) {
     box.replaceChildren(homeworkFilter === 'open' && typeof ncEmpty === 'function'
-      ? ncEmpty('✅', state.homework.length ? 'Alles erledigt!' : 'Noch keine Hausaufgaben', state.homework.length ? 'Stark! Neue Aufgaben trägst du mit ＋ ein.' : 'Trag deine erste Aufgabe ein. Ich erinnere dich, bevor sie fällig ist.', state.homework.length ? [] : ['📐 Mathe · S. 42 Nr. 3 a–c · bis morgen', '🇬🇧 Englisch · Vokabeln Unit 4 · bis Freitag'], '＋ Hausaufgabe eintragen')
+      ? ncEmpty(uiIcon(state.homework.length ? 'check-check' : 'notebook-pen'), state.homework.length ? 'Alles erledigt!' : 'Noch keine Hausaufgaben', state.homework.length ? 'Stark! Neue Aufgaben trägst du mit ＋ ein.' : 'Trag deine erste Aufgabe ein. Ich erinnere dich, bevor sie fällig ist.', state.homework.length ? [] : ['📐 Mathe · S. 42 Nr. 3 a–c · bis morgen', '🇬🇧 Englisch · Vokabeln Unit 4 · bis Freitag'], '＋ Hausaufgabe eintragen')
       : el('div', { class: 'empty-state' }, homeworkFilter === 'open' ? 'Keine offenen Hausaufgaben. Tippe auf ＋, um eine einzutragen.' : 'Noch nichts erledigt.'));
     return;
   }
@@ -919,7 +920,7 @@ function renderEvents() {
   const upcoming = state.events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
   const past = state.events.filter((e) => e.date < today).sort((a, b) => b.date.localeCompare(a.date));
   if (!upcoming.length && !past.length) {
-    box.replaceChildren(typeof ncEmpty === 'function' ? ncEmpty('📆', 'Noch keine Termine', 'Trag Tests und Klassenarbeiten ein. Dann siehst du immer, wie viele Tage noch bleiben.', ['📝 Mathe-Klassenarbeit · Do, 15. Jan · noch 9 Tage', '🎤 Referat Bio · Mo, 19. Jan'], '＋ Termin eintragen') : el('div', { class: 'empty-state' }, 'Noch keine Termine. Tippe auf ＋, um z. B. eine Klassenarbeit einzutragen.'));
+    box.replaceChildren(typeof ncEmpty === 'function' ? ncEmpty(uiIcon('calendar-check'), 'Noch keine Termine', 'Trag Tests und Klassenarbeiten ein. Dann siehst du immer, wie viele Tage noch bleiben.', ['📝 Mathe-Klassenarbeit, noch 9 Tage', '🎤 Referat in Bio, noch 13 Tage'], '＋ Termin eintragen') : el('div', { class: 'empty-state' }, 'Noch keine Termine. Tippe auf ＋, um z. B. eine Klassenarbeit einzutragen.'));
     return;
   }
   const parts = [];
@@ -2237,6 +2238,11 @@ function avgClass(n, scale) {
   return good ? 'good' : bad ? 'bad' : 'mid';
 }
 
+// Ohne Stundenplan: Fach direkt antippen
+function gradeStart() {
+  return el('div', { class: 'g-start' }, el('h2', {}, 'In welchem Fach hast du eine Note?'), el('p', { class: 'muted' }, 'Tippe auf ein Fach und trag deine Note ein.'),
+    el('div', { class: 'nc-chips' }, ['Mathe', 'Deutsch', 'Englisch', 'Französisch', 'Spanisch', 'Latein', 'Biologie', 'Chemie', 'Physik', 'Informatik', 'Geschichte', 'Erdkunde', 'Politik', 'Religion', 'Ethik', 'Kunst', 'Musik', 'Sport'].map((s) => el('button', { onclick: () => openGrades(s) }, s))));
+}
 function renderGrades() {
   const scale = gradeScale();
   $$('#scale-switch button').forEach((b) => b.classList.toggle('active', b.dataset.scale === scale));
@@ -2249,21 +2255,22 @@ function renderGrades() {
   const withAvg = avgs.filter((a) => a.avg != null);
   const total = mean(withAvg.map((a) => a.avg));
   const allGrades = state.grades.filter((g) => (g.scale || 'noten') === scale);
-  renderChartCard(avgs, scale);
+  renderChartCard(avgs, scale); $('#grades-chart-card').hidden = !withAvg.length;
   const best = withAvg.slice().sort((a, b) => goodness(b.avg, scale) - goodness(a.avg, scale))[0];
-  $('#grades-hero').replaceChildren(
+  $('#grades-hero').replaceChildren(...[
     el('div', { class: 'ring-row' },
       gradeRing(total, scale),
       el('div', { class: 'ring-side' },
         el('p', { class: 'date' }, scale === 'punkte' ? 'Punkteschnitt' : 'Notendurchschnitt'),
         best && el('p', { class: 'ring-best' }, `Stärkstes Fach: ${best.name}`),
         el('p', { class: 'hero-motivate' }, motivation(allGrades, total, scale)))),
-    el('div', { class: 'chips' },
+    allGrades.length > 0 && el('div', { class: 'chips' },
       el('span', { class: 'chip' }, `${state.grades.filter((g) => (g.scale || 'noten') === scale).length} Noten`),
       el('span', { class: 'chip' }, `${withAvg.length} von ${subjects.length} Fächern bewertet`)),
-  );
+  ].filter(Boolean));
+  $('#grades-hero').hidden = !allGrades.length;
   if (!subjects.length) {
-    $('#grades-list').replaceChildren(el('div', { class: 'empty-state' }, 'Trag zuerst deinen Stundenplan ein. Die Fächer erscheinen dann automatisch hier.'));
+    $('#grades-list').replaceChildren(gradeStart());
     return;
   }
   $('#grades-list').replaceChildren(...avgs.map((a) => el('button', {
@@ -3727,10 +3734,9 @@ function renderHwFocus() {
 /* ---------- Einführung (Tutorial) ---------- */
 const TUTORIAL_KEY = 'schulplaner.tutorial';
 const TUT_STEPS = [
-  { art: 'titel', title: 'Willkommen bei NextClassmate', text: 'Lernzettel, Übungen und dein ganzer Schulalltag in einer App. In vier Schritten kennst du dich aus.' },
-  { art: 'lernen', title: 'Wissen nachschlagen', text: 'Unter „Wissen“ findest du Lernzettel zu 20 Fächern, mit Aufgaben und Lösungen. Die Suche findet jedes Thema, auch wenn du nur ein Stichwort weißt.' },
-  { art: 'kunst', title: 'Üben, was du noch nicht kannst', text: 'Karteikarten, gemischte Aufgaben und Vokabeln kommen in wachsenden Abständen wieder dran. Du sagst, wie sicher du bist, die App plant die Wiederholung.' },
-  { art: 'deutsch', title: 'Den Alltag im Griff', text: 'Trag zuerst deinen Stundenplan ein, am schnellsten per Foto. Danach stehen Stunden, Aufgaben, Tests und passende Lernzettel auf „Heute“.' },
+  { art: 'titel', title: 'Willkommen bei NextClassmate', text: 'Hier findest du Erklärungen zu jedem Fach, kannst üben und deinen Schulalltag planen.' },
+  { art: 'lernen', title: 'Etwas nicht verstanden?', text: 'Tippe oben auf die Lupe und gib das Thema ein, zum Beispiel „Bruchrechnung“. Du bekommst eine Erklärung mit Beispielen und Aufgaben.' },
+  { art: 'deutsch', title: 'Nichts mehr vergessen', text: 'Unter „Plan“ trägst du Stundenplan, Hausaufgaben und Tests ein. Auf „Heute“ siehst du dann, was ansteht. Wenn du nicht weiterweißt, findest du unter „Mehr“ die Hilfe.' },
 ];
 let tutStep = 0;
 function showTutorial(fromStart = true) {
@@ -3749,8 +3755,7 @@ function showTutorial(fromStart = true) {
 function endTutorial() {
   $('#tutorial').hidden = true;
   localStorage.setItem(TUTORIAL_KEY, '1');
-  showView(Object.keys(state.timetable).length ? 'today' : 'timetable');
-  setTimeout(maybeBetaNotice, 500);
+  showView('today');
 }
 /* Beta-Hinweis: einmal zeigen */
 const BETA_KEY = 'schulplaner.beta';
@@ -5051,9 +5056,9 @@ const igPhone = (inner) => `<svg viewBox="0 0 220 300" class="ig-svg" aria-hidde
   <svg x="14" y="10" width="192" height="280" viewBox="0 0 192 280" overflow="hidden">${inner}</svg></svg>`;
 // Eine angedeutete Webseite (NextClassmate im Browser)
 const IG_PAGE = `<rect x="0" y="0" width="192" height="280" fill="#fff"/>
-  <rect x="0" y="0" width="192" height="64" fill="#7c5cff"/>
+  <rect x="0" y="0" width="192" height="64" fill="#1f3fb0"/>
   ${IG_APPICON(14, 30, 26)}<text x="48" y="48" font-size="12" font-weight="700" fill="#fff" font-family="system-ui">NextClassmate</text>
-  <rect x="12" y="76" width="168" height="44" rx="10" fill="#f2f0ff"/><rect x="22" y="88" width="90" height="8" rx="4" fill="#c9bfff"/><rect x="22" y="102" width="60" height="6" rx="3" fill="#ddd6ff"/>
+  <rect x="12" y="76" width="168" height="44" rx="10" fill="#eef1fa"/><rect x="22" y="88" width="90" height="8" rx="4" fill="#a9b8e6"/><rect x="22" y="102" width="60" height="6" rx="3" fill="#cdd6f0"/>
   <rect x="12" y="128" width="80" height="54" rx="10" fill="#fff4e8"/><rect x="100" y="128" width="80" height="54" rx="10" fill="#e8f7ef"/>
   <rect x="12" y="190" width="168" height="10" rx="5" fill="#eee"/>`;
 function igSafariBar() {

@@ -23,7 +23,7 @@ const wLevel = (a) => (a.v >= 11 ? 'Oberstufe' : a.z >= 11 ? `Klasse ${a.v} bis 
 const wPl = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 
 /* ---------- Laden ---------- */
-const wk = { fach: null, id: null, index: null, fail: false, files: {}, stufe: 'alle' };
+const wk = { fach: null, id: null, index: null, fail: false, files: {}, stufe: null };
 const wData = () => { const w = state.wissen = state.wissen || {}; w.gelesen = w.gelesen || {}; w.merk = w.merk || []; w.zuletzt = w.zuletzt || []; return w; };
 let wIdxP = null;
 function wIndex() {
@@ -83,7 +83,7 @@ const wSkeleton = () => el('div', { class: 'w-skel', 'aria-hidden': 'true' }, Ar
 function renderWissen() {
   const box = $('#wissen-main'), key = wissenHash();
   if (!wk.index) { box.replaceChildren(wk.fail ? wFail() : wSkeleton()); box.dataset.key = ''; wIndex().then(() => currentView === 'wissen' && renderWissen()).catch(() => { if (currentView === 'wissen') box.replaceChildren(wFail()); }); return; }
-  $('#view-title').textContent = wk.fach ? wName(wk.fach) : 'Wissen';
+  $('#view-title').textContent = wk.fach ? wName(wk.fach) : 'Lernzettel';
   $('#top-back').hidden = !wk.fach;
   $$('.nc-nav [data-fach]').forEach((b) => b.classList.toggle('active', b.dataset.fach === wk.fach));
   if (wk.id) { if (box.dataset.key !== key) wArtikel(box, key); return; }
@@ -96,9 +96,9 @@ function wStart() {
   const mine = [...new Set(Object.keys(state.subjects || {}).map(fachOf).filter(Boolean))], rest = Object.keys(W_FAECHER).filter((f) => f !== 'lernen' && !mine.includes(f));
   const tile = (f) => el('a', { class: 'w-tile', href: `#wissen/${f}` }, wBild(f), el('b', {}, wName(f)), el('span', {}, wPl(n(f), 'Lernzettel', 'Lernzettel')));
   return [
-    el('div', { class: 'w-hero' }, el('h2', {}, 'Was willst du verstehen?'),
-      el('button', { class: 'w-search', onclick: () => sucheAuf() }, uiIcon('search'), el('span', {}, 'Zum Beispiel Ableitung, Fotosynthese oder Kafka')),
-      el('p', {}, `${wk.index.length} Lernzettel mit Aufgaben und Lösungen, geschrieben für Schule, Abitur und Ausbildung.`)),
+    el('div', { class: 'w-hero' }, el('h2', {}, 'Was möchtest du verstehen?'),
+      el('button', { class: 'w-search', onclick: () => sucheAuf() }, uiIcon('search'), el('span', {}, 'Thema eingeben, z. B. Fotosynthese')),
+      el('p', {}, `Oder unten ein Fach auswählen. Es gibt ${wk.index.length} Lernzettel: kurze Erklärungen mit Beispielen, Aufgaben und Lösungen.`)),
     ...(due.length ? [wHead('Heute wiederholen'), el('div', { class: 'w-list' }, due.map((a) => wRow(a, { fach: true })))] : []),
     ...(last.length ? [wHead('Zuletzt gelesen'), el('div', { class: 'w-list' }, last.map((a) => wRow(a, { fach: true })))] : []),
     el('a', { class: 'w-feature', href: '#wissen/lernen' }, wBild('lernen'), el('div', {}, el('h2', {}, 'Lernen lernen'), el('p', {}, 'Die meisten lernen durch Lesen und Markieren. In Studien schneidet beides schlecht ab. Hier steht, was besser wirkt und wie du es heute anfängst.'), el('span', { class: 'nc-more' }, 'Bereich öffnen', uiIcon('arrow-right')))),
@@ -113,10 +113,13 @@ const wHasQuiz = (f) => !!document.getElementById(`view-${f}`) && f !== 'lernen'
 function wTabs(f, cur) {
   if (!wHasQuiz(f)) return null;
   const t = (k, n, go) => el('button', { role: 'tab', 'aria-selected': String(cur === k), class: cur === k ? 'active' : '', onclick: go }, n);
-  return el('div', { class: 'nc-tabrow', role: 'tablist' }, t('zettel', 'Lernzettel', () => wissenOpen(f)), t('quiz', 'Quiz und Werkzeuge', () => showView(f)));
+  return el('div', { class: 'nc-tabrow', role: 'tablist' }, t('zettel', 'Lernzettel', () => wissenOpen(f)), t('quiz', 'Üben', () => showView(f)));
 }
 const W_STUFEN = { alle: ['Alle', () => true], u: ['Klasse 5 bis 7', (a) => a.v <= 7], m: ['Klasse 8 bis 10', (a) => a.v <= 10 && a.z >= 8], o: ['Oberstufe', (a) => a.z >= 11] };
+// Beim ersten Öffnen passt die Stufe zur eigenen Klasse, danach gilt die Auswahl
+function wMeineStufe() { const g = parseInt(state.profile?.grade, 10); return !g || g < 5 ? 'alle' : g <= 7 ? 'u' : g <= 10 ? 'm' : 'o'; }
 function wFachseite(f) {
+  if (!wk.stufe) wk.stufe = wMeineStufe();
   const all = wk.index.filter((a) => a.f === f), hit = all.filter(W_STUFEN[wk.stufe][1]), g = wData().gelesen;
   const groups = [...new Set(all.map((a) => a.b))].map((b) => [b, hit.filter((a) => a.b === b)]).filter(([, l]) => l.length);
   const seen = all.filter((a) => g[`${a.f}/${a.i}`]).length;
@@ -189,13 +192,13 @@ function wDeck(a) {
 }
 
 /* ---------- Aufgaben-Mix: Aufgaben verschiedener Themen durcheinander ---------- */
-const wMix = { fach: null, stufe: 'alle', list: null, n: 0, ok: 0 };
+const wMix = { fach: null, stufe: null, list: null, n: 0, ok: 0 };
 function mixOpen(f) { wMix.fach = f; wMix.list = null; showView('ueben'); mixStart(); }
 async function mixStart() {
   const fs = wMix.fach ? [wMix.fach] : [...new Set(Object.keys(state.subjects).map(fachOf).filter(Boolean))].slice(0, 6);
-  wMix.list = 'laden'; renderUeben();
+  if (!wMix.stufe) wMix.stufe = wMeineStufe(); wMix.list = 'laden'; renderUeben();
   try {
-    await wIndex(); const lists = (await Promise.allSettled((fs.length ? fs : ['mathe', 'deutsch', 'bio']).map(wFile))).filter((r) => r.status === 'fulfilled').map((r) => r.value); if (!lists.length) throw new Error('offline');
+    await wIndex(); const lists = (await Promise.allSettled((fs.length ? fs : shuffle(Object.keys(W_FAECHER).filter((f) => f !== 'lernen')).slice(0, 5)).map(wFile))).filter((r) => r.status === 'fulfilled').map((r) => r.value); if (!lists.length) throw new Error('offline');
     let pool = lists.flat().filter((a) => W_STUFEN[wMix.stufe][1]({ v: a.von, z: a.bis })).flatMap((a) => a.aufgaben.map((x) => ({ a, x })));
     const by = {}; shuffle(pool).forEach((p) => (by[p.a.id] = by[p.a.id] || []).push(p)); // reihum aus verschiedenen Themen
     const q = shuffle(Object.values(by)), out = []; while (out.length < 8 && q.some((l) => l.length)) for (const l of q) { if (l.length && out.length < 8) out.push(l.shift()); }
@@ -220,27 +223,28 @@ function mixCard() {
 function renderUeben() {
   const box = $('#ueben-main');
   if (wMix.list) { box.replaceChildren(...mixCard()); return; }
+  if (!wMix.stufe) wMix.stufe = wMeineStufe();
   if (!wk.index) wIndex().then(() => currentView === 'ueben' && !wMix.list && renderUeben()).catch(() => {});
   const due = decks().reduce((n, d) => n + dueCards(d).length, 0), rep = wDue(), done = typeof tcDoneToday === 'function' && tcDoneToday();
   const row = (ic, t, sub, go, val) => el('button', { class: 'ui-row', onclick: go }, uiIcon(ic), el('span', { class: 'ui-row-t' }, el('b', {}, t), el('small', {}, sub)), val && el('span', { class: 'ui-val' }, val), el('span', { class: 'ui-chev' }, uiIcon('chevron-right')));
   const quiz = Object.keys(W_FAECHER).filter(wHasQuiz);
-  const sel = el('select', { 'aria-label': 'Fach', onchange: (e) => { wMix.fach = e.target.value || null; } }, el('option', { value: '' }, 'Meine Fächer'), Object.entries(W_FAECHER).map(([k, n]) => el('option', { value: k, selected: wMix.fach === k }, n)));
-  const st = el('select', { 'aria-label': 'Klassenstufe', onchange: (e) => { wMix.stufe = e.target.value; } }, Object.entries(W_STUFEN).map(([k, [n]]) => el('option', { value: k, selected: wMix.stufe === k }, k === 'alle' ? 'Alle Stufen' : n)));
+  const sel = el('select', { 'aria-label': 'Fach', onchange: (e) => { wMix.fach = e.target.value || null; } }, el('option', { value: '' }, Object.keys(state.subjects).some((s) => fachOf(s)) ? 'Meine Fächer' : 'Alle Fächer'), Object.entries(W_FAECHER).map(([k, n]) => el('option', { value: k, selected: wMix.fach === k }, n)));
+  const st = el('select', { 'aria-label': 'Klassenstufe', onchange: (e) => { wMix.stufe = e.target.value; } }, Object.entries(W_STUFEN).map(([k, [n]]) => el('option', { value: k, selected: wMix.stufe === k }, k === 'alle' ? 'Alle Klassen' : n)));
   box.replaceChildren(
     el('div', { class: 'ue-top' },
-      el('div', { class: 'ue-due' }, el('span', { class: 'ue-n' }, due), el('div', {}, el('b', {}, due === 1 ? 'Karte ist heute fällig' : 'Karten sind heute fällig'), el('p', {}, due ? 'Kurz und täglich schlägt lang und selten.' : decks().length ? 'Für heute ist alles wiederholt.' : 'Leg deinen ersten Stapel an oder übernimm Karten aus einem Lernzettel.')),
-        el('button', { class: 'btn primary', onclick: () => { if (due) startLearn(decks(), false); else showView('cards'); } }, due ? 'Jetzt lernen' : 'Zu den Karten')),
-      el('div', { class: 'ue-mix' }, el('b', {}, 'Aufgaben-Mix'), el('p', {}, 'Acht Aufgaben aus verschiedenen Themen, mit Lösungsweg.'), el('div', { class: 'ue-sel' }, sel, st), el('button', { class: 'btn primary', onclick: mixStart }, 'Mix starten'))),
+      due > 0 && el('div', { class: 'ue-due' }, el('span', { class: 'ue-n' }, due), el('div', {}, el('b', {}, due === 1 ? 'Karteikarte ist heute dran' : 'Karteikarten sind heute dran'), el('p', {}, 'Ein paar Minuten am Tag bringen mehr als einmal ganz lange.')),
+        el('button', { class: 'btn primary', onclick: () => startLearn(decks(), false) }, 'Jetzt lernen')),
+      el('div', { class: 'ue-mix' }, el('b', {}, 'Aufgaben üben'), el('p', {}, 'Du bekommst acht Aufgaben. Rechne oder überleg selbst, dann schau dir die Lösung an.'), el('div', { class: 'ue-sel' }, sel, st), el('button', { class: 'btn primary', onclick: mixStart }, 'Los geht’s'))),
     ...(rep.length ? [wHead('Themen wiederholen'), el('div', { class: 'w-list' }, rep.slice(0, 5).map((a) => wRow(a, { fach: true })))] : []),
-    wHead('Trainieren'),
+    wHead('Mehr zum Üben'),
     el('div', { class: 'ui-group' },
-      row('layers', 'Karteikarten', 'Eigene Stapel, auch aus Foto oder Liste', () => { openDeckId = null; kt.tab = 'karten'; showView('cards'); }, decks().length ? wPl(decks().length, 'Stapel', 'Stapel') : null),
-      row('languages', 'Vokabeln', 'Fertiger Wortschatz für vier Sprachen', () => openVocab()),
+      row('layers', 'Karteikarten', 'Vorne die Frage, hinten die Antwort', () => { openDeckId = null; kt.tab = 'karten'; showView('cards'); }, decks().length ? wPl(decks().length, 'Stapel', 'Stapel') : null),
+      row('languages', 'Vokabeln', 'Englisch, Französisch, Spanisch, Latein', () => openVocab()),
       row('target', 'Zehn Fragen am Tag', done ? 'Für heute geschafft' : 'Aus den Fächern, die du hast', () => tcOpen())),
-    wHead('Quiz und Werkzeuge nach Fach'),
+    wHead('Quiz und Übungen nach Fach'),
     el('div', { class: 'ue-quiz' }, quiz.map((f) => el('button', { onclick: () => showView(f) }, wBild(f), el('span', {}, wName(f))))),
     wHead('Pause'),
-    el('div', { class: 'ui-group' }, row('gamepad-2', 'Spiele', 'Zum Abschalten zwischendurch', () => showView('spiele')), row('trophy', 'Belohnungen', 'Münzen, Serie und Fokus-Timer', () => showView('rewards'))));
+    el('div', { class: 'ui-group' }, row('gamepad-2', 'Spiele', 'Zum Abschalten zwischendurch', () => showView('spiele')), row('trophy', 'Belohnungen', 'Münzen sammeln und einlösen', () => showView('rewards'))));
 }
 
 /* ---------- Heute: Was sich jetzt zu lernen lohnt ---------- */
@@ -263,7 +267,7 @@ function learnCard() {
     if (list.length) parts.push(wHead(last.length ? 'Weiterlernen' : 'Vorschlag für heute'), el('div', { class: 'w-list' }, list.map((a) => wRow(a, { fach: true }))));
   }
   const due = decks().reduce((n, d) => n + dueCards(d).length, 0);
-  if (due) parts.push(el('button', { class: 'td-cards', onclick: () => startLearn(decks(), false) }, el('b', {}, due), el('span', {}, due === 1 ? 'Karte fällig' : 'Karten fällig'), el('span', { class: 'nc-more' }, 'Lernen', uiIcon('arrow-right'))));
+  if (due) parts.push(el('button', { class: 'td-cards', onclick: () => startLearn(decks(), false) }, el('b', {}, due), el('span', {}, due === 1 ? 'Karteikarte ist dran' : 'Karteikarten sind dran'), el('span', { class: 'nc-more' }, 'Lernen', uiIcon('arrow-right'))));
   box.replaceChildren(...parts);
 }
 // Passt der Lernzettel zur eigenen Klasse? Ohne Angabe passt alles
@@ -271,7 +275,7 @@ function wPasst(a) { const g = parseInt(state.profile?.grade, 10); return !g || 
 
 /* ---------- Suche ---------- */
 const sNorm = (t) => String(t).toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u');
-const S_ORTE = [['Stundenplan', 'calendar-days', 'timetable', 'plan stunden vertretung'], ['Aufgaben', 'notebook-pen', 'homework', 'hausaufgaben heft'], ['Noten', 'chart-column', 'grades', 'schnitt durchschnitt zeugnis'], ['Klasse', 'message-circle', 'klasse', 'chat mitschuler'], ['Rechner', 'calculator', 'calc', 'taschenrechner gleichung graph ableitung integral matrix'], ['Meine Schrift', 'signature', 'font', 'handschrift'], ['Karteikarten', 'layers', 'cards', 'stapel lernen vokabeln'], ['Fokus-Timer', 'timer', 'rewards', 'pomodoro konzentration belohnungen munzen'], ['Spiele', 'gamepad-2', 'spiele', 'pause'], ['Einstellungen', 'settings', 'settings', 'konto passwort dunkel farbe sicherung impressum datenschutz']];
+const S_ORTE = [['Stundenplan', 'calendar-days', 'timetable', 'plan stunden vertretung'], ['Hausaufgaben', 'notebook-pen', 'homework', 'aufgaben heft'], ['Tests und Termine', 'calendar-check', 'events', 'klassenarbeit klausur prufung referat lernplan'], ['Noten', 'chart-column', 'grades', 'schnitt durchschnitt zeugnis'], ['Klasse', 'message-circle', 'klasse', 'chat mitschuler'], ['Rechner', 'calculator', 'calc', 'taschenrechner gleichung graph ableitung integral matrix'], ['Meine Schrift', 'signature', 'font', 'handschrift'], ['Karteikarten', 'layers', 'cards', 'stapel lernen vokabeln'], ['Fokus-Timer', 'timer', 'rewards', 'pomodoro konzentration belohnungen munzen'], ['Spiele', 'gamepad-2', 'spiele', 'pause'], ['Einstellungen', 'settings', 'settings', 'konto passwort dunkel farbe sicherung impressum datenschutz']];
 function sucheIn(q, { fach = null, oder = false } = {}) {
   const words = sNorm(q).split(/[^a-z0-9]+/).filter((w) => w.length > (oder ? 3 : 0)); if (!words.length || !wk.index) return [];
   const near = (w, t) => w.length > 4 && t.split(/[^a-z0-9]+/).some((x) => Math.abs(x.length - w.length) < 2 && x[0] === w[0] && editDistance(x, w) === 1);
@@ -337,3 +341,7 @@ function fachKopf(name) {
   if (!$('.nc-tabrow', v)) v.prepend(wTabs(name, 'quiz'));
 }
 { const o = showView; showView = function (name, ...a) { $$('.nc-nav [data-fach].active').forEach((b) => b.classList.remove('active')); const r = o.call(this, name, ...a); fachKopf(name); if (isPractice(name)) $('#top-back').hidden = false; return r; }; }
+
+/* ---------- Plan: vier Reiter statt Suchen im Menü ---------- */
+const PLAN_TABS = [['timetable', 'Stundenplan'], ['homework', 'Hausaufgaben'], ['events', 'Tests'], ['grades', 'Noten']];
+for (const [v] of PLAN_TABS) $(`#view-${v}`).prepend(el('div', { class: 'nc-tabrow plan-tabs', role: 'tablist', 'aria-label': 'Plan' }, PLAN_TABS.map(([k, n]) => el('button', { role: 'tab', 'aria-selected': String(k === v), class: k === v ? 'active' : '', onclick: () => showView(k) }, n))));

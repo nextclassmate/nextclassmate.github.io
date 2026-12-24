@@ -45,7 +45,7 @@ function dayStatus(now) {
   }
   const lessons = wd < state.settings.days ? lessonsOfDay(wd, weekOf(now)) : [];
   const held = lessons.filter((l) => changeOf(ds, l)?.type !== 'ausfall');
-  if (!held.length) return { k: wd > 4 ? 'Wochenende' : 'Heute', v: lessons.length ? 'Alles fällt aus' : wd > 4 ? 'Schulfrei' : Object.keys(state.timetable).length ? 'Kein Unterricht' : 'Dein Stundenplan fehlt noch', d: start || (Object.keys(state.timetable).length ? 'Genieß den Tag!' : 'Trag ihn einmal ein, dann siehst du hier immer, was als Nächstes kommt.'), icon: wd > 4 ? 'coffee' : 'calendar-days', color: 'var(--orange)', setup: !Object.keys(state.timetable).length };
+  if (!held.length) return { k: wd > 4 ? 'Wochenende' : 'Heute', v: lessons.length ? 'Alles fällt aus' : wd > 4 ? 'Schulfrei' : Object.keys(state.timetable).length ? 'Kein Unterricht' : `Hallo${state.profile?.name ? ` ${state.profile.name}` : ''}!`, d: start || (Object.keys(state.timetable).length ? 'Genieß den Tag!' : ''), icon: wd > 4 ? 'coffee' : 'calendar-days', color: 'var(--orange)', setup: !Object.keys(state.timetable).length };
   const subj = (l) => { const c = changeOf(ds, l); return (c?.type === 'vertretung' && c.subject) || l.cell.subject; };
   const room = (l) => { const c = changeOf(ds, l); const r = (c?.type === 'vertretung' && c.room) || l.cell.room; return r && (/^(raum|halle)/i.test(r) ? r : `Raum ${r}`); };
   const T = (l) => { const t = lessonTimes(l); return [toMinutes(t.start), toMinutes(t.end), t.start, t.end]; };
@@ -72,11 +72,11 @@ function renderHero(now) {
   $('#today-hero').replaceChildren(...[
     sub && el('p', { class: 'td-sub', title: wx ? `Wetter in ${wx.place}` : null }, sub),
     el('div', { class: 'td-now', style: `--c:${s.color}` },
-      el('div', { class: 'td-now-t' }, el('span', {}, s.k), el('h2', {}, s.v), el('p', {}, s.d)),
+      el('div', { class: 'td-now-t' }, !s.setup && el('span', {}, s.k), el('h2', {}, s.v), s.d && el('p', {}, s.d)),
       s.big != null && el('div', { class: 'td-now-n' }, el('b', {}, s.big), el('span', {}, s.unit)),
       s.pct != null && el('div', { class: 'ui-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(Math.round(s.pct * 100)) }, el('i', { style: `width:${Math.max(3, s.pct * 100)}%` })),
       s.foot && el('p', { class: 'td-now-foot' }, s.foot.join(' · ')),
-      s.setup && el('button', { class: 'btn primary', onclick: () => showView('timetable') }, 'Stundenplan eintragen'))].filter(Boolean));
+      null)].filter(Boolean));
 }
 
 /* ---------- Eine Hausaufgabe zum Abhaken ---------- */
@@ -108,6 +108,15 @@ function lessonRow(l, date, isToday, mins) {
       ch?.note && el('p', { class: 'tl-note' }, ch.note),
       hw.length > 0 && el('ul', { class: 'tl-hw' }, hw.map((h) => miniHomework(h)))));
 }
+// Noch kein Stundenplan: die vier häufigsten Wünsche, ohne dass man vorher etwas einrichten muss
+function todayStart() {
+  const row = (ic, t, sub, go) => el('button', { class: 'st-row', onclick: go }, uiIcon(ic), el('span', {}, el('b', {}, t), el('small', {}, sub)), uiIcon('chevron-right'));
+  return el('div', { class: 'td-start' }, el('h2', {}, 'Was möchtest du machen?'),
+    row('search', 'Etwas nachschlagen', 'Thema eingeben, Erklärung lesen', () => sucheAuf()),
+    row('target', 'Üben', 'Aufgaben mit Lösungen, Karteikarten, Vokabeln', () => showView('ueben')),
+    row('notebook-pen', 'Hausaufgabe aufschreiben', 'Damit du sie nicht vergisst', () => openHomework()),
+    row('calendar-days', 'Stundenplan eintragen', 'Am schnellsten mit einem Foto', () => showView('timetable')));
+}
 function renderToday() {
   const now = new Date(), mins = nowMinutes();
   renderHero(now);
@@ -128,7 +137,7 @@ function renderToday() {
   });
   const extra = state.homework.filter((h) => h.due === d1 && !lessons.some((l) => sameSubject(l.cell.subject, h.subject)));
   const dayTitle = isToday ? 'Heute' : far ? `Erster Schultag, ${formatDate(d1, false)}` : `${dayName(day1)}`;
-  $('#today-day').replaceChildren(el('div', { class: 'card td-day' },
+  $('#today-day').replaceChildren(!hasPlan ? todayStart() : el('div', { class: 'card td-day' },
     el('div', { class: 'ui-head' }, el('h2', {}, dayTitle), el('span', { class: 'muted small' }, [lessons.length && `${lessonTimes(lessons[0]).start} bis ${lessonTimes(lessons[lessons.length - 1]).end}`, w1 && `${w1}-Woche`].filter(Boolean).join(' · '))),
     el('div', { class: 'test-list' }, state.events.filter((e) => e.date === d1).map((e) => testItem(e))),
     rows.length ? el('ul', { class: 'tl-list' }, rows)
@@ -147,7 +156,7 @@ function renderToday() {
 
   renderTodayTests();
   if (typeof learnCard === 'function') learnCard();
-  $('#today-week').replaceChildren(weekCard());
+  $('#today-week').replaceChildren(...(Object.keys(state.stats || {}).length ? [weekCard()] : []));
 }
 
 /* ---------- Tests mit Lernplan ---------- */

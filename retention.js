@@ -98,7 +98,7 @@ function ncAskStats() {
 }
 if (typeof earnTrophy === 'function') { const orig = earnTrophy; earnTrophy = function (n, reason) { const got = orig(n, reason); if (got > 0) ncWin(reason); return got; }; }
 
-function ncBusy() { return document.querySelector('dialog[open]') || !document.getElementById('tutorial')?.hidden || document.body.classList.contains('logged-out') || (typeof sp !== 'undefined' && ((sp.game && !sp.game.over) || (sp.cool?.id && !sp.cool.over))); }
+function ncBusy() { return currentView === 'schnell' || document.querySelector('dialog[open]') || !document.getElementById('tutorial')?.hidden || document.body.classList.contains('logged-out') || (typeof sp !== 'undefined' && ((sp.game && !sp.game.over) || (sp.cool?.id && !sp.cool.over))); }
 function ncAskRating() {
   if (localStorage.getItem('schulplaner.rated') && localStorage.getItem('schulplaner.rated') !== 'later') return;
   if (ncBusy()) { clearTimeout(ncAskRating.t); ncAskRating.t = setTimeout(ncAskRating, 15000); return; }

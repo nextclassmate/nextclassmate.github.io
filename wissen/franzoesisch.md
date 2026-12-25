@@ -521,7 +521,7 @@ Die Verneinung hat zwei Teile und umschließt das konjugierte Verb: *Je **ne** c
 
 *Ne … que* ist keine echte Verneinung, sondern heißt *nur*: *Je n'ai que dix euros.*
 
-Im Passé composé umschließt die Verneinung das Hilfsverb: *Je n'ai rien vu.* Nur *personne* steht hinter dem Partizip: *Je n'ai vu personne.* Vor einem Infinitiv bleiben *ne pas* zusammen: *Il préfère **ne pas** venir.*
+Im Passé composé umschließt die Verneinung das Hilfsverb: *Je n'ai rien vu.* *Personne* und *ni … ni* stehen als Objekt dagegen hinter dem Partizip: *Je n'ai vu personne. Il n'a mangé ni viande ni poisson.* Vor einem Infinitiv bleiben *ne pas* zusammen: *Il préfère **ne pas** venir.*
 
 > Fehler: Nach der Verneinung werden *un, une, des, du, de la* zu **de**: *J'ai un chien*, aber *Je n'ai pas **de** chien.* Der bestimmte Artikel bleibt dagegen: *Je n'aime pas **le** café.* Auch nach *être* bleibt alles stehen: *Ce n'est pas **un** problème.*
 

@@ -154,7 +154,7 @@ function renderSpiele() {
   const top = el('div', { class: 'geo-head' }, el('button', { class: 'btn small-btn', 'aria-label': 'Spiel verlassen', title: 'Zurück', onclick: () => { const id = g.id; spStop(); sp.setup = id; renderSpiele(); } }, uiIcon('chevron-left')),
     canFs ? el('button', { class: 'btn small-btn sp-fs-btn', 'aria-label': 'Ganzer Bildschirm', title: 'Ganzer Bildschirm', onclick: () => spFullscreen() }, document.fullscreenElement ? '🗗' : '⛶') : null, el('b', { class: 'grow' }, info.name), el('span', { class: 'geo-stats' }, `${spTrophies()} 🏆`));
   const body = ({ ttt: tttView, memo: memoView, four: fourView, snake: snakeView, fly: flyView, tower: towerView, brick: brickView })[g.id]();
-  const end = g.over ? el('div', { class: 'card sp-over' }, SP_MEDALS[g.id] ? spResultView(g, info) : null, g.streak >= 2 ? el('div', { class: 'sp-streak' }, `🔥 ${g.streak} Siege in Folge gegen Nico!${g.streakPay ? ' +1 🏆' : ` Noch ${3 - (g.streak % 3)} bis +1 🏆`}`) : null, g.stars ? el('div', { class: 'sp-sterne', role: 'img', 'aria-label': `${g.stars} von 3 Sternen` }, [1, 2, 3].map((i) => el('i', { class: i <= g.stars ? 'on' : '' }, uiIcon('star')))) : null, el('b', {}, g.result), g.tagDa ? el('div', { class: 'sp-tag-da' }, uiIcon('check'), `Tagesaufgabe geschafft, +${SP_TAG_LOHN} Trophäen`) : null,
+  const end = g.over ? el('div', { class: 'card sp-over' }, SP_MEDALS[g.id] ? spResultView(g, info) : null, g.streak >= 2 ? el('div', { class: 'sp-streak' }, `🔥 ${g.streak} Siege in Folge gegen Nico!${g.streakPay ? ' +1 🏆' : ` Noch ${3 - (g.streak % 3)} bis +1 🏆`}`) : null, g.sterne ? el('div', { class: 'sp-sterne', role: 'img', 'aria-label': `${g.sterne} von 3 Sternen` }, [1, 2, 3].map((i) => el('i', { class: i <= g.sterne ? 'on' : '' }, uiIcon('star')))) : null, el('b', {}, g.result), g.tagDa ? el('div', { class: 'sp-tag-da' }, uiIcon('check'), `Tagesaufgabe geschafft, +${SP_TAG_LOHN} Trophäen`) : null,
     el('div', { class: 'sp-over-btns' }, el('button', { class: 'btn', onclick: () => { spStop(); renderSpiele(); } }, 'Fertig'),
       el('button', { class: 'btn primary', disabled: spTrophies() < spCost(g.id), onclick: () => spStart(g.id) }, spTrophies() < spCost(g.id) ? spLack(g.id) : `Nochmal (${spCost(g.id)} 🏆)`))) : null;
   const board = g.over && (['fly', 'tower', 'snake', 'brick'].includes(g.id) || (g.id === 'memo' && !g.vs)) && typeof worldBoardCard === 'function' ? worldBoardCard(g, 'P.') : null;
@@ -211,7 +211,7 @@ function spCountUp(e) {
 const SP_TAG_LOHN = 4;
 const SP_TAGE = [
   ['snake', 'Friss 12 Äpfel in einer Runde', (g) => g.apples >= 12], ['four', 'Gewinne einmal gegen Nico', (g, win) => win && !g.duo], ['fly', 'Flieg an 8 Stiften vorbei', (g) => g.passed >= 8],
-  ['memo', 'Finde alle Paare mit mindestens 2 Sternen', (g) => g.stars >= 2], ['tower', 'Stapel 10 Bücher', (g) => (g.stack?.length || 0) > 10], ['ttt', 'Gewinne einmal gegen Nico', (g, win) => win && !g.duo], ['brick', 'Erreiche Level 2', (g) => g.level >= 2],
+  ['memo', 'Finde alle Paare mit mindestens 2 Sternen', (g) => g.sterne >= 2], ['tower', 'Stapel 10 Bücher', (g) => (g.stack?.length || 0) > 10], ['ttt', 'Gewinne einmal gegen Nico', (g, win) => win && !g.duo], ['brick', 'Erreiche Level 2', (g) => g.level >= 2],
 ];
 const spTag = () => { const [y, m, d] = todayIso().split('-').map(Number); return SP_TAGE[Math.floor(Date.UTC(y, m - 1, d) / 864e5) % SP_TAGE.length]; };
 const spTagFertig = () => sp.day.d === todayIso();

@@ -150,3 +150,5 @@
 .du-play .memo-pop { margin: 0; min-height: 22px; font-size: 15px; font-weight: 650; color: var(--muted); animation: none; } .du-play .memo-pop.da { color: var(--accent); animation: sp-pop .35s cubic-bezier(.3, 1.6, .5, 1); }
 @media (prefers-reduced-motion: reduce) { .memo.neu .memo-c, .memo-c .memo-in, .sp-sterne .on { animation: none !important; } }
 @media (max-height: 640px) { .du-nico, .du-nico .nico { height: 78px; } .sp-fs > .du-play { gap: 9px; } }
+
+.sp-finger, .sp-finger * { touch-action: none; -webkit-touch-callout: none; } .sp-finger { cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }

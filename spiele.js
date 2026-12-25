@@ -232,7 +232,9 @@ const SP_STEP = 1000 / 60;
 function spAdvance(g, ts, tick) {
   const now = ts ?? performance.now();
   if (g.lastTs == null) { g.lastTs = now; g.acc = SP_STEP; }
-  g.acc += Math.min(now - g.lastTs, 100); g.lastTs = now;
+  // Bildschirme liefern ihre Bilder nie ganz pünktlich. Kleine Abweichungen werden geglättet, sonst ruckelt die Bewegung.
+  let d = Math.min(now - g.lastTs, 100); const n = Math.round(d / SP_STEP); if (n && Math.abs(d - n * SP_STEP) < 2.5) d = n * SP_STEP;
+  g.acc = Math.min(g.acc + d, SP_STEP * 6) + 1e-6; g.lastTs = now;
   while (g.acc >= SP_STEP) { g.acc -= SP_STEP; if (tick()) return true; }
   return false;
 }

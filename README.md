@@ -9,5 +9,6 @@ Reines HTML, CSS und JavaScript, kein Build-Schritt. GitHub Pages veröffentlich
 - Logo: Monogramm NC, Vorlage in `icons/nc-logo.svg`. Unter 60 px `nc-klein-96.png` nehmen, dort sind die feinen Linien kräftiger. Geänderte Symbole brauchen einen neuen Dateinamen, sonst bleibt das alte im Browser-Speicher.
 - Gestaltung: `neu.css` und `wissen.css` werden zuletzt geladen und gelten für alles.
 - `umzug.html` holt gespeicherte Daten von der früheren Adresse. Die Datei muss bleiben, solange dort noch jemand umzieht.
+- Admin-Board: `admin/` zeigt Nutzungszahlen, nur für das Konto aus `supabase/admin-board.sql`. Nach Änderungen dort die Nummer `?v=` in `admin/index.html` erhöhen, `version.cjs` fasst sie nicht an.
 - Lokal starten: `python3 -m http.server 8000`
 - Ferientermine stehen in `ferien-data.js` und reichen bis Sommer 2029. Neue Schuljahre von https://www.kmk.org/service/ferienregelung.html ergänzen.

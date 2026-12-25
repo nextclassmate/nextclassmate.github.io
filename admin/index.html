@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src https://nidludwxirhuhipxrvei.supabase.co; base-uri 'none'; form-action 'self'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f2d2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NC Admin">
+<title>Admin-Board · NextClassmate</title>
+<link rel="icon" href="../icons/blau-favicon-48.png">
+<link rel="apple-touch-icon" href="../icons/blau-apple-180.png">
+<link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+<!-- Diese Seite enthält selbst keine Daten. Zahlen und Namen liefert nur der Server,
+     und zwar nur dem einen Konto, das in supabase/admin-board.sql eingetragen wurde. -->
+<main id="tor" class="tor" hidden>
+  <form id="tor-form" class="tor-karte">
+    <img src="../icons/blau-192.png" alt="" width="64" height="64">
+    <h1>Admin-Board</h1>
+    <p>Melde dich mit deinem NextClassmate-Konto an.</p>
+    <label for="tor-name">Benutzername</label>
+    <input id="tor-name" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <label for="tor-pw">Passwort</label>
+    <input id="tor-pw" name="password" type="password" autocomplete="current-password" required>
+    <p id="tor-fehler" class="tor-fehler" role="alert"></p>
+    <button>Anmelden</button>
+  </form>
+</main>
+<div id="board" class="board" hidden>
+  <nav id="seiten" class="seiten" aria-label="Bereiche"></nav>
+  <div class="mitte">
+    <header class="kopf">
+      <h1 id="gruss"></h1>
+      <div class="kopf-rechts">
+        <div id="zeitraum" class="zeitraum" role="group" aria-label="Zeitraum"></div>
+        <button id="neu-laden" class="rund" aria-label="Neu laden" title="Neu laden"></button>
+        <button id="abmelden" class="rund" aria-label="Abmelden" title="Abmelden"></button>
+      </div>
+    </header>
+    <p id="meldung" class="meldung" role="status" hidden></p>
+    <main id="inhalt" class="inhalt"></main>
+  </div>
+  <div class="dock"><nav id="dock" aria-label="Schnellzugriff"></nav><div id="live" class="live"></div></div>
+</div>
+<div id="tipp" class="tipp" hidden></div>
+<script src="../config.js?v=1"></script>
+<script src="../icons.js?v=1"></script>
+<script src="admin.js?v=1"></script>
+</body>
+</html>

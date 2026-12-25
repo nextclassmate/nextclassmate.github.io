@@ -144,6 +144,81 @@ Zum **Keimen** braucht ein Samen Wasser, Luft und passende Wärme. Er quillt, di
 - Merkmale von Windblütlern :: Unscheinbare Blüten, viel leichter Pollen, kein Nektar
 - Was braucht ein Samen zum Keimen? :: Wasser, Luft und passende Wärme
 
+# Insekten
+id: insekten
+bereich: Tiere und Pflanzen
+stufe: 5-7
+kurz: Körperbau, Verwandlung und warum ohne Insekten viele Regale im Supermarkt leer wären.
+suche: Insekten, Biene, Honigbiene, Schmetterling, Maikäfer, Raupe, Puppe, Larve, Metamorphose, Außenskelett, Chitin, Tracheen, Facettenauge, Insektensterben, Spinne
+verwandt: bio/bluetenpflanzen, bio/wirbeltiere, bio/oekosystem
+
+Mehr als die Hälfte aller bekannten Tierarten sind Insekten. Beschrieben sind rund eine Million Arten, und jedes Jahr kommen neue dazu.
+
+## Woran du ein Insekt erkennst
+
+- **Drei Körperteile:** Kopf, Brust, Hinterleib
+- **Sechs Beine**, alle an der Brust
+- meist **vier Flügel** (zwei Paare), ebenfalls an der Brust. Fliegen und Mücken haben nur ein Paar.
+- zwei **Fühler** am Kopf
+
+> Fehler: Spinnen sind *keine* Insekten. Sie haben acht Beine, zwei Körperabschnitte und keine Fühler. Auch Asseln und Tausendfüßer gehören nicht dazu.
+
+## Ein Körper ganz anders als deiner
+
+| | Insekt | Mensch |
+|---|---|---|
+| Skelett | außen, aus **Chitin** | innen, aus Knochen |
+| Atmung | Röhren im Körper (**Tracheen**), Luft kommt durch Öffnungen an der Seite | Lunge |
+| Blutkreislauf | offen, das Blut umspült die Organe | geschlossen in Adern |
+| Augen | **Facettenaugen** aus vielen Einzelaugen | Linsenaugen |
+
+Der Panzer wächst nicht mit. Deshalb müssen sich Insekten **häuten**.
+
+## Zwei Arten der Verwandlung
+
+| Vollständige Metamorphose | Unvollständige Metamorphose |
+|---|---|
+| Ei, Larve, **Puppe**, fertiges Insekt | Ei, Larve, fertiges Insekt |
+| Larve sieht ganz anders aus | Larve ähnelt dem erwachsenen Tier |
+| Schmetterling, Käfer, Biene, Fliege | Heuschrecke, Libelle, Wanze |
+
+Die Larve eines Schmetterlings heißt **Raupe**. Sie frisst fast nur. In der Puppe baut sich der Körper völlig um.
+
+## Im Bienenstock
+
+Ein Volk der Honigbiene besteht im Sommer aus mehreren zehntausend Tieren.
+
+- **Königin:** legt Eier, bis zu 2.000 am Tag
+- **Arbeiterinnen:** Weibchen, die putzen, füttern, bauen, bewachen und sammeln
+- **Drohnen:** Männchen, begatten junge Königinnen
+
+Mit dem **Schwänzeltanz** zeigen Sammlerinnen den anderen Richtung und Entfernung einer Futterquelle.
+
+## Warum wir sie brauchen
+
+Insekten bestäuben Obst, Gemüse und Wildblumen, sie sind Futter für Vögel, Fledermäuse und Frösche, und sie zersetzen totes Material. In Schutzgebieten in Deutschland wurde gemessen, dass die Masse der fliegenden Insekten zwischen 1989 und 2016 um mehr als drei Viertel zurückging. Ursachen sind vor allem der Verlust von Lebensräumen, Pestizide und eintönige Landschaften.
+
+> Tipp: Schon ein Topf mit heimischen Wildblumen, eine wilde Ecke im Garten und weniger Licht in der Nacht helfen.
+
+## Aufgaben
+? Ein Tier hat acht Beine und keine Fühler. Ist es ein Insekt?
+! Nein. Insekten haben sechs Beine und zwei Fühler. Es ist wahrscheinlich eine Spinne.
+? Ordne die Entwicklung des Schmetterlings: Puppe, Ei, Falter, Raupe.
+! Ei, Raupe, Puppe, Falter. Das ist eine vollständige Metamorphose.
+? Warum müssen sich Insekten häuten, Menschen aber nicht?
+! Das Außenskelett aus Chitin wächst nicht mit. Es wird zu eng und muss abgestreift werden. Menschen haben ein Innenskelett, das mitwächst.
+? Ein Obstbauer spritzt ein Mittel, das alle Insekten tötet. Welche Folge kann das für seine Ernte haben?
+! Auch die Bestäuber sterben. Viele Blüten werden nicht bestäubt und bilden keine Früchte. Außerdem fehlen Nützlinge wie Marienkäfer, die Blattläuse fressen.
+
+## Karten
+- Drei Körperabschnitte der Insekten :: Kopf, Brust, Hinterleib
+- Zahl der Beine bei Insekten :: Sechs
+- Chitin :: Stoff, aus dem das Außenskelett besteht
+- Tracheen :: Atemröhren der Insekten
+- Vollständige Metamorphose :: Ei, Larve, Puppe, fertiges Insekt
+- Drei Gruppen im Bienenvolk :: Königin, Arbeiterinnen, Drohnen
+- Unterschied zu Spinnen :: Spinnen haben acht Beine, zwei Körperabschnitte und keine Fühler
+
 # Die Zelle: Bau und Organellen
 id: zelle
 bereich: Zellbiologie
@@ -192,6 +267,16 @@ Bakterien sind **Prokaryoten**. Sie haben keinen Zellkern, ihre meist ringförmi
 Nach der **Endosymbiontentheorie** stammen Mitochondrien und Chloroplasten von Bakterien ab, die einst in größere Zellen aufgenommen wurden. Dafür sprechen: eigene ringförmige DNA, eigene 70S-Ribosomen, eine doppelte Membran und die Vermehrung durch Teilung.
 
 ## Aufgaben
+? Welche drei Bestandteile hat eine Pflanzenzelle, die einer Tierzelle fehlen?
+! Zellwand, Chloroplasten (in grünen Teilen) und eine große Zentralvakuole.
+? Ordne von klein nach groß: Organ, Zelle, Organismus, Gewebe.
+! Zelle, Gewebe, Organ, Organismus.
+? Welche Aufgabe hat der Zellkern?
+! Er enthält die Erbinformation (DNA) und steuert damit die Vorgänge in der Zelle.
+? Warum färbt man Präparate von Mundschleimhautzellen mit Methylenblau?
+! Die Zellen sind fast durchsichtig. Der Farbstoff macht vor allem den Zellkern sichtbar.
+? Vergleiche die Zelle mit einer Fabrik: Was entspricht dem Zellkern, den Mitochondrien und der Zellmembran?
+! Der Zellkern ist die Leitung mit den Bauplänen, die Mitochondrien sind das Kraftwerk, die Zellmembran ist das Werkstor mit Kontrolle. Grenze des Vergleichs: Eine Zelle kann sich selbst teilen, eine Fabrik nicht.
 ? Unter dem Mikroskop siehst du eine Zelle mit Zellwand, Zellkern und großer Vakuole, aber ohne Chloroplasten. Kann es eine Pflanzenzelle sein?
 ! Ja. Chloroplasten gibt es nur in grünen Pflanzenteilen. Zellen der Zwiebelhaut oder der Wurzel haben keine, weil dort kein Licht hinkommt oder keine Fotosynthese nötig ist.
 ? Das Okular vergrößert 10-fach, das Objektiv 40-fach. Eine Zelle erscheint 2 cm groß. Wie groß ist sie wirklich?
@@ -210,6 +295,75 @@ Nach der **Endosymbiontentheorie** stammen Mitochondrien und Chloroplasten von B
 - Aufgabe des Golgi-Apparats :: Proteine verändern, sortieren und verpacken
 - Endosymbiontentheorie :: Mitochondrien und Chloroplasten stammen von aufgenommenen Bakterien ab
 - Gesamtvergrößerung beim Mikroskop :: Okular mal Objektiv
+
+# Bakterien, Pilze und Biotechnologie
+id: mikroorganismen
+bereich: Zellbiologie
+stufe: 8-10
+kurz: Winzige Helfer und Krankmacher: Bau von Bakterien, Vermehrung und wie sie Joghurt, Käse und Biogas herstellen.
+suche: Bakterien, Mikroorganismen, Hefe, Schimmelpilz, Biotechnologie, Gärung, Milchsäurebakterien, Joghurt, Sauerteig, Biogas, Antibiotika, Resistenz, Konservierung, Zweiteilung
+verwandt: bio/zelle, bio/immunsystem, bio/zellatmung, chemie/funktionelle-gruppen
+
+In deinem Darm leben ungefähr so viele Bakterien, wie dein Körper eigene Zellen hat. Die meisten schaden dir nicht, viele helfen.
+
+## Wer gehört dazu?
+
+| | Bakterien | Hefen und Schimmelpilze |
+|---|---|---|
+| Zellkern | nein, DNA liegt frei im Plasma | ja |
+| Größe | meist 1 bis 5 µm | Hefezelle etwa 5 bis 10 µm |
+| Aufbau | Einzeller, Zellwand aus Murein, oft Plasmide | Hefe einzellig, Schimmel mit Fäden (Hyphen) |
+
+> Fehler: **Viren** sind keine Lebewesen in diesem Sinn. Sie haben keinen eigenen Stoffwechsel und vermehren sich nur in Zellen.
+
+## Rasend schnell
+
+Bakterien vermehren sich durch **Zweiteilung**. Bei guten Bedingungen teilt sich das Darmbakterium *E. coli* etwa alle 20 Minuten. Nach $n$ Teilungen sind es $2^n$ Zellen.
+
+Nötig sind Nährstoffe, Wasser, passende Temperatur und passender pH-Wert. Manche brauchen Sauerstoff, für andere ist er Gift.
+
+## Helfer in Küche und Technik
+
+| Produkt | Wer? | Was passiert? |
+|---|---|---|
+| Joghurt, Sauerkraut | Milchsäurebakterien | Zucker wird zu Milchsäure, bei Milch gerinnt das Eiweiß |
+| Brot, Bier | Hefe | Zucker wird zu Ethanol und CO₂ |
+| Essig | Essigsäurebakterien | Ethanol wird mit Sauerstoff zu Essigsäure |
+| Biogas | mehrere Bakterien und Archaeen | Gülle und Pflanzenreste werden zu Methan und CO₂ |
+| Insulin | Bakterien oder Hefe mit eingebautem menschlichem Gen | stellen das Protein her |
+
+## Haltbar machen
+
+Alle Verfahren nehmen den Mikroorganismen etwas weg: Kühlen verlangsamt den Stoffwechsel, Trocknen, Salzen und Zuckern entziehen Wasser, Säure senkt den pH-Wert, Erhitzen tötet ab (**Pasteurisieren** bei Milch etwa 72 °C für mindestens 15 Sekunden).
+
+> Tipp: Schimmeliges Brot oder schimmelige Marmelade ganz wegwerfen. Die Fäden durchziehen das Lebensmittel weit über den sichtbaren Fleck hinaus.
+
+## Antibiotika und Resistenz
+
+Alexander Fleming entdeckte 1928, dass ein Schimmelpilz Bakterien hemmt: **Penicillin**. Wenige Bakterien sind durch Mutation zufällig unempfindlich. Werden Antibiotika oft oder falsch eingesetzt, überleben genau diese und vermehren sich. Resistenzgene können sie sogar über Plasmide weitergeben.
+
+## Aufgaben
+? Nenne zwei Unterschiede zwischen einer Bakterienzelle und einer Hefezelle.
+! Die Hefezelle hat einen Zellkern und Mitochondrien, die Bakterienzelle nicht. Außerdem ist sie größer.
+? Aus einem Bakterium werden bei 20 Minuten Teilungszeit wie viele in 2 Stunden?
+! 6 Teilungen: $2^6 = 64$
+? Du rührst einen Löffel Joghurt in warme Milch und hältst sie bei 42 °C. Erkläre, was über Nacht passiert.
+! Die Milchsäurebakterien vermehren sich und wandeln Milchzucker in Milchsäure um. Der pH-Wert sinkt, das Milcheiweiß gerinnt, die Milch wird dick und sauer.
+? Warum hält Marmelade lange, obwohl sie voller Nährstoffe ist?
+! Der viele Zucker bindet Wasser und entzieht es den Mikroorganismen. Das Einkochen hat vorher viele abgetötet.
+? Warum bekommt man gegen Grippe normalerweise kein Antibiotikum?
+! Grippe wird durch Viren ausgelöst. Antibiotika wirken nur gegen Bakterien.
+? Entstehen Resistenzen, *weil* Bakterien sich an das Antibiotikum gewöhnen? Erkläre richtig.
+! Nein. Resistente Bakterien entstehen zufällig durch Mutation oder bekommen ein Resistenzgen. Das Antibiotikum tötet die anderen und lässt die resistenten übrig. Das ist Selektion.
+
+## Karten
+- Vermehrung von Bakterien :: Zweiteilung
+- Plasmid :: Kleiner DNA-Ring in Bakterien, kann weitergegeben werden
+- Milchsäuregärung :: Zucker wird zu Milchsäure, etwa bei Joghurt
+- Alkoholische Gärung :: Hefe macht aus Zucker Ethanol und CO₂
+- Pasteurisieren :: Kurzes Erhitzen zum Abtöten von Keimen, bei Milch etwa 72 °C
+- Antibiotikum :: Wirkstoff gegen Bakterien, nicht gegen Viren
+- Biogas :: Vor allem Methan und CO₂ aus dem Abbau organischer Stoffe
 
 # Diffusion, Osmose und Stofftransport
 id: diffusion-osmose
@@ -329,6 +483,20 @@ p: 0.4545, 0
 Im Dunkeln gibt die Pflanze $\ce{CO2}$ ab, denn sie atmet. Am **Lichtkompensationspunkt** (im Diagramm markiert) gleichen sich Fotosynthese und Atmung aus. Bei starkem Licht flacht die Kurve ab, weil dann ein anderer Faktor begrenzt.
 
 ## Aufgaben
+? Nenne die drei Dinge, die eine Pflanze für die Fotosynthese braucht, und die zwei Produkte.
+! Sie braucht Licht, Wasser und Kohlenstoffdioxid (dazu Chlorophyll im Blatt). Es entstehen Glucose und Sauerstoff.
+? Durch welche Öffnungen kommt Kohlenstoffdioxid ins Blatt, und warum schließt die Pflanze sie an heißen Tagen?
+! Durch die Spaltöffnungen, meist an der Blattunterseite. Durch sie geht auch Wasserdampf verloren. Bei Hitze schützt das Schließen vor dem Austrocknen, allerdings kommt dann auch weniger $\ce{CO2}$ hinein.
+? Eine Wasserpest im beleuchteten Glas bildet Gasbläschen. Wie weist du nach, um welches Gas es sich handelt?
+! Man fängt das Gas auf und hält einen glimmenden Holzspan hinein. Flammt er auf, ist viel Sauerstoff da (Glimmspanprobe).
+? Du stellst die Lampe weiter von der Wasserpest weg. Was passiert mit der Zahl der Bläschen, und welche Größen musst du dabei gleich lassen?
+! Es werden weniger, weil weniger Licht ankommt. Gleich bleiben müssen zum Beispiel Temperatur, $\ce{CO2}$-Gehalt des Wassers und die Pflanze selbst. Sonst weißt du nicht, woran die Änderung liegt.
+? Stimmt das: *Pflanzen machen am Tag Fotosynthese und atmen nur nachts*?
+! Nein. Pflanzen atmen immer, auch am Tag. Bei genug Licht bildet die Fotosynthese aber mehr Sauerstoff, als die Atmung verbraucht.
+? Wie viel Mol Sauerstoff entstehen, wenn eine Pflanze 0,5 mol Glucose bildet?
+! Nach der Gleichung kommen auf 1 mol Glucose 6 mol Sauerstoff. Also $0{,}5 \cdot 6 = 3$ mol.
+? Eine Pflanze bekommt Wasser mit dem Isotop $\ce{^{18}O}$ und normales $\ce{CO2}$. Wo taucht das $\ce{^{18}O}$ zuerst auf?
+! Im freigesetzten Sauerstoff, denn er stammt aus der Spaltung des Wassers in der Lichtreaktion.
 ? Eine Pflanze steht im geschlossenen, beleuchteten Glasgefäß mit einer Maus. Warum kann das eine Zeit lang gut gehen?
 ! Die Pflanze liefert im Licht Sauerstoff und verbraucht $\ce{CO2}$, die Maus umgekehrt. Es funktioniert, solange die Pflanze netto genug Sauerstoff bildet. Nachts verbrauchen beide Sauerstoff.
 ? Ein Blatt wird teilweise mit Alufolie abgedeckt, belichtet, entfärbt und mit Iodlösung behandelt. Was siehst du?
@@ -395,6 +563,16 @@ $$ \ce{C6H12O6 -> 2C2H5OH + 2CO2} $$
 > Beispiel: Beim Sprint reicht der Sauerstoff nicht, die Muskeln bilden zusätzlich Lactat. Der Muskelkater am nächsten Tag kommt aber nicht vom Lactat, das ist nach etwa ein bis zwei Stunden abgebaut, sondern von feinen Rissen in den Muskelfasern.
 
 ## Aufgaben
+? Schreibe die Wortgleichung der Zellatmung auf.
+! Glucose + Sauerstoff werden zu Kohlenstoffdioxid + Wasser. Dabei wird Energie nutzbar, zum Teil als ATP.
+? In welchem Zellbestandteil findet der größte Teil der Zellatmung statt?
+! In den Mitochondrien. Nur die Glykolyse läuft im Zellplasma ab.
+? Keimende Erbsen stehen in einem geschlossenen Glas mit Kalkwasser. Es wird trüb. Warum?
+! Die Erbsen atmen und geben $\ce{CO2}$ ab. Es bildet mit Kalkwasser unlösliches Calciumcarbonat, das die Trübung verursacht.
+? Warum geht Hefeteig auf?
+! Hefe baut Zucker ab und bildet dabei $\ce{CO2}$. Die Gasblasen lockern den Teig. Bei der alkoholischen Gärung entsteht zusätzlich Ethanol, das beim Backen verdampft.
+? Bei einem Sprint bilden Muskeln Milchsäure. Welche Bedingung führt dazu, und wie viel ATP entsteht je Glucose?
+! Es kommt nicht schnell genug Sauerstoff nach beziehungsweise die Energie wird schneller gebraucht, als die Atmungskette liefert. Bei der Milchsäuregärung entstehen nur 2 ATP je Glucose.
 ? Vergleiche Fotosynthese und Zellatmung nach Ort, Ausgangsstoffen, Produkten und Energie.
 ! Fotosynthese: Chloroplast, aus $\ce{CO2}$ und Wasser werden Glucose und Sauerstoff, Lichtenergie wird chemisch gespeichert. Zellatmung: Plasma und Mitochondrium, aus Glucose und Sauerstoff werden $\ce{CO2}$ und Wasser, Energie wird in ATP und Wärme überführt.
 ? Hefe wächst mit Sauerstoff viel schneller und verbraucht dabei pro Zelle weniger Zucker. Erkläre.
@@ -534,6 +712,14 @@ Die Innenwand des Dünndarms ist in Falten gelegt, darauf sitzen **Zotten**, und
 > Beispiel: Kau ein Stück Brot zwei bis drei Minuten. Es schmeckt allmählich süß, weil Amylase die geschmacklose Stärke in Malzzucker spaltet.
 
 ## Aufgaben
+? Ordne den Weg der Nahrung: Dünndarm, Mund, Magen, Dickdarm, Speiseröhre.
+! Mund, Speiseröhre, Magen, Dünndarm, Dickdarm.
+? Warum schmeckt Brot süß, wenn du es lange kaust?
+! Das Enzym Amylase im Speichel spaltet Stärke in Malzzucker.
+? Wie weist du Stärke in einer Kartoffel nach?
+! Mit Iodlösung. Sie färbt sich blauschwarz.
+? Was passiert hauptsächlich im Dickdarm?
+! Dem Brei wird Wasser entzogen, Darmbakterien bauen Ballaststoffe ab.
 ? Ein Müsliriegel enthält 15 g Kohlenhydrate, 5 g Protein und 8 g Fett. Wie viel Energie liefert er ungefähr?
 ! $15 \cdot 17 + 5 \cdot 17 + 8 \cdot 37 = 255 + 85 + 296 = 636\ \text{kJ}$, das sind rund 150 kcal. Fast die Hälfte stammt aus dem Fett.
 ? Eine Person hat keine Gallenblase mehr. Was muss sie anfangs vielleicht beim Essen beachten?
@@ -601,6 +787,16 @@ Ein Erwachsener hat etwa 5 bis 6 Liter Blut. Gut die Hälfte ist **Plasma**, als
 In den Lungenbläschen und im Gewebe wechseln Sauerstoff und $\ce{CO2}$ allein durch [[bio/diffusion-osmose|Diffusion]] die Seite.
 
 ## Aufgaben
+? In welcher Herzhälfte fließt sauerstoffreiches Blut?
+! In der linken. Es kommt aus der Lunge und wird in den Körper gepumpt.
+? Was ist der Unterschied zwischen einer Arterie und einer Vene?
+! Arterien führen vom Herzen weg, Venen zum Herzen hin. Das hat nichts mit dem Sauerstoffgehalt zu tun: Die Lungenarterie führt sauerstoffarmes Blut.
+? Warum ist die Wand der linken Herzkammer dicker als die der rechten?
+! Die linke pumpt das Blut durch den ganzen Körper und braucht mehr Druck. Die rechte pumpt nur zur nahen Lunge.
+? Welcher Blutbestandteil hilft, wenn du dich schneidest?
+! Die Blutplättchen. Sie verklumpen und lösen die Gerinnung aus, dabei entsteht ein Netz aus Fibrin.
+? Miss deinen Puls 15 Sekunden lang. Du zählst 18 Schläge. Wie hoch ist er pro Minute?
+! $18 \cdot 4 = 72$ Schläge pro Minute.
 ? Bei 70 Schlägen pro Minute wirft die linke Kammer jeweils 70 mL Blut aus. Wie viel ist das pro Minute und pro Tag?
 ! $70 \cdot 70\ \text{mL} = 4900\ \text{mL} = 4{,}9\ \text{L}$ pro Minute. Pro Tag: $4{,}9 \cdot 1440 \approx 7056\ \text{L}$, also rund 7000 Liter.
 ? Ein Medikament wird in eine Armvene gespritzt und soll im Fuß wirken. Welchen Weg nimmt es?
@@ -898,6 +1094,81 @@ Ab etwa 85 Dezibel kann Lärm auf Dauer schaden. Kopfhörer schaffen oft mehr. L
 - Wo sitzen die Hörsinneszellen? :: In der Hörschnecke
 - Bogengänge :: Teil des Gleichgewichtssinns im Innenohr
 
+# Sucht und Suchtvorbeugung
+id: sucht
+bereich: Mensch
+stufe: 7-10
+kurz: Wie Abhängigkeit entsteht, was Alkohol, Nikotin, Cannabis und Bildschirme im Gehirn auslösen und wo es Hilfe gibt.
+suche: Sucht, Abhängigkeit, Drogen, Alkohol, Nikotin, Vape, Cannabis, Mediensucht, Glücksspiel, Belohnungssystem, Dopamin, Entzug, Prävention, Suchtberatung
+verwandt: bio/nervenzelle, psychologie/operantes-konditionieren, psychologie/stress
+
+Niemand fängt an, um süchtig zu werden. Trotzdem ist Sucht eine der häufigsten Krankheiten in Deutschland.
+
+## Was Sucht ist
+
+Sucht ist eine **Krankheit**, keine Charakterschwäche. Anzeichen sind:
+
+- starkes, kaum steuerbares Verlangen
+- **Kontrollverlust** über Beginn und Menge
+- **Toleranz:** für die gleiche Wirkung braucht man mehr
+- **Entzugserscheinungen:** körperlich (Zittern, Schwitzen) oder seelisch (Unruhe, Angst)
+- Schule, Freunde und Hobbys werden vernachlässigt
+- Weitermachen trotz schädlicher Folgen
+
+Es gibt **stoffgebundene** Süchte (Alkohol, Nikotin) und **Verhaltenssüchte** (Glücksspiel, Computerspiele).
+
+## Was im Gehirn passiert
+
+Im **Belohnungssystem** wird bei Schönem der Botenstoff **Dopamin** frei. Suchtmittel lösen besonders starke Signale aus. Mit der Zeit passt sich das Gehirn an: Normales macht weniger Freude, Auslöser wie ein Ort oder ein Geruch wecken Verlangen.
+
+> Merke: Das Gehirn reift bis etwa Mitte zwanzig. Zuletzt entwickelt sich der Teil fürs Planen und Bremsen. Deshalb ist früher Konsum besonders riskant.
+
+## Wichtige Stoffe
+
+| Stoff | Risiken |
+|---|---|
+| Alkohol | Unfälle, Vergiftung, Schäden an Leber und Gehirn, Krebs |
+| Nikotin (Zigarette, Vape) | macht schnell abhängig, schadet Gefäßen. Tabakrauch verursacht Krebs |
+| Cannabis | Probleme mit Gedächtnis und Antrieb, bei Veranlagung Psychosen |
+
+Gesetz: Tabak und E-Zigaretten sind unter 18 verboten, auch ohne Nikotin. Bier und Wein dürfen ab 16 gekauft werden, Schnaps ab 18. Cannabis ist seit 2024 nur für Erwachsene in Grenzen erlaubt.
+
+## Wie Sucht entsteht
+
+Drei Seiten wirken zusammen (**Suchtdreieck**): **Mensch** (Veranlagung, Selbstwert, Stress), **Mittel** (Wirkung, Verfügbarkeit) und **Umwelt** (Freunde, Familie, Werbung).
+
+## Was schützt
+
+- Dinge, die Spaß machen, und Menschen, denen man vertraut
+- Nein sagen üben: *Nein danke, ich will nicht* reicht, ohne Begründung
+- Gefühle benennen, statt sie zu betäuben
+
+> Tipp: Notfall nach viel Alkohol: Wer nicht mehr ansprechbar ist, kommt in die **stabile Seitenlage**. Ruf die **112** und bleib da.
+
+Hilfe gibt es kostenlos und anonym bei Suchtberatungsstellen oder der *Nummer gegen Kummer* für Kinder und Jugendliche: **116 111**. Das gilt auch, wenn jemand in deiner Familie trinkt. Du bist nicht schuld daran.
+
+## Aufgaben
+? Nenne drei Anzeichen für eine Sucht.
+! Zum Beispiel starkes Verlangen, Kontrollverlust und Entzugserscheinungen.
+? Stoffgebunden oder Verhaltenssucht? a) Nikotin, b) Sportwetten, c) Alkohol
+! a) stoffgebunden, b) Verhaltenssucht, c) stoffgebunden
+? Was bedeutet Toleranz bei einem Suchtmittel?
+! Der Körper gewöhnt sich daran. Für dieselbe Wirkung braucht man immer mehr.
+? Ordne dem Suchtdreieck zu: a) Clique, in der alle vapen, b) großer Stress, c) süßer Geschmack der Vapes.
+! a) Umwelt, b) Mensch, c) Mittel
+? Wann ist viel Zocken ein Hobby, wann wird es gefährlich?
+! Entscheidend ist nicht nur die Zeit. Warnzeichen sind Kontrollverlust, Lügen über die Dauer, zu wenig Schlaf, Vernachlässigen von Freunden und Schule und starke Unruhe ohne Spiel.
+? Ein Freund ist nach einer Feier nicht mehr wach zu bekommen, atmet aber. Was tust du?
+! Stabile Seitenlage, 112 rufen, zudecken, dabeibleiben und die Atmung prüfen. Nicht allein schlafen lassen und nicht aus Angst vor Ärger schweigen.
+
+## Karten
+- Kontrollverlust :: Man kann Beginn, Menge und Ende nicht mehr steuern
+- Toleranz :: Für die gleiche Wirkung wird mehr gebraucht
+- Dopamin :: Botenstoff im Belohnungssystem
+- Suchtdreieck :: Mensch, Mittel, Umwelt
+- Verhaltenssucht :: Sucht ohne Stoff, etwa Glücksspiel
+- Nummer gegen Kummer :: 116 111, kostenlos und anonym für Kinder und Jugendliche
+
 # Immunsystem und Impfung
 id: immunsystem
 bereich: Mensch
@@ -960,6 +1231,14 @@ Beim ersten Kontakt dauert es ein bis zwei Wochen, bis genug Antikörper da sind
 Manchmal irrt das System: Bei **Allergien** reagiert es auf harmlose Stoffe, bei **Autoimmunerkrankungen** wie Typ-1-Diabetes auf eigene Zellen. **HIV** befällt vor allem T-Helferzellen und legt damit die Schaltzentrale lahm. Unbehandelt führt das zu AIDS, mit Medikamenten lässt sich das Virus heute dauerhaft unterdrücken.
 
 ## Aufgaben
+? Nenne drei Barrieren, die Erreger draußen halten.
+! Zum Beispiel Haut, Schleimhäute mit Flimmerhärchen und Magensäure.
+? Was ist der Unterschied zwischen aktiver und passiver Immunisierung?
+! Aktiv: Der Körper bekommt Antigene und bildet selbst Antikörper und Gedächtniszellen, der Schutz hält lange. Passiv: Er bekommt fertige Antikörper, der Schutz wirkt sofort, aber nur Wochen.
+? Warum helfen Antibiotika nicht gegen eine Erkältung?
+! Erkältungen werden fast immer durch Viren ausgelöst. Antibiotika greifen Strukturen von Bakterien an, die Viren nicht haben.
+? Was ist an einer Allergie „falsch“?
+! Das Immunsystem bekämpft harmlose Stoffe wie Pollen, als wären sie gefährlich.
 ? Warum erkrankt man an Masern in der Regel nur einmal, an Grippe aber mehrfach?
 ! Das Masernvirus verändert die entscheidenden Antigene kaum, die Gedächtniszellen erkennen es wieder. Grippeviren verändern ihre Oberfläche laufend durch Mutationen, das Gedächtnis passt nicht mehr genau. Deshalb wird der Impfstoff jedes Jahr angepasst.
 ? Jemand tritt in einen rostigen Nagel und ist nicht gegen Tetanus geimpft. Welche Impfung ist sinnvoll?
@@ -978,6 +1257,91 @@ Manchmal irrt das System: Bei **Allergien** reagiert es auf harmlose Stoffe, bei
 - Aktive Impfung :: Körper bildet selbst Antikörper und Gedächtniszellen, lang anhaltend
 - Passive Impfung :: Fertige Antikörper, wirkt sofort, aber nur kurz
 - Warum helfen Antibiotika nicht gegen Viren? :: Viren haben keinen eigenen Stoffwechsel und keine Bakterienstrukturen als Angriffsziel
+
+# Hormone und Blutzucker
+id: hormone-blutzucker
+bereich: Mensch
+stufe: 9-12
+kurz: Wie Botenstoffe den Körper steuern, wie Insulin und Glukagon den Blutzucker regeln und was bei Diabetes passiert.
+suche: Hormone, Hormonsystem, Insulin, Glukagon, Blutzucker, Diabetes, Bauchspeicheldrüse, Regelkreis, negative Rückkopplung, Adrenalin, Schilddrüse, Thyroxin, Hypophyse
+verwandt: bio/pubertaet-und-zyklus, bio/verdauung, bio/nervenzelle, psychologie/stress
+
+Nach einem Glas Limonade steigt der Zucker im Blut, und zwei Stunden später ist er fast wieder wie vorher. Dafür sorgen winzige Mengen zweier Hormone.
+
+## Hormone und Nerven
+
+| | Hormone | Nerven |
+|---|---|---|
+| Signal | chemischer Stoff im Blut | elektrische Impulse, an Synapsen Botenstoffe |
+| Tempo | meist langsam, Sekunden bis Stunden | Millisekunden |
+| Wirkung | länger, auf alle passenden Zellen | kurz und gezielt |
+
+Hormone kommen mit dem Blut überall hin, wirken aber nur an Zellen mit dem passenden **Rezeptor**. Das heißt **Schlüssel-Schloss-Prinzip**.
+
+## Wichtige Drüsen
+
+| Drüse | Hormon | Aufgabe |
+|---|---|---|
+| Hypophyse | viele | steuert andere Drüsen, Wachstum |
+| Schilddrüse | Thyroxin | regelt den Energieumsatz, braucht Iod |
+| Nebennieren | Adrenalin, Cortisol | Stressreaktion |
+| Bauchspeicheldrüse | Insulin, Glukagon | Blutzucker |
+| Eierstöcke, Hoden | Östrogene, Testosteron | Entwicklung und Fortpflanzung |
+
+## Der Regelkreis
+
+Nüchtern liegt der Blutzucker bei Gesunden etwa zwischen 70 und 100 mg pro dl.
+
+```svg Insulin und Glukagon sind Gegenspieler.
+<svg viewBox="0 0 560 250">
+<rect class="s-a" x="190" y="100" width="180" height="50" rx="8"/><text class="s-tb" x="280" y="130" text-anchor="middle">Normalwert</text>
+<rect class="s-b" x="15" y="14" width="200" height="46" rx="8"/><text class="s-t" x="115" y="42" text-anchor="middle">Zucker zu hoch</text>
+<rect class="s-c" x="345" y="14" width="200" height="46" rx="8"/><text class="s-t" x="445" y="42" text-anchor="middle">Insulin</text>
+<rect class="s-b" x="345" y="190" width="200" height="46" rx="8"/><text class="s-t" x="445" y="218" text-anchor="middle">Zucker zu niedrig</text>
+<rect class="s-c" x="15" y="190" width="200" height="46" rx="8"/><text class="s-t" x="115" y="218" text-anchor="middle">Glukagon</text>
+<path class="s-line" d="M215 37H345M337 32L345 37L337 42M430 60L372 104M382 102L372 104L377 95M345 213H215M223 208L215 213L223 218M130 190L188 146M178 148L188 146L183 155"/>
+</svg>
+```
+
+- **Insulin** senkt den Blutzucker: Muskel- und Fettzellen nehmen Glucose auf, Leber und Muskeln speichern sie als **Glykogen**.
+- **Glukagon** erhöht ihn: Die Leber baut Glykogen wieder zu Glucose ab.
+
+> Merke: Weicht ein Wert ab, wird etwas ausgelöst, das der Abweichung *entgegenwirkt*. Das heißt **negative Rückkopplung**, wie bei einem Thermostat.
+
+## Diabetes
+
+In Deutschland leben rund 9,3 Millionen Menschen mit Diabetes (Angabe der Deutschen Diabetes Gesellschaft, 2026).
+
+| | Typ 1 | Typ 2 |
+|---|---|---|
+| Ursache | Das Immunsystem zerstört die Zellen, die Insulin bilden | Zellen reagieren schlechter auf Insulin (**Insulinresistenz**), später fehlt oft auch Insulin |
+| Beginn | oft in Kindheit und Jugend | meist später |
+| Anteil | wenige Prozent | etwa 95 % |
+| Behandlung | Insulin, ein Leben lang | Bewegung, Ernährung, Tabletten, teils Insulin |
+
+> Fehler: *Wer Diabetes hat, hat zu viel Zucker gegessen.* Bei Typ 1 stimmt das gar nicht. Bei Typ 2 spielen Veranlagung, Übergewicht und Bewegungsmangel zusammen.
+
+> Tipp: Zittern, Schwitzen, Verwirrtheit bei jemandem mit Diabetes können **Unterzucker** bedeuten. Ist die Person wach, hilft schnell Traubenzucker oder Saft. Ist sie bewusstlos: nichts einflößen, stabile Seitenlage, 112.
+
+## Aufgaben
+? Warum wirkt ein Hormon nur an bestimmten Zellen, obwohl es im ganzen Körper unterwegs ist?
+! Nur diese Zellen haben den passenden Rezeptor. An anderen findet das Hormon kein Schloss.
+? Beschreibe, was nach einem Brötchen mit Marmelade im Körper passiert.
+! Der Blutzucker steigt. Die Bauchspeicheldrüse gibt Insulin ab. Zellen nehmen Glucose auf, Leber und Muskeln speichern Glykogen. Der Blutzucker sinkt wieder, und es wird weniger Insulin abgegeben.
+? Welches Hormon wird bei einem langen Lauf ohne Essen vermehrt ausgeschüttet, und wozu?
+! Glukagon. Die Leber gibt dadurch Glucose ins Blut ab, damit der Blutzucker nicht zu weit sinkt.
+? Warum kann man Insulin nicht als normale Tablette schlucken?
+! Insulin ist ein Protein. Es würde im Magen und Darm verdaut, bevor es ins Blut gelangt. Deshalb wird es gespritzt oder über eine Pumpe gegeben.
+
+## Karten
+- Hormon :: Botenstoff, der mit dem Blut transportiert wird und an Rezeptoren wirkt
+- Insulin :: Senkt den Blutzucker
+- Glukagon :: Erhöht den Blutzucker
+- Glykogen :: Speicherform der Glucose in Leber und Muskeln
+- Negative Rückkopplung :: Die Reaktion wirkt der Abweichung entgegen
+- Typ-1-Diabetes :: Das Immunsystem zerstört die insulinbildenden Zellen
+- Typ-2-Diabetes :: Zellen reagieren schlechter auf Insulin
+- Wo entsteht Insulin? :: In der Bauchspeicheldrüse
 
 # Nervenzelle und Aktionspotenzial
 id: nervenzelle
@@ -1195,6 +1559,16 @@ Männer haben nur ein X-Chromosom. Ein rezessives Allel darauf wirkt sich deshal
 > Fehler: „Dominant“ heißt nicht „häufig“ oder „gesund“. Und 25 % Wahrscheinlichkeit bedeutet nicht, dass von vier Kindern genau eines betroffen ist. Bei jedem Kind wird neu gewürfelt.
 
 ## Aufgaben
+? Erkläre den Unterschied zwischen Genotyp und Phänotyp.
+! Der Genotyp ist die Kombination der Allele, etwa Aa. Der Phänotyp ist das Merkmal, das man sieht, etwa die Blütenfarbe.
+? Reinerbige rote (RR) und reinerbige weiße (rr) Pflanzen werden gekreuzt, Rot ist dominant. Wie sehen F1 und F2 aus?
+! F1: alle Rr und rot. F2 (Rr × Rr): 1 RR, 2 Rr, 1 rr, also 3 rote zu 1 weißen.
+? Bei der Wunderblume ergeben Rot und Weiß in der F1 Rosa. Welches Verhältnis erwartest du in der F2?
+! Der Erbgang ist intermediär. In der F2 gibt es 1 rot, 2 rosa, 1 weiß.
+? Eine Pflanze blüht rot (dominant). Wie findest du heraus, ob sie RR oder Rr ist?
+! Durch Rückkreuzung mit einer weißen Pflanze (rr). Sind alle Nachkommen rot, ist sie sehr wahrscheinlich RR. Tauchen weiße auf, ist sie Rr.
+? Wer bestimmt beim Menschen das Geschlecht des Kindes auf Chromosomenebene, und wie groß ist die Wahrscheinlichkeit für XX?
+! Die Samenzelle, denn sie trägt entweder ein X- oder ein Y-Chromosom, die Eizelle immer ein X. Die Wahrscheinlichkeit für XX ist etwa 50 %.
 ? Zwei Eltern haben die Blutgruppen A und B, ihr Kind hat 0. Welche Genotypen haben die Eltern, und welche Blutgruppen sind möglich?
 ! Das Kind hat 00, also trägt jeder Elternteil ein 0: A0 und B0. Mögliche Kinder: AB, A0, B0, 00, also Gruppen AB, A, B und 0 mit je 25 %.
 ? Person 5 im Stammbaum ist gesund. Mit welcher Wahrscheinlichkeit trägt sie das Allel a?
@@ -1480,6 +1854,14 @@ $$ p + q = 1, \qquad p^2 + 2pq + q^2 = 1 $$
 Weichen echte Werte davon ab, wirkt ein Evolutionsfaktor.
 
 ## Aufgaben
+? Erkläre den Unterschied zwischen Mutation und Selektion.
+! Mutationen sind zufällige Änderungen im Erbgut. Selektion wirkt nicht zufällig: Lebewesen mit günstigeren Merkmalen haben im Schnitt mehr Nachkommen.
+? Wie erklären Lamarck und Darwin den langen Hals der Giraffe?
+! Lamarck: Durch ständiges Strecken wurde er länger, und das wurde vererbt. Darwin: Die Halslänge war schon verschieden. Tiere mit längerem Hals hatten Vorteile und mehr Nachkommen.
+? Der Archaeopteryx hatte Federn, aber auch Zähne und eine lange Schwanzwirbelsäule. Warum ist er wichtig?
+! Er vereint Merkmale von Reptilien und Vögeln. Solche Mosaikformen belegen, dass Gruppen auseinander hervorgegangen sind.
+? Stammt der Mensch vom Schimpansen ab?
+! Nein. Beide haben gemeinsame Vorfahren, die vor mehreren Millionen Jahren lebten. Seitdem haben sich beide Linien weiterentwickelt.
 ? Formuliere evolutionsbiologisch richtig: „Der Birkenspanner wurde dunkel, weil die Bäume durch Ruß dunkel wurden.“
 ! Es gab durch Mutation bereits einzelne dunkle Falter. Auf rußigen Stämmen wurden sie seltener von Vögeln gefressen als helle und hatten mehr Nachkommen. Das Allel für dunkle Färbung wurde deshalb häufiger.
 ? Homolog oder analog? a) Grabhand des Maulwurfs und Grabbein der Maulwurfsgrille, b) Menschenarm und Pferdevorderbein.
@@ -1558,6 +1940,14 @@ Die **Lotka-Volterra-Regeln** beschreiben das Muster:
 Gelangt zu viel Dünger in einen See (**Eutrophierung**), vermehren sich Algen stark. Sterben sie ab, zersetzen Bakterien sie und verbrauchen dabei den Sauerstoff am Grund. Fische ersticken, der See kann „umkippen“. Artenreiche Systeme verkraften Störungen meist besser, weil mehrere Arten ähnliche Aufgaben übernehmen können.
 
 ## Aufgaben
+? Nenne je zwei biotische und abiotische Umweltfaktoren im Wald.
+! Biotisch: zum Beispiel Fressfeinde und Konkurrenten. Abiotisch: zum Beispiel Licht und Temperatur.
+? Ordne zu, ob Produzent, Konsument oder Destruent: Buche, Reh, Pilz am Totholz, Fuchs.
+! Buche: Produzent. Reh: Konsument 1. Ordnung. Pilz: Destruent. Fuchs: Konsument höherer Ordnung.
+? Warum wachsen Buschwindröschen im Laubwald schon im März?
+! Dann tragen die Bäume noch keine Blätter, und genug Licht erreicht den Boden.
+? Warum ist eine Nahrungskette selten länger als vier oder fünf Glieder?
+! Auf jeder Stufe wird nur rund ein Zehntel der Energie weitergegeben. Für noch eine Stufe bliebe zu wenig übrig.
 ? Gegeben ist die Kette Alge, Wasserfloh, Rotauge, Hecht. Die Algen binden 50 000 kJ. Wie viel kommt nach der 10-%-Regel beim Hecht an?
 ! Drei Übergänge: $50\,000 \cdot 0{,}1^3 = 50\ \text{kJ}$.
 ? In einem Garten werden Blattläuse und Marienkäfer mit einem Insektizid gleich stark dezimiert. Was erwartest du einige Wochen später?
@@ -1578,3 +1968,88 @@ Gelangt zu viel Dünger in einen See (**Eutrophierung**), vermehren sich Algen s
 - Dritte Lotka-Volterra-Regel :: Nach gleicher Verminderung erholt sich die Beute schneller
 - Eutrophierung :: Überdüngung eines Gewässers mit Algenblüte und Sauerstoffmangel
 - Energie und Stoffe im Vergleich :: Energie fließt einmal durch, Stoffe kreisen
+
+# Populationen und ihre Entwicklung
+id: populationen
+bereich: Ökologie
+stufe: 11-13
+kurz: Wachstumsmodelle, Räuber und Beute, Konkurrenz und Einnischung mit den Begriffen fürs Abitur.
+suche: Population, exponentielles Wachstum, logistisches Wachstum, Umweltkapazität, Lotka-Volterra, Räuber-Beute, Konkurrenzausschluss, ökologische Nische, Symbiose, Parasitismus, r-Strategen, K-Strategen
+verwandt: bio/oekosystem, bio/evolution, mathe/exponentielles-wachstum, bio/insekten
+
+Eine Bakterienzelle, die sich alle 20 Minuten teilt, hätte nach einem Tag rechnerisch mehr Nachkommen, als auf die Erde passen. In Wirklichkeit passiert das nie. Was bremst?
+
+## Begriffe
+
+Eine **Population** sind alle Individuen einer Art, die zur selben Zeit in einem Gebiet leben und sich miteinander fortpflanzen können.
+
+## Zwei Wachstumsmodelle
+
+```graph
+x: 0..10
+y: 0..12
+xname: Zeit
+f: 0.3*exp(0.8*x) | exponentiell
+f: 10/(1+32*exp(-0.8*x)) | logistisch
+```
+
+- **Exponentiell:** Die Wachstumsrate bleibt gleich, es gibt keine Grenze. Gilt nur kurz, etwa bei der Besiedlung eines neuen Lebensraums.
+- **Logistisch:** Mit wachsender Dichte werden Nahrung und Platz knapp. Die Kurve nähert sich der **Umweltkapazität** $K$.
+
+## Was die Dichte begrenzt
+
+| dichteabhängig | dichteunabhängig |
+|---|---|
+| Nahrung, Konkurrenz innerhalb der Art, ansteckende Krankheiten, spezialisierte Räuber | Klima, Unwetter, Brände |
+
+## Fortpflanzungsstrategien
+
+| | r-Strategen | K-Strategen |
+|---|---|---|
+| Nachkommen | viele, kaum Brutpflege | wenige, viel Brutpflege |
+| Lebensdauer | kurz | lang |
+| Beispiel | Blattlaus, Feldmaus | Elefant, Wal |
+
+Viele Arten liegen dazwischen.
+
+## Räuber und Beute
+
+Aus dem Modell von **Lotka und Volterra** folgen drei Regeln:
+
+1. Beide Populationen schwanken periodisch, die des Räubers zeitlich versetzt nach der Beute.
+2. Die Mittelwerte bleiben bei gleichen Bedingungen langfristig konstant.
+3. Werden beide gleich stark verringert, erholt sich die **Beute** schneller, ihr Mittelwert steigt vorübergehend.
+
+> Fehler: Das Modell ist stark vereinfacht. Es kennt nur zwei Arten und keine Verstecke, Krankheiten oder andere Nahrung. Auch die bekannten Daten zu Luchs und Schneeschuhhase lassen sich nicht allein damit erklären.
+
+## Beziehungen zwischen Arten
+
+| Beziehung | Wirkung | Beispiel |
+|---|---|---|
+| Konkurrenz | beide im Nachteil | zwei Vogelarten, gleiche Nahrung |
+| Räuber und Beute | einer profitiert | Fuchs und Maus |
+| Parasitismus | einer profitiert, Wirt wird geschädigt, meist nicht sofort getötet | Zecke und Reh |
+| Symbiose | beide profitieren | Pilz und Baumwurzel (Mykorrhiza) |
+
+**Konkurrenzausschlussprinzip:** Zwei Arten mit genau denselben Ansprüchen können nicht dauerhaft nebeneinander leben. **Einnischung** senkt die Konkurrenz, etwa durch andere Nahrung oder Jagdzeiten.
+
+> Merke: Die **ökologische Nische** ist kein Ort. Sie ist die Gesamtheit aller Ansprüche einer Art an ihre Umwelt, also eher ihr *Beruf* als ihre *Adresse*.
+
+## Aufgaben
+? Auf einer Insel werden 20 Kaninchen ausgesetzt. Beschreibe den erwarteten Verlauf der Populationsgröße.
+! Erst langsames, dann schnelles, fast exponentielles Wachstum. Danach bremsen Nahrungsmangel und Krankheiten, die Größe pendelt sich um die Umweltkapazität ein. Bei Überweidung kann sie auch einbrechen.
+? In einem Obstgarten tötet ein Insektizid Blattläuse und Marienkäfer gleich stark. Was sagt die dritte Lotka-Volterra-Regel voraus?
+! Die Blattläuse (Beute) erholen sich schneller, weil ihre Räuber fehlen. Es kann danach sogar mehr Blattläuse geben als vorher.
+? Zwei Pantoffeltierchen-Arten wachsen einzeln gut. Zusammen stirbt eine Art aus. Erkläre.
+! Beide nutzen dieselbe Nahrung am selben Ort. Nach dem Konkurrenzausschlussprinzip verdrängt die überlegene Art die andere.
+? Waldkauz und Mäusebussard fressen beide Mäuse. Warum leben sie im selben Gebiet?
+! Der Waldkauz jagt nachts, der Mäusebussard am Tag. Durch die zeitliche Trennung überschneiden sich ihre Nischen weniger.
+
+## Karten
+- Population :: Individuen einer Art in einem Gebiet, die eine Fortpflanzungsgemeinschaft bilden
+- Umweltkapazität K :: Größe einer Population, die ein Lebensraum auf Dauer trägt
+- Logistisches Wachstum :: Wachstum, das sich der Umweltkapazität annähert
+- Dichteabhängiger Faktor :: Wirkt stärker, je größer die Population ist, etwa Nahrungsmangel
+- Dritte Lotka-Volterra-Regel :: Nach gleicher Verringerung beider erholt sich die Beute schneller
+- Ökologische Nische :: Gesamtheit der Umweltansprüche einer Art
+- Symbiose :: Zusammenleben mit Vorteil für beide

@@ -120,6 +120,14 @@ Ein bloßes *Yes* oder *No* klingt schnell unhöflich. Greif das Hilfsverb auf:
 > Tipp: *Have got* und *have* sind verschieden: *Have you got a pen?* ohne *do*, aber *Do you have a pen?* mit *do*. Beides ist richtig.
 
 ## Aufgaben
+? Setze *do* oder *does* ein: a) ___ you like pizza? b) ___ he play chess? c) ___ they live here?
+! a) Do, b) Does, c) Do
+? Verbessere: *She doesn't likes milk.*
+! *She doesn't like milk.* Das -s steckt schon in *doesn't*.
+? Frage nach dem fett gedruckten Teil: *They meet **at six o'clock**.*
+! *When do they meet?* oder *What time do they meet?*
+? Antworte kurz und verneint: *Did you call him?*
+! *No, I didn't.*
 ? Bilde Fragen: a) *She plays tennis.* b) *They are happy.* c) *He went to London.*
 ! a) *Does she play tennis?* b) *Are they happy?* c) *Did he go to London?*
 ? Verneine: a) *I can cook.* b) *My dad works on Sundays.* c) *We saw a bear.*
@@ -414,6 +422,16 @@ Oft eröffnet das Perfect ein Thema, und die Einzelheiten folgen im Simple Past:
 > Tipp: Im amerikanischen Englisch hört man mit *already, just* und *yet* häufig auch das Simple Past: *Did you eat yet?* In der Schule bist du mit dem Perfect auf der sicheren Seite.
 
 ## Aufgaben
+? Bilde das simple past: go, see, buy, stop.
+! went, saw, bought, stopped
+? Bilde das present perfect: *she / finish / her homework*.
+! *She has finished her homework.*
+? Welche Signalwörter gehören zum simple past: yesterday, already, last year, ever, in 2020?
+! yesterday, last year, in 2020. *already* und *ever* stehen meist mit dem present perfect.
+? Verbessere: *I have seen him yesterday.*
+! *I saw him yesterday.* Ein abgeschlossener Zeitpunkt verlangt das simple past.
+? Setze ein: *___ you ever ___ (be) to London? Yes, I ___ (go) there in May.*
+! *Have you ever been to London? Yes, I went there in May.*
 ? *since* oder *for*? a) ___ last summer b) ___ ages c) ___ two o'clock d) ___ 45 minutes
 ! a) *since*, b) *for*, c) *since*, d) *for*. *Last summer* und *two o'clock* sind Startpunkte, *ages* und *45 minutes* eine Dauer.
 ? Setze ein: *I ___ (never, eat) sushi, but my brother ___ (try) it last week.*
@@ -546,6 +564,14 @@ Eine Bedingung aus der Vergangenheit kann Folgen in der Gegenwart haben. Dann mi
 > Fehler: *If* und *when* sind nicht dasselbe. *When I get home, I'll call you* heißt: Ich komme sicher nach Hause. *If I get home early* heißt: falls.
 
 ## Aufgaben
+? Welcher Typ? *If you heat ice, it melts.*
+! Typ 0: Beide Teile stehen im simple present, es gilt immer.
+? Setze ein: *If it ___ (rain) tomorrow, we ___ (stay) at home.*
+! *If it rains tomorrow, we will stay at home.* (Typ 1)
+? Setze ein: *If I ___ (be) you, I ___ (talk) to her.*
+! *If I were you, I would talk to her.* (Typ 2)
+? Übersetze: *Wenn ich das gewusst hätte, hätte ich dir geholfen.*
+! *If I had known that, I would have helped you.* (Typ 3)
 ? Setze ein und nenne den Typ: *If we ___ (leave) now, we will catch the train.*
 ! *If we **leave** now* ist Typ 1. Im Hauptsatz steht *will*, also gehört in den If-Satz das Simple Present.
 ? Bilde einen Satz vom Typ 2: *I don't have a car. I can't drive you home.*

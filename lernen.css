@@ -76,6 +76,8 @@
 #cards-hero[hidden] { display: none; }
 #cards-main { display: flex; flex-direction: column; min-width: 0; max-width: 760px; }
 #cards-main > * { min-width: 0; margin-left: 0; margin-right: 0; }
+.kd-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.k-lead { margin: 10px 4px 14px; color: var(--muted); font-size: 15px; }
 .k-today, .kd-head { display: flex; flex-direction: column; gap: 14px; margin: 0; }
 .k-today .btn, .kd-head .btn, .tc-home .btn, .tc-pick .btn { min-height: 50px; font-size: 17px; }
 .k-today-t { display: flex; align-items: baseline; gap: 10px; color: var(--muted); font-size: 16px; } .k-today-t .ui-num { color: var(--text); font-size: 44px; }
@@ -149,3 +151,4 @@ dialog.learn-dlg { overflow-x: hidden; }
   .k-mode { flex-direction: column; justify-content: center; gap: 8px; padding: 14px 4px 12px; text-align: center; }
   .k-mode b { font-size: 14.5px; } .k-mode:not(:disabled) small { display: none; }
 }
+@media (max-width: 420px) { .kd-tabs button { font-size: 14px; padding: 6px 2px; } }

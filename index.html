@@ -198,7 +198,6 @@
       <h1 id="view-title">Heute</h1>
       <button id="coin-btn" class="coin-btn" aria-label="Belohnungen" hidden><i data-ic="coins"></i><b id="coin-count">0</b><span id="streak-mini" class="streak-mini"></span></button>
       <button id="top-search" class="nc-icon nc-only-s" aria-label="Suchen"><i data-ic="search"></i></button>
-      <button id="plan-edit" class="btn plan-edit" hidden><i data-ic="pencil"></i> Bearbeiten</button>
       <button id="add-btn" class="nc-icon nc-add" aria-label="Neu" hidden><i data-ic="plus"></i></button>
       <button id="settings-btn" class="nc-icon nc-only-s" aria-label="Einstellungen" title="Einstellungen"><i data-ic="settings"></i></button>
     </div>
@@ -228,17 +227,20 @@
     </section>
 
     <!-- Üben: Karten, Quiz, Vokabeln, Pause -->
-    <section id="view-ueben" class="view" data-title="Lernen" hidden>
+    <section id="view-ueben" class="view" data-title="Üben" hidden>
       <div id="ueben-main"></div>
     </section>
 
     <!-- Stundenplan -->
-    <section id="view-timetable" class="view" data-title="Plan" hidden>
+    <section id="view-timetable" class="view" data-title="Stundenplan" hidden>
       <div id="tt-start" class="tt-start" hidden></div>
       <div class="segmented" id="tt-week" hidden></div>
+      <div id="tt-tools" class="tt-tools" hidden></div>
       <div id="tt-grid-wrap" class="tt-wrap"><div id="timetable" class="tt-grid"></div></div>
-      <h2 class="tt-mehr">Plan anpassen</h2>
-      <div id="tt-foot" class="ui-group tt-foot"></div>
+      <div id="tt-foot" class="tt-foot">
+        <button id="tt-share-class" class="btn"><i data-ic="users"></i> Mit Klasse teilen</button>
+      </div>
+
       <details class="card tt-set">
         <summary><i data-ic="palette" data-tile="var(--pink)"></i><span><b>Fächer und Farben</b><small>Farbe ändern und eintragen, was du mitbringst</small></span><i data-ic="chevron-down"></i></summary>
         <ul id="subjects-editor" class="list subj-list"></ul>
@@ -266,43 +268,40 @@
     </section>
 
     <!-- Hausaufgaben -->
-    <section id="view-homework" class="view" data-title="Plan" hidden>
+    <section id="view-homework" class="view" data-title="Hausaufgaben" hidden>
       <div id="homework-list"></div>
+      <div class="card hw-focus" id="hw-focus"></div>
     </section>
 
     <!-- Termine -->
-    <section id="view-events" class="view" data-title="Plan" hidden>
+    <section id="view-events" class="view" data-title="Tests und Termine" hidden>
       <div id="events-list"></div>
     </section>
 
     <!-- Noten -->
-    <section id="view-grades" class="view" data-title="Plan" hidden>
+    <section id="view-grades" class="view" data-title="Noten" hidden>
       <div class="hero grades-hero ring-hero" id="grades-hero"></div>
-      <div class="g-spalten">
-        <div id="grades-list"></div>
-        <div class="card" id="grades-chart-card">
-          <h2>Alle Fächer im Vergleich</h2>
-          <div id="grades-chart" class="g-chart big-chart"></div>
-          <p class="muted small" id="chart-hint"></p>
-          <details class="g-klapp" id="chart-wahl"><summary>Anderes Diagramm wählen<i data-ic="chevron-down"></i></summary>
-            <div class="chart-picker" id="chart-picker"></div>
-          </details>
-        </div>
+      <div class="card" id="grades-chart-card">
+        <h2>Deine Fächer</h2>
+        <div class="chart-picker" id="chart-picker"></div>
+        <p class="muted small" id="chart-hint"></p>
+        <div id="grades-chart" class="g-chart big-chart"></div>
       </div>
-      <details class="card g-klapp g-einst"><summary>Notensystem und Gewichtung<i data-ic="chevron-down"></i></summary>
-        <h3>Notensystem</h3>
+      <div id="grades-list" class="grades-grid"></div>
+      <div class="card">
+        <h2>Notensystem</h2>
         <div class="segmented" id="scale-switch">
           <button data-scale="noten">Noten 1–6</button>
           <button data-scale="punkte">Punkte 0–15</button>
         </div>
-        <h3>Gewichtung für alle Fächer</h3>
+        <h2 style="margin-top:14px">Gewichtung (für alle Fächer)</h2>
         <div class="weight-row">
           <span>Schriftlich <b id="w-s">50 %</b></span>
-          <input type="range" id="weight-default" min="0" max="100" step="5" aria-label="Anteil der schriftlichen Noten">
+          <input type="range" id="weight-default" min="0" max="100" step="5">
           <span>Mündlich <b id="w-m">50 %</b></span>
         </div>
         <p class="muted small">Einzelne Fächer kannst du anders gewichten: Tippe dazu auf das Fach.</p>
-      </details>
+      </div>
     </section>
 
     <!-- Meine Schrift (schrift.js, schrift-goodnotes.js, schrift.css) -->
@@ -457,12 +456,12 @@
     </section>
 
     <!-- Alles zum Ausprobieren und Üben (entdecken.js) -->
-    <section id="view-probieren" class="view" data-title="Ausprobieren" hidden>
+    <section id="view-probieren" class="view" data-title="Entdecken" hidden>
       <div id="probieren-main"></div>
     </section>
 
     <!-- Karteikarten -->
-    <section id="view-cards" class="view" data-title="Lernen" hidden>
+    <section id="view-cards" class="view" data-title="Karteikarten" hidden>
       <div class="hero cards-hero" id="cards-hero"></div>
       <div id="cards-main"></div>
     </section>
@@ -499,14 +498,14 @@
     <section id="view-latein" class="view" data-title="Latein" hidden><div id="latein-main"></div></section>
     <section id="view-kunst" class="view" data-title="Kunst" hidden><div id="kunst-main"></div></section>
     <section id="view-sport" class="view" data-title="Sport" hidden><div id="sport-main"></div></section>
-    <section id="view-tages" class="view" data-title="10 Fragen" hidden><div id="tages-main"></div></section>
+    <section id="view-tages" class="view" data-title="Challenge" hidden><div id="tages-main"></div></section>
     <section id="view-chemie" class="view" data-title="Chemie" hidden>
       <div id="chemie-main"></div>
     </section>
     <section id="view-bio" class="view" data-title="Biologie" hidden>
       <div id="bio-main"></div>
     </section>
-    <section id="view-spiele" class="view" data-title="Lernen" hidden>
+    <section id="view-spiele" class="view" data-title="Spiele-Ecke" hidden>
       <div id="spiele-main"></div>
     </section>
     <section id="view-mathe" class="view" data-title="Mathe" hidden>
@@ -637,32 +636,41 @@
   <nav class="nc-tabs" aria-label="Hauptbereiche">
     <button data-view="today" class="active"><i data-ic="house"></i><span>Heute</span></button>
     <button data-view="wissen"><i data-ic="library"></i><span>Lernen</span></button>
+    <button data-view="ueben"><i data-ic="layers"></i><span>Üben</span></button>
     <button data-view="timetable"><i data-ic="calendar-days"></i><span>Plan</span></button>
-    <button id="tab-menu" aria-label="Mehr" aria-expanded="false"><i data-ic="menu"></i><span>Mehr</span></button>
+    <button id="tab-menu" aria-label="Alle Bereiche" aria-expanded="false"><i data-ic="menu"></i><span>Mehr</span></button>
   </nav>
 
   <div class="nc-scrim" id="side-scrim" hidden></div>
-  <aside class="nc-nav" id="side-menu" aria-label="Menü">
+  <aside class="nc-nav" id="side-menu" aria-label="Alle Bereiche">
     <div class="nn-head">
       <button class="nn-brand" data-view="today" aria-label="NextClassmate, zur Startseite"><img src="icons/nc-klein-96.png" alt="" width="34" height="34"><span><b>NextClassmate</b><small class="nc-von">von M.O.L DOC</small></span></button>
       <button class="nc-icon nn-close" id="sm-toggle" aria-label="Menü schließen"><i data-ic="x"></i></button>
     </div>
     <button class="nn-search" id="nn-search"><i data-ic="search"></i><span>Suchen</span><kbd>/</kbd></button>
     <div class="nn-scroll">
-      <button class="nn-haupt" data-view="today"><i data-ic="house"></i><span>Heute</span></button>
-      <button class="nn-haupt" data-view="wissen"><i data-ic="library"></i><span>Lernen</span></button>
-      <button class="nn-haupt" data-view="timetable"><i data-ic="calendar-days"></i><span>Plan</span></button>
-      <hr class="nn-strich">
+      <button data-view="today"><i data-ic="house"></i><span>Heute</span></button>
+      <button data-view="wissen"><i data-ic="library"></i><span>Lernen</span></button>
+      <button data-fach="alle"><i data-ic="layout-grid"></i><span>Alle Fächer</span></button>
+      <button data-view="ueben"><i data-ic="layers"></i><span>Üben</span></button>
+      <button data-view="probieren"><i data-ic="shapes"></i><span>Entdecken</span></button>
+      <button data-view="spiele"><i data-ic="gamepad-2"></i><span>Spiele</span></button>
+      <button data-view="rewards"><i data-ic="trophy"></i><span>Belohnungen</span></button>
+      <p class="nn-sec">Planen</p>
+      <button data-view="timetable"><i data-ic="calendar-days"></i><span>Stundenplan</span></button>
+      <button data-view="homework"><i data-ic="notebook-pen"></i><span>Hausaufgaben</span></button>
+      <button data-view="events"><i data-ic="calendar-check"></i><span>Tests und Termine</span></button>
+      <button data-view="grades"><i data-ic="chart-column"></i><span>Noten</span></button>
+      <button data-view="klasse"><i data-ic="message-circle"></i><span>Klasse</span></button>
+      <p class="nn-sec">Werkzeuge</p>
       <button data-go="rechner"><i data-ic="calculator"></i><span>Rechner</span></button>
       <button data-view="font"><i data-ic="signature"></i><span>Meine Schrift</span></button>
       <button data-view="fokus"><i data-ic="timer"></i><span>Fokus-Timer</span></button>
-      <button data-view="klasse"><i data-ic="message-circle"></i><span>Klasse</span></button>
-      <button data-view="rewards"><i data-ic="trophy"></i><span>Belohnungen</span></button>
       <button data-hilfe><i data-ic="circle-help"></i><span>Hilfe</span></button>
-      <button data-view="settings"><i data-ic="settings"></i><span>Einstellungen</span></button>
     </div>
     <div class="nn-foot">
       <button class="nn-account" id="sm-account" aria-label="Mein Konto"><span class="nn-avatar" id="sm-avatar">?</span><span><b id="sm-acc-name">Gast</b><small id="sm-acc-user"></small></span></button>
+      <button class="nc-icon" data-view="settings" aria-label="Einstellungen"><i data-ic="settings"></i></button>
     </div>
   </aside>
 

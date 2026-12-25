@@ -486,10 +486,8 @@ darkQuery.addEventListener('change', applyTheme);
 let currentView = 'today';
 
 // Welcher Punkt in der Leiste zu welcher Seite gehört
-// Vier Hauptbereiche: Heute, Lernen, Plan und Mehr. Jede Seite gehört zu genau einem davon
-const NAV_PLAN = ['timetable', 'homework', 'events', 'grades'], NAV_MEHR = ['calc', 'font', 'fokus', 'klasse', 'rewards', 'settings'];
-const navGroup = (name) => name === 'today' ? 'today' : NAV_PLAN.includes(name) ? 'timetable' : NAV_MEHR.includes(name) ? 'mehr' : 'wissen';
-const isPractice = (name) => ['tages', 'probieren'].includes(name);
+const NAV_GROUP = { homework: 'timetable', events: 'timetable', grades: 'timetable', cards: 'ueben', tages: 'ueben', spiele: 'ueben', probieren: 'ueben', fokus: 'ueben', rewards: 'ueben' };
+const isPractice = (name) => ['cards', 'tages', 'spiele', 'probieren'].includes(name);
 let navReady = false; // erst nach dem Start wandern Seitenwechsel in den Verlauf, damit „Zurück“ funktioniert
 const viewHash = (name) => `#${name === 'wissen' && typeof wissenHash === 'function' ? wissenHash() : name === 'probieren' && typeof probierenHash === 'function' ? probierenHash() : name}`;
 function showView(name) {
@@ -497,16 +495,13 @@ function showView(name) {
   currentView = name;
   const v = $(`#view-${name}`);
   $$('.view').forEach((x) => (x.hidden = x !== v));
-  const bereich = navGroup(name);
-  $$('.nc-tabs button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === bereich));
-  $('#tab-menu').classList.toggle('active', bereich === 'mehr');
-  $$('.nc-nav button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === (bereich === 'mehr' ? name : bereich)));
+  $$('.nc-tabs button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === (NAV_GROUP[name] || name)));
+  $$('.nc-nav button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === (['cards', 'tages'].includes(name) ? 'ueben' : name)));
   $('.nc-nav [data-go="rechner"]').classList.toggle('active', name === 'calc');
   closeMenu();
   $('#view-title').textContent = v.dataset.title;
   document.body.dataset.view = name;
-  $('#add-btn').hidden = !(name === 'homework' || name === 'events' || name === 'cards');
-  $('#plan-edit').hidden = name !== 'timetable' || !hasOwnPlan();
+  $('#add-btn').hidden = !(name === 'homework' || name === 'events' || name === 'today' || name === 'cards');
   $('#coin-btn').hidden = !['rewards', 'spiele', 'tages'].includes(name);
   $('#top-back').hidden = true;
   const h = viewHash(name);
@@ -555,6 +550,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#side
 $$('.nc-nav button[data-view], .nc-tabs button[data-view]').forEach((b) => b.addEventListener('click', () => {
   if (b.dataset.view === 'wissen' && typeof wissenOpen === 'function') wissenOpen(); else showView(b.dataset.view);
 }));
+$$('.nc-nav button[data-fach]').forEach((b) => b.addEventListener('click', () => wissenOpen(b.dataset.fach)));
 $('.nc-nav [data-go="rechner"]').addEventListener('click', () => { if (typeof calc !== 'undefined' && calc.mode === 'sprint') { calc.mode = 'calc'; saveCalc?.(); } showView('calc'); });
 $('#settings-btn').addEventListener('click', () => showView('settings'));
 $$('.set-go').forEach((b) => b.addEventListener('click', () => showView(b.dataset.go)));
@@ -632,7 +628,7 @@ function render() {
   if (currentView === 'wissen' && typeof renderWissen === 'function') renderWissen();
   if (currentView === 'ueben' && typeof renderUeben === 'function') renderUeben();
   if (currentView === 'timetable') renderTimetable();
-  if (currentView === 'homework') renderHomework();
+  if (currentView === 'homework') { renderHomework(); renderHwFocus(); }
   if (currentView === 'events') renderEvents();
   if (currentView === 'settings') renderSettings();
   if (currentView === 'grades') renderGrades();
@@ -693,7 +689,7 @@ function renderTimetable() {
     }, `${w}-Woche${w === current ? ' (jetzt)' : ''}`)));
   }
   const empty = !Object.values(state.timetable).some((c) => c && c.subject);
-  $('#tt-start').hidden = !empty; $('#plan-edit').hidden = empty || currentView !== 'timetable'; $('#tt-grid-wrap').hidden = empty; $$('.tt-foot, .tt-mehr').forEach((x) => { x.hidden = empty; });
+  $('#tt-start').hidden = !empty; $('#tt-tools').hidden = empty; $('#tt-grid-wrap').hidden = empty; $('#tt-foot').hidden = empty;
   renderTimetableSettings();
   if (empty) { box.replaceChildren(); return; }
   // Raster: je Stunde eine Zeile, dazwischen eine Pausenzeile. Blöcke laufen über drei Zeilen
@@ -2116,6 +2112,9 @@ function renderGrades() {
         el('p', { class: 'date' }, scale === 'punkte' ? 'Punkteschnitt' : 'Notendurchschnitt'),
         best && el('p', { class: 'ring-best' }, `Stärkstes Fach: ${best.name}`),
         el('p', { class: 'hero-motivate' }, motivation(allGrades, total, scale)))),
+    allGrades.length > 0 && el('div', { class: 'chips' },
+      el('span', { class: 'chip' }, `${state.grades.filter((g) => (g.scale || 'noten') === scale).length} Noten`),
+      el('span', { class: 'chip' }, `${withAvg.length} von ${subjects.length} Fächern bewertet`)),
   ].filter(Boolean));
   $('#grades-hero').hidden = !allGrades.length;
   if (!subjects.length) {
@@ -2123,12 +2122,17 @@ function renderGrades() {
     return;
   }
   const leer = avgs.filter((a) => !a.count);
-  $('#grades-list').replaceChildren(...avgs.filter((a) => a.count).map((a) => el('button', { type: 'button', class: 'g-zeile', style: `--c:${subjectColor(a.name)}`, onclick: () => openGrades(a.name) },
-    el('span', { class: 'g-fach' }, el('b', { class: 'subj-tag' }, a.name),
-      el('span', { class: 'gc-chips' }, a.grades.slice(-6).map((g) => el('span', { class: `g-chip ${g.kind}`, title: g.kind === 'schriftlich' ? 'Schriftlich' : 'Mündlich' }, String(g.value)))),
-      el('small', {}, `Schriftlich ${fmtAvg(a.s, scale)} · Mündlich ${fmtAvg(a.m, scale)}`)),
+  $('#grades-list').replaceChildren(...avgs.filter((a) => a.count).map((a) => el('button', {
+    class: 'card grade-card', style: `--c:${subjectColor(a.name)}`, onclick: () => openGrades(a.name),
+  },
+  el('div', { class: 'gc-head' },
+    el('span', { class: 'subj-tag' }, a.name),
+    el('span', { class: 'spacer' }),
     a.grades.length > 1 && trendBadge(gradeTrend(a.grades, scale)),
-    el('b', { class: `g-avg ${avgClass(a.avg, scale)}` }, fmtAvg(a.avg, scale)), uiIcon('chevron-right', 'ui-chev'))),
+    el('b', { class: `g-avg ${avgClass(a.avg, scale)}` }, fmtAvg(a.avg, scale))),
+  a.grades.length > 0 && (() => { const d = el('div', { class: 'gc-chart' }); d.innerHTML = subjectMiniChart(a.grades, scale, subjectColor(a.name), a.avg); return d; })(),
+  el('div', { class: 'gc-sub muted small' }, `Schriftlich ${fmtAvg(a.s, scale)} · Mündlich ${fmtAvg(a.m, scale)}`),
+  el('div', { class: 'gc-chips' }, a.grades.map((g) => el('span', { class: `g-chip ${g.kind}` }, String(g.value)))))),
   ...(leer.length ? [el('section', { class: 'gc-leer' }, el('h2', {}, 'Noch ohne Note'), el('div', { class: 'hw-faecher' }, leer.map((a) => el('button', { type: 'button', style: `--c:${subjectColor(a.name)}`, onclick: () => openGrades(a.name) }, el('i'), a.name))))] : []));
 }
 
@@ -3334,12 +3338,21 @@ function checkAnswer(given, correct) {
 // Ansicht „Lernen“, Lernrunden und Kartenquiz: siehe karten.js
 
 /* ---------- Wochenrückblick ---------- */
+/* ---------- Fokus-Karte bei den Hausaufgaben ---------- */
+function renderHwFocus() {
+  const r = state.rewards;
+  $('#hw-focus').replaceChildren(
+    uiTile('timer', 'var(--indigo)'),
+    el('div', { class: 'ui-row-t' }, el('b', {}, 'Fokus-Timer'), el('small', {}, r.focusMinutes > 0 ? `Schon ${fmtDuration(r.focusMinutes)} geschafft` : 'Handy weg, Timer an')),
+    el('button', { type: 'button', class: 'btn small-btn', onclick: () => showView('fokus') }, 'Öffnen'));
+}
+
 /* ---------- Einführung (Tutorial) ---------- */
 const TUTORIAL_KEY = 'schulplaner.tutorial';
 const TUT_STEPS = [
   { art: 'hallo', title: 'Willkommen bei NextClassmate', text: 'Ich bin Nico. Hier findest du Erklärungen zu jedem Fach, kannst üben und deinen Schulalltag planen.' },
   { art: 'liest', title: 'Etwas nicht verstanden?', text: 'Tippe oben auf die Lupe und gib das Thema ein, zum Beispiel „Bruchrechnung“. Du bekommst eine Erklärung mit Beispielen und Aufgaben.' },
-  { art: 'zeigt', title: 'Nichts mehr vergessen', text: 'Unter „Plan“ stehen Stundenplan, Hausaufgaben, Tests und Noten. Auf „Heute“ siehst du dann, was ansteht. Wenn du nicht weiterweißt, findest du unter „Mehr“ die Hilfe.' },
+  { art: 'zeigt', title: 'Nichts mehr vergessen', text: 'Unter „Plan“ trägst du Stundenplan, Hausaufgaben und Tests ein. Auf „Heute“ siehst du dann, was ansteht. Wenn du nicht weiterweißt, findest du unter „Mehr“ die Hilfe.' },
 ];
 let tutStep = 0;
 function showTutorial(fromStart = true) {
@@ -4505,6 +4518,7 @@ setInterval(() => { if (currentView === 'today' && !document.querySelector('dial
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !document.querySelector('dialog[open]')) render(); });
 
 // Plan-Tab: Stundenplan mit einem Tipp für die ganze Klasse hochladen
+$('#tt-share-class').addEventListener('click', () => shareClassPlan());
 
 /* ---------- Ziehen zum Aktualisieren (wichtig in der Homescreen-App ohne Neu-laden-Knopf) ---------- */
 (function pullToRefresh() {

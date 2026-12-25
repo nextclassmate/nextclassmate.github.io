@@ -823,7 +823,7 @@ kurz: Zukunft und Bedingung ausdrücken: Formen von Futuro und Condicional und d
 suche: si Sätze, oraciones condicionales, condicional simple, imperfecto de subjuntivo, si tuviera, futuro simple, haría, pluscuamperfecto de subjuntivo
 verwandt: spanisch/subjuntivo, spanisch/indefinido-formen, englisch/if-saetze, franzoesisch/si-saetze
 
-*Si tuviera dinero, viajaría*: In fünf Wörtern stecken zwei Zeiten, die viele erst spät lernen. Beide lassen sich aus Formen ableiten, die du schon kennst.
+*Si tuviera dinero, viajaría*: In vier Wörtern stecken zwei Zeiten, die viele erst spät lernen. Beide lassen sich aus Formen ableiten, die du schon kennst.
 
 ## Futuro und Condicional
 
@@ -1001,7 +1001,7 @@ kurz: Spaniens Regionen und Sprachen, Lateinamerika im Überblick, Feste und Unt
 suche: Spanien Landeskunde, Lateinamerika, Hispanoamérica, Mexiko, Argentinien, Kolumbien, Inka, Maya, Azteken, Día de Muertos, vosotros ustedes, Katalanisch
 verwandt: spanisch/spanien-buergerkrieg-transicion, geschichte/entdeckungen, geo/europa-ueberblick
 
-Rund 500 Millionen Menschen haben Spanisch als Muttersprache, die meisten davon leben nicht in Spanien. In 20 Ländern und in Puerto Rico ist es Amtssprache. Das Land mit den meisten Sprechern ist Mexiko.
+Mehr als 500 Millionen Menschen haben Spanisch als Muttersprache, die meisten davon leben nicht in Spanien. In 20 Ländern und in Puerto Rico ist es Amtssprache. Das Land mit den meisten Sprechern ist Mexiko.
 
 ## Spanien
 

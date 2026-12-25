@@ -530,7 +530,7 @@ Fast alle unterschätzen, wie lange etwas dauert, auch wenn sie es schon oft erl
 | 3 und 2 | Nur die Fehler daraus | je 40 Min. |
 | 1 | Karten durchgehen, Tasche packen, schlafen | 20 Min. |
 
-Das sind zusammen etwa acht Stunden, verteilt auf elf Tage.
+Das sind zusammen etwa acht Stunden, verteilt auf zwölf Tage.
 
 > Merke: Plane Aufgaben statt Zeiten. „Fünf Aufgaben zur Kettenregel“ kannst du abhaken, „Mathe lernen“ nicht.
 

@@ -1709,7 +1709,7 @@ Jeder Bereich wird auf einen Wert zwischen 0 und 1 umgerechnet, der HDI ist ihr 
 
 > Merke: Durchschnittswerte verdecken Unterschiede **innerhalb** eines Landes, zwischen Stadt und Land, Arm und Reich, Frauen und Männern. Man nennt solche Ungleichheiten **Disparitäten**.
 
-Als extrem arm gilt nach der Weltbank, wer weniger als 3 Dollar Kaufkraft am Tag hat. 2024 betraf das rund 817 Millionen Menschen, etwa jeden Zehnten.
+Als extrem arm gilt nach der Weltbank, wer weniger als 3 Dollar Kaufkraft am Tag hat. 2024 betraf das rund 824 Millionen Menschen, etwa jeden Zehnten.
 
 Statt „Entwicklungsland“ sagt man heute oft **globaler Süden**. Das ist keine Himmelsrichtung, sondern beschreibt eine benachteiligte Stellung in der Weltwirtschaft.
 
@@ -2039,7 +2039,7 @@ kurz: Öffnung seit 1978, Sonderwirtschaftszonen, Küste und Inland, Bevölkerun
 suche: China, Sonderwirtschaftszone, Shenzhen, Deng Xiaoping, Neue Seidenstraße, Belt and Road, Ein-Kind-Politik, Wanderarbeiter, Hukou, Drei-Schluchten-Damm, Disparitäten, Joint Venture, Weltmacht
 verwandt: geo/globalisierung, geo/bevoelkerung, geo/stadtentwicklung, politik/internationale-sicherheit
 
-Shenzhen bestand um 1980 aus kleinen Orten und Reisfeldern. Heute leben dort über 17 Millionen Menschen, mehr als in Österreich und Slowenien zusammen.
+Shenzhen bestand um 1980 aus kleinen Orten und Reisfeldern. Heute leben dort rund 18 Millionen Menschen, mehr als in Österreich und Slowenien zusammen.
 
 ## Der Raum
 

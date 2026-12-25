@@ -54,9 +54,9 @@ function lsHoehe(x, z, berge) {
 
 /* ---------- Bühne: eine Fläche mit Kamera und Schildern ---------- */
 const LS_ECKEN = `#version 300 es
-in vec3 ort; in vec3 norm; uniform vec3 kam; uniform vec4 dreh; uniform vec2 linse; uniform float auf;
+in vec3 ort; in vec3 norm; uniform vec3 kam; uniform vec4 dreh; uniform vec2 linse; uniform float auf; uniform vec4 senke;
 out vec3 o; out vec3 n; out float weit;
-void main(){ o=ort; o.y*=auf; n=normalize(vec3(norm.x*auf,1.,norm.z*auf)); vec3 p=o-kam;
+void main(){ o=ort; vec2 s=ort.xz-senke.xy; o.y*=auf*(1.-senke.w*exp(-dot(s,s)/(senke.z*senke.z))); n=normalize(vec3(norm.x*auf,1.,norm.z*auf)); vec3 p=o-kam;
  p=vec3(p.x*dreh.y-p.z*dreh.x,p.y,p.x*dreh.x+p.z*dreh.y); p=vec3(p.x,p.y*dreh.w-p.z*dreh.z,p.y*dreh.z+p.z*dreh.w); weit=length(o-kam);
  gl_Position=vec4(p.x*linse.x,p.y*linse.y,p.z*1.002-.1,p.z); }`;
 const LS_FARBE = `#version 300 es
@@ -79,7 +79,19 @@ void main(){ vec3 r=normalize(vec3(q/linse,1.)); r=vec3(r.x,r.y*dreh.w+r.z*dreh.
  vec2 w=vec2(atan(r.x,r.z),asin(r.y))*46., g=floor(w), m=fract(w)-.5; float s=z(g); vec2 v=(vec2(z(g+7.),z(g+13.))-.5)*.7; float d=length(m-v);
  c+=vec3(.85,.9,1.)*step(.86,s)*(1.-smoothstep(.02,.075,d))*smoothstep(.03,.2,e)*(.35+.65*z(g+3.))*(.75+.25*sin(zeit*1.3+s*90.));
  float a=0.; for(int i=0;i<3;i++){ float k=float(i), y=.24+.075*k+.035*sin(r.x*(4.+k)+zeit*.12+k*2.)+.02*sin(r.x*11.-zeit*.2+k); float u=r.y-y; float hell=(.6+.4*sin(r.x*(34.+9.*k)+zeit*.35+k*4.))*smoothstep(.1,.9,.5+.5*sin(r.x*3.1+k*1.9+zeit*.1)); a+=smoothstep(-.03,.012,u)*exp(-max(0.,u)*(13.-k*2.))*hell; }
- c+=mix(blau,vec3(.25,1.,.8),.62)*a*.5; f=vec4(c,1.); }`;
+ c+=mix(blau,vec3(.25,1.,.8),.62)*a*.5;
+ float nr=floor(zeit/3.7), tt=fract(zeit/3.7)*3.7; vec2 von=vec2(z(vec2(nr,3.))*.9-.35,.42+.2*z(vec2(nr,9.))), ri=normalize(vec2(-.86,-.36)), rel=vec2(r.x,r.y)-von-ri*tt*.75; float l=-dot(rel,ri), qq=abs(dot(rel,vec2(-ri.y,ri.x)));
+ c+=vec3(.9,.96,1.)*step(0.,l)*exp(-l*13.)*(1.-smoothstep(.4,1.3,qq/max(fwidth(qq),1e-5)))*(1.-smoothstep(.55,.95,tt))*step(.02,zeit); f=vec4(c,1.); }`;
+// Lichter: Strahlen über den Gipfeln und Funken, die auf dem Weg nach vorn ziehen
+const LS_L_ECKEN = `#version 300 es
+in vec3 ort; in vec4 art; uniform vec3 kam; uniform vec4 dreh; uniform vec2 linse; uniform float dpr; out vec4 a;
+void main(){ a=art; vec3 p=ort-kam; p=vec3(p.x*dreh.y-p.z*dreh.x,p.y,p.x*dreh.x+p.z*dreh.y); p=vec3(p.x+(art.x<2.?art.x*art.w:0.),p.y*dreh.w-p.z*dreh.z,p.y*dreh.z+p.z*dreh.w);
+ gl_Position=vec4(p.x*linse.x,p.y*linse.y,p.z*1.002-.1,p.z); gl_PointSize=clamp(art.w*dpr*linse.y*30./max(.4,p.z),1.,26.*dpr); }`;
+const LS_LICHT = `#version 300 es
+precision highp float; in vec4 a; out vec4 f; uniform vec3 blau; uniform bool punkt;
+void main(){ vec3 c=mix(mix(blau,vec3(.8,.9,1.),.65),vec3(1.,.82,.25),a.z); float k;
+ if(punkt){ float d=length(gl_PointCoord-.5)*2.; k=(1.-smoothstep(.22,.34,d))+.35*exp(-d*d*5.)*(1.-d); } else { float q=abs(a.x); k=((1.-smoothstep(.1,.2,q))+.35*exp(-q*q*7.)*(1.-q))*(1.-a.y)*(1.-a.y); }
+ f=vec4(c*max(0.,k)*(punkt?a.y:.8),0.); }`;
 
 function lsBuehne(box, liste, { flug = false, tippen, weit } = {}) {
   const flaeche = el('canvas', { 'aria-hidden': 'true' }), schilder = el('div', { class: 'ls-schilder' }), gl = flaeche.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'low-power' });
@@ -102,10 +114,13 @@ function lsBuehne(box, liste, { flug = false, tippen, weit } = {}) {
   // Der höchste Gitterpunkt am Berg, dort steht das Schild
   const gipfel = berge.map((b) => { let best = [b.x, 0, b.z]; for (let j = 0; j <= NZ; j++) if (Math.abs(laengs(j) - b.z) < 0.4) for (let i = 0; i <= NX; i++) if (Math.abs(quer(i) - b.x) < 0.4 && an(i, j) > best[1]) best = [quer(i), an(i, j), laengs(j)]; return best; });
 
-  const bau = (v, f) => { const p = gl.createProgram(); [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].forEach(([art, s]) => { const x = gl.createShader(art); gl.shaderSource(x, s); gl.compileShader(x); gl.attachShader(p, x); }); gl.bindAttribLocation(p, 0, 'ort'); gl.bindAttribLocation(p, 1, 'norm'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(`Landschaft: ${gl.getProgramInfoLog(p)}`); const cache = {}; return { p, u: (n) => (cache[n] ??= gl.getUniformLocation(p, n)) }; };
-  const land = bau(LS_ECKEN, LS_FARBE), himmel = bau(LS_H_ECKEN, LS_HIMMEL);
+  const bau = (v, f, zwei = 'norm') => { const p = gl.createProgram(); [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].forEach(([art, s]) => { const x = gl.createShader(art); gl.shaderSource(x, s); gl.compileShader(x); gl.attachShader(p, x); }); gl.bindAttribLocation(p, 0, 'ort'); gl.bindAttribLocation(p, 1, zwei); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(`Landschaft: ${gl.getProgramInfoLog(p)}`); const cache = {}; return { p, u: (n) => (cache[n] ??= gl.getUniformLocation(p, n)) }; };
+  const land = bau(LS_ECKEN, LS_FARBE), himmel = bau(LS_H_ECKEN, LS_HIMMEL), licht = bau(LS_L_ECKEN, LS_LICHT, 'art');
   const vLand = gl.createVertexArray(); gl.bindVertexArray(vLand); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, P, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, I, gl.STATIC_DRAW);
   const vHimmel = gl.createVertexArray(); gl.bindVertexArray(vHimmel); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  // Strahlen: x quer, y Höhe im Strahl, z gelb, w halbe Breite; Funken: x = 2, y Helligkeit, w Größe
+  const strahl = (b, i, ab) => { if (b.klein) return []; const [x, y, z] = gipfel[i], e = (q, h) => [x, y + ab + h * 5, z, q, h, b.naechster ? 1 : 0, 0.09]; return [e(-1, 0), e(1, 0), e(-1, 1), e(1, 0), e(1, 1), e(-1, 1)].flat(); };
+  const FUNKEN = 150, funken = new Float32Array(FUNKEN * 7), vLicht = gl.createVertexArray(), pLicht = gl.createBuffer(); gl.bindVertexArray(vLicht); gl.bindBuffer(gl.ARRAY_BUFFER, pLicht); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 28, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 28, 12);
   gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
 
   const probe = el('i', { style: 'color: var(--r1, #4d68ff)' }); box.append(probe);
@@ -113,7 +128,8 @@ function lsBuehne(box, liste, { flug = false, tippen, weit } = {}) {
   const tafeln = berge.map((b) => { const k = el(tippen ? 'button' : 'div', { ...(tippen && { type: 'button', onclick: () => tippen(b) }), class: `ls-tafel ${b.klein ? 'klein' : ''} ${b.naechster ? 'naechster' : ''}` }, el('b', {}, b.name), el('span', {}, b.wann)); schilder.append(k); return k; });
 
   const STRECKE = Math.max(0, letzter - LS_START - (flug ? 1 : 0)), naechster = berge.findIndex((b) => b.naechster);
-  let bild = 0, start = 0, zuletzt = 0, cam = 0, ziel = 0, welleAb = -1e9, sichtbar = true, aus = false, tag = null;
+  const erledigt = flug ? berge.findIndex((b) => b.klein) : -1;
+  let weg = 0, wegZiel = 0, wegAb = 0, bild = 0, start = 0, zuletzt = 0, cam = 0, ziel = 0, welleAb = -1e9, sichtbar = true, aus = false, tag = null;
   function malen(t) {
     const W = box.clientWidth, HH = box.clientHeight; if (!W || !HH) return;
     const dpr = Math.min(2, devicePixelRatio || 1), w = Math.round(W * dpr), h = Math.round(HH * dpr); if (flaeche.width !== w || flaeche.height !== h) { flaeche.width = w; flaeche.height = h; }
@@ -124,15 +140,28 @@ function lsBuehne(box, liste, { flug = false, tippen, weit } = {}) {
     const alt = (t - welleAb) * 5.5;
     gl.viewport(0, 0, w, h); gl.clear(gl.DEPTH_BUFFER_BIT);
     gl.useProgram(land.p); gl.uniform3f(land.u('kam'), kx, ky, kz); gl.uniform4fv(land.u('dreh'), [dreh[0], dreh[1], -dreh[2], dreh[3]]); gl.uniform2fv(land.u('linse'), linse); gl.uniform1f(land.u('auf'), auf); gl.uniform3fv(land.u('blau'), blau); gl.uniform1f(land.u('welle'), alt > 0 && alt < 22 ? alt : -99);
+    const ge = gipfel[erledigt]; gl.uniform4f(land.u('senke'), ge ? ge[0] : 0, ge ? ge[2] : 0, 0.8, weg * 0.94);
     const g0 = gipfel[naechster]; gl.uniform4f(land.u('ziel'), g0 ? g0[0] : 0, g0 ? g0[2] : 0, 1.6, g0 ? 1 : 0);
     gl.bindVertexArray(vLand); gl.drawElements(gl.TRIANGLES, I.length, gl.UNSIGNED_INT, 0);
     gl.useProgram(himmel.p); gl.uniform4fv(himmel.u('dreh'), [dreh[0], dreh[1], -dreh[2], dreh[3]]); gl.uniform2fv(himmel.u('linse'), linse); gl.uniform1f(himmel.u('zeit'), ruhig ? 3 : t); gl.uniform3fv(himmel.u('blau'), blau); gl.bindVertexArray(vHimmel); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    // Lichter: über allem, aber hinter den Bergen verdeckt
+    for (let i = 0; i < FUNKEN; i++) {
+      const r1 = lsZufall(i, 1), r2 = lsZufall(i, 2), aufWeg = i % 3 > 0, L = 16, z = kz + 0.8 + (((r1 * L + (ruhig ? 0 : t) * (aufWeg ? 1.1 + r2 * 0.9 : 0.12) - kz) % L) + L) % L;
+      const x = aufWeg ? lsWeg(z) + (r2 - 0.5) * 0.34 : (r2 - 0.5) * 9, y = hoehe(x, z) * auf + (aufWeg ? 0.05 : 0.25 + lsZufall(i, 3) * 2 + Math.sin(t * 0.5 + i) * 0.1), rand = Math.min(1, (z - kz - 0.8) / 1.5, (kz + 0.8 + L - z) / 5);
+      funken.set([x, y, z, 2, rand * auf * (aufWeg ? 0.95 : 0.4 + 0.3 * Math.sin(t * 2 + i * 3)), aufWeg && i % 7 === 0 ? 1 : 0, aufWeg ? 1.35 : 0.7], i * 7);
+    }
+    gl.useProgram(licht.p); gl.uniform3f(licht.u('kam'), kx, ky, kz); gl.uniform4fv(licht.u('dreh'), [dreh[0], dreh[1], -dreh[2], dreh[3]]); gl.uniform2fv(licht.u('linse'), linse); gl.uniform3fv(licht.u('blau'), blau); gl.uniform1f(licht.u('dpr'), dpr);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); gl.bindVertexArray(vLicht); gl.bindBuffer(gl.ARRAY_BUFFER, pLicht);
+    // Der Strahl beginnt über dem Schild, damit er nicht durch die Schrift läuft
+    const strahlenDaten = new Float32Array(berge.flatMap((b, i) => strahl(b, i, tafeln[i].classList.contains('da') ? (tafeln[i].offsetHeight + 4) * 2 * Math.max(0.5, gipfel[i][2] - kz) / (linse[1] * HH) : 0)));
+    if (auf > 0.97 && strahlenDaten.length) { gl.uniform1i(licht.u('punkt'), 0); gl.bufferData(gl.ARRAY_BUFFER, strahlenDaten, gl.DYNAMIC_DRAW); gl.drawArrays(gl.TRIANGLES, 0, strahlenDaten.length / 7); }
+    gl.uniform1i(licht.u('punkt'), 1); gl.bufferData(gl.ARRAY_BUFFER, funken, gl.DYNAMIC_DRAW); gl.drawArrays(gl.POINTS, 0, FUNKEN); gl.depthMask(true); gl.disable(gl.BLEND);
     // Schilder über den Gipfeln; verdeckte und überlappende bleiben weg, bis man näher ist
     const text = box.parentElement.querySelector('.ls-oben, .ls-text'), belegt = text ? [{ l: 0, r: text.offsetLeft + text.offsetWidth, o: 0, u: text.offsetTop + text.offsetHeight }] : [];
     gipfel.map((g, i) => ({ g, i, tief: g[2] - kz })).sort((a, b) => a.tief - b.tief).forEach(({ g, i, tief }) => {
-      const k = tafeln[i], y0 = g[1] * auf + 0.03; let x = g[0] - kx, y = y0 - ky, z = g[2] - kz;
+      const k = tafeln[i], y0 = g[1] * auf * (i === erledigt ? 1 - weg * 0.8 : 1) + 0.03; let x = g[0] - kx, y = y0 - ky, z = g[2] - kz;
       [x, z] = [x * dreh[1] - z * dreh[0], x * dreh[0] + z * dreh[1]]; [y, z] = [y * dreh[3] + z * dreh[2], -y * dreh[2] + z * dreh[3]];
-      const X = (x * linse[0] / z * 0.5 + 0.5) * W, Y = (0.5 - y * linse[1] / z * 0.5) * HH; let da = z > 1.1 && X > 24 && X < W - 24 && Y > 90 && Y < HH - 30 && (ruhig || t > 1.1);
+      const X = (x * linse[0] / z * 0.5 + 0.5) * W, Y = (0.5 - y * linse[1] / z * 0.5) * HH; let da = z > 1.1 && X > 24 && X < W - 24 && Y > 90 && Y < HH - 30 && !(i === erledigt && weg > 0.97) && (ruhig || t > 1.1);
       for (let s = 0.15; da && s < 0.92; s += 0.045) { const r = 1 - s; if (hoehe(g[0] * r + kx * s, g[2] * r + kz * s) * auf > y0 * r + ky * s + 0.05) da = false; }
       const bw = k.offsetWidth, bh = k.offsetHeight, Xm = Math.min(W - bw / 2 - 8, Math.max(bw / 2 + 8, X)), o = { l: Xm - bw / 2, r: Xm + bw / 2, o: Y - bh, u: Y };
       if (da && belegt.some((q) => o.l < q.r + 4 && o.r > q.l - 4 && o.o < q.u && o.u > q.o)) da = false;
@@ -149,6 +178,9 @@ function lsBuehne(box, liste, { flug = false, tippen, weit } = {}) {
       // Hin langsam, zurück schneller: weiche Kehre an beiden Enden
       const dauer = STRECKE * 1.25 + 4, s = Math.max(0, t - 2.2) % (dauer * 1.5), q = s < dauer ? s / dauer : 1 - (s - dauer) / (dauer * 0.5); cam = STRECKE * (0.5 - 0.5 * Math.cos(Math.PI * q));
       if (t - welleAb > 6.5) welleAb = t;
+      // Kurz nach dem Losfliegen sind die Aufgaben geschafft: Der Hügel versinkt und kommt erst bei der Rückkehr wieder
+      const fertig = s < dauer ? cam > 0.25 : cam > 0.6; if (erledigt >= 0 && fertig !== !!wegZiel) { wegZiel = fertig ? 1 : 0; tafeln[erledigt].classList.toggle('fertig', fertig); $('span', tafeln[erledigt]).textContent = fertig ? 'erledigt' : berge[erledigt].wann; wegAb = t; }
+      weg += (wegZiel - weg) * (t - wegAb > 1.1 || !wegZiel ? Math.min(1, dt * 1.6) : 0);
     } else cam = ruhig ? ziel : cam + (ziel - cam) * Math.min(1, dt * 7);
     malen(t);
     // Auf „Heute“ kommt das Bild nach ein paar Sekunden zur Ruhe, das schont den Akku
@@ -169,8 +201,8 @@ const lsAn = () => MIT_PREMIUM && hatPremium() && state.settings.heuteBild === '
 function lsWahl() {
   const an = lsAn(), knopf = (aktiv, name, inhalt, tun) => el('button', { type: 'button', 'aria-pressed': String(aktiv), 'aria-label': name, title: name, onclick: tun }, inhalt);
   const setz = (v) => { if (v) state.settings.heuteBild = v; else delete state.settings.heuteBild; save(); renderToday(); $('.ls-schalter [aria-pressed="true"]')?.focus({ preventScroll: true }); };
-  return el('div', { class: 'ls-schalter', role: 'group', 'aria-label': 'Ansicht' }, knopf(!an, 'Ringe', uiIcon('target'), () => an && setz('')),
-    knopf(an, hatPremium() ? 'Landschaft' : 'Landschaft, kommt mit Premium', [uiIcon('mountain'), !hatPremium() && pmZeichen(true)].filter(Boolean), () => (hatPremium() ? !an && setz('land') : lsVorschau())));
+  return el('div', { class: 'ls-schalter', role: 'group', 'aria-label': 'Ansicht' }, knopf(!an, 'Ringe', el('i', { class: 'ls-ringe' }), () => an && setz('')),
+    knopf(an, hatPremium() ? 'Landschaft' : 'Landschaft, kommt mit Premium', [el('i', { class: 'ls-bildchen' }), !hatPremium() && pmZeichen(true)].filter(Boolean), () => (hatPremium() ? !an && setz('land') : lsVorschau())));
 }
 
 /* ---------- Mit Premium: der Kopf von „Heute“ als Landschaft ---------- */

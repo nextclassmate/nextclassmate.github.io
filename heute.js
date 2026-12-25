@@ -53,15 +53,18 @@ function dayStatus(now) {
   const tag = held.map((l) => ({ n: subj(l), a: T(l)[0], b: T(l)[1] }));
   const cur = held.find((l) => { const [a, b] = T(l); return mins >= a && mins < b; });
   const next = held.find((l) => T(l)[0] > mins);
+  // Was danach kommt, für die Zeile unter den Ringen
+  const kurz = (l) => l && { l, v: subj(l), room: room(l), start: T(l)[2] };
+  const dann = kurz(cur ? next : held[held.indexOf(next) + 1]);
   if (cur) {
     const [a, b, , end] = T(cur), parts = lessonParts(cur), inPart = parts.find((p) => mins >= toMinutes(p.start) && mins < toMinutes(p.end));
-    if (!inPart) { const p = parts.find((x) => toMinutes(x.start) > mins), left = toMinutes(p.start) - mins; return { art: 'pause', tag, min: left, l: cur, k: 'Pause', v: subj(cur), d: `Weiter um ${p.start} Uhr`, big: left, unit: 'Min. Pause', color: 'var(--orange)' }; }
+    if (!inPart) { const p = parts.find((x) => toMinutes(x.start) > mins), left = toMinutes(p.start) - mins; return { art: 'pause', tag, dann, room: room(cur), min: left, l: cur, k: 'Pause', v: subj(cur), d: `Weiter um ${p.start} Uhr`, big: left, unit: 'Min. Pause', color: 'var(--orange)' }; }
     const left = parts.reduce((n, p) => n + Math.max(0, toMinutes(p.end) - Math.max(mins, toMinutes(p.start))), 0); // Pausen im Block zählen nicht
-    return { art: 'stunde', tag, min: left, l: cur, k: 'Jetzt', v: subj(cur), d: [`bis ${end} Uhr`, room(cur), wer(cur)].filter(Boolean).join(' · '), big: left, unit: 'Min.', pct: (mins - a) / (b - a), color: subjectColor(subj(cur)) };
+    return { art: 'stunde', tag, dann, min: left, l: cur, k: 'Jetzt', v: subj(cur), d: [`bis ${end} Uhr`, room(cur), wer(cur)].filter(Boolean).join(' · '), big: left, unit: 'Min.', pct: (mins - a) / (b - a), color: subjectColor(subj(cur)) };
   }
   if (next) {
     const [a, , s] = T(next), left = a - mins, running = held.some((l) => T(l)[1] <= mins);
-    return { art: 'gleich', tag, min: left, l: next, k: running ? 'Nächste Stunde' : 'Erste Stunde', v: subj(next), d: [`${s} bis ${T(next)[3]} Uhr`, room(next), wer(next)].filter(Boolean).join(' · '), big: left < 100 ? left : Math.floor(left / 60), unit: left < 100 ? 'Min.' : 'Std.', color: subjectColor(subj(next)) };
+    return { art: 'gleich', tag, dann, room: room(next), start: s, min: left, l: next, k: running ? 'Nächste Stunde' : 'Erste Stunde', v: subj(next), d: [`${s} bis ${T(next)[3]} Uhr`, room(next), wer(next)].filter(Boolean).join(' · '), big: left < 100 ? left : Math.floor(left / 60), unit: left < 100 ? 'Min.' : 'Std.', color: subjectColor(subj(next)) };
   }
   const nh = holidayOn(iso(addDays(now, 1)));
   return { art: 'aus', tag, k: 'Geschafft', v: nh ? `Ab morgen ${nh.name}` : 'Schluss für heute', d: nh ? `Frei bis ${formatDate(nh.end, false)}` : start || 'Zeit für dich.', color: 'var(--green)' };
@@ -145,23 +148,49 @@ function tdPack(tag) {
     el('button', { type: 'button', class: 'tu-t', 'aria-expanded': String(tdTasche), onclick: () => { tdTasche = !tdTasche; renderToday(); } }, el('b', {}, 'Tasche packen'), el('span', {}, alle ? 'Alles drin' : `${n} von ${items.length} eingepackt, für ${dayWhen(tag)}`)), uiIcon('chevron-down', 'ui-chev')), tdTasche && inhalt) };
 }
 
-/* ---------- Noten: der Schnitt und die Fächer mit den neuesten Noten ---------- */
+/* ---------- Noten: der Schnitt groß, darunter sein Verlauf und die Fächer mit den neuesten Noten ---------- */
+// Gesamtschnitt nach jedem Tag, an dem eine Note dazukam
+function schnittVerlauf() {
+  const scale = gradeScale(), alle = state.grades.filter((g) => (g.scale || 'noten') === scale && g.date).sort((a, b) => a.date.localeCompare(b.date)), faecher = gradeSubjects();
+  return [...new Set(alle.map((g) => g.date))].map((d) => {
+    const bis = state.grades.filter((g) => !g.date || g.date <= d);
+    return { d, n: mean(faecher.map((f) => subjectAverage(f, bis).avg).filter((x) => x != null)) };
+  }).filter((x) => x.n != null);
+}
+function schnittBild(l, scale) {
+  const W = 320, H = 92, g = l.map((x) => goodness(x.n, scale)), min = Math.min(...g), spanne = Math.max(0.12, Math.max(...g) - min), t0 = parseIso(l[0].d), ganz = Math.max(1, parseIso(l[l.length - 1].d) - t0);
+  const mitte = (spanne - (Math.max(...g) - min)) / 2, p = l.map((x, i) => [6 + (parseIso(x.d) - t0) / ganz * (W - 14), H - 12 - (g[i] - min + mitte) / spanne * (H - 24)]);
+  // Weiche Linie, die an Hoch- und Tiefpunkten nicht über die echten Werte hinausschießt
+  const st = p.slice(1).map((q, i) => (q[1] - p[i][1]) / (q[0] - p[i][0])), m = p.map((_, i) => (i === 0 ? st[0] : i === p.length - 1 ? st[i - 1] : st[i - 1] * st[i] <= 0 ? 0 : 2 * st[i - 1] * st[i] / (st[i - 1] + st[i])));
+  let d = `M${p[0]}`;
+  for (let i = 1; i < p.length; i++) { const x = (p[i][0] - p[i - 1][0]) / 3; d += `C${p[i - 1][0] + x} ${p[i - 1][1] + x * m[i - 1]} ${p[i][0] - x} ${p[i][1] - x * m[i]} ${p[i]}`; }
+  const e = p[p.length - 1], out = el('div', { class: 'tn-bild', 'aria-hidden': 'true' });
+  out.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><path class="fl" d="${d}L${e[0]} ${H}L${p[0][0]} ${H}Z"/><path class="li" pathLength="1" d="${d}"/><circle cx="${e[0]}" cy="${e[1]}" r="5.500"/></svg>`;
+  return out;
+}
 function tdNoten() {
   const scale = gradeScale(), fach = gradeSubjects().map((name) => ({ ...subjectAverage(name), name })).filter((a) => a.avg != null);
-  const kopf = (alle) => el('div', { class: 'td-h' }, el('h2', {}, 'Noten'), alle && el('button', { type: 'button', class: 'nc-more', onclick: () => showView('grades') }, 'Alle'));
-  if (!fach.length) return Object.keys(state.timetable).length ? el('section', { class: 'card td-noten' }, kopf(), el('p', { class: 'muted' }, 'Trag deine erste Note ein. Dann siehst du hier deinen Schnitt.'), el('button', { type: 'button', class: 'btn', onclick: () => showView('grades') }, uiIcon('plus'), 'Note')) : null;
-  const neu = (a) => a.grades.reduce((x, g) => (g.date > x ? g.date : x), '');
-  const zeig = fach.sort((a, b) => neu(b).localeCompare(neu(a))).slice(0, 4), schnitt = mean(fach.map((a) => a.avg));
-  return el('section', { class: 'card td-noten' }, kopf(true), el('div', { class: 'tn' }, el('button', { type: 'button', class: 'tn-ring', 'aria-label': 'Alle Noten ansehen', onclick: () => showView('grades') }, gradeRing(schnitt, scale)),
-    el('ul', {}, zeig.map((a) => el('li', {}, el('button', { type: 'button', style: `--c:${subjectColor(a.name)}`, onclick: () => openGrades(a.name) }, el('span', {}, a.name), el('b', {}, fmtAvg(a.avg, scale)), el('i', {}, el('u', { style: `width:${Math.max(5, goodness(a.avg, scale) * 100).toFixed(0)}%` }))))))));
+  if (!fach.length) return Object.keys(state.timetable).length ? el('section', { class: 'card td-noten' }, el('div', { class: 'td-h' }, el('h2', {}, 'Noten')), el('p', { class: 'muted' }, 'Trag deine erste Note ein. Dann siehst du hier deinen Schnitt.'), el('button', { type: 'button', class: 'btn', onclick: () => showView('grades') }, 'Note eintragen')) : null;
+  const neu = (a) => a.grades.reduce((x, g) => (g.date > x ? g.date : x), ''), anzahl = fach.reduce((n, a) => n + a.count, 0);
+  const zeig = fach.sort((a, b) => neu(b).localeCompare(neu(a))).slice(0, 4), schnitt = mean(fach.map((a) => a.avg)), l = schnittVerlauf();
+  // Vergleich mit dem Stand vor 30 Tagen, wenn es damals schon Noten gab
+  const frueher = l.filter((x) => x.d <= iso(addDays(new Date(), -30))).pop(), diff = frueher ? Math.round((schnitt - frueher.n) * 100) / 100 * (scale === 'punkte' ? 1 : -1) : 0;
+  const wort = !frueher ? '' : Math.abs(diff) < 0.05 ? 'wie vor einem Monat' : `${Math.abs(diff).toLocaleString('de-DE', { maximumFractionDigits: 2 })} ${diff > 0 ? 'besser' : 'schlechter'} als vor einem Monat`;
+  return el('section', { class: 'card td-noten' },
+    el('button', { type: 'button', class: 'tn-ring', 'aria-label': `Notenschnitt ${fmtAvg(schnitt, scale)}, alle Noten ansehen`, onclick: () => showView('grades') },
+      el('span', { class: 'kz-t' }, scale === 'punkte' ? 'Punkteschnitt' : 'Notenschnitt'), el('b', { class: 'kz-n' }, fmtAvg(schnitt, scale)),
+      el('span', { class: 'tn-dazu' }, `${anzahl} ${anzahl === 1 ? 'Note' : 'Noten'}`, wort && el('b', { class: diff < -0.049 ? 'ab' : '' }, wort)), l.length > 2 && schnittBild(l, scale)),
+    el('ul', { class: 'tn' }, zeig.map((a) => el('li', {}, el('button', { type: 'button', onclick: () => openGrades(a.name) }, el('span', {}, a.name), el('i', {}, el('u', { style: `width:${Math.max(5, goodness(a.avg, scale) * 100)}%` })), el('b', {}, fmtAvg(a.avg, scale)))))));
 }
 
-/* ---------- Kommt bald: die nächsten Tests und Termine ---------- */
+/* ---------- Der nächste Test als Zahl: noch so viele Tage ---------- */
 function tdBald() {
-  const l = state.events.filter((e) => e.date >= todayIso()).sort((a, b) => a.date.localeCompare(b.date));
-  if (!l.length) return null;
-  return el('section', { class: 'card td-bald' }, el('div', { class: 'td-h' }, el('h2', {}, 'Tests und Termine'), el('button', { type: 'button', class: 'nc-more', onclick: () => showView('homework') }, 'Alle')),
-    el('ul', {}, l.slice(0, 3).map((e) => { const n = daysBetween(todayIso(), e.date); return el('li', { class: 'tu' }, el('button', { type: 'button', class: 'tu-t', onclick: () => viewTest(e) }, el('b', {}, [e.subject, EVENT_TYPES[e.type] || 'Termin'].filter(Boolean).join(': ')), el('span', {}, formatDate(e.date))), el('span', { class: 'tu-wann' }, n === 0 ? 'Heute' : n === 1 ? 'Morgen' : `in ${n} Tagen`)); })));
+  const l = state.events.filter((e) => e.date >= todayIso()).sort((a, b) => a.date.localeCompare(b.date)), e = l[0];
+  if (!e) return null;
+  const n = daysBetween(todayIso(), e.date), art = EVENT_TYPES[e.type] || 'Termin', mehr = l.length - 1;
+  return el('section', { class: 'card td-bald' },
+    el('button', { type: 'button', class: 'tb', onclick: () => viewTest(e) }, e.subject && el('b', { class: 'tb-fach' }, e.subject), el('span', { class: 'kz-t' }, n ? `${art} in` : art), el('b', { class: `kz-n ${n ? '' : 'wort'}` }, n || 'Heute'), n > 0 && el('b', {}, n === 1 ? 'Tag' : 'Tagen')),
+    mehr > 0 && el('button', { type: 'button', class: 'tb-mehr', onclick: () => showView('homework') }, mehr === 1 ? '1 weiterer Termin' : `${mehr} weitere Termine`));
 }
 
 let tdGanz = false; // auch vergangene Stunden zeigen
@@ -189,6 +218,8 @@ function renderToday() {
   const noten = tdNoten(); $('#today-noten').replaceChildren(...(noten ? [noten] : []));
   const bald = tdBald(); $('#today-bald').replaceChildren(...(bald ? [bald] : []));
   $('#today-week').classList.remove('ruhig'); $('#today-week').replaceChildren(...(hasPlan || Object.keys(state.stats || {}).length ? [weekCard()] : []));
+  // Lernzeit und nächster Test stehen auf dem Handy nebeneinander
+  $('#view-today .td-grid').classList.toggle('paar', Boolean(bald && $('#today-week').firstChild));
 }
 
 /* ---------- Schulranzen: antippen, und es wandert in die Tasche ---------- */

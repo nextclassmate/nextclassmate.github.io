@@ -1045,7 +1045,7 @@ Die Klassen werden **rückwärts** gezählt: Die *sixième* entspricht unserer 6
 
 ## Die Frankophonie
 
-Über 300 Millionen Menschen sprechen Französisch, die meisten Sprecher im Alltag leben in Afrika. Gesprochen wird es in Belgien, Luxemburg und der Schweiz, in **Québec** (Kanada), im Maghreb sowie in West- und Zentralafrika, etwa im Senegal und in der Demokratischen Republik Kongo.
+Rund 396 Millionen Menschen sprechen Französisch (Stand 2026), etwa zwei Drittel davon leben in Afrika. Gesprochen wird es in Belgien, Luxemburg und der Schweiz, in **Québec** (Kanada), im Maghreb sowie in West- und Zentralafrika, etwa im Senegal und in der Demokratischen Republik Kongo.
 
 > Merke: Dass in vielen afrikanischen Ländern Französisch gesprochen wird, ist eine Folge der **Kolonialzeit**. Einige Staaten haben ihm deshalb den Rang als Amtssprache wieder genommen, etwa Mali 2023.
 

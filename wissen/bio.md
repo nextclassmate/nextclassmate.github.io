@@ -2521,7 +2521,7 @@ kurz: Wachstumsmodelle, Räuber und Beute, Konkurrenz und Einnischung mit den Be
 suche: Population, exponentielles Wachstum, logistisches Wachstum, Umweltkapazität, Lotka-Volterra, Räuber-Beute, Konkurrenzausschluss, ökologische Nische, Symbiose, Parasitismus, r-Strategen, K-Strategen
 verwandt: bio/oekosystem, bio/evolution, mathe/exponentielles-wachstum, bio/insekten
 
-Eine Bakterienzelle, die sich alle 20 Minuten teilt, hätte nach einem Tag rechnerisch mehr Nachkommen, als auf die Erde passen. In Wirklichkeit passiert das nie. Was bremst?
+Eine Bakterienzelle, die sich alle 20 Minuten teilt, hätte nach zwei Tagen rechnerisch Nachkommen, die zusammen mehr wiegen als die Erde. In Wirklichkeit passiert das nie. Was bremst?
 
 ## Begriffe
 

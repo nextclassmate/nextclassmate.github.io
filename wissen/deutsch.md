@@ -2430,7 +2430,7 @@ Theodor W. Adornos Satz von 1951 wurde berühmt: Ein Gedicht nach Auschwitz zu s
 
 In der Schweiz schreiben **Max Frisch** (*Homo faber*, *Andorra*) und **Friedrich Dürrenmatt** (*Der Besuch der alten Dame*, *Die Physiker*).
 
-## Seit 1989
+## Seit den 1980er-Jahren
 
 - **Wendeliteratur:** Leben vor und nach dem Mauerfall
 - **Postmoderne:** Spiel mit Zitaten und Gattungen, etwa Patrick Süskind, *Das Parfum* (1985)

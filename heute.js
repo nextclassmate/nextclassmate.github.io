@@ -41,47 +41,31 @@ function dayStatus(now) {
   const start = first ? `${dayName(nd)} geht es um ${first.start} Uhr mit ${first.s} los.` : '';
   if (hol) {
     const total = daysBetween(hol.start, hol.end) + 1, day = daysBetween(hol.start, ds) + 1, left = total - day + 1;
-    return { hol, k: 'Ferien', v: hol.name, d: left === 1 ? 'Heute ist der letzte Ferientag.' : `Erster Schultag: ${nd.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}`, big: left, unit: left === 1 ? 'Tag frei' : 'Tage frei', pct: day / total, color: 'var(--green)' };
+    return { art: 'ferien', hol, k: 'Ferien', v: hol.name, d: left === 1 ? 'Heute ist der letzte Ferientag.' : `Erster Schultag: ${nd.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}`, big: left, unit: left === 1 ? 'Tag frei' : 'Tage frei', pct: day / total, color: 'var(--green)' };
   }
   const lessons = wd < state.settings.days ? lessonsOfDay(wd, weekOf(now)) : [];
   const held = lessons.filter((l) => changeOf(ds, l)?.type !== 'ausfall');
-  if (!held.length) return { k: wd > 4 ? 'Wochenende' : 'Heute', v: lessons.length ? 'Alles fällt aus' : wd > 4 ? 'Schulfrei' : Object.keys(state.timetable).length ? 'Kein Unterricht' : 'Noch kein Stundenplan', d: start || '', color: 'var(--orange)', setup: !Object.keys(state.timetable).length };
+  if (!held.length) return { art: Object.keys(state.timetable).length ? 'frei' : 'leer', k: wd > 4 ? 'Wochenende' : 'Heute', v: lessons.length ? 'Alles fällt aus' : wd > 4 ? 'Schulfrei' : Object.keys(state.timetable).length ? 'Kein Unterricht' : 'Noch kein Stundenplan', d: start || '', color: 'var(--orange)', setup: !Object.keys(state.timetable).length };
   const subj = (l) => { const c = changeOf(ds, l); return (c?.type === 'vertretung' && c.subject) || l.cell.subject; };
   const room = (l) => { const c = changeOf(ds, l); const r = (c?.type === 'vertretung' && c.room) || l.cell.room; return r && (/^(raum|halle)/i.test(r) ? r : `Raum ${r}`); };
   const wer = (l) => { const c = changeOf(ds, l); return (c?.type === 'vertretung' && c.teacher) || l.cell.teacher; };
   const T = (l) => { const t = lessonTimes(l); return [toMinutes(t.start), toMinutes(t.end), t.start, t.end]; };
+  const tag = held.map((l) => ({ n: subj(l), a: T(l)[0], b: T(l)[1] }));
   const cur = held.find((l) => { const [a, b] = T(l); return mins >= a && mins < b; });
   const next = held.find((l) => T(l)[0] > mins);
   if (cur) {
     const [a, b, , end] = T(cur), parts = lessonParts(cur), inPart = parts.find((p) => mins >= toMinutes(p.start) && mins < toMinutes(p.end));
-    if (!inPart) { const p = parts.find((x) => toMinutes(x.start) > mins), left = toMinutes(p.start) - mins; return { l: cur, k: 'Pause', v: subj(cur), d: `Weiter um ${p.start} Uhr`, big: left, unit: 'Min. Pause', color: 'var(--orange)' }; }
+    if (!inPart) { const p = parts.find((x) => toMinutes(x.start) > mins), left = toMinutes(p.start) - mins; return { art: 'pause', tag, min: left, l: cur, k: 'Pause', v: subj(cur), d: `Weiter um ${p.start} Uhr`, big: left, unit: 'Min. Pause', color: 'var(--orange)' }; }
     const left = parts.reduce((n, p) => n + Math.max(0, toMinutes(p.end) - Math.max(mins, toMinutes(p.start))), 0); // Pausen im Block zählen nicht
-    return { l: cur, k: 'Jetzt', v: subj(cur), d: [`bis ${end} Uhr`, room(cur), wer(cur)].filter(Boolean).join(' · '), big: left, unit: 'Min.', pct: (mins - a) / (b - a), color: subjectColor(subj(cur)) };
+    return { art: 'stunde', tag, min: left, l: cur, k: 'Jetzt', v: subj(cur), d: [`bis ${end} Uhr`, room(cur), wer(cur)].filter(Boolean).join(' · '), big: left, unit: 'Min.', pct: (mins - a) / (b - a), color: subjectColor(subj(cur)) };
   }
   if (next) {
     const [a, , s] = T(next), left = a - mins, running = held.some((l) => T(l)[1] <= mins);
-    return { l: next, k: running ? 'Nächste Stunde' : 'Erste Stunde', v: subj(next), d: [`${s} bis ${T(next)[3]} Uhr`, room(next), wer(next)].filter(Boolean).join(' · '), big: left < 100 ? left : Math.floor(left / 60), unit: left < 100 ? 'Min.' : 'Std.', color: subjectColor(subj(next)) };
+    return { art: 'gleich', tag, min: left, l: next, k: running ? 'Nächste Stunde' : 'Erste Stunde', v: subj(next), d: [`${s} bis ${T(next)[3]} Uhr`, room(next), wer(next)].filter(Boolean).join(' · '), big: left < 100 ? left : Math.floor(left / 60), unit: left < 100 ? 'Min.' : 'Std.', color: subjectColor(subj(next)) };
   }
   const nh = holidayOn(iso(addDays(now, 1)));
-  return { k: 'Geschafft', v: nh ? `Ab morgen ${nh.name}` : 'Schluss für heute', d: nh ? `Frei bis ${formatDate(nh.end, false)}` : start || 'Zeit für dich.', color: 'var(--green)' };
+  return { art: 'aus', tag, k: 'Geschafft', v: nh ? `Ab morgen ${nh.name}` : 'Schluss für heute', d: nh ? `Frei bis ${formatDate(nh.end, false)}` : start || 'Zeit für dich.', color: 'var(--green)' };
 }
-/* ---------- Kopf ---------- */
-const tdGruss = (h) => (h < 5 ? 'Gute Nacht' : h < 11 ? 'Guten Morgen' : h < 18 ? 'Guten Tag' : 'Guten Abend');
-function renderHero(now) {
-  const week = weekOf(now), wx = weatherNow(); loadWeather();
-  $('#view-title').textContent = `${tdGruss(now.getHours())}${state.profile?.name ? `, ${state.profile.name}` : ''}.`;
-  $('#today-hero').replaceChildren(el('p', { class: 'td-sub', title: wx ? `Wetter in ${wx.place}` : null },
-    [now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }), week && `${week}-Woche`, wx && `${wx.temp}°, ${wx.text}${wx.rain >= 60 ? ', Regenjacke mitnehmen' : ''}`].filter(Boolean).join(' · ')));
-}
-// Oben im Stundenplan: die laufende oder nächste Stunde groß, sonst was der Tag bringt
-function tdJetzt(s) {
-  return el('div', { class: 'td-jetzt', style: s.l ? `--c:${s.color}` : null },
-    el('div', {}, el('span', {}, s.k), s.l ? el('button', { type: 'button', title: 'Ausfall oder Vertretung eintragen', onclick: () => openChange(s.l, todayIso()) }, s.v) : el('b', {}, s.v), s.d && el('p', {}, s.d)),
-    s.big != null && el('p', { class: 'td-rest' }, el('b', {}, s.big), s.unit),
-    s.l && el('button', { type: 'button', class: 'btn small-btn td-ha', onclick: () => openHomework(null, { subject: s.v, due: nextLessonDate(s.v, new Date()) || iso(addDays(new Date(), 1)) }) }, uiIcon('plus'), 'Hausaufgabe in diesem Fach'),
-    s.pct != null && el('div', { class: 'ui-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(Math.round(s.pct * 100)) }, el('i', { style: `width:${Math.max(2, s.pct * 100)}%` })));
-}
-
 /* ---------- Der Schultag als Zeitleiste ---------- */
 function lessonRow(l, date, isToday, mins) {
   const t = lessonTimes(l), subject = l.cell.subject, ch = changeOf(date, l);
@@ -139,6 +123,7 @@ function tdAufgaben(packTag) {
   if (karten) zeile({ icon: 'layers', t: `${karten} ${karten === 1 ? 'Karteikarte' : 'Karteikarten'} wiederholen`, wann: 'Heute', auf: () => startLearn(decks(), false) });
   return out;
 }
+const tdOffeneAufgaben = (tag = nextSchoolDay(new Date())) => tdAufgaben(tag).filter((x) => !x.fertig).length;
 function tdTun(packTag) {
   const l = tdAufgaben(packTag), pack = tdPack(packTag), offen = l.filter((x) => !x.fertig), fertig = l.filter((x) => x.fertig);
   const reihe = (x) => el('li', { class: `tu ${x.fertig ? 'fertig' : ''}` },
@@ -172,7 +157,6 @@ function tdBald() {
 let tdGanz = false; // auch vergangene Stunden zeigen
 function renderToday() {
   const now = new Date(), mins = nowMinutes();
-  renderHero(now); const jetzt = dayStatus(now);
   // Nach Schulschluss, am Wochenende und in den Ferien zählt der nächste Schultag
   let day1 = new Date(now);
   const lastEnd = lastLessonEnd(weekdayIndex(day1), weekOf(day1));
@@ -183,13 +167,14 @@ function renderToday() {
   lessons.forEach((l, i) => {
     const prev = lessons[i - 1];
     if (prev && (i > vorbei || tdGanz) && toMinutes(lessonTimes(l).start) - toMinutes(lessonTimes(prev).end) >= 60) rows.push(el('li', { class: 'tl-gap' }, 'Freistunde'));
-    if ((i >= vorbei || tdGanz) && !(isToday && jetzt.l?.key === l.key)) rows.push(lessonRow(l, d1, isToday, mins));
+    if (i >= vorbei || tdGanz) rows.push(lessonRow(l, d1, isToday, mins));
   });
+  renderHero(now, tdOffeneAufgaben(packDay));
   $('#today-tun').replaceChildren(...(hasPlan || state.homework.length || state.events.length ? [tdTun(packDay)] : []));
   if (typeof wk !== 'undefined' && !wk.index) wIndex().then(() => currentView === 'today' && renderToday()).catch(() => {});
   $('#today-day').replaceChildren(!hasPlan ? todayStart() : el('section', { class: 'card td-day' },
     el('div', { class: 'td-h' }, el('h2', {}, isToday ? 'Heute im Stundenplan' : far ? `Erster Schultag, ${formatDate(d1, false)}` : `Stundenplan ${dayName(day1)}`), el('button', { type: 'button', class: 'nc-more', onclick: () => showView('timetable') }, 'Ganze Woche')),
-    tdJetzt(jetzt), rows.length || jetzt.l ? el('ul', { class: 'tl-list' }, rows) : el('p', { class: 'muted' }, `Für ${dayWhen(day1)} ist kein Unterricht eingetragen.`),
+    rows.length ? el('ul', { class: 'tl-list' }, rows) : el('p', { class: 'muted' }, `Für ${dayWhen(day1)} ist kein Unterricht eingetragen.`),
     vorbei > 0 && vorbei < lessons.length && el('button', { type: 'button', class: 'nc-link', onclick: () => { tdGanz = !tdGanz; renderToday(); } }, tdGanz ? 'Vergangene ausblenden' : vorbei === 1 ? 'Vergangene Stunde anzeigen' : `${vorbei} vergangene Stunden anzeigen`)));
   const bald = tdBald(); $('#today-bald').replaceChildren(...(bald ? [bald] : []));
   $('#today-week').classList.remove('ruhig'); $('#today-week').replaceChildren(...(hasPlan || Object.keys(state.stats || {}).length ? [weekCard()] : []));

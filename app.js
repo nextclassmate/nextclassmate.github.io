@@ -477,7 +477,7 @@ function applyTheme() {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   document.documentElement.dataset.accent = state.settings.accent || 'tinte';
   document.documentElement.classList.toggle('gross', !!state.settings.gross);
-  $('meta[name="theme-color"]').setAttribute('content', dark ? '#111214' : '#f5f6f7');
+  tagLeiste();
 }
 darkQuery.addEventListener('change', applyTheme);
 
@@ -511,7 +511,7 @@ function showView(name) {
   $('#settings-btn').hidden = name !== 'today';
   const h = viewHash(name);
   try { if (location.hash !== h) history[navReady ? 'pushState' : 'replaceState'](null, '', h); } catch (e) { /* egal */ }
-  render();
+  render(); tagLeiste();
   window.scrollTo(0, 0);
 }
 // Adresse öffnen: #homework, #wissen/mathe oder #wissen/mathe/pythagoras
@@ -2356,7 +2356,7 @@ const TREES = [
 const ACCENT_WAHL = ['tinte', 'gruen', 'lila', 'rot'], PATTERN_WAHL = ['keins', 'punkte', 'karo', 'wellen', 'terrazzo'];
 const accentZeigen = (a) => ACCENT_WAHL.includes(a) || state.rewards.ownedAccents.includes(a) || state.settings.accent === a;
 const patternZeigen = (k) => PATTERN_WAHL.includes(k) || state.settings.pattern === k || (PATTERNS[k].price > 0 && ownedPatterns().includes(k));
-const ACCENT_NAMES = { tinte: 'Tinte', lila: 'Lila', blau: 'Blau', gruen: 'Grün', gelb: 'Gelb', pink: 'Pink', rot: 'Rot' };
+const ACCENT_NAMES = { tinte: 'Königsblau', lila: 'Lila', blau: 'Blau', gruen: 'Grün', gelb: 'Gelb', pink: 'Pink', rot: 'Rot' };
 
 function normalizeRewards(r = {}, settings = {}) {
   const owned = new Set(['tinte', 'lila', ...(r.ownedAccents || [])]);
@@ -2927,7 +2927,7 @@ function notifySupported() {
 async function notify(title, body, tag) {
   if (!notifySupported() || Notification.permission !== 'granted') return false;
   const reg = swReg || await navigator.serviceWorker.ready;
-  await reg.showNotification(title, { body, tag, icon: 'icons/nc-192.png', badge: 'icons/nc-badge-96.png', data: { url: './#today' } });
+  await reg.showNotification(title, { body, tag, icon: 'icons/blau-192.png', badge: 'icons/nc-badge-96.png', data: { url: './#today' } });
   return true;
 }
 function renderNotifyInfo() {
@@ -3369,7 +3369,8 @@ function showTutorial(fromStart = true) {
 function endTutorial() {
   $('#tutorial').hidden = true;
   localStorage.setItem(TUTORIAL_KEY, '1');
-  showView('today');
+  kopfNeu = true; showView('today');
+  setTimeout(heuteWahlEinmal, 900);
 }
 /* Beta-Hinweis: einmal zeigen */
 const BETA_KEY = 'schulplaner.beta';
@@ -4510,6 +4511,11 @@ showView('today');
 document.addEventListener('DOMContentLoaded', () => { if (startHash.length > 1 && startHash !== '#today') openHash(startHash); navReady = true; });
 maybeTutorial();
 setTimeout(maybeBetaNotice, 1200);
+setTimeout(heuteWahlEinmal, 2400);
+$('#dlg-beta').addEventListener('close', () => setTimeout(heuteWahlEinmal, 400));
+$('#heute-btn').addEventListener('click', heuteWahl);
+$('#heute-fertig').addEventListener('click', () => $('#dlg-heute').close());
+$('#dlg-heute').addEventListener('close', () => { state.settings.heute = heuteArt(); save(); });
 
 // Jede Minute aktualisieren (z. B. "Jetzt"-Markierung)
 setInterval(() => { if (currentView === 'today' && !document.querySelector('dialog[open]') && !document.activeElement?.matches('#view-today input')) renderToday(); }, 60000);
@@ -4577,7 +4583,7 @@ function igArrow(x, y, dir = 'up') {
   const rot = { up: 0, down: 180, left: -90, right: 90 }[dir];
   return `<g transform="translate(${x} ${y}) rotate(${rot})"><g class="ig-arrow"><path d="M0 26 V58" stroke="#ff8a3d" stroke-width="7" stroke-linecap="round"/><path d="M-13 38 L0 22 L13 38" fill="none" stroke="#ff8a3d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></g>`;
 }
-const IG_APPICON = (x, y, s) => `<image href="icons/nc-192.png" x="${x}" y="${y}" width="${s}" height="${s}" style="clip-path: inset(0 round ${s * 0.23}px)"/>`;
+const IG_APPICON = (x, y, s) => `<image href="icons/blau-192.png" x="${x}" y="${y}" width="${s}" height="${s}" style="clip-path: inset(0 round ${s * 0.23}px)"/>`;
 // Handy-Rahmen um jede Zeichnung
 const igPhone = (inner) => `<svg viewBox="0 0 220 300" class="ig-svg" aria-hidden="true">
   <rect x="8" y="4" width="204" height="292" rx="30" fill="#1c1c1e"/>
@@ -4736,7 +4742,7 @@ function installAsk(force = false) {
   if (document.getElementById('ia-sheet')) return;
   iaSet({ n: (s.n || 0) + 1, at: Date.now() });
   const close = () => { sheet.classList.remove('in'); setTimeout(() => sheet.remove(), 250); };
-  const fox = el('img', { class: 'ia-fox', src: 'icons/nc-klein-96.png', alt: '', width: 48, height: 48 });
+  const fox = el('img', { class: 'ia-fox', src: 'icons/blau-klein-96.png', alt: '', width: 48, height: 48 });
   const sheet = el('div', { class: 'ia-sheet', id: 'ia-sheet', role: 'dialog', 'aria-label': 'Zum Home-Bildschirm hinzufügen' },
     fox,
     el('div', { class: 'ia-txt' }, el('b', {}, 'NextClassmate auf deinen Home-Bildschirm?'),

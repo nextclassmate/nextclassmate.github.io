@@ -11,7 +11,7 @@
   --bg: #f5f6f7; --card: #ffffff; --text: #17191c; --muted: #686e76; --line: #e7e9ec; --line-2: #d8dbe0;
   --fill: #eef0f2; --fill-2: #f8f9fa; --glass: #ffffff; --glass-border: var(--line);
   --marker: #ffe56b; --marker-ink: #15171c;
-  --red: #c8321f; --orange: #c9691a; --yellow: #b98a00; --green: #2c7a4b; --mint: #1f7d78; --teal: #22707f; --cyan: #2a7196; --blue: #1e3a8a; --indigo: #41409b; --purple: #6d3f94; --pink: #ab3361; --brown: #7d5a3c; --gray: #6a707b;
+  --red: #c8321f; --orange: #c9691a; --yellow: #b98a00; --green: #2c7a4b; --mint: #1f7d78; --teal: #22707f; --cyan: #2a7196; --blue: #1b3fdb; --indigo: #41409b; --purple: #6d3f94; --pink: #ab3361; --brown: #7d5a3c; --gray: #6a707b;
   --ok: #2f6b4a; --danger: #c0291c; --warn: #94591a;
   --r-sm: 6px; --r-md: 8px; --r-lg: 10px; --r-xl: 12px; --radius: 10px;
   --sh-1: none; --sh-2: 0 8px 32px rgba(16, 20, 30, .14); --shadow: none; --glow: transparent;
@@ -26,15 +26,16 @@
   --ok: #7ccb99; --danger: #f28b7c; --warn: #e6b161;
   --sh-1: none; --sh-2: 0 16px 48px rgba(0, 0, 0, .6); --shadow: none; --on-accent: #10131c;
 }
-:root, :root[data-accent="tinte"] { --accent: #1e3a8a; } :root[data-theme="dark"], :root[data-accent="tinte"][data-theme="dark"] { --accent: #a3b8f5; }
-:root[data-accent="lila"] { --accent: #6a3fb5; } :root[data-accent="lila"][data-theme="dark"] { --accent: #c0a3f5; }
-:root[data-accent="blau"] { --accent: #0b67b2; } :root[data-accent="blau"][data-theme="dark"] { --accent: #7dbdf2; }
-:root[data-accent="gruen"] { --accent: #1c6b48; } :root[data-accent="gruen"][data-theme="dark"] { --accent: #74c79c; }
-:root[data-accent="gelb"] { --accent: #8a5d00; } :root[data-accent="gelb"][data-theme="dark"] { --accent: #e5bd57; }
-:root[data-accent="pink"] { --accent: #b0286b; } :root[data-accent="pink"][data-theme="dark"] { --accent: #f09abf; }
-:root[data-accent="rot"] { --accent: #b02a1d; } :root[data-accent="rot"][data-theme="dark"] { --accent: #f3917f; }
+/* Erkennungsfarbe Königsblau: hier tauschen (dazu Startbild in index.html, info/index.html und icons/) */
+:root, :root[data-accent="tinte"] { --accent: #1b3fdb; --feld: #1b3fdb; } :root[data-theme="dark"], :root[data-accent="tinte"][data-theme="dark"] { --accent: #9db0ff; }
+:root[data-accent="lila"] { --accent: #6a3fb5; --feld: #6a3fb5; } :root[data-accent="lila"][data-theme="dark"] { --accent: #c0a3f5; }
+:root[data-accent="blau"] { --accent: #0b67b2; --feld: #0b67b2; } :root[data-accent="blau"][data-theme="dark"] { --accent: #7dbdf2; }
+:root[data-accent="gruen"] { --accent: #1c6b48; --feld: #1c6b48; } :root[data-accent="gruen"][data-theme="dark"] { --accent: #74c79c; }
+:root[data-accent="gelb"] { --accent: #8a5d00; --feld: #8a5d00; } :root[data-accent="gelb"][data-theme="dark"] { --accent: #e5bd57; }
+:root[data-accent="pink"] { --accent: #b0286b; --feld: #b0286b; } :root[data-accent="pink"][data-theme="dark"] { --accent: #f09abf; }
+:root[data-accent="rot"] { --accent: #b02a1d; --feld: #b02a1d; } :root[data-accent="rot"][data-theme="dark"] { --accent: #f3917f; }
 :root, :root[data-accent], :root[data-theme="dark"][data-accent] { --grad: var(--accent) !important; --accent-soft: color-mix(in srgb, var(--accent) 8%, var(--card)); }
-:is(.accent-picker, .shop-grid) :is([data-accent="tinte"], [data-accent-swatch="tinte"]) { background: #1e3a8a; }
+:is(.accent-picker, .shop-grid) :is([data-accent="tinte"], [data-accent-swatch="tinte"]) { background: #1b3fdb; }
 :is(.accent-picker, .shop-grid) :is([data-accent="lila"], [data-accent-swatch="lila"]) { background: #6a3fb5; }
 :is(.accent-picker, .shop-grid) :is([data-accent="blau"], [data-accent-swatch="blau"]) { background: #0b67b2; }
 :is(.accent-picker, .shop-grid) :is([data-accent="gruen"], [data-accent-swatch="gruen"]) { background: #1c6b48; }

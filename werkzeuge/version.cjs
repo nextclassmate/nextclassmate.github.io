@@ -18,7 +18,7 @@ const shell = ['./', './index.html',
   './vendor/katex/katex.min.css', './vendor/katex/katex.min.js', './vendor/katex/mhchem.min.js',
   ...dir('vendor/katex/fonts', /(Main|Math|Size\d|AMS)-.*\.woff2$/),
   './vendor/patrick-hand/patrick-hand-latin-400-normal.woff2', './vendor/mathjs/math.min.js?v=15.3.0', './vendor/flags/TwemojiCountryFlags.woff2',
-  './rechtliches.html', './umzug.html', './manifest.webmanifest', './icons/nc-192.png', './icons/nc-512.png', './icons/nc-apple-180.png', './icons/nc-klein-96.png', './icons/nc-favicon-48.png', './icons/nc-badge-96.png'];
+  './rechtliches.html', './umzug.html', './manifest.webmanifest', './icons/blau-192.png', './icons/blau-512.png', './icons/blau-apple-180.png', './icons/blau-klein-96.png', './icons/blau-favicon-48.png', './icons/nc-badge-96.png'];
 const missing = shell.map((f) => f.replace(/\?.*/, '')).filter((f) => f !== './' && !fs.existsSync(path.join(root, f)));
 if (missing.length) { console.error('Fehlt:', missing.join(', ')); process.exit(1); }
 write('sw.js', read('sw.js').replace(/const VERSION = 'v[\d.]+'/, `const VERSION = 'v${v}'`)

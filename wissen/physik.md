@@ -1,3 +1,74 @@
+# Unser Sonnensystem
+id: sonnensystem
+bereich: Mechanik
+stufe: 5-9
+kurz: Acht Planeten, Zwergplaneten, Monde und Kometen: Reihenfolge, Größen und warum alles auf seiner Bahn bleibt.
+suche: Sonnensystem, Planeten, Merkur, Venus, Erde, Mars, Jupiter, Saturn, Uranus, Neptun, Pluto, Lichtjahr, Milchstraße, Komet, Asteroid, Astronomische Einheit
+verwandt: physik/kreisbewegung-gravitation, physik/licht-schatten-spiegel, geo/jahreszeiten
+
+Würdest du die Sonne als Fußball auf den Elfmeterpunkt legen, wäre die Erde ein Pfefferkorn in rund 24 Metern Entfernung. Dazwischen ist fast nichts.
+
+## Die acht Planeten
+
+| Planet | Art | Umlauf um die Sonne | Besonderheit |
+|---|---|---|---|
+| Merkur | Gestein | 88 Tage | kleinster Planet |
+| Venus | Gestein | 225 Tage | am heißesten, rund 460 °C |
+| Erde | Gestein | 365 Tage | flüssiges Wasser, Leben |
+| Mars | Gestein | knapp 2 Jahre | höchster bekannter Vulkan |
+| Jupiter | Gas | 12 Jahre | größter Planet |
+| Saturn | Gas | 29 Jahre | auffällige Ringe |
+| Uranus | Eis und Gas | 84 Jahre | Achse liegt fast in der Bahnebene |
+| Neptun | Eis und Gas | 165 Jahre | am weitesten entfernt |
+
+> Tipp: Merksatz für die Reihenfolge: **M**ein **V**ater **e**rklärt **m**ir **j**eden **S**onntag **u**nseren **N**achthimmel.
+
+**Pluto** zählt seit 2006 als **Zwergplanet**.
+
+> Fehler: Der Merkur ist der Sonne am nächsten, aber nicht am heißesten. Auf der Venus hält eine dichte Hülle aus Kohlenstoffdioxid die Wärme fest, ein extremer Treibhauseffekt.
+
+## Stern, Planet, Mond
+
+- Ein **Stern** leuchtet selbst. In der Sonne verschmelzen Wasserstoffkerne zu Helium, das setzt Energie frei.
+- Ein **Planet** umkreist einen Stern und reflektiert dessen Licht.
+- Ein **Mond** umkreist einen Planeten.
+- **Asteroiden** sind Gesteinsbrocken, viele davon zwischen Mars und Jupiter.
+- **Kometen** bestehen aus Eis und Staub. In Sonnennähe verdampft das Eis, ein Schweif entsteht.
+
+Die Sonne enthält mehr als 99 Prozent der Masse des ganzen Systems.
+
+## Warum nichts herunterfällt
+
+Die Planeten bewegen sich schnell vorwärts. Gleichzeitig zieht die **Gravitation** der Sonne sie an und krümmt ihre Bahn. Ohne Anziehung flögen sie geradeaus davon, ohne Schwung stürzten sie in die Sonne. Die Bahnen sind **Ellipsen**, die fast wie Kreise aussehen.
+
+## Riesige Entfernungen
+
+- **Astronomische Einheit (AE):** mittlerer Abstand Erde zu Sonne, rund 150 Millionen km
+- **Lichtjahr:** Strecke, die Licht in einem Jahr zurücklegt, rund 9,5 Billionen km
+
+> Merke: Ein Lichtjahr ist eine **Entfernung**, keine Zeit.
+
+Der nächste Stern nach der Sonne, Proxima Centauri, ist gut 4 Lichtjahre entfernt. Die Sonne ist einer von mindestens 100 Milliarden Sternen der **Milchstraße**.
+
+## Aufgaben
+? Nenne die vier Gesteinsplaneten in der Reihenfolge von der Sonne aus.
+! Merkur, Venus, Erde, Mars.
+? Warum sehen wir Planeten nachts leuchten, obwohl sie keine Sterne sind?
+! Sie werfen Sonnenlicht zurück.
+? Licht legt etwa 300.000 km pro Sekunde zurück. Wie lange braucht es von der Sonne zur Erde (150 Millionen km)?
+! $150\,000\,000 : 300\,000 = 500$ Sekunden, also gut 8 Minuten.
+? Jemand sagt: *Der Stern ist vor 50 Lichtjahren entstanden.* Was stimmt nicht?
+! Ein Lichtjahr misst eine Entfernung. Richtig wäre *vor 50 Jahren* oder *ist 50 Lichtjahre entfernt*.
+
+## Karten
+- Reihenfolge der Planeten :: Merkur, Venus, Erde, Mars, Jupiter, Saturn, Uranus, Neptun
+- Größter Planet :: Jupiter
+- Heißester Planet :: Venus
+- Lichtjahr :: Strecke, die Licht in einem Jahr zurücklegt
+- Unterschied Stern und Planet :: Ein Stern leuchtet selbst, ein Planet reflektiert Licht
+- Pluto :: Zwergplanet, seit 2006 nicht mehr als Planet gezählt
+- Was hält die Planeten auf der Bahn? :: Die Gravitation der Sonne zusammen mit ihrer Geschwindigkeit
+
 # Gleichförmige Bewegung
 id: gleichfoermige-bewegung
 bereich: Mechanik
@@ -58,6 +129,16 @@ Auf einer echten Fahrt schwankt die Geschwindigkeit. Die **Durchschnittsgeschwin
 > Fehler: Die Durchschnittsgeschwindigkeit ist in der Regel nicht der Mittelwert der Geschwindigkeiten. Fährst du 60 km mit 60 km/h hin und mit 30 km/h zurück, brauchst du 1 h + 2 h für 120 km. Das sind im Schnitt 40 km/h und nicht 45 km/h, weil du länger langsam unterwegs bist.
 
 ## Aufgaben
+? Ein Radfahrer fährt 6 km in 20 Minuten. Wie schnell ist er in km/h?
+! In 60 Minuten wären es 18 km, also 18 km/h.
+? Wie weit kommt ein Läufer mit 4 m/s in 5 Minuten?
+! $4 \cdot 300 = 1200$ m
+? Im Weg-Zeit-Diagramm verläuft die Linie waagerecht. Was bedeutet das?
+! Der Körper steht, der Weg ändert sich nicht.
+? Zwei Geraden im Weg-Zeit-Diagramm sind verschieden steil. Welche gehört zum schnelleren Körper?
+! Die steilere, denn die Steigung ist die Geschwindigkeit.
+? Ein Auto fährt mit 50 km/h. Die Person am Steuer schaut eine Sekunde aufs Handy. Wie weit fährt das Auto blind?
+! $50 : 3{,}6 \approx 13{,}9$ m
 ? Rechne um: a) 90 km/h in m/s, b) 12 m/s in km/h.
 ! a) $90 : 3{,}6 = 25$, also 25 m/s. b) $12 \cdot 3{,}6 = 43{,}2$, also 43,2 km/h.
 ? Der Schall legt in Luft etwa 340 m pro Sekunde zurück. Du siehst einen Blitz und hörst den Donner 6 s später. Wie weit ist das Gewitter entfernt?
@@ -146,6 +227,91 @@ Doppelter Hebelarm, halbe Kraft. Liegen beide Kräfte auf verschiedenen Seiten d
 - Lose Rolle :: Halbe Kraft, doppelter Weg
 - Einseitiger Hebel, Beispiel :: Schubkarre oder Nussknacker
 - Masse und Gewichtskraft :: Masse ist überall gleich, Gewichtskraft hängt vom Ort ab
+
+# Kräfte messen und das Hookesche Gesetz
+id: kraft-hooke
+bereich: Mechanik
+stufe: 7-9
+kurz: Kräfte an ihren Wirkungen erkennen, als Pfeil zeichnen, mit dem Federkraftmesser messen und Federn berechnen.
+suche: Kraft, Newton, Kraftpfeil, Federkraftmesser, Hookesches Gesetz, Federkonstante, Federhärte, Gewichtskraft, Reibung, Haftreibung, Kräfteparallelogramm, Verformung
+verwandt: physik/newtonsche-gesetze, physik/hebel-und-rollen, mathe/dreisatz
+
+Kräfte sieht man nicht. Du erkennst sie nur daran, was sie anrichten.
+
+## Woran man Kräfte erkennt
+
+- **Verformung:** Ein Schwamm wird zusammengedrückt.
+- **Änderung der Bewegung:** Ein Ball wird schneller, langsamer oder ändert die Richtung.
+
+Die Einheit ist das **Newton (N)**. Etwa 1 N brauchst du, um eine Tafel Schokolade (100 g) zu halten.
+
+Eine Kraft hat **Betrag, Richtung und Angriffspunkt**. Deshalb zeichnet man sie als Pfeil: je länger, desto größer.
+
+## Gewichtskraft
+
+$$ F_G = m \cdot g \qquad g \approx 9{,}81\ \tfrac{\text{N}}{\text{kg}} $$
+
+Auf dem Mond ist $g$ nur etwa ein Sechstel so groß. Deine **Masse** bleibt dort gleich, deine **Gewichtskraft** nicht.
+
+## Das Hookesche Gesetz
+
+Doppelte Kraft, doppelte Verlängerung: Bei einer Feder sind Kraft und Verlängerung proportional.
+
+$$ F = D \cdot s $$
+
+$D$ ist die **Federkonstante** in N/m oder N/cm. Je größer $D$, desto härter die Feder.
+
+```graph
+x: 0..6
+y: 0..12
+xname: Verlängerung s in cm
+yname: Kraft F in N
+f: 2*x | harte Feder, D = 2 N/cm
+f: 0.8*x | weiche Feder, D = 0,8 N/cm
+```
+
+> Fehler: $s$ ist die **Verlängerung**, nicht die Länge der Feder. Eine 10 cm lange Feder, die unter Last 14 cm misst, hat $s = 4$ cm.
+
+Das Gesetz gilt nur im **elastischen Bereich**. Überdehnst du die Feder, bleibt sie verformt. Ein Gummiband folgt dem Gesetz nicht.
+
+## Mehrere Kräfte
+
+- gleiche Richtung: addieren
+- entgegengesetzt: subtrahieren
+- schräg zueinander: **Kräfteparallelogramm**, die Diagonale ist die Gesamtkraft
+
+Heben sich alle Kräfte auf, herrscht **Kräftegleichgewicht**: Der Körper bleibt in Ruhe oder bewegt sich gleichförmig weiter.
+
+## Reibung
+
+Sie wirkt der Bewegung entgegen. Es gilt: **Haftreibung ist größer als Gleitreibung, diese größer als Rollreibung**. Ohne Reibung könntest du nicht gehen und kein Auto bremsen.
+
+> Tipp: Reibung verringern: Öl, Räder, glatte Flächen. Vergrößern: Profil, Sand auf Eis, Kreide beim Klettern.
+
+## Aufgaben
+? Nenne die zwei Wirkungen, an denen du Kräfte erkennst.
+! Verformung und Änderung der Bewegung (Geschwindigkeit oder Richtung).
+? Welche Gewichtskraft wirkt auf der Erde auf 3 kg?
+! $F_G = 3 \cdot 9{,}81 \approx 29{,}4$ N
+? Eine Feder wird durch 6 N um 4 cm länger. Wie groß ist die Federkonstante?
+! $D = \frac{F}{s} = \frac{6}{4} = 1{,}5\ \tfrac{\text{N}}{\text{cm}}$
+? Wie weit dehnt sich dieselbe Feder bei 9 N?
+! $s = \frac{9}{1{,}5} = 6$ cm
+? Beim Tauziehen ziehen Team A mit 850 N und Team B mit 790 N. Wie groß ist die Gesamtkraft, und wohin zeigt sie?
+! $850 - 790 = 60$ N in Richtung von Team A.
+? Zwei Kräfte von 30 N und 40 N wirken im rechten Winkel. Wie groß ist die Gesamtkraft?
+! $\sqrt{30^2 + 40^2} = 50$ N
+? Warum lässt sich ein Schrank schwerer in Bewegung setzen als weiterschieben?
+! Zuerst muss die Haftreibung überwunden werden. Danach wirkt nur noch die kleinere Gleitreibung.
+
+## Karten
+- Einheit der Kraft :: Newton (N)
+- Drei Angaben zu einer Kraft :: Betrag, Richtung, Angriffspunkt
+- Hookesches Gesetz :: $F = D \cdot s$
+- Federkonstante :: Kraft je Verlängerung, Maß für die Härte der Feder
+- Gewichtskraft :: $F_G = m \cdot g$
+- Reibungsarten nach Größe :: Haftreibung, Gleitreibung, Rollreibung
+- Kräftegleichgewicht :: Alle Kräfte heben sich auf
 
 # Beschleunigte Bewegung und freier Fall
 id: beschleunigte-bewegung
@@ -278,6 +444,14 @@ Die Masse (in kg) sagt, wie träge ein Körper ist. Sie ist überall gleich. Die
 > Fehler: Wechselwirkungskräfte heben sich nicht auf, denn sie wirken auf *verschiedene* Körper. Die Erde zieht dich an, du ziehst die Erde gleich stark an. Ein Kräftegleichgewicht dagegen besteht immer zwischen Kräften am *selben* Körper.
 
 ## Aufgaben
+? Warum fällst du im Bus nach vorn, wenn er bremst?
+! Dein Körper behält wegen der Trägheit seine Geschwindigkeit bei, während der Bus langsamer wird.
+? Wie groß ist die Gewichtskraft auf einen Rucksack mit 6 kg?
+! $F = m \cdot g = 6 \cdot 9{,}81 \approx 59$ N
+? Welche Kraft beschleunigt ein Auto mit 1200 kg um 2,5 m/s²?
+! $F = 1200 \cdot 2{,}5 = 3000$ N
+? Du stößt dich im Wasser von der Wand ab. Welches Gesetz steckt dahinter?
+! Das Wechselwirkungsgesetz: Du drückst gegen die Wand, sie drückt mit gleich großer Kraft zurück.
 ? Eine resultierende Kraft von 60 N wirkt auf einen Schlitten mit 40 kg. Welche Geschwindigkeit hat er nach 3,0 s aus dem Stand?
 ! $a = \frac{60}{40} = 1{,}5\ \frac{\text{m}}{\text{s}^2}$, also $v = a t = 1{,}5 \cdot 3{,}0 = 4{,}5\ \frac{\text{m}}{\text{s}}$.
 ? Eine Kiste (20 kg) wird mit konstanter Geschwindigkeit über den Boden gezogen. Die Gleitreibungszahl beträgt 0,30. Wie groß ist die Zugkraft?
@@ -356,6 +530,14 @@ Beim Schiff zählt die *mittlere* Dichte. Der Rumpf umschließt viel Luft, desha
 > Fehler: Die Auftriebskraft hängt nicht vom Material oder von der Masse des Körpers ab, sondern nur vom verdrängten Volumen. Eine Bleikugel und eine Holzkugel gleicher Größe erfahren ganz untergetaucht denselben Auftrieb.
 
 ## Aufgaben
+? Ein Stein hat 520 g und 200 cm³. Wie groß ist seine Dichte?
+! $\frac{520}{200} = 2{,}6\ \tfrac{\text{g}}{\text{cm}^3}$
+? Holz mit 0,7 g/cm³ liegt im Wasser. Schwimmt es?
+! Ja, seine Dichte ist kleiner als die von Wasser (1,0 g/cm³).
+? Warum sinkst du mit Skiern nicht so tief in den Schnee ein?
+! Die Gewichtskraft verteilt sich auf eine größere Fläche, der Druck ist kleiner.
+? Eine Kraft von 600 N wirkt auf 0,03 m². Wie groß ist der Druck?
+! $p = \frac{F}{A} = \frac{600}{0{,}03} = 20\,000$ Pa
 ? Ein Metallwürfel mit 5,0 cm Kantenlänge wiegt 337,5 g. Aus welchem Metall könnte er sein?
 ! $V = 5{,}0^3 = 125\ \text{cm}^3$. $\rho = \frac{337{,}5}{125} = 2{,}7\ \frac{\text{g}}{\text{cm}^3}$. Das passt zu Aluminium.
 ? Welcher Gesamtdruck herrscht in 20 m Wassertiefe bei einem Luftdruck von 1013 hPa?
@@ -728,6 +910,16 @@ $$ P = U \cdot I, \qquad E = P \cdot t $$
 Zu Hause sind alle Geräte parallel an 230 V angeschlossen. Mit jedem Gerät steigt der Gesamtstrom. Wird er zu groß, trennt die Sicherung den Kreis, bevor die Leitungen überhitzen.
 
 ## Aufgaben
+? Eine Lampe leuchtet nicht. Nenne drei mögliche Ursachen im Stromkreis.
+! Zum Beispiel leere Batterie, offener Schalter, defekte Lampe oder unterbrochenes Kabel.
+? An einem Widerstand von 40 Ω liegen 12 V an. Wie groß ist die Stromstärke?
+! $I = \frac{U}{R} = \frac{12}{40} = 0{,}3$ A
+? Zwei Widerstände von 20 Ω und 30 Ω sind in Reihe geschaltet. Wie groß ist der Gesamtwiderstand?
+! $20 + 30 = 50$ Ω
+? Dieselben Widerstände parallel: Wie groß ist der Gesamtwiderstand?
+! $\frac{1}{R} = \frac{1}{20} + \frac{1}{30} = \frac{5}{60}$, also $R = 12$ Ω.
+? Warum sind die Lampen in deiner Wohnung parallel geschaltet?
+! So liegt an jeder die volle Spannung, und die anderen leuchten weiter, wenn eine ausgeht.
 ? Durch ein Bauteil fließen bei 6,0 V genau 150 mA. Wie groß ist sein Widerstand?
 ! $R = \frac UI = \frac{6{,}0\ \text{V}}{0{,}150\ \text{A}} = 40\ \Omega$.
 ? Ein Wasserkocher (2200 W) und ein Toaster (900 W) hängen an einem Stromkreis mit 230 V und 16-A-Sicherung. Hält die Sicherung?
@@ -1209,6 +1401,84 @@ Kosten = Energie in kWh mal Preis je kWh. Den Preis findest du auf der Stromrech
 - FI-Schutzschalter :: Schaltet ab, wenn Strom einen falschen Weg nimmt
 - Farbe des Schutzleiters :: Grün-gelb
 
+# Elektromotor, Generator und Transformator
+id: motor-generator-transformator
+bereich: Elektrizitätslehre
+stufe: 9-12
+kurz: Wie Strom Bewegung macht und Bewegung Strom, und warum Überlandleitungen Hochspannung brauchen.
+suche: Elektromotor, Generator, Transformator, Trafo, Stator, Rotor, Kommutator, Induktion, Wechselspannung, Hochspannung, Windungszahl, Stromnetz
+verwandt: physik/induktion, physik/magnetismus, physik/magnetfeld-lorentzkraft, physik/elektrische-leistung
+
+Im Kraftwerk dreht sich eine Spule, und bei dir dreht sich der Mixer. Dazwischen liegt ein Netz, das ohne Transformatoren nicht funktionieren würde.
+
+## Der Elektromotor
+
+Ein stromdurchflossener Leiter erfährt im Magnetfeld eine Kraft. Eine drehbare Spule (**Rotor**) steckt zwischen den Polen eines Magneten (**Stator**). Ungleiche Pole ziehen sich an, der Rotor dreht sich.
+
+Beim Gleichstrommotor würde er stehen bleiben, sobald sich die Pole gegenüberstehen. Deshalb polt der **Kommutator** mit Schleifkontakten (Bürsten) die Spule im richtigen Moment um. Der Schwung hilft über den *Totpunkt*.
+
+## Der Generator
+
+Er ist im Grunde ein Motor rückwärts: Man dreht eine Spule im Magnetfeld oder einen Magneten in der Spule. Dabei wird eine Spannung **induziert**, die ständig die Richtung wechselt: **Wechselspannung**. In unserem Netz sind es 50 Schwingungen pro Sekunde (50 Hz).
+
+| | Motor | Generator |
+|---|---|---|
+| hinein | elektrische Energie | Bewegungsenergie |
+| heraus | Bewegungsenergie | elektrische Energie |
+
+E-Autos nutzen beides: Beim Bremsen arbeitet der Motor als Generator (**Rekuperation**).
+
+## Der Transformator
+
+Zwei Spulen sitzen auf einem Eisenkern. Wechselstrom in der **Primärspule** erzeugt ein wechselndes Magnetfeld, das in der **Sekundärspule** eine Spannung induziert.
+
+```svg Ein Transformator: Die Energie geht über das Magnetfeld im Eisenkern, nicht über ein Kabel.
+<svg viewBox="0 0 560 230">
+<path class="s-b" fill-rule="evenodd" d="M170 30H390V200H170ZM210 70V160H350V70Z"/>
+<path class="s-la" d="M60 80H160M160 80H220M160 96H220M160 112H220M160 128H220M160 144H220M60 144H160"/>
+<path class="s-lb" d="M340 80H400M340 101H400M340 122H400M340 144H400M400 80H500M400 144H500"/>
+<text class="s-tb" x="100" y="117" text-anchor="middle">Primär</text>
+<text class="s-tb" x="462" y="117" text-anchor="middle">Sekundär</text>
+<text class="s-t" x="280" y="120" text-anchor="middle">Eisenkern</text>
+</svg>
+```
+
+Für den idealen Transformator gilt:
+
+$$ \frac{U_1}{U_2} = \frac{N_1}{N_2} \qquad \frac{I_1}{I_2} = \frac{N_2}{N_1} $$
+
+> Beispiel: 230 V, $N_1 = 1000$, $N_2 = 50$: $U_2 = 230 \cdot \frac{50}{1000} = 11{,}5$ V.
+
+> Fehler: Ein Transformator funktioniert nicht mit Gleichstrom. Ohne *Änderung* des Magnetfelds wird nichts induziert.
+
+> Merke: Er erzeugt keine Energie. Wird die Spannung größer, wird die Stromstärke entsprechend kleiner.
+
+## Warum Hochspannung?
+
+Leitungen erwärmen sich, die Verlustleistung ist $P_V = I^2 \cdot R$. Bei gleicher Leistung $P = U \cdot I$ bedeutet zehnfache Spannung ein Zehntel der Stromstärke und nur **ein Hundertstel** der Verluste. Deshalb überträgt man mit bis zu 380 000 V und transformiert vor Ort auf 230 V herunter.
+
+## Aufgaben
+? Welche Energie wandelt ein Generator in welche um?
+! Bewegungsenergie in elektrische Energie.
+? Wozu dient der Kommutator?
+! Er kehrt die Stromrichtung im Rotor im richtigen Moment um, damit sich der Motor weiterdreht.
+? Ein Trafo hat $N_1 = 600$ und $N_2 = 30$. Er hängt an 230 V. Wie groß ist die Ausgangsspannung?
+! $230 \cdot \frac{30}{600} = 11{,}5$ V
+? Aus 230 V sollen 23 V werden. Die Primärspule hat 800 Windungen. Wie viele braucht die Sekundärspule?
+! $800 \cdot \frac{23}{230} = 80$
+? Jemand schließt einen Transformator an eine Batterie an. Was misst man an der Sekundärspule?
+! Nur beim Ein- und Ausschalten einen kurzen Spannungsstoß, sonst nichts, weil sich das Magnetfeld nicht ändert.
+? 1 MW wird über eine Leitung mit 10 Ω übertragen. Vergleiche die Verluste bei 10 kV und bei 100 kV.
+! Bei 10 kV: $I = 100$ A, $P_V = 100^2 \cdot 10 = 100$ kW, also 10 %. Bei 100 kV: $I = 10$ A, $P_V = 1$ kW, also 0,1 %.
+
+## Karten
+- Rotor und Stator :: Drehbarer und fester Teil des Motors
+- Kommutator :: Polt den Rotorstrom im richtigen Moment um
+- Generator :: Wandelt Bewegungsenergie in elektrische Energie um
+- Spannungen am Transformator :: $\frac{U_1}{U_2} = \frac{N_1}{N_2}$
+- Warum Hochspannung? :: Kleinere Stromstärke, viel weniger Verluste in der Leitung
+- Netzfrequenz in Europa :: 50 Hz
+
 # Elektrisches Feld und Kondensator
 id: elektrisches-feld-kondensator
 bereich: Elektrizitätslehre
@@ -1523,6 +1793,82 @@ Ionisierende Strahlung kann Erbgut schädigen. Die effektive Dosis misst man in 
 - Halbwertszeit von C-14 :: Etwa 5730 Jahre
 - Massendefekt :: Massenunterschied zwischen Bausteinen und Kern, entspricht der Bindungsenergie $E = \Delta m c^2$
 - Vier A des Strahlenschutzes :: Abstand, Abschirmung, Aufenthaltszeit, Aufnahme vermeiden
+
+# Kernspaltung und Kernenergie
+id: kernenergie
+bereich: Atom- und Kernphysik
+stufe: 9-12
+kurz: Kettenreaktion, Aufbau eines Kraftwerks, Kernfusion und die Argumente für und gegen Kernenergie.
+suche: Kernspaltung, Kettenreaktion, Kernkraftwerk, Atomkraftwerk, Uran, Moderator, Steuerstäbe, Kernfusion, Tschernobyl, Fukushima, Endlager, Atomausstieg
+verwandt: physik/radioaktivitaet, physik/energie-arbeit-leistung, geo/energietraeger
+
+1938 beschossen Otto Hahn und Fritz Straßmann in Berlin Uran mit Neutronen und fanden Barium. Lise Meitner und Otto Frisch erklärten kurz darauf, was passiert war: Der Kern hatte sich geteilt.
+
+## Die Spaltung
+
+Ein langsames Neutron trifft einen Kern von **Uran-235**. Der Kern zerfällt in zwei mittelgroße Kerne und zwei bis drei neue Neutronen. Ein Beispiel:
+
+$$ \ce{^{235}_{92}U + ^{1}_{0}n -> ^{141}_{56}Ba + ^{92}_{36}Kr + 3 ^{1}_{0}n} $$
+
+Die Bruchstücke haben zusammen etwas weniger Masse als vorher. Dieser **Massendefekt** wird nach $E = m \cdot c^2$ als Energie frei, etwa 200 MeV je Spaltung.
+
+## Kettenreaktion
+
+Die neuen Neutronen können weitere Kerne spalten.
+
+- **Kontrolliert:** Im Schnitt löst genau *ein* Neutron je Spaltung die nächste aus. So arbeitet ein Kraftwerk.
+- **Unkontrolliert:** Die Zahl der Spaltungen wächst lawinenartig. Das ist das Prinzip der Atombombe.
+
+Natürliches Uran enthält nur etwa 0,7 Prozent Uran-235. Für die meisten Reaktoren wird es auf 3 bis 5 Prozent **angereichert**. Für eine Atombombe reicht das nicht.
+
+## Aufbau eines Kraftwerks
+
+| Teil | Aufgabe |
+|---|---|
+| Brennstäbe | enthalten das Uran |
+| Moderator (meist Wasser) | bremst die Neutronen, langsame spalten besser |
+| Steuerstäbe (etwa mit Bor oder Cadmium) | fangen Neutronen ein und regeln die Leistung |
+| Kühlmittel | transportiert die Wärme ab |
+| Turbine und Generator | Dampf erzeugt Strom, wie im Kohlekraftwerk |
+
+> Merke: Die Steuerstäbe *schlucken* Neutronen, der Moderator *bremst* sie nur.
+
+Auch nach dem Abschalten entsteht durch radioaktive Zerfälle weiter Wärme (**Nachzerfallswärme**). Fällt die Kühlung aus, kann der Kern schmelzen. Das geschah 2011 in **Fukushima**, nachdem ein Tsunami die Stromversorgung zerstört hatte. 1986 explodierte in **Tschernobyl** ein Reaktor nach einem missglückten Versuch.
+
+## Die Debatte
+
+| Dafür | Dagegen |
+|---|---|
+| kaum CO₂ im Betrieb | Unfälle sind selten, aber folgenschwer |
+| Strom unabhängig vom Wetter | radioaktiver Abfall für sehr lange Zeit |
+| wenig Brennstoff und Fläche nötig | neue Anlagen sind teuer und dauern lange |
+
+In Deutschland gingen am **15. April 2023** die letzten drei Kernkraftwerke vom Netz. Andere Länder wie Frankreich setzen weiter darauf. Ein Endlager für hochradioaktiven Abfall gibt es in Deutschland noch nicht, die Suche läuft.
+
+## Kernfusion
+
+Bei der Fusion verschmelzen leichte Kerne, etwa die Wasserstoffsorten Deuterium und Tritium zu Helium. So gewinnt auch die Sonne Energie, allerdings aus gewöhnlichem Wasserstoff. Auf der Erde braucht man dafür mehr als 100 Millionen Grad. Ein Fusionskraftwerk, das Strom liefert, gibt es bisher nicht.
+
+> Fehler: Ein Kernkraftwerk kann nicht wie eine Atombombe explodieren, weil das Uran viel zu schwach angereichert ist. Die Explosion in Tschernobyl war keine Kernexplosion wie bei einer Bombe.
+
+## Aufgaben
+? Prüfe an der Reaktionsgleichung, ob Massen- und Ladungszahl erhalten bleiben.
+! Massenzahl links $235 + 1 = 236$, rechts $141 + 92 + 3 = 236$. Ladung links 92, rechts $56 + 36 = 92$. Beides stimmt.
+? Was passiert, wenn man die Steuerstäbe ganz einfährt?
+! Sie fangen so viele Neutronen ein, dass die Kettenreaktion aufhört. Es entsteht nur noch Nachzerfallswärme, die weiter gekühlt werden muss.
+? Bei einer unkontrollierten Kettenreaktion löst jede Spaltung zwei weitere aus. Wie viele Spaltungen gibt es in der 10. Generation, wenn die erste aus einer besteht?
+! $2^9 = 512$
+? Beurteile: *Kernenergie ist die Lösung für den Klimaschutz.*
+! Für die Aussage spricht der geringe CO₂-Ausstoß. Dagegen sprechen hohe Kosten, lange Bauzeiten, Unfallrisiko und ungelöste Endlagerung. Ein gutes Urteil vergleicht mit den Alternativen und nennt den Maßstab, etwa Kosten, Tempo oder Sicherheit.
+
+## Karten
+- Kernspaltung :: Ein schwerer Kern zerfällt nach Neutronenbeschuss in zwei mittelgroße
+- Moderator :: Bremst Neutronen ab, damit sie besser spalten
+- Steuerstäbe :: Fangen Neutronen ein und regeln die Kettenreaktion
+- Spaltbares Uran :: Uran-235, im Natururan etwa 0,7 %
+- Nachzerfallswärme :: Wärme durch radioaktive Zerfälle nach dem Abschalten
+- Kernfusion :: Leichte Kerne verschmelzen, Beispiel Sonne
+- Ende der Kernkraft in Deutschland :: 15. April 2023
 
 # Photoeffekt und Quanten
 id: photoeffekt-quanten

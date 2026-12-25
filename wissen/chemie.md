@@ -342,6 +342,14 @@ Von links nach rechts in einer Periode wächst die Kernladung bei gleicher Schal
 > Fehler: Natrium wird beim Abgeben eines Elektrons nicht „negativ, weil etwas fehlt“. Es fehlt eine negative Ladung, übrig bleiben 11 Protonen und 10 Elektronen. Das Ion ist $\ce{Na+}$.
 
 ## Aufgaben
+? Welche Teilchen sind im Atomkern, und wie sind sie geladen?
+! Protonen (positiv) und Neutronen (neutral).
+? Was haben alle Elemente der I. Hauptgruppe gemeinsam?
+! Ein Außenelektron. Deshalb reagieren sie ähnlich.
+? Ein Atom hat 11 Protonen und 12 Neutronen. Welches Element ist es, und wie groß ist die Massenzahl?
+! Natrium (Ordnungszahl 11), Massenzahl $11 + 12 = 23$.
+? Warum reagieren Edelgase kaum?
+! Ihre äußere Schale ist voll besetzt. Das ist ein besonders stabiler Zustand.
 ? Wie viele Protonen, Neutronen und Elektronen hat ein neutrales Atom $\ce{^{35}_{17}Cl}$?
 ! 17 Protonen, $35 - 17 = 18$ Neutronen, 17 Elektronen.
 ? Ein Element steht in der 3. Periode und der VI. Hauptgruppe. Wie heißt es, wie sind die Elektronen verteilt und welches Ion bildet es?
@@ -411,6 +419,14 @@ Diese Kräfte bestimmen Siedetemperatur und Löslichkeit. Wasser siedet bei 100 
 > Fehler: Beim Sieden von Wasser brechen *nicht* die Bindungen zwischen H und O. Es lösen sich nur die Kräfte *zwischen* den Molekülen. Im Dampf sind es immer noch $\ce{H2O}$-Moleküle.
 
 ## Aufgaben
+? Welche Ionen bilden Kochsalz?
+! $\ce{Na+}$ und $\ce{Cl-}$
+? Warum leitet festes Kochsalz keinen Strom, die Lösung aber schon?
+! Im Kristall sitzen die Ionen fest. In der Lösung sind sie beweglich und können Ladung transportieren.
+? Wie viele gemeinsame Elektronenpaare hat das Stickstoffmolekül $\ce{N2}$?
+! Drei, eine Dreifachbindung. Damit hat jedes Atom acht Außenelektronen.
+? Warum lassen sich Metalle verformen, Salzkristalle aber zerbrechen?
+! Im Metall gleiten Atomrümpfe aneinander vorbei, das Elektronengas hält sie weiter zusammen. Im Salz kommen beim Verschieben gleich geladene Ionen nebeneinander und stoßen sich ab.
 ? Welche Formel hat Aluminiumoxid? Leite sie aus den Ionenladungen her.
 ! Aluminium (III. Hauptgruppe) bildet $\ce{Al^3+}$, Sauerstoff $\ce{O^2-}$. Kleinstes gemeinsames Vielfaches ist 6: zwei $\ce{Al^3+}$ und drei $\ce{O^2-}$, also $\ce{Al2O3}$.
 ? Welche Bindungsart liegt vor: $\ce{MgO}$, $\ce{NH3}$, Messing, $\ce{Cl2}$?
@@ -560,6 +576,16 @@ Zustandsangaben machen die Gleichung genauer: (s) fest, (l) flüssig, (g) gasfö
 | Fällung | $\ce{Ag+ + Cl- -> AgCl v}$ |
 
 ## Aufgaben
+? Zähle die Atome auf der linken Seite: $\ce{2Mg + O2}$.
+! 2 Magnesiumatome und 2 Sauerstoffatome.
+? Gleiche aus: $\ce{H2 + Cl2 -> HCl}$.
+! $\ce{H2 + Cl2 -> 2HCl}$
+? Gleiche aus: $\ce{CH4 + O2 -> CO2 + H2O}$.
+! $\ce{CH4 + 2O2 -> CO2 + 2H2O}$
+? Warum darfst du zum Ausgleichen nicht die kleinen Zahlen in den Formeln ändern?
+! Dann wäre es ein anderer Stoff. $\ce{H2O2}$ ist Wasserstoffperoxid, nicht Wasser.
+? 4 g Schwefel und 7 g Eisen reagieren vollständig. Wie viel Eisensulfid entsteht?
+! 11 g, denn die Masse bleibt erhalten.
 ? Gleiche aus: $\ce{Al + O2 -> Al2O3}$.
 ! Sauerstoff: 2 und 3 haben das kleinste gemeinsame Vielfache 6, also $\ce{3O2}$ und $\ce{2Al2O3}$. Dann 4 Al links: $\ce{4Al + 3O2 -> 2Al2O3}$.
 ? Ethan ($\ce{C2H6}$) verbrennt vollständig. Stelle die Gleichung auf.
@@ -797,6 +823,14 @@ $$ \ce{H3O+ + OH- -> 2H2O} $$
 > Tipp: Beim Verdünnen immer die Säure langsam ins Wasser geben, nie umgekehrt. Sonst kann die Mischung durch die Wärme verspritzen.
 
 ## Aufgaben
+? Sauer, neutral oder alkalisch? pH 2, pH 7, pH 12
+! pH 2 sauer, pH 7 neutral, pH 12 alkalisch.
+? Was macht ein Indikator?
+! Er zeigt durch seine Farbe an, ob eine Lösung sauer, neutral oder alkalisch ist.
+? Was entsteht, wenn Salzsäure und Natronlauge neutralisieren?
+! Kochsalz und Wasser: $\ce{HCl + NaOH -> NaCl + H2O}$
+? Warum gibt man beim Verdünnen die Säure ins Wasser und nicht umgekehrt?
+! Es wird viel Wärme frei. Käme Wasser auf konzentrierte Säure, könnte es sofort sieden und Säure herausspritzen.
 ? Um welchen Faktor unterscheidet sich die Konzentration der Oxoniumionen bei pH 3 und pH 6?
 ! Drei Schritte, also $10^3 = 1000$. Bei pH 3 ist sie tausendmal so hoch.
 ? Berechne den pH-Wert von Salzsäure mit 0,050 mol/L.
@@ -1151,6 +1185,88 @@ Beim Kalkbrennen ist $\Delta H = +178{,}3$ kJ/mol und $\Delta S = +160{,}5$ J/(m
 - Exergonisch :: $\Delta G < 0$, Reaktion kann freiwillig ablaufen
 - Wann nimmt die Entropie stark zu? :: Wenn Gase entstehen, beim Verdampfen und oft beim Lösen
 
+# Elektrolyse
+id: elektrolyse
+bereich: Elektrochemie
+stufe: 9-13
+kurz: Mit Strom eine Reaktion erzwingen: Vorgänge an Kathode und Anode, Wasserstoff, Kupfer und das Faraday-Gesetz.
+suche: Elektrolyse, Kathode, Anode, Elektrolyt, Wasserstoff, Hofmannscher Apparat, Zersetzungsspannung, Überspannung, Faraday, Galvanisieren, Kupferraffination, Chloralkali
+verwandt: chemie/galvanische-zelle, chemie/redoxreaktionen, chemie/metalle-und-rost, chemie/stoffmenge-stoechiometrie
+
+Eine Batterie macht aus einer Reaktion Strom. Die Elektrolyse macht es umgekehrt: Strom erzwingt eine Reaktion, die von allein nicht abläuft.
+
+## Aufbau
+
+Zwei Elektroden tauchen in einen **Elektrolyten**, also eine Lösung oder Schmelze mit beweglichen Ionen. Eine Gleichspannungsquelle liefert die Energie.
+
+| | Kathode | Anode |
+|---|---|---|
+| Pol | Minuspol | Pluspol |
+| Wandern dorthin | positive Ionen (Kationen) | negative Ionen (Anionen) |
+| Vorgang | **Reduktion**: Elektronen werden aufgenommen | **Oxidation**: Elektronen werden abgegeben |
+
+> Merke: An der Kathode wird *immer* reduziert, an der Anode *immer* oxidiert. Nur das Vorzeichen ist bei galvanischer Zelle und Elektrolyse vertauscht.
+
+## Ein einfaches Beispiel
+
+Elektrolyse einer Lösung von Zinkbromid:
+
+- Kathode: $\ce{Zn^2+ + 2e- -> Zn}$, ein silbrig-grauer Belag
+- Anode: $\ce{2Br- -> Br2 + 2e-}$, braune Schlieren
+- Gesamt: $\ce{ZnBr2 -> Zn + Br2}$
+
+## Wasser zerlegen
+
+Reines Wasser leitet kaum. Man gibt zum Beispiel etwas Schwefelsäure oder Natriumsulfat dazu.
+
+$$ \ce{2H2O -> 2H2 + O2} $$
+
+An der Kathode entsteht Wasserstoff, an der Anode Sauerstoff, im Volumenverhältnis **2 : 1**. Nachweis: Knallgasprobe und Glimmspanprobe.
+
+Kommt der Strom aus erneuerbaren Quellen, spricht man von **grünem Wasserstoff**. Er soll zum Beispiel Kohle in der Stahlherstellung ersetzen. Bei der Umwandlung geht allerdings ein Teil der Energie verloren.
+
+## Wie viel Spannung?
+
+Die Spannung muss mindestens so groß sein wie die **Zersetzungsspannung**. Sie ergibt sich aus der Differenz der Elektrodenpotenziale plus **Überspannung**, die vor allem bei Gasen auftritt. Für Wasser sind es theoretisch 1,23 V, praktisch deutlich mehr.
+
+Gibt es mehrere mögliche Reaktionen, läuft die mit der kleinsten nötigen Spannung ab.
+
+## Das Faraday-Gesetz
+
+$$ n = \frac{I \cdot t}{z \cdot F} \qquad F \approx 96485\ \tfrac{\text{C}}{\text{mol}} $$
+
+$z$ ist die Zahl der Elektronen je Teilchen.
+
+> Beispiel: Kupferabscheidung mit 2 A, 30 min: $n = \frac{2 \cdot 1800}{2 \cdot 96485} \approx 0{,}0187$ mol. Mit $M = 63{,}5\ \tfrac{\text{g}}{\text{mol}}$ sind das etwa 1,18 g Kupfer.
+
+## Anwendungen
+
+- **Galvanisieren:** Ein Gegenstand wird mit Metall überzogen. Er ist die *Kathode*.
+- **Kupferraffination:** Rohkupfer als Anode löst sich auf, reines Kupfer scheidet sich an der Kathode ab.
+- **Schmelzflusselektrolyse:** Aluminium aus Aluminiumoxid
+- **Chloralkali-Elektrolyse:** Chlor, Wasserstoff und Natronlauge aus Kochsalzlösung
+
+> Fehler: Aluminium lässt sich nicht aus einer *wässrigen* Lösung abscheiden. Dort entsteht an der Kathode Wasserstoff.
+
+## Aufgaben
+? Schreibe die Teilreaktionen für die Elektrolyse einer Kupferchloridlösung auf.
+! Kathode: $\ce{Cu^2+ + 2e- -> Cu}$. Anode: $\ce{2Cl- -> Cl2 + 2e-}$.
+? Ein Löffel soll versilbert werden. Wo wird er angeschlossen, und woraus besteht die andere Elektrode?
+! Am Minuspol, also als Kathode, dort werden Silberionen reduziert. Als Anode nimmt man meist Silber, das sich auflöst und Ionen nachliefert.
+? Bei der Wasserelektrolyse entstehen 30 ml Sauerstoff. Wie viel Wasserstoff entsteht?
+! 60 ml, denn das Volumenverhältnis von Wasserstoff zu Sauerstoff ist 2 : 1.
+? Wie lange dauert es, bei 5 A genau 0,1 mol Silber abzuscheiden ($z = 1$)?
+! $t = \frac{n \cdot z \cdot F}{I} = \frac{0{,}1 \cdot 1 \cdot 96485}{5} \approx 1930$ s, also gut 32 Minuten.
+
+## Karten
+- Elektrolyse :: Durch Strom erzwungene Redoxreaktion
+- Vorgang an der Kathode :: Reduktion
+- Vorgang an der Anode :: Oxidation
+- Pol der Kathode bei der Elektrolyse :: Minuspol
+- Produkte der Wasserelektrolyse :: Wasserstoff und Sauerstoff, Volumen 2 : 1
+- Faraday-Gesetz :: $n = \frac{I \cdot t}{z \cdot F}$
+- Zersetzungsspannung :: Mindestspannung, ab der die Elektrolyse abläuft
+
 # Galvanische Zelle, Batterie und Elektrolyse
 id: galvanische-zelle
 bereich: Elektrochemie
@@ -1450,3 +1566,83 @@ Kleine Ester riechen fruchtig und dienen als Aromastoffe und Lösungsmittel.
 - Nachweis von Aldehyden :: Fehling-Probe (roter Niederschlag) oder Tollens-Probe (Silberspiegel)
 - Verseifung :: Spaltung eines Esters mit Lauge zu Alkohol und Salz der Säure
 - Warum löst sich Ethanol in Wasser? :: Die polare OH-Gruppe bildet Wasserstoffbrücken mit Wasser
+
+# Seifen und Tenside
+id: seifen-tenside
+bereich: Organische Chemie
+stufe: 10-13
+kurz: Warum Seife Fett löst: Fette, Verseifung, Micellen und der Unterschied zwischen Seife und modernen Tensiden.
+suche: Seife, Tenside, Verseifung, Fette, Fettsäuren, Glycerin, Micelle, hydrophil, hydrophob, Oberflächenspannung, Kalkseife, Wasserhärte, Waschmittel, Ester
+verwandt: chemie/funktionelle-gruppen, chemie/kohlenwasserstoffe, chemie/chemische-bindung
+
+Ohne Seife perlt Wasser von fettigen Händen einfach ab. Mit Seife ist das Fett weg. Der Trick ist ein Molekül mit zwei Gesichtern.
+
+## Fette
+
+Fette sind **Ester** aus **Glycerin** (Propan-1,2,3-triol) und drei **Fettsäuren**, langkettigen Carbonsäuren.
+
+- **Gesättigte** Fettsäuren haben nur Einfachbindungen, die Ketten liegen eng beieinander. Solche Fette sind bei Raumtemperatur meist fest (Butter, Kokosfett).
+- **Ungesättigte** haben C=C-Doppelbindungen. Diese erzeugen meist einen Knick, die Moleküle haften schwächer aneinander. Öle sind deshalb flüssig.
+
+## Verseifung
+
+Kocht man Fett mit Natronlauge, wird der Ester gespalten. Es entstehen Glycerin und die Natriumsalze der Fettsäuren: **Seife**.
+
+> Merke: Fett + Lauge ergibt Seife + Glycerin. Pro Fettmolekül brauchst du drei Hydroxid-Ionen, denn es gibt drei Esterbindungen.
+
+## Zwei Gesichter
+
+Ein Seifen-Anion besteht aus
+
+- einem langen Kohlenwasserstoffrest: **hydrophob** (wasserabweisend), löst sich in Fett
+- der Gruppe $\ce{-COO-}$: **hydrophil** (wasserliebend), löst sich in Wasser
+
+Stoffe mit diesem Bau heißen **Tenside**.
+
+```svg Eine Micelle: Die Schwänze zeigen zum Fett, die Köpfe zum Wasser.
+<svg viewBox="0 0 560 240">
+<circle class="s-b" cx="190" cy="120" r="42"/><text class="s-tb" x="190" y="125" text-anchor="middle">Fett</text>
+<path class="s-line" d="M190 82V38M190 158V202M152 120H108M228 120H272M163 93L132 62M217 93L248 62M163 147L132 178M217 147L248 178"/>
+<circle class="s-a" cx="190" cy="30" r="10"/><circle class="s-a" cx="190" cy="210" r="10"/><circle class="s-a" cx="100" cy="120" r="10"/><circle class="s-a" cx="280" cy="120" r="10"/><circle class="s-a" cx="126" cy="56" r="10"/><circle class="s-a" cx="254" cy="56" r="10"/><circle class="s-a" cx="126" cy="184" r="10"/><circle class="s-a" cx="254" cy="184" r="10"/>
+<circle class="s-a" cx="380" cy="85" r="10"/><text class="s-t" x="402" y="90">hydrophiler Kopf</text>
+<path class="s-line" d="M368 145H394"/><text class="s-t" x="402" y="150">hydrophober Rest</text>
+</svg>
+```
+
+## So wird sauber gemacht
+
+1. Tenside senken die **Oberflächenspannung**. Wasser benetzt den Stoff besser.
+2. Die hydrophoben Teile dringen in den Fettfleck ein.
+3. Bewegung löst Tröpfchen ab. Sie sind außen von hydrophilen Köpfen umgeben (**Micelle**) und bleiben im Wasser fein verteilt.
+4. Beim Spülen fließen sie mit ab.
+
+## Nachteile der Seife
+
+| Problem | Grund |
+|---|---|
+| Kalkseife in hartem Wasser | Mit $\ce{Ca^2+}$ entstehen schwer lösliche Salze, es bleibt ein grauer Belag |
+| alkalische Lösung | Das Carboxylat-Ion ist eine schwache Base, die Haut kann austrocknen |
+| wirkungslos in Säure | Es bilden sich freie Fettsäuren, die nicht wasserlöslich sind |
+
+**Synthetische Tenside** (etwa Alkylsulfate mit der Gruppe $\ce{-OSO3-}$) bilden kaum Kalkseife und reagieren fast neutral. In der EU müssen Tenside in Waschmitteln biologisch abbaubar sein.
+
+> Tipp: Dosiere Waschmittel nach der Wasserhärte in deinem Ort. Mehr Pulver macht nicht sauberer, belastet aber das Abwasser.
+
+## Aufgaben
+? Warum mischen sich Öl und Wasser nicht, mit Spülmittel aber schon?
+! Wasser ist polar, Öl unpolar. Tenside haben einen Teil für jede Seite. Sie umschließen kleine Öltröpfchen und halten sie im Wasser verteilt.
+? Warum ist Olivenöl flüssig, Kokosfett aber bei 20 °C fest?
+! Olivenöl enthält viele ungesättigte Fettsäuren. Deren Knicke verhindern eine enge Anordnung, die Anziehungskräfte sind kleiner und die Schmelztemperatur niedriger.
+? Wie viel Mol Natriumhydroxid braucht man für die Verseifung von 0,5 mol Fett?
+! $3 \cdot 0{,}5 = 1{,}5$ mol.
+? In einer Stadt mit hartem Wasser schäumt Seife schlecht. Erkläre.
+! Calcium- und Magnesium-Ionen bilden mit den Seifen-Anionen schwer lösliche Kalkseife. Diese Anionen fehlen zum Waschen und Schäumen.
+
+## Karten
+- Fett (chemisch) :: Ester aus Glycerin und drei Fettsäuren
+- Verseifung :: Spaltung von Fett mit Lauge zu Seife und Glycerin
+- hydrophil und hydrophob :: wasserliebend; wasserabweisend
+- Tensid :: Stoff mit hydrophilem und hydrophobem Teil, senkt die Oberflächenspannung
+- Micelle :: Kugel aus Tensidteilchen, außen hydrophil, innen hydrophob
+- Kalkseife :: Schwer lösliches Salz aus Seifen-Anionen und Calcium-Ionen
+- Warum sind Öle flüssig? :: Knicke durch Doppelbindungen verhindern enge Packung

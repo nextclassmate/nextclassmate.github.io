@@ -38,7 +38,7 @@ $$ x_{1,2} = -\frac p2 \pm \sqrt{\left(\frac p2\right)^2 - q} $$
 - Vorderseite :: Rückseite
 ```
 
-`## Aufgaben` (3 bis 6) und `## Karten` (5 bis 10) stehen immer am Ende. `stufe` geht von 5 bis 13, 11 bis 13 ist Oberstufe.
+`## Aufgaben` (4 bis 12, von leicht nach schwer) und `## Karten` (5 bis 10) stehen immer am Ende. `stufe` geht von 5 bis 13, 11 bis 13 ist Oberstufe.
 
 Formeln sind LaTeX (KaTeX). In Chemie geht auch `$\ce{2H2 + O2 -> 2H2O}$`.
 

@@ -62,6 +62,14 @@ Das **Prädikat** kann aus mehreren Teilen bestehen: *hat ... geschenkt*, *kommt
 > Tipp: Präpositionalobjekt oder Adverbiale? Kannst du die Präposition austauschen, ist es ein Adverbiale: *Sie wartet auf/unter/neben der Brücke.* Verlangt das Verb genau diese Präposition, ist es ein Objekt: *warten auf*, *denken an*.
 
 ## Aufgaben
+? Welche Wortart ist *schnell* in *das schnelle Auto*?
+! Ein Adjektiv, denn man kann es steigern: schnell, schneller, am schnellsten.
+? Finde Subjekt und Prädikat: *Gestern hat meine Tante angerufen.*
+! Subjekt: *meine Tante* (Wer?). Prädikat: *hat angerufen*, es ist zweiteilig.
+? Wie findest du mit der Umstellprobe Satzglieder?
+! Was sich zusammen verschieben lässt, ist ein Satzglied: *Meine Tante hat gestern angerufen.*
+? Bestimme die Adverbialen: *Wegen des Sturms fuhr der Zug heute langsam.*
+! *Wegen des Sturms*: Grund. *heute*: Zeit. *langsam*: Art und Weise.
 ? Bestimme die Wortarten: *Heute lief der kleine Hund über die Straße.*
 ! *Heute* Adverb, *lief* Verb, *der* Artikel, *kleine* Adjektiv, *Hund* Nomen, *über* Präposition, *die* Artikel, *Straße* Nomen.
 ? Bestimme die Satzglieder: *Nach dem Training gibt der Trainer den Spielern neue Trikots.*
@@ -134,6 +142,14 @@ Großgeschrieben werden Satzanfänge, Namen, Nomen und die Höflichkeitsanrede *
 > Merke: Raten ist keine Strategie. Frag dich bei jedem Zweifel zuerst, welche Probe passt: ersetzen, verlängern, ableiten oder auf den Vokal hören.
 
 ## Aufgaben
+? Wie prüfst du, ob man *das* oder *dass* schreibt?
+! Lässt es sich durch *dieses*, *jenes* oder *welches* ersetzen, schreibt man *das*. Sonst *dass*.
+? d oder t am Ende? *Hun_, Wel_, Aben_, Zel_*
+! *Hund* (Hunde), *Welt* (Welten), *Abend* (Abende), *Zelt* (Zelte). Verlängern hilft.
+? ä oder e? *H_nde, W_nde, W_lt, B_ume (äu oder eu)*
+! *Hände* (Hand), *Wände* (Wand), *Welt*, *Bäume* (Baum).
+? Zusammen oder getrennt? *(Rad fahren) macht Spaß. Ich will (Rad fahren).*
+! *Radfahren macht Spaß* (als Nomen zusammen und groß). *Ich will Rad fahren* (getrennt).
 ? Setze *das* oder *dass* ein: *Ich hoffe, ___ ___ Geschenk, ___ du ausgesucht hast, gefällt.*
 ! *Ich hoffe, **dass das** Geschenk, **das** du ausgesucht hast, gefällt.* Das erste Wort ist nicht ersetzbar, also Konjunktion. Das zweite ist Artikel (*dieses Geschenk*), das dritte ein Relativpronomen (*welches*).
 ? s, ss oder ß? *Gru_, Ku_, Gla_, Flei_, Schlo_*
@@ -200,6 +216,16 @@ Mehrteilige Datumsangaben bekommen nach der neuen Fassung auch ein schließendes
 > Merke: Kein Komma steht vor *als* und *wie*, wenn nur ein Vergleich ohne eigenes Verb folgt: *größer als ich*. Mit Verb wird es ein Nebensatz: *größer, als ich dachte*.
 
 ## Aufgaben
+? Setze die Kommas: *Ich packe Brot Käse Äpfel und Saft ein.*
+! *Ich packe Brot, Käse, Äpfel und Saft ein.* Vor *und* steht in einer Aufzählung kein Komma.
+? Setze das Komma: *Weil sie krank ist bleibt sie zu Hause.*
+! *Weil sie krank ist, bleibt sie zu Hause.* Nebensatz und Hauptsatz werden getrennt.
+? Setze die Kommas: *Das Buch das auf dem Tisch liegt gehört mir.*
+! *Das Buch, das auf dem Tisch liegt, gehört mir.* Der eingeschobene Relativsatz steht zwischen zwei Kommas.
+? Komma oder nicht: *Er ist nicht faul sondern müde.*
+! *Er ist nicht faul, sondern müde.* Vor *sondern* und *aber* steht ein Komma.
+? Setze die Kommas: *Lena kannst du bitte kommen?*
+! *Lena, kannst du bitte kommen?* Die Anrede wird abgetrennt.
 ? Setze die Kommas: *Obwohl es regnete spielten wir weiter und niemand beschwerte sich.*
 ! *Obwohl es regnete, spielten wir weiter(,) und niemand beschwerte sich.* Das erste Komma trennt den Nebensatz ab. Das zweite steht zwischen zwei Hauptsätzen mit *und* und ist freigestellt.
 ? Mit oder ohne Komma? a) *Sie hofft die Prüfung zu bestehen.* b) *Das Wetter scheint besser zu werden.*
@@ -328,6 +354,14 @@ Bei Wechselpräpositionen fragst du:
 > Fehler: *Dem Tim sein Fahrrad* gehört nicht in geschriebene Texte. Richtig: *Tims Fahrrad* oder *das Fahrrad von Tim*. Der Genitiv bei Namen steht ohne Apostroph.
 
 ## Aufgaben
+? Mit welchen Fragen findest du die vier Fälle?
+! Nominativ: Wer oder was? Genitiv: Wessen? Dativ: Wem? Akkusativ: Wen oder was?
+? Setze *der alte Mann* in alle vier Fälle.
+! der alte Mann, des alten Mannes, dem alten Mann, den alten Mann.
+? Welcher Fall steht nach *für*, *durch* und *gegen*?
+! Der Akkusativ: *für den Hund, durch den Wald, gegen den Wind*.
+? Verbessere: *Ich habe den Hund von meiner Oma ihrem Nachbarn gesehen.*
+! *Ich habe den Hund des Nachbarn meiner Oma gesehen.*
 ? Bestimme den Fall: *Die Lehrerin* (a) *gibt dem Schüler* (b) *das Heft* (c) *seiner Schwester* (d).
 ! a) Nominativ, wer gibt? b) Dativ, wem? c) Akkusativ, was? d) Genitiv, wessen Heft?
 ? Dativ oder Akkusativ? a) *Wir gehen in (der) Park.* b) *Wir spielen in (der) Park.*
@@ -345,6 +379,76 @@ Bei Wechselpräpositionen fragst du:
 - Präpositionen mit Dativ :: aus, bei, mit, nach, seit, von, zu
 - Präpositionen mit Akkusativ :: durch, für, gegen, ohne, um
 - Wechselpräposition auf die Frage *Wohin?* :: Akkusativ
+
+# Aktiv und Passiv
+id: aktiv-passiv
+bereich: Grammatik
+stufe: 6-8
+kurz: Passivformen bilden und erkennen, Vorgang und Zustand unterscheiden und wissen, wann welche Form besser klingt.
+suche: Aktiv, Passiv, Vorgangspassiv, Zustandspassiv, Genus Verbi, Handlungsträger, werden, Partizip II, Passiversatz, man
+verwandt: deutsch/zeitformen, deutsch/wortarten-und-satzglieder, deutsch/bericht-und-beschreibung, englisch/passive-voice
+
+*Tim hat die Vase zerbrochen.* Oder lieber: *Die Vase wurde zerbrochen.* Mit dem Passiv kannst du den Täter verschwinden lassen.
+
+## Zwei Blickwinkel
+
+- **Aktiv:** Wer tut etwas? *Der Koch schneidet das Gemüse.*
+- **Passiv:** Was geschieht? *Das Gemüse wird (vom Koch) geschnitten.*
+
+## So wandelst du um
+
+1. Das **Akkusativobjekt** wird zum **Subjekt**.
+2. Das Verb wird zu *werden* + **Partizip II**.
+3. Der Handelnde fällt weg oder steht mit *von* oder *durch*.
+
+| Zeit | Passiv |
+|---|---|
+| Präsens | Das Haus wird gebaut. |
+| Präteritum | Das Haus wurde gebaut. |
+| Perfekt | Das Haus ist gebaut **worden**. |
+| Plusquamperfekt | Das Haus war gebaut worden. |
+| Futur I | Das Haus wird gebaut werden. |
+
+> Fehler: *werden* bildet auch das Futur. *Er wird bauen* ist Aktiv im Futur (mit Infinitiv). *Es wird gebaut* ist Passiv (mit Partizip II).
+
+## Vorgang oder Zustand
+
+- **Vorgangspassiv** mit *werden*: *Die Tür wird geschlossen.* Es passiert gerade.
+- **Zustandspassiv** mit *sein*: *Die Tür ist geschlossen.* Das Ergebnis.
+
+## Wann Passiv?
+
+- Der Täter ist unbekannt oder unwichtig: *Mein Rad wurde gestohlen.*
+- Anleitungen und Versuchsprotokolle: *Die Lösung wird erhitzt.*
+- Gesetze und Regeln: *Hier wird nicht geraucht.*
+
+Zu viel Passiv klingt steif. **Ersatzformen** sind: *man erhitzt*, *lässt sich öffnen*, *ist zu öffnen*, *ist lösbar*.
+
+> Tipp: Achte in Nachrichten und Werbung darauf, wer fehlt. *Es wurden Fehler gemacht* sagt nicht, von wem.
+
+## Aufgaben
+? Aktiv oder Passiv? a) *Der Hund wird gefüttert.* b) *Lea wird Ärztin.* c) *Der Brief wurde verschickt.*
+! a) Passiv, b) Aktiv (*werden* ist hier Vollverb), c) Passiv
+? Setze ins Passiv: *Die Mechanikerin repariert das Auto.*
+! *Das Auto wird von der Mechanikerin repariert.*
+? Setze ins Passiv, gleiche Zeit: *Der Sturm zerstörte das Dach.*
+! *Das Dach wurde durch den Sturm zerstört.*
+? Setze ins Aktiv: *Das Tor ist von Aylin geschossen worden.*
+! *Aylin hat das Tor geschossen.*
+? Vorgang oder Zustand? a) *Der Tisch ist gedeckt.* b) *Der Tisch wird gedeckt.*
+! a) Zustandspassiv, b) Vorgangspassiv
+? Ersetze das Passiv auf zwei Arten: *Die Dose kann leicht geöffnet werden.*
+! Zum Beispiel: *Man kann die Dose leicht öffnen. Die Dose lässt sich leicht öffnen.*
+? Warum kann *Ich schlafe* kein persönliches Passiv bilden?
+! *schlafen* hat kein Akkusativobjekt, das zum Subjekt werden könnte.
+
+## Karten
+- Bildung des Vorgangspassivs :: *werden* + Partizip II
+- Bildung des Zustandspassivs :: *sein* + Partizip II
+- Was wird im Passiv zum Subjekt? :: Das Akkusativobjekt des Aktivsatzes
+- Perfekt Passiv von *bauen* :: ist gebaut worden
+- Zwei Ersatzformen fürs Passiv :: *man*, *sich lassen* + Infinitiv
+- Wann ist Passiv sinnvoll? :: Wenn der Handelnde unbekannt oder unwichtig ist
 
 # Indirekte Rede und Konjunktiv
 id: indirekte-rede-und-konjunktiv
@@ -542,6 +646,73 @@ Verbinde die Sätze so, dass Ursachen sichtbar werden: *weil, daraufhin, obwohl,
 - Wird das Ende verraten? :: Ja, die Inhaltsangabe erzeugt keine Spannung
 - Woran erkennst du einen neuen Sinnabschnitt? :: Wechsel von Ort, Zeit, Figuren oder Handlung
 - Warum reicht *und dann* nicht? :: Es zeigt nur die Reihenfolge, keine Ursachen
+
+# Figuren charakterisieren
+id: charakterisierung
+bereich: Schreiben
+stufe: 7-10
+kurz: Eine literarische Figur mit Textbelegen beschreiben und deuten, Schritt für Schritt vom Notizzettel zum Aufsatz.
+suche: Charakterisierung, Figur, literarische Figur, direkte Charakterisierung, indirekte Charakterisierung, Figurenkonstellation, Textbeleg, Zitat, Aufsatz
+verwandt: deutsch/inhaltsangabe, deutsch/kurzgeschichte, deutsch/dramenanalyse, deutsch/erzaehltexte-analysieren
+
+Menschen lernst du kennen, indem du siehst, was sie tun. Bei Figuren in Büchern ist es genauso: Der Text sagt selten *sie ist mutig*, er lässt sie handeln.
+
+## Direkt und indirekt
+
+- **Direkt:** Der Erzähler oder eine Figur sagt es: *Er war ein geiziger Mann.*
+- **Indirekt:** Du schließt es aus Verhalten, Sprache, Gedanken, Aussehen: *Er zählte das Trinkgeld zweimal und steckte es wieder ein.*
+
+> Merke: Was eine Figur über eine andere sagt, muss nicht stimmen. Frag, welches Interesse sie hat.
+
+## Material sammeln
+
+| Bereich | Fragen |
+|---|---|
+| Äußeres | Alter, Kleidung, Auftreten? |
+| Lebensumstände | Familie, Beruf, Wohnort, Stellung? |
+| Verhalten | Was tut sie in Konflikten? |
+| Sprache | höflich, knapp, Dialekt, Befehle? |
+| Inneres | Wünsche, Ängste, Werte? |
+| Beziehungen | Wer mag wen, wer hat Macht? |
+| Entwicklung | Ist sie am Ende anders als am Anfang? |
+
+## Aufbau
+
+1. **Einleitung:** Titel, Autor, Textsorte, Thema, Rolle der Figur
+2. **Hauptteil:** vom Äußeren zum Inneren, vom Wichtigen zum Wichtigsten
+3. **Schluss:** Gesamtbild, Bedeutung für die Geschichte, begründete Wertung
+
+Geschrieben wird im **Präsens** und sachlich.
+
+## Behaupten, belegen, erklären
+
+> Beispiel: Jana übernimmt früh Verantwortung (**Behauptung**). Sie „schmierte zwei Brote, eins für sich, eins für den Kleinen“ (Z. 12) (**Beleg**). Das zeigt, dass sie sich selbstverständlich um den Bruder kümmert, obwohl sie selbst erst zwölf ist (**Erklärung**).
+
+> Fehler: Nacherzählen. Wenn ein Absatz nur sagt, *was passiert*, fehlt die Deutung. Frag dich nach jedem Beleg: Was sagt das über die Figur?
+
+> Tipp: Statt *Sie ist nett* genauer: hilfsbereit, rücksichtsvoll, nachgiebig, höflich. Jedes Wort meint etwas anderes.
+
+## Aufgaben
+? Direkt oder indirekt? a) *Tom war feige.* b) *Tom sah den Streit, senkte den Blick und ging schneller.*
+! a) direkt, b) indirekt
+? Welche Eigenschaft könnte Beispiel b) zeigen? Nenne zwei Deutungen.
+! Feigheit oder Angst, vielleicht auch Gleichgültigkeit. Der weitere Text muss zeigen, was passt.
+? In welcher Zeitform schreibst du, und wie gibst du wörtliche Stellen an?
+! Im Präsens. Zitate stehen in Anführungszeichen mit Zeilen- oder Seitenangabe.
+? Verbessere: *Lena war voll nett und half dann ihrer Oma.*
+! *Lena ist hilfsbereit. Sie unterstützt ihre Großmutter, ohne darum gebeten zu werden (Z. …).*
+? Belege und erkläre: *Herr Krüger legte jeden Bleistift genau parallel zur Tischkante.*
+! Herr Krüger ist sehr ordnungsliebend. Er richtet *jeden* Stift genau aus. Das deutet auf ein starkes Bedürfnis nach Kontrolle hin.
+? Eine Figur lügt am Anfang ständig und sagt am Ende die Wahrheit, obwohl es ihr schadet. Wie nennst du sie, und wo erwähnst du das?
+! Eine dynamische Figur, denn sie entwickelt sich. Die Entwicklung gehört an das Ende des Hauptteils und in die Gesamtdeutung.
+
+## Karten
+- Direkte Charakterisierung :: Eigenschaft wird ausdrücklich genannt
+- Indirekte Charakterisierung :: Eigenschaft wird aus Verhalten und Sprache erschlossen
+- Dreischritt im Hauptteil :: Behauptung, Beleg, Erklärung
+- Zeitform der Charakterisierung :: Präsens
+- Statische und dynamische Figur :: Bleibt gleich; verändert sich
+- Figurenkonstellation :: Beziehungen der Figuren zueinander
 
 # Erörterung: argumentieren und abwägen
 id: eroerterung
@@ -1216,6 +1387,73 @@ Charakterisierung geschieht **direkt** (der Erzähler oder eine Figur sagt, wie 
 - Innerer Monolog :: Gedanken einer Figur in der Ich-Form, meist im Präsens
 - Interne Fokalisierung :: Der Erzähler weiß so viel wie die Figur
 - Merkmal der Novelle nach Goethe :: Eine unerhörte Begebenheit im Zentrum
+
+# Parabel
+id: parabel
+bereich: Epik
+stufe: 9-12
+kurz: Gleichnishafte Texte entschlüsseln: Bild- und Sachebene unterscheiden, mit Beispielen von Lessing, Kafka und Brecht.
+suche: Parabel, Gleichnis, Bildebene, Sachebene, Tertium comparationis, Kafka, Brecht, Keuner, Lessing, Ringparabel, Vor dem Gesetz, Fabel
+verwandt: deutsch/kurzgeschichte, deutsch/maerchen-sage-fabel, deutsch/erzaehltexte-analysieren, deutsch/aufklaerung-bis-klassik
+
+Ein Mann wartet sein ganzes Leben vor einer offenen Tür. Du merkst sofort: Es geht nicht um eine Tür.
+
+## Merkmale
+
+Eine **Parabel** ist eine kurze Erzählung, die auf etwas anderes verweist.
+
+- **Bildebene:** was erzählt wird
+- **Sachebene:** was gemeint ist
+- **Tertium comparationis:** das Gemeinsame, das beide Ebenen verbindet
+
+Typisch sind wenige, namenlose Figuren, unbestimmter Ort und unbestimmte Zeit, knappe Sprache.
+
+| | Fabel | Gleichnis | Parabel |
+|---|---|---|---|
+| Figuren | meist Tiere | Menschen, Alltag | meist Menschen |
+| Deutung | Moral oft genannt | wird meist erklärt (*so wie*) | muss selbst gefunden werden |
+
+## Drei berühmte Beispiele
+
+**Lessing, Ringparabel** (*Nathan der Weise*, 1779): Ein Vater hat einen Ring, der seinen Träger vor Gott und Menschen angenehm macht, und drei Söhne, die er gleich liebt. Er lässt zwei Kopien anfertigen. Welcher Ring echt ist, lässt sich nicht beweisen. Der Richter rät jedem, so zu leben, *als wäre* seiner der echte. Gemeint sind Judentum, Christentum und Islam, die Botschaft ist **Toleranz**.
+
+**Kafka, Vor dem Gesetz** (1915): Ein Mann vom Land bittet um Eintritt in das Gesetz. Ein Türhüter vertröstet ihn, bis er stirbt. Der Eingang war nur für ihn bestimmt. Die Deutung bleibt **offen**: undurchschaubare Macht, eigene Unterwürfigkeit, Suche nach Sinn.
+
+**Brecht, Geschichten vom Herrn Keuner:** sehr kurze Szenen mit einem Denker, die ein Umdenken anstoßen sollen.
+
+> Merke: Ältere Parabeln haben meist eine klare Lehre (*didaktisch*). Moderne Parabeln verweigern sie oft.
+
+## So gehst du vor
+
+1. Handlung der Bildebene knapp wiedergeben
+2. Auffälliges markieren: Brüche, Rätsel, Wiederholungen
+3. Bilder übertragen: Wofür könnte die Tür stehen?
+4. prüfen, ob die Deutung zu *allen* wichtigen Einzelheiten passt
+5. bei modernen Texten mehrere Deutungen nebeneinanderstellen
+
+> Fehler: Die Lösung aus dem Lebenslauf holen. *Kafka hatte Streit mit seinem Vater, also ist der Türhüter der Vater.* Das kann ein Hinweis sein, ersetzt aber keine Arbeit am Text.
+
+## Aufgaben
+? Was unterscheidet Bildebene und Sachebene?
+! Die Bildebene ist die erzählte Handlung, die Sachebene das eigentlich Gemeinte.
+? Worin unterscheiden sich Fabel und Parabel?
+! In der Fabel handeln meist Tiere mit festen Eigenschaften, die Lehre ist klar. In der Parabel handeln meist Menschen, die Deutung muss erschlossen werden.
+? Übertrage in der Ringparabel: Vater, drei Söhne, drei Ringe.
+! Vater: Gott. Söhne: die Anhänger der drei Religionen. Ringe: Judentum, Christentum, Islam.
+? Warum lässt der Richter bei Lessing offen, welcher Ring echt ist?
+! Wahrheit in der Religion lässt sich nicht beweisen. Entscheidend ist, dass sich jeder durch gutes Handeln bewährt.
+? Formuliere zwei Deutungen zu Kafkas Türhüter.
+! Erstens steht er für anonyme Macht oder Bürokratie, die Menschen ihr Recht vorenthält. Zweitens steht er für eine innere Schranke: Der Mann hätte vielleicht eintreten können, traut sich aber nicht.
+? Schreibe in drei Sätzen eine eigene Parabel über Handys.
+! Beispiel: *Ein Mann trug ein Fenster mit sich, durch das er die ganze Welt sah. Er schaute so lange hindurch, dass er den Weg vergaß. Als er aufblickte, stand er vor seinem eigenen Haus und erkannte es nicht.*
+
+## Karten
+- Parabel :: Kurze gleichnishafte Erzählung mit Bild- und Sachebene
+- Tertium comparationis :: Das Gemeinsame von Bild und Gemeintem
+- Ringparabel :: Lessing, *Nathan der Weise*, Botschaft Toleranz
+- Vor dem Gesetz :: Parabel von Kafka, Deutung offen
+- Moderne Parabel :: Verweigert oft eine eindeutige Lehre
+- Herr Keuner :: Denkerfigur in Kurztexten von Brecht
 
 # Dramen und Szenen analysieren
 id: dramenanalyse

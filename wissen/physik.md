@@ -1034,7 +1034,7 @@ Die Skala ist besonders: **10 dB mehr** bedeuten die zehnfache Schallintensität
 
 Den Blitz siehst du fast sofort, der Donner braucht für einen Kilometer etwa drei Sekunden.
 
-> Beispiel: Zwischen Blitz und Donner vergehen 9 Sekunden: $9 : 3 = 3$. Das Gewitter ist ungefähr 3 km entfernt. Unter 10 Sekunden solltest du sofort Schutz suchen.
+> Beispiel: Zwischen Blitz und Donner vergehen 9 Sekunden: $9 : 3 = 3$. Das Gewitter ist ungefähr 3 km entfernt. Schon ab 30 Sekunden, also etwa 10 km, solltest du Schutz suchen. Blitze können dem Regen weit vorauseilen.
 
 Trifft Schall auf eine Wand, wird er zurückgeworfen: ein **Echo**. Weiche Stoffe wie Vorhänge und Teppiche schlucken ihn.
 
@@ -1141,6 +1141,73 @@ $$ a_k = \frac{k \cdot \lambda \cdot e}{d} $$
 - Bedingung für Auslöschung :: Gangunterschied $\left(k + \frac12\right)\lambda$
 - Schall in Luft: welche Wellenart? :: Longitudinalwelle
 - Was bleibt beim Wechsel des Mediums gleich? :: Die Frequenz
+
+# Elektrische Leistung und Stromkosten
+id: elektrische-leistung
+bereich: Elektrizitätslehre
+stufe: 8-10
+kurz: Watt und Kilowattstunde unterscheiden, Stromkosten berechnen und wissen, wie du sicher mit Strom umgehst.
+suche: elektrische Leistung, Watt, Kilowattstunde, elektrische Energie, Stromkosten, Stromrechnung, Standby, Sicherung, Mehrfachsteckdose, Schutzleiter, P=U·I
+verwandt: physik/stromkreis-widerstand, physik/energie-arbeit-leistung, wirtschaft/taschengeld
+
+Ein Wasserkocher läuft drei Minuten, ein Router das ganze Jahr. Was kostet mehr? Dafür brauchst du zwei Größen, die oft verwechselt werden: Leistung und Energie.
+
+## Leistung
+
+Die **Leistung** gibt an, wie viel Energie ein Gerät *pro Sekunde* umwandelt. Einheit ist das **Watt (W)**.
+
+$$ P = U \cdot I $$
+
+> Beispiel: Ein Wasserkocher hat 2.300 W an 230 V. Der Strom beträgt $I = \frac{P}{U} = \frac{2300}{230} = 10$ A.
+
+## Energie
+
+Wie viel Energie insgesamt umgewandelt wird, hängt auch von der Zeit ab:
+
+$$ E = P \cdot t $$
+
+Zu Hause rechnet man in **Kilowattstunden**. 1 kWh ist die Energie, die ein Gerät mit 1.000 W in einer Stunde braucht. Das sind 3,6 Millionen Joule.
+
+| Gerät | Leistung (ungefähr) | Zeit | Energie |
+|---|---|---|---|
+| LED-Lampe | 8 W | 5 h | 0,04 kWh |
+| Laptop | 50 W | 4 h | 0,2 kWh |
+| Föhn | 2.000 W | 0,1 h | 0,2 kWh |
+| Backofen | 2.500 W | 1 h | bis 2,5 kWh |
+
+> Fehler: *Kilowatt pro Stunde* ist falsch. Es heißt Kilowatt**stunde**, also Kilowatt *mal* Stunde.
+
+## Kosten berechnen
+
+Kosten = Energie in kWh mal Preis je kWh. Den Preis findest du auf der Stromrechnung. In den Beispielen rechnen wir mit 0,35 Euro.
+
+> Beispiel: Ein Router mit 10 W läuft das ganze Jahr: $0{,}01\ \text{kW} \cdot 8760\ \text{h} = 87{,}6$ kWh. Das kostet $87{,}6 \cdot 0{,}35 \approx 30{,}66$ Euro.
+
+## Sicher mit Strom
+
+- **Sicherung:** unterbricht den Stromkreis bei zu großer Stromstärke, zum Beispiel ab 16 A.
+- **FI-Schutzschalter:** schaltet blitzschnell ab, wenn Strom einen falschen Weg nimmt, etwa durch einen Menschen.
+- **Schutzleiter** (grün-gelb): leitet Strom ab, wenn das Metallgehäuse unter Spannung gerät.
+
+> Tipp: Heizgeräte nie zusammen an eine Mehrfachsteckdose anschließen. Elektrogeräte mit Netzstecker gehören nicht in die Nähe der Badewanne, auch kein Handy am Ladekabel.
+
+## Aufgaben
+? Eine Lampe hat 230 V und 0,05 A. Wie groß ist ihre Leistung?
+! $P = 230 \cdot 0{,}05 = 11{,}5$ W.
+? Ein Fernseher mit 100 W läuft jeden Tag 3 Stunden. Was kostet das in 365 Tagen bei 0,35 Euro je kWh?
+! $0{,}1 \cdot 3 \cdot 365 = 109{,}5$ kWh. $109{,}5 \cdot 0{,}35 \approx 38{,}33$ Euro.
+? An einer Steckdosenleiste (höchstens 16 A, 230 V) hängen Heizlüfter (2.000 W) und Wasserkocher (2.300 W). Ist das in Ordnung?
+! Nein. Zusammen sind es 4.300 W, also $4300 : 230 \approx 18{,}7$ A. Erlaubt sind 16 A. Die Leiste kann überhitzen, die Sicherung löst aus.
+? Was braucht mehr Energie: Föhn mit 2.000 W für 6 Minuten oder LED mit 8 W für 24 Stunden?
+! Föhn: $2 \cdot 0{,}1 = 0{,}2$ kWh. LED: $0{,}008 \cdot 24 = 0{,}192$ kWh. Der Föhn braucht etwas mehr.
+
+## Karten
+- Elektrische Leistung :: $P = U \cdot I$, in Watt
+- Elektrische Energie :: $E = P \cdot t$
+- 1 Kilowattstunde :: Energie, die 1.000 W in einer Stunde umwandeln, 3,6 Millionen Joule
+- Sicherung :: Unterbricht den Stromkreis bei zu großer Stromstärke
+- FI-Schutzschalter :: Schaltet ab, wenn Strom einen falschen Weg nimmt
+- Farbe des Schutzleiters :: Grün-gelb
 
 # Elektrisches Feld und Kondensator
 id: elektrisches-feld-kondensator

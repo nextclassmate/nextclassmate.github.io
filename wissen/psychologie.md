@@ -742,6 +742,74 @@ Aus vielen Erfahrungen bildet das Kind nach Bowlby ein **inneres Arbeitsmodell**
 - Inneres Arbeitsmodell :: Aus Erfahrungen gebildete Erwartung an sich selbst und andere in Beziehungen
 - Worauf achtet man in der Fremden Situation besonders? :: Auf das Verhalten bei der Rückkehr der Bezugsperson
 
+# Motivation
+id: motivation
+bereich: Persönlichkeit
+stufe: 9-13
+kurz: Warum wir etwas tun: innere und äußere Gründe, drei Grundbedürfnisse und was Belohnungen anrichten können.
+suche: Motivation, intrinsisch, extrinsisch, Maslow, Bedürfnispyramide, Selbstbestimmungstheorie, Deci, Ryan, Korrumpierungseffekt, Leistungsmotivation, Attribution, Flow
+verwandt: psychologie/operantes-konditionieren, psychologie/emotionen, lernen/anfangen, sport/trainingsprinzipien
+
+Stundenlang übst du einen Skateboardtrick, ohne dass dich jemand zwingt. Für zehn Vokabeln brauchst du drei Anläufe. Motivation ist keine Frage von Faulheit, sondern von Gründen.
+
+## Innen oder außen?
+
+| | intrinsisch | extrinsisch |
+|---|---|---|
+| Grund | die Tätigkeit selbst macht Freude oder interessiert | eine Folge: Lob, Geld, Note, Strafe |
+| Beispiel | lesen, weil das Buch fesselt | lesen, weil morgen ein Test ist |
+
+Meist wirkt beides zusammen. Extrinsisch ist nicht schlecht: Wer für ein selbst gewähltes Ziel lernt, tut das oft ausdauernd, auch wenn es keinen Spaß macht.
+
+## Selbstbestimmungstheorie
+
+**Edward Deci** und **Richard Ryan** nennen drei Grundbedürfnisse. Werden sie erfüllt, wächst Motivation:
+
+1. **Autonomie:** Ich kann mitentscheiden.
+2. **Kompetenz:** Ich merke, dass ich es kann und besser werde.
+3. **Soziale Eingebundenheit:** Ich gehöre dazu.
+
+## Wenn Belohnung schadet
+
+1973 bekamen Kindergartenkinder, die gern malten, eine Urkunde versprochen (Lepper, Greene und Nisbett). Später malten sie von sich aus *weniger* als Kinder, die keine oder eine überraschende Belohnung bekommen hatten. Das heißt **Korrumpierungseffekt**: Eine erwartete Belohnung kann vorhandenes Interesse verdrängen.
+
+> Merke: Das gilt vor allem für Dinge, die man schon gern tut. Bei langweiligen Aufgaben kann eine Belohnung beim Anfangen helfen.
+
+## Maslow
+
+**Abraham Maslow** ordnete Bedürfnisse: körperliche Bedürfnisse, Sicherheit, soziale Bedürfnisse, Anerkennung, Selbstverwirklichung. Die Pyramide ist sehr bekannt, aber als feste Reihenfolge schlecht belegt. Menschen suchen auch in Not nach Nähe und Sinn.
+
+## Woran liegt es?
+
+Wie du dir Erfolg und Misserfolg erklärst (**Attribution**), beeinflusst, ob du weitermachst.
+
+| Erklärung für eine Fünf | veränderbar? | Folge |
+|---|---|---|
+| *Ich bin zu dumm* | nein | aufgeben |
+| *Ich habe zu spät angefangen* | ja | nächstes Mal früher beginnen |
+
+> Tipp: Zerlege ein Ziel, bis der erste Schritt fünf Minuten dauert. Fortschritt zu sehen motiviert mehr als ein guter Vorsatz. Mehr dazu unter [[lernen/anfangen|Anfangen]].
+
+> Fehler: Auf Motivation warten. Oft kommt sie erst, *nachdem* man angefangen hat.
+
+## Aufgaben
+? Intrinsisch oder extrinsisch? a) Mia spielt Klavier, weil sie den Klang liebt. b) Jan räumt auf, weil er sonst Hausarrest bekommt.
+! a) Intrinsisch. b) Extrinsisch, er will eine Strafe vermeiden.
+? Wie könnte eine Lehrkraft die drei Grundbedürfnisse im Unterricht ansprechen?
+! Autonomie: Themen zur Wahl. Kompetenz: Aufgaben in passender Schwierigkeit mit Rückmeldung. Eingebundenheit: Arbeit in festen Teams.
+? Eltern zahlen ihrem Kind, das gern liest, 5 Euro pro Buch. Beurteile.
+! Das Lesen könnte zum Mittel für Geld werden und die Freude daran abnehmen, wie beim Korrumpierungseffekt. Besser wären Gespräche über die Bücher oder gemeinsame Büchereibesuche.
+? Formuliere günstiger: *Ich kann einfach keine Sprachen.*
+! Zum Beispiel: *Meine bisherige Methode hat nicht gut funktioniert. Ich teste jetzt zwei Wochen lang Karteikarten.* Die Ursache ist veränderbar.
+
+## Karten
+- Intrinsische Motivation :: Die Tätigkeit selbst ist der Grund
+- Extrinsische Motivation :: Eine Folge wie Lob, Geld oder Strafe ist der Grund
+- Drei Grundbedürfnisse nach Deci und Ryan :: Autonomie, Kompetenz, soziale Eingebundenheit
+- Korrumpierungseffekt :: Erwartete Belohnung verdrängt vorhandenes Interesse
+- Attribution :: Ursache, mit der man sich Erfolg oder Misserfolg erklärt
+- Kritik an Maslow :: Die feste Reihenfolge der Bedürfnisse ist schlecht belegt
+
 # Persönlichkeit: Freud und die Big Five
 id: persoenlichkeit
 bereich: Persönlichkeit

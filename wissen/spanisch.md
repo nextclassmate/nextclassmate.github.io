@@ -384,6 +384,81 @@ Das **Perfecto** bildest du mit *haber* und Partizip: *he, has, ha, hemos, habé
 - vor zwei Jahren :: *hace dos años*
 - Partizipien von hacer, ver, escribir :: *hecho, visto, escrito*
 
+# Der Imperativ
+id: imperativo
+bereich: Grammatik
+stufe: 7-10
+kurz: Auffordern und verbieten: bejahte und verneinte Befehlsformen, acht kurze Ausnahmen und die Stellung der Pronomen.
+suche: Imperativ, imperativo, Befehlsform, no + subjuntivo, haz, ven, pon, di, sal, sé, ten, ve, dímelo, usted
+verwandt: spanisch/subjuntivo, spanisch/objektpronomen-gustar, spanisch/presente-verben
+
+*¡Mira! ¡Espera! ¡No corras!* Kaum eine Form hörst du in Spanien so oft wie den Imperativ. Er klingt dort auch nicht so streng wie im Deutschen.
+
+## Bejaht
+
+| | hablar | comer | escribir |
+|---|---|---|---|
+| tú | habl**a** | com**e** | escrib**e** |
+| usted | habl**e** | com**a** | escrib**a** |
+| vosotros | habl**ad** | com**ed** | escrib**id** |
+| ustedes | habl**en** | com**an** | escrib**an** |
+
+- **tú:** wie die 3. Person Singular im Präsens. *Pedro habla. ¡Habla!*
+- **vosotros:** das *-r* des Infinitivs wird zu *-d*.
+- **usted, ustedes:** Formen des [[spanisch/subjuntivo|Subjuntivo]]
+
+## Acht kurze Formen für tú
+
+| Verb | Imperativ | Verb | Imperativ |
+|---|---|---|---|
+| decir | **di** | salir | **sal** |
+| hacer | **haz** | ser | **sé** |
+| ir | **ve** | tener | **ten** |
+| poner | **pon** | venir | **ven** |
+
+## Verneint
+
+Beim Verbot steht immer der **Subjuntivo**:
+
+| | hablar | comer | hacer |
+|---|---|---|---|
+| tú | no habl**es** | no com**as** | no hag**as** |
+| usted | no habl**e** | no com**a** | no hag**a** |
+| vosotros | no habl**éis** | no com**áis** | no hag**áis** |
+| ustedes | no habl**en** | no com**an** | no hag**an** |
+
+> Merke: Grob gesagt tauschen die Endungen: *-ar* bekommt *e*, *-er* und *-ir* bekommen *a*.
+
+## Wohin mit den Pronomen?
+
+- **Bejaht:** hinten angehängt. *¡Cómpra**lo**! ¡Di**me**!* Oft braucht das Wort dann einen Akzent, damit die Betonung bleibt.
+- **Verneint:** davor. *¡No **lo** compres! ¡No **me** digas!*
+
+Bei reflexiven Verben fällt in der vosotros-Form das *-d* weg: *¡Levanta**os**!* Ausnahme: *¡Idos!* von *irse*.
+
+> Fehler: *¡No habla!* heißt *Er spricht nicht!* Das Verbot heißt *¡No **hables**!*
+
+> Tipp: Höflicher klingt eine Frage: *¿Puedes abrir la ventana, por favor?*
+
+## Aufgaben
+? Bilde den Imperativ für *tú*: *esperar, leer, venir, hacer*
+! *¡Espera! ¡Lee! ¡Ven! ¡Haz!*
+? Verneine: *¡Come! ¡Habla! ¡Pon la mesa!*
+! *¡No comas! ¡No hables! ¡No pongas la mesa!*
+? Ersetze das Objekt: *¡Compra el libro!* und *¡No compres el libro!*
+! *¡Cómpra**lo**!* und *¡No **lo** compres!*
+? Übersetze für zwei Freunde in Spanien: *Kommt her und setzt euch!*
+! *¡**Venid** aquí y **sentaos**!*
+
+## Karten
+- mach! (tú) :: ¡haz!
+- komm! (tú) :: ¡ven!
+- sag mir! (tú) :: ¡dime!
+- Form beim Verbot :: no + Subjuntivo
+- sprich nicht! (tú) :: ¡no hables!
+- Pronomen beim bejahten Imperativ :: Hinten angehängt: *¡Cómpralo!*
+- Pronomen beim verneinten Imperativ :: Vor dem Verb: *¡No lo compres!*
+
 # Indefinido oder Imperfecto
 id: indefinido-imperfecto
 bereich: Grammatik

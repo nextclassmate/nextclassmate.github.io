@@ -281,6 +281,71 @@ Die Zukunft drückst du oft einfach mit dem Präsens und einer Zeitangabe aus: *
 - Nach *nachdem* in einem Text im Präteritum :: Plusquamperfekt
 - Wann Perfekt mit *sein*? :: Bei Ortswechsel oder Veränderung, dazu bei *sein* und *bleiben*
 
+# Die vier Fälle
+id: vier-faelle
+bereich: Grammatik
+stufe: 5-7
+kurz: Nominativ, Genitiv, Dativ und Akkusativ mit Fragen bestimmen und nach Präpositionen richtig benutzen.
+suche: Kasus, Fälle, Nominativ, Genitiv, Dativ, Akkusativ, Deklination, Wechselpräpositionen, wegen dem, dem oder den
+verwandt: deutsch/wortarten-und-satzglieder, deutsch/zeitformen, latein/deklinationen-kasus
+
+*Der Hund beißt den Mann. Den Hund beißt der Mann.* Dieselben Wörter, andere Geschichte. Den Unterschied macht nur der Fall.
+
+## Fragen, die den Fall verraten
+
+| Fall | Frage | Beispiel |
+|---|---|---|
+| Nominativ | Wer oder was? | **Der Hund** bellt. |
+| Genitiv | Wessen? | Das ist das Halsband **des Hundes**. |
+| Dativ | Wem? | Ich gebe **dem Hund** Wasser. |
+| Akkusativ | Wen oder was? | Ich sehe **den Hund**. |
+
+## Die Artikel
+
+| | maskulin | feminin | neutral | Plural |
+|---|---|---|---|---|
+| Nominativ | der | die | das | die |
+| Genitiv | des | der | des | der |
+| Dativ | dem | der | dem | den |
+| Akkusativ | den | die | das | die |
+
+> Tipp: Unsicher bei feminin oder neutral? Ersetze das Nomen durch ein maskulines wie *Hund*. Dort klingen alle vier Fälle verschieden: *der, des, dem, den*.
+
+## Präpositionen bestimmen den Fall
+
+- **Immer Dativ:** aus, bei, mit, nach, seit, von, zu
+- **Immer Akkusativ:** durch, für, gegen, ohne, um
+- **Genitiv:** während, trotz, wegen, statt. In der Umgangssprache hört man oft den Dativ, in Schultexten nimmst du den Genitiv: *wegen **des Regens***.
+- **Wechselpräpositionen:** an, auf, hinter, in, neben, über, unter, vor, zwischen
+
+Bei Wechselpräpositionen fragst du:
+
+- **Wo?** Dativ: *Das Buch liegt auf **dem Tisch**.*
+- **Wohin?** Akkusativ: *Ich lege das Buch auf **den Tisch**.*
+
+> Merke: Auch Verben verlangen Fälle. *Helfen, danken, gehören, gefallen* stehen mit Dativ: *Ich helfe **dir***.
+
+> Fehler: *Dem Tim sein Fahrrad* gehört nicht in geschriebene Texte. Richtig: *Tims Fahrrad* oder *das Fahrrad von Tim*. Der Genitiv bei Namen steht ohne Apostroph.
+
+## Aufgaben
+? Bestimme den Fall: *Die Lehrerin* (a) *gibt dem Schüler* (b) *das Heft* (c) *seiner Schwester* (d).
+! a) Nominativ, wer gibt? b) Dativ, wem? c) Akkusativ, was? d) Genitiv, wessen Heft?
+? Dativ oder Akkusativ? a) *Wir gehen in (der) Park.* b) *Wir spielen in (der) Park.*
+! a) *in **den** Park*, wohin? b) *im Park*, also *in **dem** Park*, wo?
+? Verbessere: *Wegen dem Unfall kam ich zu spät.*
+! *Wegen **des Unfalls** kam ich zu spät.*
+? Setze richtig ein: *Ich fahre mit ___ (mein Bruder) ohne ___ (unser Hund) zu ___ (die Oma).*
+! *mit **meinem Bruder** ohne **unseren Hund** zu **der Oma*** (kurz: *zur Oma*).
+
+## Karten
+- Frage nach dem Nominativ :: Wer oder was?
+- Frage nach dem Genitiv :: Wessen?
+- Frage nach dem Dativ :: Wem?
+- Frage nach dem Akkusativ :: Wen oder was?
+- Präpositionen mit Dativ :: aus, bei, mit, nach, seit, von, zu
+- Präpositionen mit Akkusativ :: durch, für, gegen, ohne, um
+- Wechselpräposition auf die Frage *Wohin?* :: Akkusativ
+
 # Indirekte Rede und Konjunktiv
 id: indirekte-rede-und-konjunktiv
 bereich: Grammatik

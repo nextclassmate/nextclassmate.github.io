@@ -245,7 +245,7 @@ Die Arme schwingen angewinkelt vor und zurück, nicht vor dem Körper quer.
 3. **Flug:** Körper strecken, dann Beine nach vorn bringen
 4. **Landung:** Füße weit vor, nach vorn oder seitlich aufstehen
 
-> Beispiel: Anlauf festlegen: Lauf vom Balken aus rückwärts los und lass jemanden markieren, wo dein Sprungbein nach zum Beispiel 11 Schritten aufsetzt. Dort beginnst du.
+> Beispiel: Anlauf festlegen: Lauf vom Balken aus in die Gegenrichtung los und lass jemanden markieren, wo dein Sprungbein nach zum Beispiel 11 Schritten aufsetzt. Dort beginnst du.
 
 ## Hochsprung
 

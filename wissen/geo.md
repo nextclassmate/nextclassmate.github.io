@@ -441,6 +441,69 @@ Zum Küstenschutz gehören Deiche, Sperrwerke, Dünenpflege und Sandvorspülunge
 - Warft :: Künstlicher Hügel, auf dem Häuser stehen
 - Abstand zweier Hochwasser :: Etwa 12 Stunden 25 Minuten
 
+# Tag, Nacht und Jahreszeiten
+id: jahreszeiten
+bereich: Physische Geografie
+stufe: 5-7
+kurz: Warum es Tag und Nacht wird, wie die schräge Erdachse die Jahreszeiten macht und wie Zeitzonen funktionieren.
+suche: Erdrotation, Erdrevolution, Erdachse, Jahreszeiten, Sommersonnenwende, Tagundnachtgleiche, Polartag, Polarnacht, Zeitzonen, Schaltjahr, Wendekreis
+verwandt: geo/karte-massstab-gradnetz, geo/klimazonen-vegetation, physik/licht-schatten-spiegel
+
+Wenn du im Dezember frierst, ist in Australien Badewetter. Der Grund ist eine Achse, die schief steht.
+
+## Zwei Bewegungen
+
+| | Rotation | Revolution |
+|---|---|---|
+| Was? | Die Erde dreht sich um sich selbst | Die Erde läuft um die Sonne |
+| Dauer | etwa 24 Stunden | etwa 365 Tage und 6 Stunden |
+| Folge | Tag und Nacht | zusammen mit der schiefen Achse: Jahreszeiten |
+
+Die Erde dreht sich von **West nach Ost**. Deshalb geht die Sonne für uns im Osten auf. Die sechs Stunden, die jedes Jahr übrig bleiben, ergeben nach vier Jahren einen Tag: den 29. Februar im **Schaltjahr**.
+
+## Warum es Jahreszeiten gibt
+
+Die Erdachse ist um etwa **23,5°** geneigt und zeigt das ganze Jahr in dieselbe Richtung. Im Juni ist die Nordhalbkugel der Sonne zugeneigt. Die Strahlen treffen dort steiler auf, und der Tag ist länger: Sommer. Im Dezember ist sie abgeneigt: Winter.
+
+> Fehler: *Im Sommer ist die Erde näher an der Sonne.* Das stimmt nicht. Am nächsten ist sie ihr Anfang Januar, mitten in unserem Winter.
+
+Steile Strahlen verteilen ihre Energie auf eine kleine Fläche, flache auf eine große. Probier es mit einer Taschenlampe auf dem Tisch aus.
+
+## Vier besondere Tage
+
+| Datum (ungefähr) | Auf der Nordhalbkugel | Sonne senkrecht über |
+|---|---|---|
+| 20. März | Frühlingsanfang, Tag und Nacht etwa gleich lang | Äquator |
+| 21. Juni | längster Tag, Sommeranfang | nördlicher Wendekreis |
+| 23. September | Herbstanfang, Tag und Nacht etwa gleich lang | Äquator |
+| 21. Dezember | kürzester Tag, Winteranfang | südlicher Wendekreis |
+
+Auf der Südhalbkugel ist es genau umgekehrt. Nördlich des **Polarkreises** gibt es Tage, an denen die Sonne nicht untergeht (**Polartag**) oder nicht aufgeht (**Polarnacht**).
+
+## Zeitzonen
+
+In 24 Stunden dreht sich die Erde um 360°, also um **15° pro Stunde**. Darum gibt es grob 24 Zeitzonen. Nach Osten ist es später, nach Westen früher. In Deutschland gilt die Mitteleuropäische Zeit, eine Stunde vor der Weltzeit UTC, im Sommer zwei.
+
+> Merke: Reist du nach Osten, stellst du die Uhr vor. Reist du nach Westen, stellst du sie zurück.
+
+## Aufgaben
+? Welche Bewegung ist schuld an Tag und Nacht, welche dauert ein Jahr?
+! Tag und Nacht: die Rotation. Ein Jahr dauert die Revolution um die Sonne.
+? In Berlin ist es im Winter 12 Uhr. New York ist sechs Stunden zurück. Wie spät ist es dort?
+! 6 Uhr morgens. New York liegt im Westen, dort ist es früher.
+? Was wäre, wenn die Erdachse genau senkrecht stünde?
+! Es gäbe praktisch keine Jahreszeiten. Überall wären Tag und Nacht das ganze Jahr etwa gleich lang.
+? Welche Jahreszeit ist im Juli in Südafrika? Begründe.
+! Winter. Die Südhalbkugel ist dann von der Sonne abgeneigt, die Strahlen treffen flacher auf und die Tage sind kürzer.
+
+## Karten
+- Rotation der Erde :: Drehung um die eigene Achse in etwa 24 Stunden, macht Tag und Nacht
+- Revolution der Erde :: Umlauf um die Sonne in etwa 365 Tagen
+- Neigung der Erdachse :: Etwa 23,5°
+- Ursache der Jahreszeiten :: Die geneigte Erdachse beim Umlauf um die Sonne
+- Polarnacht :: Die Sonne geht mindestens 24 Stunden nicht auf
+- Drehung der Erde pro Stunde :: 15°
+
 # Klima- und Vegetationszonen der Erde
 id: klimazonen-vegetation
 bereich: Physische Geografie

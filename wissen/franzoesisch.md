@@ -307,6 +307,87 @@ In gemischten Gruppen gilt die männliche Form.
 - Wo steht ne … pas? :: Um das Hilfsverb: *je n'ai pas vu*
 - Elle s'est lavé les mains: warum kein -e? :: Das direkte Objekt *les mains* steht hinter dem Verb.
 
+# Futur composé und futur simple
+id: futur
+bereich: Grammatik
+stufe: 7-10
+kurz: Über die Zukunft sprechen: aller + Infinitiv für Pläne, futur simple mit seinen unregelmäßigen Stämmen.
+suche: Futur, futur composé, futur simple, aller + infinitif, Zukunft Französisch, je serai, j'aurai, j'irai, unregelmäßige Futurstämme
+verwandt: franzoesisch/present-verben, franzoesisch/si-saetze, franzoesisch/passe-compose
+
+*Je vais partir* und *je partirai* heißen beide *ich werde abreisen*. Das eine klingt nach gleich, das andere nach irgendwann.
+
+## Futur composé
+
+*aller* im Präsens + Infinitiv
+
+| Person | aller | Infinitiv |
+|---|---|---|
+| je | vais | manger |
+| tu | vas | manger |
+| il, elle, on | va | manger |
+| nous | allons | manger |
+| vous | allez | manger |
+| ils, elles | vont | manger |
+
+Du benutzt es für Pläne und nahe Zukunft, vor allem im Gespräch: *Ce soir, on **va regarder** un film.*
+
+> Merke: Die Verneinung umschließt *aller*: *Je **ne** vais **pas** manger.* Pronomen stehen vor dem Infinitiv: *Je vais **le** voir.*
+
+## Futur simple
+
+Infinitiv + *-ai, -as, -a, -ons, -ez, -ont*
+
+| Person | parler | finir | attendre |
+|---|---|---|---|
+| je / j' | parler**ai** | finir**ai** | attendr**ai** |
+| tu | parler**as** | finir**as** | attendr**as** |
+| il, elle, on | parler**a** | finir**a** | attendr**a** |
+| nous | parler**ons** | finir**ons** | attendr**ons** |
+| vous | parler**ez** | finir**ez** | attendr**ez** |
+| ils, elles | parler**ont** | finir**ont** | attendr**ont** |
+
+Bei Verben auf *-re* fällt das *-e* weg.
+
+> Tipp: Die Endungen sehen fast aus wie *avoir* im Präsens: *ai, as, a, (av)ons, (av)ez, ont*.
+
+## Unregelmäßige Stämme
+
+Die Endungen bleiben immer gleich, nur der Stamm ändert sich.
+
+| Verb | Futur | Verb | Futur |
+|---|---|---|---|
+| être | je **ser**ai | pouvoir | je **pourr**ai |
+| avoir | j'**aur**ai | vouloir | je **voudr**ai |
+| aller | j'**ir**ai | devoir | je **devr**ai |
+| faire | je **fer**ai | savoir | je **saur**ai |
+| venir | je **viendr**ai | voir | je **verr**ai |
+
+Unpersönlich: *il faut, il **faudra***; *il pleut, il **pleuvra***.
+
+Das futur simple steht für Vorhersagen, Versprechen, fernere Zukunft und in geschriebenen Texten: *En 2050, on **vivra** autrement.*
+
+> Fehler: Nach *si* (wenn, falls) steht kein Futur: *S'il **fait** beau, nous **irons** à la plage.* Nach *quand* dagegen schon: *Quand je **serai** grand, je voyagerai.*
+
+## Aufgaben
+? Setze ins futur composé: *Nous mangeons une pizza. Je ne sors pas.*
+! *Nous **allons manger** une pizza. Je **ne vais pas sortir**.*
+? Setze ins futur simple: *je suis, tu vas, nous avons, ils font*
+! *je serai, tu iras, nous aurons, ils feront*
+? Ergänze: *Si tu ___ (venir), on ___ (jouer) au foot.*
+! *Si tu **viens**, on **jouera** au foot.* Nach *si* steht das Präsens.
+? Übersetze: *Wenn ich achtzehn bin, werde ich ein Auto haben.*
+! *Quand j'**aurai** dix-huit ans, j'**aurai** une voiture.* Nach *quand* steht im Französischen das Futur.
+
+## Karten
+- Bildung des futur composé :: aller im Präsens + Infinitiv
+- Endungen des futur simple :: -ai, -as, -a, -ons, -ez, -ont
+- ich werde sein :: je serai
+- ich werde haben :: j'aurai
+- ich werde gehen :: j'irai
+- ich werde machen :: je ferai
+- Zeit nach *si* in der realen Bedingung :: Präsens, kein Futur
+
 # Imparfait oder Passé composé
 id: imparfait-passe-compose
 bereich: Grammatik

@@ -703,6 +703,68 @@ Neben den Skelettmuskeln, die du bewusst steuerst, gibt es die **glatte Muskulat
 - Beispiel für ein Kugelgelenk :: Schulter oder Hüfte
 - Warum gehören zu einer Bewegung zwei Muskeln? :: Ein Muskel kann sich nur zusammenziehen und nicht selbst strecken
 
+# Atmung und Lunge
+id: atmung
+bereich: Mensch
+stufe: 5-8
+kurz: Der Weg der Luft bis in die Lungenbläschen, der Gasaustausch und was Rauchen und Vapes anrichten.
+suche: Lunge, Atmung, Luftröhre, Bronchien, Lungenbläschen, Alveolen, Zwerchfell, Gasaustausch, Bauchatmung, Brustatmung, Rauchen, Asthma
+verwandt: bio/herz-kreislauf, bio/zellatmung, chemie/luft-und-gase, sport/ausdauertraining
+
+Etwa 12 bis 16 Mal pro Minute atmest du in Ruhe, ohne daran zu denken. Beim Sprint sind es schnell mehr als 40 Atemzüge.
+
+## Der Weg der Luft
+
+1. **Nase:** Härchen und Schleimhaut reinigen, erwärmen und befeuchten die Luft.
+2. **Rachen und Kehlkopf:** Beim Schlucken legt sich der **Kehldeckel** über die Luftröhre.
+3. **Luftröhre:** Knorpelspangen halten sie offen, Flimmerhärchen befördern Schleim und Staub nach oben.
+4. **Bronchien:** Sie verzweigen sich wie ein umgedrehter Baum.
+5. **Lungenbläschen (Alveolen):** Hier findet der Gasaustausch statt.
+
+## Gasaustausch
+
+Jedes Lungenbläschen ist von feinen Blutgefäßen umgeben, den **Kapillaren**. Die Wand dazwischen ist hauchdünn. Sauerstoff wandert aus der Luft ins Blut, Kohlenstoffdioxid aus dem Blut in die Luft. Beides geschieht durch [[bio/diffusion-osmose|Diffusion]]: vom Ort mit viel zum Ort mit wenig.
+
+| | Einatemluft | Ausatemluft |
+|---|---|---|
+| Sauerstoff | etwa 21 % | etwa 17 % |
+| Kohlenstoffdioxid | etwa 0,04 % | etwa 4 % |
+| Stickstoff | etwa 78 % | etwa 78 % |
+
+> Merke: Ein Erwachsener hat mehrere hundert Millionen Lungenbläschen. Viele kleine Bläschen haben zusammen eine viel größere Oberfläche als ein großer Sack. Das heißt **Oberflächenvergrößerung**.
+
+## Wie die Luft hineinkommt
+
+Die Lunge hat selbst keine Muskeln, mit denen sie sich dehnen könnte. Beim Einatmen zieht sich das **Zwerchfell** zusammen und wird flacher, die Zwischenrippenmuskeln heben den Brustkorb. Der Brustraum wird größer, Luft strömt ein. Beim ruhigen Ausatmen entspannen sich die Muskeln, der Raum wird kleiner.
+
+> Fehler: *Die Luft drückt den Brustkorb auf.* Es ist umgekehrt: Erst wird der Brustraum größer, dann strömt Luft ein.
+
+## Was der Lunge schadet
+
+Tabakrauch lähmt die Flimmerhärchen, **Teer** lagert sich ab, **Kohlenstoffmonoxid** verdrängt Sauerstoff im Blut, **Nikotin** macht schnell abhängig. Rauchen ist die wichtigste Ursache für Lungenkrebs. Auch Vapes sind nicht harmlos: Viele enthalten Nikotin, und Langzeitfolgen sind noch nicht ausreichend erforscht.
+
+Bei **Asthma** sind die Atemwege entzündet und verengen sich zeitweise. Mit Medikamenten lässt sich das meist gut behandeln.
+
+> Tipp: Bei Aufregung hilft langsames Atmen in den Bauch: vier Sekunden ein, sechs Sekunden aus.
+
+## Aufgaben
+? Ordne: Bronchien, Nase, Lungenbläschen, Kehlkopf, Luftröhre.
+! Nase, Kehlkopf, Luftröhre, Bronchien, Lungenbläschen.
+? Warum ist Atmen durch die Nase meist besser als durch den Mund?
+! Die Nase reinigt, erwärmt und befeuchtet die Luft. So werden die Atemwege geschont.
+? Du atmest in Ruhe 15 Mal pro Minute je 0,5 Liter ein. Wie viel Luft ist das in einer Stunde?
+! $15 \cdot 0{,}5 = 7{,}5$ Liter pro Minute, also $7{,}5 \cdot 60 = 450$ Liter pro Stunde.
+? Bei manchen Lungenkranken sind die Wände vieler Lungenbläschen zerstört, und es entstehen wenige große Hohlräume. Warum bekommen sie schlecht Luft?
+! Die Oberfläche für den Gasaustausch ist kleiner. Es gelangt weniger Sauerstoff ins Blut.
+
+## Karten
+- Ort des Gasaustauschs :: Lungenbläschen (Alveolen)
+- Wichtigster Atemmuskel :: Zwerchfell
+- Aufgabe des Kehldeckels :: Verschließt beim Schlucken die Luftröhre
+- Aufgabe der Flimmerhärchen :: Befördern Schleim und Staub aus den Atemwegen
+- Wie gelangt Sauerstoff ins Blut? :: Durch Diffusion
+- Vorteil vieler kleiner Lungenbläschen :: Sehr große Oberfläche für den Gasaustausch
+
 # Pubertät und Zyklus
 id: pubertaet-und-zyklus
 bereich: Mensch

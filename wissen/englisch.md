@@ -1601,7 +1601,7 @@ Kennst du den Namen nicht, beginnst du mit *Dear Sir or Madam* und schließt mit
 
 ## Aufgaben
 ? Verbessere: *My actual chef is very sympathetic. Eventually I become a pay rise.*
-! Gemeint ist: *My **current boss** is very **nice**. **Maybe** I'll **get** a pay rise.* Vier false friends stecken im Satz, der letzte verfälscht ihn völlig.
+! Gemeint ist: *My **current boss** is very **nice**. **Maybe** I'll **get** a pay rise.* Fünf false friends stecken im Satz, der letzte verfälscht ihn völlig.
 ? Umschreibe ohne Wörterbuch: a) *Schraubenzieher* b) *Heimweh* c) *Pfand (auf Flaschen)*
 ! Zum Beispiel a) *a tool for turning screws*, b) *the sad feeling you have when you miss your home*, c) *a small amount of money that you get back when you return the bottle*. Die passenden Wörter wären *screwdriver, homesickness, deposit*.
 ? Aushang: *Das Hallenbad ist wegen Reparaturarbeiten bis 14. März geschlossen. Dauerkarten werden um diesen Zeitraum verlängert. Das Freibad öffnet wie üblich im Mai.* Eine Austauschschülerin ohne Dauerkarte will nächste Woche (5. März) schwimmen gehen. Was teilst du mit?

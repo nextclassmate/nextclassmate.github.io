@@ -1073,7 +1073,7 @@ Typisch: einfache Melodie, Refrain zum Mitsingen, wenige Akkorde, der Text im Vo
 
 ## Musik in der Diktatur
 
-**Nationalsozialismus:** Die *Reichsmusikkammer* schloss jüdische und politisch unerwünschte Musiker aus. Jazz, Zwölftonmusik und Werke jüdischer Komponisten galten als *entartet*. Lieder der Hitlerjugend verbanden Lagerfeuer mit Kriegsbegeisterung. In Konzentrationslagern mussten Häftlinge zur Demütigung musizieren. Manche schrieben heimlich Lieder, die Mut machten, wie die *Moorsoldaten*.
+**Nationalsozialismus:** Die *Reichsmusikkammer* schloss jüdische und politisch unerwünschte Musiker aus. Jazz, Zwölftonmusik und Werke jüdischer Komponisten galten als *entartet*. Lieder der Hitlerjugend verbanden Lagerfeuer mit Kriegsbegeisterung. In Konzentrationslagern mussten Häftlinge zur Demütigung musizieren. Manche schrieben eigene Lieder, die Mut machten. Die *Moorsoldaten* wurden im August 1933 im Lager Börgermoor vor Häftlingen und Wachleuten aufgeführt und kurz darauf verboten.
 
 **Sowjetunion:** Dmitri Schostakowitsch wurde 1936 in der Parteizeitung scharf angegriffen und lebte in Angst. Forscher streiten, wie viel versteckte Kritik in seinen Werken steckt.
 

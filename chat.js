@@ -51,13 +51,7 @@ function chatUnread() {
 }
 function chatBadge() {
   const n = chatUnread();
-  const btn = document.querySelector('.nc-nav button[data-view="klasse"]'), menu = document.querySelector('.nc-tabs button[data-view="settings"]');
-  if (btn) {
-    let b = btn.querySelector('.im-badge');
-    if (!b) btn.append(b = el('b', { class: 'im-badge' }));
-    b.textContent = n > 9 ? '9+' : n; b.hidden = !n;
-    btn.setAttribute('aria-label', n ? `Klasse, ${n} neu` : 'Klasse');
-  }
+  const menu = document.querySelector('.nc-tabs button[data-view="settings"]');
   if (menu) menu.classList.toggle('im-dot', n > 0);
 }
 

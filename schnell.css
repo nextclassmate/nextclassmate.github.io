@@ -1,7 +1,7 @@
 /* NextClassmate – „Morgen Test?“ (schnell.js) */
 /* Einstieg auf „Heute“ */
 .sn-karte { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; margin: 0 0 26px; padding: 18px 20px; border: 0; border-radius: 18px; background: var(--r1, var(--feld)); color: #fff; font: inherit; text-align: left; cursor: pointer; } .sn-karte span { min-width: 0; } .sn-karte b { display: block; font-size: 23px; font-weight: 750; line-height: 1.2; letter-spacing: -.025em; overflow-wrap: anywhere; } .sn-karte small { display: block; margin-top: 3px; font-size: 16px; } .sn-karte svg { flex: none; width: 26px; height: 26px; }
-#view-wissen .sn-karte { margin: 0 0 24px; max-width: 680px; }
+#view-wissen .sn-karte { margin: 12px 0 24px; max-width: 680px; }
 
 /* Thema finden */
 #schnell-main { max-width: 680px; margin: 0 auto; } #schnell-main :is(h1, h2):focus { outline: none; }

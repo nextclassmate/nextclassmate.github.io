@@ -1523,12 +1523,6 @@ h1 .beta-badge { font-size: 12px; top: -4px; }
 @keyframes fadeIn { from { opacity: 0; } }
 .tab-menu.active { color: var(--accent); }
 
-/* iPad quer und Mac: Menü dauerhaft links, keine Leiste unten */
-@media (min-width: 1000px) {
-  .side-scrim { display: none !important; }
-  main { max-width: 1100px; padding-bottom: 40px; }
-  .flix:not(.tut-flix):not(.ig-flix) { --tab-h: 0px; }
-}
 /* iPad hoch: Menü ausklappbar, ☰ oben sichtbar */
 .music-played { border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; margin-bottom: 4px !important; }
 .music-under { border-top-left-radius: 8px; border-top-right-radius: 8px; }

@@ -21,5 +21,6 @@ function weekCard() {
     el('p', { class: 'kz-n' }, zahl, el('small', {}, wort === 'Stunden' ? 'Std.' : 'Min.')),
     el('div', { class: 'wo-tage' }, tage.map(tag)),
     leer ? el('button', { type: 'button', class: 'wo-los', onclick: () => showView('fokus') }, 'Fokus-Timer starten')
-      : el('dl', { class: 'wo-zahlen' }, WO_ARTEN.slice(0, 2).map((a) => el('div', {}, el('dt', {}, a.name), el('dd', {}, summe(a))))));
+      : el('dl', { class: 'wo-zahlen' }, WO_ARTEN.slice(0, 2).map((a) => el('div', {}, el('dt', {}, a.name), el('dd', {}, summe(a))))),
+    typeof pmZeichen === 'function' && MIT_PREMIUM && el('button', { type: 'button', class: 'wo-monat', onclick: () => premiumAuf('monat') }, 'Dein Monat', pmZeichen(true)));
 }

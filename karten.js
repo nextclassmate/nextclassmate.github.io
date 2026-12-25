@@ -119,7 +119,7 @@ function deckRow(d, tile) {
 function ktOwn() {
   const all = decks(), due = all.reduce((n, d) => n + dueCards(d).length, 0), cards = all.reduce((n, d) => n + d.cards.length, 0);
   if (!all.length) {
-    return [el('div', { class: 'card k-empty' }, el('h2', {}, 'Dein erster Stapel'), el('p', { class: 'muted' }, 'Fotografier eine Vokabelseite, füg eine Liste ein oder tipp die Karten selbst. Was du schon kannst, kommt seltener dran.'),
+    return [el('div', { class: 'card k-empty' }, el('h2', {}, 'Dein erster Stapel'), el('p', { class: 'muted' }, 'Fotografier eine Vokabelseite oder tipp die Karten selbst. Was du schon kannst, kommt seltener dran.'),
       el('button', { type: 'button', class: 'btn primary', onclick: () => openDeck() }, 'Stapel anlegen'))];
   }
   return [
@@ -128,7 +128,7 @@ function ktOwn() {
       due ? el('button', { type: 'button', class: 'btn primary', onclick: () => startLearn(all, false) }, 'Jetzt lernen') : null),
     el('p', { class: 'ui-label' }, 'Deine Stapel'),
     el('div', { class: 'ui-group' }, [...all].sort((a, b) => dueCards(b).length - dueCards(a).length).map((d) => deckRow(d, hwBild(d.subject))),
-      el('button', { type: 'button', class: 'ui-row k-add', onclick: () => openDeck() }, uiTile('plus', 'var(--gray)'), el('span', { class: 'ui-row-t' }, el('b', {}, 'Neuer Stapel')))),
+      el('button', { type: 'button', class: 'ui-row k-add', onclick: () => openDeck() }, uiTile('plus', 'var(--gray)'), el('span', { class: 'ui-row-t' }, el('b', {}, 'Neuer Stapel'))), MIT_PREMIUM && pmZeile('heft', 'Karten aus Heftseite oder PDF')),
     el('details', { class: 'k-how' }, el('summary', {}, 'Wann kommt eine Karte wieder?'),
       el('p', {}, 'Weißt du eine Karte, kommt sie erst nach 1 Tag wieder, dann nach 3, 7, 14 und 30 Tagen. Weißt du sie nicht, übst du sie gleich noch einmal. So lernst du vor allem das, was noch nicht sitzt.')),
   ];
@@ -152,7 +152,7 @@ function ktVocab() {
     el('div', { class: 'ui-group' }, packs.map((d) => deckRow(d, uiTile('book-open', L.color)))),
     el('p', { class: 'ui-label' }, `Deine eigenen ${L.name}-Vokabeln`),
     el('div', { class: 'ui-group' }, own.map((d) => deckRow(d, hwBild(d.subject))),
-      el('button', { type: 'button', class: 'ui-row k-add', onclick: () => kNewLang(lang) }, uiTile('camera', 'var(--gray)'), el('span', { class: 'ui-row-t' }, el('b', {}, 'Vokabelseite abfotografieren'), el('small', {}, 'Oder Liste einfügen und selbst tippen')))),
+      el('button', { type: 'button', class: 'ui-row k-add', onclick: () => kNewLang(lang) }, uiTile('camera', 'var(--gray)'), el('span', { class: 'ui-row-t' }, el('b', {}, 'Vokabelseite abfotografieren'), el('small', {}, 'Oder selbst eintippen')))),
   ];
 }
 function kNewLang(lang) {

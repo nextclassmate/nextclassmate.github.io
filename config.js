@@ -17,3 +17,5 @@ const MIT_LOHN = false;   // Münzen, Trophäen, Level und Shop. Ohne sie ist al
 // Platzhalter für den geplanten KI-Bot: Knopf in der Mitte der Leiste. Auf false stellen, dann ist er weg
 const MIT_KI = true;
 const KI_AB_NUTZERN = 100; // so viele Nutzer nennt die Ankündigung als Ziel
+// Kleine Premium-Zeichen mit „Premium kommt bald“ (premium.js). Auf false stellen, dann sind sie weg
+const MIT_PREMIUM = true;

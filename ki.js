@@ -147,6 +147,7 @@ function renderKi() {
       el('div', { class: 'ki-verlauf', tabindex: '0', role: 'group', 'aria-label': 'Verlauf des Beispiels' }),
       el('div', { class: 'ki-zeile', 'aria-hidden': 'true' }, el('span', { class: 'ki-tippt' }), el('span', { class: 'ki-senden' }, uiIcon('arrow-up')))),
     el('section', { class: 'ki-start' }, el('p', {}, 'Startet ab ', el('b', {}, KI_AB_NUTZERN.toLocaleString('de-DE')), ' Nutzern'),
-      el('button', { type: 'button', class: 'btn', onclick: () => shareApp() }, 'Freunden zeigen')));
+      el('button', { type: 'button', class: 'btn', onclick: () => shareApp() }, 'Freunden zeigen')),
+    MIT_PREMIUM && el('button', { type: 'button', class: 'ki-premium', onclick: () => premiumAuf() }, 'Das kommt mit Premium', pmZeichen(true)));
   kiSpiel(0);
 }

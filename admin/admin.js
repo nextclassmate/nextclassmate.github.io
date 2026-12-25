@@ -287,6 +287,7 @@ function nutzungSeite() {
     kachel('grau', 'Bereiche', null, daten.bereiche.length ? tabelle(['Bereich', 'Geräte', 'Geöffnet'], daten.bereiche.map((b) => [bereich(b.name), de(b.geraete), de(b.anzahl)])) : leer('Noch keine Zahlen in diesem Zeitraum.')),
     kachel('grau', 'Spiele und Übungen (gesamt)', null, daten.spiele.length ? tabelle(['Spiel', 'Konten mit Bestwert'], daten.spiele.map((s) => [spiel(s.name), de(s.konten)])) : leer('Noch keine Bestwerte.')),
     kachel('grau', 'Tag für Tag', null, tabelle(['Tag', 'Aktive Konten', 'Geräte', 'Neue Konten'], tageListe.map((t) => [kurz(t, { weekday: 'short', day: 'numeric', month: 'numeric' }), daten.konten_tage[t] == null ? 'nicht gezählt' : de(daten.konten_tage[t]), de(daten.geraete_tage[t] || 0), de(daten.neu_tage[t] || 0)]))),
+    kachel('grau', 'Interesse an Premium', null, el('p', { class: 'gross' }, de(daten.premium), el('small', {}, daten.premium === 1 ? 'Konto will Bescheid bekommen' : 'Konten wollen Bescheid bekommen')), el('p', { class: 'fuss' }, 'Zählt nur Konten. Wer ohne Konto auf „Sag mir Bescheid“ tippt, ist nicht dabei.')),
     kachel('grau', 'Technik', null, tabelle(['App-Version', 'Geräte'], daten.versionen.map((v) => [v.name, de(v.geraete)])), el('p', { class: 'fuss' }, `Die Datenbank ist ${de(daten.speicher / 1048576)} MB groß.`))),
   el('p', { class: 'hinweis' }, 'Bereiche, Geräte und Versionen zählen nur Geräte, die in der App der Statistik zugestimmt haben. In Wirklichkeit sind es also mehr. Unter 16-Jährige werden nie gezählt.'));
 }

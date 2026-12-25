@@ -124,6 +124,8 @@ begin
     'meldungen', coalesce((select jsonb_agg(jsonb_build_object('tag', (created_at at time zone 'Europe/Berlin')::date,
         'grund', reason, 'notiz', note, 'text', post_text, 'von', post_author) order by created_at desc) from (
         select * from public.class_reports order by created_at desc limit 50) x), '[]'::jsonb),
+    -- Nur die Anzahl: Wie viele Konten wollen Bescheid, wenn Premium kommt (Schalter in den App-Einstellungen)?
+    'premium', (select count(*) from public.planner where data->'settings'->>'premiumBescheid' = 'true'),
     'speicher', pg_catalog.pg_database_size(pg_catalog.current_database())
   ) into res;
   return res;

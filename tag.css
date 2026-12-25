@@ -29,7 +29,7 @@
 @media (max-width: 899px) {
   body[data-view="today"] #view-title { font-size: 16px; font-weight: 600; letter-spacing: 0; }
   #view-today .td-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 0 12px; } #view-today .td-grid :is(.td-a, .td-b) { display: contents; } .td-grid [id] { grid-column: 1 / -1; } .td-grid [id]:empty { display: none; }
-  #today-tun { order: 1; } #today-day { order: 2; } #today-noten { order: 3; } #today-week { order: 4; } #today-bald { order: 5; } #today-holiday { order: 6; }
+  #today-tun { order: 1; } #today-day { order: 2; } #today-noten { order: 3; } #today-week { order: 4; } #today-bald { order: 5; } #today-land { order: 6; } #today-holiday { order: 7; }
   .td-grid.paar #today-week { grid-column: 1; } .td-grid.paar #today-bald { grid-column: 2; } .td-grid.paar > div > :is(#today-week, #today-bald) { display: grid; } #view-today .td-grid.paar :is(.wo, .td-bald) { min-width: 0; padding: 16px; }
   /* Aufgaben stehen auf dem Handy direkt auf der Fläche */
   #view-today .td-grid .td-tun { padding: 0; margin-bottom: 26px; background: none; }

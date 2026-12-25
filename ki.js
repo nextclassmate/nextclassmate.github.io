@@ -1,5 +1,5 @@
-/* NextClassmate – KI-Bot: Vorschau mit drei Beispielgesprächen, die sich beim Öffnen von selbst abspielen.
-   Alles hier ist fest geschrieben: Es gibt noch keinen Bot, kein Eingabefeld, und es wird nichts gespeichert oder verschickt.
+/* NextClassmate – KI-Bot: ruhige Vorschau als Liste. Antippen zeigt, was er können soll, manchmal mit einem festen Beispiel.
+   Es gibt noch keinen Bot, kein Eingabefeld, und es wird nichts gespeichert oder verschickt.
    Schalter MIT_KI und Ziel KI_AB_NUTZERN in config.js, Aussehen in ki.css. */
 'use strict';
 
@@ -25,7 +25,7 @@ function kiHand(text, x, y, ab = 0, gross = 0.6) {
 }
 const kiWelle = (x, y, lang, hoch, n) => `M${x} ${y}${Array.from({ length: n }, (_, i) => `q${lang / 2} ${i % 2 ? hoch : -hoch} ${lang} 0`).join('')}`;
 
-/* ---------- Die Tafeln: k1, k2 … schaltet der Ablauf nacheinander dazu ---------- */
+/* ---------- Die Tafeln: Die Klassen k1 bis k4 schalten Teile des Bildes dazu ---------- */
 function kiTafelRechnung() {
   const netz = [];
   for (let x = 10; x < 400; x += 20) netz.push(`M${x} 0V210`);
@@ -61,93 +61,30 @@ function kiTafelZelle() {
     ${frage(112, 116, 'k1')}${wort(112, 116, 86, 'Zellkern', 'k2')}${frage(312, 100, 'k3')}${wort(296, 100, 134, 'Mitochondrium', 'k4')}</g>`;
 }
 
-/* ---------- Drei Gespräche: Schüler tippt, Bot antwortet, k schaltet die Tafel weiter ---------- */
-const KI_AKTE = [
-  { titel: 'Findet deinen Fehler', kurz: 'Fehler', bild: kiTafelRechnung, vorlauf: 3600, ablauf: [
-    { ich: 'Warum stimmt das nicht?' },
-    { bot: 'Zeile 1 passt. Schau noch mal auf die 26.', k: 1 },
-    { bot: 'Links fällt die + 6 weg. Was musst du dann rechts mit der 20 machen?' },
-    { ich: 'Minus 6, also 14', k: 2 },
-    { bot: 'Genau. Und was ist dann x?' },
-    { ich: '7!', k: 3 },
-    { bot: 'Stimmt. Die Probe: 2 · 7 + 6 = 20.', k: 4 }] },
-  { titel: 'Erklärt Schritt für Schritt', kurz: 'Erklären', bild: kiTafelHimmel, vorlauf: 500, ablauf: [
-    { ich: 'Warum ist der Himmel blau?' },
-    { bot: 'Im Sonnenlicht stecken alle Farben. Rot hat lange Wellen, Blau hat kurze.', k: 1 },
-    { bot: 'Die Luft lenkt die kurzen blauen Wellen in alle Richtungen ab. Deshalb kommt das Blau von überall.', k: 2 },
-    { ich: 'Und abends?' },
-    { bot: 'Da ist der Weg durch die Luft viel länger. Das Blau geht unterwegs verloren, Rot kommt noch an.', k: 3 }] },
-  { titel: 'Fragt dich vor dem Test ab', kurz: 'Abfragen', bild: kiTafelZelle, vorlauf: 500, ablauf: [
-    { ich: 'Frag mich zur Pflanzenzelle ab' },
-    { bot: 'Los geht’s. Was ist das?', k: 1 },
-    { ich: 'Der Zellkern', k: 2 },
-    { bot: 'Richtig, darin liegt die Erbinformation. Und das hier?', k: 3 },
-    { ich: 'Ein Chloroplast?' },
-    { bot: 'Noch nicht. Chloroplasten sind grün. Tipp: Dieses Teil versorgt die Zelle mit Energie.' },
-    { ich: 'Mitochondrium!', k: 4 },
-    { bot: 'Ja! Zwei von zwei, einmal mit Tipp.' }] },
+/* ---------- Was er können soll: ein Punkt auf einmal ist offen, manche zeigen ein kurzes Beispiel ---------- */
+const KI_KANN = [
+  { icon: 'lightbulb', titel: 'Erklärt Schritt für Schritt', text: 'Du fragst so lange nach, bis du es verstanden hast.', bild: kiTafelHimmel, tafel: 't1 k1 k2', beispiel: [
+    ['ich', 'Warum ist der Himmel blau?'], ['bot', 'Im Sonnenlicht stecken alle Farben. Rot hat lange Wellen, Blau hat kurze.'], ['bot', 'Die Luft lenkt die kurzen blauen Wellen in alle Richtungen ab. Deshalb kommt das Blau von überall.']] },
+  { icon: 'pencil', titel: 'Findet deinen Fehler', text: 'Er zeigt dir die Zeile, in der etwas nicht stimmt. Verbessern kannst du es selbst.', bild: kiTafelRechnung, tafel: 't0 k1', beispiel: [
+    ['ich', 'Warum stimmt das nicht?'], ['bot', 'Zeile 1 passt. Schau noch mal auf die 26. Was musst du rechts mit der 20 machen, wenn links die + 6 wegfällt?'], ['ich', 'Minus 6, also 14']] },
+  { icon: 'circle-help', titel: 'Fragt dich vor dem Test ab', text: 'Du sagst das Thema, er stellt die Fragen und gibt dir Tipps.', bild: kiTafelZelle, tafel: 't2 k1 k2 k3', beispiel: [
+    ['bot', 'Und was ist das hier?'], ['ich', 'Ein Chloroplast?'], ['bot', 'Noch nicht. Chloroplasten sind grün. Tipp: Dieses Teil versorgt die Zelle mit Energie.']] },
+  { icon: 'camera', titel: 'Liest Fotos von Aufgaben', text: 'Du fotografierst die Aufgabe, statt sie abzutippen.' },
+  { icon: 'shield-check', titel: 'Gibt erst Tipps, dann die Lösung', text: 'So kommst du selbst drauf. Aufsätze schreibt er nicht für dich.' },
+  { icon: 'calendar-days', titel: 'Kennt deinen Stundenplan', text: 'Er weiß, was du morgen hast und wann der nächste Test ist.' },
 ];
-
-const ki = { neu: true, akt: 0, lauf: 0, pause: false };
-const kiRuhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-// Wartet und hält dabei an, solange pausiert oder die App im Hintergrund ist; false heißt: Dieser Durchlauf ist vorbei
-async function kiWarte(ms, lauf) {
-  for (let t = 0; t < ms;) {
-    await new Promise((r) => setTimeout(r, 40));
-    if (lauf !== ki.lauf || currentView !== 'ki') return false;
-    if (!ki.pause && !document.hidden) t += 40;
-  }
-  return true;
-}
-function kiBlase(s) {
-  const verlauf = $('#ki-main .ki-verlauf');
-  const b = el('p', { class: s.ich ? 'ich' : 'bot' }, el('span', { class: 'sr-only' }, s.ich ? 'Schüler: ' : 'Bot: '), s.ich || s.bot.split(' ').flatMap((w, i) => [i ? ' ' : '', el('span', { style: `--n:${i}` }, w)]));
-  verlauf.append(b); verlauf.scrollTo({ top: verlauf.scrollHeight, behavior: kiRuhig() ? 'auto' : 'smooth' });
-  if (s.k) $('#ki-main .ki-tafel').classList.add(`k${s.k}`);
-}
-function kiPauseZeigen() {
-  const b = $('#ki-main .ki-pause'), art = ki.fertig ? 'nochmal' : ki.pause ? 'weiter' : 'pause';
-  b.replaceChildren(uiIcon({ nochmal: 'rotate-ccw', weiter: 'play', pause: 'pause' }[art])); b.setAttribute('aria-label', { nochmal: 'Noch mal abspielen', weiter: 'Weiter abspielen', pause: 'Beispiel anhalten' }[art]);
-  $('#ki-main .ki-buehne').classList.toggle('steht', ki.pause);
-}
-async function kiSpiel(n) {
-  const akt = KI_AKTE[n], lauf = ++ki.lauf, haupt = $('#ki-main'), tafel = $('.ki-tafel', haupt), feld = $('.ki-tippt', haupt);
-  Object.assign(ki, { akt: n, pause: false, fertig: false });
-  tafel.className = `ki-tafel t${n}`; tafel.innerHTML = `<svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${akt.bild()}</svg>`;
-  $('.ki-verlauf', haupt).replaceChildren(); feld.textContent = '';
-  const knoepfe = $$('.ki-akte button', haupt), stand = (p) => knoepfe[n].style.setProperty('--p', p);
-  knoepfe.forEach((b, i) => { b.setAttribute('aria-pressed', i === n); b.style.setProperty('--p', 0); });
-  if (kiRuhig()) { akt.ablauf.forEach(kiBlase); stand(1); $('.ki-pause', haupt).hidden = true; return; }
-  kiPauseZeigen();
-  if (!await kiWarte(akt.vorlauf, lauf)) return;
-  for (const [i, s] of akt.ablauf.entries()) {
-    if (s.ich) {
-      for (let z = 1; z <= s.ich.length; z++) { feld.textContent = s.ich.slice(0, z); if (!await kiWarte(40, lauf)) return; }
-      if (!await kiWarte(320, lauf)) return;
-      feld.textContent = '';
-    } else {
-      const denkt = el('p', { class: 'bot denkt', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')), v = $('.ki-verlauf', haupt);
-      v.append(denkt); v.scrollTop = v.scrollHeight;
-      const weiter = await kiWarte(640, lauf); denkt.remove(); if (!weiter) return;
-    }
-    kiBlase(s); stand((i + 1) / akt.ablauf.length);
-    if (!await kiWarte(s.ich ? 700 : 900 + s.bot.length * 32, lauf)) return;
-  }
-  if (!await kiWarte(1800, lauf)) return;
-  if (n + 1 < KI_AKTE.length) kiSpiel(n + 1); else { ki.fertig = true; kiPauseZeigen(); }
+function kiPunkt(p) {
+  const tafel = p.bild && el('div', { class: `ki-tafel ${p.tafel}` });
+  if (tafel) tafel.innerHTML = `<svg viewBox="0 0 400 210" ${p.bild === kiTafelHimmel ? 'preserveAspectRatio="xMidYMid slice"' : ''} aria-hidden="true">${p.bild()}</svg>`;
+  return el('details', { class: 'set', name: 'ki' }, el('summary', { class: 'ui-row' }, uiTile(p.icon, 'var(--gray)'), el('span', { class: 'ui-row-t' }, el('b', {}, p.titel)), el('span', { class: 'ui-chev' }, uiIcon('chevron-right'))),
+    el('div', { class: 'set-body' }, el('p', {}, p.text), tafel && el('div', { class: 'ki-beispiel' }, tafel, el('div', { class: 'ki-verlauf' }, p.beispiel.map(([wer, t]) => el('p', { class: wer }, el('span', { class: 'sr-only' }, wer === 'ich' ? 'Schüler: ' : 'Bot: '), t))))));
 }
 function renderKi() {
-  if (!ki.neu && $('#ki-main').firstChild) return; // Neuzeichnen derselben Seite unterbricht das Gespräch nicht
-  ki.neu = false;
+  if ($('#ki-main').firstChild) return; // Neuzeichnen lässt offene Punkte offen
+  const zeile = (icon, titel, klein, auf, ende) => el('button', { type: 'button', class: 'ui-row', onclick: auf }, uiTile(icon, 'var(--gray)'), el('span', { class: 'ui-row-t' }, el('b', {}, titel), klein && el('small', {}, klein)), ende);
   $('#ki-main').replaceChildren(
-    el('header', { class: 'ki-kopf' }, el('h1', {}, 'Frag, bis du es verstehst.'), el('p', {}, 'So soll dein KI-Bot werden. Noch kannst du ihn nichts fragen.')),
-    el('div', { class: 'ki-akte', role: 'group', 'aria-label': 'Beispiele' }, KI_AKTE.map((a, i) => el('button', { type: 'button', 'aria-label': a.titel, onclick: () => kiSpiel(i) }, el('b', {}, a.titel), el('b', { class: 'kurz' }, a.kurz), el('i')))),
-    el('section', { class: 'ki-buehne', 'aria-label': 'Beispielgespräch mit dem KI-Bot' },
-      el('div', { class: 'ki-tafel' }), el('button', { type: 'button', class: 'ki-pause', onclick: () => { if (ki.fertig) kiSpiel(0); else { ki.pause = !ki.pause; kiPauseZeigen(); } } }),
-      el('div', { class: 'ki-verlauf', tabindex: '0', role: 'group', 'aria-label': 'Verlauf des Beispiels' }),
-      el('div', { class: 'ki-zeile', 'aria-hidden': 'true' }, el('span', { class: 'ki-tippt' }), el('span', { class: 'ki-senden' }, uiIcon('arrow-up')))),
-    el('section', { class: 'ki-start' }, el('p', {}, 'Startet ab ', el('b', {}, KI_AB_NUTZERN.toLocaleString('de-DE')), ' Nutzern'),
-      el('button', { type: 'button', class: 'btn', onclick: () => shareApp() }, 'Freunden zeigen')),
-    MIT_PREMIUM && el('button', { type: 'button', class: 'ki-premium', onclick: () => premiumAuf() }, 'Das kommt mit Premium', pmZeichen(true)));
-  kiSpiel(0);
+    el('p', { class: 'ki-kopf' }, `Der KI-Bot startet, wenn ${KI_AB_NUTZERN.toLocaleString('de-DE')} Leute NextClassmate nutzen. Bis dahin siehst du hier, was er können soll.`),
+    el('div', { class: 'ui-group' }, KI_KANN.map(kiPunkt)),
+    el('div', { class: 'ui-group' }, zeile('share', 'Freunden zeigen', 'Dann geht es schneller los', () => shareApp(), el('span', { class: 'ui-chev' }, uiIcon('chevron-right'))),
+      MIT_PREMIUM && zeile('crown', 'Das kommt mit Premium', '', () => premiumAuf(), pmZeichen(true))));
 }

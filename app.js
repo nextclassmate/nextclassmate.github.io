@@ -491,7 +491,7 @@ const NAV_PLAN = ['timetable', 'homework', 'events', 'grades'], NAV_PROFIL = ['p
 const navGroup = (name) => name === 'today' ? 'today' : NAV_PLAN.includes(name) ? 'timetable' : NAV_PROFIL.includes(name) ? 'profil' : 'wissen';
 // Unterseiten: wohin der Pfeil oben links zurückführt
 const NAV_ZURUECK = { calc: 'werkzeuge', fokus: 'werkzeuge', font: 'werkzeuge', spiele: 'werkzeuge', klasse: 'profil', rewards: 'profil', settings: 'profil' };
-const isPractice = (name) => ['tages', 'probieren'].includes(name);
+const isPractice = (name) => ['tages', 'probieren', 'lerntyp'].includes(name);
 let navReady = false; // erst nach dem Start wandern Seitenwechsel in den Verlauf, damit „Zurück“ funktioniert
 const viewHash = (name) => `#${name === 'wissen' && typeof wissenHash === 'function' ? wissenHash() : name === 'probieren' && typeof probierenHash === 'function' ? probierenHash() : name}`;
 function showView(name) {
@@ -627,6 +627,7 @@ function render() {
   if (currentView === 'cards') renderCards();
   if (currentView === 'fokus') renderFokus();
   if (currentView === 'probieren' && typeof renderProbieren === 'function') renderProbieren();
+  if (currentView === 'lerntyp' && typeof renderLerntyp === 'function') renderLerntyp();
   if (currentView === 'klasse') renderKlasse();
   if (currentView === 'calc' && typeof renderCalc === 'function') renderCalc();
   if (currentView === 'music' && typeof renderMusic === 'function') renderMusic();

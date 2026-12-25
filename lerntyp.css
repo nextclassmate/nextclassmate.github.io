@@ -1,0 +1,16 @@
+/* NextClassmate – Wie lernst du? (lerntyp.js) */
+#lerntyp-main { max-width: 960px; } #lerntyp-main h2:focus { outline: none; }
+.w-lernen + .w-lernen { margin-top: 8px; }
+.lt-intro { max-width: 640px; } .lt-intro p { margin: 8px 0 0; color: var(--muted); font-size: 16px; line-height: 1.5; } .lt-intro .btn { margin-top: 16px; }
+
+.lt-top { display: flex; align-items: center; justify-content: space-between; min-height: 44px; color: var(--muted); font-size: 14px; } .lt-top, #lerntyp-main > .ui-bar, .lt-frage, .lt-antworten { max-width: 640px; }
+.lt-frage { margin: 28px 0 20px; font-size: 24px; font-weight: 680; line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; }
+.lt-antworten { display: grid; gap: 8px; } .lt-antworten button { min-height: 56px; padding: 12px 16px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--card); color: var(--text); font: 500 16px/1.35 var(--font); text-align: left; cursor: pointer; }
+.lt-antworten button:active, .lt-antworten .on { border-color: var(--accent); background: var(--accent-soft); } @media (hover: hover) { .lt-antworten button:hover { border-color: var(--accent); } }
+
+.lt-typ { padding: 24px 20px; border-radius: 12px; background: var(--feld); color: #fff; } .lt-typ h2 { margin: 28px 0 0; font-size: 40px; font-weight: 750; line-height: 1.05; letter-spacing: -.035em; } .lt-typ p { max-width: 32em; margin: 8px 0 0; font-size: 17px; line-height: 1.4; text-wrap: pretty; }
+.lt-bild svg { display: block; width: 172px; height: 48px; fill: #fff; }
+.lt-text { max-width: 40em; margin: 16px 0 24px; font-size: 16px; line-height: 1.55; text-wrap: pretty; }
+.lt-werte dl { display: grid; gap: 16px; margin: 0; } .lt-werte dl > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; } .lt-werte dt { font-size: 15px; font-weight: 500; } .lt-werte dd { margin: 0; font-size: 14px; color: var(--muted); } .lt-werte .ui-bar { grid-column: 1 / 3; }
+.lt-mag { display: flex; gap: 12px; } .lt-mag > svg { flex: none; width: 20px; height: 20px; margin-top: 1px; color: var(--muted); } .lt-mag h2 { margin: 0; } .lt-mag p { margin: 6px 0 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.lt-fuss { max-width: 40em; margin: 8px 0 16px; color: var(--muted); font-size: 14px; line-height: 1.5; }

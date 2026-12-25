@@ -95,14 +95,17 @@ function wStart() {
   const n = (f) => wk.index.filter((a) => a.f === f).length;
   const mine = [...new Set(Object.keys(state.subjects || {}).map(fachOf).filter(Boolean))], zeig = mine.length ? mine : ['mathe', 'deutsch', 'englisch', 'bio', 'geschichte', 'physik'];
   const tile = (f) => el('a', { class: 'w-tile', href: `#wissen/${f}` }, wBild(f), el('b', {}, wName(f)), el('span', {}, wPl(n(f), 'Thema', 'Themen')));
+  const test = typeof ltKarte === 'function'; // „Wie lernst du?“: vor dem ersten Test weiter oben, danach unten bei „Lernen lernen“
   return [
     el('button', { class: 'w-search', onclick: () => sucheAuf() }, uiIcon('search'), el('span', {}, 'Was möchtest du verstehen?')),
     wHead(mine.length ? 'Deine Fächer' : 'Fächer', el('a', { class: 'nc-more', href: '#wissen/alle' }, 'Alle Fächer')), el('div', { class: 'w-tiles' }, zeig.map(tile)),
+    test && !ltLaden() && ltKarte(),
     ...(tipps.length ? [wHead('Vorschläge für dich'), el('div', { class: 'w-tipps' }, tipps.map(([a, grund]) => el('a', { class: 'w-tipp', href: `#wissen/${a.f}/${a.i}` }, wBild(a.f), el('span', {}, el('em', {}, grund), el('b', {}, a.t), el('small', {}, `${wName(a.f)}, ${wLevel(a)}`)))))] : []),
     ...(last.length ? [wHead('Zuletzt gelesen'), el('div', { class: 'w-list' }, last.map((a) => wRow(a, { fach: true })))] : []),
     ...(merk.length ? [wHead('Gemerkt'), el('div', { class: 'w-list' }, merk.map((a) => wRow(a, { fach: true })))] : []),
+    test && ltLaden() && ltKarte(),
     el('a', { class: 'w-lernen', href: '#wissen/lernen' }, wBild('lernen'), el('span', {}, el('b', {}, 'Lernen lernen'), el('small', {}, 'Was beim Lernen wirklich hilft')), uiIcon('chevron-right', 'ui-chev')),
-  ];
+  ].filter(Boolean);
 }
 
 // Alle Fächer auf einen Blick, nach Bereichen sortiert
@@ -331,7 +334,7 @@ document.addEventListener('keydown', (e) => {
   if (document.body.classList.contains('logged-out') || document.querySelector('dialog[open]')) return;
   if ((e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) && !document.activeElement?.isContentEditable) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); sucheAuf(); }
 });
-$('#top-back').addEventListener('click', () => { if (currentView === 'wissen' && wk.id) wissenOpen(wk.fach); else if (currentView === 'wissen') wissenOpen(); else if (W_FAECHER[currentView]) wissenOpen(currentView); else if (currentView === 'probieren' && enW.id) probierenAuf(); else if (currentView === 'probieren' && enW.f) { const f = enW.f; enW.f = ''; if (enW.von) wissenOpen(f); else showView('probieren'); } else if (NAV_ZURUECK[currentView]) showView(NAV_ZURUECK[currentView]); else showView('ueben'); });
+$('#top-back').addEventListener('click', () => { if (currentView === 'wissen' && wk.id) wissenOpen(wk.fach); else if (currentView === 'wissen') wissenOpen(); else if (W_FAECHER[currentView]) wissenOpen(currentView); else if (currentView === 'probieren' && enW.id) probierenAuf(); else if (currentView === 'probieren' && enW.f) { const f = enW.f; enW.f = ''; if (enW.von) wissenOpen(f); else showView('probieren'); } else if (currentView === 'lerntyp') wissenOpen(); else if (NAV_ZURUECK[currentView]) showView(NAV_ZURUECK[currentView]); else showView('ueben'); });
 // Quizseiten der Fächer bekommen denselben Kopf wie die Lernzettel
 function fachKopf(name) {
   if (!W_FAECHER[name] || name === 'lernen') return;

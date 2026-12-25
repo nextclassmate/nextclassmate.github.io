@@ -86,7 +86,7 @@ function drFerien(n = 3) {
 function drTermine() {
   const art = (ic, n, sub, type) => el('button', { class: 'tm-art', onclick: () => openEvent(null, { type }) }, uiIcon(ic), el('b', {}, n), el('span', {}, sub));
   const nutzen = (ic, t) => el('li', {}, uiIcon(ic), el('span', {}, t));
-  return [el('div', { class: 'tm-leer' }, el('img', { src: 'img/szene/termin.webp', alt: '', width: 480, height: 480 }), el('div', {}, el('h2', {}, 'Was steht als Nächstes an?'), el('p', {}, 'Trag deinen ersten Termin ein. Fach und Datum reichen.'))),
+  return [leerStand('calendar-days', 'Noch keine Termine.', 'Trag deinen ersten Termin ein. Fach und Datum reichen.'),
     el('div', { class: 'tm-arten' }, art('pencil', 'Klassenarbeit', 'Mit Themen und Lernplan', 'klassenarbeit'), art('list-checks', 'Test', 'Auch Vokabeltests', 'test'), art('mic', 'Referat', 'Mit Vorbereitungszeit', 'referat'), art('bus', 'Ausflug', 'Oder etwas anderes', 'ausflug')),
     wHead('Das bekommst du dafür'), el('ul', { class: 'tm-nutzen' }, nutzen('timer', 'Du siehst jeden Tag, wie viel Zeit noch bleibt.'), nutzen('book-open', 'Unter „Lernen“ und „Üben“ stehen Erklärung, Quiz und Karten zu genau deinem Thema.'), nutzen('calendar-check', 'Ein Lernplan verteilt die Themen auf die Tage davor.'))];
 }

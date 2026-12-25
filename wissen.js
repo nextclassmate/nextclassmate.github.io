@@ -18,7 +18,7 @@ const W_MAP = [[/mathe|algebra|geometrie/, 'mathe'], [/deutsch|literatur/, 'deut
   [/gesch/, 'geschichte'], [/geo|erdk/, 'geo'], [/wirtschaft|bwl|vwl|recht|rechnungs/, 'wirtschaft'], [/polit|sozial|sowi|gemeinsch|gesellschaft/, 'politik'], [/philo/, 'philosophie'], [/reli|ethik|werte/, 'religion'], [/psych|pädag|paedag/, 'psychologie'], [/kunst/, 'kunst'], [/musik/, 'music'], [/sport/, 'sport']];
 const fachOf = (name) => (W_MAP.find(([re]) => re.test(String(name || '').toLowerCase())) || [])[1] || null;
 const wName = (id) => W_FAECHER[id] || id;
-const wBild = (id, cls = '') => el('img', { class: `w-img ${cls}`, src: `img/fach/${id}.webp`, alt: '', loading: 'lazy', decoding: 'async', width: '640', height: '640' });
+const wBild = (id, cls = '') => fachZeichen(wName(id), cls);
 const wLevel = (a) => (a.v >= 11 ? 'Oberstufe' : a.z >= 11 ? `Klasse ${a.v} bis Oberstufe` : a.v === a.z ? `Klasse ${a.v}` : `Klasse ${a.v} bis ${a.z}`);
 const wPl = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 
@@ -232,7 +232,7 @@ async function mixStart() {
 function mixCard() {
   if (wMix.list === 'laden') return [wSkeleton()];
   const p = wMix.list[wMix.n], end = () => { wMix.list = null; renderUeben(); window.scrollTo(0, 0); };
-  if (!p) return [el('div', { class: 'mix' }, wMix.list.length ? nicoErgebnis(wMix.ok, wMix.list.length) : nicoBild('denkt', { cls: 'nico-res' }), el('h2', {}, wMix.list.length ? `${wMix.ok} von ${wMix.list.length} richtig` : 'Keine Aufgaben für diese Auswahl'), el('p', {}, 'Gemischte Aufgaben fühlen sich schwerer an als ein Thema am Stück. Genau dadurch lernst du zu erkennen, welcher Weg passt.'),
+  if (!p) return [el('div', { class: 'mix' }, wMix.list.length > 0 && ergebnisRing(wMix.ok, wMix.list.length), el('h2', {}, wMix.list.length ? `${wMix.ok} von ${wMix.list.length} richtig` : 'Keine Aufgaben für diese Auswahl'), el('p', {}, 'Gemischte Aufgaben fühlen sich schwerer an als ein Thema am Stück. Genau dadurch lernst du zu erkennen, welcher Weg passt.'),
     el('div', { class: 'nc-btns' }, el('button', { class: 'btn primary', onclick: mixStart }, 'Neue Runde'), el('button', { class: 'btn', onclick: end }, 'Fertig')))];
   const q = el('div', { class: 'w-q' }), s = el('div', { class: 'w-a', hidden: true }), act = el('div', { class: 'nc-btns' }); q.append(...wHtml(p.x.q)); s.append(...wHtml(p.x.a));
   const go = (ok) => { if (ok) wMix.ok++; else { const k = `${p.a.fach}/${p.a.id}`; if (!wData().gelesen[k] || wData().gelesen[k].r === 2) wRate(k, 0); } wMix.n++; if (wMix.n >= wMix.list.length) { track('quiz', wMix.list.length); save(); earn(5, 'Aufgaben geübt', null); } renderUeben(); window.scrollTo(0, 0); };
@@ -252,15 +252,15 @@ function renderUeben() {
   if (!wMix.stufe) wMix.stufe = wMeineStufe();
   const sel = el('select', { 'aria-label': 'Fach', onchange: (e) => { wMix.fach = e.target.value || null; } }, el('option', { value: '' }, Object.keys(state.subjects).some((s) => fachOf(s)) ? 'Meine Fächer' : 'Alle Fächer'), Object.entries(W_FAECHER).map(([k, n]) => el('option', { value: k, selected: wMix.fach === k }, n)));
   const st = el('select', { 'aria-label': 'Klassenstufe', onchange: (e) => { wMix.stufe = e.target.value; } }, Object.entries(W_STUFEN).map(([k, [n]]) => el('option', { value: k, selected: wMix.stufe === k }, k === 'alle' ? 'Alle Klassen' : n)));
-  const kachel = (bild, t, sub, go) => el('button', { class: 'ue-k', onclick: go }, el('span', { class: 'ue-bild' }, typeof bild === 'string' ? el('img', { src: `img/${bild}.webp`, alt: '', decoding: 'async' }) : bild), el('b', {}, t), el('span', {}, sub));
+  const kachel = (icon, t, sub, go) => lnZeile(icon, t, sub, go);
   box.replaceChildren(...[
     drTestKarte(renderUeben),
     wHead('Womit willst du üben?'),
-    el('div', { class: 'ue-kacheln' },
-      kachel(nicoBild('denkt'), 'Quiz', 'Fragen zu jedem Fach', () => probierenAuf(null, 'quiz')),
-      kachel('wz/kuchen', 'Ausprobieren', 'Interaktive Übungen', () => probierenAuf(null, 'werkzeug')),
-      kachel('fach/englisch', 'Vokabeln', '4 Sprachen', () => openVocab()),
-      kachel('szene/termin', '10 Fragen', done ? 'Heute geschafft' : 'Jeden Tag neu', () => tcOpen())),
+    el('div', { class: 'ui-group ue-wahl' },
+      kachel('circle-help', 'Quiz', 'Fragen zu jedem Fach', () => probierenAuf(null, 'quiz')),
+      kachel('shapes', 'Ausprobieren', 'Interaktive Übungen', () => probierenAuf(null, 'werkzeug')),
+      kachel('languages', 'Vokabeln', '4 Sprachen', () => openVocab()),
+      kachel('list-checks', '10 Fragen', done ? 'Heute geschafft' : 'Jeden Tag neu', () => tcOpen())),
     el('div', { class: 'ue-mix' }, el('div', {}, el('h2', {}, 'Aufgaben mit Lösungsweg'), el('p', {}, 'Acht gemischte Aufgaben. Erst selbst lösen, dann vergleichen.')), el('div', { class: 'ue-sel' }, sel, st), el('button', { class: 'btn primary', onclick: mixStart }, 'Los geht’s')),
     ...(rep.length ? [wHead('Themen wiederholen'), el('div', { class: 'w-list' }, rep.slice(0, 5).map((a) => wRow(a, { fach: true })))] : []),
   ].filter(Boolean));
@@ -272,7 +272,7 @@ function wPasst(a) { const g = parseInt(state.profile?.grade, 10); return !g || 
 
 /* ---------- Suche ---------- */
 const sNorm = (t) => String(t).toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u');
-const S_ORTE = [['Stundenplan', 'calendar-days', 'timetable', 'plan stunden vertretung'], ['Hausaufgaben', 'notebook-pen', 'homework', 'aufgaben heft'], ['Tests und Termine', 'calendar-check', 'events', 'klassenarbeit klausur prufung referat lernplan'], ['Noten', 'chart-column', 'grades', 'schnitt durchschnitt zeugnis'], ['Klasse', 'message-circle', 'klasse', 'chat mitschuler'], ['Rechner', 'calculator', 'calc', 'taschenrechner gleichung graph ableitung integral matrix'], ['Prozent und Zinsen', 'percent', 'calc', 'dreisatz rabatt zinsrechnung', 'proz'], ['Einheiten umrechnen', 'ruler', 'calc', 'umrechnen langen flachen zeit temperatur', 'umr'], ['Geometrie-Rechner', 'triangle-right', 'calc', 'flache volumen umfang dreieck kreis', 'form'], ['Zahlen untersuchen', 'hash', 'calc', 'teiler ggt kgv primzahl primfaktoren', 'zahl'], ['Steckbrief-Aufgaben', 'target', 'calc', 'funktion bestimmen steckbriefaufgabe', 'stk'], ['Meine Schrift', 'signature', 'font', 'handschrift goodnotes'], ['Karteikarten', 'layers', 'cards', 'stapel lernen vokabeln'], ['Fokus-Timer', 'timer', 'fokus', 'pomodoro konzentration pause'], ['Belohnungen', 'trophy', 'rewards', 'munzen shop level'], ['Üben', 'layers', 'ueben', 'aufgaben losungen quiz'], ['Ausprobieren', 'shapes', 'probieren', 'entdecken quiz ubungen werkzeuge interaktiv'], ['Spiele', 'gamepad-2', 'spiele', 'pause'], ['Einstellungen', 'settings', 'settings', 'konto passwort dunkel farbe sicherung impressum datenschutz']];
+const S_ORTE = [['Stundenplan', 'calendar-days', 'timetable', 'plan stunden vertretung'], ['Hausaufgaben', 'notebook-pen', 'homework', 'aufgaben heft'], ['Kalender', 'calendar-check', 'events', 'tests termine klassenarbeit klausur prufung referat lernplan'], ['Noten', 'chart-column', 'grades', 'schnitt durchschnitt zeugnis'], ['Klasse', 'message-circle', 'klasse', 'chat mitschuler'], ['Rechner', 'calculator', 'calc', 'taschenrechner gleichung graph ableitung integral matrix'], ['Prozent und Zinsen', 'percent', 'calc', 'dreisatz rabatt zinsrechnung', 'proz'], ['Einheiten umrechnen', 'ruler', 'calc', 'umrechnen langen flachen zeit temperatur', 'umr'], ['Geometrie-Rechner', 'triangle-right', 'calc', 'flache volumen umfang dreieck kreis', 'form'], ['Zahlen untersuchen', 'hash', 'calc', 'teiler ggt kgv primzahl primfaktoren', 'zahl'], ['Steckbrief-Aufgaben', 'target', 'calc', 'funktion bestimmen steckbriefaufgabe', 'stk'], ['Meine Schrift', 'signature', 'font', 'handschrift goodnotes'], ['Karteikarten', 'layers', 'cards', 'stapel lernen vokabeln'], ['Fokus-Timer', 'timer', 'fokus', 'pomodoro konzentration pause'], ['Belohnungen', 'trophy', 'rewards', 'munzen shop level'], ['Üben', 'layers', 'ueben', 'aufgaben losungen quiz'], ['Ausprobieren', 'shapes', 'probieren', 'entdecken quiz ubungen werkzeuge interaktiv'], ['Spiele', 'gamepad-2', 'spiele', 'pause'], ['Profil', 'circle-user', 'profil', 'fortschritt level hilfe konto'], ['Werkzeuge', 'wrench', 'werkzeuge', 'rechner timer schrift'], ['Einstellungen', 'settings', 'settings', 'konto passwort dunkel farbe sicherung impressum datenschutz']];
 function sucheIn(q, { fach = null, oder = false } = {}) {
   const words = sNorm(q).split(/[^a-z0-9]+/).filter((w) => w.length > (oder ? 3 : 0)); if (!words.length || !wk.index) return [];
   const near = (w, t) => w.length > 4 && t.split(/[^a-z0-9]+/).some((x) => Math.abs(x.length - w.length) < 2 && x[0] === w[0] && editDistance(x, w) === 1);
@@ -312,7 +312,7 @@ function sucheZeichnen() {
     hits.length > 1 && el('div', { class: 'w-list' }, hits.slice(1).map(link)),
     proben.length > 0 && wHead('Quiz und Übungen'), proben.length > 0 && el('div', { class: 'ui-group' }, proben.map((x) => { const z = enZeile(x); z.addEventListener('click', zu); return z; })),
     orte.length > 0 && wHead('In der App'), orte.length > 0 && el('div', { class: 'ui-group' }, orte.map(ort)),
-    !fa.length && !hits.length && !orte.length && !proben.length && el('div', { class: 'nc-leer' }, nicoBild('denkt', { cls: 'nico-res' }), el('p', {}, wk.index ? `Zu „${q}“ gibt es noch nichts. Versuch einen allgemeineren Begriff.` : 'Die Themen konnten nicht geladen werden.')),
+    !fa.length && !hits.length && !orte.length && !proben.length && el('div', { class: 'nc-leer' }, el('p', {}, wk.index ? `Zu „${q}“ gibt es noch nichts. Versuch einen allgemeineren Begriff.` : 'Die Themen konnten nicht geladen werden.')),
   ].filter(Boolean));
   suOut.scrollTop = 0;
 }
@@ -326,12 +326,12 @@ dlgSuche.addEventListener('keydown', (e) => {
   e.preventDefault(); const to = i + (e.key === 'ArrowDown' ? 1 : -1); (to < 0 ? suQ : items[Math.min(to, items.length - 1)])?.focus();
 });
 $('#top-search').addEventListener('click', () => sucheAuf());
-$('#nn-search').addEventListener('click', () => { closeMenu(); sucheAuf(); });
+$('#nn-search').addEventListener('click', () => sucheAuf());
 document.addEventListener('keydown', (e) => {
   if (document.body.classList.contains('logged-out') || document.querySelector('dialog[open]')) return;
   if ((e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) && !document.activeElement?.isContentEditable) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); sucheAuf(); }
 });
-$('#top-back').addEventListener('click', () => { if (currentView === 'wissen' && wk.id) wissenOpen(wk.fach); else if (currentView === 'wissen') wissenOpen(); else if (W_FAECHER[currentView]) wissenOpen(currentView); else if (currentView === 'probieren' && enW.id) probierenAuf(); else if (currentView === 'probieren' && enW.f) { const f = enW.f; enW.f = ''; if (enW.von) wissenOpen(f); else showView('probieren'); } else showView('ueben'); });
+$('#top-back').addEventListener('click', () => { if (currentView === 'wissen' && wk.id) wissenOpen(wk.fach); else if (currentView === 'wissen') wissenOpen(); else if (W_FAECHER[currentView]) wissenOpen(currentView); else if (currentView === 'probieren' && enW.id) probierenAuf(); else if (currentView === 'probieren' && enW.f) { const f = enW.f; enW.f = ''; if (enW.von) wissenOpen(f); else showView('probieren'); } else if (NAV_ZURUECK[currentView]) showView(NAV_ZURUECK[currentView]); else showView('ueben'); });
 // Quizseiten der Fächer bekommen denselben Kopf wie die Lernzettel
 function fachKopf(name) {
   if (!W_FAECHER[name] || name === 'lernen') return;
@@ -342,7 +342,7 @@ function fachKopf(name) {
 { const o = showView; showView = function (name, ...a) { const r = o.call(this, name, ...a); fachKopf(name); if (isPractice(name)) $('#top-back').hidden = false; return r; }; }
 
 /* ---------- Lernen und Plan: Reiter oben auf der Seite, auf Handy und Computer gleich ---------- */
-const LERN_TABS = [['wissen', 'Themen'], ['ueben', 'Üben'], ['cards', 'Karteikarten'], ['spiele', 'Spiele']];
-const PLAN_TABS = [['timetable', 'Stundenplan'], ['homework', 'Hausaufgaben'], ['events', 'Tests'], ['grades', 'Noten']];
+const LERN_TABS = [['wissen', 'Themen'], ['ueben', 'Üben'], ['cards', 'Karteikarten'], ['werkzeuge', 'Werkzeuge']];
+const PLAN_TABS = [['timetable', 'Stundenplan'], ['homework', 'Hausaufgaben'], ['events', 'Kalender'], ['grades', 'Noten']];
 const reiterAuf = (k) => { if (k === 'wissen') return wissenOpen(); if (k === 'cards') openDeckId = null; showView(k); };
 for (const [name, cls, tabs] of [['Lernen', 'lern-tabs', LERN_TABS], ['Plan', 'plan-tabs', PLAN_TABS]]) for (const [v] of tabs) $(`#view-${v}`).prepend(el('div', { class: `nc-tabrow haupt-tabs ${cls}`, role: 'tablist', 'aria-label': name }, tabs.map(([k, n]) => el('button', { role: 'tab', 'aria-selected': String(k === v), class: k === v ? 'active' : '', onclick: () => reiterAuf(k) }, n))));

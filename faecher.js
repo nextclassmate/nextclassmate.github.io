@@ -307,7 +307,7 @@ function fqResult(subj, m) {
   const st = FQ_STYLES.find((x) => x[0] === r.style);
   const rank = (items, me) => el('ol', { class: 'rank-list' }, items.map((x, i) => el('li', { class: me(x) ? 'me' : '' }, el('span', { class: 'rank-pos' }, ['🥇', '🥈', '🥉'][i] || `${i + 1}.`), el('span', { class: 'grow' }, x.name || formatDate(x.date, false)), el('b', {}, `${x.best ?? x.score} P.`))));
   return el('div', { class: 'geo-result' },
-    el('div', { class: 'card geo-res-main' }, nicoErgebnis(r.right, r.total),
+    el('div', { class: 'card geo-res-main' }, ergebnisRing(r.right, r.total),
       el('p', { class: 'muted small' }, `${m.icon} ${m.name} · ${plain ? 'Runde fertig' : st[1]}`),
       el('div', { class: 'geo-res-score' }, String(r.score), el('span', {}, ' Punkte')),
       el('p', {}, `${r.right} von ${r.total} richtig`, res.record ? el('b', { class: 'geo-rec' }, ' · Neuer Rekord!') : ''),

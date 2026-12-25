@@ -19,4 +19,3 @@ function nicoBild(pose, { cls = '', alt = '', pulli = nicoPulli() } = {}) {
   return box;
 }
 // Für Ergebnisse: ab 70 Prozent jubelt Nico, sonst macht er Mut
-const nicoErgebnis = (richtig, von) => nicoBild(von && richtig / von >= 0.7 ? 'jubelt' : 'daumen', { cls: 'nico-res' });

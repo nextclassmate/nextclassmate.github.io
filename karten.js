@@ -116,18 +116,15 @@ function deckRow(d, tile) {
     tile, el('span', { class: 'ui-row-t' }, el('b', {}, d.name), el('small', {}, d.cards.length ? `${kPlural(d.cards.length, d.pack ? 'Wort' : 'Karte', d.pack ? 'Wörter' : 'Karten')}, ${sit} ${sit === 1 ? 'sitzt' : 'sitzen'}` : 'Noch leer'), d.cards.length ? kBar(d) : null),
     due ? el('span', { class: 'ui-chip' }, `${due} fällig`) : null, kChev());
 }
-const K_ART = '<svg viewBox="0 0 220 130" aria-hidden="true"><g stroke-linejoin="round"><rect x="52" y="26" width="112" height="74" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="2" transform="rotate(-9 108 63)"/><rect x="56" y="24" width="112" height="74" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="2" transform="rotate(-2 112 61)"/><g transform="rotate(5 116 64)"><rect x="60" y="26" width="112" height="74" rx="12" fill="var(--card)" stroke="var(--accent)" stroke-width="2.5"/><path d="M60 46h112" stroke="var(--accent)" stroke-opacity=".35" stroke-width="2"/><path d="M76 62h52M76 74h72M76 86h38" stroke="var(--muted)" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/></g></g></svg>';
 function ktOwn() {
   const all = decks(), due = all.reduce((n, d) => n + dueCards(d).length, 0), cards = all.reduce((n, d) => n + d.cards.length, 0);
   if (!all.length) {
-    const art = el('div', { class: 'k-art' }); art.innerHTML = K_ART;
-    return [el('div', { class: 'card k-empty' }, art, el('h2', {}, 'Dein erster Stapel'), el('p', { class: 'muted' }, 'Fotografier eine Vokabelseite, füg eine Liste ein oder tipp die Karten selbst. Was du schon kannst, kommt seltener dran.'),
+    return [el('div', { class: 'card k-empty' }, el('h2', {}, 'Dein erster Stapel'), el('p', { class: 'muted' }, 'Fotografier eine Vokabelseite, füg eine Liste ein oder tipp die Karten selbst. Was du schon kannst, kommt seltener dran.'),
       el('button', { type: 'button', class: 'btn primary', onclick: () => openDeck() }, 'Stapel anlegen'))];
   }
   return [
     el('div', { class: 'card k-today' },
       el('div', { class: 'k-today-t' }, el('span', { class: 'ui-num' }, due), el('span', {}, due ? (due === 1 ? 'Karte ist heute dran' : 'Karten sind heute dran') : cards ? 'Für heute alles gelernt' : 'Noch keine Karten')),
-      nicoBild(due ? 'liest' : 'daumen'),
       due ? el('button', { type: 'button', class: 'btn primary', onclick: () => startLearn(all, false) }, 'Jetzt lernen') : null),
     el('p', { class: 'ui-label' }, 'Deine Stapel'),
     el('div', { class: 'ui-group' }, [...all].sort((a, b) => dueCards(b).length - dueCards(a).length).map((d) => deckRow(d, hwBild(d.subject))),

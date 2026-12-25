@@ -3382,7 +3382,7 @@ function maybeBetaNotice() {
 $('#dlg-beta').addEventListener('close', () => localStorage.setItem(BETA_KEY, '1'));
 $('#feedback-btn').addEventListener('click', () => {
   const body = `\n\n---\nVersion: ${document.querySelector('#view-settings .muted.small.center')?.textContent.match(/Version [\d.]+/)?.[0] || ''}\nGerät: ${navigator.userAgent}`;
-  location.href = `mailto:leopold.beuer@icloud.com?subject=${encodeURIComponent('NextClassmate Beta: Feedback')}&body=${encodeURIComponent('Was ist passiert oder was wünschst du dir?' + body)}`;
+  location.href = `mailto:moldoc.kontakt@icloud.com?subject=${encodeURIComponent('NextClassmate Beta: Feedback')}&body=${encodeURIComponent('Was ist passiert oder was wünschst du dir?' + body)}`;
 });
 $('#tut-next').addEventListener('click', () => {
   if (tutStep >= TUT_STEPS.length - 1) endTutorial();

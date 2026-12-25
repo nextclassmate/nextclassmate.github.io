@@ -137,6 +137,70 @@ Ein bloßes *Yes* oder *No* klingt schnell unhöflich. Greif das Hilfsverb auf:
 - Kurzantwort auf *Does she smoke?* (nein) :: No, she doesn't.
 - Frage mit can bilden :: Can nach vorn, ohne do: *Can you help me?*
 
+# Some, any, much, many
+id: some-any-much-many
+bereich: Grammatik
+stufe: 5-8
+kurz: Mengen richtig angeben: zählbar oder nicht, some oder any, much oder many, a few oder a little.
+suche: some, any, much, many, a lot of, few, little, a few, a little, countable, uncountable, quantifiers, Mengenangaben, something, anything
+verwandt: englisch/questions-negation, englisch/adjectives-adverbs, englisch/simple-present-present-progressive
+
+*Much apples* klingt für englische Ohren so schief wie *viel Äpfel*. Alles hängt an einer Frage: Kannst du es zählen?
+
+## Zählbar oder nicht?
+
+- **Zählbar:** *one apple, two apples*
+- **Nicht zählbar:** *water, bread, money, music, information, homework, advice*. Kein Plural, kein *a*.
+
+> Fehler: *Informations*, *homeworks* und *an advice* gibt es im Englischen nicht. Sag *some information*, *a lot of homework*, *a piece of advice*.
+
+## Viel und wenig
+
+| | zählbar | nicht zählbar |
+|---|---|---|
+| viel, viele | **many** friends | **much** time |
+| viel, viele (passt immer) | **a lot of** friends | **a lot of** time |
+| ein paar, ein bisschen | **a few** friends | **a little** time |
+| wenige, wenig | **few** friends | **little** time |
+
+*Much* und *many* stehen vor allem in Fragen und Verneinungen: *How **much** is it? I don't have **many** books.* In bejahten Sätzen klingt *a lot of* natürlicher.
+
+> Merke: Das kleine *a* ändert die Stimmung. *I have **a few** friends* heißt: ein paar, das reicht mir. *I have **few** friends* heißt: nur wenige, das ist schade.
+
+## Some oder any?
+
+| Satz | Wort | Beispiel |
+|---|---|---|
+| bejaht | some | *There is **some** milk in the fridge.* |
+| verneint | any | *There isn't **any** milk.* |
+| Frage | any | *Is there **any** milk?* |
+| Angebot oder Bitte | some | *Would you like **some** tea? Can I have **some** water?* |
+
+In bejahten Sätzen kann *any* auch *jeder beliebige* heißen: *You can take **any** bus.*
+
+Genauso funktionieren die Zusammensetzungen: *something, somebody, somewhere* und *anything, anybody, anywhere*.
+
+> Tipp: Doppelte Verneinung vermeiden: *I don't know **anything*** oder *I know **nothing***, aber nicht *I don't know nothing*.
+
+## Aufgaben
+? *Much* oder *many*? *How ___ money do you have? How ___ CDs do you have?*
+! *How **much** money*, denn *money* ist nicht zählbar. *How **many** CDs*.
+? *Some* oder *any*? a) *We haven't got ___ eggs.* b) *Would you like ___ cake?* c) *I bought ___ apples.*
+! a) *any* b) *some*, ein Angebot c) *some*
+? Verbessere: *She gave me many good informations.*
+! *She gave me **a lot of** good **information**.*
+? Übersetze: *Wir haben noch ein bisschen Zeit, aber nur wenige Karten.*
+! *We still have **a little** time but only **a few** tickets.*
+
+## Karten
+- viele Freunde :: many friends, a lot of friends
+- viel Zeit (Frage) :: How much time ...?
+- ein paar :: a few, bei zählbaren Dingen
+- ein bisschen :: a little, bei nicht zählbaren Dingen
+- some oder any in der Verneinung? :: any
+- some oder any beim Angebot? :: some: *Would you like some tea?*
+- ein Rat :: a piece of advice
+
 # Adjektive steigern, Adverbien bilden
 id: adjectives-adverbs
 bereich: Grammatik

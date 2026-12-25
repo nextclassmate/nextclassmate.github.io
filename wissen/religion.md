@@ -465,7 +465,7 @@ Viele orthodoxe Kirchen rechnen mit dem älteren julianischen Kalender. Bei ihne
 - **Erntedank:** meist erster Sonntag im Oktober
 - **Reformationstag:** 31. Oktober, evangelisch
 - **Allerheiligen:** 1. November, katholisch
-- **Fronleichnam:** 60. Tag der Osterzeit, katholisch
+- **Fronleichnam:** 60 Tage nach Ostersonntag, katholisch
 - **Totensonntag** oder Ewigkeitssonntag: letzter Sonntag vor dem Advent, evangelisch
 
 ## Farben erzählen mit
@@ -501,6 +501,67 @@ Vieles kam erst spät dazu. Der **Adventskranz** stammt von Johann Hinrich Wiche
 - Karfreitag :: Kreuzigung und Tod Jesu
 - Farbe der Vorbereitung :: Violett
 - Advent wörtlich :: Ankunft
+
+# Evangelisch, katholisch, orthodox
+id: konfessionen
+bereich: Christentum
+stufe: 5-9
+kurz: Was die christlichen Kirchen verbindet, worin sie sich unterscheiden und was Ökumene bedeutet.
+suche: Konfession, evangelisch, katholisch, orthodox, Papst, Sakramente, Ökumene, Abendmahl, Eucharistie, Kirchenraum, Freikirche, Taufe
+verwandt: religion/reformation, religion/kirchenjahr, religion/bibel, religion/weltreligionen
+
+Zwei Kirchen am selben Marktplatz, und in beiden wird dasselbe Vaterunser gebetet. Warum sind es dann zwei?
+
+## Eine Religion, mehrere Konfessionen
+
+Alle Christen glauben an Gott und an Jesus Christus. Eine **Konfession** ist eine Gruppe innerhalb dieser Religion mit eigenem Bekenntnis. Zwei Trennungen waren besonders wichtig:
+
+1. Im Mittelalter entfernten sich Ost und West voneinander, als Jahr nennt man meist **1054**: orthodoxe und römisch-katholische Kirche.
+2. Ab **1517** entstanden durch die [[religion/reformation|Reformation]] die evangelischen Kirchen.
+
+## Unterschiede im Überblick
+
+| | katholisch | evangelisch | orthodox |
+|---|---|---|---|
+| Leitung | Papst und Bischöfe | gewählte Synoden, oft auch Bischöfe | Patriarchen, eigenständige Kirchen |
+| Sakramente | sieben | zwei: Taufe und Abendmahl | meist sieben, *Mysterien* genannt |
+| Geistliche | Priester, nur Männer, meist unverheiratet | Pfarrerinnen und Pfarrer, dürfen heiraten | Priester, Männer, vor der Weihe oft verheiratet |
+| Maria und Heilige | werden verehrt | sind Vorbilder, werden nicht angerufen | werden verehrt, viele Ikonen |
+| Kirchenraum | Weihwasser, Tabernakel, Ewiges Licht | oft schlicht, Bibel und Kanzel wichtig | Bilderwand (Ikonostase), Kerzen, Weihrauch |
+
+Daneben gibt es **Freikirchen**, etwa Baptisten und Methodisten.
+
+> Merke: Katholiken beten Maria und die Heiligen nicht an. Sie bitten sie um Fürsprache bei Gott. Anbetung gilt nur Gott.
+
+## Das Abendmahl
+
+Nach katholischem Glauben werden Brot und Wein in der **Eucharistie** in ihrem Wesen zu Leib und Blut Christi. Martin Luther lehrte, dass Christus *in, mit und unter* Brot und Wein gegenwärtig ist. Reformierte Kirchen betonen stärker das Gedächtnis und die Gegenwart Christi im Geist. Deshalb feiern die Kirchen das Mahl bis heute meist getrennt.
+
+## Was verbindet
+
+Bibel, Taufe, Vaterunser, die großen Feste und das Gebot der Nächstenliebe. Die **Taufe** erkennen die meisten Kirchen gegenseitig an. Das Bemühen um Gemeinschaft heißt **Ökumene**. Beispiele sind gemeinsame Gottesdienste, der ökumenische Kirchentag und die Gemeinschaft von **Taizé** in Frankreich.
+
+> Fehler: *Ich bin nicht christlich, ich bin katholisch.* Katholisch, evangelisch und orthodox sind alles christliche Konfessionen.
+
+> Tipp: Besuche mit deiner Klasse zwei Kirchen verschiedener Konfession. Such nach Altar, Kanzel, Taufbecken, Bildern und Kerzen, und vergleiche.
+
+## Aufgaben
+? In einer Kirche siehst du ein Weihwasserbecken, ein rotes Ewiges Licht und eine Marienstatue. Welche Konfession ist wahrscheinlich?
+! Katholisch. Das Ewige Licht zeigt, dass im Tabernakel geweihte Hostien aufbewahrt werden.
+? Nenne zwei Sakramente, die Katholiken und Evangelische gemeinsam haben.
+! Taufe und Abendmahl (Eucharistie).
+? Erkläre den Unterschied zwischen Religion und Konfession an einem Beispiel.
+! Das Christentum ist die Religion. Katholisch und evangelisch sind Konfessionen, also Gruppen innerhalb des Christentums.
+? Anna ist evangelisch, ihr Freund katholisch. Was könnten sie in einem gemeinsamen Gottesdienst gut miteinander feiern?
+! Zum Beispiel Lieder, Bibellesung, Fürbitten und das Vaterunser. Beim Abendmahl gibt es unterschiedliche Auffassungen.
+
+## Karten
+- Konfession :: Gruppe innerhalb einer Religion mit eigenem Bekenntnis
+- Trennung von Ost- und Westkirche :: Meist mit 1054 angegeben
+- Zahl der Sakramente :: Katholisch sieben, evangelisch zwei
+- Ökumene :: Bemühen um Gemeinschaft der christlichen Kirchen
+- Ikonostase :: Bilderwand in orthodoxen Kirchen
+- Tabernakel :: Aufbewahrungsort der geweihten Hostien
 
 # Jesus und die Bergpredigt
 id: jesus-und-die-bergpredigt

@@ -763,6 +763,74 @@ Sprich mit Menschen, denen du vertraust: Eltern, Lehrkräfte, Schulsozialarbeit.
 - Tabak und Vapes ab :: 18 Jahren
 - Nummer gegen Kummer :: 116 111
 
+# Medien und Falschnachrichten
+id: medien-falschnachrichten
+bereich: Gesellschaft
+stufe: 7-11
+kurz: Wozu Demokratie freie Medien braucht, wie Algorithmen auswählen und wie du eine Meldung in fünf Schritten prüfst.
+suche: Medien, Pressefreiheit, vierte Gewalt, Fake News, Desinformation, Filterblase, Algorithmus, Faktencheck, öffentlich-rechtlich, Rundfunkbeitrag, Nachricht und Kommentar, Deepfake
+verwandt: politik/grundrechte, politik/wehrhafte-demokratie, informatik/kuenstliche-intelligenz, wirtschaft/werbung
+
+Ein Video zeigt eine schockierende Szene, und tausend Leute haben es geteilt. Stimmt es deshalb? Nein. Oft ist die Szene echt, aber alt oder von einem ganz anderen Ort.
+
+## Wozu Medien da sind
+
+| Aufgabe | Beispiel |
+|---|---|
+| informieren | Was hat der Bundestag beschlossen? |
+| zur Meinungsbildung beitragen | verschiedene Positionen in einer Debatte |
+| kontrollieren | Journalisten decken einen Skandal auf |
+| unterhalten | Serien, Sport |
+
+Weil Medien Regierung, Parlament und Gerichte beobachten, nennt man sie manchmal **vierte Gewalt**. Das ist nur ein Bild: In der Verfassung gibt es drei Gewalten. **Artikel 5** des Grundgesetzes schützt die **Pressefreiheit** und verbietet Zensur.
+
+## Wer bezahlt?
+
+- **Öffentlich-rechtlich** (ARD, ZDF, Deutschlandradio): vor allem durch den Rundfunkbeitrag, soll unabhängig und vielfältig sein. Rundfunkräte mit Vertretern vieler Gruppen beaufsichtigen das.
+- **Privat** (Zeitungen, Privatsender, viele Internetseiten): durch Werbung, Verkauf und Abos.
+
+## Nachricht oder Kommentar?
+
+Eine **Nachricht** berichtet, was geschehen ist. Ein **Kommentar** bewertet und ist als Meinung gekennzeichnet. Beides ist wichtig, man darf es nur nicht verwechseln.
+
+## Was dir gezeigt wird
+
+In sozialen Netzwerken wählt ein **Algorithmus** aus. Er bevorzugt, was dich lange hält, und das sind oft Beiträge, die wütend machen. Siehst du vor allem Meinungen, die zu deiner passen, spricht man von einer **Filterblase**. Wie stark der Effekt wirklich ist, ist in der Forschung umstritten.
+
+**Desinformation** ist absichtlich verbreitete falsche oder irreführende Information. Wer dagegen aus Versehen etwas Falsches teilt, will nicht täuschen, schadet aber auch.
+
+## Fünf Schritte zum Prüfen
+
+1. **Stopp:** Macht dich die Meldung sofort wütend? Dann erst recht nicht gleich teilen.
+2. **Quelle:** Wer steckt dahinter? Gibt es ein Impressum?
+3. **Vergleich:** Berichten andere seriöse Medien dasselbe?
+4. **Bild:** Mit der umgekehrten Bildersuche findest du, wo es schon früher auftauchte.
+5. **Datum und Zusammenhang:** Ist es aktuell? Wurde ein Zitat gekürzt?
+
+Hilfe bieten Faktenchecks, etwa von *Correctiv*, der *dpa* oder dem *ARD-Faktenfinder*.
+
+> Fehler: *Alle Medien lügen, ich glaube gar nichts mehr.* Wer allem misstraut, ist genauso leicht zu täuschen wie jemand, der alles glaubt. Prüfe die einzelne Meldung.
+
+> Merke: Meinungsfreiheit heißt, dass du deine Meinung sagen darfst. Sie heißt nicht, dass niemand widersprechen darf.
+
+## Aufgaben
+? Nachricht oder Kommentar? a) *Der Stadtrat hat den Bau des Hallenbads beschlossen.* b) *Endlich! Das Hallenbad war überfällig.*
+! a) Nachricht, ein überprüfbares Ereignis. b) Kommentar, eine Wertung.
+? Warum nennt man Medien *vierte Gewalt*, und warum ist das ungenau?
+! Sie kontrollieren die Mächtigen durch Öffentlichkeit. Sie haben aber keine staatliche Macht und stehen nicht als Gewalt im Grundgesetz.
+? Im Klassenchat steht: *Morgen fällt überall die Schule aus!!! Weiterleiten!* Wie prüfst du das?
+! Auf der Seite der Schule oder des Ministeriums nachsehen und Nachrichten vergleichen. Drei Ausrufezeichen und *Weiterleiten* sind Warnzeichen.
+? Sollten Plattformen falsche Beiträge löschen müssen? Nenne je ein Argument.
+! Dafür: Falschmeldungen können Menschen gefährden und Wahlen beeinflussen. Dagegen: Jemand müsste entscheiden, was falsch ist, und dabei könnten auch erlaubte Meinungen verschwinden.
+
+## Karten
+- Artikel 5 Grundgesetz :: Meinungs- und Pressefreiheit, keine Zensur
+- Vierte Gewalt :: Bild für die Kontrolle der Mächtigen durch Medien
+- Desinformation :: Absichtlich verbreitete falsche oder irreführende Information
+- Nachricht und Kommentar :: Bericht über Tatsachen; gekennzeichnete Meinung
+- Umgekehrte Bildersuche :: Zeigt, wo ein Bild schon früher veröffentlicht wurde
+- Filterblase :: Man sieht vor allem Inhalte, die zur eigenen Meinung passen
+
 # Der Sozialstaat
 id: sozialstaat
 bereich: Gesellschaft

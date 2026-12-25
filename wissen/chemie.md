@@ -192,7 +192,7 @@ Kohlenstoffdioxid sammelt sich am Boden, etwa in Gärkellern. Dort droht Erstick
 
 **Treibhausgase** wie Kohlenstoffdioxid und Methan halten Wärme in der Atmosphäre zurück. Vor der Industrialisierung lag der CO₂-Anteil bei etwa 0,028 Prozent, heute sind es über 0,042 Prozent. Mehr dazu beim [[geo/klimawandel|Klimawandel]].
 
-> Tipp: Ab etwa 0,1 Prozent CO₂ im Klassenzimmer sinkt die Konzentration spürbar. Kurz alle Fenster ganz öffnen hilft mehr als langes Kippen.
+> Tipp: Ab etwa 0,1 Prozent CO₂ gilt die Luft im Klassenzimmer als verbraucht, und du kannst dich schlechter konzentrieren. Kurz alle Fenster ganz öffnen hilft mehr als langes Kippen.
 
 ## Aufgaben
 ? Wie viel Liter Sauerstoff sind ungefähr in 50 Litern Luft?
@@ -212,6 +212,79 @@ Kohlenstoffdioxid sammelt sich am Boden, etwa in Gärkellern. Dort droht Erstick
 - Aufgabe der Ozonschicht :: Hält gefährliche UV-Strahlung ab
 - Ursache von saurem Regen :: Schwefeldioxid und Stickoxide bilden mit Wasser Säuren
 - Sauerstoff in ausgeatmeter Luft :: Noch etwa 17 %
+
+# Metalle, Erze und Rost
+id: metalle-und-rost
+bereich: Stoffe und Teilchen
+stufe: 7-10
+kurz: Was Metalle gemeinsam haben, wie man Eisen aus Erz gewinnt und wie sich Rost verhindern lässt.
+suche: Metalle, Eigenschaften der Metalle, Legierung, Edelmetall, unedel, Eisenerz, Hochofen, Thermit, Reduktion, Rost, Korrosion, Korrosionsschutz, Verzinken, Recycling
+verwandt: chemie/redoxreaktionen, chemie/verbrennung, chemie/chemische-bindung, chemie/galvanische-zelle
+
+Gold liegt nach 3.000 Jahren im Grab noch glänzend da. Dein Fahrrad rostet nach einem Winter im Regen. Beides sind Metalle, aber sie reagieren sehr verschieden.
+
+## Gemeinsame Eigenschaften
+
+- metallischer **Glanz**
+- gute **elektrische Leitfähigkeit** und **Wärmeleitfähigkeit**
+- **verformbar**, ohne zu zerbrechen
+- bei Zimmertemperatur fest, Ausnahme: **Quecksilber**
+
+Der Grund liegt in der Metallbindung: Zwischen den Metall-Ionen bewegen sich Elektronen frei.
+
+## Edel und unedel
+
+| | unedle Metalle | edle Metalle |
+|---|---|---|
+| Beispiele | Magnesium, Aluminium, Zink, Eisen | Silber, Gold, Platin |
+| Reaktion mit Sauerstoff | leicht | kaum oder gar nicht |
+| In der Natur | fast nur als Verbindung (**Erz**) | oft als reines Metall |
+
+Kupfer liegt dazwischen und wird zu den Halbedelmetallen gezählt.
+
+**Legierungen** sind Mischungen aus mehreren Stoffen, mindestens einer davon ist ein Metall: *Stahl* (Eisen mit wenig Kohlenstoff), *Bronze* (Kupfer und Zinn), *Messing* (Kupfer und Zink). Sie sind oft härter als die reinen Metalle.
+
+## Vom Erz zum Eisen
+
+Eisenerz enthält Eisenoxid. Um das Eisen zu bekommen, muss man ihm den Sauerstoff entziehen. Das heißt **Reduktion**. Im **Hochofen** übernimmt das vor allem Kohlenstoffmonoxid:
+
+$$ \ce{Fe2O3 + 3CO -> 2Fe + 3CO2} $$
+
+Dabei entsteht viel Kohlenstoffdioxid. Deshalb stellt man erste Anlagen auf Wasserstoff um, dann entsteht bei der Reduktion Wasser.
+
+## Rost
+
+**Korrosion** ist die Zerstörung eines Metalls durch Stoffe aus der Umgebung. Eisen rostet, wenn **Wasser und Sauerstoff** zusammen wirken. Salz beschleunigt es. Rost ist porös und blättert ab, das Eisen darunter rostet weiter. Auf Aluminium bildet sich dagegen eine dichte Oxidschicht, die das Metall schützt.
+
+| Schutz | Beispiel |
+|---|---|
+| Abdecken | Lack, Öl, Kunststoff |
+| Überziehen mit Metall | verzinkte Laterne |
+| Legieren | Edelstahl mit Chrom |
+| Opferanode | Zinkblock am Schiff |
+
+> Merke: Ohne Wasser oder ohne Sauerstoff rostet Eisen nicht. Fehlt eines von beiden, bleibt es blank.
+
+> Tipp: Aluminium einzuschmelzen braucht nur etwa 5 Prozent der Energie, die neues Aluminium kostet. Dosen gehören darum zurück in den Kreislauf.
+
+## Aufgaben
+? Nenne drei Eigenschaften, an denen du ein Metall erkennst.
+! Glanz, gute Leitfähigkeit für Strom und Wärme, Verformbarkeit.
+? Drei Nägel: A in trockener Luft, B in abgekochtem Wasser unter einer Ölschicht, C halb in Leitungswasser. Welcher rostet?
+! C. Nur dort sind Wasser und Sauerstoff zusammen da. Bei A fehlt das Wasser, bei B der Sauerstoff.
+? Wird das Eisenoxid im Hochofen oxidiert oder reduziert?
+! Reduziert, es gibt Sauerstoff ab. Das Kohlenstoffmonoxid nimmt ihn auf und wird oxidiert.
+? Warum schützt der Zinkblock den Schiffsrumpf aus Stahl?
+! Zink ist unedler als Eisen. Es gibt seine Elektronen leichter ab und wird zuerst zersetzt. Das Eisen bleibt erhalten, solange Zink da ist.
+
+## Karten
+- Legierung :: Mischung aus einem Metall und mindestens einem weiteren Stoff
+- Bronze :: Legierung aus Kupfer und Zinn
+- Messing :: Legierung aus Kupfer und Zink
+- Bedingungen für Rost :: Wasser und Sauerstoff
+- Reduktion (einfach) :: Einem Stoff wird Sauerstoff entzogen
+- Opferanode :: Unedleres Metall, das statt des geschützten Metalls zersetzt wird
+- Flüssiges Metall bei Zimmertemperatur :: Quecksilber
 
 # Atombau und Periodensystem
 id: atombau-periodensystem
@@ -1237,6 +1310,73 @@ Erdöl trennt man durch **fraktionierte Destillation** nach Siedebereichen. Weil
 - Typische Reaktion der Alkane mit Halogenen :: Radikalische Substitution, braucht Licht
 - Cracken :: Spalten langer Kohlenwasserstoffketten in kürzere
 - Die ersten vier Alkane :: Methan, Ethan, Propan, Butan
+
+# Kunststoffe
+id: kunststoffe
+bereich: Organische Chemie
+stufe: 9-13
+kurz: Von Monomeren zu Polymeren: Polymerisation, Polykondensation, drei Kunststoffarten und das Problem mit dem Müll.
+suche: Kunststoffe, Polymer, Monomer, Polymerisation, Polykondensation, Thermoplast, Duroplast, Elastomer, Polyethen, PET, Nylon, Mikroplastik, Recycling
+verwandt: chemie/kohlenwasserstoffe, chemie/funktionelle-gruppen, geo/globalisierung
+
+Joghurtbecher, Autoreifen und Steckdose bestehen alle aus riesigen Molekülketten. Warum schmilzt der eine, federt der andere und bleibt der dritte hart?
+
+## Kleine Bausteine, lange Ketten
+
+Aus vielen kleinen **Monomeren** entsteht ein **Polymer**, ein Makromolekül aus Hunderten bis vielen Tausend Bausteinen.
+
+| Reaktion | Was passiert? | Beispiel |
+|---|---|---|
+| Polymerisation | Moleküle mit C=C-Doppelbindung verbinden sich, nichts wird abgespalten | PE, PP, PVC, PS |
+| Polykondensation | Moleküle mit je zwei funktionellen Gruppen verbinden sich, kleine Moleküle wie Wasser werden frei | PET, Nylon |
+| Polyaddition | Verknüpfung ohne Abspaltung, Atome wechseln den Platz | Polyurethan (Schaumstoff) |
+
+## Radikalische Polymerisation von Ethen
+
+1. **Start:** Ein Starter zerfällt in Radikale, also Teilchen mit einem ungepaarten Elektron. Ein Radikal greift die Doppelbindung an.
+2. **Kettenwachstum:** Das neue Radikal greift das nächste Ethenmolekül an, immer wieder.
+3. **Abbruch:** Zum Beispiel treffen zwei Radikale aufeinander und verbinden sich.
+
+$$ n\ \ce{CH2=CH2} \longrightarrow \ce{-[CH2-CH2]_n-} $$
+
+## Drei Arten
+
+| | Thermoplast | Elastomer | Duroplast |
+|---|---|---|---|
+| Aufbau | Ketten nicht verbunden | weitmaschig vernetzt | engmaschig vernetzt |
+| Beim Erwärmen | wird weich, neu formbar | schmilzt nicht, zersetzt sich bei Hitze | bleibt hart, zersetzt sich bei Hitze |
+| Beispiel | PE-Tüte, PET-Flasche | Gummiband, Reifen | Steckdose, Pfannengriff |
+
+> Merke: Die Struktur bestimmt die Eigenschaft. Zwischen den Ketten eines Thermoplasts wirken nur zwischenmolekulare Kräfte. Beim Duroplast halten echte Atombindungen alles zusammen.
+
+## Nutzen und Problem
+
+Kunststoffe sind leicht, haltbar, billig und isolieren gut. Genau die Haltbarkeit wird zum Problem: Im Meer zerfallen sie sehr langsam zu **Mikroplastik** (Teilchen unter 5 mm).
+
+- **Werkstoffliches Recycling:** sortieren, schmelzen, neu formen. Geht nur bei Thermoplasten gut.
+- **Rohstoffliches Recycling:** in kleine Moleküle zerlegen
+- **Energetische Verwertung:** verbrennen und Wärme nutzen
+
+> Fehler: *Biokunststoff* heißt nicht automatisch *abbaubar*. Das Wort kann auch nur bedeuten, dass der Rohstoff von Pflanzen stammt.
+
+## Aufgaben
+? Warum lassen sich Duroplaste nicht einschmelzen?
+! Ihre Ketten sind durch Atombindungen eng vernetzt. Beim Erhitzen gleiten sie nicht aneinander vorbei. Bei großer Hitze brechen die Bindungen, und der Stoff zersetzt sich.
+? Polymerisation oder Polykondensation? a) Propen zu PP b) Disäure und Diol zu Polyester und Wasser
+! a) Polymerisation, b) Polykondensation, denn Wasser wird abgespalten.
+? Ein Polyethen-Molekül hat die Masse 56.000 u. Eine Einheit $\ce{C2H4}$ hat 28 u. Wie viele Einheiten sind verbunden?
+! $56.000 : 28 = 2.000$ Einheiten.
+? Welches Merkmal muss ein Monomer für die Polymerisation haben, welches für die Polykondensation?
+! Für die Polymerisation eine Doppelbindung zwischen Kohlenstoffatomen. Für die Polykondensation mindestens zwei funktionelle Gruppen, sonst endet die Kette sofort.
+
+## Karten
+- Monomer und Polymer :: Kleiner Baustein; langes Molekül aus vielen Bausteinen
+- Polymerisation :: Verknüpfung über Doppelbindungen ohne Abspaltung
+- Polykondensation :: Verknüpfung unter Abspaltung kleiner Moleküle wie Wasser
+- Thermoplast :: Unvernetzte Ketten, wird beim Erwärmen weich
+- Elastomer :: Weitmaschig vernetzt, gummielastisch
+- Duroplast :: Engmaschig vernetzt, nicht schmelzbar
+- Mikroplastik :: Kunststoffteilchen kleiner als 5 mm
 
 # Funktionelle Gruppen: vom Alkohol zum Ester
 id: funktionelle-gruppen

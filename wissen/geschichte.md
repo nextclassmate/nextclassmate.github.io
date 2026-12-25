@@ -101,7 +101,7 @@ Nach der letzten Eiszeit wurde es wärmer. Im **Fruchtbaren Halbmond**, etwa vom
 
 1991 fanden Wanderer in den Ötztaler Alpen eine Mumie im Eis. Der Mann lebte vor rund **5.300 Jahren**, am Ende der Jungsteinzeit. Er trug schon ein Beil aus **Kupfer**. Eine Pfeilspitze in der Schulter zeigt, dass er getötet wurde.
 
-> Merke: Die Zeit vor der Schrift heißt **Vor- und Frühgeschichte**. Hier gibt es nur Sachquellen, keine Texte. Vieles bleibt darum Vermutung.
+> Merke: Die Zeit vor der Schrift heißt **Ur- oder Vorgeschichte**. Hier gibt es nur Sachquellen, keine Texte. Vieles bleibt darum Vermutung.
 
 ## Aufgaben
 ? Alt- oder Jungsteinzeit? a) Tontopf b) Faustkeil c) Langhaus d) Rentierjagd e) Weizenfeld
@@ -514,6 +514,69 @@ Zwischen den Kämpfen gab es Handel und Alltag nebeneinander. Vieles Wissen kam 
 - Was geschah 1204? :: Kreuzfahrer plünderten Konstantinopel
 - Wissen aus der islamischen Welt :: Medizin, Astronomie, Ziffern, Papier
 
+# Die Stadt im Mittelalter
+id: stadt-im-mittelalter
+bereich: Mittelalter
+stufe: 6-8
+kurz: Warum Städte entstanden, wer in ihnen lebte und was Zünfte, Markt und Stadtmauer bedeuteten.
+suche: mittelalterliche Stadt, Stadtluft macht frei, Zunft, Gilde, Patrizier, Marktrecht, Stadtrecht, Hanse, Pest, Bürger, Handwerker, Stadtmauer
+verwandt: geschichte/mittelalter-gesellschaft, geschichte/kreuzzuege, geo/stadtentwicklung
+
+*Stadtluft macht frei*: Entkam ein Unfreier in die Stadt und forderte ihn sein Herr nicht binnen Jahr und Tag zurück, galt er vielerorts als frei. Das Sprichwort selbst stammt erst aus späterer Zeit.
+
+## Wie Städte entstanden
+
+Ab dem 11. Jahrhundert wuchsen Bevölkerung und Handel. Viele Städte entstanden an Flussübergängen, Kreuzungen, Burgen oder Bischofssitzen. Könige, Fürsten und Bischöfe gründeten auch neue Städte, weil sie Steuern und Zölle brachten.
+
+Eine Stadt hatte besondere Rechte:
+
+- **Marktrecht:** Sie durfte Märkte abhalten.
+- **Mauerrecht:** Sie durfte sich befestigen.
+- **Eigenes Gericht** und oft eigene Verwaltung durch einen **Rat**
+
+## Wer in der Stadt lebte
+
+| Gruppe | Wer? | Mitbestimmung |
+|---|---|---|
+| Patrizier | reiche Fernhändler und alte Familien | saßen im Rat |
+| Handwerker | Bäcker, Schmiede, Weber | mussten sich Einfluss oft erkämpfen |
+| Unterschicht | Mägde, Gesellen, Tagelöhner | keine |
+| Randgruppen | Bettler, Henker, oft ausgegrenzt | keine |
+
+**Bürger** war nur, wer das Bürgerrecht besaß, meist mit Haus oder Vermögen. **Juden** lebten in vielen Städten unter dem Schutz des Königs, durften aber viele Berufe nicht ausüben und wurden immer wieder verfolgt.
+
+## Zünfte
+
+Handwerker desselben Berufs schlossen sich zu **Zünften** zusammen. Die Zunft regelte Preise, Qualität, Arbeitszeit und Zahl der Betriebe. Sie half Kranken und Witwen. Der Weg führte vom **Lehrling** über den **Gesellen** zum **Meister**. Der Nachteil: Wer nicht in der Zunft war, durfte den Beruf meist nicht ausüben. Kaufleute hatten eigene Verbände, die **Gilden**.
+
+## Handel und Hanse
+
+In der **Hanse** arbeiteten norddeutsche Kaufleute und später ganze Städte zusammen, mit **Lübeck** an der Spitze. Sie handelten mit Fisch, Salz, Getreide, Pelzen und Tuch rund um Nord- und Ostsee.
+
+## Gefahren
+
+Enge Gassen, Abfall und verschmutztes Wasser begünstigten Krankheiten. Holzhäuser brannten leicht. Von **1347 bis 1353** wütete in Europa die **Pest**. Etwa ein Drittel der Menschen starb, vielleicht mehr. Vielerorts gab man ohne jeden Grund den Juden die Schuld und ermordete sie.
+
+> Merke: Die meisten Menschen lebten im Mittelalter weiterhin auf dem Land. Und eine Stadt mit 10.000 Einwohnern galt schon als groß.
+
+## Aufgaben
+? Nenne zwei Rechte, die eine Stadt von einem Dorf unterschieden.
+! Zum Beispiel das Marktrecht und das Recht auf eine Mauer. Auch richtig: eigenes Gericht.
+? Nenne je einen Vorteil und einen Nachteil der Zünfte.
+! Vorteil: gesicherte Qualität und Hilfe bei Krankheit. Nachteil: Außenstehende durften den Beruf nicht ausüben.
+? Warum zogen viele Menschen vom Land in die Stadt?
+! Sie hofften auf Freiheit vom Grundherrn, Arbeit und besseren Verdienst.
+? Warum gründeten Fürsten gern Städte?
+! Märkte und Handel brachten ihnen Zölle und Steuern, befestigte Städte sicherten außerdem ihr Gebiet.
+
+## Karten
+- Patrizier :: Reiche Oberschicht der Stadt, saß meist im Rat
+- Zunft :: Zusammenschluss der Handwerker eines Berufs
+- Gilde :: Zusammenschluss von Kaufleuten
+- Hanse :: Bündnis norddeutscher Kaufleute und Städte, führend war Lübeck
+- Ausbildung im Handwerk :: Lehrling, Geselle, Meister
+- Große Pest in Europa :: 1347 bis 1353, etwa ein Drittel der Menschen starb
+
 # Reformation und Dreißigjähriger Krieg
 id: reformation-dreissigjaehriger-krieg
 bereich: Frühe Neuzeit
@@ -580,6 +643,66 @@ Söldnerheere lebten vom Land, durch das sie zogen. Hunger und Seuchen töteten 
 - Prager Fenstersturz :: 23. Mai 1618, Auslöser des Dreißigjährigen Krieges
 - Westfälischer Friede :: 1648, in Münster und Osnabrück geschlossen
 - Zwölf Artikel :: 1525, Forderungen der aufständischen Bauern
+
+# Renaissance und Buchdruck
+id: renaissance-buchdruck
+bereich: Frühe Neuzeit
+stufe: 7-9
+kurz: Ein neues Menschenbild, neue Forschung und eine Erfindung aus Mainz: der Aufbruch vom Mittelalter in die Neuzeit.
+suche: Renaissance, Humanismus, Gutenberg, Buchdruck, Leonardo da Vinci, Kopernikus, Galilei, heliozentrisches Weltbild, Medici, Florenz, Neuzeit
+verwandt: geschichte/reformation-dreissigjaehriger-krieg, geschichte/entdeckungen, kunst/perspektive, kunst/kunstepochen
+
+Um 1450 druckte ein Mann in Mainz mit beweglichen Buchstaben. Vorher schrieb man ein Buch monatelang mit der Hand ab. Danach konnten sich Ideen schneller verbreiten als je zuvor in Europa.
+
+## Wiedergeburt
+
+**Renaissance** heißt *Wiedergeburt*. Gemeint ist die Antike, deren Texte, Bauten und Kunst man neu entdeckte. Die Bewegung begann in reichen italienischen Städten wie **Florenz**. Dort bezahlten Familien wie die **Medici** Künstler und Gelehrte. Solche Förderer heißen **Mäzene**.
+
+Die **Humanisten** stellten den Menschen, seine Bildung und seine Fähigkeiten in den Mittelpunkt. Sie lasen alte Texte im Original und prüften sie kritisch. Ein bekannter Humanist ist **Erasmus von Rotterdam**.
+
+> Fehler: Die Menschen der Renaissance waren nicht gegen die Religion. Die meisten blieben gläubig, und viele Kunstwerke entstanden für Kirchen.
+
+## Gutenberg
+
+**Johannes Gutenberg** goss einzelne Buchstaben aus Metall, setzte sie zu Seiten zusammen und druckte sie mit einer Presse. Danach konnte er die Lettern wieder verwenden. In China und Korea gab es den Druck mit beweglichen Lettern schon früher, in Europa setzte er sich erst durch Gutenberg durch.
+
+Folgen:
+
+- Bücher wurden billiger und zahlreicher.
+- Mehr Menschen lernten lesen.
+- Flugblätter verbreiteten Neuigkeiten, aber auch Hetze.
+- Ohne den Druck hätte sich die [[geschichte/reformation-dreissigjaehriger-krieg|Reformation]] kaum so schnell verbreitet.
+
+## Ein neues Weltbild
+
+| | geozentrisch | heliozentrisch |
+|---|---|---|
+| Mittelpunkt | Erde | Sonne |
+| Vertreter | Ptolemäus | Kopernikus (1543), Kepler, Galilei |
+
+**Galileo Galilei** sah mit dem Fernrohr Monde, die um den Jupiter kreisen. Es drehte sich also nicht alles um die Erde. 1633 zwang ihn die Inquisition, seine Lehre zu widerrufen.
+
+## Große Namen der Kunst
+
+**Leonardo da Vinci** malte die *Mona Lisa*, zeichnete Maschinen und untersuchte den menschlichen Körper. **Michelangelo** schuf den *David* und die Deckenbilder der Sixtinischen Kapelle. In Deutschland arbeitete **Albrecht Dürer**. Neu waren die Zentralperspektive und genaue Naturstudien.
+
+## Aufgaben
+? Was wurde in der Renaissance *wiedergeboren*?
+! Das Interesse an der griechischen und römischen Antike, an ihren Texten, ihrer Kunst und ihrem Wissen.
+? Vergleiche Gutenbergs Druck mit dem Internet in zwei Punkten.
+! Beide verbreiten Wissen schneller und billiger an viele Menschen. Beide verbreiten aber auch falsche und hetzerische Nachrichten.
+? Warum war Galileis Entdeckung der Jupitermonde so wichtig?
+! Sie zeigte, dass sich nicht alles um die Erde dreht. Das widersprach dem geozentrischen Weltbild.
+? Warum förderten reiche Familien Künstler?
+! Sie wollten Ansehen, Macht und Frömmigkeit zeigen und ihre Stadt schmücken.
+
+## Karten
+- Renaissance :: *Wiedergeburt* der Antike, Epoche etwa vom 14./15. bis zum 16. Jahrhundert
+- Humanismus :: Geistige Bewegung, die Bildung und Würde des Menschen betont
+- Gutenberg :: Druck mit beweglichen Metalllettern, Mainz um 1450
+- Heliozentrisches Weltbild :: Die Planeten kreisen um die Sonne
+- Mäzen :: Förderer von Kunst und Wissenschaft
+- Kopernikus :: Veröffentlichte 1543 das heliozentrische Weltbild
 
 # Absolutismus und Aufklärung
 id: absolutismus-aufklaerung

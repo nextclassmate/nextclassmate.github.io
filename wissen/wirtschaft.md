@@ -130,7 +130,7 @@ Apps und Seiten merken sich, was du anklickst, wie lange du schaust und wo du bi
 ! Attention: *Hunger?* Interest: *Der neue Crunch-Burger*. Desire: *Saftig, knusprig, für echte Genießer*. Action: *Bis Sonntag nur 3,99 Euro*.
 ? Ein Influencer schwärmt von Kopfhörern, die ihm die Firma geschenkt und bezahlt hat, und erwähnt das nicht. Beurteile.
 ! Das ist Schleichwerbung. Er bekommt eine Gegenleistung und muss den Beitrag kennzeichnen, damit die Zuschauer ihn einschätzen können.
-? Ein T-Shirt kostet statt 40 Euro nur 25 Euro. Wie viel Prozent sind das, und warum solltest du trotzdem nachdenken?
+? Ein T-Shirt kostet statt 40 Euro nur 25 Euro. Wie viel Prozent Rabatt sind das, und warum solltest du trotzdem nachdenken?
 ! 15 von 40 Euro sind $15 : 40 = 0{,}375$, also 37,5 % Rabatt. Der alte Preis ist ein Anker. Entscheidend ist, ob dir das Shirt 25 Euro wert ist und du es brauchst.
 ? Entwirf eine ehrliche Werbung für deine Schule in zwei Sätzen.
 ! Zum Beispiel: *Unser Gebäude ist alt, aber die Theater-AG spielt jedes Jahr vor vollem Haus. Komm zum Tag der offenen Tür und frag die Schüler selbst.*
@@ -678,6 +678,77 @@ Unter 18 brauchst du für Verträge und Abos die Zustimmung deiner Eltern. Haben
 - Lootbox :: Gekaufte Überraschung im Spiel mit unbekanntem Inhalt
 - Girokonto :: Konto für Zahlungen, Überweisungen und Karte
 - Abo-Falle :: Gratis-Test wird ohne Kündigung zum bezahlten Vertrag
+
+# Bewerbung und Vorstellungsgespräch
+id: bewerbung
+bereich: Arbeit und Geld
+stufe: 8-11
+kurz: Praktikum oder Ausbildung finden: Anschreiben, Lebenslauf und ein Gespräch, auf das du vorbereitet bist.
+suche: Bewerbung, Anschreiben, Lebenslauf, Vorstellungsgespräch, Praktikum, Ausbildung, Ausbildungsplatz, duale Ausbildung, Motivation, Stärken und Schwächen
+verwandt: wirtschaft/gehaltsabrechnung, wirtschaft/vertraege-und-geschaeftsfaehigkeit, deutsch/kommunikationsmodelle
+
+Wer deine Bewerbung liest, hat oft nur wenige Minuten. In dieser Zeit soll klar werden: Wer bist du, was willst du, und warum passt das zusammen?
+
+## Was hineingehört
+
+1. **Anschreiben**, höchstens eine Seite (manche Betriebe verzichten darauf)
+2. **Lebenslauf**, tabellarisch
+3. **Letztes Zeugnis**, eventuell Bescheinigungen über Praktika
+
+Lies zuerst die Anzeige. Dort steht, was der Betrieb haben will und auf welchem Weg.
+
+## Das Anschreiben
+
+| Teil | Inhalt |
+|---|---|
+| Betreff | *Bewerbung um einen Praktikumsplatz als Tischlerin, 8. bis 19. März* |
+| Anrede | mit Namen, wenn du ihn herausfinden kannst |
+| Einstieg | warum genau dieser Beruf und dieser Betrieb |
+| Hauptteil | zwei Stärken, jeweils mit Beleg |
+| Schluss | Wunsch nach einem Gespräch, Gruß, Name |
+
+> Beispiel: Statt *Ich bin zuverlässig*: *Seit zwei Jahren leite ich mittwochs eine Kindergruppe im Turnverein und habe dabei gelernt, Verantwortung zu übernehmen.*
+
+> Fehler: *Hiermit bewerbe ich mich ...* und Sätze aus Vorlagen. Sie passen auf jeden und sagen deshalb nichts über dich.
+
+## Der Lebenslauf
+
+Name und Kontakt, Schule, Praktika, Kenntnisse (Sprachen, Computer), Interessen. Das Neueste steht heute meist oben. Ein Foto ist freiwillig. Religion und Beruf der Eltern gehören nicht hinein. Alles muss stimmen.
+
+## Das Gespräch
+
+**Vorher:** Webseite des Betriebs lesen, Weg planen, zwei eigene Fragen aufschreiben, Antworten laut üben.
+
+Typische Fragen:
+
+- *Erzählen Sie etwas über sich.*
+- *Warum möchten Sie diesen Beruf lernen?*
+- *Was können Sie gut, was fällt Ihnen schwer?*
+
+Bei der Schwäche nennst du etwas Echtes und was du dagegen tust: *Vor Gruppen zu sprechen fällt mir schwer. Deshalb übernehme ich jetzt öfter Referate.*
+
+> Merke: Auch du prüfst den Betrieb. Frag nach dem Arbeitsalltag, wer dich betreut und wie viele Azubis übernommen werden.
+
+Fragen nach Schwangerschaft, Familienplanung oder Religion sind in der Regel unzulässig. Darauf musst du nicht wahrheitsgemäß antworten.
+
+> Tipp: Lass jemanden Korrektur lesen, speichere alles in einer PDF-Datei und nutze eine seriöse Mailadresse mit deinem Namen. Bei der Berufsberatung der Agentur für Arbeit bekommst du kostenlos Hilfe.
+
+## Aufgaben
+? Belege die Stärke *teamfähig* in einem Satz.
+! Zum Beispiel: *In unserer Schülerfirma habe ich mit vier anderen den Pausenverkauf organisiert und die Dienste abgesprochen.*
+? Was ist hier ungünstig? *Sehr geehrte Damen und Herren, ich brauche dringend ein Praktikum, weil die Schule das verlangt.*
+! Es zeigt kein Interesse am Betrieb. Besser wären ein Name in der Anrede und ein Grund, der mit dem Beruf zu tun hat.
+? Nenne zwei gute Fragen, die du im Gespräch stellen kannst.
+! Zum Beispiel: *Wie sieht ein typischer Tag aus? Wer ist mein Ansprechpartner?*
+? Du bekommst eine Absage. Was machst du?
+! Kurz ärgern ist in Ordnung. Danach höflich nach einem Hinweis fragen, die Unterlagen verbessern und dich weiter bewerben. Absagen sind normal.
+
+## Karten
+- Drei Teile einer Bewerbung :: Anschreiben, Lebenslauf, Zeugnis
+- Länge des Anschreibens :: Höchstens eine Seite
+- So belegst du eine Stärke :: Mit einem konkreten Beispiel
+- Umgang mit der Frage nach Schwächen :: Echte Schwäche nennen und was du dagegen tust
+- Kostenlose Hilfe bei der Berufswahl :: Berufsberatung der Agentur für Arbeit
 
 # Gehaltsabrechnung lesen: vom Brutto zum Netto
 id: gehaltsabrechnung

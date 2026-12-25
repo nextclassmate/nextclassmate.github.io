@@ -1075,3 +1075,88 @@ Für die gallische Seite war der Krieg eine Katastrophe mit sehr vielen Toten un
 - castra ponere, castra movere :: ein Lager aufschlagen; das Lager abbrechen, aufbrechen
 - proelium committere :: eine Schlacht beginnen
 - Wirkung der dritten Person :: Der Text erscheint sachlich und neutral.
+
+# Adjektive steigern
+id: komparation
+bereich: Formenlehre
+stufe: 7-9
+kurz: Positiv, Komparativ und Superlativ bilden, richtig übersetzen und den Vergleich mit quam oder Ablativ erkennen.
+suche: Steigerung, Komparation, Komparativ, Superlativ, Elativ, longior, longissimus, ablativus comparationis, quam, melior, optimus, maior, maximus
+verwandt: latein/deklinationen-kasus, latein/pronomina, latein/uebersetzen-methode
+
+*Citius, altius, fortius*: schneller, höher, stärker. Das olympische Motto besteht aus drei lateinischen Steigerungsformen.
+
+## Die drei Stufen
+
+| Stufe | Bildung | Beispiel |
+|---|---|---|
+| Positiv | Grundform | longus, -a, -um (lang) |
+| Komparativ | Stamm + *-ior* (m, f), *-ius* (n) | longior, longius (länger) |
+| Superlativ | Stamm + *-issimus, -a, -um* | longissimus (der längste, sehr lang) |
+
+Den Stamm findest du im Genitiv: *felix, **felic**-is*, also *felicior, felicissimus*.
+
+**Besonderheiten im Superlativ:**
+
+- Adjektive auf *-er*: *pulcher, pulcherrimus; celer, celerrimus*
+- einige auf *-ilis*: *facilis, facillimus; difficilis, difficillimus; similis, simillimus*
+
+## Deklination des Komparativs
+
+| | Singular m, f | Singular n | Plural m, f | Plural n |
+|---|---|---|---|---|
+| Nom. | longior | longius | longiores | longiora |
+| Gen. | longioris | longioris | longiorum | longiorum |
+| Dat. | longiori | longiori | longioribus | longioribus |
+| Akk. | longiorem | longius | longiores | longiora |
+| Abl. | longiore | longiore | longioribus | longioribus |
+
+Der Superlativ geht wie *bonus, -a, -um*.
+
+## Unregelmäßig
+
+| Positiv | Komparativ | Superlativ |
+|---|---|---|
+| bonus (gut) | melior, melius | optimus |
+| malus (schlecht) | peior, peius | pessimus |
+| magnus (groß) | maior, maius | maximus |
+| parvus (klein) | minor, minus | minimus |
+| multi (viele) | plures, plura | plurimi |
+
+> Tipp: Du kennst sie schon: *Optimist, Pessimist, Maximum, Minimum, Plural, Majorität*.
+
+## Übersetzen
+
+Ohne Vergleich kann der Komparativ *ziemlich* oder *zu* heißen: *senex tristior*, ein ziemlich trauriger alter Mann. Der Superlativ heißt oft *sehr* (**Elativ**): *vir clarissimus*, ein sehr berühmter Mann.
+
+Der Vergleich steht auf zwei Arten:
+
+1. mit ***quam***: *Marcus maior est **quam** Titus.*
+2. mit dem bloßen Ablativ (**ablativus comparationis**): *Marcus maior est **Tito**.*
+
+Beides heißt: *Marcus ist größer als Titus.*
+
+> Merke: *Quam* + Superlativ heißt *möglichst*: ***quam celerrime***, möglichst schnell.
+
+Das **Adverb** im Komparativ endet auf *-ius* (*celerius*, schneller), im Superlativ auf *-e* (*celerrime*, am schnellsten).
+
+> Fehler: *-ius* kann also Neutrum *oder* Adverb sein. Such ein Bezugswort im Neutrum. Gibt es keines, ist es wohl ein Adverb.
+
+## Aufgaben
+? Bilde Komparativ und Superlativ (maskulin): *altus, fortis, miser*
+! *altior, altissimus; fortior, fortissimus; miserior, miserrimus*
+? Übersetze: *Nihil est melius amicitia.*
+! *Nichts ist besser als Freundschaft.* *Amicitia* ist Ablativ des Vergleichs.
+? Bestimme: *maiorum* und *pessimo*
+! *maiorum*: Genitiv Plural, Komparativ von *magnus*. *pessimo*: Dativ oder Ablativ Singular, maskulin oder neutrum, Superlativ von *malus*.
+? Übersetze: *Servi quam celerrime fugerunt.*
+! *Die Sklaven flohen möglichst schnell.*
+
+## Karten
+- Endung des Komparativs :: -ior (m, f), -ius (n)
+- Superlativ von pulcher :: pulcherrimus
+- Superlativ von facilis :: facillimus
+- Steigerung von bonus :: melior, optimus
+- Steigerung von magnus :: maior, maximus
+- quam + Superlativ :: möglichst
+- ablativus comparationis :: Ablativ beim Vergleich, übersetzt mit *als*

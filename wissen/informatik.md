@@ -279,7 +279,7 @@ Die kleinste Einheit ist ein **Bit**: 0 oder 1. Acht Bit sind ein **Byte**.
 
 Die **Endung** verrät die Art: `.pdf` Dokument, `.jpg` und `.png` Bild, `.mp3` Ton, `.mp4` Video, `.exe` Programm für Windows. Vorsicht bei `.exe` aus unbekannten Mails.
 
-> Fehler: *Mein Handy ist langsam, ich brauche mehr Speicher.* Meist sind zu viele Apps gleichzeitig offen, das betrifft den Arbeitsspeicher. Nur wenn der dauerhafte Speicher fast voll ist, hilft Aufräumen dort.
+> Fehler: *Mein Handy ist langsam, ich brauche mehr Speicher.* *Speicher* meint zwei verschiedene Dinge. Mehr Platz für Fotos macht ein Gerät nicht schneller. Bremsen können ein alter Prozessor, zu wenig Arbeitsspeicher oder ein *fast voller* Dauerspeicher. Nur im letzten Fall hilft Löschen.
 
 > Tipp: Wichtige Dateien gehören an mindestens zwei Orte, zum Beispiel auf den Laptop und auf einen USB-Stick. Das nennt man **Backup**.
 
@@ -301,6 +301,75 @@ Die **Endung** verrät die Art: `.pdf` Dokument, `.jpg` und `.png` Bild, `.mp3` 
 - 1 Byte :: 8 Bit
 - Betriebssystem :: Software, die Hardware und Programme verwaltet
 - Backup :: Sicherungskopie an einem zweiten Ort
+
+# Tabellenkalkulation
+id: tabellenkalkulation
+bereich: Daten und Codierung
+stufe: 6-10
+kurz: Formeln, Zellbezüge und Diagramme in Excel, LibreOffice oder Google Tabellen sicher benutzen.
+suche: Tabellenkalkulation, Excel, LibreOffice Calc, Google Tabellen, Formel, SUMME, MITTELWERT, WENN, relativer Bezug, absoluter Bezug, Diagramm, Zelle
+verwandt: informatik/algorithmen, informatik/sql, wirtschaft/taschengeld, mathe/prozentrechnung
+
+Du änderst eine Zahl, und die ganze Rechnung stimmt sofort wieder. Das ist der Grund, warum fast jede Firma mit Tabellen arbeitet.
+
+## Zellen und Formeln
+
+Jede **Zelle** hat eine Adresse aus Spalte und Zeile: `B3` liegt in Spalte B, Zeile 3. Eine **Formel** beginnt immer mit `=`.
+
+| Eingabe | Bedeutung |
+|---|---|
+| `=B2+B3` | Summe zweier Zellen |
+| `=B2*1,19` | Wert aus B2 mal 1,19 |
+| `=SUMME(B2:B10)` | alle Zellen von B2 bis B10 addieren |
+| `=MITTELWERT(B2:B10)` | Durchschnitt |
+| `=MAX(B2:B10)` | größter Wert |
+| `=ANZAHL(B2:B10)` | wie viele Zellen eine Zahl enthalten |
+
+> Merke: Schreib in Formeln möglichst Zelladressen statt Zahlen. Ändert sich der Wert in der Zelle, rechnet die Formel von selbst neu.
+
+## Relativ oder absolut?
+
+Kopierst du eine Formel nach unten, wandern die Adressen mit. Aus `=B2*2` wird eine Zeile tiefer `=B3*2`. Das ist ein **relativer Bezug**.
+
+Soll eine Adresse gleich bleiben, setzt du Dollarzeichen: `$E$1`. Das ist ein **absoluter Bezug**.
+
+> Beispiel: In E1 steht der Rabatt 0,2, in Spalte B stehen Preise. In C2 schreibst du `=B2*(1-$E$1)` und ziehst die Formel nach unten. B2 wird zu B3, B4 und so weiter, E1 bleibt fest.
+
+## Entscheiden mit WENN
+
+`=WENN(Bedingung; Dann; Sonst)`
+
+`=WENN(C2>=50; "bestanden"; "nicht bestanden")` prüft, ob in C2 mindestens 50 steht. Text gehört in Anführungszeichen.
+
+## Das passende Diagramm
+
+| Diagramm | Gut für |
+|---|---|
+| Säulen | Werte vergleichen |
+| Linie | Entwicklung über die Zeit |
+| Kreis | Anteile an einem Ganzen, bei wenigen Teilen |
+
+> Fehler: Bei Säulen eine Achse, die nicht bei 0 beginnt. Kleine Unterschiede sehen dann riesig aus.
+
+> Tipp: Zeigt eine Zelle `#####`, ist nur die Spalte zu schmal. Bei `#DIV/0!` teilst du durch null oder durch eine leere Zelle.
+
+## Aufgaben
+? In A1 bis A5 stehen Noten. Mit welcher Formel berechnest du den Durchschnitt?
+! `=MITTELWERT(A1:A5)`
+? In C2 steht `=A2+B2`. Du kopierst sie nach C5. Was steht dort?
+! `=A5+B5`, denn beide Bezüge sind relativ.
+? In D2 steht `=C2*$F$1`. Was steht nach dem Kopieren in D4?
+! `=C4*$F$1`. C2 wandert mit, F1 bleibt fest.
+? Schreib eine Formel, die *teuer* ausgibt, wenn B2 über 100 liegt, sonst *ok*.
+! `=WENN(B2>100; "teuer"; "ok")`
+
+## Karten
+- Womit beginnt eine Formel? :: Mit einem Gleichheitszeichen
+- Relativer Bezug :: Adresse wandert beim Kopieren mit, etwa `B2`
+- Absoluter Bezug :: Adresse bleibt beim Kopieren gleich, etwa `$B$2`
+- Bereich von B2 bis B10 :: B2:B10
+- Aufbau der WENN-Funktion :: Bedingung; Dann; Sonst
+- Diagramm für eine Entwicklung über die Zeit :: Liniendiagramm
 
 # Binärsystem, Hexadezimalsystem und Zeichen
 id: binaersystem
@@ -1207,7 +1276,7 @@ Adresse, Schule, Urlaubszeiten und Standort gehören nicht in öffentliche Profi
 
 ## Cybermobbing
 
-Nicht mitmachen, nicht weiterleiten, Betroffenen beistehen. Bist du selbst betroffen: nicht antworten, **Beweise sichern** (Screenshot mit Datum), blockieren, melden und mit einem Erwachsenen sprechen. Hilfe gibt es bei *JUUUPORT* und der Nummer gegen Kummer 116 111. Wer dich mit Bildern erpresst oder nach Nacktbildern fragt, macht sich strafbar. Du bist nicht schuld. Solche Bilder nicht weiterleiten, sondern sofort einen Erwachsenen holen und zur Polizei gehen.
+Nicht mitmachen, nicht weiterleiten, Betroffenen beistehen. Bist du selbst betroffen: nicht antworten, **Beweise sichern** (Screenshot mit Datum), blockieren, melden und mit einem Erwachsenen sprechen. Hilfe gibt es bei *JUUUPORT* und der Nummer gegen Kummer 116 111. Wer dich mit Bildern erpresst oder nach Nacktbildern fragt, macht sich strafbar. Du bist nicht schuld. Solche Bilder nicht weiterleiten und auch nicht als Screenshot sichern, denn schon der Besitz kann strafbar sein. Hol sofort einen Erwachsenen und geht zusammen zur Polizei.
 
 > Tipp: Schon geklickt? Passwort sofort ändern, auch überall sonst, wo du es benutzt. Eltern Bescheid geben, bei Bankdaten sofort die Karte sperren unter 116 116.
 

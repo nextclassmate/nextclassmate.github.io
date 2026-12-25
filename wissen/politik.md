@@ -920,6 +920,75 @@ Seit dem **12. Juni 2026** gelten in der EU gemeinsame neue Regeln (**GEAS**): V
 - BAMF :: Bundesamt für Migration und Flüchtlinge, entscheidet über Asylanträge
 - Integration :: Gleichberechtigte Teilhabe am gesellschaftlichen Leben
 
+# Datenschutz und digitale Gesellschaft
+id: datenschutz
+bereich: Gesellschaft
+stufe: 7-11
+kurz: Welche Daten du hinterlässt, welche Rechte du hast und wie digitale Beteiligung und Überwachung funktionieren.
+suche: Datenschutz, DSGVO, personenbezogene Daten, Tracking, Cookies, Profiling, Recht am eigenen Bild, informationelle Selbstbestimmung, Überwachung, Vorratsdatenspeicherung, Social Media, Cybermobbing
+verwandt: politik/grundrechte, politik/medien-falschnachrichten, informatik/sicher-im-netz, wirtschaft/werbung
+
+*Ich habe nichts zu verbergen.* Dann gib mal dein entsperrtes Handy durch die Klasse.
+
+## Was geschützt wird
+
+**Personenbezogene Daten** sind alle Angaben, die zu einem bestimmten Menschen führen: Name, Adresse, Foto, Standort, IP-Adresse, Noten. Besonders streng geschützt sind Gesundheit, Religion, politische Meinung und sexuelle Orientierung.
+
+Das Bundesverfassungsgericht leitete 1983 aus dem Grundgesetz ein Grundrecht ab: die **informationelle Selbstbestimmung**. Du entscheidest grundsätzlich selbst, wer was über dich weiß.
+
+## Kostenlos hat einen Preis
+
+Viele Apps verdienen mit **Werbung nach Profil**. Aus Suchanfragen, Likes, Standort und Verweildauer wird geschätzt, was dich interessiert und wofür du Geld ausgibst.
+
+> Merke: Entscheidend sind nicht einzelne Daten, sondern ihre **Verknüpfung**. Zehn harmlose Angaben ergeben zusammen ein genaues Bild.
+
+## Deine Rechte nach der DSGVO
+
+Die Datenschutz-Grundverordnung gilt seit Mai 2018 in der ganzen EU.
+
+| Recht | Bedeutung |
+|---|---|
+| Auskunft | Welche Daten habt ihr über mich? |
+| Berichtigung | Falsches muss korrigiert werden. |
+| Löschung | Daten müssen unter bestimmten Bedingungen gelöscht werden. |
+| Widerspruch | etwa gegen Werbung |
+
+Unternehmen brauchen eine Rechtsgrundlage, zum Beispiel eine **freiwillige Einwilligung**, und dürfen nur sammeln, was sie für den Zweck brauchen. In Deutschland kannst du bei Online-Diensten ab 16 selbst einwilligen, vorher müssen Eltern zustimmen.
+
+## Fotos
+
+Bilder von anderen darfst du grundsätzlich nur mit deren Einwilligung veröffentlichen (**Recht am eigenen Bild**). Das gilt auch in Klassenchats. Heimliche Aufnahmen in Umkleide oder Toilette sind strafbar.
+
+## Freiheit oder Sicherheit?
+
+Der Staat möchte Daten nutzen, um Straftaten aufzuklären. Zu viel Überwachung kann aber einschüchtern: Wer sich beobachtet fühlt, sagt weniger offen seine Meinung. Geprüft wird deshalb, ob ein Eingriff **geeignet, erforderlich und angemessen** ist.
+
+Digitale Technik stärkt auch Beteiligung: Online-Petitionen, schnelle Information, Vernetzung. Autoritäre Staaten nutzen sie dagegen für Zensur und Kontrolle.
+
+> Tipp: Fünf Minuten, die sich lohnen: App-Berechtigungen prüfen, Standort nur bei Nutzung erlauben, personalisierte Werbung abschalten, Zwei-Faktor-Anmeldung einschalten, alte Konten löschen.
+
+## Aufgaben
+? Welche Angaben sind personenbezogen? Handynummer, Wetter in Berlin, Klassenfoto, Einwohnerzahl
+! Handynummer und Klassenfoto.
+? Darfst du ein lustiges Foto deiner Freundin ohne zu fragen in den Klassenchat stellen?
+! Nein. Du brauchst ihre Einwilligung, auch in einer Gruppe.
+? Eine Taschenlampen-App will Zugriff auf Kontakte und Standort. Was ist das Problem?
+! Diese Daten braucht sie für ihren Zweck nicht. Das widerspricht dem Grundsatz der Datensparsamkeit. Zugriff verweigern oder andere App nehmen.
+? Du willst wissen, was ein Onlineshop über dich gespeichert hat. Wie gehst du vor?
+! Du schreibst eine Anfrage und verlangst Auskunft nach Artikel 15 DSGVO. Das Unternehmen muss in der Regel innerhalb eines Monats antworten. Sonst hilft die Datenschutzbehörde deines Landes.
+? Widerlege: *Wer nichts zu verbergen hat, braucht keinen Datenschutz.*
+! Es geht um Selbstbestimmung, nicht um Schuld. Daten können missbraucht, gestohlen oder falsch gedeutet werden. Und was heute harmlos ist, kann unter anderen Machthabern gefährlich werden.
+? Soll die Polizei auf Plätzen Gesichtserkennung einsetzen? Prüfe in drei Schritten.
+! Geeignet: Sie kann gesuchte Personen finden, macht aber Fehler. Erforderlich: Gibt es mildere Mittel wie mehr Streifen? Angemessen: Alle Passanten werden erfasst, auch Unschuldige. Je nach Gewichtung kommt man zu Verbot, engen Ausnahmen oder Zustimmung.
+
+## Karten
+- Personenbezogene Daten :: Angaben, die sich einem bestimmten Menschen zuordnen lassen
+- Informationelle Selbstbestimmung :: Recht, selbst über die eigenen Daten zu bestimmen
+- DSGVO :: Datenschutz-Grundverordnung der EU, gilt seit Mai 2018
+- Recht am eigenen Bild :: Veröffentlichen nur mit Einwilligung
+- Datensparsamkeit :: Nur sammeln, was für den Zweck nötig ist
+- Alter für eigene Einwilligung in Deutschland :: 16 Jahre
+
 # Soziale Ungleichheit
 id: soziale-ungleichheit
 bereich: Gesellschaft
@@ -1061,6 +1130,79 @@ Jede Lösung belastet jemand anderen, darum ist die Rente ein politisches Dauert
 - Äquivalenzprinzip :: Leistung richtet sich nach den gezahlten Beiträgen
 - Beitragsbemessungsgrenze :: Einkommen oberhalb dieser Grenze bleibt beitragsfrei
 - Fürsorgeprinzip :: Hilfe aus Steuern bei Bedürftigkeit
+
+# Entwicklungspolitik
+id: entwicklungspolitik
+bereich: Internationale Politik
+stufe: 8-12
+kurz: Wie Staaten und Organisationen Armut bekämpfen, was die 17 Nachhaltigkeitsziele sind und woran Hilfe scheitert.
+suche: Entwicklungspolitik, Entwicklungszusammenarbeit, Entwicklungshilfe, SDG, Nachhaltigkeitsziele, Agenda 2030, NGO, BMZ, fairer Handel, Mikrokredit, Hilfe zur Selbsthilfe, extreme Armut
+verwandt: geo/entwicklung-disparitaeten, politik/internationale-sicherheit, geschichte/entkolonialisierung, geo/globalisierung
+
+Ein Verein baut einen Brunnen. Zwei Jahre später ist die Pumpe kaputt, und niemand hat Ersatzteile. War das Hilfe?
+
+## Worum es geht
+
+**Entwicklungszusammenarbeit** soll Lebensbedingungen dauerhaft verbessern: Bildung, Gesundheit, Einkommen, Rechte. Der Name *Zusammenarbeit* statt *Hilfe* betont, dass Partner auf Augenhöhe entscheiden sollen.
+
+**Humanitäre Hilfe** ist etwas anderes: schnelle Nothilfe nach Krieg oder Katastrophe, etwa Nahrung und Zelte.
+
+## Wer macht was?
+
+| Akteur | Beispiel |
+|---|---|
+| Staaten | in Deutschland das Entwicklungsministerium (BMZ) |
+| Internationale Organisationen | UN-Kinderhilfswerk UNICEF, Weltbank, EU |
+| Nichtregierungsorganisationen (NGOs) | Brot für die Welt, Ärzte ohne Grenzen |
+| Menschen vor Ort | Gemeinden, Genossenschaften, Regierungen |
+
+## Die 17 Ziele
+
+2015 beschlossen die Vereinten Nationen die **Agenda 2030** mit 17 **Nachhaltigkeitszielen** (SDGs), darunter keine Armut, kein Hunger, hochwertige Bildung, Gleichstellung und Klimaschutz. Sie gelten für *alle* Länder, auch für Deutschland.
+
+Als **extrem arm** gilt nach der Weltbank, wer weniger als 3 US-Dollar Kaufkraft am Tag hat.
+
+Reiche Staaten haben zugesagt, **0,7 Prozent** ihrer Wirtschaftsleistung für Entwicklung auszugeben. Die meisten erreichen das nicht.
+
+## Was wirkt?
+
+- **Hilfe zur Selbsthilfe:** Menschen ausbilden, damit sie Lösungen selbst weiterführen
+- **Mädchen fördern:** Bildung senkt Kindersterblichkeit und Armut
+- **Fairer Handel:** Mindestpreise und Prämien für Gemeinden
+- **Mikrokredite:** kleine Kredite für eigene Geschäfte. Sie helfen manchen, können aber auch in Schulden führen.
+
+## Kritik
+
+- Projekte gehen an den Bedürfnissen vorbei.
+- Geld versickert durch Korruption.
+- Geber verfolgen eigene Interessen: Absatzmärkte, Rohstoffe, Bündnisse.
+- Billige Exporte und Kleiderspenden können lokale Betriebe verdrängen.
+
+> Merke: Entscheidend ist nicht nur, *wie viel* Geld fließt, sondern ob die Regeln des Handels fair sind.
+
+> Tipp: Frag bei jedem Projekt: Wer hat es gewollt, wer entscheidet, wer führt es weiter, wenn die Geldgeber gehen?
+
+## Aufgaben
+? Humanitäre Hilfe oder Entwicklungszusammenarbeit? a) Zelte nach einem Erdbeben, b) Ausbildung von Lehrkräften
+! a) Humanitäre Hilfe, b) Entwicklungszusammenarbeit
+? Nenne drei der 17 Nachhaltigkeitsziele.
+! Zum Beispiel keine Armut, hochwertige Bildung und Maßnahmen zum Klimaschutz.
+? Was bedeutet Hilfe zur Selbsthilfe? Erkläre am Brunnen.
+! Das Dorf plant mit, Leute werden für Wartung und Reparatur ausgebildet, Ersatzteile gibt es vor Ort. So funktioniert der Brunnen auch ohne die Helfer.
+? Ein Land hat 4.000 Milliarden Euro Wirtschaftsleistung. Wie viel wären 0,7 Prozent?
+! $0{,}007 \cdot 4000 = 28$ Milliarden Euro
+? Warum können Kleiderspenden schaden?
+! Sehr billige Importkleidung kann einheimische Schneidereien und Textilbetriebe verdrängen. Dadurch gehen Arbeitsplätze verloren.
+? Soll Entwicklungsgeld an Bedingungen wie Menschenrechte geknüpft werden?
+! Dafür: Geld soll keine Diktatoren stützen und kann Reformen fördern. Dagegen: Sperren trifft oft die Bevölkerung, und Bedingungen können bevormundend wirken. Möglich ist, Projekte direkt mit der Zivilgesellschaft zu machen.
+
+## Karten
+- Agenda 2030 :: UN-Plan mit 17 Zielen für nachhaltige Entwicklung
+- 0,7-Prozent-Ziel :: Anteil der Wirtschaftsleistung für Entwicklungszusammenarbeit
+- NGO :: Nichtregierungsorganisation
+- Hilfe zur Selbsthilfe :: Unterstützung, die Menschen unabhängig macht
+- Humanitäre Hilfe :: Schnelle Nothilfe in Krisen
+- BMZ :: Deutsches Ministerium für Entwicklungszusammenarbeit
 
 # Die Europäische Union
 id: eu-institutionen

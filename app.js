@@ -526,7 +526,7 @@ function openHash(hash) {
   try { path = decodeURIComponent(path); } catch (e) { return false; }
   const [name, ...rest] = path.split('/');
   if (!/^[a-z]+$/.test(name) || !document.getElementById(`view-${navZiel(name)}`)) return false;
-  if (name === 'wissen' && typeof wissenOpen === 'function') wissenOpen(rest[0], rest[1]); else if (name === 'schnell' && typeof schnellAuf === 'function') { const o = snOffen(), id = rest.join('/'); if (sn.id === id && sn.teil !== 'wahl') showView(name); else if (id) schnellAuf(id, o?.id === id ? o : {}); else schnellWahl(); } else if (name === 'probieren' && typeof probierenAuf === 'function') probierenAuf(rest[0]); else showView(name);
+  if (name === 'wissen' && typeof wissenOpen === 'function') wissenOpen(rest[0], rest[1]); else if (name === 'schnell' && typeof schnellAuf === 'function') { const o = snOffen(), id = rest.join('/'); if (rest[0] === 'plan') abOeffnen(rest[1], rest[2]); else if (sn.id === id && sn.teil !== 'wahl') showView(name); else if (id) schnellAuf(id, o?.id === id ? o : {}); else schnellWahl(); } else if (name === 'probieren' && typeof probierenAuf === 'function') probierenAuf(rest[0]); else showView(name);
   return true;
 }
 window.addEventListener('popstate', () => { navReady = false; if (!openHash(location.hash)) showView('today'); navReady = true; });

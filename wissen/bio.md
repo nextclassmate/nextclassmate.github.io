@@ -295,6 +295,67 @@ Menschen hielten zahme Tiere und ließen die mit gewünschten Eigenschaften Jung
 - Vier Mägen des Rinds :: Pansen, Netzmagen, Blättermagen, Labmagen
 - Züchtung :: Gezielte Vermehrung von Tieren mit gewünschten Eigenschaften
 
+# Tiere im Winter
+id: tiere-im-winter
+bereich: Tiere und Pflanzen
+stufe: 5-7
+kurz: Winterschlaf, Winterruhe, Winterstarre und Vogelzug unterscheiden und erklären, wie Pflanzen den Frost überstehen.
+suche: Winterschlaf, Winterruhe, Winterstarre, Igel, Eichhörnchen, Zugvögel, Standvögel, Überwinterung, gleichwarm, wechselwarm, Winterfell, Angepasstheit, Laubfall, Frühblüher
+verwandt: bio/wirbeltiere, bio/saeugetiere-haustiere, bio/bluetenpflanzen
+
+Im Winter gibt es wenig Futter, und Wärme kostet Energie. Jede Tierart löst dieses Problem anders.
+
+## Gleichwarm oder wechselwarm
+
+- **Gleichwarm** sind Vögel und Säugetiere. Ihre Körpertemperatur bleibt fast gleich, dafür brauchen sie viel Nahrung.
+- **Wechselwarm** sind Fische, Lurche, Kriechtiere und Insekten. Ihr Körper wird so kalt wie die Umgebung.
+
+## Die Strategien
+
+| Strategie | Was passiert | Beispiele |
+|---|---|---|
+| Winterschlaf | Temperatur, Herzschlag und Atmung sinken stark, wochenlang ohne Fressen | Igel, Murmeltier, Fledermaus, Siebenschläfer |
+| Winterruhe | viel Schlaf, Temperatur kaum niedriger, zwischendurch fressen | Eichhörnchen, Dachs, Braunbär |
+| Winterstarre | Körper wird starr, Tier kann nicht aufwachen, solange es kalt ist | Frosch, Eidechse, viele Insekten |
+| aktiv bleiben | dichtes Winterfell, Fettschicht, andere Nahrung | Reh, Fuchs, Meise |
+| wegziehen | Flug in wärmere Gebiete | Storch, Schwalbe, Kranich |
+
+> Merke: Winterschläfer können ihre Temperatur selbst wieder hochregeln. Tiere in Winterstarre nicht.
+
+> Fehler: Das Eichhörnchen hält *keinen* Winterschlaf. Es braucht seine versteckten Nüsse.
+
+## Warum Vögel ziehen
+
+Zugvögel fliehen weniger vor der Kälte als vor dem **Hunger**: Wer Insekten frisst, findet im Winter nichts. **Standvögel** wie der Haussperling bleiben und fressen Samen. **Teilzieher** wie der Star ziehen nur zum Teil. Durch mildere Winter bleiben manche Arten öfter hier.
+
+## Und die Pflanzen?
+
+Laubbäume werfen Blätter ab, weil sie sonst Wasser verdunsten würden, das die Wurzeln aus gefrorenem Boden nicht nachliefern können. Nadeln sind klein und haben eine Wachsschicht. **Frühblüher** wie das Schneeglöckchen speichern Nährstoffe in Zwiebeln oder Knollen.
+
+> Tipp: Wecke keinen schlafenden Igel. Jedes Aufwachen verbraucht viel Fett. Ein Laubhaufen im Garten hilft mehr als Futter.
+
+## Aufgaben
+? Ordne zu: Igel, Frosch, Dachs, Schwalbe.
+! Igel: Winterschlaf. Frosch: Winterstarre. Dachs: Winterruhe. Schwalbe: Zugvogel.
+? Woran erkennst du den Unterschied zwischen Winterschlaf und Winterruhe?
+! Beim Winterschlaf sinken Temperatur und Herzschlag stark. Bei der Winterruhe bleibt die Temperatur fast normal, und das Tier frisst zwischendurch.
+? Warum frisst sich der Igel im Herbst dick?
+! Das Fett ist sein Energievorrat für mehrere Monate ohne Nahrung.
+? Das Herz eines Igels schlägt im Sommer etwa 200-mal, im Winterschlaf etwa 8-mal pro Minute. Auf welchen Bruchteil sinkt es?
+! $8 : 200 = 0{,}04$, also auf ein Fünfundzwanzigstel.
+? Warum überleben Fische in einem zugefrorenen Teich?
+! Eis schwimmt oben und schützt. Am Grund bleibt das Wasser bei rund 4 °C, die Fische werden dort sehr träge.
+? Warum haben Füchse im Norden kleinere Ohren als Wüstenfüchse?
+! Große Ohren geben viel Wärme ab. Im Kalten ist das ein Nachteil, in der Wüste ein Vorteil.
+
+## Karten
+- Winterschlaf :: Temperatur und Herzschlag sinken stark, etwa beim Igel
+- Winterruhe :: Viel Schlaf, aber fast normale Temperatur, etwa beim Eichhörnchen
+- Winterstarre :: Wechselwarme Tiere werden durch Kälte bewegungslos
+- Gleichwarme Tiere :: Vögel und Säugetiere
+- Hauptgrund für den Vogelzug :: Nahrungsmangel
+- Warum werfen Bäume Laub ab? :: Schutz vor Austrocknung bei gefrorenem Boden
+
 # Die Zelle: Bau und Organellen
 id: zelle
 bereich: Zellbiologie
@@ -1315,6 +1376,75 @@ Chlamydien, HIV, HPV und Syphilis werden beim Sex übertragen. Viele machen lang
 - Embryo :: Kind bis zur achten Woche, Organe werden angelegt
 - Pille danach :: Notfallmittel ohne Rezept, so früh wie möglich
 
+# Blutgruppen und Blutspende
+id: blutgruppen
+bereich: Mensch
+stufe: 7-10
+kurz: Das AB0-System und den Rhesusfaktor verstehen und entscheiden, wer wem Blut spenden kann.
+suche: Blutgruppe, AB0, Rhesusfaktor, Antigen, Antikörper, Blutspende, Transfusion, Universalspender, Verklumpung, Landsteiner, Plasma
+verwandt: bio/herz-kreislauf, bio/immunsystem, bio/mendel-vererbung
+
+Bis 1900 starben viele Menschen nach Blutübertragungen, und niemand wusste, warum. Dann mischte Karl Landsteiner das Blut seiner Kollegen.
+
+## Antigene und Antikörper
+
+Auf roten Blutkörperchen sitzen Merkmale, die **Antigene**. Im Plasma schwimmen **Antikörper** gegen die Antigene, die man selbst *nicht* hat.
+
+| Blutgruppe | Antigene auf den Zellen | Antikörper im Plasma |
+|---|---|---|
+| A | A | Anti-B |
+| B | B | Anti-A |
+| AB | A und B | keine |
+| 0 | keine | Anti-A und Anti-B |
+
+Treffen Antikörper auf ihr Antigen, **verklumpen** die Zellen. Gefäße verstopfen, das ist lebensgefährlich.
+
+## Wer kann wem spenden?
+
+Bei roten Blutkörperchen gilt:
+
+- **0** kann an alle Gruppen spenden.
+- **AB** kann von allen empfangen.
+- **A** spendet an A und AB, **B** an B und AB.
+
+> Merke: Entscheidend ist: Passen die Antigene des **Spenders** zu den Antikörpern des **Empfängers**? Wenn der Empfänger Antikörper dagegen hat, geht es nicht.
+
+In der Praxis gibt man möglichst genau dieselbe Gruppe und macht vorher eine **Kreuzprobe**.
+
+> Fehler: Beim **Plasma** ist es umgekehrt. Dort sind die Antikörper drin, deshalb ist AB der Universalspender für Plasma.
+
+## Der Rhesusfaktor
+
+Rund 85 Prozent der Menschen in Europa haben das Antigen D und sind **rhesuspositiv** (Rh+). Rhesusnegative bilden Antikörper erst nach Kontakt mit Rh+ Blut.
+
+Wichtig ist das in der **Schwangerschaft**: Ist die Mutter Rh− und das Kind Rh+, kann sie bei der Geburt Antikörper bilden, die ein *späteres* Rh+ Kind gefährden. Eine Spritze mit Anti-D verhindert das.
+
+## Vererbung
+
+Die Allele A und B sind **kodominant**, 0 ist rezessiv. Gruppe A kann also AA oder A0 bedeuten, Gruppe 0 nur 00.
+
+## Aufgaben
+? Welche Antikörper hat jemand mit Blutgruppe B?
+! Anti-A
+? Darf eine Person mit Gruppe A rote Blutkörperchen von Gruppe AB bekommen?
+! Nein. Sie hat Anti-B, und die Zellen tragen das Antigen B.
+? Warum heißt 0 Rh− Universalspender?
+! Die Zellen tragen weder A noch B noch D. Kein Empfänger hat Antikörper dagegen.
+? Eine Blutprobe verklumpt mit Anti-A, aber nicht mit Anti-B und nicht mit Anti-D. Welche Blutgruppe ist es?
+! A Rh−
+? Die Mutter hat AB, der Vater 0. Welche Blutgruppen können die Kinder haben?
+! Nur A (A0) oder B (B0).
+? Warum ist die erste Schwangerschaft bei Rhesusunverträglichkeit meist unproblematisch?
+! Mütterliches und kindliches Blut kommen meist erst bei der Geburt in Kontakt. Erst danach bildet die Mutter Antikörper.
+
+## Karten
+- Antigene bei Blutgruppe 0 :: Weder A noch B
+- Antikörper bei Blutgruppe AB :: Keine
+- Universalspender für rote Blutkörperchen :: 0 rhesusnegativ
+- Entdecker der Blutgruppen :: Karl Landsteiner, 1900/1901
+- Rhesuspositiv :: Antigen D ist vorhanden
+- Kreuzprobe :: Test vor der Transfusion, ob Blut verklumpt
+
 # Immunsystem und Impfung
 id: immunsystem
 bereich: Mensch
@@ -1488,6 +1618,71 @@ In Deutschland leben rund 9,3 Millionen Menschen mit Diabetes (Angabe der Deutsc
 - Typ-1-Diabetes :: Das Immunsystem zerstört die insulinbildenden Zellen
 - Typ-2-Diabetes :: Zellen reagieren schlechter auf Insulin
 - Wo entsteht Insulin? :: In der Bauchspeicheldrüse
+
+# Verhalten: angeboren und gelernt
+id: verhalten
+bereich: Neurobiologie
+stufe: 8-12
+kurz: Reflexe, Instinkte, Prägung und Lernen unterscheiden und Verhalten sauber beobachten.
+suche: Verhaltensbiologie, Ethologie, Instinkt, Reflex, Schlüsselreiz, Prägung, Konrad Lorenz, Attrappenversuch, Kaspar-Hauser, Konditionierung, Einsicht, Sozialverhalten, Rangordnung
+verwandt: psychologie/klassisches-konditionieren, psychologie/operantes-konditionieren, bio/nervenzelle, bio/evolution
+
+Ein frisch geschlüpftes Gänseküken läuft dem Ersten nach, der sich bewegt. Bei Konrad Lorenz war es er selbst.
+
+## Zwei Fragen
+
+- **Wie** kommt ein Verhalten zustande? (Nerven, Hormone, Reize: *proximate* Ursachen)
+- **Wozu** dient es? (Überleben, Fortpflanzung: *ultimate* Ursachen)
+
+> Beispiel: Warum singt die Amsel? Proximat: Mehr Licht im Frühjahr hebt den Hormonspiegel. Ultimat: Sie verteidigt ihr Revier und lockt ein Weibchen an.
+
+## Angeborenes Verhalten
+
+- **Unbedingter Reflex:** schnelle, immer gleiche Antwort auf einen Reiz, etwa der Lidschluss
+- **Instinktverhalten:** Suche, dann löst ein **Schlüsselreiz** eine festgelegte Handlung aus. Stichlingsmännchen greifen im Frühjahr sogar grobe Attrappen an, wenn sie unten *rot* sind.
+
+Hinweise auf Angeborenes: Alle Tiere der Art zeigen es, ohne Vorbild und Übung.
+
+## Gelerntes Verhalten
+
+| Form | Kennzeichen | Beispiel |
+|---|---|---|
+| Gewöhnung | harmloser Reiz wird ignoriert | Tauben am Bahnhof |
+| **Prägung** | nur in einer **sensiblen Phase**, kaum umkehrbar | Küken folgen der Mutter |
+| Klassische Konditionierung | neuer Reiz wird mit Reflex verknüpft | Pawlows Hund |
+| Operante Konditionierung | Folgen steuern das Verhalten | Ratte drückt Hebel für Futter |
+| Nachahmung | Lernen am Vorbild | Schimpansen angeln Termiten |
+| Einsicht | Lösung durch Überlegen | Krähe biegt Draht zum Haken |
+
+> Merke: *Angeboren oder gelernt* ist selten ein Entweder-oder. Buchfinken haben eine Anlage zum Singen, brauchen aber ein Vorbild für den richtigen Gesang.
+
+## Verhalten beobachten
+
+Ein **Ethogramm** listet Verhaltensweisen auf, ohne sie zu deuten. *Die Katze faucht* ist eine Beobachtung, *die Katze ist wütend* eine Deutung.
+
+> Fehler: Tieren menschliche Gefühle zuschreiben (*Vermenschlichung*). Der Delfin lächelt nicht, sein Maul ist so geformt.
+
+## Aufgaben
+? Reflex, Prägung oder Konditionierung? a) Kniesehnenreflex, b) Hund setzt sich für ein Leckerli, c) Gänseküken folgt einem Ball
+! a) Reflex, b) operante Konditionierung, c) Prägung
+? Was ist ein Schlüsselreiz?
+! Ein Reiz, der eine bestimmte angeborene Handlung auslöst, etwa der rote Bauch beim Stichling.
+? Beobachtung oder Deutung? *Der Hund wedelt mit dem Schwanz. Der Hund freut sich.*
+! Der erste Satz ist eine Beobachtung, der zweite eine Deutung.
+? Warum baut man für Versuche Attrappen?
+! Man kann einzelne Merkmale verändern und so herausfinden, welches das Verhalten auslöst.
+? Eichhörnchen, die ohne Artgenossen aufwachsen, vergraben Nüsse sogar auf blankem Boden. Was folgt daraus?
+! Die Handlung ist weitgehend angeboren. Sie läuft ab, obwohl sie nie gesehen wurde und auf hartem Boden sinnlos ist.
+? Nenne für das Betteln junger Vögel eine proximate und eine ultimate Ursache.
+! Proximat: Hunger und die Bewegung des Altvogels lösen es aus. Ultimat: Wer bettelt, bekommt Futter und überlebt eher.
+
+## Karten
+- Schlüsselreiz :: Reiz, der eine angeborene Handlung auslöst
+- Prägung :: Lernen in einer sensiblen Phase, kaum umkehrbar
+- Ethogramm :: Verzeichnis beobachteter Verhaltensweisen
+- Proximate Ursache :: Wie kommt das Verhalten zustande?
+- Ultimate Ursache :: Welchen Überlebens- oder Fortpflanzungsvorteil bringt es?
+- Lernen durch Einsicht :: Problem wird durch Überlegen gelöst
 
 # Nervenzelle und Aktionspotenzial
 id: nervenzelle
@@ -1733,6 +1928,71 @@ Männer haben nur ein X-Chromosom. Ein rezessives Allel darauf wirkt sich deshal
 - Rückkreuzung :: Kreuzung mit aa, um AA von Aa zu unterscheiden
 - Konduktorin :: Gesunde Überträgerin eines X-chromosomal-rezessiven Allels
 - Beispiel für Kodominanz :: Blutgruppe AB
+
+# Chromosomen und Erbkrankheiten
+id: humangenetik
+bereich: Genetik
+stufe: 9-12
+kurz: Karyogramme lesen, Trisomie 21 erklären, Erbgänge im Stammbaum erkennen und Gentests beurteilen.
+suche: Humangenetik, Karyogramm, Chromosomen, Trisomie 21, Down-Syndrom, Stammbaumanalyse, autosomal, gonosomal, Bluter, Rot-Grün-Schwäche, Mukoviszidose, Pränataldiagnostik, genetische Beratung
+verwandt: bio/mendel-vererbung, bio/mitose-meiose, bio/mutation-gentechnik, religion/ethische-urteilsbildung
+
+Ein Kind hat 47 statt 46 Chromosomen. Ein einziges mehr, und doch verändert es ein ganzes Leben.
+
+## Das Karyogramm
+
+Es zeigt alle Chromosomen einer Zelle nach Größe geordnet: **22 Paare Autosomen** und **ein Paar Geschlechtschromosomen** (XX oder XY). Körperzellen haben 46, Ei- und Samenzellen 23.
+
+## Wenn die Zahl nicht stimmt
+
+Trennen sich Chromosomen in der **Meiose** nicht (*Nondisjunction*), entsteht eine Keimzelle mit einem Chromosom zu viel oder zu wenig.
+
+- **Trisomie 21 (Down-Syndrom):** Chromosom 21 liegt dreimal vor. Die Wahrscheinlichkeit steigt mit dem Alter der Mutter.
+- **Klinefelter-Syndrom:** XXY
+- **Turner-Syndrom:** nur ein X
+
+Menschen mit Down-Syndrom entwickeln sich sehr verschieden. Viele besuchen Regelschulen und arbeiten.
+
+## Stammbäume lesen
+
+Quadrat steht für Mann, Kreis für Frau, ausgefüllt für betroffen.
+
+1. **Dominant oder rezessiv?** Haben zwei gesunde Eltern ein krankes Kind, ist das Merkmal *rezessiv*.
+2. **Autosomal oder X-chromosomal?** Ist eine Tochter rezessiv betroffen, ihr Vater aber gesund, ist es *autosomal*.
+
+| Erbgang | Beispiel |
+|---|---|
+| autosomal-rezessiv | Mukoviszidose, Phenylketonurie |
+| autosomal-dominant | Chorea Huntington |
+| X-chromosomal-rezessiv | Rot-Grün-Sehschwäche, Bluterkrankheit |
+
+> Merke: Von X-chromosomal-rezessiven Merkmalen sind Männer häufiger betroffen, denn sie haben nur ein X. Frauen mit einem veränderten X sind meist gesund, können es aber weitergeben (**Konduktorin**).
+
+## Wissen wollen oder nicht?
+
+**Pränataldiagnostik** untersucht das Kind vor der Geburt, etwa durch Ultraschall, Bluttest oder Fruchtwasseruntersuchung. Gegner fürchten Druck auf Eltern und die Abwertung von Menschen mit Behinderung. Befürworter betonen Vorbereitung und Selbstbestimmung. Es gibt auch ein **Recht auf Nichtwissen**, wichtig etwa bei Huntington, das noch nicht heilbar ist.
+
+## Aufgaben
+? Wie viele Chromosomen haben eine Hautzelle und eine Eizelle des Menschen?
+! 46 und 23
+? Ein Karyogramm zeigt 47 Chromosomen, darunter XXY. Wie heißt das Syndrom?
+! Klinefelter-Syndrom
+? Zwei gesunde Eltern haben ein Kind mit Mukoviszidose. Welche Genotypen haben sie, und wie groß ist das Risiko beim nächsten Kind?
+! Beide sind Aa. Das Risiko beträgt wieder $\frac{1}{4}$, also 25 Prozent.
+? Ein Mann mit Rot-Grün-Schwäche und eine Frau ohne das Allel bekommen Kinder. Was gilt für Söhne und Töchter?
+! Söhne sind nicht betroffen, denn sie bekommen das Y vom Vater. Alle Töchter sind Konduktorinnen.
+? Wie entsteht eine Trisomie?
+! In der Meiose trennen sich homologe Chromosomen oder Schwesterchromatiden nicht. Eine Keimzelle hat dann zwei Exemplare, nach der Befruchtung sind es drei.
+? Ein Elternteil hat Chorea Huntington (Aa). Soll das erwachsene Kind sich testen lassen?
+! Das Risiko beträgt 50 Prozent. Für den Test sprechen Klarheit und Familienplanung, dagegen die seelische Last ohne Heilung. Die Entscheidung ist freiwillig, vorher ist eine genetische Beratung vorgeschrieben.
+
+## Karten
+- Karyogramm :: Geordnete Darstellung aller Chromosomen einer Zelle
+- Autosomen :: Die 22 Paare ohne Geschlechtschromosomen
+- Trisomie 21 :: Chromosom 21 liegt dreimal vor
+- Nondisjunction :: Chromosomen trennen sich in der Meiose nicht
+- Konduktorin :: Gesunde Überträgerin eines X-chromosomal-rezessiven Merkmals
+- Gesunde Eltern, krankes Kind :: Das Merkmal wird rezessiv vererbt
 
 # DNA: Aufbau und Replikation
 id: dna-replikation
@@ -2097,6 +2357,73 @@ Werkzeug, Feuer, Sprache und Schrift werden durch **Lernen** weitergegeben, nich
 - Wirbelsäule des Menschen :: Doppelt S-förmig
 - Neandertaler :: Menschenart, vor rund 40.000 Jahren ausgestorben
 - Kulturelle Evolution :: Weitergabe durch Lernen statt durch Gene
+
+# Wald und Boden
+id: wald-und-boden
+bereich: Ökologie
+stufe: 6-9
+kurz: Die Stockwerke des Waldes, das Leben im Boden, wie Humus entsteht und warum der Wald in Gefahr ist.
+suche: Wald, Stockwerke, Baumschicht, Krautschicht, Boden, Humus, Regenwurm, Destruenten, Mykorrhiza, Waldsterben, Borkenkäfer, Fichte, Buche, Nahrungsnetz
+verwandt: bio/oekosystem, bio/fotosynthese, geo/klimawandel
+
+In einer Handvoll Waldboden leben mehr Organismen als Menschen auf der Erde. Ohne sie läge das Laub meterhoch.
+
+## Die Stockwerke
+
+| Schicht | Höhe (etwa) | Pflanzen | Tiere |
+|---|---|---|---|
+| Baumschicht | über 5 m | Buche, Eiche, Kiefer | Specht, Eichhörnchen |
+| Strauchschicht | bis 5 m | Hasel, Holunder | Singvögel, Haselmaus |
+| Krautschicht | bis 1 m | Farne, Buschwindröschen | Reh, Schmetterlinge |
+| Moosschicht | wenige cm | Moose, Pilze | Käfer, Schnecken |
+| Wurzelschicht | im Boden | Wurzeln, Pilzfäden | Regenwurm, Maulwurf |
+
+Von oben nach unten wird es dunkler, kühler, feuchter und windstiller.
+
+## Im Boden wird aufgeräumt
+
+1. **Zersetzer im weiteren Sinn** wie Regenwürmer, Asseln und Springschwänze zerkleinern Laub.
+2. **Pilze und Bakterien** bauen die Reste ab (*Destruenten*).
+3. Übrig bleibt dunkler, fruchtbarer **Humus**. Frei werden **Mineralsalze** und CO₂.
+4. Pflanzen nehmen die Mineralsalze wieder auf. Der Kreislauf schließt sich.
+
+Buchenlaub braucht dafür mehrere Jahre, Nadeln noch länger. Kälte, Trockenheit und saurer Boden bremsen.
+
+> Merke: Der **Regenwurm** lockert, durchlüftet und mischt den Boden. Sein Kot ist nährstoffreich.
+
+**Mykorrhiza** heißt die Partnerschaft von Pilz und Baumwurzel: Der Pilz liefert Wasser und Mineralsalze, der Baum Zucker.
+
+## Was der Wald leistet
+
+Er speichert Kohlenstoff und Wasser, filtert Luft, schützt Hänge, liefert Holz und ist Lebensraum und Erholungsort.
+
+## Wald in Not
+
+Rund ein Drittel Deutschlands ist Wald. Trockene Jahre, Stürme und der **Borkenkäfer** haben vor allem Fichten getroffen, die oft in **Monokulturen** stehen. Mischwälder sind stabiler, weil nicht alle Arten gleichzeitig leiden.
+
+> Fehler: *Totholz ist Müll.* Tausende Arten, vor allem Käfer und Pilze, leben davon.
+
+## Aufgaben
+? Nenne die fünf Schichten des Waldes von oben nach unten.
+! Baum-, Strauch-, Kraut-, Moos- und Wurzelschicht.
+? Warum blühen viele Pflanzen im Buchenwald schon im März oder April?
+! Dann sind die Bäume noch kahl und lassen genug Licht auf den Boden.
+? Beschreibe den Weg eines Blatts vom Baum zurück in den Baum.
+! Es fällt ab, wird von Bodentieren zerkleinert, von Pilzen und Bakterien zersetzt. Mineralsalze gelangen in den Boden, die Wurzeln nehmen sie auf.
+? Im Fichtenforst liegt eine dicke Nadelschicht. Warum verrottet sie langsam?
+! Nadeln haben eine Wachsschicht und enthalten schwer abbaubare Stoffe. Sie machen den Boden sauer, das mögen Regenwürmer und viele Bakterien nicht.
+? Plane einen Versuch: Fressen Regenwürmer Laub?
+! Zwei gleiche Gläser mit feuchter Erde und Laub, eins mit, eins ohne Regenwürmer, dunkel und kühl stellen. Nach einigen Wochen vergleichen. Danach die Würmer freilassen.
+? Warum pflanzen Förster heute eher Mischwald?
+! Arten kommen unterschiedlich mit Trockenheit und Schädlingen zurecht. Fällt eine aus, bleibt der Wald bestehen.
+
+## Karten
+- Schichten des Waldes :: Baum-, Strauch-, Kraut-, Moos- und Wurzelschicht
+- Humus :: Zersetzte Pflanzen- und Tierreste, fruchtbarer Bodenanteil
+- Destruenten :: Pilze und Bakterien, die Reste zu Mineralsalzen abbauen
+- Mykorrhiza :: Symbiose von Pilz und Pflanzenwurzel
+- Monokultur :: Anbau nur einer Pflanzenart
+- Aufgabe des Regenwurms :: Boden lockern, durchlüften, mischen
 
 # Ökosysteme: Nahrungsnetze, Energie, Kreisläufe
 id: oekosystem

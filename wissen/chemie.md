@@ -527,6 +527,77 @@ Die Ladungen müssen sich ausgleichen.
 - Nachweis von Chlorid :: Weißer Niederschlag mit Silbernitrat
 - Warum sind Salze spröde? :: Beim Verschieben stoßen sich gleich geladene Ionen ab
 
+# Elementfamilien
+id: elementfamilien
+bereich: Stoffe und Teilchen
+stufe: 8-9
+kurz: Alkalimetalle, Erdalkalimetalle, Halogene und Edelgase mit ihren Eigenschaften und Reaktionen kennen.
+suche: Elementfamilien, Alkalimetalle, Lithium, Natrium, Kalium, Erdalkalimetalle, Magnesium, Calcium, Halogene, Chlor, Iod, Fluor, Edelgase, Helium, Hauptgruppen
+verwandt: chemie/atombau-periodensystem, chemie/salze, chemie/reaktionsgleichungen
+
+Wirf ein erbsengroßes Stück Natrium auf Wasser, und es zischt als Kugel über die Oberfläche. Kalium macht dasselbe mit Flamme. Verwandte Elemente benehmen sich ähnlich.
+
+## Der Grund für die Ähnlichkeit
+
+Elemente einer Hauptgruppe haben gleich viele **Außenelektronen**. Sie bestimmen, wie ein Element reagiert.
+
+## Die vier Familien
+
+| Familie | Gruppe | Merkmale | Ion |
+|---|---|---|---|
+| Alkalimetalle (Li, Na, K) | I | weich, leicht, sehr reaktiv | einfach positiv |
+| Erdalkalimetalle (Mg, Ca, Ba) | II | etwas härter, reaktiv | zweifach positiv |
+| Halogene (F, Cl, Br, I) | VII | giftig, reagieren mit Metallen zu Salzen | einfach negativ |
+| Edelgase (He, Ne, Ar) | VIII | farblos, geruchlos, reagieren kaum | bilden keine |
+
+## Alkalimetalle
+
+Sie werden unter Paraffinöl aufbewahrt, weil sie mit Luft und Wasser reagieren:
+
+$$ \ce{2Na + 2H2O -> 2NaOH + H2} $$
+
+Die Lösung wird alkalisch, Phenolphthalein färbt sich pink. Die Heftigkeit nimmt nach unten zu: Li, Na, K. Das Außenelektron ist weiter vom Kern entfernt und wird leichter abgegeben.
+
+## Halogene
+
+Sie kommen als Moleküle aus zwei Atomen vor. Bei Raumtemperatur ist Chlor ein gelbgrünes Gas, Brom eine braune Flüssigkeit, Iod ein grauvioletter Feststoff. Der Name bedeutet *Salzbildner*:
+
+$$ \ce{2Na + Cl2 -> 2NaCl} $$
+
+Hier nimmt die Reaktivität nach unten **ab**: Fluor ist am heftigsten. Bei großen Atomen wird ein zusätzliches Elektron schwächer angezogen.
+
+> Merke: Metalle werden nach unten reaktiver, Halogene nach oben.
+
+## Edelgase
+
+Ihre Außenschale ist voll. Man nutzt das: Argon als Schutzgas beim Schweißen, Helium in Ballons (leicht und nicht brennbar), Neon in Leuchtröhren.
+
+> Fehler: *Chlor* und *Chlorid* verwechseln. Chlor $\ce{Cl2}$ ist giftig, Chlorid $\ce{Cl-}$ ist im Kochsalz.
+
+## Aufgaben
+? Zu welcher Familie gehören Kalium, Brom, Argon und Magnesium?
+! Alkalimetalle, Halogene, Edelgase, Erdalkalimetalle.
+? Wie viele Außenelektronen hat Iod?
+! Sieben
+? Warum lagert man Natrium unter Öl?
+! Es reagiert sonst mit Sauerstoff und Wasser aus der Luft.
+? Stelle die Gleichung für Kalium und Wasser auf.
+! $\ce{2K + 2H2O -> 2KOH + H2}$
+? Welche Formel hat Calciumbromid?
+! $\ce{CaBr2}$
+? Warum füllt man Ballons heute mit Helium statt mit Wasserstoff?
+! Wasserstoff ist brennbar und bildet mit Luft explosive Gemische. Helium reagiert nicht.
+? Vergleiche die Reaktivität von Lithium und Kalium und begründe.
+! Kalium ist reaktiver. Sein Außenelektron ist weiter vom Kern entfernt, wird schwächer angezogen und leichter abgegeben.
+
+## Karten
+- Alkalimetalle :: I. Hauptgruppe: Li, Na, K, weich und sehr reaktiv
+- Halogene :: VII. Hauptgruppe, bilden mit Metallen Salze
+- Edelgase :: VIII. Hauptgruppe, volle Außenschale, kaum reaktiv
+- Natrium und Wasser ergeben :: Natronlauge und Wasserstoff
+- Reaktivstes Halogen :: Fluor
+- Reaktivität der Alkalimetalle :: Nimmt nach unten zu
+
 # Chemische Bindungen
 id: chemische-bindung
 bereich: Stoffe und Teilchen
@@ -602,6 +673,70 @@ Diese Kräfte bestimmen Siedetemperatur und Löslichkeit. Wasser siedet bei 100 
 - Warum ist CO₂ kein Dipol? :: Es ist gestreckt, die Teilladungen heben sich symmetrisch auf
 - Voraussetzung für Wasserstoffbrücken :: H an N, O oder F gebunden, dazu ein freies Elektronenpaar an N, O oder F
 - Warum sind Salze spröde? :: Verschobene Schichten bringen gleich geladene Ionen zusammen, sie stoßen sich ab
+
+# Räumlicher Bau von Molekülen
+id: molekuelgeometrie
+bereich: Stoffe und Teilchen
+stufe: 9-12
+kurz: Lewis-Formeln zeichnen und mit dem EPA-Modell vorhersagen, ob ein Molekül gerade, gewinkelt oder tetraedrisch ist.
+suche: Lewis-Formel, Valenzstrichformel, EPA-Modell, VSEPR, Tetraeder, Bindungswinkel, freies Elektronenpaar, Oktettregel, Dipol, Mesomerie, Methan, Ammoniak
+verwandt: chemie/chemische-bindung, chemie/wasser, chemie/kohlenwasserstoffe
+
+Kohlenstoffdioxid und Wasser haben beide drei Atome. Das eine ist schnurgerade, das andere geknickt. Deshalb ist das eine ein Gas und das andere ein Meer.
+
+## Lewis-Formeln zeichnen
+
+1. **Außenelektronen** aller Atome zählen
+2. Atome mit Einfachbindungen verbinden (je 2 Elektronen)
+3. Restliche Elektronen als freie Paare verteilen, bis jedes Atom acht hat (**Oktettregel**, Wasserstoff nur zwei)
+4. Reicht es nicht, Mehrfachbindungen bilden
+
+> Beispiel: $\ce{CO2}$: $4 + 2 \cdot 6 = 16$ Elektronen, also 8 Paare. Zwei Doppelbindungen (4 Paare) und je zwei freie Paare an den O-Atomen.
+
+## Das EPA-Modell
+
+Elektronenpaare um ein Atom stoßen sich ab und gehen so weit wie möglich auseinander (**E**lektronen**p**aar**a**bstoßung).
+
+- Mehrfachbindungen zählen wie *eine* Richtung.
+- **Freie Paare brauchen mehr Platz** und drücken Bindungen zusammen.
+
+| Bindungsrichtungen | freie Paare | Form | Winkel | Beispiel |
+|---|---|---|---|---|
+| 4 | 0 | Tetraeder | 109,5° | $\ce{CH4}$ |
+| 3 | 1 | Pyramide | etwa 107° | $\ce{NH3}$ |
+| 2 | 2 | gewinkelt | etwa 105° | $\ce{H2O}$ |
+| 3 | 0 | eben, dreieckig | 120° | $\ce{BF3}$, $\ce{H2CO}$ |
+| 2 | 0 | linear | 180° | $\ce{CO2}$ |
+
+## Dipol oder nicht?
+
+Zwei Bedingungen: Es gibt **polare Bindungen**, *und* die Ladungsschwerpunkte fallen **nicht zusammen**.
+
+> Beispiel: In $\ce{CO2}$ sind die Bindungen polar, heben sich aber auf. Kein Dipol. In $\ce{H2O}$ zeigen sie in ähnliche Richtung. Dipol.
+
+> Fehler: Auf dem Papier sieht $\ce{CH2Cl2}$ manchmal symmetrisch aus. Im Tetraeder ist es das nicht, es ist ein Dipol.
+
+## Aufgaben
+? Wie viele Außenelektronen hat $\ce{NH3}$ insgesamt, und wie viele freie Paare hat N?
+! $5 + 3 = 8$ Elektronen. Drei Bindungen, ein freies Paar.
+? Welche Form hat $\ce{CCl4}$?
+! Tetraeder
+? Warum ist der Winkel im Wasser kleiner als im Methan?
+! Sauerstoff hat zwei freie Elektronenpaare. Sie brauchen mehr Platz und drücken die O-H-Bindungen zusammen.
+? Zeichne in Worten die Lewis-Formel von $\ce{HCN}$.
+! 10 Elektronen: Einfachbindung H-C, Dreifachbindung C≡N, ein freies Paar am N. Das Molekül ist linear.
+? Dipol oder nicht? $\ce{NH3}$, $\ce{CH4}$, $\ce{HCl}$, $\ce{CO2}$
+! $\ce{NH3}$ und $\ce{HCl}$ sind Dipole, $\ce{CH4}$ und $\ce{CO2}$ nicht.
+? Schwefeldioxid $\ce{SO2}$ ist gewinkelt, $\ce{CO2}$ linear. Woran liegt das?
+! Das Schwefelatom hat ein freies Elektronenpaar, das Kohlenstoffatom nicht.
+
+## Karten
+- EPA-Modell :: Elektronenpaare stoßen sich ab und ordnen sich möglichst weit auseinander an
+- Winkel im Tetraeder :: 109,5°
+- Form von Ammoniak :: Pyramide, etwa 107°
+- Form von Wasser :: Gewinkelt, etwa 105°
+- Oktettregel :: Atome erreichen durch Bindungen acht Außenelektronen
+- Bedingung für einen Dipol :: Polare Bindungen, deren Wirkung sich nicht aufhebt
 
 # Feuer, Verbrennung und Löschen
 id: verbrennung
@@ -1804,3 +1939,80 @@ Stoffe mit diesem Bau heißen **Tenside**.
 - Micelle :: Kugel aus Tensidteilchen, außen hydrophil, innen hydrophob
 - Kalkseife :: Schwer lösliches Salz aus Seifen-Anionen und Calcium-Ionen
 - Warum sind Öle flüssig? :: Knicke durch Doppelbindungen verhindern enge Packung
+
+# Kohlenhydrate und Proteine
+id: naturstoffe
+bereich: Organische Chemie
+stufe: 10-12
+kurz: Aufbau von Zucker, Stärke, Cellulose und Eiweiß verstehen, Peptidbindungen bilden und Naturstoffe nachweisen.
+suche: Naturstoffe, Kohlenhydrate, Glucose, Fructose, Saccharose, Stärke, Cellulose, Proteine, Eiweiß, Aminosäuren, Peptidbindung, Fehling, Biuret, Denaturierung, Chiralität, Fischer-Projektion
+verwandt: chemie/funktionelle-gruppen, bio/verdauung, bio/enzyme, chemie/seifen-tenside
+
+Kartoffel und Baumwoll-T-Shirt bestehen beide zum großen Teil aus Glucose. Trotzdem wirst du von einem T-Shirt nicht satt.
+
+## Kohlenhydrate
+
+| Gruppe | Beispiele | Bausteine |
+|---|---|---|
+| Einfachzucker | Glucose, Fructose ($\ce{C6H12O6}$) | einer |
+| Zweifachzucker | Saccharose, Maltose, Lactose | zwei |
+| Vielfachzucker | Stärke, Cellulose, Glykogen | Hunderte bis Tausende |
+
+Beim Verknüpfen wird Wasser abgespalten (**Kondensation**), beim Spalten eingebaut (**Hydrolyse**).
+
+Glucose liegt in Lösung fast nur als **Ring** vor, in zwei Formen (α und β). Das entscheidet alles:
+
+- **Stärke:** α-Glucose, die Ketten winden sich zu Spiralen, unsere Enzyme können sie spalten.
+- **Cellulose:** β-Glucose, gestreckte Ketten, viele Wasserstoffbrücken, sehr fest. Unsere Enzyme passen nicht.
+
+## Bild und Spiegelbild
+
+Ein C-Atom mit vier *verschiedenen* Resten heißt **asymmetrisch**. Solche Moleküle sind **chiral**: Bild und Spiegelbild verhalten sich wie linke und rechte Hand. In der **Fischer-Projektion** zeichnet man die Kohlenstoffkette senkrecht, das höchst oxidierte C-Atom oben.
+
+## Proteine
+
+Bausteine sind rund 20 **Aminosäuren**. Jede hat eine Aminogruppe $\ce{-NH2}$, eine Carboxygruppe $\ce{-COOH}$ und einen typischen Rest. Aminosäuren verbinden sich unter Wasserabspaltung durch eine **Peptidbindung** $\ce{-CO-NH-}$.
+
+| Struktur | Was sie beschreibt |
+|---|---|
+| Primär | Reihenfolge der Aminosäuren |
+| Sekundär | α-Helix, β-Faltblatt durch Wasserstoffbrücken |
+| Tertiär | räumliche Faltung der ganzen Kette |
+| Quartär | mehrere Ketten zusammen, etwa Hämoglobin |
+
+**Denaturierung:** Hitze, Säure oder Schwermetalle zerstören die Faltung, die Reihenfolge bleibt. Beispiel: ein gekochtes Ei.
+
+## Nachweise
+
+| Stoff | Reagenz | Beobachtung |
+|---|---|---|
+| Glucose | Fehling, erhitzen | ziegelroter Niederschlag |
+| Stärke | Iodlösung | blauschwarz |
+| Protein | Biuret (Kupfersulfat, Natronlauge) | violett |
+
+> Fehler: Fehling weist nicht *jeden* Zucker nach. Saccharose reagiert nicht, Fructose dagegen schon, weil sie sich in alkalischer Lösung umlagert.
+
+## Aufgaben
+? Welcher Baustein steckt in Stärke und in Cellulose?
+! Glucose, in Stärke als α-, in Cellulose als β-Glucose.
+? Wie heißt die Bindung zwischen zwei Aminosäuren, und was wird frei?
+! Peptidbindung, es wird Wasser frei.
+? Eine Lösung wird mit Iod blauschwarz, Fehling bleibt negativ. Was enthält sie?
+! Stärke, aber keine Glucose.
+? Stelle die Gleichung für die Hydrolyse von Maltose auf.
+! $\ce{C12H22O11 + H2O -> 2C6H12O6}$
+? Warum können Kühe von Gras leben und wir nicht?
+! In ihrem Pansen leben Mikroorganismen, die Cellulose spalten. Uns fehlt das Enzym Cellulase.
+? Warum bringt Zitronensaft Milch zum Gerinnen?
+! Die Säure verändert die Ladungen der Proteine. Sie verlieren ihre Struktur, lagern sich zusammen und flocken aus.
+? Wie viele verschiedene Tripeptide lassen sich aus 20 Aminosäuren bilden?
+! $20^3 = 8000$
+
+## Karten
+- Summenformel der Glucose :: $\ce{C6H12O6}$
+- Peptidbindung :: $\ce{-CO-NH-}$ zwischen zwei Aminosäuren
+- Primärstruktur :: Reihenfolge der Aminosäuren
+- Denaturierung :: Verlust der räumlichen Struktur eines Proteins
+- Nachweis von Stärke :: Iodlösung färbt sich blauschwarz
+- Nachweis von Protein :: Biuretprobe, violett
+- Chirales C-Atom :: Trägt vier verschiedene Reste

@@ -637,6 +637,80 @@ Eine Phrase kann verschieden enden. Der **Ganzschluss** (V nach I) klingt fertig
 - Dominantseptakkord in C-Dur :: G7: g h d f
 - Trugschluss :: Auf die Dominante folgt statt der Tonika meist die VI. Stufe
 
+# Oper und Musical
+id: oper-musical
+bereich: Formen
+stufe: 7-11
+kurz: Bausteine und Stimmlagen kennen, Oper und Musical vergleichen und eine Szene beschreiben.
+suche: Oper, Musical, Arie, Rezitativ, Ouvertüre, Libretto, Sopran, Tenor, Bass, Zauberflöte, West Side Story, Webber, Singspiel, Leitmotiv, Ensemble
+verwandt: music/instrumente-orchester, music/musikepochen, deutsch/dramenanalyse, music/filmmusik
+
+Im Film stirbt der Held in zehn Sekunden. In der Oper singt er dabei noch fünf Minuten. Denn hier zählt nicht, *was* passiert, sondern was die Figur fühlt.
+
+## Bausteine der Oper
+
+| Begriff | Bedeutung |
+|---|---|
+| Libretto | Textbuch |
+| Ouvertüre | Vorspiel des Orchesters |
+| **Rezitativ** | Sprechgesang, treibt die Handlung voran |
+| **Arie** | Sologesang, zeigt Gefühle, die Handlung steht still |
+| Ensemble | mehrere singen gleichzeitig, auch Verschiedenes |
+| Chor | Volk, Soldaten, Priester |
+
+## Stimmlagen
+
+- Frauen: **Sopran** (hoch), **Mezzosopran**, **Alt** (tief)
+- Männer: **Tenor** (hoch), **Bariton**, **Bass** (tief)
+
+Oft verrät die Lage den Typ: Liebende sind häufig Sopran und Tenor, Gegenspieler und Weise Bariton oder Bass.
+
+## Kleine Geschichte
+
+- **um 1600:** Die ersten Opern entstehen in Florenz. Monteverdis *L’Orfeo* (1607) wird bis heute gespielt.
+- **1791:** Mozarts *Die Zauberflöte* ist ein **Singspiel** mit gesprochenen Dialogen auf Deutsch.
+- **19. Jahrhundert:** Verdi (*La Traviata*, *Aida*), Bizet (*Carmen*), Wagner mit **Leitmotiven**: kurze Melodien für Figuren, Dinge oder Ideen.
+
+## Das Musical
+
+Es entstand Anfang des 20. Jahrhunderts am **Broadway** in New York aus Operette, Revue und Jazz.
+
+| | Oper | Musical |
+|---|---|---|
+| Text | meist durchgehend gesungen | Dialoge, Songs und Tanz gleich wichtig |
+| Stimme | klassisch ausgebildet, ohne Mikrofon | poptypisch, mit Mikrofon |
+| Orchester | Sinfonieorchester | oft Band dazu |
+| Themen | Mythen, Geschichte, Liebe | Alltag, Bücher, Filme, Gesellschaft |
+
+*West Side Story* (Leonard Bernstein, 1957) verlegt *Romeo und Julia* zu rivalisierenden Jugendbanden in New York. Von Andrew Lloyd Webber stammen *Cats* und *Das Phantom der Oper*.
+
+> Tipp: Szene beschreiben: Wer singt, in welcher Lage? Was macht das Orchester? Wird das Gefühl des Textes verstärkt oder steht die Musik dagegen?
+
+> Fehler: *Oper ist ein altes Musical.* Beide sind Musiktheater, aber mit eigener Herkunft, Stimme und Form.
+
+## Aufgaben
+? Arie oder Rezitativ? a) *Ein Bote berichtet schnell von der Schlacht.* b) *Die Königin singt lange von Rache.*
+! a) Rezitativ, b) Arie
+? Ordne von hoch nach tief: Bass, Sopran, Tenor, Alt.
+! Sopran, Alt, Tenor, Bass
+? Was ist ein Libretto?
+! Das Textbuch einer Oper oder eines Musicals.
+? Nenne drei Unterschiede zwischen Oper und Musical.
+! Zum Beispiel Gesangsstil, Mikrofon und Bedeutung von Tanz und Dialog.
+? Warum können in einem Ensemble vier Figuren gleichzeitig Verschiedenes singen, ohne dass Chaos entsteht?
+! Die Harmonien passen zusammen. So hört man mehrere Gefühle zugleich, was im Sprechtheater nicht möglich ist.
+? Im Orchester erklingt leise die Melodie des Schurken, während die Heldin fröhlich singt. Welche Technik ist das, und was bewirkt sie?
+! Ein Leitmotiv. Das Publikum ahnt Gefahr und weiß mehr als die Figur.
+
+## Karten
+- Rezitativ :: Sprechgesang, bringt die Handlung voran
+- Arie :: Sologesang, der Gefühle ausdrückt
+- Libretto :: Textbuch
+- Leitmotiv :: Kurzes Motiv für Figur, Ding oder Idee
+- Höchste und tiefste Männerstimme :: Tenor und Bass
+- West Side Story :: Musical von Bernstein nach Romeo und Julia
+- Komponist der Zauberflöte :: Wolfgang Amadeus Mozart, 1791
+
 # Die Fuge
 id: fuge
 bereich: Formen
@@ -814,6 +888,66 @@ Alles kommt wieder, aber mit einem entscheidenden Unterschied: Das zweite Thema 
 - Coda :: Schlussteil nach der Reprise
 - Unterschied Sonate und Sonatenhauptsatzform :: Mehrsätziges Werk und Bauplan eines einzelnen Satzes
 
+# Mozart, Beethoven, Schumann
+id: komponisten
+bereich: Musikgeschichte
+stufe: 5-9
+kurz: Leben und Werke wichtiger Komponistinnen und Komponisten und was ihre Zeit mit ihrer Musik zu tun hat.
+suche: Komponisten, Mozart, Beethoven, Bach, Haydn, Clara Schumann, Robert Schumann, Fanny Hensel, Mendelssohn, Wunderkind, Wiener Klassik, Romantik, Biografie
+verwandt: music/musikepochen, music/sonatenhauptsatzform, music/instrumente-orchester
+
+Einer spielte mit sechs vor der Kaiserin. Einer hörte seine berühmteste Sinfonie nie. Eine durfte ihre Stücke lange nicht unter eigenem Namen drucken.
+
+## Johann Sebastian Bach (1685 bis 1750)
+
+Organist und Kantor, zuletzt in Leipzig. Er schrieb für den Gottesdienst fast jede Woche eine Kantate. Werke: *Brandenburgische Konzerte*, *Matthäus-Passion*, *Das Wohltemperierte Klavier*. Epoche: **Barock**.
+
+## Wolfgang Amadeus Mozart (1756 bis 1791)
+
+Geboren in Salzburg. Als Wunderkind reiste er mit Vater Leopold und Schwester Maria Anna („Nannerl“) durch Europa. Sie war ebenfalls hochbegabt, musste als Erwachsene aber aufhören aufzutreten. 1781 brach Mozart mit seinem Dienstherrn und lebte frei in Wien. Er starb mit 35. Werke: *Die Zauberflöte*, *Eine kleine Nachtmusik*, über 40 Sinfonien. Epoche: **Klassik**.
+
+> Fehler: Dass Salieri Mozart vergiftet hat, ist eine Legende. Er starb an einer Krankheit, die man heute nicht mehr sicher bestimmen kann.
+
+## Ludwig van Beethoven (1770 bis 1827)
+
+Geboren in Bonn, ab 1792 in Wien. Mit Ende zwanzig bemerkte er, dass er schlechter hörte, am Ende war er taub. Er komponierte weiter, weil er Musik *innerlich* hörte. Seine *Eroica* wollte er Napoleon widmen und strich den Namen, als dieser sich zum Kaiser machte. Werke: 5. Sinfonie, *Mondscheinsonate*, 9. Sinfonie mit der *Ode an die Freude*, deren Melodie heute **Europahymne** ist. Zwischen **Klassik und Romantik**.
+
+## Zwei Frauen der Romantik
+
+- **Fanny Hensel** (1805 bis 1847), Schwester von Felix Mendelssohn, komponierte rund 450 Stücke. Einige erschienen zuerst unter dem Namen des Bruders, weil ihre Familie einen Beruf als Musikerin unpassend fand.
+- **Clara Schumann** (1819 bis 1896) war eine der berühmtesten Pianistinnen Europas, komponierte und ernährte nach der Erkrankung ihres Mannes **Robert** die große Familie durch Konzerte.
+
+## Musik und Zeit
+
+| | Barock | Klassik | Romantik |
+|---|---|---|---|
+| Wer bezahlt? | Kirche, Hof | Hof, zunehmend Publikum | Konzertpublikum, Verlage |
+| Ideal | Pracht, Ordnung | Klarheit, Ausgewogenheit | Gefühl, Fantasie |
+
+> Tipp: Für ein Referat: nicht nur Daten aufzählen. Wähle *ein* Stück, spiel 30 Sekunden vor und erkläre daran Zeit und Person.
+
+## Aufgaben
+? Wer komponierte die Melodie der Europahymne?
+! Ludwig van Beethoven, sie stammt aus der 9. Sinfonie.
+? Ordne nach Geburtsjahr: Beethoven, Clara Schumann, Bach, Mozart.
+! Bach (1685), Mozart (1756), Beethoven (1770), Clara Schumann (1819)
+? Wie konnte Beethoven taub komponieren?
+! Er kannte Klänge und Harmonien so gut, dass er sie sich beim Schreiben vorstellen konnte.
+? Warum kennt man weniger Komponistinnen als Komponisten?
+! Frauen durften oft nicht studieren, auftreten oder veröffentlichen. Ihre Werke wurden selten gedruckt und später wenig erforscht.
+? Welchen Vorteil und welches Risiko hatte Mozarts Schritt in die Freiheit?
+! Vorteil: Er konnte selbst entscheiden, was er schreibt. Risiko: kein festes Gehalt, sein Einkommen schwankte stark.
+? Beethoven strich Napoleons Namen. Was sagt das über seine politischen Ideale?
+! Er verehrte ihn als Vertreter von Freiheit und Gleichheit. Als Napoleon sich zum Kaiser machte, sah er diese Ideen verraten.
+
+## Karten
+- Mozart :: 1756 bis 1791, Salzburg und Wien, Die Zauberflöte
+- Beethoven :: 1770 bis 1827, Bonn und Wien, neun Sinfonien, später taub
+- Bach :: 1685 bis 1750, Barock, Kantor in Leipzig
+- Clara Schumann :: Pianistin und Komponistin der Romantik
+- Fanny Hensel :: Komponistin, Schwester von Felix Mendelssohn
+- Europahymne :: Melodie aus Beethovens 9. Sinfonie
+
 # Musikepochen im Überblick
 id: musikepochen
 bereich: Musikgeschichte
@@ -906,6 +1040,80 @@ Gleichzeitig entstehen Blues, Jazz, Rock und Hip-Hop, die den Alltag stärker pr
 - Rubato :: Freies Dehnen und Beschleunigen des Tempos
 - Atonalität :: Musik ohne Bezug auf einen Grundton
 - Barock endet um :: 1750, dem Todesjahr von J. S. Bach
+
+# Musik und Politik
+id: musik-und-politik
+bereich: Musikgeschichte
+stufe: 9-12
+kurz: Protestsong, Hymne und Propaganda: wie Musik überzeugt, manipuliert und verboten wird.
+suche: politische Musik, Protestsong, Propaganda, Nationalhymne, entartete Musik, Nationalsozialismus, DDR, Biermann, Schostakowitsch, Bob Dylan, Rechtsrock, Arbeiterlied
+verwandt: geschichte/ns-diktatur, music/rock-pop, deutsch/rede-analysieren, englisch/civil-rights
+
+1976 gab Wolf Biermann ein Konzert in Köln. Drei Tage später durfte er nicht mehr nach Hause in die DDR.
+
+## Wie Musik politisch wird
+
+- durch den **Text**: Forderung, Anklage, Spott
+- durch den **Anlass**: Eine Hymne beim Staatsakt wirkt anders als beim Fußball.
+- durch die **Musik selbst**: Marschrhythmus, Zitat, Bruch
+- durch **Umdeutung**: Ein unpolitisches Lied wird zum Zeichen.
+
+> Merke: Gemeinsames Singen macht aus Einzelnen eine Gruppe. Das nutzen Bewegungen für Freiheit genauso wie Diktaturen.
+
+## Protestsongs
+
+| Song | Zusammenhang |
+|---|---|
+| *We Shall Overcome* | US-Bürgerrechtsbewegung |
+| Bob Dylan, *Blowin’ in the Wind* (1962) | Fragen nach Krieg und Freiheit |
+| Billie Holiday, *Strange Fruit* (1939) | Lynchmorde an Schwarzen |
+| Nena, *99 Luftballons* (1983) | Angst vor dem Atomkrieg |
+
+Typisch: einfache Melodie, Refrain zum Mitsingen, wenige Akkorde, der Text im Vordergrund.
+
+## Musik in der Diktatur
+
+**Nationalsozialismus:** Die *Reichsmusikkammer* schloss jüdische und politisch unerwünschte Musiker aus. Jazz, Zwölftonmusik und Werke jüdischer Komponisten galten als *entartet*. Lieder der Hitlerjugend verbanden Lagerfeuer mit Kriegsbegeisterung. In Konzentrationslagern mussten Häftlinge zur Demütigung musizieren. Manche schrieben heimlich Lieder, die Mut machten, wie die *Moorsoldaten*.
+
+**Sowjetunion:** Dmitri Schostakowitsch wurde 1936 in der Parteizeitung scharf angegriffen und lebte in Angst. Forscher streiten, wie viel versteckte Kritik in seinen Werken steckt.
+
+**DDR:** Bands brauchten eine Spielerlaubnis. Nach Biermanns Ausbürgerung protestierten viele Künstler, einige gingen in den Westen.
+
+## Musik als Verführung heute
+
+Extremisten nutzen Musik gezielt, um Jugendliche zu erreichen, etwa Rechtsrock. Strafbare Titel werden verboten, jugendgefährdende indiziert.
+
+## So analysierst du
+
+1. **Kontext:** Wer, wann, für wen, bei welchem Anlass?
+2. **Text:** Aussage, Bilder, Wir-Gefühl, Feindbild
+3. **Musik:** Tempo, Rhythmus, Tonart, Besetzung
+4. **Verhältnis:** Unterstützt die Musik den Text, oder führt sie in die Irre?
+5. **Wirkung und Urteil**
+
+> Beispiel: Bruce Springsteens *Born in the U.S.A.* klingt wie eine Siegeshymne, erzählt aber vom Schicksal eines Vietnamveteranen. Politiker benutzten es trotzdem als Jubellied.
+
+## Aufgaben
+? Nenne drei Merkmale eines typischen Protestsongs.
+! Einfache Melodie, eingängiger Refrain, verständlicher Text mit klarer Botschaft.
+? Warum eignen sich Märsche für Propaganda?
+! Der gleichmäßige Rhythmus bringt alle in denselben Schritt. Man fühlt sich als Teil einer starken Masse, der Einzelne tritt zurück.
+? Was bedeutete *entartete Musik*?
+! Ein Kampfbegriff der Nationalsozialisten für Jazz, moderne Musik und Werke jüdischer Komponisten, um sie zu verbieten.
+? Warum fürchtete die DDR-Führung einen einzelnen Liedermacher?
+! Biermann war selbst Sozialist und kritisierte die Partei von innen. Seine Lieder wurden heimlich weitergegeben und waren schwer zu kontrollieren.
+? Analysiere kurz den Widerspruch in *Born in the U.S.A.*
+! Lautes Schlagzeug und hymnischer Refrain klingen stolz. Die Strophen schildern Armut, Krieg und Vernachlässigung. Wer nur den Refrain hört, versteht das Gegenteil.
+? Sollen Konzerthäuser Werke von Komponisten spielen, die Antisemiten waren, etwa Wagner?
+! Dafür: Werk und Person lassen sich unterscheiden, seine Musik ist einflussreich. Dagegen: Verletzung der Opfer, Missbrauch durch die Nationalsozialisten. Ein Mittelweg ist Aufführen mit kritischer Einordnung.
+
+## Karten
+- Protestsong :: Lied mit politischer Kritik, meist einfach und mitsingbar
+- Entartete Musik :: NS-Kampfbegriff gegen Jazz, Moderne und jüdische Komponisten
+- Ausbürgerung Biermanns :: 1976, löste Proteste von Künstlern in der DDR aus
+- Moorsoldaten :: Lied von Häftlingen eines frühen Konzentrationslagers
+- Strange Fruit :: Billie Holiday gegen Lynchmorde, 1939
+- Erste Frage bei der Analyse :: Wer, wann, für wen, zu welchem Anlass?
 
 # Songs untersuchen
 id: songaufbau
@@ -1066,3 +1274,207 @@ Rhythmisch prägt der **Shuffle** den Blues: Von zwei Achteln ist die erste län
 - Shuffle :: Erste Achtel länger als die zweite, etwa 2 zu 1
 - Turnaround :: V. Stufe im letzten Takt, führt zum Anfang zurück
 - Bluestonleiter in A :: a c d es e g a
+
+# Filmmusik
+id: filmmusik
+bereich: Populäre Musik
+stufe: 7-10
+kurz: Verstehen, wie Musik Szenen steuert: Underscoring, Mickey-Mousing, Mood-Technik und Leitmotiv erkennen.
+suche: Filmmusik, Soundtrack, Score, Underscoring, Mickey-Mousing, Mood-Technik, Leitmotiv, Kontrapunkt, diegetisch, John Williams, Hans Zimmer, Werbung, Stummfilm
+verwandt: music/musik-beschreiben, music/oper-musical, wirtschaft/werbung
+
+Schau eine gruselige Szene ohne Ton. Sie ist plötzlich nur noch ein Flur mit einer Tür.
+
+## Was Musik im Film kann
+
+- Stimmung erzeugen und Spannung steigern
+- auf Zeit und Ort hinweisen
+- Schnitte verbinden
+- zeigen, was eine Figur denkt oder was gleich passiert
+
+## Die Techniken
+
+| Technik | Erklärung | Beispiel |
+|---|---|---|
+| **Underscoring** (Paraphrase) | Musik untermalt genau das, was man sieht | schnelle Rhythmen zur Verfolgungsjagd |
+| **Mickey-Mousing** | jede Bewegung wird nachgemacht | Töne steigen beim Treppensteigen |
+| **Mood-Technik** (Polarisierung) | gibt einer neutralen Szene eine Stimmung | leere Straße, düstere Streicher |
+| **Leitmotiv** | feste Melodie für Figur oder Idee | zwei Töne für den Hai in *Der weiße Hai* |
+| **Kontrapunkt** | Musik widerspricht dem Bild | fröhliches Lied zu einer Kampfszene |
+
+## Aus welcher Welt?
+
+- **Diegetisch (im On):** Die Figuren hören die Musik, etwa aus dem Autoradio.
+- **Nicht diegetisch (im Off):** Nur das Publikum hört sie.
+
+**Score** heißt die eigens komponierte Musik, **Soundtrack** oft die Sammlung aller Stücke, auch bekannter Songs.
+
+## So wirken musikalische Mittel
+
+- schnelle, unregelmäßige Rhythmen: Unruhe
+- tiefe, lange Töne: Bedrohung
+- hohe, zitternde Streicher (*Tremolo*): Spannung
+- Blechbläser in Dur, große Sprünge: Held
+- plötzliche Stille: Schock
+
+> Merke: Diese Wirkungen sind zum Teil gelernt. In anderen Kulturen klingt *traurig* anders.
+
+## Von Klavier bis Computer
+
+Schon Stummfilme wurden live begleitet, das übertönte auch den Projektor. Bekannte Komponisten sind **John Williams** (*Star Wars*, *Harry Potter*) und **Hans Zimmer** (*Der König der Löwen*, *Fluch der Karibik 2*).
+
+In der **Werbung** arbeitet Musik ähnlich, nur kürzer. Ein *Jingle* soll sich mit der Marke verbinden.
+
+> Tipp: Übung: dieselbe Handyszene mit drei verschiedenen Musikstücken unterlegen und andere fragen, was passiert.
+
+## Aufgaben
+? Welche Technik? a) Zu jedem Schritt der Maus erklingt ein Ton. b) Ein Walzer läuft zu einer Explosion.
+! a) Mickey-Mousing, b) Kontrapunkt
+? Diegetisch oder nicht? Ein Pianist spielt in der Bar, in der die Szene spielt.
+! Diegetisch, die Figuren können ihn hören.
+? Wie würdest du eine einsame Raumstation musikalisch darstellen?
+! Zum Beispiel lange, leise Klänge, wenig Melodie, viel Hall, kaum Rhythmus.
+? Warum funktioniert das Motiv des weißen Hais, obwohl es nur aus zwei Tönen besteht?
+! Es ist tief, eng und wird immer schneller, wie ein näher kommender Herzschlag. Das Publikum verknüpft es mit dem Hai, auch wenn man ihn nicht sieht.
+? Was bewirkt Stille direkt nach lauter Musik?
+! Man wird aufmerksam und erwartet etwas. Der nächste Laut wirkt doppelt stark.
+? Beurteile: *Gute Filmmusik merkt man nicht.*
+! Dafür: Sie soll die Handlung stützen und nicht ablenken. Dagegen: Starke Themen machen Filme unvergesslich. Es hängt von der Aufgabe in der Szene ab.
+
+## Karten
+- Underscoring :: Musik untermalt das Gezeigte
+- Mickey-Mousing :: Musik ahmt jede Bewegung nach
+- Mood-Technik :: Musik gibt der Szene eine Stimmung
+- Kontrapunkt im Film :: Musik widerspricht dem Bild
+- Diegetische Musik :: Auch für die Figuren hörbar
+- Score :: Eigens für den Film komponierte Musik
+
+# Geschichte der Rock- und Popmusik
+id: rock-pop
+bereich: Populäre Musik
+stufe: 7-10
+kurz: Von Elvis bis Techno: Stile an Merkmalen erkennen und verstehen, was sie über ihre Zeit erzählen.
+suche: Rockmusik, Popmusik, Rock ’n’ Roll, Elvis, Beatles, Punk, Metal, Disco, Hip-Hop, Techno, Reggae, Grunge, Jugendkultur, Riff, Backbeat
+verwandt: music/blues, music/songaufbau, music/jazz
+
+1957 zeigte ein Fernsehsender Elvis nur von der Hüfte aufwärts. Seine Bewegungen galten als Skandal.
+
+## Die Wurzeln
+
+**Rock ’n’ Roll** entstand Anfang der 1950er-Jahre in den USA aus schwarzem *Rhythm and Blues* und weißer *Countrymusik*. Chuck Berry und Little Richard prägten ihn, Elvis Presley wurde der größte Star. Kennzeichen: Backbeat auf 2 und 4, zwölftaktiges Bluesschema, E-Gitarre.
+
+## Stationen
+
+| Zeit | Stil | Merkmale | Beispiele |
+|---|---|---|---|
+| 1960er | Beat | vier Musiker, eingängige Melodien, mehrstimmig | The Beatles |
+| um 1970 | Hardrock, Metal | verzerrte Gitarren, **Riffs**, laut | Led Zeppelin, Black Sabbath |
+| 1970er | Reggae | Betonung auf dem Offbeat | Bob Marley |
+| ab 1976 | Punk | drei Akkorde, schnell, roh | Ramones, Sex Pistols |
+| 1970er | Disco | Bassdrum auf jedem Schlag | Donna Summer |
+| ab 1973 | Hip-Hop | Rap, Beats, Samples, DJ | Grandmaster Flash |
+| ab 1980er | House, Techno | elektronisch, 120 bis 150 bpm | Szene in Chicago, Detroit, Berlin |
+| um 1990 | Grunge | leise Strophe, lauter Refrain | Nirvana |
+
+Ein **Riff** ist ein kurzes, wiederholtes Motiv, oft von der Gitarre.
+
+## Musik und Jugend
+
+Neue Stile grenzen sich ab: von Eltern, von Erfolgsmusik, von der Politik. Punk antwortete auf Arbeitslosigkeit und auf immer kompliziertere Rockmusik mit *Mach es selbst*. Hip-Hop entstand auf Partys in der New Yorker Bronx und erzählte vom Leben dort. Meist folgt danach: Die Industrie entdeckt den Stil, er wird Mode.
+
+## Wie sich Technik auswirkt
+
+Verstärker machten Gitarren laut, Synthesizer und Drumcomputer schufen neue Klänge, **Sampling** baut aus alten Aufnahmen neue Stücke. Streaming belohnt kurze Intros, weil Hörer schnell weiterklicken.
+
+> Tipp: Beim Erkennen helfen drei Fragen: Wo sitzt die Betonung? Welche Instrumente? Wie wird gesungen?
+
+> Fehler: *Pop* ist kein einzelner Stil. Das Wort meint Musik für ein großes Publikum und nimmt aus allen Stilen, was gerade passt.
+
+## Aufgaben
+? Aus welchen zwei Richtungen entstand Rock ’n’ Roll?
+! Aus Rhythm and Blues und Countrymusik.
+? Was ist ein Riff?
+! Ein kurzes, einprägsames, ständig wiederholtes Motiv.
+? Welcher Stil? a) Drei Akkorde, sehr schnell, geschriener Gesang. b) Gitarre spielt nur auf die unbetonten Zeiten, ruhiges Tempo.
+! a) Punk, b) Reggae
+? Techno mit 130 bpm: Wie viele Schläge hat ein Stück von sechs Minuten?
+! $130 \cdot 6 = 780$
+? Warum nannten viele Eltern Rock ’n’ Roll gefährlich?
+! Er war laut, körperlich und brach Tabus. In den USA kam hinzu, dass schwarze und weiße Jugendliche dieselbe Musik hörten, was Rassisten ablehnten.
+? Ein Song benutzt vier Sekunden aus einem alten Stück. Was muss man rechtlich beachten?
+! Für das Sample braucht man in der Regel Erlaubnis der Rechteinhaber, sowohl für die Komposition als auch für die Aufnahme.
+
+## Karten
+- Backbeat :: Betonung auf 2 und 4
+- Riff :: Kurzes, wiederholtes Motiv
+- Sampling :: Ausschnitte aus Aufnahmen in neuen Stücken verwenden
+- Merkmale von Punk :: Schnell, roh, wenige Akkorde
+- Ursprung des Hip-Hop :: Partys in der Bronx, New York, ab 1973
+- Reggae :: Stil aus Jamaika mit Betonung auf dem Offbeat
+
+# Jazz
+id: jazz
+bereich: Populäre Musik
+stufe: 8-12
+kurz: Swing, Improvisation und Form erklären und die wichtigsten Jazzstile von New Orleans bis Fusion einordnen.
+suche: Jazz, Swing, Bebop, New Orleans, Improvisation, Louis Armstrong, Duke Ellington, Charlie Parker, Miles Davis, Synkope, Offbeat, Ragtime, Cool Jazz, Standard, Chorus
+verwandt: music/blues, music/akkorde-und-kadenz, music/rock-pop, englisch/civil-rights
+
+Vier Musiker, ein Lied, kein Notenblatt für die Soli. Morgen klingt dasselbe Stück anders.
+
+## Woher er kommt
+
+Um 1900 trafen in **New Orleans** viele Einflüsse zusammen: Blues, Spirituals und Worksongs der Schwarzen Bevölkerung, Ragtime, europäische Marschmusik und Harmonik. Jazz ist vor allem eine Schöpfung schwarzer Musikerinnen und Musiker, die zugleich unter Rassentrennung litten.
+
+## Was ihn ausmacht
+
+- **Swing:** Achtel werden ungleich gespielt, lang und kurz.
+- **Offbeat und Synkopen:** Betonungen liegen neben dem Grundschlag. Betont werden oft 2 und 4.
+- **Improvisation:** Erfinden im Moment, aber über festgelegte Akkorde
+- **Blue Notes** und persönliche Tongebung
+- **Call and Response:** Frage und Antwort
+
+## Der Ablauf
+
+Thema (alle), dann mehrere Soli, dann wieder Thema. Ein Durchgang durch die Akkordfolge heißt **Chorus**. Häufig sind der zwölftaktige Blues und die 32-taktige Form **AABA**. Bekannte Stücke, die alle kennen, heißen **Standards**.
+
+**Rhythmusgruppe:** Schlagzeug, Bass, Klavier oder Gitarre. Dazu Melodieinstrumente wie Trompete und Saxofon.
+
+## Die Stile
+
+| Stil | Zeit | Kennzeichen | Namen |
+|---|---|---|---|
+| New Orleans, Dixieland | ab etwa 1900 | alle improvisieren zusammen | Louis Armstrong |
+| Swing | 1930er | Big Band, tanzbar | Duke Ellington, Benny Goodman |
+| Bebop | 1940er | kleine Gruppe, sehr schnell | Charlie Parker, Dizzy Gillespie |
+| Cool Jazz | ab etwa 1950 | ruhiger, weicher Klang | Miles Davis |
+| Free Jazz | ab etwa 1960 | löst feste Harmonie und Takt auf | Ornette Coleman |
+| Fusion | ab etwa 1970 | mit Rock und E-Instrumenten | Herbie Hancock |
+
+In Deutschland verfemten die Nationalsozialisten Jazz als *entartet*. Jugendliche der *Swingjugend* hörten ihn trotzdem und wurden verfolgt.
+
+> Fehler: *Improvisieren heißt spielen, was man will.* Man folgt der Akkordfolge, hört aufeinander und nutzt geübte Bausteine.
+
+## Aufgaben
+? In welcher Stadt entstand der Jazz?
+! In New Orleans.
+? Was bedeutet Improvisation?
+! Musik im Moment des Spielens erfinden, meist über eine feste Akkordfolge.
+? Auf welche Zählzeiten klatscht man im Jazz typischerweise?
+! Auf 2 und 4.
+? Du hörst eine große Bläserbesetzung, tanzbar, mit klar arrangierten Teilen. Welcher Stil?
+! Swing, gespielt von einer Big Band.
+? Warum gilt Bebop als Wendepunkt?
+! Jazz wurde von Tanz- zu Zuhörmusik: kleine Gruppen, hohes Tempo, komplizierte Harmonien, die Solisten im Mittelpunkt.
+? Wie viele Takte hat ein Stück in AABA mit je acht Takten, und wie viele nach drei Chorussen?
+! 32 Takte, nach drei Chorussen 96.
+? Erkläre, warum ausgerechnet Jazz in Diktaturen verboten wurde.
+! Er stand für Individualität, Freiheit und afroamerikanische Kultur. Das widersprach Rassenideologie und Gleichschritt.
+
+## Karten
+- Swing (Spielweise) :: Achtel werden ungleich lang gespielt
+- Chorus im Jazz :: Ein Durchgang durch das Akkordschema
+- Standard :: Bekanntes Stück, das zum gemeinsamen Repertoire gehört
+- Bebop :: Schneller, komplexer Stil der 1940er, Charlie Parker
+- Rhythmusgruppe :: Schlagzeug, Bass, Klavier oder Gitarre
+- Offbeat :: Betonung zwischen oder neben den Grundschlägen

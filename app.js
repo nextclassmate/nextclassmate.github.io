@@ -477,7 +477,7 @@ function applyTheme() {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   document.documentElement.dataset.accent = state.settings.accent || 'tinte';
   document.documentElement.classList.toggle('gross', !!state.settings.gross);
-  $('meta[name="theme-color"]').setAttribute('content', dark ? '#111316' : '#ffffff');
+  tagLeiste();
 }
 darkQuery.addEventListener('change', applyTheme);
 
@@ -486,8 +486,12 @@ darkQuery.addEventListener('change', applyTheme);
 let currentView = 'today';
 
 // Welcher Punkt in der Leiste zu welcher Seite gehört
-const NAV_GROUP = { homework: 'timetable', events: 'timetable', grades: 'timetable', cards: 'ueben', tages: 'ueben', spiele: 'ueben', probieren: 'ueben', fokus: 'ueben', rewards: 'ueben' };
-const isPractice = (name) => ['cards', 'tages', 'spiele', 'probieren'].includes(name);
+// Vier Hauptbereiche: Heute, Lernen, Plan und Profil. Jede Seite gehört zu genau einem davon
+const NAV_PLAN = ['timetable', 'homework', 'events', 'grades'], NAV_PROFIL = ['profil', 'klasse', 'rewards', 'settings'];
+const navGroup = (name) => name === 'today' ? 'today' : NAV_PLAN.includes(name) ? 'timetable' : NAV_PROFIL.includes(name) ? 'profil' : 'wissen';
+// Unterseiten: wohin der Pfeil oben links zurückführt
+const NAV_ZURUECK = { calc: 'werkzeuge', fokus: 'werkzeuge', font: 'werkzeuge', spiele: 'werkzeuge', klasse: 'profil', rewards: 'profil', settings: 'profil' };
+const isPractice = (name) => ['tages', 'probieren'].includes(name);
 let navReady = false; // erst nach dem Start wandern Seitenwechsel in den Verlauf, damit „Zurück“ funktioniert
 const viewHash = (name) => `#${name === 'wissen' && typeof wissenHash === 'function' ? wissenHash() : name === 'probieren' && typeof probierenHash === 'function' ? probierenHash() : name}`;
 function showView(name) {
@@ -495,18 +499,19 @@ function showView(name) {
   currentView = name;
   const v = $(`#view-${name}`);
   $$('.view').forEach((x) => (x.hidden = x !== v));
-  $$('.nc-tabs button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === (NAV_GROUP[name] || name)));
-  $$('.nc-nav button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === (['cards', 'tages'].includes(name) ? 'ueben' : name)));
-  $('.nc-nav [data-go="rechner"]').classList.toggle('active', name === 'calc');
-  closeMenu();
+  const bereich = navGroup(name);
+  $$('.nc-tabs button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === bereich));
+  $$('.nc-nav button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === (NAV_ZURUECK[name] ? name : bereich)));
   $('#view-title').textContent = v.dataset.title;
   document.body.dataset.view = name;
-  $('#add-btn').hidden = !(name === 'homework' || name === 'events' || name === 'today' || name === 'cards');
+  $('#add-btn').hidden = !(name === 'homework' || name === 'events' || name === 'cards');
+  $('#plan-edit').hidden = name !== 'timetable' || !hasOwnPlan();
   $('#coin-btn').hidden = !['rewards', 'spiele', 'tages'].includes(name);
-  $('#top-back').hidden = true;
+  $('#top-back').hidden = !NAV_ZURUECK[name];
+  $('#settings-btn').hidden = name !== 'today';
   const h = viewHash(name);
   try { if (location.hash !== h) history[navReady ? 'pushState' : 'replaceState'](null, '', h); } catch (e) { /* egal */ }
-  render();
+  render(); tagLeiste();
   window.scrollTo(0, 0);
 }
 // Adresse öffnen: #homework, #wissen/mathe oder #wissen/mathe/pythagoras
@@ -520,21 +525,7 @@ function openHash(hash) {
 }
 window.addEventListener('popstate', () => { navReady = false; if (!openHash(location.hash)) showView('today'); navReady = true; });
 
-/* Menü: am Computer immer links, auf dem Handy als ganze Seite */
-const menuWide = () => window.matchMedia('(min-width: 1000px)').matches;
-function applyMenu(open) {
-  $('#side-menu').classList.toggle('open', open);
-  document.body.classList.toggle('menu-open', open);
-  $('#side-scrim').hidden = !open;
-  $('#tab-menu').setAttribute('aria-expanded', String(open));
-}
-function openMenu() { if (menuWide()) return; applyMenu(true); buzz(5); }
-function closeMenu() { applyMenu(false); }
-function toggleMenu() { if ($('#side-menu').classList.contains('open')) closeMenu(); else openMenu(); }
-// Nur bei neuer Breite: Auf dem Handy ändert schon die ein- und ausfahrende Browserleiste die Höhe, das darf das Menü nicht schließen
-let menuW = window.innerWidth;
-window.addEventListener('resize', () => { if (window.innerWidth === menuW) return; menuW = window.innerWidth; closeMenu(); });
-// Konto oben im Menü
+// Konto unten in der Seitenleiste
 function renderMenuAccount() {
   const a = getAuth(), acc = a && a.mode === 'account';
   const name = state.profile?.name || (acc ? a.username : 'Gast');
@@ -542,16 +533,13 @@ function renderMenuAccount() {
   $('#sm-acc-name').textContent = name;
   $('#sm-acc-user').textContent = acc ? `@${a.username}` : 'Nur auf diesem Gerät';
 }
-$('#sm-account').addEventListener('click', () => { showView('settings'); setTimeout(() => $('#account-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); });
-$('#sm-toggle').addEventListener('click', closeMenu);
-$('#tab-menu').addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(); });
-$('#side-scrim').addEventListener('click', closeMenu);
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#side-menu').classList.contains('open')) closeMenu(); });
-$$('.nc-nav button[data-view], .nc-tabs button[data-view]').forEach((b) => b.addEventListener('click', () => {
+$('#sm-account').addEventListener('click', () => showView('profil'));
+$$('.nc-nav button[data-view]:not([data-view="calc"]), .nc-tabs button[data-view]').forEach((b) => b.addEventListener('click', () => {
   if (b.dataset.view === 'wissen' && typeof wissenOpen === 'function') wissenOpen(); else showView(b.dataset.view);
 }));
-$$('.nc-nav button[data-fach]').forEach((b) => b.addEventListener('click', () => wissenOpen(b.dataset.fach)));
-$('.nc-nav [data-go="rechner"]').addEventListener('click', () => { if (typeof calc !== 'undefined' && calc.mode === 'sprint') { calc.mode = 'calc'; saveCalc?.(); } showView('calc'); });
+// Rechner immer mit dem Taschenrechner öffnen, nicht mit einer angefangenen Kopfrechen-Runde
+function rechnerAuf(teil) { if (teil) { calc.mode = teil; saveCalc(); } else if (calc.mode === 'sprint') { calc.mode = 'calc'; saveCalc(); } showView('calc'); }
+$('.nc-nav [data-view="calc"]').addEventListener('click', () => rechnerAuf());
 $('#settings-btn').addEventListener('click', () => showView('settings'));
 $$('.set-go').forEach((b) => b.addEventListener('click', () => showView(b.dataset.go)));
 // Gutschein-Codes (Beta: zum Testen; vor dem Start entfernen)
@@ -625,10 +613,12 @@ function render() {
   renderSubjectOptions();
   renderHolidays();
   if (currentView === 'today') renderToday();
+  if (currentView === 'profil') renderProfil();
+  if (currentView === 'werkzeuge') renderWerkzeuge();
   if (currentView === 'wissen' && typeof renderWissen === 'function') renderWissen();
   if (currentView === 'ueben' && typeof renderUeben === 'function') renderUeben();
   if (currentView === 'timetable') renderTimetable();
-  if (currentView === 'homework') { renderHomework(); renderHwFocus(); }
+  if (currentView === 'homework') renderHomework();
   if (currentView === 'events') renderEvents();
   if (currentView === 'settings') renderSettings();
   if (currentView === 'grades') renderGrades();
@@ -674,6 +664,24 @@ let ttWeek = null; // welche Woche im Stundenplan angezeigt wird (A/B)
 // Kurze Namen, damit auf dem Handy alle fünf Tage nebeneinander passen
 const SUBJECT_SHORT = { Geschichte: 'Gesch.', Französisch: 'Franz.', Religion: 'Reli', Informatik: 'Info', Geografie: 'Geo', Geographie: 'Geo', Erdkunde: 'Erdk.', Spanisch: 'Span.', Wirtschaft: 'Wirt.', Philosophie: 'Philo', Sozialkunde: 'Sozi', Naturwissenschaften: 'Nawi', Gesellschaftslehre: 'GL', 'Politik/Wirtschaft': 'PoWi', Klassenrat: 'Kl.rat', Förderunterricht: 'Förder', Mathematik: 'Mathe', Biologie: 'Bio', Technik: 'Tech.', Italienisch: 'Ital.', Russisch: 'Russ.', Arbeitslehre: 'AL', Hauswirtschaft: 'HaWi', Schwimmen: 'Schw.' };
 const subjectShort = (n) => SUBJECT_SHORT[n] || (n.length > 8 ? `${n.slice(0, 6)}.` : n);
+let ttTag = null; // Tag in der Tagesansicht
+// Ein Tag als Liste: Uhrzeit, Fach, Raum und Lehrkraft in ganzer Breite
+function ttTagesplan(week) {
+  const heute = weekdayIndex(new Date()), tag = ttTag ?? (heute < state.settings.days ? heute : 0), jetzt = nowMinutes(), live = tag === heute && (!week || week === weekOf(new Date()));
+  const zeilen = [];
+  state.periods.forEach((p, i) => {
+    const l = lessonAt(tag, i, week); if (l && l.start < i) return;
+    const c = l?.cell?.subject ? l.cell : null, t = l ? lessonTimes(l) : periodTime(tag, i), an = live && c && jetzt >= toMinutes(t.start) && jetzt < toMinutes(t.end);
+    zeilen.push(el('li', {}, el('button', { type: 'button', class: `tg ${c ? '' : 'frei'} ${an ? 'now' : ''}`, style: c ? `--c:${subjectColor(c.subject)}` : null, onclick: () => openLesson(tag, i) },
+      el('span', { class: 'tl-time' }, el('b', {}, t.start), el('span', {}, t.end)),
+      el('span', { class: 'tg-t' }, el('b', {}, c ? c.subject : 'Frei'), el('small', {}, c ? [c.room && (/^(raum|halle)/i.test(c.room) ? c.room : `Raum ${c.room}`), c.teacher, l.span === 2 && 'Doppelstunde'].filter(Boolean).join(' · ') || `${lessonLabel(l)} Stunde` : 'Fach eintragen')),
+      an ? el('span', { class: 'ui-chip' }, 'Jetzt') : uiIcon(c ? 'chevron-right' : 'plus', 'ui-chev'))));
+  });
+  // Freie Stunden nach der letzten Stunde braucht niemand zu sehen
+  const letzte = zeilen.reduce((n, z, i) => ($('.frei', z) ? n : i), -1);
+  return [el('div', { class: 'tg-tage', role: 'tablist', 'aria-label': 'Wochentag' }, Array.from({ length: state.settings.days }, (_, d) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(d === tag), 'aria-label': DAY_NAMES[d], class: `${d === tag ? 'active' : ''} ${d === heute ? 'heute' : ''}`, onclick: () => { ttTag = d; renderTimetable(); } }, DAY_SHORT[d]))),
+    el('ul', { class: 'ui-group tg-liste' }, zeilen.slice(0, Math.max(letzte + 2, 2)))];
+}
 function renderTimetable() {
   const box = $('#timetable');
   const days = state.settings.days;
@@ -689,8 +697,12 @@ function renderTimetable() {
     }, `${w}-Woche${w === current ? ' (jetzt)' : ''}`)));
   }
   const empty = !Object.values(state.timetable).some((c) => c && c.subject);
-  $('#tt-start').hidden = !empty; $('#tt-tools').hidden = empty; $('#tt-grid-wrap').hidden = empty; $('#tt-foot').hidden = empty;
+  $('#tt-start').hidden = !empty; $('#plan-edit').hidden = empty || currentView !== 'timetable'; $('#tt-ansicht').hidden = empty; $$('.tt-foot, .tt-mehr').forEach((x) => { x.hidden = empty; });
   renderTimetableSettings();
+  const tagweise = !empty && state.settings.planAnsicht === 'tag';
+  $('#tt-tag').hidden = !tagweise; $('#tt-grid-wrap').hidden = empty || tagweise;
+  $$('#tt-ansicht button').forEach((b) => { const an = (b.dataset.ansicht === 'tag') === tagweise; b.classList.toggle('active', an); b.setAttribute('aria-selected', String(an)); });
+  if (tagweise) { $('#tt-tag').replaceChildren(...ttTagesplan(ttWeek)); return; }
   if (empty) { box.replaceChildren(); return; }
   // Raster: je Stunde eine Zeile, dazwischen eine Pausenzeile. Blöcke laufen über drei Zeilen
   const at = (r, c, rs = 1, cs = 1) => `grid-area:${r}/${c}/span ${rs}/span ${cs};`;
@@ -735,7 +747,7 @@ function eventItem(e) {
   const tage = daysBetween(todayIso(), e.date), art = EVENT_TYPES[e.type] || 'Termin', themen = topicsOf(e).join(', ');
   // Der eigene Name zählt nur, wenn er mehr sagt als Art und Fach
   const eigen = e.title && ![art, `${art} ${e.subject}`, `${art}: ${e.subject}`].includes(e.title) ? e.title : '';
-  return el('li', {}, el('button', { type: 'button', class: 'ev', onclick: () => openEvent(e) }, e.subject ? hwBild(e.subject) : el('img', { class: 'hw-bild', src: 'img/szene/termin.webp', alt: '' }),
+  return el('li', {}, el('button', { type: 'button', class: 'ev', onclick: () => openEvent(e) }, e.subject ? hwBild(e.subject) : el('span', { class: 'fz hw-bild' }, uiIcon('calendar-days')),
     el('span', { class: 'ev-t' }, el('b', {}, [e.subject, eigen || art].filter(Boolean).join(': ')), el('span', {}, formatDate(e.date)), themen && el('span', {}, themen)),
     tage >= 0 && el('span', { class: `bald-n ${tage < 4 ? 'nah' : ''}` }, el('b', {}, tage === 0 ? 'heute' : tage), tage > 0 && el('i', {}, tage === 1 ? 'Tag' : 'Tage'))));
 }
@@ -746,7 +758,7 @@ function renderEvents() {
   const upcoming = state.events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
   const past = state.events.filter((e) => e.date < today).sort((a, b) => b.date.localeCompare(a.date));
   if (!upcoming.length && !past.length) {
-    box.replaceChildren(...drTermine(), ...drFerienListe());
+    box.replaceChildren(el('div', { class: 'ev-seite' }, el('div', { class: 'ev-links' }, drTermine()), evKalender()), ...drFerienListe());
     return;
   }
   const parts = [];
@@ -762,29 +774,45 @@ function renderEvents() {
     }
     ul.append(eventItem(e));
   }
-  if (!upcoming.length) parts.push(el('div', { class: 'empty-state' }, 'Keine kommenden Termine.'));
+  if (!upcoming.length) parts.push(leerStand('calendar-days', 'Keine Termine.', 'In nächster Zeit steht nichts an.'));
   if (past.length) {
     parts.push(el('details', { class: 'hw-fertig' }, el('summary', {}, `Vergangen (${past.length})`, uiIcon('chevron-down')), el('ul', { class: 'ev-list' }, past.slice(0, 20).map(eventItem))));
   }
   box.replaceChildren(el('div', { class: 'ev-seite' }, el('div', { class: 'ev-links' }, parts), evKalender()), ...drFerienListe());
 }
-// Monat auf einen Blick: Punkte für Tests und Hausaufgaben, ein Tipp auf einen Tag trägt dort etwas ein
-let evMonat = 0;
+// Kalender: Monat mit Punkten oder Woche mit allem, was ansteht. Ein Tipp auf einen Tag zeigt ihn oder trägt dort etwas ein
+let evMonat = 0, evWoche = 0;
 function evKalender() {
-  const heute = parseIso(todayIso()), erster = new Date(heute.getFullYear(), heute.getMonth() + evMonat, 1, 12);
+  const wochen = state.settings.kalenderAnsicht === 'woche', neu = () => $('.ev-kal').replaceWith(evKalender());
+  const mo = addDays(mondayOf(new Date()), 7 * evWoche), heute = parseIso(todayIso()), erster = new Date(heute.getFullYear(), heute.getMonth() + evMonat, 1, 12), kurz = (d) => d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' });
+  const blatt = (n) => { if (wochen) evWoche += n; else evMonat += n; neu(); };
+  const pfeil = (n, icon) => el('button', { type: 'button', class: 'ev-pfeil', 'aria-label': `${wochen ? 'Woche' : 'Monat'} ${n < 0 ? 'zurück' : 'vor'}`, onclick: () => blatt(n) }, uiIcon(icon));
+  return el('aside', { class: 'card ev-kal', 'aria-label': 'Kalender' },
+    el('div', { class: 'segmented', role: 'tablist' }, [['monat', 'Monat'], ['woche', 'Woche']].map(([k, n]) => el('button', { type: 'button', role: 'tab', 'aria-selected': String((k === 'woche') === wochen), class: (k === 'woche') === wochen ? 'active' : '', onclick: () => { state.settings.kalenderAnsicht = k; save(); neu(); } }, n))),
+    el('div', { class: 'ev-kopf' }, el('b', {}, wochen ? `${kurz(mo)} bis ${kurz(addDays(mo, 6))}` : erster.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' })), pfeil(-1, 'chevron-left'), pfeil(1, 'chevron-right')),
+    ...(wochen ? [evWochenliste(mo)] : evMonatsblatt(erster)));
+}
+const evAm = (d) => [state.events.filter((e) => e.date === d), state.homework.filter((h) => h.due === d && !h.done)];
+function evMonatsblatt(erster) {
   const leer = (erster.getDay() + 6) % 7, tage = new Date(erster.getFullYear(), erster.getMonth() + 1, 0).getDate();
-  const iso = (t) => `${erster.getFullYear()}-${String(erster.getMonth() + 1).padStart(2, '0')}-${String(t).padStart(2, '0')}`;
-  const weiter = (n, name, icon) => el('button', { type: 'button', class: 'ev-pfeil', 'aria-label': name, onclick: () => { evMonat += n; $('.ev-kal').replaceWith(evKalender()); } }, uiIcon(icon));
   const zelle = (t) => {
-    const d = iso(t), ev = state.events.filter((e) => e.date === d), ha = state.homework.filter((h) => h.due === d && !h.done);
+    const d = iso(new Date(erster.getFullYear(), erster.getMonth(), t, 12)), [ev, ha] = evAm(d);
     const text = [...ev.map((e) => e.title || e.subject), ha.length && `${ha.length} Hausaufgabe${ha.length > 1 ? 'n' : ''}`].filter(Boolean).join(', ');
     return el('button', { type: 'button', class: [d === todayIso() && 'heute', d < todayIso() && 'vorbei', ev.length && 'voll'].filter(Boolean).join(' '), title: text, 'aria-label': `${t}. ${erster.toLocaleDateString('de-DE', { month: 'long' })}${text ? ': ' + text : ''}`, onclick: () => (ev.length ? openEvent(ev[0]) : openEvent(null, { date: d })) },
       String(t), el('i', {}, ev.slice(0, 3).map((e) => el('u', { style: `background:${subjectColor(e.subject)}` })), ha.length ? el('u', { class: 'ha' }) : null));
   };
-  return el('aside', { class: 'ev-kal', 'aria-label': 'Kalender' },
-    el('div', { class: 'ev-kopf' }, el('b', {}, erster.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' })), weiter(-1, 'Monat zurück', 'chevron-left'), weiter(1, 'Monat vor', 'chevron-right')),
-    el('div', { class: 'ev-tage' }, ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map((t) => el('span', {}, t)), Array.from({ length: leer }, () => el('span')), Array.from({ length: tage }, (_, i) => zelle(i + 1))),
-    el('p', { class: 'ev-legende' }, el('u', {}), 'Test oder Termin', el('u', { class: 'ha' }), 'Hausaufgabe'));
+  return [el('div', { class: 'ev-tage' }, DAY_SHORT_ALLE.map((t) => el('span', {}, t)), Array.from({ length: leer }, () => el('span')), Array.from({ length: tage }, (_, i) => zelle(i + 1))),
+    el('p', { class: 'ev-legende' }, el('u', {}), 'Test oder Termin', el('u', { class: 'ha' }), 'Hausaufgabe')];
+}
+const DAY_SHORT_ALLE = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+function evWochenliste(mo) {
+  return el('ul', { class: 'ev-woche' }, DAY_SHORT_ALLE.map((name, i) => {
+    const d = iso(addDays(mo, i)), [ev, ha] = evAm(d);
+    const eintrag = (fach, text, auf) => el('button', { type: 'button', class: 'ev-e', style: `--c:${subjectColor(fach)}`, onclick: auf }, el('b', {}, fach || 'Termin'), text);
+    return el('li', { class: d === todayIso() ? 'heute' : '' }, el('span', { class: 'ev-d' }, name, el('b', {}, parseIso(d).getDate())),
+      el('div', {}, ev.map((e) => eintrag(e.subject, e.title || EVENT_TYPES[e.type] || 'Termin', () => openEvent(e))), ha.map((h) => eintrag(h.subject, h.text || 'Hausaufgabe', () => openHomework(h)))),
+      el('button', { type: 'button', class: 'ev-pfeil', 'aria-label': `Termin am ${formatDate(d)} eintragen`, onclick: () => openEvent(null, { date: d }) }, uiIcon('plus')));
+  }));
 }
 
 /* Einstellungen */
@@ -841,6 +869,7 @@ $$('#theme-switch button').forEach((b) => b.addEventListener('click', () => {
   state.settings.theme = b.dataset.theme;
   save(); applyTheme(); renderSettings();
 }));
+$$('#tt-ansicht button').forEach((b) => b.addEventListener('click', () => { state.settings.planAnsicht = b.dataset.ansicht; ttTag = null; save(); renderTimetable(); }));
 $$('#days-switch button').forEach((b) => b.addEventListener('click', () => {
   state.settings.days = Number(b.dataset.days);
   save(); render();
@@ -890,6 +919,13 @@ function setupDialog(dlg, onAction) {
   });
   // Tippen neben den Dialog schließt ihn
   dlg.addEventListener('click', (e) => { if (e.target === dlg && dlg.id !== 'dlg-focus') dlg.close(); });
+}
+
+// Fehler direkt im Formular zeigen; false hält den Dialog offen
+function dlgFehler(f, text, feld) {
+  const p = $('.dlg-fehler', f); p.textContent = text; p.hidden = !text;
+  if (text) { feld.setAttribute('aria-invalid', 'true'); feld.focus(); feld.addEventListener('input', () => { feld.removeAttribute('aria-invalid'); p.hidden = true; }, { once: true }); }
+  return !text;
 }
 
 /* Stundenplan-Feld */
@@ -1121,7 +1157,7 @@ function setHwKind(f, kind) {
   $$('#hw-kind button').forEach((b) => b.classList.toggle('active', b.dataset.kind === kind));
   $('#homework-title').textContent = editingHomework ? (vt ? 'Vortrag bearbeiten' : 'Hausaufgabe bearbeiten') : (vt ? 'Neuer Vortrag' : 'Neue Hausaufgabe');
   $('#hw-text-label').textContent = vt ? 'Thema' : 'Aufgabe';
-  f.text.placeholder = vt ? 'z. B. Die Französische Revolution' : 'z. B. Buch S. 42, Nr. 3';
+  f.text.placeholder = vt ? 'Zum Beispiel Die Französische Revolution' : 'Zum Beispiel Buch S. 42, Nr. 3';
   $('#hw-due-label').textContent = vt ? 'Vortrag am' : 'Fällig am';
   $('#vt-plan').hidden = !vt || !!(editingHomework && editingHomework.steps);
   renderVtPreview(f);
@@ -1151,7 +1187,8 @@ function openHomework(h = null, preset = null) {
   f.due.value = h ? h.due : (preset?.due || iso(addDays(new Date(), 1)));
   f.due.dataset.touched = h || preset?.due ? '1' : '';
   $('#homework-due-hint').textContent = '';
-  renderHwChips(f); renderDueChips(f);
+  renderHwChips(f); renderDueChips(f); dlgFehler(f, '');
+  $('.dlg-mehr', f).open = !!(h?.kind || preset?.kind || state.settings.toCal);
   dlgHomework.showModal();
   setHwKind(f, h ? (h.kind || '') : (preset?.kind || ''));
   if (preset?.subject) f.text.focus();
@@ -1198,7 +1235,7 @@ setupDialog(dlgHomework, (action, f) => {
   if (action !== 'save') return;
   const text = f.text.value.trim();
   const subjectRaw = f.subject.value.trim();
-  if (!text && !subjectRaw) return;
+  if (!text && !subjectRaw) return dlgFehler(f, 'Trag mindestens ein Fach oder eine Aufgabe ein.', f.subject);
   const existing = Object.keys(state.subjects).find((s) => s.toLowerCase() === subjectRaw.toLowerCase());
   const subject = existing || subjectRaw;
   ensureSubject(subject);
@@ -1231,6 +1268,7 @@ function openEvent(e = null, preset = null) {
   f.subject.value = e ? e.subject : (preset?.subject || '');
   f.date.value = e ? e.date : (preset?.date || iso(addDays(new Date(), 7)));
   f.note.value = e ? e.note || '' : '';
+  dlgFehler(f, ''); $('.dlg-mehr', f).open = !!state.settings.toCal || !!e && ![EVENT_TYPES[e.type], `${EVENT_TYPES[e.type]} ${e.subject}`].includes(e.title);
   drEventThemen(); dlgEvent.showModal();
 }
 /* ---------- Kalender: Tests und Hausaufgaben in den eigenen Kalender ---------- */
@@ -1282,6 +1320,8 @@ setupDialog(dlgEvent, (action, f) => {
   }
   if (action !== 'save') return;
   const subjectRaw = f.subject.value.trim();
+  if (!subjectRaw && !f.title.value.trim()) return dlgFehler(f, 'Trag ein Fach oder unter „Weitere Angaben“ einen Titel ein.', f.subject);
+  if (!f.date.value) return dlgFehler(f, 'Wähle ein Datum.', f.date);
   const existing = Object.keys(state.subjects).find((s) => s.toLowerCase() === subjectRaw.toLowerCase());
   const subject = existing || subjectRaw;
   ensureSubject(subject);
@@ -2112,9 +2152,6 @@ function renderGrades() {
         el('p', { class: 'date' }, scale === 'punkte' ? 'Punkteschnitt' : 'Notendurchschnitt'),
         best && el('p', { class: 'ring-best' }, `Stärkstes Fach: ${best.name}`),
         el('p', { class: 'hero-motivate' }, motivation(allGrades, total, scale)))),
-    allGrades.length > 0 && el('div', { class: 'chips' },
-      el('span', { class: 'chip' }, `${state.grades.filter((g) => (g.scale || 'noten') === scale).length} Noten`),
-      el('span', { class: 'chip' }, `${withAvg.length} von ${subjects.length} Fächern bewertet`)),
   ].filter(Boolean));
   $('#grades-hero').hidden = !allGrades.length;
   if (!subjects.length) {
@@ -2122,17 +2159,12 @@ function renderGrades() {
     return;
   }
   const leer = avgs.filter((a) => !a.count);
-  $('#grades-list').replaceChildren(...avgs.filter((a) => a.count).map((a) => el('button', {
-    class: 'card grade-card', style: `--c:${subjectColor(a.name)}`, onclick: () => openGrades(a.name),
-  },
-  el('div', { class: 'gc-head' },
-    el('span', { class: 'subj-tag' }, a.name),
-    el('span', { class: 'spacer' }),
+  $('#grades-list').replaceChildren(el('div', { class: 'ui-group' }, avgs.filter((a) => a.count).map((a) => el('button', { type: 'button', class: 'g-zeile', onclick: () => openGrades(a.name) },
+    el('span', { class: 'g-fach' }, el('b', {}, a.name),
+      el('span', { class: 'gc-chips' }, a.grades.slice(-6).map((g) => el('span', { class: `g-chip ${g.kind}`, title: g.kind === 'schriftlich' ? 'Schriftlich' : 'Mündlich' }, String(g.value)))),
+      el('small', {}, `Schriftlich ${fmtAvg(a.s, scale)} · Mündlich ${fmtAvg(a.m, scale)}`)),
     a.grades.length > 1 && trendBadge(gradeTrend(a.grades, scale)),
-    el('b', { class: `g-avg ${avgClass(a.avg, scale)}` }, fmtAvg(a.avg, scale))),
-  a.grades.length > 0 && (() => { const d = el('div', { class: 'gc-chart' }); d.innerHTML = subjectMiniChart(a.grades, scale, subjectColor(a.name), a.avg); return d; })(),
-  el('div', { class: 'gc-sub muted small' }, `Schriftlich ${fmtAvg(a.s, scale)} · Mündlich ${fmtAvg(a.m, scale)}`),
-  el('div', { class: 'gc-chips' }, a.grades.map((g) => el('span', { class: `g-chip ${g.kind}` }, String(g.value)))))),
+    el('b', { class: `g-avg ${avgClass(a.avg, scale)}` }, fmtAvg(a.avg, scale)), uiIcon('chevron-right', 'ui-chev')))),
   ...(leer.length ? [el('section', { class: 'gc-leer' }, el('h2', {}, 'Noch ohne Note'), el('div', { class: 'hw-faecher' }, leer.map((a) => el('button', { type: 'button', style: `--c:${subjectColor(a.name)}`, onclick: () => openGrades(a.name) }, el('i'), a.name))))] : []));
 }
 
@@ -2273,38 +2305,22 @@ function holidayState(now) {
     until: next && daysBetween(today, next.start),
   };
 }
-// Zeit bis zum Beginn des ersten Ferientags
-function holidayClock(start, now) {
-  let s = Math.max(0, Math.floor((parseIso(start) - now) / 1000));
-  const parts = [];
-  for (const n of [86400, 3600, 60, 1]) { parts.push(Math.floor(s / n)); s %= n; }
-  return parts;
-}
-// Große Karte auf „Heute“, schmale Zeile auf allen anderen Seiten
+// Karte auf „Heute“
 function renderHolidays() {
   const now = new Date();
-  const card = $('#today-holiday'), bar = $('#holiday-bar');
+  const card = $('#today-holiday');
   const h = holidayState(now);
-  const onToday = currentView === 'today';
   card.hidden = !h;
-  bar.hidden = onToday || !h || !!h.noLand;
-  if (!h) return;
+  if (!h || currentView !== 'today') return;
   if (h.noLand) {
     const select = el('select', { 'aria-label': 'Bundesland', onchange: (e) => setLand(e.target.value) },
       el('option', { value: '' }, 'Bundesland wählen'), ...Object.keys(LAND_CODES).map((l) => el('option', {}, l)));
     card.replaceChildren(el('div', { class: 'card holiday-card' },
-      el('span', { class: 'hol-icon', 'aria-hidden': 'true' }, '🏖️'),
-      el('div', { class: 'hol-main' }, el('h2', {}, 'Wann sind die nächsten Ferien?'), el('p', { class: 'muted small' }, 'Wähle dein Bundesland, dann läuft hier der Timer.')),
+      el('div', { class: 'hol-main' }, el('h2', {}, 'Wann sind die nächsten Ferien?'), el('p', { class: 'muted small' }, 'Wähle dein Bundesland, dann siehst du sie hier.')),
       select));
     return;
   }
   const { current, next } = h;
-  const nextText = next && (h.until === 1 ? `Morgen: ${next.name}` : `${next.name} in ${h.until} Tagen`);
-  if (!onToday) {
-    bar.replaceChildren(el('span', { 'aria-hidden': 'true' }, (current || next).icon),
-      el('b', {}, current ? `${current.name}: noch ${dayWord(h.left, 'Tage')}` : nextText));
-    return;
-  }
   const day = (d) => parseIso(d).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' });
   const range = (x) => `${day(x.start)} bis ${day(x.end)}`;
   // Laufende Ferien stehen schon groß in der Kopfkarte, hier geht es immer um die nächsten
@@ -2312,23 +2328,14 @@ function renderHolidays() {
   if (!next) return;
   card.replaceChildren(el('div', { class: `card holiday-card ${tdFalte('ferien')}` },
     tdKopf('sun', current ? `Danach: ${next.name}` : next.name, el('span', { class: 'muted small' }, h.until === 1 ? 'morgen' : `in ${h.until} Tagen`), 'ferien'),
-    el('p', { class: 'muted small' }, range(next)),
-    el('div', { class: 'hol-clock', role: 'timer', 'aria-label': nextText, 'data-start': next.start },
-      ...['Tage', 'Std', 'Min', 'Sek'].map((l) => el('span', { 'aria-hidden': 'true' }, el('b', {}), el('i', {}, l))))));
-  tickHoliday();
+    el('p', { class: 'muted small' }, range(next))));
 }
-// Jede Sekunde nur die Zahlen austauschen. Um Mitternacht neu aufbauen.
+// Um Mitternacht neu aufbauen
 let holidayDay = todayIso();
-function tickHoliday() {
-  if (document.hidden) return;
-  if (holidayDay !== todayIso()) { holidayDay = todayIso(); renderHolidays(); return; }
-  const clock = $('#today-holiday .hol-clock');
-  if (currentView !== 'today' || !clock) return;
-  const parts = holidayClock(clock.dataset.start, new Date());
-  $$('b', clock).forEach((b, i) => { b.textContent = i ? String(parts[i]).padStart(2, '0') : parts[i]; });
-  $('i', clock).textContent = parts[0] === 1 ? 'Tag' : 'Tage';
-}
-setInterval(tickHoliday, 1000);
+setInterval(() => {
+  if (document.hidden || holidayDay === todayIso()) return;
+  holidayDay = todayIso(); renderHolidays();
+}, 30000);
 function setLand(land) {
   state.profile = { ...state.profile, land };
   save();
@@ -2349,7 +2356,7 @@ const TREES = [
 const ACCENT_WAHL = ['tinte', 'gruen', 'lila', 'rot'], PATTERN_WAHL = ['keins', 'punkte', 'karo', 'wellen', 'terrazzo'];
 const accentZeigen = (a) => ACCENT_WAHL.includes(a) || state.rewards.ownedAccents.includes(a) || state.settings.accent === a;
 const patternZeigen = (k) => PATTERN_WAHL.includes(k) || state.settings.pattern === k || (PATTERNS[k].price > 0 && ownedPatterns().includes(k));
-const ACCENT_NAMES = { tinte: 'Tinte', lila: 'Lila', blau: 'Blau', gruen: 'Grün', gelb: 'Gelb', pink: 'Pink', rot: 'Rot' };
+const ACCENT_NAMES = { tinte: 'Königsblau', lila: 'Lila', blau: 'Blau', gruen: 'Grün', gelb: 'Gelb', pink: 'Pink', rot: 'Rot' };
 
 function normalizeRewards(r = {}, settings = {}) {
   const owned = new Set(['tinte', 'lila', ...(r.ownedAccents || [])]);
@@ -2547,7 +2554,7 @@ function renderRewards() {
   renderPatternShop();
   $('#rewards-insta').replaceChildren(...[instaCard()].filter(Boolean));
   $('#rewards-hero').replaceChildren(
-    el('div', { class: 'be-kopf' }, el('img', { src: 'img/szene/muenzen.webp', alt: '', width: 480, height: 480 }),
+    el('div', { class: 'be-kopf' },
       el('div', {}, el('p', {}, 'Deine Münzen'), el('b', { class: 'be-zahl' }, r.coins),
         el('div', { class: 'be-level' }, el('span', {}, `Level ${lv.level}, ${lv.name}`), el('span', {}, `noch ${lv.toNext}`)), el('div', { class: 'ui-bar' }, el('i', { style: `width:${Math.round(lv.progress * 100)}%` })))),
     el('div', { class: 'td-blick' }, [[s, s === 1 ? 'Tag in Folge' : 'Tage in Folge'], [r.total, 'Münzen verdient'], [r.focusMinutes, 'Fokus-Minuten']].map(([n, t]) => el('div', {}, el('b', {}, n), el('span', {}, t)))),
@@ -2664,7 +2671,7 @@ function subjectMiniChart(grades, scale, color, avg) {
   const ticks = scale === 'punkte' ? [15, 10, 5, 0] : [1, 2, 3, 4, 5, 6];
   const id = 'mc' + uid();
   let svg = `<svg viewBox="0 0 ${W} ${H}" class="mini-chart" role="img" aria-label="Notenverlauf">`;
-  svg += `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity=".28"/><stop offset="100%" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>`;
+  svg += `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity=".08"/><stop offset="100%" stop-color="${color}" stop-opacity=".08"/></linearGradient></defs>`;
   for (const t of ticks) svg += `<line x1="${L}" x2="${W - R + 6}" y1="${y(t)}" y2="${y(t)}" class="mc-grid"/><text x="${L - 6}" y="${y(t) + 3}" class="mc-axis" text-anchor="end">${t}</text>`;
   const P = pts.map((g, i) => [x(i), y(gradeNumber(g))]);
   if (P.length > 1) {
@@ -2709,7 +2716,7 @@ function gradeLineChart(grades, scale, color) {
   const line = pts.map((g, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(gradeNumber(g)).toFixed(1)}`).join(' ');
   if (pts.length > 1) {
     const gid = 'lg' + uid();
-    svg += `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity=".32"/><stop offset="100%" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>`;
+    svg += `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity=".08"/><stop offset="100%" stop-color="${color}" stop-opacity=".08"/></linearGradient></defs>`;
     svg += `<path class="g-area" d="${line} L${x(pts.length - 1).toFixed(1)},${H - B} L${x(0).toFixed(1)},${H - B} Z" fill="url(#${gid})"/>`;
     svg += `<path class="g-line" pathLength="1" d="${line}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
   }
@@ -2735,7 +2742,7 @@ function gradeBars(avgs, scale) {
     const w = Math.max(4, goodness(a.avg, scale) * 100);
     return `<div class="bar-row" title="${escapeHtml(a.name)}: ${fmtAvg(a.avg, scale)}">
       <span class="bar-name">${escapeHtml(a.name)}</span>
-      <span class="bar-track"><span class="bar" style="width:${w}%;background:${subjectColor(a.name)}"></span></span>
+      <span class="bar-track"><span class="bar" style="width:${w}%"></span></span>
       <b class="bar-val">${fmtAvg(a.avg, scale)}</b></div>`;
   }).join('') + '</div>';
 }
@@ -2920,7 +2927,7 @@ function notifySupported() {
 async function notify(title, body, tag) {
   if (!notifySupported() || Notification.permission !== 'granted') return false;
   const reg = swReg || await navigator.serviceWorker.ready;
-  await reg.showNotification(title, { body, tag, icon: 'icons/nc-192.png', badge: 'icons/nc-badge-96.png', data: { url: './#today' } });
+  await reg.showNotification(title, { body, tag, icon: 'icons/blau-192.png', badge: 'icons/nc-badge-96.png', data: { url: './#today' } });
   return true;
 }
 function renderNotifyInfo() {
@@ -3244,7 +3251,7 @@ function gradeRadar(avgs, scale) {
   const pt = (i, r) => [cx + Math.cos(ang(i)) * r, cy + Math.sin(ang(i)) * r];
   const id = 'rg' + uid();
   let svg = `<svg viewBox="0 0 ${W} ${H}" class="radar" role="img" aria-label="Fächer-Netz">
-    <defs><radialGradient id="${id}"><stop offset="0%" stop-color="var(--accent)" stop-opacity=".15"/><stop offset="100%" stop-color="var(--accent)" stop-opacity=".45"/></radialGradient></defs>`;
+    <defs><radialGradient id="${id}"><stop offset="0%" stop-color="var(--accent)" stop-opacity=".14"/><stop offset="100%" stop-color="var(--accent)" stop-opacity=".14"/></radialGradient></defs>`;
   [0.25, 0.5, 0.75, 1].forEach((f) => {
     svg += `<polygon class="r-grid" points="${rows.map((_, i) => pt(i, R * f).map((v) => v.toFixed(1)).join(',')).join(' ')}"/>`;
   });
@@ -3338,21 +3345,12 @@ function checkAnswer(given, correct) {
 // Ansicht „Lernen“, Lernrunden und Kartenquiz: siehe karten.js
 
 /* ---------- Wochenrückblick ---------- */
-/* ---------- Fokus-Karte bei den Hausaufgaben ---------- */
-function renderHwFocus() {
-  const r = state.rewards;
-  $('#hw-focus').replaceChildren(
-    uiTile('timer', 'var(--indigo)'),
-    el('div', { class: 'ui-row-t' }, el('b', {}, 'Fokus-Timer'), el('small', {}, r.focusMinutes > 0 ? `Schon ${fmtDuration(r.focusMinutes)} geschafft` : 'Handy weg, Timer an')),
-    el('button', { type: 'button', class: 'btn small-btn', onclick: () => showView('fokus') }, 'Öffnen'));
-}
-
 /* ---------- Einführung (Tutorial) ---------- */
 const TUTORIAL_KEY = 'schulplaner.tutorial';
 const TUT_STEPS = [
-  { art: 'hallo', title: 'Willkommen bei NextClassmate', text: 'Ich bin Nico. Hier findest du Erklärungen zu jedem Fach, kannst üben und deinen Schulalltag planen.' },
-  { art: 'liest', title: 'Etwas nicht verstanden?', text: 'Tippe oben auf die Lupe und gib das Thema ein, zum Beispiel „Bruchrechnung“. Du bekommst eine Erklärung mit Beispielen und Aufgaben.' },
-  { art: 'zeigt', title: 'Nichts mehr vergessen', text: 'Unter „Plan“ trägst du Stundenplan, Hausaufgaben und Tests ein. Auf „Heute“ siehst du dann, was ansteht. Wenn du nicht weiterweißt, findest du unter „Mehr“ die Hilfe.' },
+  { art: 'graduation-cap', title: 'Willkommen bei NextClassmate', text: 'Hier findest du Erklärungen zu jedem Fach, kannst üben und deinen Schulalltag planen.' },
+  { art: 'search', title: 'Etwas nicht verstanden?', text: 'Tippe oben auf die Lupe und gib das Thema ein, zum Beispiel „Bruchrechnung“. Du bekommst eine Erklärung mit Beispielen und Aufgaben.' },
+  { art: 'calendar-check', title: 'Nichts mehr vergessen', text: 'Unter „Plan“ stehen Stundenplan, Hausaufgaben, Kalender und Noten. Auf „Heute“ siehst du dann, was ansteht. Wenn du nicht weiterweißt, findest du unter „Profil“ die Hilfe.' },
 ];
 let tutStep = 0;
 function showTutorial(fromStart = true) {
@@ -3360,7 +3358,7 @@ function showTutorial(fromStart = true) {
   const s = TUT_STEPS[tutStep];
   const card = $('.tut-card');
   card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
-  $('#tut-art').src = nicoSrc(s.art);
+  $('#tut-art').replaceChildren(uiIcon(s.art));
   $('#tut-title').textContent = s.title;
   $('#tut-text').textContent = s.text;
   $('#tut-dots').replaceChildren(...TUT_STEPS.map((_, i) => el('span', { class: i === tutStep ? 'on' : '' })));
@@ -3371,7 +3369,8 @@ function showTutorial(fromStart = true) {
 function endTutorial() {
   $('#tutorial').hidden = true;
   localStorage.setItem(TUTORIAL_KEY, '1');
-  showView('today');
+  kopfNeu = true; showView('today');
+  setTimeout(heuteWahlEinmal, 900);
 }
 /* Beta-Hinweis: einmal zeigen */
 const BETA_KEY = 'schulplaner.beta';
@@ -3810,7 +3809,7 @@ function renderKlasse() {
   }
   if (accountsOn() && !isAccount()) {
     const vorteil = (ic, t, sub) => el('li', {}, uiIcon(ic), el('span', {}, el('b', {}, t), sub));
-    fill(box, el('div', { class: 'kl-neu' }, nicoBild('hallo'),
+    fill(box, el('div', { class: 'kl-neu' },
       el('div', {}, el('h2', {}, 'Zusammen schafft man mehr'),
         el('ul', {}, vorteil('message-circle', 'Klassenchat', 'Fragen stellen und Fotos von der Tafel teilen'), vorteil('notebook-pen', 'Hausaufgaben teilen', 'Einer trägt sie ein, alle haben sie'), vorteil('calendar-check', 'Tests und Ausfälle', 'Niemand verpasst mehr etwas')),
         el('div', { class: 'kl-btns' },
@@ -4244,7 +4243,7 @@ let chartPreview = null;
 function currentChart() {
   if (chartPreview) return chartPreview;
   const c = state.gradeSettings.chart;
-  return ownedCharts().includes(c) ? c : 'radar';
+  return ownedCharts().includes(c) ? c : 'bars';
 }
 function pickChart(c) {
   if (!ownedCharts().includes(c.id)) {
@@ -4512,13 +4511,17 @@ showView('today');
 document.addEventListener('DOMContentLoaded', () => { if (startHash.length > 1 && startHash !== '#today') openHash(startHash); navReady = true; });
 maybeTutorial();
 setTimeout(maybeBetaNotice, 1200);
+setTimeout(heuteWahlEinmal, 2400);
+$('#dlg-beta').addEventListener('close', () => setTimeout(heuteWahlEinmal, 400));
+$('#heute-btn').addEventListener('click', heuteWahl);
+$('#heute-fertig').addEventListener('click', () => $('#dlg-heute').close());
+$('#dlg-heute').addEventListener('close', () => { state.settings.heute = heuteArt(); save(); });
 
 // Jede Minute aktualisieren (z. B. "Jetzt"-Markierung)
 setInterval(() => { if (currentView === 'today' && !document.querySelector('dialog[open]') && !document.activeElement?.matches('#view-today input')) renderToday(); }, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !document.querySelector('dialog[open]')) render(); });
 
 // Plan-Tab: Stundenplan mit einem Tipp für die ganze Klasse hochladen
-$('#tt-share-class').addEventListener('click', () => shareClassPlan());
 
 /* ---------- Ziehen zum Aktualisieren (wichtig in der Homescreen-App ohne Neu-laden-Knopf) ---------- */
 (function pullToRefresh() {
@@ -4580,7 +4583,7 @@ function igArrow(x, y, dir = 'up') {
   const rot = { up: 0, down: 180, left: -90, right: 90 }[dir];
   return `<g transform="translate(${x} ${y}) rotate(${rot})"><g class="ig-arrow"><path d="M0 26 V58" stroke="#ff8a3d" stroke-width="7" stroke-linecap="round"/><path d="M-13 38 L0 22 L13 38" fill="none" stroke="#ff8a3d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></g>`;
 }
-const IG_APPICON = (x, y, s) => `<image href="icons/nc-192.png" x="${x}" y="${y}" width="${s}" height="${s}" style="clip-path: inset(0 round ${s * 0.23}px)"/>`;
+const IG_APPICON = (x, y, s) => `<image href="icons/blau-192.png" x="${x}" y="${y}" width="${s}" height="${s}" style="clip-path: inset(0 round ${s * 0.23}px)"/>`;
 // Handy-Rahmen um jede Zeichnung
 const igPhone = (inner) => `<svg viewBox="0 0 220 300" class="ig-svg" aria-hidden="true">
   <rect x="8" y="4" width="204" height="292" rx="30" fill="#1c1c1e"/>
@@ -4739,7 +4742,7 @@ function installAsk(force = false) {
   if (document.getElementById('ia-sheet')) return;
   iaSet({ n: (s.n || 0) + 1, at: Date.now() });
   const close = () => { sheet.classList.remove('in'); setTimeout(() => sheet.remove(), 250); };
-  const fox = el('img', { class: 'ia-fox', src: 'icons/nc-klein-96.png', alt: '', width: 48, height: 48 });
+  const fox = el('img', { class: 'ia-fox', src: 'icons/blau-klein-96.png', alt: '', width: 48, height: 48 });
   const sheet = el('div', { class: 'ia-sheet', id: 'ia-sheet', role: 'dialog', 'aria-label': 'Zum Home-Bildschirm hinzufügen' },
     fox,
     el('div', { class: 'ia-txt' }, el('b', {}, 'NextClassmate auf deinen Home-Bildschirm?'),

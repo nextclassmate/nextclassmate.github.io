@@ -882,8 +882,8 @@ body { background: var(--bg); background-image: none; padding-bottom: calc(110px
 #settings-btn, .coin-btn { background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 
 /* Ferien-Timer */
-.holiday-bar { display: flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; max-width: 100%; margin: 0 auto 12px; padding: 6px 14px; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-border); font-size: 14px; }
-.holiday-bar[hidden] { display: none; }
+
+
 .holiday-card { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 14px; padding: 16px 18px; }
 .hol-icon { font-size: 34px; line-height: 1; }
 .hol-main { flex: 1 1 150px; min-width: 0; }

@@ -102,14 +102,13 @@ function renderCards() {
   const deck = kDeck(openDeckId), hero = $('#cards-hero'), main = $('#cards-main');
   if (!deck) openDeckId = null;
   hero.hidden = true;
-  $('#view-cards').dataset.title = 'Karteikarten'; $('#view-title').textContent = 'Karteikarten';
+  $('#view-cards .lern-tabs').hidden = !!deck;
   if (deck) { main.replaceChildren(...deckDetail(deck)); return; }
-  const TABS = { karten: ['Karteikarten', 'Deine eigenen Karten, zum Beispiel für den nächsten Test.', ktOwn], vokabeln: ['Vokabeln', 'Fertige Wörter für deine Sprachen, nach Themen sortiert.', ktVocab], quiz: ['Quiz', 'Fertige Fragen zu deinen Schulfächern.', ktQuiz] };
+  const TABS = { karten: ['Meine Karten', ktOwn], vokabeln: ['Vokabeln', ktVocab], quiz: ['Quiz', ktQuiz] };
   const tab = TABS[kt.tab] ? kt.tab : 'karten';
   main.replaceChildren(
-    el('div', { class: 'segmented kd-tabs', role: 'tablist' }, Object.entries(TABS).map(([k, [n]]) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(k === tab), class: k === tab ? 'active' : '', onclick: () => { kt.tab = k; ktSave(); renderCards(); } }, n))),
-    el('p', { class: 'k-lead' }, TABS[tab][1]),
-    ...TABS[tab][2]());
+    el('div', { class: 'segmented k-wahl', role: 'tablist' }, Object.entries(TABS).map(([k, [n]]) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(k === tab), class: k === tab ? 'active' : '', onclick: () => { kt.tab = k; ktSave(); renderCards(); } }, n))),
+    ...TABS[tab][1]());
 }
 function deckRow(d, tile) {
   const due = d.pack ? 0 : dueCards(d).length, sit = kCount(d)[2];
@@ -117,18 +116,15 @@ function deckRow(d, tile) {
     tile, el('span', { class: 'ui-row-t' }, el('b', {}, d.name), el('small', {}, d.cards.length ? `${kPlural(d.cards.length, d.pack ? 'Wort' : 'Karte', d.pack ? 'Wörter' : 'Karten')}, ${sit} ${sit === 1 ? 'sitzt' : 'sitzen'}` : 'Noch leer'), d.cards.length ? kBar(d) : null),
     due ? el('span', { class: 'ui-chip' }, `${due} fällig`) : null, kChev());
 }
-const K_ART = '<svg viewBox="0 0 220 130" aria-hidden="true"><g stroke-linejoin="round"><rect x="52" y="26" width="112" height="74" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="2" transform="rotate(-9 108 63)"/><rect x="56" y="24" width="112" height="74" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="2" transform="rotate(-2 112 61)"/><g transform="rotate(5 116 64)"><rect x="60" y="26" width="112" height="74" rx="12" fill="var(--card)" stroke="var(--accent)" stroke-width="2.5"/><path d="M60 46h112" stroke="var(--accent)" stroke-opacity=".35" stroke-width="2"/><path d="M76 62h52M76 74h72M76 86h38" stroke="var(--muted)" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/></g></g></svg>';
 function ktOwn() {
   const all = decks(), due = all.reduce((n, d) => n + dueCards(d).length, 0), cards = all.reduce((n, d) => n + d.cards.length, 0);
   if (!all.length) {
-    const art = el('div', { class: 'k-art' }); art.innerHTML = K_ART;
-    return [el('div', { class: 'card k-empty' }, art, el('h2', {}, 'Dein erster Stapel'), el('p', { class: 'muted' }, 'Fotografier eine Vokabelseite, füg eine Liste ein oder tipp die Karten selbst. Was du schon kannst, kommt seltener dran.'),
+    return [el('div', { class: 'card k-empty' }, el('h2', {}, 'Dein erster Stapel'), el('p', { class: 'muted' }, 'Fotografier eine Vokabelseite, füg eine Liste ein oder tipp die Karten selbst. Was du schon kannst, kommt seltener dran.'),
       el('button', { type: 'button', class: 'btn primary', onclick: () => openDeck() }, 'Stapel anlegen'))];
   }
   return [
     el('div', { class: 'card k-today' },
       el('div', { class: 'k-today-t' }, el('span', { class: 'ui-num' }, due), el('span', {}, due ? (due === 1 ? 'Karte ist heute dran' : 'Karten sind heute dran') : cards ? 'Für heute alles gelernt' : 'Noch keine Karten')),
-      nicoBild(due ? 'liest' : 'daumen'),
       due ? el('button', { type: 'button', class: 'btn primary', onclick: () => startLearn(all, false) }, 'Jetzt lernen') : null),
     el('p', { class: 'ui-label' }, 'Deine Stapel'),
     el('div', { class: 'ui-group' }, [...all].sort((a, b) => dueCards(b).length - dueCards(a).length).map((d) => deckRow(d, hwBild(d.subject))),

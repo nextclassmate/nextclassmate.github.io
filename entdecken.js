@@ -51,14 +51,7 @@ function enTipps(n) {
   const rest = [...auf.slice(1 + tag % (auf.length - 1)), ...auf.slice(1, 1 + tag % (auf.length - 1))];
   return [auf[0], ...rest.sort((a, b) => (m.includes(b.f) || !m.length) - (m.includes(a.f) || !m.length))].slice(0, n);
 }
-// Vorschau: das echte Startbild des Werkzeugs, sonst sein Symbol
-// Bilder der Werkzeuge macht werkzeuge/vorschaubilder.cjs
-function enVorschau(x) {
-  if (!x.id) return el('span', { class: 'en-bild' }, uiIcon(x.icon));
-  const img = el('img', { src: `img/wz/${x.id}.webp`, alt: '', width: '360', height: '270', loading: 'lazy', decoding: 'async', onerror: () => img.replaceWith(uiIcon(x.icon)) });
-  return el('span', { class: 'en-bild' }, img);
-}
-function enKarte(x) { return el('button', { type: 'button', class: 'en-karte', onclick: x.go }, enVorschau(x), el('b', {}, x.n), el('span', { class: 'en-f' }, wName(x.f))); }
+function enKarte(x) { return el('button', { type: 'button', class: 'en-karte', onclick: x.go }, uiIcon(x.icon), el('span', {}, el('b', {}, x.n), el('small', { class: 'en-f' }, wName(x.f)))); }
 function enZeile(x) { return el('button', { type: 'button', class: 'ui-row', onclick: x.go }, uiIcon(x.icon), el('span', { class: 'ui-row-t' }, el('b', {}, x.n), el('small', {}, x.s)), x.t === 'quiz' && el('span', { class: 'ui-val' }, x.g && x.g !== 'basics' ? `Klasse ${x.g}` : 'Quiz'), el('span', { class: 'ui-chev' }, uiIcon('chevron-right'))); }
 function enSuche(q, f) {
   const w = sNorm(q).split(/[^a-z0-9]+/).filter(Boolean);
@@ -68,7 +61,7 @@ function enSuche(q, f) {
 /* ---------- Verzeichnis und einzelnes Werkzeug ---------- */
 const enW = { id: null, t: 'werkzeug', f: '', q: '' };
 const probierenHash = () => `probieren${enW.id ? `/${enW.id}` : ''}`;
-function probierenAuf(id = null, t, f) { enW.id = id && WZ_TOOLS[id] ? id : null; if (t) { enW.t = t; enW.f = f || ''; enW.q = ''; } showView('probieren'); }
+function probierenAuf(id = null, t, f) { enW.id = id && WZ_TOOLS[id] ? id : null; if (t) { enW.t = t; enW.f = f || ''; enW.von = !!f; enW.q = ''; } showView('probieren'); }
 function renderProbieren() {
   const box = $('#probieren-main'); $('#top-back').hidden = false;
   if (enW.id) {
@@ -78,23 +71,26 @@ function renderProbieren() {
     box.dataset.id = enW.id; box.replaceChildren(wzCard(enW.id), ...(mehr.length ? [wHead(`Mehr aus ${wName(x.f)}`), el('div', { class: 'en-reihe' }, [...mehr.slice(i), ...mehr.slice(0, i)].slice(0, 8).map(enKarte))] : []));
     return;
   }
-  $('#view-title').textContent = 'Entdecken'; box.dataset.id = '';
+  $('#view-title').textContent = `${enW.t === 'quiz' ? 'Quiz' : 'Ausprobieren'}${enW.f ? `: ${wName(enW.f)}` : ''}`; box.dataset.id = '';
   const out = el('div', { class: 'en-liste' }), alle = enListe();
   const zeichnen = () => {
     const l = enW.q.trim() ? enSuche(enW.q, enW.f) : alle.filter((x) => x.t === enW.t && (!enW.f || x.f === enW.f));
     if (!l.length) { out.replaceChildren(el('div', { class: 'nc-leer' }, el('p', {}, 'Dazu gibt es hier noch nichts. Versuch ein anderes Wort oder Fach.'))); return; }
     if (enW.q.trim()) { out.replaceChildren(el('div', { class: 'ui-group' }, l.slice(0, 60).map(enZeile))); return; }
+    // Ohne Fach: ein paar Beliebte und dann die Fächer, statt einer endlosen Liste
+    if (!enW.f) {
+      const f = enSortiert([...new Set(l.map((x) => x.f))]), n = (k) => l.filter((x) => x.f === k).length;
+      out.replaceChildren(...(enW.t === 'quiz' ? [] : [wHead('Beliebt'), el('div', { class: 'en-gitter en-beliebt' }, enTipps(8).map(enKarte))]), wHead(enW.t === 'quiz' ? 'Welches Fach?' : 'Nach Fach'),
+        el('div', { class: 'w-tiles' }, f.map((k) => el('button', { type: 'button', class: 'w-tile', onclick: () => { enW.f = k; enW.von = false; renderProbieren(); window.scrollTo(0, 0); } }, wBild(k), el('b', {}, wName(k)), el('span', {}, enW.t === 'quiz' ? wPl(n(k), 'Quiz', 'Quiz') : wPl(n(k), 'Übung', 'Übungen'))))));
+      return;
+    }
     const g = parseInt(state.profile?.grade, 10);
-    out.replaceChildren(...enSortiert([...new Set(l.map((x) => x.f))]).flatMap((f) => { const m = l.filter((x) => x.f === f);
-      if (enW.t === 'quiz') m.sort((a, b) => Math.abs((+a.g || 5) - (g || 5)) - Math.abs((+b.g || 5) - (g || 5)));
-      const wieviel = enW.t !== 'quiz' && innerWidth >= 1100 ? 5 : 4, kurz = !enW.f && m.length > wieviel ? m.slice(0, wieviel) : m;
-      return [wHead(wName(f), kurz.length < m.length && el('button', { class: 'nc-more', onclick: () => { enW.f = f; renderProbieren(); window.scrollTo(0, 0); } }, `Alle ${m.length}`)), enW.t === 'quiz' ? el('div', { class: 'ui-group' }, kurz.map(enZeile)) : el('div', { class: 'en-gitter' }, kurz.map(enKarte))]; }));
+    if (enW.t === 'quiz') l.sort((a, b) => Math.abs((+a.g || 5) - (g || 5)) - Math.abs((+b.g || 5) - (g || 5)));
+    out.replaceChildren(enW.t === 'quiz' ? el('div', { class: 'ui-group' }, l.map(enZeile)) : el('div', { class: 'en-gitter' }, l.map(enKarte)));
   };
-  const setzen = (o) => { Object.assign(enW, o); renderProbieren(); };
-  const feld = el('input', { type: 'search', value: enW.q, placeholder: 'Quiz oder Übung suchen', 'aria-label': 'Quiz oder Übung suchen', autocomplete: 'off', enterkeyhint: 'search', oninput: (e) => { enW.q = e.target.value; zeichnen(); } });
+  const feld = el('input', { type: 'search', value: enW.q, placeholder: enW.f ? `In ${wName(enW.f)} suchen` : 'Quiz oder Übung suchen', 'aria-label': 'Quiz oder Übung suchen', autocomplete: 'off', enterkeyhint: 'search', oninput: (e) => { enW.q = e.target.value; zeichnen(); } });
   box.replaceChildren(el('label', { class: 'f-suche' }, uiIcon('search'), feld),
-    el('div', { class: 'nc-tabrow', role: 'tablist' }, [['werkzeug', 'Ausprobieren'], ['quiz', 'Quiz']].map(([k, n]) => el('button', { role: 'tab', 'aria-selected': String(enW.t === k), class: enW.t === k ? 'active' : '', onclick: () => setzen({ t: k }) }, n))),
-    el('div', { class: 'nc-chips', role: 'group', 'aria-label': 'Fach' }, [['', 'Alle Fächer'], ...enSortiert([...new Set(alle.map((x) => x.f))]).map((f) => [f, wName(f)])].map(([f, n]) => el('button', { class: enW.f === f ? 'active' : '', 'aria-pressed': String(enW.f === f), onclick: () => setzen({ f }) }, n))), out);
+    out);
   zeichnen();
 }
 

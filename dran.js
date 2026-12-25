@@ -59,12 +59,6 @@ function drTestKarte(neu) {
     !wahl && el('div', { class: 'dr-themen' }, themen.slice(0, 4).map((a) => themaKarte(a))),
     tests.length > 1 && el('div', { class: 'dr-auch' }, el('span', {}, 'Auch bald:'), tests.filter((x) => x !== e).slice(0, 3).map((x) => el('button', { class: 'nc-more', onclick: () => { drW.test = x.id; drW.wahl = false; drW.alle = false; neu(); } }, `${x.subject} ${drWann(x.date)}`))));
 }
-// Streifen mit den Fächern von heute
-function drFaecher() {
-  const t = drSchultag(); if (!t.f.length) return null;
-  return [wHead(t.wann), el('div', { class: 'en-reihe dr-tag' }, t.f.map((f) => { const a = drNaechstes(f);
-    return el('div', { class: 'dr-fach' }, el('button', { class: 'en-karte', onclick: () => wissenOpen(f) }, wBild(f), el('b', {}, wName(f))), a && el('button', { class: 'dr-tipp', onclick: () => themaAuf(a) }, a.t), wHasQuiz(f) && el('button', { class: 'dr-quiz', onclick: () => showView(f) }, uiIcon('circle-help'), 'Quiz')); }))];
-}
 // Vorschläge für die Startseite von „Lernen“: [Thema, warum]
 function drVorschlaege() {
   const out = [], rein = (a, w) => { if (a && !out.some(([b]) => b === a)) out.push([a, w]); };
@@ -92,9 +86,9 @@ function drFerien(n = 3) {
 function drTermine() {
   const art = (ic, n, sub, type) => el('button', { class: 'tm-art', onclick: () => openEvent(null, { type }) }, uiIcon(ic), el('b', {}, n), el('span', {}, sub));
   const nutzen = (ic, t) => el('li', {}, uiIcon(ic), el('span', {}, t));
-  return [el('div', { class: 'tm-leer' }, el('img', { src: 'img/szene/termin.webp', alt: '', width: 480, height: 480 }), el('div', {}, el('h2', {}, 'Was steht als Nächstes an?'), el('p', {}, 'Trag deinen ersten Termin ein. Fach und Datum reichen.'))),
+  return [leerStand('calendar-days', 'Noch keine Termine.', 'Trag deinen ersten Termin ein. Fach und Datum reichen.'),
     el('div', { class: 'tm-arten' }, art('pencil', 'Klassenarbeit', 'Mit Themen und Lernplan', 'klassenarbeit'), art('list-checks', 'Test', 'Auch Vokabeltests', 'test'), art('mic', 'Referat', 'Mit Vorbereitungszeit', 'referat'), art('bus', 'Ausflug', 'Oder etwas anderes', 'ausflug')),
-    wHead('Das bekommst du dafür'), el('ul', { class: 'tm-nutzen' }, nutzen('timer', 'Du siehst jeden Tag, wie viel Zeit noch bleibt.'), nutzen('book-open', 'Unter „Üben“ stehen Erklärung, Quiz und Karten zu genau deinem Thema.'), nutzen('calendar-check', 'Ein Lernplan verteilt die Themen auf die Tage davor.'))];
+    wHead('Das bekommst du dafür'), el('ul', { class: 'tm-nutzen' }, nutzen('timer', 'Du siehst jeden Tag, wie viel Zeit noch bleibt.'), nutzen('book-open', 'Unter „Lernen“ und „Üben“ stehen Erklärung, Quiz und Karten zu genau deinem Thema.'), nutzen('calendar-check', 'Ein Lernplan verteilt die Themen auf die Tage davor.'))];
 }
 function drFerienListe() {
   const l = drFerien(); if (!l.length) return state.profile?.land ? [] : [wHead('Ferien'), el('p', { class: 'muted' }, 'Trag in den Einstellungen dein Bundesland ein, dann stehen hier deine Ferien. '), el('button', { class: 'btn', onclick: () => showView('settings') }, 'Bundesland eintragen')];

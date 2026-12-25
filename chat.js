@@ -51,7 +51,7 @@ function chatUnread() {
 }
 function chatBadge() {
   const n = chatUnread();
-  const btn = document.querySelector('.nc-nav button[data-view="klasse"]'), menu = document.querySelector('#tab-menu');
+  const btn = document.querySelector('.nc-nav button[data-view="klasse"]'), menu = document.querySelector('.nc-tabs button[data-view="profil"]');
   if (btn) {
     let b = btn.querySelector('.im-badge');
     if (!b) btn.append(b = el('b', { class: 'im-badge' }));

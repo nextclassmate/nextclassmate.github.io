@@ -133,7 +133,7 @@ function coolGarden(isNew) {
 }
 function coolCard() {
   const n = sp.garden.length;
-  return el('button', { class: 'cool-card', onclick: () => coolOpen() }, el('img', { src: 'img/szene/cool.webp', alt: '', loading: 'lazy', width: 480, height: 480 }), el('span', { class: 'cool-card-t' }, el('b', {}, 'Cooldown'), el('small', {}, n ? `Ruhige Quizspiele. In deinem Garten ${n === 1 ? 'wächst 1 Pflanze' : `wachsen ${n} Pflanzen`}.` : 'Ruhige Quizspiele ohne Zeitdruck. Jede Runde lässt etwas wachsen.')), el('span', { class: 'ui-chip', style: '--c:var(--green)' }, 'kostenlos'));
+  return el('button', { class: 'cool-card', onclick: () => coolOpen() }, uiIcon('wind'), el('span', { class: 'cool-card-t' }, el('b', {}, 'Cooldown'), el('small', {}, n ? `Ruhige Quizspiele. In deinem Garten ${n === 1 ? 'wächst 1 Pflanze' : `wachsen ${n} Pflanzen`}.` : 'Ruhige Quizspiele ohne Zeitdruck. Jede Runde lässt etwas wachsen.')), el('span', { class: 'ui-chip', style: '--c:var(--green)' }, 'kostenlos'));
 }
 
 /* ---------- Ansichten ---------- */

@@ -27,28 +27,24 @@ function toggleHomework(id) {
 }
 
 /* ---------- Liste ---------- */
-function hwBild(subject) {
-  const f = typeof fachOf === 'function' && fachOf(subject);
-  return f ? wBild(f, 'hw-bild') : el('span', { class: 'hw-bild leer', style: `--c:${subjectColor(subject)}` }, uiIcon(subjectIcon(subject)));
-}
-// Eine Aufgabe: Bild des Fachs, worum es geht, rechts der Haken. when: Datum mit anzeigen
+const hwBild = (subject) => fachZeichen(subject, 'hw-bild');
+// Eine Aufgabe: links der Haken, dann Aufgabe und Fach. when: Datum mit anzeigen
 function homeworkItem(h, when = true) {
   const today = todayIso(), late = !h.done && h.due < today, vt = h.kind === 'vortrag';
   const wann = vt && !h.done ? `Vortrag ${vtCountdown(h.due)}` : when || late ? relativeDay(h.due) : '';
-  return el('li', { class: `hw-row ${h.done ? 'done' : ''}`, style: `--c:${subjectColor(h.subject)}` }, hwBild(h.subject),
+  return el('li', { class: `hw-row ${h.done ? 'done' : ''}`, style: `--c:${subjectColor(h.subject)}` }, checkBtn(h),
     el('button', { type: 'button', class: 'hw-main', onclick: () => openHomework(h) },
       el('span', { class: 'hw-text' }, h.text || 'Ohne Text'),
-      el('span', { class: 'hw-sub' }, el('b', {}, h.subject || 'Ohne Fach'), wann && el('span', { class: late ? 'late' : '' }, wann))),
-    checkBtn(h),
+      el('span', { class: 'hw-sub' }, fachName(h.subject || 'Ohne Fach'), wann && el('span', { class: late ? 'late' : '' }, wann))),
     vt && h.steps && !h.done && el('div', { class: 'vt-steps-inline' },
       h.steps.map((st, i) => el('button', { type: 'button', class: `vt-step ${st.done ? 'on' : ''} ${!st.done && st.date < today ? 'late' : ''}`,
         onclick: () => toggleVtStep(h, i) }, st.done && uiIcon('check'), st.t.replace(/^\P{L}+/u, ''), !st.done && el('small', {}, ` ${relativeDay(st.date)}`)))));
 }
 function testRow(e) {
-  return el('li', { class: 'hw-row test', style: `--c:${subjectColor(e.subject)}` }, hwBild(e.subject),
+  return el('li', { class: 'hw-row test', style: `--c:${subjectColor(e.subject)}` }, uiIcon('calendar-check', 'tu-ic'),
     el('button', { type: 'button', class: 'hw-main', onclick: () => viewTest(e) },
       el('span', { class: 'hw-text' }, topicsOf(e).join(', ') || 'Themen eintragen'),
-      el('span', { class: 'hw-sub' }, el('b', {}, e.subject || 'Termin'), el('span', { class: 'late' }, EVENT_TYPES[e.type] || 'Test'))),
+      el('span', { class: 'hw-sub' }, fachName(e.subject || 'Termin'), el('span', { class: 'late' }, EVENT_TYPES[e.type] || 'Test'))),
     uiIcon('chevron-right', 'ui-chev'));
 }
 // Fächer des letzten Schultags: ein Tipp, und die Aufgabe steht für die nächste Stunde bereit
@@ -73,7 +69,7 @@ function hwListe() {
     teile.push(gruppe(i === 0 ? 'Für heute' : i === 1 ? 'Für morgen' : `Für ${lang}`, i < 2 ? `${lang}, ${dat}` : dat, [...tests.map(testRow), ...hw.map((h) => homeworkItem(h, false))]));
   }
   const rest = offen.filter((h) => daysBetween(heute, h.due) > 7); if (rest.length) teile.push(gruppe('Später', '', rest.map((h) => homeworkItem(h))));
-  if (!offen.length) teile.push(el('div', { class: 'hw-leer' }, nicoBild(fertig.length ? 'jubelt' : 'daumen'), el('div', {}, el('h2', {}, fertig.length ? 'Alles erledigt' : 'Noch keine Hausaufgaben'), el('p', {}, fertig.length ? 'Du hast gerade nichts auf.' : 'Trag oben deine erste Aufgabe ein. Sie steht dann hier, bis du sie abhakst.'))));
+  if (!offen.length) teile.push(leerStand('circle-check', fertig.length ? 'Alles erledigt.' : 'Noch keine Hausaufgaben.', fertig.length ? 'Du hast aktuell keine offenen Aufgaben.' : 'Trag oben deine erste Aufgabe ein. Sie steht dann hier, bis du sie abhakst.'));
   if (fertig.length) teile.push(el('details', { class: 'hw-fertig', open: hwErledigt || null, ontoggle: (e) => { hwErledigt = e.currentTarget.open; } }, el('summary', {}, `Erledigt (${fertig.length})`, uiIcon('chevron-down')), el('ul', { class: 'hw-list' }, fertig.slice(0, 40).map((h) => homeworkItem(h)))));
   return teile;
 }

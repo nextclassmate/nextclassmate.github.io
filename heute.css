@@ -51,8 +51,8 @@
 
 /* Ferien */
 .holiday-card { display: block; padding: 18px 20px; } .holiday-card .ui-head { margin-bottom: 12px; } .hol-icon { font-size: 30px; } .holiday-card .hol-main { flex: 1; min-width: 0; } .hol-main h2, .hol-main p { overflow-wrap: anywhere; }
-.hol-clock { grid-template-columns: repeat(4, minmax(0, 1fr)); } .hol-clock span { background: var(--fill-2); } .hol-clock b { font-weight: 750; } .holiday-card select { width: 100%; margin-top: 12px; background: var(--fill); border-color: transparent; }
-.holiday-bar { background: var(--card); border: 0; box-shadow: var(--sh-1); }
+.holiday-card select { width: 100%; margin-top: 12px; background: var(--fill); border-color: transparent; }
+
 
 /* Ziel: 100 Nutzer */
 .goal2 { display: flex; align-items: center; gap: 18px; background: #161d38; color: #fff; }

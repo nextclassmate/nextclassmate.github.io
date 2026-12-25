@@ -18,6 +18,7 @@ function renderProfil() {
         lnZeile('users', 'Klasse', 'Chat, Hausaufgaben und Tests teilen', () => showView('klasse'), neu ? `${neu} neu` : ''),
         lnZeile('trophy', 'Belohnungen', 'Tagesziele, Münzen und Shop', () => showView('rewards'))]),
       ...lnGruppe('', [
+        lnZeile('sun', 'Heute-Seite aussuchen', HEUTE_ARTEN[heuteArt() - 1][1], heuteWahl),
         lnZeile('settings', 'Einstellungen', 'Aussehen, Benachrichtigungen, Sicherung', () => showView('settings')),
         lnZeile('circle-help', 'Hilfe', 'So geht’s, Schritt für Schritt', hilfeAuf),
         lnZeile('message-square', 'Fehler melden oder Idee schicken', '', () => $('#feedback-btn').click()),

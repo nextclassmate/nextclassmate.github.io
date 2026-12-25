@@ -135,7 +135,7 @@ function ncFeedbackForm(dlg, mood, onDone) {
         const ok = await ncFeedbackSenden(`${mood}: ${txt}${crash}`); knopf.disabled = false; knopf.textContent = 'Abschicken';
         if (ok) { toast?.('Danke! Dein Feedback ist angekommen.'); onDone(); } else toast?.('Das hat nicht geklappt. Dein Text ist noch da. Versuch es gleich nochmal oder schick ihn per E-Mail.');
       } }, 'Abschicken'),
-      el('button', { class: ncCanSend() ? 'btn' : 'btn primary grow', onclick: () => { const body = `${ta.value}\n\n---\nVersion: ${NC_VER}\nGerät: ${navigator.userAgent}`; location.href = `mailto:leopold.beuer@icloud.com?subject=${encodeURIComponent('NextClassmate: Feedback')}&body=${encodeURIComponent(body)}`; onDone(); } }, 'Per E-Mail')),
+      el('button', { class: ncCanSend() ? 'btn' : 'btn primary grow', onclick: () => { const body = `${ta.value}\n\n---\nVersion: ${NC_VER}\nGerät: ${navigator.userAgent}`; location.href = `mailto:moldoc.kontakt@icloud.com?subject=${encodeURIComponent('NextClassmate: Feedback')}&body=${encodeURIComponent(body)}`; onDone(); } }, 'Per E-Mail')),
     el('button', { class: 'btn nc-later', onclick: onDone }, 'Abbrechen')));
   setTimeout(() => ta.focus(), 100);
 }

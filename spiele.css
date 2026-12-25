@@ -34,7 +34,7 @@
 .pv-main { padding: 0 0 16px; margin: 0; overflow: hidden; }
 .pv-main h2 { margin: 16px 0 2px; font-size: 24px; } .pv-main p { margin: 0 0 12px; }
 .pv-main .segmented { margin: 0 0 12px; }
-.pv-big { position: relative; margin: 0; border-radius: 14px; aspect-ratio: 9 / 10; max-height: 52vh; overflow: hidden; background: var(--c); display: grid; grid-template-columns: 100%; justify-items: center; }
+.pv-big { position: relative; margin: 0 auto; border-radius: 14px; aspect-ratio: 9 / 10; max-height: 52vh; overflow: hidden; background: var(--c); display: grid; grid-template-columns: 100%; justify-items: center; }
 .pv-big .pv-cv { width: auto; height: 100%; min-height: 0; max-width: 100%; aspect-ratio: 9 / 10; touch-action: manipulation; cursor: pointer; }
 .pv-hint { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; padding: 7px 14px; border-radius: 99px; background: rgba(20, 18, 31, .72); color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; pointer-events: none; transition: opacity .3s; }
 .pv-hint.weg { opacity: 0; }
@@ -150,3 +150,5 @@
 .du-play .memo-pop { margin: 0; min-height: 22px; font-size: 15px; font-weight: 650; color: var(--muted); animation: none; } .du-play .memo-pop.da { color: var(--accent); animation: sp-pop .35s cubic-bezier(.3, 1.6, .5, 1); }
 @media (prefers-reduced-motion: reduce) { .memo.neu .memo-c, .memo-c .memo-in, .sp-sterne .on { animation: none !important; } }
 @media (max-height: 640px) { .du-nico, .du-nico .nico { height: 78px; } .sp-fs > .du-play { gap: 9px; } }
+
+.sp-finger, .sp-finger * { touch-action: none; -webkit-touch-callout: none; } .sp-finger { cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }

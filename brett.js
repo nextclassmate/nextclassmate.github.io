@@ -336,7 +336,7 @@ function memoFlixTurn(g) {
 function memoFinish() {
   const g = sp.game, np = g.cards.length / 2, sec = Math.floor((g.t1 - g.t0) / 1000);
   if (g.vs) { g.score = g.mine * 10; spEnd(g.mine > g.flix ? `Gewonnen! Du ${g.mine} : ${g.flix} Nico` : g.mine < g.flix ? `Nico gewinnt ${g.flix} : ${g.mine}` : `Unentschieden ${g.mine} : ${g.flix}`, g.mine > g.flix); return; }
-  g.stars = g.moves <= np * 1.4 ? 3 : g.moves <= np * 2 ? 2 : 1;
+  g.sterne = g.moves <= np * 1.4 ? 3 : g.moves <= np * 2 ? 2 : 1;
   g.score = Math.max(10, Math.min(1000, Math.round(np * 25 + g.bonus - (g.moves - np) * 5 - sec / 3)));
   const rec = g.score > (sp.best.memo2 || 0); if (rec) { sp.best.memo2 = g.score; spSave(); }
   spEnd(`${g.score} Punkte, ${g.moves} Züge in ${memoTime(g)}${rec ? '. Neuer Rekord!' : ''}`, true);

@@ -10,7 +10,7 @@ Grundrechte schützen den Einzelnen vor der Macht des Staates. Sie stehen im Gru
 
 ## Was im Grundgesetz steht
 
-> Quelle: „Die Würde des Menschen ist unantastbar. Sie zu achten und zu schützen ist Verpflichtung aller staatlichen Gewalt." (Artikel 1 Absatz 1 Grundgesetz)
+> Quelle: „Die Würde des Menschen ist unantastbar. Sie zu achten und zu schützen ist Verpflichtung aller staatlichen Gewalt.“ (Artikel 1 Absatz 1 Grundgesetz)
 
 Die Artikel 1 bis 19 enthalten die Grundrechte. Sie lassen sich ordnen:
 
@@ -20,7 +20,7 @@ Die Artikel 1 bis 19 enthalten die Grundrechte. Sie lassen sich ordnen:
 | Gleichheitsrechte | Gleichheit vor dem Gesetz, Verbot der Diskriminierung (Art. 3) |
 | Verfahrensrechte | Rechtsweg gegen den Staat (Art. 19 Abs. 4), gesetzlicher Richter (Art. 101) |
 
-**Menschenrechte** („Jeder hat das Recht …") gelten für alle, **Bürgerrechte** („Alle Deutschen haben das Recht …") nur für Staatsangehörige. Beispiele für Bürgerrechte sind die Versammlungsfreiheit und die Berufsfreiheit.
+**Menschenrechte** („Jeder hat das Recht …“) gelten für alle, **Bürgerrechte** („Alle Deutschen haben das Recht …“) nur für Staatsangehörige. Beispiele für Bürgerrechte sind die Versammlungsfreiheit und die Berufsfreiheit.
 
 Nach Artikel 1 Absatz 3 binden die Grundrechte Gesetzgebung, Verwaltung und Rechtsprechung **unmittelbar**. Zwischen Privatleuten wirken sie nur mittelbar, nämlich darüber, wie Gerichte Gesetze auslegen.
 
@@ -43,7 +43,7 @@ Die **Menschenwürde** ist die Ausnahme. Sie darf nicht gegen anderes abgewogen 
 - **Wesensgehalt** (Art. 19 Abs. 2): Kein Grundrecht darf im Kern ausgehöhlt werden.
 - **Verfassungsbeschwerde:** Wer sich durch den Staat in Grundrechten verletzt sieht, kann nach Ausschöpfen des Rechtswegs das **Bundesverfassungsgericht** anrufen. Erfolg haben nur wenige Prozent der Beschwerden, manche davon ändern aber Gesetze für alle.
 
-> Fehler: „Meinungsfreiheit heißt, dass mir niemand widersprechen darf." Sie schützt vor staatlichen Verboten, nicht vor Kritik. Beleidigung, Volksverhetzung und bewusst falsche Tatsachenbehauptungen sind nicht oder nur eingeschränkt geschützt.
+> Fehler: „Meinungsfreiheit heißt, dass mir niemand widersprechen darf.“ Sie schützt vor staatlichen Verboten, nicht vor Kritik. Beleidigung, Volksverhetzung und bewusst falsche Tatsachenbehauptungen sind nicht oder nur eingeschränkt geschützt.
 
 ## Aufgaben
 ? In welchem Artikel steht: *Die Würde des Menschen ist unantastbar*?
@@ -55,7 +55,7 @@ Die **Menschenwürde** ist die Ausnahme. Sie darf nicht gegen anderes abgewogen 
 ? An wen wendet man sich, wenn man sich durch den Staat in einem Grundrecht verletzt sieht?
 ! Zuerst an die normalen Gerichte. Ist der Rechtsweg erschöpft, ist eine Verfassungsbeschwerde beim Bundesverfassungsgericht möglich.
 ? Menschenrecht oder Bürgerrecht? a) Glaubensfreiheit, b) Versammlungsfreiheit nach Artikel 8, c) Recht auf Leben
-! a) Menschenrecht, sie gilt für alle. b) Bürgerrecht, Artikel 8 beginnt mit „Alle Deutschen". Menschen ohne deutschen Pass sind durch einfache Gesetze und die Europäische Menschenrechtskonvention geschützt. c) Menschenrecht.
+! a) Menschenrecht, sie gilt für alle. b) Bürgerrecht, Artikel 8 beginnt mit „Alle Deutschen“. Menschen ohne deutschen Pass sind durch einfache Gesetze und die Europäische Menschenrechtskonvention geschützt. c) Menschenrecht.
 ? Eine Schule will zur Vorbeugung von Mobbing alle privaten Handys durchsuchen. Prüfe die Verhältnismäßigkeit.
 ! Ziel: Schutz vor Mobbing, legitim. Geeignet: allenfalls teilweise. Erforderlich: nein, denn Gespräche, Aufklärung und Schritte bei konkretem Verdacht sind milder. Angemessen: ebenfalls nein, weil die Privatsphäre aller ohne Anlass schwer verletzt würde. Die Maßnahme ist unzulässig.
 ? Darf der Bundestag mit Zweidrittelmehrheit die Todesstrafe einführen?
@@ -130,7 +130,7 @@ Die Regierung geht aus der Mehrheit im Parlament hervor, und viele Minister sind
 ## Aufgaben
 ? Ordne einer Gewalt zu: a) Ein Amtsgericht verurteilt einen Dieb. b) Das Finanzamt erlässt einen Steuerbescheid. c) Der Bundestag senkt eine Steuer.
 ! a) Judikative, b) Exekutive, c) Legislative.
-? Warum heißt das Misstrauensvotum „konstruktiv", und welche Lehre steckt darin?
+? Warum heißt das Misstrauensvotum „konstruktiv“, und welche Lehre steckt darin?
 ! Konstruktiv heißt aufbauend: Wer einen Kanzler abwählt, muss im selben Schritt einen neuen wählen. In Weimar konnten Mehrheiten eine Regierung stürzen, ohne sich auf eine neue zu einigen. Das führte zu häufigen Wechseln.
 ? Die Regierung hat im Bundestag die Mehrheit. Ist die Kontrolle durch das Parlament dann wertlos?
 ! Nein. Die Mehrheitsfraktionen kontrollieren eher intern und stimmen selten gegen die eigene Regierung. Öffentliche Kontrolle übernimmt vor allem die Opposition. Dafür haben Minderheiten eigene Rechte, etwa Anfragen und Untersuchungsausschüsse. Medien und Gerichte ergänzen das.
@@ -564,13 +564,13 @@ Für ein Verbot spricht, dass eine Demokratie nicht abwarten muss, bis es zu sp�
 > Merke: Nicht die Regierung verbietet Parteien, sondern das Bundesverfassungsgericht. So kann niemand seine Konkurrenz einfach ausschalten.
 
 ## Aufgaben
-? Radikal oder extremistisch? a) „Alle Schulen sollten abgeschafft und durch freies Lernen ersetzt werden." b) „Menschen anderer Herkunft dürfen nicht dieselben Rechte haben."
+? Radikal oder extremistisch? a) „Alle Schulen sollten abgeschafft und durch freies Lernen ersetzt werden.“ b) „Menschen anderer Herkunft dürfen nicht dieselben Rechte haben.“
 ! a) Radikal: Die Forderung geht an die Wurzel, greift aber weder Menschenwürde noch Demokratie an. b) Extremistisch: Die Aussage bestreitet die gleiche Würde und Rechtsgleichheit, also den Kern der Grundordnung.
 ? Warum wurde die NPD 2017 nicht verboten, obwohl ihre Ziele verfassungsfeindlich waren?
 ! Es fehlte die Potentialität. Das Gericht sah keine gewichtigen Anhaltspunkte, dass die Partei ihre Ziele erreichen könnte. Ein Verbot ist kein Gesinnungsverbot, es braucht eine zumindest mögliche Gefahr.
 ? Weshalb dürfen nur drei Verfassungsorgane einen Verbotsantrag stellen?
 ! Die Beschränkung verhindert, dass Einzelne oder konkurrierende Parteien das Verfahren als Waffe im politischen Kampf benutzen. Zugleich tragen Bundestag, Bundesrat oder Bundesregierung öffentlich die Verantwortung für den Schritt.
-? „Keine Freiheit den Feinden der Freiheit." Beurteile den Satz.
+? „Keine Freiheit den Feinden der Freiheit.“ Beurteile den Satz.
 ! Er erinnert daran, dass 1933 demokratische Rechte benutzt wurden, um die Demokratie zu zerstören. Wörtlich genommen geht er aber zu weit: Auch Extremisten behalten Grundrechte, Anspruch auf faire Verfahren und Menschenwürde. Die Verfassung begrenzt nicht das Denken, sondern bekämpft planvolles Handeln gegen ihren Kern.
 
 ## Karten
@@ -624,11 +624,11 @@ Das Grundgesetz kennt auf Bundesebene Volksabstimmungen nur bei der Neugliederun
 > Tipp: In der Klausur reicht es nicht, eine Theorie zu nennen. Zeig an einer Textstelle, welches Bild von Volk und Gemeinwohl der Autor hat, und ordne ihn erst dann zu.
 
 ## Aufgaben
-? Ordne zu: „Verbände sind keine Störung, sondern der Motor der Demokratie."
+? Ordne zu: „Verbände sind keine Störung, sondern der Motor der Demokratie.“
 ! Pluralismustheorie nach Fraenkel. Er hält organisierte Interessen für berechtigt, das Gemeinwohl entsteht aus ihrem Ausgleich. Rousseau würde widersprechen, weil Teilgruppen Sonderinteressen verfolgen.
 ? Erkläre a priori und a posteriori am Beispiel des Gemeinwohls.
 ! A priori heißt von vornherein: Bei Rousseau gibt es ein richtiges Gemeinwohl, das die Bürger erkennen sollen. A posteriori heißt im Nachhinein: Bei Fraenkel ist Gemeinwohl das, was nach fairem Streit und Kompromiss herauskommt. Vorher kann niemand beanspruchen, es zu kennen.
-? Eine populistische Partei sagt: „Nur wir vertreten das wahre Volk." Analysiere den Satz mit beiden Haupttheorien.
+? Eine populistische Partei sagt: „Nur wir vertreten das wahre Volk.“ Analysiere den Satz mit beiden Haupttheorien.
 ! Der Satz unterstellt einen einheitlichen Volkswillen und erinnert damit an identitäres Denken, allerdings verkürzt, denn Rousseau verlangt die Teilnahme aller und lehnt Parteien ab. Aus pluralistischer Sicht ist er falsch und gefährlich: Das Volk besteht aus vielen Interessen, und wer andere Meinungen als unecht ausschließt, verlässt den gemeinsamen Boden.
 ? Eine Volksabstimmung geht 52 zu 48 aus, die Beteiligung lag bei 40 %. Welcher Anteil der Stimmberechtigten hat zugestimmt? Beurteile die Legitimität.
 ! $0{,}52 \cdot 0{,}40 = 0{,}208$, also knapp 21 %. Formal gilt die Mehrheit der Abstimmenden, und alle konnten teilnehmen. Kritisch ist, dass eine Minderheit für alle entscheidet. Deshalb verlangen viele Länder ein Quorum, also eine Mindestzustimmung. Hohe Quoren haben aber den Nachteil, dass Nichtstun wie ein Nein wirkt.
@@ -1089,7 +1089,7 @@ Beiträge teilen sich Beschäftigte und Arbeitgeber grundsätzlich zur Hälfte. 
 
 ## Grundsicherung
 
-Wer seinen Lebensunterhalt nicht bestreiten kann, hat Anspruch auf ein **menschenwürdiges Existenzminimum**. Das folgt aus der Menschenwürde und dem Sozialstaatsprinzip. Für Arbeitsuchende heißt die Leistung seit Juli 2026 **Grundsicherungsgeld**, davor Bürgergeld und bis 2022 Arbeitslosengeld II („Hartz IV"). Der Regelsatz für Alleinstehende beträgt 2026 563 Euro im Monat, dazu kommen angemessene Kosten für Wohnung und Heizung. Umstritten ist, wie stark Leistungen gekürzt werden dürfen, wenn jemand Pflichten verletzt.
+Wer seinen Lebensunterhalt nicht bestreiten kann, hat Anspruch auf ein **menschenwürdiges Existenzminimum**. Das folgt aus der Menschenwürde und dem Sozialstaatsprinzip. Für Arbeitsuchende heißt die Leistung seit Juli 2026 **Grundsicherungsgeld**, davor Bürgergeld und bis 2022 Arbeitslosengeld II („Hartz IV“). Der Regelsatz für Alleinstehende beträgt 2026 563 Euro im Monat, dazu kommen angemessene Kosten für Wohnung und Heizung. Umstritten ist, wie stark Leistungen gekürzt werden dürfen, wenn jemand Pflichten verletzt.
 
 ## Der Generationenvertrag
 
@@ -1119,7 +1119,7 @@ Jede Lösung belastet jemand anderen, darum ist die Rente ein politisches Dauert
 ! Der Satz von 18,6 % wird geteilt, jeder zahlt 9,3 %. $3000 \cdot 0{,}093 = 279$. Beide zahlen je 279 Euro im Monat, zusammen 558 Euro.
 ? Früher kamen auf 100 Rentner 300 Beitragszahler, nun sind es 200. Was passiert mit dem Beitrag je Kopf, wenn die Renten gleich bleiben?
 ! Bei 300 Zahlern trägt jeder $\frac{100}{300} = \frac13$ einer Rente, bei 200 sind es $\frac{100}{200} = \frac12$. Der Beitrag steigt auf das $\frac12 : \frac13 = 1{,}5$-Fache, also um 50 %. Will man das vermeiden, müssen Renten sinken, Menschen länger arbeiten oder Steuern einspringen.
-? „Wer arbeiten kann, aber ablehnt, soll nichts bekommen." Beurteile aus zwei Sichtweisen.
+? „Wer arbeiten kann, aber ablehnt, soll nichts bekommen.“ Beurteile aus zwei Sichtweisen.
 ! Leistungsgerechtigkeit und der Gedanke der Gegenseitigkeit stützen die Forderung: Hilfe setzt Mitwirkung voraus. Bedarfsgerechtigkeit und Menschenwürde setzen Grenzen: Das Existenzminimum ist nach dem Bundesverfassungsgericht zu sichern, auch gegenüber Menschen, die sich falsch verhalten. Kürzungen müssen deshalb verhältnismäßig sein und Härtefälle ausnehmen.
 
 ## Karten
@@ -1334,7 +1334,7 @@ Die Bundeswehr ist eine **Parlamentsarmee**. Bewaffnete Auslandseinsätze müsse
 ! Ja, wenn B angegriffen wurde und um Hilfe bittet. Artikel 51 erlaubt auch kollektive Selbstverteidigung. Die Maßnahmen müssen notwendig und verhältnismäßig sein und dem Sicherheitsrat gemeldet werden.
 ? Erkläre die Haltung von Realisten und Institutionalisten zu Abrüstungsverträgen.
 ! Realisten sind skeptisch: Niemand kann Betrug sicher ausschließen, also verlassen sich Staaten besser auf eigene Stärke. Institutionalisten halten Verträge mit Kontrollen für nützlich, weil sie Misstrauen abbauen und Regelbruch sichtbar und teuer machen.
-? „Die UNO ist gescheitert." Nimm Stellung.
+? „Die UNO ist gescheitert.“ Nimm Stellung.
 ! Für die These sprechen Blockaden im Sicherheitsrat und Massenverbrechen, die sie nicht verhindert hat, etwa 1994 in Ruanda. Dagegen sprechen ihre Hilfswerke, Friedensmissionen, das Völkerrecht und das Gesprächsforum, das alle Staaten nutzen. Die UNO kann nur so viel, wie ihre Mitglieder zulassen. Ein differenziertes Urteil trennt daher die Organisation von der Politik der Großmächte.
 
 ## Karten
@@ -1354,7 +1354,7 @@ kurz: Vom Bauchgefühl zum begründeten Urteil: Kriterien, Aufbau einer Erörter
 suche: Urteilsbildung, Erörterung, Stellungnahme, Legitimität, Effizienz, Fake News, Desinformation, Faktencheck, Medien, vierte Gewalt, Operatoren
 verwandt: politik/grundrechte, politik/demokratietheorien, geschichte/quellen-untersuchen
 
-„Nimm Stellung" ist die häufigste letzte Aufgabe in Politikklausuren. Gefragt ist nicht die richtige Meinung, sondern eine gut begründete. Dafür gibt es ein Handwerk.
+„Nimm Stellung“ ist die häufigste letzte Aufgabe in Politikklausuren. Gefragt ist nicht die richtige Meinung, sondern eine gut begründete. Dafür gibt es ein Handwerk.
 
 ## Zwei Leitfragen
 
@@ -1376,7 +1376,7 @@ Dazu kommt der **Blickwinkel**: Betroffene, politisch Handelnde und die Gesellsc
 1. **Einleitung:** Anlass und Streitfrage in einem Satz
 2. **Hauptteil:** Argumente beider Seiten. Jedes besteht aus **These**, **Begründung** und **Beispiel** oder Beleg.
 3. **Abwägung:** Welche Argumente wiegen schwerer und nach welchem Kriterium?
-4. **Fazit:** klare Entscheidung, gern mit Bedingung („Ja, sofern …")
+4. **Fazit:** klare Entscheidung, gern mit Bedingung („Ja, sofern …“)
 
 > Beispiel: *These:* Das Wahlalter sollte auf 16 sinken. *Begründung:* Junge Menschen tragen die Folgen heutiger Entscheidungen am längsten. *Beispiel:* Klimapolitik wirkt über Jahrzehnte. *Kriterium:* Generationengerechtigkeit.
 
@@ -1394,16 +1394,16 @@ In sozialen Netzwerken wählen Algorithmen aus, was du siehst. Sie bevorzugen, w
 4. **Bild und Video:** Rückwärtssuche nutzen, auf Ort, Datum und Spuren künstlicher Erzeugung achten
 5. **Zahlen:** Worauf bezieht sich der Prozentwert, welcher Zeitraum wurde gewählt?
 
-> Fehler: „Es steht auf mehreren Seiten, also stimmt es." Oft schreiben alle voneinander ab. Unabhängig sind Quellen erst, wenn sie selbst recherchiert haben.
+> Fehler: „Es steht auf mehreren Seiten, also stimmt es.“ Oft schreiben alle voneinander ab. Unabhängig sind Quellen erst, wenn sie selbst recherchiert haben.
 
 **Desinformation** ist absichtlich falsch oder irreführend. Wer etwas Falsches gutgläubig teilt, verbreitet Fehlinformation. Der Schaden kann derselbe sein.
 
 ## Aufgaben
-? Effizienz oder Legitimität? a) „Die Steuer bringt kaum Geld ein." b) „Über die Steuer wurde nie im Parlament abgestimmt." c) „Die Steuer trifft Arme härter als Reiche."
+? Effizienz oder Legitimität? a) „Die Steuer bringt kaum Geld ein.“ b) „Über die Steuer wurde nie im Parlament abgestimmt.“ c) „Die Steuer trifft Arme härter als Reiche.“
 ! a) Effizienz, es geht um die Wirkung. b) Legitimität, es geht um das demokratische Verfahren. c) Legitimität, der Maßstab ist Gerechtigkeit.
-? Verbessere das Argument: „Handys gehören verboten, weil sie nerven."
+? Verbessere das Argument: „Handys gehören verboten, weil sie nerven.“
 ! Zum Beispiel: These: Handys sollten im Unterricht ausgeschaltet bleiben. Begründung: Benachrichtigungen unterbrechen die Aufmerksamkeit, und das Zurückfinden in eine Aufgabe kostet Zeit. Beispiel: Wer in einer Stunde fünfmal aufs Display schaut, verpasst Erklärungen. So wird aus einem Gefühl ein überprüfbares Argument.
-? Eine Schlagzeile meldet: „Straftaten um 100 % gestiegen!" In der Gemeinde waren es im Vorjahr 2, jetzt 4. Bewerte.
+? Eine Schlagzeile meldet: „Straftaten um 100 % gestiegen!“ In der Gemeinde waren es im Vorjahr 2, jetzt 4. Bewerte.
 ! Rechnerisch stimmt es, denn $4 : 2 = 2$, also plus 100 %. Der Prozentwert führt aber in die Irre, weil die Ausgangszahl winzig ist und Zufall reicht. Seriös wäre es, die absoluten Zahlen und mehrere Jahre zu nennen.
 ? Ein Nachrichtenportal gehört einem Konzern, über den es berichtet. Ist der Bericht wertlos?
 ! Nicht unbedingt, aber es besteht ein Interessenkonflikt. Er muss offengelegt werden, und Aussagen sind mit unabhängigen Quellen zu vergleichen. Entscheidend sind Belege, nicht allein der Absender.

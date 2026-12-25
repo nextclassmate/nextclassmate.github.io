@@ -1358,7 +1358,7 @@ Im **Pariser Abkommen** von 2015 vereinbarten die Staaten, die Erwärmung deutli
 ! a) Anpassung. b) Klimaschutz. c) vor allem Anpassung, denn Schatten und Verdunstung kühlen. Das gebundene CO₂ ist im Vergleich gering.
 ? Deutschland will von 48 % (2025) auf 65 % Minderung (2030) kommen. Wie viele Prozentpunkte pro Jahr sind das? Vergleiche mit dem Durchschnitt seit 1990.
 ! Bis 2030: $(65 - 48) : 5 = 3{,}4$ Prozentpunkte im Jahr. Seit 1990: $48 : 35 \approx 1{,}4$ Prozentpunkte. Das Tempo muss sich also mehr als verdoppeln.
-? „Deutschland verursacht nur knapp zwei Prozent der Emissionen, also bringt Klimaschutz hier nichts." Beurteile.
+? „Deutschland verursacht nur rund 1,5 Prozent der weltweiten CO₂-Emissionen, also bringt Klimaschutz hier nichts.“ Beurteile.
 ! Der Anteil stimmt ungefähr. Viele Staaten haben aber jeweils kleine Anteile. Handeln sie alle nicht, bleibt ein großer Teil unvermindert. Außerdem liegt der Ausstoß pro Kopf über dem Weltdurchschnitt, hinzu kommen frühere Emissionen und importierte Güter. Deutschland kann zudem Technik entwickeln und Verhandlungen beeinflussen. Allein löst es das Problem trotzdem nicht.
 
 ## Karten
@@ -1711,7 +1711,7 @@ Jeder Bereich wird auf einen Wert zwischen 0 und 1 umgerechnet, der HDI ist ihr 
 
 Als extrem arm gilt nach der Weltbank, wer weniger als 3 Dollar Kaufkraft am Tag hat. 2024 betraf das rund 817 Millionen Menschen, etwa jeden Zehnten.
 
-Statt „Entwicklungsland" sagt man heute oft **globaler Süden**. Das ist keine Himmelsrichtung, sondern beschreibt eine benachteiligte Stellung in der Weltwirtschaft.
+Statt „Entwicklungsland“ sagt man heute oft **globaler Süden**. Das ist keine Himmelsrichtung, sondern beschreibt eine benachteiligte Stellung in der Weltwirtschaft.
 
 ## Warum sind Länder arm? Zwei Theorien
 
@@ -2163,10 +2163,10 @@ Laub und Holz zersetzen sich bei Wärme und Feuchte in kurzer Zeit. Pilze an den
 
 Schutz versprechen Reservate, gesicherte Landrechte indigener Völker, kontrollierte Lieferketten, Zertifikate und Zahlungen reicher Länder. **Agroforstwirtschaft** ahmt den Stockwerkbau nach und mischt Nutzbäume mit Feldfrüchten.
 
-> Fehler: „Der Regenwald ist die Lunge der Erde." Ein ausgewachsener Wald verbraucht durch Atmung und Zersetzung etwa so viel Sauerstoff, wie er erzeugt. Wichtig ist er als Kohlenstoffspeicher, Wasserpumpe und Lebensraum.
+> Fehler: „Der Regenwald ist die Lunge der Erde.“ Ein ausgewachsener Wald verbraucht durch Atmung und Zersetzung etwa so viel Sauerstoff, wie er erzeugt. Wichtig ist er als Kohlenstoffspeicher, Wasserpumpe und Lebensraum.
 
 ## Aufgaben
-? Erkläre den Satz „Der Regenwald lebt nicht aus dem Boden, sondern auf dem Boden".
+? Erkläre den Satz „Der Regenwald lebt nicht aus dem Boden, sondern auf dem Boden“.
 ! Fast alle Nährstoffe stecken in der lebenden Pflanzenmasse und der dünnen Streuschicht. Pilze und flache Wurzeln fangen sie auf, bevor der Regen sie auswäscht. Der Boden selbst liefert kaum Nachschub.
 ? Warum sinken die Erträge nach einer Rodung schon nach wenigen Jahren?
 ! Die Asche düngt nur kurz. Ohne Wurzelnetz und Pilze wäscht der Regen Nährstoffe aus und trägt den Oberboden ab. Der verwitterte Boden kann Dünger schlecht halten, neue Streu fällt nicht mehr an.

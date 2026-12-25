@@ -219,6 +219,82 @@ Insekten bestäuben Obst, Gemüse und Wildblumen, sie sind Futter für Vögel, F
 - Drei Gruppen im Bienenvolk :: Königin, Arbeiterinnen, Drohnen
 - Unterschied zu Spinnen :: Spinnen haben acht Beine, zwei Körperabschnitte und keine Fühler
 
+# Hund, Katze, Rind: Säugetiere und Haustiere
+id: saeugetiere-haustiere
+bereich: Tiere und Pflanzen
+stufe: 5-6
+kurz: Merkmale der Säugetiere, Gebisse vergleichen und verstehen, wie aus Wildtieren Haustiere und Nutztiere wurden.
+suche: Säugetiere, Haustiere, Nutztiere, Hund, Wolf, Katze, Rind, Pferd, Schwein, Gebiss, Raubtiergebiss, Pflanzenfresser, Wiederkäuer, Züchtung, Domestikation, Tierschutz
+verwandt: bio/wirbeltiere, bio/evolution, philosophie/tierethik
+
+Ein Dackel und ein Wolf sehen kaum verwandt aus. Trotzdem stammen alle Hunde vom Wolf ab.
+
+## Was Säugetiere ausmacht
+
+- **Fell** oder Haare
+- **Milchdrüsen:** Die Jungen werden gesäugt.
+- fast alle bringen lebende Junge zur Welt
+- **gleichwarm:** Die Körpertemperatur bleibt etwa gleich.
+- atmen mit **Lungen**, auch Wale und Delfine
+
+> Fehler: Ein Wal ist kein Fisch. Er atmet Luft und säugt seine Jungen. Und die Fledermaus ist kein Vogel.
+
+## Nesthocker und Nestflüchter
+
+- **Nesthocker** kommen hilflos zur Welt, oft blind und kaum behaart: Hund, Katze, Kaninchen.
+- **Nestflüchter** können bald nach der Geburt stehen und laufen: Pferd, Rind, Feldhase.
+
+## Das Gebiss verrät das Futter
+
+| Gebiss | Kennzeichen | Beispiel |
+|---|---|---|
+| Fleischfresser | lange Fangzähne, scharfe **Reißzähne** | Hund, Katze |
+| Pflanzenfresser | breite Backenzähne mit rauer Kaufläche | Rind, Pferd |
+| Allesfresser | vorn schneidend, hinten stumpfe Höcker | Schwein, Mensch |
+
+## Jäger mit zwei Methoden
+
+| | Hund (wie der Wolf) | Katze |
+|---|---|---|
+| Jagd | hetzt die Beute, im Rudel | schleicht sich allein an |
+| wichtigster Sinn | Nase | Augen und Ohren |
+| Krallen | immer draußen | einziehbar |
+
+## Das Rind, ein Wiederkäuer
+
+Gras ist schwer verdaulich. Das Rind schluckt es fast unzerkaut in den **Pansen**, wo Mikroorganismen es zersetzen. Über den **Netzmagen** kommt es zurück ins Maul und wird noch einmal gekaut. Danach geht es durch **Blättermagen** und **Labmagen**, wo die eigentliche Verdauung beginnt.
+
+## Vom Wildtier zum Haustier
+
+Menschen hielten zahme Tiere und ließen die mit gewünschten Eigenschaften Junge bekommen. Das heißt **Züchtung**. Der Hund ist das älteste Haustier, er lebt seit mindestens 15.000 Jahren beim Menschen. Das Rind stammt vom **Auerochsen** ab, das Schwein vom **Wildschwein**.
+
+> Tipp: Vor dem Kauf eines Haustiers fragen: Wer kümmert sich jeden Tag, auch in den Ferien? Was kostet der Tierarzt? Wie alt wird das Tier?
+
+## Aufgaben
+? Nenne drei Merkmale der Säugetiere.
+! Zum Beispiel Fell, Milchdrüsen und gleichwarme Körpertemperatur.
+? Säugetier oder nicht? Delfin, Pinguin, Igel, Hai, Fledermaus
+! Säugetiere: Delfin, Igel, Fledermaus. Pinguin: Vogel. Hai: Fisch.
+? Du findest einen Schädel mit langen spitzen Eckzähnen und scharfen Backenzähnen. Was fraß das Tier?
+! Vor allem Fleisch. Mit Fangzähnen hält es die Beute, mit Reißzähnen zerschneidet es Fleisch.
+? Bringe die vier Mägen des Rinds in die Reihenfolge der Nahrung.
+! Pansen, Netzmagen, (Maul zum Wiederkäuen), Blättermagen, Labmagen.
+? Warum bellt ein Hund auch an der Leine Fremde an, eine Katze aber nicht?
+! Hunde stammen von Wölfen ab, die im Rudel leben und ihr Revier gemeinsam verteidigen. Katzen sind Einzeljäger und weichen eher aus.
+? Erkläre, wie Menschen aus dem Auerochsen Kühe mit viel Milch gezüchtet haben.
+! Sie ließen über viele Generationen vor allem Kühe Kälber bekommen, die viel Milch gaben. Weil diese Eigenschaft vererbt wird, stieg die Milchmenge.
+? Nenne einen Vorteil und einen Nachteil von Weidehaltung gegenüber dem Stall.
+! Vorteil: Die Tiere können sich bewegen und natürlich verhalten. Nachteil: Sie braucht mehr Fläche und die Produkte sind meist teurer.
+
+## Karten
+- Merkmale der Säugetiere :: Haare, Milchdrüsen, gleichwarm, Lungenatmung
+- Nesthocker :: Hilflos geborene Junge, etwa Hund und Katze
+- Nestflüchter :: Junge, die bald laufen können, etwa Pferd und Rind
+- Vorfahre des Hundes :: Der Wolf
+- Vorfahre des Rinds :: Der Auerochse
+- Vier Mägen des Rinds :: Pansen, Netzmagen, Blättermagen, Labmagen
+- Züchtung :: Gezielte Vermehrung von Tieren mit gewünschten Eigenschaften
+
 # Die Zelle: Bau und Organellen
 id: zelle
 bereich: Zellbiologie
@@ -1169,6 +1245,76 @@ Hilfe gibt es kostenlos und anonym bei Suchtberatungsstellen oder der *Nummer ge
 - Verhaltenssucht :: Sucht ohne Stoff, etwa Glücksspiel
 - Nummer gegen Kummer :: 116 111, kostenlos und anonym für Kinder und Jugendliche
 
+# Verhütung und Schwangerschaft
+id: verhuetung-schwangerschaft
+bereich: Mensch
+stufe: 7-10
+kurz: Verhütungsmittel vergleichen, sich vor Infektionen schützen und wissen, wie sich ein Kind im Bauch entwickelt.
+suche: Verhütung, Kondom, Pille, Spirale, Pearl-Index, Pille danach, Schwangerschaft, Embryo, Fetus, Plazenta, Geburt, HIV, Chlamydien, HPV, Geschlechtskrankheiten
+verwandt: bio/pubertaet-und-zyklus, bio/hormone-blutzucker, bio/immunsystem
+
+Ob, wann und mit wem jemand Sex haben möchte, entscheidet jeder Mensch selbst. Wer es will, sollte wissen, wie man sich schützt.
+
+## Zuerst: Einverständnis
+
+Alles braucht ein klares, freiwilliges Ja von beiden. Ein Ja kann man jederzeit zurücknehmen. Schweigen ist kein Ja.
+
+## Verhütungsmittel im Vergleich
+
+Der **Pearl-Index** sagt, wie viele von 100 Frauen in einem Jahr mit dieser Methode schwanger werden. Je kleiner, desto sicherer.
+
+| Mittel | So wirkt es | Pearl-Index | Schutz vor Infektionen |
+|---|---|---|---|
+| Kondom | hält Spermien zurück | etwa 2 bis 12 | **ja** |
+| Pille | Hormone verhindern den Eisprung | etwa 0,1 bis 0,9 | nein |
+| Spirale | wirkt in der Gebärmutter mit Kupfer oder Hormonen | unter 1 | nein |
+
+Die Spannen entstehen vor allem durch Fehler bei der Anwendung.
+
+> Merke: Nur das Kondom schützt auch vor sexuell übertragbaren Infektionen. Am sichersten ist die Kombination aus Kondom und einem weiteren Mittel.
+
+> Fehler: *Aufpassen* und Rausziehen ist keine Verhütung. Schon vor dem Samenerguss können Spermien austreten.
+
+**Panne?** Die *Pille danach* gibt es ohne Rezept in der Apotheke. Sie wirkt umso besser, je früher man sie nimmt, je nach Wirkstoff bis 72 oder 120 Stunden danach.
+
+## Infektionen
+
+Chlamydien, HIV, HPV und Syphilis werden beim Sex übertragen. Viele machen lange keine Beschwerden. Chlamydien und Syphilis sind mit Antibiotika heilbar. HIV ist behandelbar, aber nicht heilbar. Gegen **HPV**, das Krebs auslösen kann, wird eine Impfung für alle Kinder von 9 bis 14 Jahren empfohlen.
+
+## Neun Monate
+
+1. **Befruchtung** im Eileiter, danach teilt sich die Zelle immer weiter
+2. **Einnistung** in die Gebärmutter nach etwa einer Woche
+3. **Embryo:** Bis zur achten Woche werden alle Organe angelegt.
+4. **Fetus:** Ab der neunten Woche wächst und reift das Kind.
+5. **Geburt** etwa 38 Wochen nach der Befruchtung
+
+Über **Plazenta** und **Nabelschnur** bekommt das Kind Sauerstoff und Nährstoffe. Das Blut von Mutter und Kind mischt sich dabei normalerweise nicht. Alkohol und Nikotin gelangen trotzdem hinüber und können schwere Schäden verursachen.
+
+> Tipp: Fragen kannst du vertraulich in einer frauenärztlichen Praxis oder bei Beratungsstellen wie *pro familia* stellen, auch ohne Eltern.
+
+## Aufgaben
+? Welches Verhütungsmittel schützt auch vor Infektionen?
+! Das Kondom.
+? Ein Mittel hat den Pearl-Index 3. Was heißt das?
+! Von 100 Frauen, die es ein Jahr lang benutzen, werden im Schnitt 3 schwanger.
+? Nenne zwei typische Fehler beim Kondom.
+! Zum Beispiel mit den Fingernägeln beschädigen, das Ablaufdatum nicht beachten oder fetthaltige Creme benutzen, die das Material angreift.
+? Warum ist Alkohol gerade in den ersten Wochen einer Schwangerschaft gefährlich?
+! In dieser Zeit werden die Organe angelegt. Alkohol gelangt über die Plazenta zum Kind und kann ihre Entwicklung dauerhaft stören.
+? Was unterscheidet Embryo und Fetus?
+! Embryo heißt das Kind, solange die Organe angelegt werden, bis zur achten Woche. Danach heißt es Fetus, es wächst und reift.
+? Warum sollte man sich testen lassen, auch wenn man sich gesund fühlt?
+! Viele Infektionen verlaufen anfangs ohne Beschwerden. Man kann andere anstecken, und unbehandelte Chlamydien können unfruchtbar machen.
+
+## Karten
+- Pearl-Index :: Schwangerschaften pro 100 Frauen in einem Jahr mit einer Methode
+- Schutz vor Infektionen :: Nur das Kondom
+- Wirkung der Pille :: Hormone verhindern vor allem den Eisprung
+- Plazenta :: Organ für den Stoffaustausch zwischen Mutter und Kind
+- Embryo :: Kind bis zur achten Woche, Organe werden angelegt
+- Pille danach :: Notfallmittel ohne Rezept, so früh wie möglich
+
 # Immunsystem und Impfung
 id: immunsystem
 bereich: Mensch
@@ -1880,6 +2026,77 @@ Weichen echte Werte davon ab, wirkt ein Evolutionsfaktor.
 - Allopatrische Artbildung :: Neue Arten entstehen nach räumlicher Trennung
 - Fitness in der Evolutionsbiologie :: Fortpflanzungserfolg
 - Hardy-Weinberg-Gleichung :: $p^2 + 2pq + q^2 = 1$
+
+# Evolution des Menschen
+id: evolution-mensch
+bereich: Evolution
+stufe: 9-12
+kurz: Von Lucy bis Homo sapiens: Merkmale, Funde und warum es keine Menschenrassen gibt.
+suche: Evolution des Menschen, Hominiden, Australopithecus, Lucy, Homo erectus, Neandertaler, Homo sapiens, aufrechter Gang, Out of Africa, Menschenrassen, Schimpanse, Schädelvergleich
+verwandt: bio/evolution, geschichte/steinzeit, bio/dna-replikation
+
+Wir sind die letzte Menschenart. Vor 100.000 Jahren lebten noch mehrere gleichzeitig auf der Erde.
+
+## Unsere nächsten Verwandten
+
+Mensch und Schimpanse hatten vor etwa **sechs bis sieben Millionen Jahren** gemeinsame Vorfahren. Ihr Erbgut stimmt beim direkten Vergleich zu rund 98 bis 99 Prozent überein.
+
+| Merkmal | Schimpanse | Mensch |
+|---|---|---|
+| Wirbelsäule | bogenförmig | doppelt S-förmig |
+| Becken | lang und schmal | kurz und schüsselförmig |
+| Fuß | Greiffuß | Standfuß mit Gewölbe |
+| Hinterhauptsloch | weiter hinten | mittig unter dem Schädel |
+| Gehirn | rund 400 cm³ | rund 1350 cm³ |
+
+> Merke: Der **aufrechte Gang** kam zuerst, das große Gehirn viel später.
+
+## Wichtige Funde
+
+| Art | Zeit (ungefähr) | Besonderheit |
+|---|---|---|
+| *Australopithecus afarensis* („Lucy“) | 3,2 Mio. Jahre | ging aufrecht, kleines Gehirn |
+| *Homo erectus* | ab 1,9 Mio. Jahre | verließ Afrika, nutzte Faustkeile und später Feuer |
+| Neandertaler | bis vor rund 40.000 Jahren | kräftig gebaut, bestattete wohl Tote |
+| *Homo sapiens* | seit rund 300.000 Jahren | entstand in Afrika, besiedelte die ganze Erde |
+
+> Fehler: Die Entwicklung war keine Treppe vom Affen zum Menschen. Sie gleicht einem **Busch** mit vielen Seitenzweigen, von denen fast alle ausgestorben sind.
+
+## Out of Africa
+
+*Homo sapiens* entstand in Afrika und breitete sich von dort aus. Auf dem Weg gab es Nachwuchs mit Neandertalern: Menschen mit Vorfahren außerhalb Afrikas tragen heute etwa ein bis zwei Prozent Neandertaler-DNA.
+
+## Warum es keine Menschenrassen gibt
+
+Die genetischen Unterschiede *innerhalb* einer Bevölkerung sind größer als die Unterschiede *zwischen* Bevölkerungen. Merkmale ändern sich fließend. Helle Haut ist eine Anpassung an wenig Sonnenlicht, dunkle schützt vor starker UV-Strahlung. Hautfarbe sagt nichts über Fähigkeiten aus. Einteilungen in Rassen dienten dazu, Ausbeutung und Verfolgung zu rechtfertigen.
+
+## Kulturelle Evolution
+
+Werkzeug, Feuer, Sprache und Schrift werden durch **Lernen** weitergegeben, nicht über Gene. Das geht viel schneller als biologische Evolution.
+
+## Aufgaben
+? Was entwickelte sich zuerst: aufrechter Gang oder großes Gehirn?
+! Der aufrechte Gang. Lucy ging schon aufrecht, hatte aber ein Gehirn kaum größer als ein Schimpanse.
+? Nenne zwei Merkmale am Skelett, die für aufrechten Gang sprechen.
+! Zum Beispiel doppelt S-förmige Wirbelsäule und ein schüsselförmiges Becken.
+? Bei einem Schädel liegt das Hinterhauptsloch mittig. Was schließt du daraus?
+! Der Kopf saß oben auf der Wirbelsäule. Das Lebewesen ging wahrscheinlich aufrecht.
+? Verbessere: *Der Mensch stammt vom Schimpansen ab.*
+! Mensch und Schimpanse haben gemeinsame Vorfahren.
+? Welchen Vorteil könnte der aufrechte Gang gehabt haben?
+! Die Hände sind frei zum Tragen und für Werkzeug, man kann weit sehen und spart bei langen Strecken Energie. Welche Ursache entscheidend war, ist umstritten.
+? Vergleiche biologische und kulturelle Evolution an zwei Punkten.
+! Weitergabe: über Gene an Nachkommen, beziehungsweise durch Lernen an alle. Tempo: über viele Generationen, beziehungsweise in kurzer Zeit.
+? Wie kommt Neandertaler-DNA in heutige Menschen?
+! *Homo sapiens* traf außerhalb Afrikas auf Neandertaler, und beide hatten gemeinsame Nachkommen.
+
+## Karten
+- Lucy :: Australopithecus afarensis, rund 3,2 Millionen Jahre alt, ging aufrecht
+- Alter von Homo sapiens :: Rund 300.000 Jahre
+- Out-of-Africa-Theorie :: Homo sapiens entstand in Afrika und breitete sich von dort aus
+- Wirbelsäule des Menschen :: Doppelt S-förmig
+- Neandertaler :: Menschenart, vor rund 40.000 Jahren ausgestorben
+- Kulturelle Evolution :: Weitergabe durch Lernen statt durch Gene
 
 # Ökosysteme: Nahrungsnetze, Energie, Kreisläufe
 id: oekosystem

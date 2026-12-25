@@ -1625,6 +1625,90 @@ Zerlege in Quader und addiere, oder ergänze zu einem großen Quader und ziehe a
 - 1 m³ in Liter :: 1000 Liter
 - Netz :: Flach ausgeklappte Oberfläche eines Körpers
 
+# Koordinatensystem und Vierecke
+id: koordinaten-vierecke
+bereich: Geometrie
+stufe: 5-7
+kurz: Punkte eintragen, parallele und senkrechte Geraden erkennen und alle besonderen Vierecke unterscheiden.
+suche: Koordinatensystem, x-Achse, y-Achse, Quadrant, Strecke, Gerade, Strahl, parallel, senkrecht, Abstand, Quadrat, Rechteck, Raute, Parallelogramm, Drachenviereck, Trapez, Haus der Vierecke
+verwandt: mathe/flaeche-und-umfang, mathe/symmetrie-abbildungen, mathe/winkel-und-dreiecke, geo/karte-massstab-gradnetz
+
+Beim Schiffeversenken sagst du *B4*. Im Koordinatensystem sagst du $(2 \mid 4)$. Das Prinzip ist dasselbe.
+
+## Punkte eintragen
+
+Der erste Wert ist $x$ (nach rechts), der zweite $y$ (nach oben). Bei negativen Werten geht es nach links und nach unten.
+
+> Tipp: Erst über den Flur, dann die Treppe hoch: erst $x$, dann $y$.
+
+Die Achsen treffen sich im **Ursprung** $(0 \mid 0)$ und teilen die Ebene in vier **Quadranten**. Der erste ist rechts oben, gezählt wird gegen den Uhrzeigersinn.
+
+## Strecke, Strahl, Gerade
+
+| | Anfang | Ende |
+|---|---|---|
+| Strecke | ja | ja, sie hat eine Länge |
+| Strahl (Halbgerade) | ja | nein |
+| Gerade | nein | nein |
+
+- **Senkrecht** ($g \perp h$): Die Geraden bilden rechte Winkel.
+- **Parallel** ($g \parallel h$): Sie haben überall denselben Abstand.
+- **Abstand** eines Punkts von einer Geraden: die Länge der senkrechten Strecke. Sie ist die kürzeste Verbindung.
+
+## Besondere Vierecke
+
+| Viereck | Eigenschaft |
+|---|---|
+| Trapez | mindestens ein Paar paralleler Seiten |
+| Drachenviereck | zwei Paare gleich langer *benachbarter* Seiten |
+| Parallelogramm | gegenüberliegende Seiten parallel und gleich lang |
+| Raute | alle vier Seiten gleich lang |
+| Rechteck | vier rechte Winkel |
+| Quadrat | vier rechte Winkel und vier gleiche Seiten |
+
+```svg Von oben nach unten kommen Eigenschaften weg: Jedes Viereck ist auch ein Beispiel für die, auf die der Pfeil zeigt.
+<svg viewBox="0 0 560 300">
+<rect class="s-a" x="215" y="10" width="130" height="38" rx="8"/><text class="s-tb" x="280" y="34" text-anchor="middle">Quadrat</text>
+<rect class="s-c" x="95" y="95" width="130" height="38" rx="8"/><text class="s-t" x="160" y="119" text-anchor="middle">Rechteck</text>
+<rect class="s-c" x="335" y="95" width="130" height="38" rx="8"/><text class="s-t" x="400" y="119" text-anchor="middle">Raute</text>
+<rect class="s-b" x="145" y="180" width="160" height="38" rx="8"/><text class="s-t" x="225" y="204" text-anchor="middle">Parallelogramm</text>
+<rect class="s-b" x="375" y="180" width="160" height="38" rx="8"/><text class="s-t" x="455" y="204" text-anchor="middle">Drachenviereck</text>
+<rect class="s-d" x="160" y="255" width="130" height="38" rx="8"/><text class="s-t" x="225" y="279" text-anchor="middle">Trapez</text>
+<path class="s-line" d="M245 48L180 93M190 91L180 93L184 84M315 48L380 93M370 91L380 93L376 84M170 133L205 178M203 168L205 178L195 174M375 133L280 178M290 178L280 178L286 170M415 133L445 178M444 168L445 178L436 173M225 218V253M221 245L225 253L229 245"/>
+</svg>
+```
+
+> Merke: Jedes Quadrat ist auch ein Rechteck und eine Raute. Aber nicht jedes Rechteck ist ein Quadrat.
+
+Die Winkelsumme beträgt in jedem Viereck **360°**.
+
+> Fehler: *Ein schräg gestelltes Quadrat ist eine Raute und kein Quadrat.* Drehen ändert nichts. Es bleibt ein Quadrat, und jede Raute mit rechten Winkeln ist eins.
+
+## Aufgaben
+? In welchem Quadranten liegen $A(3 \mid 2)$, $B(-1 \mid 4)$ und $C(2 \mid -5)$?
+! A im ersten, B im zweiten, C im vierten.
+? Strecke, Strahl oder Gerade? Der Lichtstrahl einer Taschenlampe, eine Bleistiftkante
+! Lichtstrahl: Strahl. Kante: Strecke.
+? $A(1 \mid 1)$, $B(5 \mid 1)$, $C(5 \mid 4)$ sind Ecken eines Rechtecks. Wo liegt D?
+! $D(1 \mid 4)$
+? Welches Viereck hat vier gleich lange Seiten, aber keinen rechten Winkel?
+! Eine Raute.
+? Drei Winkel eines Vierecks sind 80°, 95° und 110° groß. Wie groß ist der vierte?
+! $360° - 80° - 95° - 110° = 75°$
+? Richtig oder falsch? a) Jede Raute ist ein Parallelogramm. b) Jedes Trapez ist ein Rechteck.
+! a) richtig, b) falsch
+? $A(0 \mid 0)$, $B(4 \mid 1)$, $C(5 \mid 4)$. Ergänze D so, dass ABCD ein Parallelogramm ist.
+! Von B nach C geht es 1 nach rechts und 3 nach oben. Von A aus genauso: $D(1 \mid 3)$.
+
+## Karten
+- Ursprung :: Punkt $(0 \mid 0)$, Schnittpunkt der Achsen
+- Reihenfolge der Koordinaten :: Erst x, dann y
+- Strahl :: Hat einen Anfang, aber kein Ende
+- Abstand Punkt zu Gerade :: Länge der senkrechten Strecke
+- Winkelsumme im Viereck :: 360°
+- Drachenviereck :: Zwei Paare gleich langer benachbarter Seiten
+- Raute :: Alle vier Seiten gleich lang
+
 # Winkel und Dreiecke
 id: winkel-und-dreiecke
 bereich: Geometrie
@@ -3124,6 +3208,78 @@ $A$ und $B$ sind **unabhängig**, wenn das Eintreten des einen nichts an der Wah
 - Bedingte Wahrscheinlichkeit :: $P_A(B) = \frac{P(A \cap B)}{P(A)}$
 - Unabhängigkeit von $A$ und $B$ :: $P(A \cap B) = P(A) \cdot P(B)$
 - Warum sind positive Tests bei seltenen Krankheiten oft falsch? :: Es gibt viel mehr Gesunde als Kranke, auch eine kleine Fehlerquote trifft dort viele
+
+# Kombinatorik
+id: kombinatorik
+bereich: Stochastik
+stufe: 8-12
+kurz: Möglichkeiten zählen, ohne alle aufzuschreiben: Produktregel, Fakultät, Binomialkoeffizient und das passende Urnenmodell.
+suche: Kombinatorik, Zählprinzip, Produktregel, Permutation, Variation, Kombination, Fakultät, Binomialkoeffizient, n über k, Lotto, Urnenmodell, mit Zurücklegen, Reihenfolge
+verwandt: mathe/wahrscheinlichkeit, mathe/binomialverteilung, mathe/grundrechenarten
+
+Eine vierstellige PIN hat 10.000 Möglichkeiten. Du musst sie nicht zählen, du kannst sie ausrechnen.
+
+## Die Produktregel
+
+Wählst du nacheinander, **multiplizierst** du die Anzahlen.
+
+> Beispiel: 4 T-Shirts, 3 Hosen, 2 Paar Schuhe: $4 \cdot 3 \cdot 2 = 24$ Outfits.
+
+## Zwei Fragen entscheiden
+
+1. Kommt es auf die **Reihenfolge** an?
+2. Darf sich etwas **wiederholen** (mit Zurücklegen)?
+
+| | Formel | Beispiel |
+|---|---|---|
+| Reihenfolge wichtig, mit Wiederholung | $n^k$ | PIN: $10^4 = 10\,000$ |
+| Reihenfolge wichtig, ohne Wiederholung | $\frac{n!}{(n-k)!}$ | Gold, Silber, Bronze bei 8 Personen: $8 \cdot 7 \cdot 6 = 336$ |
+| alle anordnen | $n!$ | 5 Bücher im Regal: $120$ |
+| Reihenfolge egal, ohne Wiederholung | $\binom{n}{k}$ | 2 aus 10 Personen: $45$ |
+
+**Fakultät:** $n! = n \cdot (n-1) \cdot \ldots \cdot 1$, und $0! = 1$.
+
+## Der Binomialkoeffizient
+
+$$ \binom{n}{k} = \frac{n!}{k! \cdot (n-k)!} $$
+
+Man liest *n über k* oder *k aus n*. Du zählst zuerst mit Reihenfolge und teilst dann durch die $k!$ Anordnungen, die dieselbe Auswahl ergeben.
+
+> Beispiel: Lotto 6 aus 49: $\binom{49}{6} = 13\,983\,816$. Die Chance auf sechs Richtige ist also rund 1 zu 14 Millionen.
+
+> Merke: Praktisch rechnen: oben $k$ Faktoren ab $n$ abwärts, unten $k!$. $\binom{10}{3} = \frac{10 \cdot 9 \cdot 8}{3 \cdot 2 \cdot 1} = 120$
+
+## Gleiche Elemente
+
+Wie viele Wörter ergeben die Buchstaben von OTTO? Vier Plätze, aber O und T kommen je zweimal vor: $\frac{4!}{2! \cdot 2!} = 6$.
+
+> Fehler: Bei einem Team von zwei Leuten $10 \cdot 9 = 90$ rechnen. Anna und Ben sind dasselbe Team wie Ben und Anna. Also durch 2 teilen.
+
+> Tipp: *Mindestens eins* geht schneller über das Gegenteil: alle Möglichkeiten minus die ohne.
+
+## Aufgaben
+? Ein Menü hat 3 Vorspeisen, 5 Hauptgerichte und 4 Nachspeisen. Wie viele Menüs gibt es?
+! $3 \cdot 5 \cdot 4 = 60$
+? Auf wie viele Arten können sich 6 Personen in einer Reihe aufstellen?
+! $6! = 720$
+? Aus 12 Personen werden Vorsitz und Stellvertretung gewählt. Wie viele Möglichkeiten?
+! $12 \cdot 11 = 132$, denn die Ämter sind verschieden.
+? Aus 12 Personen werden zwei gleichberechtigte Sprecher gewählt. Wie viele Möglichkeiten?
+! $\binom{12}{2} = 66$
+? Acht Leute stoßen alle miteinander an. Wie oft klirrt es?
+! $\binom{8}{2} = 28$-mal
+? Wie viele vierstellige PINs haben mindestens eine 7?
+! Alle minus die ohne 7: $10^4 - 9^4 = 10\,000 - 6561 = 3439$
+? Aus 5 Mädchen und 4 Jungen wird ein Team aus 2 Mädchen und 2 Jungen gebildet. Wie viele Teams sind möglich?
+! $\binom{5}{2} \cdot \binom{4}{2} = 10 \cdot 6 = 60$
+
+## Karten
+- Produktregel :: Anzahlen der einzelnen Stufen multiplizieren
+- $n!$ :: $n \cdot (n-1) \cdot \ldots \cdot 1$, Anordnungen von n Dingen
+- $\binom{n}{k}$ :: Auswahl von k aus n ohne Reihenfolge
+- PIN mit 4 Ziffern :: $10^4$ Möglichkeiten
+- $0!$ :: 1
+- Zwei Fragen vor jeder Aufgabe :: Reihenfolge wichtig? Wiederholung erlaubt?
 
 # Binomialverteilung
 id: binomialverteilung

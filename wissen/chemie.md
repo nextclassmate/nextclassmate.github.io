@@ -369,6 +369,164 @@ Von links nach rechts in einer Periode wächst die Kernladung bei gleicher Schal
 - Edelgasregel :: Atome streben die Elektronenverteilung eines Edelgases an, meist 8 Valenzelektronen
 - Atomradius in einer Periode von links nach rechts :: Er nimmt ab, weil die Kernladung steigt
 
+# Wasser, ein besonderer Stoff
+id: wasser
+bereich: Stoffe und Teilchen
+stufe: 8-10
+kurz: Warum Eis schwimmt, Salz sich löst und Wasser erst bei 100 °C siedet: Dipol und Wasserstoffbrücken.
+suche: Wasser, Dipol, Wasserstoffbrücken, Dichteanomalie, Lösungsmittel, Hydratation, Oberflächenspannung, Wasserhärte, Synthese, Analyse, Trinkwasser, Kläranlage
+verwandt: chemie/chemische-bindung, chemie/elektrolyse, chemie/salze, geo/wetter-wasserkreislauf
+
+Kleine Moleküle wie Methan sind bei Raumtemperatur gasförmig. Wasser ist genauso leicht und trotzdem flüssig. Schuld ist seine Form.
+
+## Das Molekül
+
+Im Wassermolekül $\ce{H2O}$ zieht Sauerstoff die Bindungselektronen stärker an als Wasserstoff, er ist **elektronegativer**. Weil das Molekül gewinkelt ist (rund 105°), hat es eine leicht negative und eine leicht positive Seite. Es ist ein **Dipol**.
+
+Zwischen dem H-Atom eines Moleküls und dem O-Atom eines anderen wirken **Wasserstoffbrücken**. Sie sind viel schwächer als Atombindungen, aber stark genug, um die Moleküle zusammenzuhalten.
+
+```svg Wasserstoffbrücken (gestrichelt) zwischen Wassermolekülen
+<svg viewBox="0 0 560 200">
+<path class="s-line" d="M150 90L105 130M150 90L200 122"/>
+<path class="s-dash" d="M214 118L330 88"/>
+<path class="s-line" d="M352 82L400 45M352 82L400 122"/>
+<circle class="s-b" cx="150" cy="90" r="26"/><circle class="s-a" cx="102" cy="132" r="16"/><circle class="s-a" cx="203" cy="122" r="16"/>
+<circle class="s-b" cx="355" cy="82" r="26"/><circle class="s-a" cx="403" cy="42" r="16"/><circle class="s-a" cx="403" cy="125" r="16"/>
+<text class="s-tb" x="150" y="95" text-anchor="middle">O</text><text class="s-t" x="102" y="137" text-anchor="middle">H</text><text class="s-t" x="203" y="127" text-anchor="middle">H</text>
+<text class="s-tb" x="355" y="87" text-anchor="middle">O</text><text class="s-t" x="403" y="47" text-anchor="middle">H</text><text class="s-t" x="403" y="130" text-anchor="middle">H</text>
+<text class="s-tm" x="280" y="170" text-anchor="middle">Wasserstoffbrücke</text>
+</svg>
+```
+
+## Was daraus folgt
+
+| Eigenschaft | Erklärung |
+|---|---|
+| hohe Siedetemperatur | Wasserstoffbrücken müssen gelöst werden |
+| **Dichteanomalie:** am dichtesten bei 4 °C | im Eis bilden die Moleküle ein Gitter mit Hohlräumen |
+| Oberflächenspannung | Teilchen an der Oberfläche werden nach innen gezogen |
+| speichert viel Wärme | Meere gleichen Temperaturen aus |
+
+> Merke: Eis ist leichter als flüssiges Wasser und schwimmt. Deshalb frieren Seen von oben zu, und Fische überleben unten bei rund 4 °C.
+
+## Wasser löst
+
+Kommt Kochsalz ins Wasser, umhüllen Wassermoleküle die Ionen (**Hydratation**) und ziehen sie aus dem Gitter. Polare Stoffe wie Zucker lösen sich ebenfalls. Öl ist unpolar und löst sich nicht.
+
+> Tipp: *Gleiches löst sich in Gleichem:* polar in polar, unpolar in unpolar.
+
+## Bilden und zerlegen
+
+- **Synthese:** $\ce{2H2 + O2 -> 2H2O}$, exotherm (Knallgas)
+- **Analyse:** $\ce{2H2O -> 2H2 + O2}$ durch elektrischen Strom, endotherm
+
+**Nachweis:** Weißes Kupfersulfat wird mit Wasser blau.
+
+## Kostbar
+
+Nur rund 3 Prozent des Wassers der Erde sind Süßwasser, das meiste davon steckt in Eis und Grundwasser. Kläranlagen reinigen Abwasser **mechanisch** (Rechen, Absetzbecken), **biologisch** (Bakterien) und **chemisch** (Phosphate ausfällen).
+
+## Aufgaben
+? Warum schwimmt Eis auf Wasser?
+! Im Eis sind die Moleküle in einem Gitter mit Hohlräumen angeordnet. Es hat eine kleinere Dichte als flüssiges Wasser.
+? Was ist ein Dipol?
+! Ein Molekül mit einer leicht positiven und einer leicht negativen Seite.
+? Lösen sich diese Stoffe in Wasser? Zucker, Benzin, Kochsalz, Speiseöl
+! Zucker und Kochsalz ja, Benzin und Speiseöl nein, denn sie sind unpolar.
+? Warum platzt eine volle Wasserflasche im Gefrierfach?
+! Wasser dehnt sich beim Gefrieren um rund 9 Prozent aus.
+? Wie weist du nach, dass eine farblose Flüssigkeit Wasser enthält?
+! Man gibt sie auf weißes, wasserfreies Kupfersulfat. Färbt es sich blau, ist Wasser enthalten.
+? Ein Wasserstrahl wird von einem geriebenen Luftballon abgelenkt. Erkläre.
+! Der Ballon ist geladen. Die Dipole drehen sich so, dass die entgegengesetzt geladene Seite zum Ballon zeigt, und werden angezogen.
+? Schwefelwasserstoff $\ce{H2S}$ ist schwerer als Wasser, siedet aber schon bei −60 °C. Warum?
+! Schwefel ist weniger elektronegativ als Sauerstoff. Zwischen den Molekülen bilden sich praktisch keine Wasserstoffbrücken.
+
+## Karten
+- Dipol :: Molekül mit positiver und negativer Seite
+- Wasserstoffbrücke :: Anziehung zwischen H-Atom und O-Atom verschiedener Moleküle
+- Größte Dichte von Wasser :: Bei 4 °C
+- Hydratation :: Wassermoleküle umhüllen gelöste Teilchen
+- Nachweis von Wasser :: Weißes Kupfersulfat wird blau
+- Drei Stufen der Kläranlage :: Mechanisch, biologisch, chemisch
+
+# Salze und Ionen
+id: salze
+bereich: Stoffe und Teilchen
+stufe: 8-10
+kurz: Wie Ionen entstehen, Formeln von Salzen aufstellen, Eigenschaften erklären und Salze nachweisen.
+suche: Salze, Ionen, Kation, Anion, Ionengitter, Ionenbindung, Kochsalz, Natriumchlorid, Verhältnisformel, Flammenfärbung, Fällungsreaktion, Silbernitrat, Halogenide, Sulfat, Carbonat, Nitrat
+verwandt: chemie/chemische-bindung, chemie/atombau-periodensystem, chemie/saeuren-basen-ph, chemie/wasser
+
+Natrium ist ein weiches Metall, das mit Wasser heftig reagiert. Chlor ist ein giftiges Gas. Zusammen ergeben sie Kochsalz auf dem Frühstücksei.
+
+## Aus Atomen werden Ionen
+
+Atome streben eine volle Außenschale an (**Edelgasregel**).
+
+- Metalle **geben** Elektronen ab: $\ce{Na -> Na+ + e-}$ (**Kation**, positiv)
+- Nichtmetalle **nehmen** Elektronen auf: $\ce{Cl + e- -> Cl-}$ (**Anion**, negativ)
+
+Entgegengesetzte Ladungen ziehen sich an. Es entsteht kein Molekül, sondern ein riesiges **Ionengitter**. Die Formel $\ce{NaCl}$ gibt nur das Verhältnis an.
+
+## Formeln aufstellen
+
+Die Ladungen müssen sich ausgleichen.
+
+> Beispiel: Magnesiumchlorid: $\ce{Mg^2+}$ und $\ce{Cl-}$. Es braucht zwei Chlorid-Ionen: $\ce{MgCl2}$.
+
+| Ion | Name | Beispiel |
+|---|---|---|
+| $\ce{Cl-}$ | Chlorid | $\ce{NaCl}$ |
+| $\ce{SO4^2-}$ | Sulfat | $\ce{CaSO4}$, Gips enthält zusätzlich Wasser |
+| $\ce{CO3^2-}$ | Carbonat | $\ce{CaCO3}$, Kalk |
+| $\ce{NO3-}$ | Nitrat | $\ce{KNO3}$, Dünger |
+
+## Eigenschaften und ihr Grund
+
+- **hohe Schmelztemperatur** (Kochsalz 801 °C): starke Anziehung im Gitter
+- **spröde:** Verschiebt ein Schlag die Schichten, stehen gleiche Ladungen nebeneinander und stoßen sich ab.
+- **Strom:** Fest nicht leitend, gelöst oder geschmolzen leitend, denn dann sind die Ionen beweglich.
+
+## Wege zum Salz
+
+1. Metall + Nichtmetall: $\ce{2Na + Cl2 -> 2NaCl}$
+2. Säure + Lauge: $\ce{HCl + NaOH -> NaCl + H2O}$
+3. Säure + unedles Metall: $\ce{Mg + 2HCl -> MgCl2 + H2}$
+4. Säure + Carbonat: $\ce{CaCO3 + 2HCl -> CaCl2 + H2O + CO2}$
+
+## Nachweise
+
+**Flammenfärbung:** Lithium rot, Natrium gelb, Kalium violett, Calcium ziegelrot, Kupfer grün.
+
+**Fällung:** Chlorid-Ionen geben mit Silbernitratlösung einen weißen Niederschlag: $\ce{Ag+ + Cl- -> AgCl v}$.
+
+> Fehler: *Salz* heißt in der Chemie nicht nur Kochsalz. Kalk, Gips und Backpulver-Natron gehören auch dazu.
+
+## Aufgaben
+? Welche Ladung haben Ionen von Kalium, Calcium, Aluminium und Sauerstoff?
+! $\ce{K+}$, $\ce{Ca^2+}$, $\ce{Al^3+}$, $\ce{O^2-}$
+? Stelle die Formel von Calciumchlorid und von Natriumsulfat auf.
+! $\ce{CaCl2}$ und $\ce{Na2SO4}$
+? Warum leitet Salzwasser den Strom, festes Salz aber nicht?
+! Im Wasser sind die Ionen frei beweglich und transportieren Ladung. Im Kristall sitzen sie fest.
+? Eine Probe färbt die Flamme violett. Welches Ion ist wahrscheinlich enthalten?
+! Kalium-Ionen
+? Wie prüfst du, ob in Leitungswasser Chlorid ist?
+! Man gibt etwas verdünnte Salpetersäure und Silbernitratlösung dazu. Eine weiße Trübung zeigt Chlorid an.
+? Kalkflecken im Bad verschwinden mit Essigreiniger. Was passiert?
+! Die Säure reagiert mit dem Calciumcarbonat. Es entstehen ein lösliches Salz, Wasser und Kohlenstoffdioxid, daher schäumt es leicht.
+? Stelle die Gleichung für die Bildung von Magnesiumoxid auf und nenne die Ionen.
+! $\ce{2Mg + O2 -> 2MgO}$, Ionen: $\ce{Mg^2+}$ und $\ce{O^2-}$
+
+## Karten
+- Kation :: Positiv geladenes Ion
+- Anion :: Negativ geladenes Ion
+- Formel von Kalk :: $\ce{CaCO3}$, Calciumcarbonat
+- Flammenfarbe von Natrium :: Gelb
+- Nachweis von Chlorid :: Weißer Niederschlag mit Silbernitrat
+- Warum sind Salze spröde? :: Beim Verschieben stoßen sich gleich geladene Ionen ab
+
 # Chemische Bindungen
 id: chemische-bindung
 bereich: Stoffe und Teilchen

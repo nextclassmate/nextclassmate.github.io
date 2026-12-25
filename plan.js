@@ -11,10 +11,11 @@ $('#tt-start').append(
     planRow('grid-3x3', 'var(--blue)', 'Schnell eintragen', 'Fach wählen, Felder antippen, fertig', () => openPainter()),
     planRow('camera', 'var(--green)', 'Vom Foto übernehmen', 'Gedruckter Plan oder Screenshot', () => scanPlan()),
     planRow('clock', 'var(--orange)', 'Unterrichtszeiten', 'Schulbeginn, Stunden und Pausen', () => openTimes())));
-$('#tt-tools').append(
-  el('button', { type: 'button', class: 'btn primary', onclick: () => openPainter() }, uiIcon('pencil'), ' Bearbeiten'),
-  el('button', { type: 'button', class: 'btn', onclick: () => scanPlan() }, uiIcon('camera'), ' Foto'),
-  el('button', { type: 'button', class: 'btn', onclick: () => openTimes() }, uiIcon('clock'), ' Zeiten'));
+$('#tt-foot').append(
+  planRow('camera', 'var(--green)', 'Vom Foto übernehmen', 'Gedruckter Plan oder Screenshot', () => scanPlan()),
+  planRow('clock', 'var(--orange)', 'Unterrichtszeiten', 'Schulbeginn, Stunden und Pausen', () => openTimes()),
+  planRow('users', 'var(--blue)', 'Mit Klasse teilen', 'Andere können deinen Plan übernehmen', () => shareClassPlan()));
+$('#plan-edit').addEventListener('click', () => openPainter());
 
 /* ---------- Schnell eintragen ---------- */
 const dlgPaint = el('dialog', { id: 'dlg-paint', tabindex: '-1', 'aria-label': 'Stundenplan eintragen' });

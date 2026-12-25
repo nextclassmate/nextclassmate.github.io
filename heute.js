@@ -226,6 +226,7 @@ function renderToday() {
   // Ohne Stundenplan steht der Weg zum Test ganz oben, sonst unter den Ringen
   const weg = $('#today-schnell'); weg.replaceChildren(...(typeof schnellKarte === 'function' ? [schnellKarte()] : [])); if (hasPlan) $('#today-hero').after(weg); else $('#today-hero').before(weg);
   $('#today-tun').replaceChildren(...(hasPlan || state.homework.length || state.events.length ? [tdTun(packDay)] : []));
+  if (typeof nhKarte === 'function') $('#today-hilfe').replaceChildren(...[nhKarte()].filter(Boolean));
   if (typeof wk !== 'undefined' && !wk.index) wIndex().then(() => currentView === 'today' && renderToday()).catch(() => {});
   $('#today-day').replaceChildren(!hasPlan ? todayStart() : el('section', { class: 'card td-day' },
     el('div', { class: 'td-h' }, el('h2', {}, isToday ? 'Heute im Stundenplan' : far ? `Erster Schultag, ${formatDate(d1, false)}` : `Stundenplan ${dayName(day1)}`), el('button', { type: 'button', class: 'nc-more', onclick: () => showView('timetable') }, 'Ganze Woche')),

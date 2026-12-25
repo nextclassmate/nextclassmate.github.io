@@ -168,6 +168,73 @@ Großgeschrieben werden Satzanfänge, Namen, Nomen und die Höflichkeitsanrede *
 - Wie findest du heraus, ob ein Wort auf d oder t endet? :: Verlängern: *Hund* wegen *Hunde*
 - Wann steht äu statt eu? :: Wenn es ein verwandtes Wort mit au gibt, z. B. *Baum, Bäume*
 
+# Wörtliche Rede und Satzzeichen
+id: woertliche-rede
+bereich: Rechtschreibung
+stufe: 5-7
+kurz: Redebegleitsätze, Anführungszeichen und Komma richtig setzen, dazu Punkt, Fragezeichen und Doppelpunkt.
+suche: wörtliche Rede, direkte Rede, Redebegleitsatz, Anführungszeichen, Satzzeichen, Doppelpunkt, Komma, Fragezeichen, Ausrufezeichen, Satzarten
+verwandt: deutsch/kommasetzung, deutsch/indirekte-rede-und-konjunktiv, deutsch/erzaehlung-schreiben
+
+*Der Lehrer sagt, der Schüler ist faul.* Oder: *„Der Lehrer“, sagt der Schüler, „ist faul.“* Gleiche Wörter, anderer Schuldiger.
+
+## Die drei Muster
+
+| Begleitsatz | Muster | Beispiel |
+|---|---|---|
+| vorne | ____: „____.“ | Mia ruft: „Ich komme gleich.“ |
+| hinten | „____“, ____. | „Ich komme gleich“, ruft Mia. |
+| in der Mitte | „____“, ____, „____.“ | „Ich komme“, ruft Mia, „in fünf Minuten.“ |
+
+- Anführungszeichen stehen im Deutschen **unten** am Anfang und **oben** am Ende.
+- Steht der Begleitsatz hinten, fällt der **Punkt** der Rede weg. **Fragezeichen und Ausrufezeichen bleiben**: *„Kommst du?“, fragt Ben.*
+- Das **Komma** kommt trotzdem immer nach dem Anführungszeichen.
+
+> Merke: Nach *?“* und *!“* steht vor dem Begleitsatz immer noch ein Komma.
+
+Nach einer Rede mit eingeschobenem Begleitsatz geht es **klein** weiter, wenn der Satz weiterläuft. Beginnt ein neuer Satz, setzt man einen Punkt und schreibt groß: *„Ich komme“, sagt Mia. „Warte auf mich!“*
+
+## Neuer Sprecher, neue Zeile
+
+So sieht man im Dialog sofort, wer spricht. Bei längeren Dialogen darf der Begleitsatz manchmal fehlen.
+
+## Satzarten und Schlusszeichen
+
+| Satzart | Zeichen | Beispiel |
+|---|---|---|
+| Aussagesatz | . | Es regnet. |
+| Fragesatz | ? | Regnet es? |
+| Aufforderungssatz | ! oder . | Nimm einen Schirm! |
+| Ausrufesatz | ! | Wie das schüttet! |
+
+## Der Doppelpunkt
+
+Er kündigt etwas an: Rede, Aufzählung, Erklärung. Folgt ein **ganzer Satz**, schreibt man groß weiter, sonst meist klein: *Du brauchst: ein Heft, einen Stift und Geduld.*
+
+> Fehler: Ein indirekter Fragesatz hat **kein** Fragezeichen: *Er fragt, ob du kommst.*
+
+## Aufgaben
+? Setze alle Zeichen: *Papa ruft Das Essen ist fertig*
+! Papa ruft: „Das Essen ist fertig!“ (Auch ein Punkt ist möglich.)
+? Setze alle Zeichen: *Wo ist mein Handy fragt Lina*
+! „Wo ist mein Handy?“, fragt Lina.
+? Stelle den Begleitsatz nach hinten: *Omar sagt: „Ich habe keine Lust.“*
+! „Ich habe keine Lust“, sagt Omar.
+? Setze alle Zeichen: *Wenn du willst sagt Eva kannst du mitkommen*
+! „Wenn du willst“, sagt Eva, „kannst du mitkommen.“
+? Fragezeichen oder nicht? *Weißt du, wann der Bus kommt* und *Ich weiß nicht, wann der Bus kommt*
+! Der erste ist eine Frage: Fragezeichen. Der zweite ist eine Aussage: Punkt.
+? Finde drei Fehler: *„Komm schnell“! rief Jan „Der Zug fährt ab“.*
+! „Komm schnell!“, rief Jan. „Der Zug fährt ab.“ (Ausrufezeichen in die Rede, Komma danach, Punkt nach *Jan*, Schlusspunkt in die Rede)
+
+## Karten
+- Begleitsatz vorne :: Doppelpunkt, dann die Rede in Anführungszeichen
+- Begleitsatz hinten :: Komma nach dem Anführungszeichen, Punkt der Rede entfällt
+- „Kommst du?“, fragt Ben :: Fragezeichen bleibt, Komma kommt dazu
+- Neuer Sprecher :: Neue Zeile
+- Indirekte Frage :: Kein Fragezeichen
+- Nach Doppelpunkt groß :: Wenn ein ganzer Satz folgt
+
 # Kommasetzung nach den aktuellen Regeln
 id: kommasetzung
 bereich: Rechtschreibung
@@ -450,6 +517,83 @@ Zu viel Passiv klingt steif. **Ersatzformen** sind: *man erhitzt*, *lässt sich 
 - Zwei Ersatzformen fürs Passiv :: *man*, *sich lassen* + Infinitiv
 - Wann ist Passiv sinnvoll? :: Wenn der Handelnde unbekannt oder unwichtig ist
 
+# Satzgefüge und Nebensätze
+id: satzgefuege
+bereich: Grammatik
+stufe: 7-10
+kurz: Haupt- und Nebensatz unterscheiden, Adverbialsätze bestimmen und Sätze abwechslungsreich verbinden.
+suche: Satzgefüge, Satzreihe, Nebensatz, Hauptsatz, Adverbialsatz, Kausalsatz, Konzessivsatz, Relativsatz, Konjunktion, Subjunktion, Subjektsatz, Objektsatz, Gliedsatz, Attributsatz
+verwandt: deutsch/kommasetzung, deutsch/wortarten-und-satzglieder, latein/konjunktiv-nebensaetze
+
+*Er ist nett, weil er mir hilft.* *Er ist nett, obwohl er mir hilft.* Ein Wort, und du denkst etwas völlig anderes über ihn.
+
+## Haupt- oder Nebensatz?
+
+Schau, wo das **gebeugte Verb** steht:
+
+- **Hauptsatz:** an zweiter Stelle: *Ich **bleibe** heute zu Hause.*
+- **Nebensatz:** am Ende: *…, weil ich krank **bin**.*
+
+**Satzreihe:** Hauptsatz + Hauptsatz (*und, oder, aber, denn*). **Satzgefüge:** Hauptsatz + Nebensatz.
+
+> Merke: *denn* verbindet zwei Hauptsätze, *weil* leitet einen Nebensatz ein. Beide geben einen Grund an.
+
+## Die Adverbialsätze
+
+| Name | Frage | Einleitung |
+|---|---|---|
+| temporal (Zeit) | wann? | als, während, nachdem, bevor |
+| kausal (Grund) | warum? | weil, da |
+| konditional (Bedingung) | unter welcher Bedingung? | wenn, falls, sofern |
+| konzessiv (Gegengrund) | trotz welchen Umstands? | obwohl, obgleich |
+| final (Zweck) | wozu? | damit |
+| konsekutiv (Folge) | mit welcher Folge? | sodass, so … dass |
+| modal (Art und Weise) | wie? | indem, ohne dass |
+| adversativ (Gegensatz) | im Gegensatz wozu? | während, wohingegen |
+
+## Andere Nebensätze
+
+- **Relativsatz:** bezieht sich auf ein Nomen: *Das Buch, **das** dort liegt, …*
+- **Subjekt- und Objektsatz:** ersetzt ein Satzglied: ***Dass du kommst**, freut mich.* (Was freut mich? Subjekt)
+- **Indirekter Fragesatz:** *Ich weiß nicht, **wo** er ist.*
+
+## Zeitenfolge
+
+*Nachdem* braucht die frühere Zeit: *Nachdem er **gegessen hatte**, **ging** er.* Im Präsens: *Nachdem er **gegessen hat**, **geht** er.*
+
+## Umformen
+
+Aus einem Nebensatz wird ein Satzglied und umgekehrt: *Weil es regnete, …* wird *Wegen des Regens …*. Nebensätze klingen lebendiger, Nominalisierungen knapper und amtlicher.
+
+> Fehler: *weil* mit Verb an zweiter Stelle (*weil ich bin krank*) hört man oft. Im Geschriebenen gilt es als falsch.
+
+> Tipp: *während* kann Zeit oder Gegensatz bedeuten. Setz *hingegen* ein. Passt es, ist der Satz adversativ.
+
+## Aufgaben
+? Haupt- oder Nebensatz? *da der Zug Verspätung hatte*
+! Nebensatz, das gebeugte Verb *hatte* steht am Ende.
+? Bestimme den Adverbialsatz: *Obwohl es schneite, fuhr sie mit dem Rad.*
+! Konzessivsatz
+? Verbinde mit *sodass*: *Der Film war lang. Wir verpassten den Bus.*
+! Der Film war lang, sodass wir den Bus verpassten.
+? Final oder konsekutiv? a) *Er spart, damit er reisen kann.* b) *Er sparte so viel, dass er reisen konnte.*
+! a) final (Absicht), b) konsekutiv (Folge)
+? Forme in ein Satzglied um: *Bevor das Spiel begann, wärmten sie sich auf.*
+! Vor Spielbeginn wärmten sie sich auf.
+? Bestimme den Nebensatz: *Mich ärgert, dass du lügst.*
+! Subjektsatz: Wer oder was ärgert mich? Dass du lügst.
+? Verbinde zu einem Satzgefüge mit zwei Nebensätzen: *Sie kam zu spät. Der Wecker klingelte nicht. Sie hatte ihn gestellt.*
+! Sie kam zu spät, weil der Wecker nicht klingelte, obwohl sie ihn gestellt hatte.
+
+## Karten
+- Verbstellung im Nebensatz :: Gebeugtes Verb am Ende
+- Satzreihe :: Verbindung von Hauptsätzen
+- konzessiv :: Gegengrund: obwohl
+- final :: Zweck: damit
+- konsekutiv :: Folge: sodass
+- kausal :: Grund: weil, da
+- nachdem verlangt :: Die frühere Zeit im Nebensatz
+
 # Indirekte Rede und Konjunktiv
 id: indirekte-rede-und-konjunktiv
 bereich: Grammatik
@@ -584,6 +728,69 @@ Satzanfänge, die Ordnung schaffen: *Zuerst, danach, anschließend, währenddess
 - Was gehört nicht in einen Bericht? :: Wörtliche Rede, Gefühle, Vermutungen, Spannung
 - Beginn einer Vorgangsbeschreibung :: Material und Werkzeug nennen
 
+# Erzählungen schreiben
+id: erzaehlung-schreiben
+bereich: Schreiben
+stufe: 5-7
+kurz: Eine spannende Geschichte planen und schreiben, mit Einleitung, Höhepunkt, Dialogen und starken Verben.
+suche: Erzählung, Erlebniserzählung, Fantasiegeschichte, Bildergeschichte, Nacherzählung, Höhepunkt, Spannung, Spannungskurve, wörtliche Rede, Reizwortgeschichte, Aufsatz
+verwandt: deutsch/zeitformen, deutsch/bericht-und-beschreibung, deutsch/maerchen-sage-fabel, deutsch/woertliche-rede
+
+*Ich ging in den Keller. Da war ein Geräusch. Es war die Katze. Ende.* Alles drin, und trotzdem langweilig. Woran liegt das?
+
+## Erst planen
+
+Schreib in Stichworten: **Wer? Wo? Wann? Was ist das Problem? Was ist der spannendste Moment? Wie geht es aus?**
+
+> Merke: *Ein* Erlebnis genügt. Wer den ganzen Urlaub erzählt, erzählt nichts richtig.
+
+## Der Aufbau
+
+1. **Einleitung:** Personen, Ort, Zeit, und schon ein kleiner Hinweis, dass etwas passieren wird
+2. **Hauptteil:** Schritt für Schritt steigt die Spannung bis zum **Höhepunkt**. Er bekommt den meisten Platz.
+3. **Schluss:** kurz auflösen, ein Gefühl oder Gedanke
+
+Die **Überschrift** macht neugierig, verrät aber nichts.
+
+## So wird es lebendig
+
+- **Sinne:** Was sieht, hört, riecht, fühlt die Figur? *Kalte Luft kroch mir unter den Pullover.*
+- **Gedanken und Gefühle zeigen:** nicht *Ich hatte Angst*, sondern *Meine Hände wurden feucht.*
+- **Starke Verben:** statt *gehen*: schleichen, stolpern, rennen, schlurfen
+- **Wörtliche Rede** an wichtigen Stellen
+- **Kurze Sätze** am Höhepunkt: *Stille. Dann klirrte es.*
+- **Verzögern:** Kurz vor der Lösung noch einen Schritt einbauen
+
+## Zeit und Person
+
+Erzählt wird meist im **Präteritum**: *Ich öffnete die Tür.* Bleib bei einer Erzählform: *ich* oder *er, sie*.
+
+> Beispiel: Langweilig: *Da war ein Geräusch.* Besser: *Hinter dem Regal kratzte etwas. Erst leise. Dann direkt neben meinem Fuß.*
+
+> Fehler: *Und dann … und dann … und dann.* Wechsle ab: *plötzlich, kurz darauf, während, kaum, in diesem Moment*. Und *Es war alles nur ein Traum* ist fast immer ein schwacher Schluss.
+
+## Aufgaben
+? Finde drei stärkere Verben für *sagen*.
+! Zum Beispiel flüstern, rufen, murmeln, stottern, brüllen.
+? Welche Sätze gehören in die Einleitung? a) *Plötzlich riss das Seil.* b) *Letzten Samstag kletterte ich mit meiner Cousine Mia im Wald.*
+! b). Der Satz nennt Personen, Ort und Zeit.
+? Zeig das Gefühl statt es zu nennen: *Tom war wütend.*
+! Zum Beispiel: Tom knallte die Tür zu, dass die Tassen im Schrank klirrten.
+? Setze ins Präteritum: *Ich laufe los, stolpere und falle hin.*
+! Ich lief los, stolperte und fiel hin.
+? Bau eine Verzögerung ein: *Ich öffnete die Kiste. Darin lag ein Brief.*
+! Zum Beispiel: Ich legte die Finger an den Deckel. Er klemmte. Ich zog fester, Staub rieselte mir auf die Hand. Dann sprang er auf. Darin lag ein Brief.
+? Schreibe eine Einleitung aus drei Sätzen zu den Reizwörtern Leuchtturm, Schlüssel, Nebel.
+! Zum Beispiel: In den Herbstferien wohnten wir neben einem alten Leuchtturm. Er sei seit Jahren verschlossen, sagte der Wirt. Doch an dem Abend, als der Nebel kam, lag auf unserer Türschwelle ein rostiger Schlüssel.
+
+## Karten
+- Aufbau einer Erzählung :: Einleitung, Hauptteil mit Höhepunkt, Schluss
+- Zeitform beim Erzählen :: Meist Präteritum
+- Höhepunkt :: Spannendster Moment, wird am ausführlichsten erzählt
+- Gefühle zeigen :: Körper und Handlung beschreiben, statt das Gefühl zu nennen
+- Einleitung beantwortet :: Wer, wo, wann?
+- Spannung am Höhepunkt :: Kurze Sätze, Verzögerung, Sinneseindrücke
+
 # Die Inhaltsangabe
 id: inhaltsangabe
 bereich: Schreiben
@@ -713,6 +920,77 @@ Geschrieben wird im **Präsens** und sachlich.
 - Zeitform der Charakterisierung :: Präsens
 - Statische und dynamische Figur :: Bleibt gleich; verändert sich
 - Figurenkonstellation :: Beziehungen der Figuren zueinander
+
+# Zeitung: Nachricht, Reportage, Kommentar
+id: journalistische-texte
+bereich: Schreiben
+stufe: 7-10
+kurz: Textsorten der Zeitung unterscheiden, Meinung von Information trennen und einen Leserbrief schreiben.
+suche: Zeitung, Nachricht, Meldung, Reportage, Kommentar, Glosse, Interview, Leserbrief, W-Fragen, Lead, Schlagzeile, Boulevardzeitung, Journalismus, Meinung
+verwandt: deutsch/sachtextanalyse, deutsch/eroerterung, deutsch/bericht-und-beschreibung, politik/medien-falschnachrichten
+
+*Hund beißt Mann* ist keine Nachricht. *Mann beißt Hund* schon. Was macht etwas berichtenswert, und wie schreibt man es auf?
+
+## Information oder Meinung?
+
+| Textsorte | Zweck | Kennzeichen |
+|---|---|---|
+| **Nachricht, Meldung** | informieren | Wichtigstes zuerst, neutral, kurz |
+| **Bericht** | ausführlicher informieren | dazu Hintergrund und Vorgeschichte |
+| **Reportage** | miterleben lassen | Szenen, Zitate, Eindrücke vom Ort, oft Präsens |
+| **Interview** | eine Person zu Wort kommen lassen | Frage und Antwort |
+| **Kommentar** | Meinung begründen | klare Position, Argumente, mit Namen |
+| **Glosse** | spöttisch zuspitzen | Ironie, Übertreibung |
+
+Gute Zeitungen trennen Nachricht und Meinung sichtbar.
+
+## Die Nachricht: umgedrehte Pyramide
+
+Im ersten Absatz, dem **Lead**, stehen die Antworten auf die W-Fragen: *Wer? Was? Wann? Wo? Wie? Warum? Woher weiß man es?* Danach wird es immer unwichtiger. So kann man von hinten kürzen.
+
+> Merke: In der Nachricht gibt es kein *ich*, kein *leider* und kein *endlich*.
+
+## Die Reportage
+
+Sie beginnt oft mitten in einer Szene: *Es ist 4.30 Uhr, als Meryem Kaya den ersten Teig knetet.* Dann wechselt sie zwischen **Nahaufnahme** (Erlebtes) und **Überblick** (Fakten). Am Schluss kehrt sie gern zur Anfangsszene zurück.
+
+## Kommentar und Leserbrief
+
+1. **Anlass:** Worauf beziehst du dich? (*Zu Ihrem Artikel „…“ vom …*)
+2. **Position:** gleich am Anfang klar sagen
+3. **Argumente** mit Beispiel oder Beleg
+4. **Gegenargument** nennen und entkräften
+5. **Schluss:** Forderung, Ausblick oder zugespitzter Satz
+
+Der Ton darf deutlich sein, aber nicht beleidigend. Redaktionen kürzen lange Leserbriefe.
+
+## Überschriften prüfen
+
+**Boulevardzeitungen** leben von großen Bildern, Gefühlen und kurzen Sätzen. Frage bei jeder Schlagzeile: Steht das im Text wirklich so? Wer ist die Quelle?
+
+> Fehler: *Laut einer Studie …* ohne Namen der Studie ist kein Beleg.
+
+## Aufgaben
+? Nachricht oder Kommentar? *Der Stadtrat hat am Montag endlich Vernunft gezeigt.*
+! Kommentar, *endlich Vernunft* ist eine Wertung.
+? Welche W-Fragen beantwortet der Satz? *Am Dienstagabend brannte in Cottbus eine Lagerhalle.*
+! Wann, wo und was. Es fehlen zum Beispiel wie, warum und die Quelle.
+? Formuliere neutral: *Rücksichtslose Raser gefährden schon wieder unsere Kinder.*
+! Zum Beispiel: Vor der Grundschule hat die Polizei am Montag 23 Autofahrer mit zu hoher Geschwindigkeit gemessen.
+? Mach aus der Meldung einen Reportage-Einstieg: *Das Tierheim nahm 2024 mehr Hunde auf.*
+! Zum Beispiel: Balu presst die Schnauze ans Gitter. Er ist der dritte Neue an diesem Vormittag, und es ist erst zehn Uhr.
+? Warum steht bei einer Nachricht das Wichtigste am Anfang?
+! Eilige Leser erfahren sofort das Wesentliche, und die Redaktion kann hinten kürzen.
+? Schreibe drei Sätze eines Leserbriefs zum Thema Handyverbot in der Pause.
+! Zum Beispiel: Zu Ihrem Artikel „Schule ohne Handy“: Ein Verbot halte ich für den falschen Weg. Wer nie übt, das Handy wegzulegen, lernt es auch nicht. Sinnvoller wären feste Zonen, wie sie unsere Nachbarschule hat.
+
+## Karten
+- Lead :: Erster Absatz einer Nachricht mit den wichtigsten W-Fragen
+- Reportage :: Erlebnisnahe Darstellung mit Szenen, Zitaten und Fakten
+- Kommentar :: Begründete Meinung, mit Namen gekennzeichnet
+- Glosse :: Kurzer, ironisch zugespitzter Text
+- Umgedrehte Pyramide :: Das Wichtigste zuerst, Nebensächliches am Ende
+- Boulevardzeitung :: Große Bilder, Gefühle, kurze Sätze
 
 # Erörterung: argumentieren und abwägen
 id: eroerterung
@@ -868,6 +1146,85 @@ Besonders ergiebig sind Wortwahl (Fachwörter, abwertende Ausdrücke), Bilder, P
 - Was bedeutet *etwas einräumen*? :: Ein Zugeständnis an die Gegenseite machen
 - Merkmal der Glosse :: Ironie und Übertreibung mit kritischer Absicht
 - Funktion des appellierenden *Wir* :: Es schließt Sprecher und Publikum zu einer Gruppe zusammen
+
+# Reden analysieren
+id: rede-analysieren
+bereich: Schreiben
+stufe: 10-12
+kurz: Politische Reden untersuchen: Situation, Argumente, Strategien und rhetorische Mittel mit ihrer Wirkung.
+suche: Rede, Redeanalyse, Rhetorik, politische Rede, Strategie, Aufwertung, Abwertung, Appell, Ethos, Pathos, Logos, Manipulation, Goebbels, Weizsäcker
+verwandt: deutsch/sachtextanalyse, deutsch/stilmittel, deutsch/kommunikationsmodelle, latein/cicero, music/musik-und-politik
+
+Eine Rede ist kein Aufsatz zum Vorlesen. Sie will, dass Menschen am Ende anders denken oder handeln als am Anfang.
+
+## Zuerst die Situation
+
+| Frage | Beispiel: Richard von Weizsäcker |
+|---|---|
+| Wer spricht, in welcher Rolle? | Bundespräsident |
+| Wann und wo? | 8. Mai 1985, Bundestag |
+| Zu wem? | Abgeordnete, dazu die ganze Öffentlichkeit |
+| Aus welchem Anlass? | 40 Jahre Kriegsende |
+| Mit welchem Ziel? | den 8. Mai als *Tag der Befreiung* verstehen |
+
+Viele Ältere hatten den Tag als *Niederlage* erlebt. Erst mit diesem Wissen erkennt man, wie mutig das Wort *Befreiung* war.
+
+## Drei Wege zu überzeugen
+
+- **Logos:** Argumente, Fakten, Schlüsse
+- **Ethos:** Glaubwürdigkeit der Person
+- **Pathos:** Gefühle der Zuhörer
+
+## Redestrategien
+
+- **Aufwerten:** sich und die eigene Gruppe positiv darstellen, *wir*
+- **Abwerten:** den Gegner angreifen, lächerlich machen
+- **Beschwichtigen:** Probleme verkleinern, Vorwürfe vorwegnehmen
+- **Dramatisieren:** Gefahr oder Einmaligkeit betonen
+
+## Mittel und Wirkung
+
+| Mittel | Mögliche Wirkung |
+|---|---|
+| Wir-Form | schafft Gemeinschaft, kann aber andere ausschließen |
+| Anapher, Dreierfigur | prägt sich ein, steigert |
+| Rhetorische Frage | Zuhörer stimmen innerlich zu |
+| Hochwertwörter (*Freiheit*, *Heimat*) | alle fühlen sich angesprochen, die Bedeutung bleibt vage |
+| Metapher | macht anschaulich, lenkt das Urteil |
+
+> Fehler: *Der Redner benutzt viele Anaphern.* Das ist eine Zählung. Besser: *Die dreifache Wiederholung von „Wir müssen“ (Z. 12 bis 14) lässt die Forderung alternativlos wirken.*
+
+## Aufbau des Aufsatzes
+
+1. Einleitung: Redner, Anlass, Ort, Datum, Thema, vermutete Absicht
+2. Historischer oder politischer Zusammenhang
+3. Gedankengang in Abschnitten
+4. Strategien und sprachliche Mittel mit Wirkung
+5. Beurteilung: Wie überzeugend, wie redlich ist die Rede?
+
+> Tipp: Der Unterschied zwischen Überzeugen und Manipulieren: Darf der Zuhörer prüfen und widersprechen? Goebbels ließ 1943 im Sportpalast vor ausgesuchtem Publikum Fragen stellen, auf die nur *Ja* möglich war.
+
+## Aufgaben
+? Ordne zu: *Ich bin selbst Vater von drei Kindern.* Logos, Ethos oder Pathos?
+! Vor allem Ethos: Der Redner macht sich glaubwürdig.
+? Welche Strategie? *Unsere Gegner haben noch nie ein Problem gelöst.*
+! Abwertung, dazu Verallgemeinerung (*noch nie*).
+? Nenne die Wirkung: *Wollen wir wirklich zusehen, wie das Dorf stirbt?*
+! Rhetorische Frage mit Personifikation. Niemand kann Ja sagen, die Zuhörer sollen Handeln für nötig halten.
+? Warum ist *Freiheit* ein Hochwertwort und warum ist das heikel?
+! Fast alle finden sie gut. Aber jeder versteht etwas anderes darunter, und der Redner muss es nicht erklären.
+? Verbessere: *In der Rede gibt es Metaphern, was sie spannend macht.*
+! Zum Beispiel: Die Metapher „Flut“ (Z. 8) stellt Menschen als Naturgewalt dar und erzeugt Angst, ohne ein Argument zu nennen.
+? Wie prüfst du, ob eine Rede manipuliert?
+! Stimmen die Fakten? Werden Gegenpositionen fair genannt? Ersetzen Gefühle die Argumente? Gibt es Raum für Widerspruch? Belege die Antworten am Text.
+
+## Karten
+- Logos, Ethos, Pathos :: Argument, Glaubwürdigkeit, Gefühl
+- Redesituation :: Wer, wann, wo, zu wem, aus welchem Anlass, mit welchem Ziel
+- Vier Strategien :: Aufwerten, Abwerten, Beschwichtigen, Dramatisieren
+- Hochwertwort :: Positiv besetztes, oft vages Wort wie Freiheit
+- Weizsäcker 1985 :: 8. Mai als Tag der Befreiung
+- Rhetorische Frage :: Frage, die keine Antwort erwartet und Zustimmung lenkt
 
 # Die Ballade
 id: ballade
@@ -1090,6 +1447,83 @@ Läuft ein Satz über das Versende hinaus, nennt man das **Enjambement** oder Ze
 - Alexandriner :: Sechshebiger Jambus mit Zäsur nach der dritten Hebung
 - Enjambement :: Der Satz läuft über das Versende hinaus
 - Aufbau eines Sonetts :: Zwei Quartette und zwei Terzette, zusammen 14 Verse
+
+# Wortbildung und Wortfamilien
+id: wortbildung
+bereich: Sprache
+stufe: 5-9
+kurz: Zusammensetzungen, Vor- und Nachsilben, Wortfamilien, Synonyme und Fremdwörter verstehen.
+suche: Wortbildung, Kompositum, Ableitung, Präfix, Suffix, Wortstamm, Wortfamilie, Wortfeld, Synonym, Antonym, Homonym, Fremdwort, Fugenelement, Oberbegriff
+verwandt: deutsch/rechtschreibung, deutsch/sprachwandel, latein/latein-heute, deutsch/wortarten-und-satzglieder
+
+Deutsch kann Wörter aneinanderhängen, bis sie nicht mehr in die Zeile passen. *Fußballweltmeisterschaftsendspiel* versteht trotzdem jeder.
+
+## Zusammensetzung
+
+**Bestimmungswort + Grundwort.** Das letzte Wort entscheidet über Artikel und Grundbedeutung.
+
+*der Apfel + **der Saft** = **der** Apfelsaft* (ein Saft), *das Haus + **die Tür** = **die** Haustür* (eine Tür)
+
+Manchmal steht ein **Fugenelement** dazwischen: *Liebling**s**buch, Sonne**n**schein.*
+
+> Fehler: *Ein Hundekuchen* ist nicht aus Hund. Das Bestimmungswort kann Zweck, Stoff, Ort oder Herkunft angeben. Vergleiche *Holztisch* und *Schreibtisch*.
+
+## Ableitung
+
+Ein **Wortstamm** bekommt Vor- oder Nachsilben:
+
+| Teil | Beispiele | Wirkung |
+|---|---|---|
+| Präfix | ver-, be-, ent-, zer-, un-, miss- | verändert die Bedeutung |
+| Suffix | -ung, -heit, -keit, -schaft, -nis, -tum | macht Nomen, also groß |
+| Suffix | -ig, -lich, -isch, -bar, -sam, -los | macht Adjektive, also klein |
+
+> Beispiel: *fahren*: ver-fahren, be-fahr-en, un-be-fahr-bar, Fahr-er, Ge-fähr-t, Fahr-t
+
+## Wortfamilie oder Wortfeld?
+
+- **Wortfamilie:** gleicher *Stamm*: fahren, Fahrt, Gefährte, Fähre
+- **Wortfeld:** ähnliche *Bedeutung*, gleiche Wortart: gehen, laufen, schleichen, wandern
+
+Die Wortfamilie hilft beim Schreiben: *Räuber* mit *äu* wegen *Raub*.
+
+## Beziehungen zwischen Wörtern
+
+| Begriff | Bedeutung | Beispiel |
+|---|---|---|
+| Synonym | gleich oder ähnlich | beginnen, anfangen |
+| Antonym | Gegenteil | hell, dunkel |
+| Homonym | gleiches Wort, verschiedene Bedeutung | Bank, Schloss |
+| Oberbegriff | fasst zusammen | Möbel für Tisch und Stuhl |
+
+## Fremdwörter
+
+Häufige Bausteine: *bio-* (Leben), *tele-* (fern), *geo-* (Erde), *anti-* (gegen), *-logie* (Lehre), *-ismus*. Nutze Fremdwörter, wenn sie *genauer* sind, nicht um klug zu wirken.
+
+## Aufgaben
+? Welcher Artikel gehört zu *Regenschirmständer*, und warum?
+! *der*, denn das Grundwort ist *der Ständer*.
+? Wortfamilie oder Wortfeld? *sehen, blicken, starren, gucken*
+! Wortfeld: ähnliche Bedeutung, verschiedene Stämme.
+? Bilde je ein Nomen: frei, gesund, ordnen, ereignen.
+! Freiheit, Gesundheit, Ordnung, Ereignis
+? Zerlege *Unfreundlichkeit*.
+! Un-freund-lich-keit: Präfix, Stamm, Adjektivsuffix, Nomensuffix.
+? Zu *läuten* und *häufig*: Welches verwandte Wort hilft beim Schreiben?
+! laut und Haufen
+? Erkläre den Unterschied: *kindlich* und *kindisch*.
+! *Kindlich* ist neutral oder freundlich: wie ein Kind. *Kindisch* ist abwertend: albern, unreif.
+? Erschließe die Bedeutung: *Telepathie*, *Geologie*, *antibakteriell*.
+! *Tele* fern und griechisch *pathos* Gefühl: Gedankenübertragung. *Geo* Erde: Lehre vom Aufbau der Erde. *Anti* gegen: gegen Bakterien wirkend.
+
+## Karten
+- Grundwort :: Letzter Teil einer Zusammensetzung, bestimmt den Artikel
+- Wortfamilie :: Wörter mit gleichem Stamm
+- Wortfeld :: Wörter mit ähnlicher Bedeutung
+- Synonym :: Wort mit gleicher oder ähnlicher Bedeutung
+- Antonym :: Gegenwort
+- Nomensuffixe :: -ung, -heit, -keit, -schaft, -nis, -tum
+- tele- :: fern
 
 # Stilmittel erkennen und deuten
 id: stilmittel
@@ -1534,6 +1968,80 @@ Fachbegriffe helfen: **Stichomythie** ist der schnelle Wechsel von Vers zu Vers,
 - Mauerschau :: Figur beschreibt, was gleichzeitig außerhalb der Bühne passiert
 - Beispiel für die offene Form :: Büchners „Woyzeck“
 
+# Barock: carpe diem und memento mori
+id: barock-literatur
+bereich: Literaturgeschichte
+stufe: 9-12
+kurz: Dreißigjähriger Krieg, Vanitas und Sonett: die Lyrik des 17. Jahrhunderts verstehen und deuten.
+suche: Barock, Vanitas, carpe diem, memento mori, Andreas Gryphius, Sonett, Alexandriner, Dreißigjähriger Krieg, Antithese, Emblem, Opitz, Es ist alles eitel, Hofmannswaldau
+verwandt: deutsch/literaturepochen, deutsch/metrum-und-reim, deutsch/gedichtanalyse, geschichte/reformation-dreissigjaehriger-krieg, music/musikepochen
+
+*Du siehst, wohin du siehst, nur Eitelkeit auf Erden.* Andreas Gryphius war etwa zwanzig, als er das schrieb. Er kannte nichts als Krieg.
+
+## Die Zeit (etwa 1600 bis 1720)
+
+- **Dreißigjähriger Krieg** (1618 bis 1648), Hunger und Pest. Manche Gegenden verloren mehr als die Hälfte der Menschen.
+- Zugleich prunkvolle Höfe und Schlösser
+- Starker Glaube: Das Leben ist kurz, die Ewigkeit zählt.
+
+Aus dem Gegensatz von Pracht und Tod wächst die Literatur.
+
+## Drei Leitgedanken
+
+| Begriff | Bedeutung | Folgerung |
+|---|---|---|
+| **Vanitas** | Alles Irdische ist eitel, also nichtig und vergänglich. | Häng dein Herz nicht daran. |
+| **Memento mori** | Bedenke, dass du sterben musst. | Lebe fromm. |
+| **Carpe diem** | Nutze den Tag. | Genieße, solange du kannst. |
+
+> Fehler: *Eitel* heißt hier **nicht** selbstverliebt, sondern *vergeblich, nichtig*.
+
+Bilder dafür: Totenkopf, Sanduhr, Kerze, welkende Rose, Rauch, Seifenblase.
+
+## Die Form
+
+Beliebt ist das **Sonett**: zwei Quartette, zwei Terzette, Reim meist *abba abba ccd eed*. Der Vers ist oft der **Alexandriner**: sechshebiger Jambus mit einer Pause in der Mitte, der **Zäsur**.
+
+*Was dieser heute baut, | reißt jener morgen ein.*
+
+Zwei Hälften, zwei Gegensätze: Die Form passt genau zum Denken in **Antithesen**.
+
+## Autoren
+
+- **Martin Opitz:** *Buch von der Deutschen Poeterey* (1624), Regeln für deutsche Verse: Die Betonung der Wörter muss zum Metrum passen.
+- **Andreas Gryphius:** *Es ist alles eitel*, *Tränen des Vaterlandes*
+- **Christian Hofmann von Hofmannswaldau:** Liebeslyrik, oft mit carpe diem
+- **Hans Jakob Christoffel von Grimmelshausen:** *Der abenteuerliche Simplicissimus* (1668), Roman über einen Jungen im Krieg
+
+## Wie man damals dichtete
+
+Es ging nicht um *persönliche* Gefühle wie später in der Romantik. Dichter zeigten, wie kunstvoll sie ein bekanntes Thema gestalten konnten. Das Ich spricht für alle Menschen.
+
+> Tipp: Suche im Gedicht nach *heute* und *morgen*, *jetzt* und *bald*. Dort sitzen die Antithesen, und dort beginnt die Deutung.
+
+## Aufgaben
+? Was bedeutet *Vanitas*?
+! Vergänglichkeit und Nichtigkeit alles Irdischen.
+? Ordne zu: a) Totenkopf auf dem Schreibtisch, b) *Lass uns küssen, ehe wir alt sind.*
+! a) memento mori, b) carpe diem
+? Wie heißt der Vers mit sechs Jamben und einer Pause in der Mitte?
+! Alexandriner
+? Untersuche: *Was itzund prächtig blüht, soll bald zertreten werden.*
+! Antithese von Blüte und Zerstörung, *itzund* (jetzt) gegen *bald*. Die Blüte steht für Schönheit und Leben. Die Zäsur nach *blüht* trennt die Gegensätze. Aussage: Nichts Schönes bleibt.
+? Warum passt das Sonett gut zu barocken Gedanken?
+! Die strenge Form ordnet eine chaotische Welt. Quartette zeigen oft Beispiele oder These und Gegenthese, die Terzette ziehen den Schluss.
+? Wie kann dieselbe Einsicht zu carpe diem und zu memento mori führen?
+! Beide gehen von der Kürze des Lebens aus. Der eine folgert: Genieße die Gegenwart. Der andere: Bereite dich auf die Ewigkeit vor.
+
+## Karten
+- Vanitas :: Vergänglichkeit und Nichtigkeit alles Irdischen
+- Memento mori :: Bedenke, dass du sterben musst
+- Carpe diem :: Nutze den Tag
+- Alexandriner :: Sechshebiger Jambus mit Zäsur in der Mitte
+- Sonett :: Zwei Quartette und zwei Terzette
+- Andreas Gryphius :: Es ist alles eitel, Tränen des Vaterlandes
+- Simplicissimus :: Roman von Grimmelshausen über den Dreißigjährigen Krieg, 1668
+
 # Literaturepochen im Überblick
 id: literaturepochen
 bereich: Literaturgeschichte
@@ -1818,6 +2326,143 @@ Der Einschub *liest man* verrät, woher das Weltende kommt: aus der Zeitung. Gez
 - „Morgue“ :: Gedichtzyklus von Gottfried Benn, 1912
 - Menschheitsdämmerung :: Lyrik-Anthologie von Kurt Pinthus, Titel zwischen Untergang und Neubeginn
 - Versmaß von „Weltende“ :: Fünfhebiger Jambus
+
+# Realismus und Naturalismus
+id: realismus-naturalismus
+bereich: Literaturgeschichte
+stufe: 10-12
+kurz: Fontane, Storm, Keller und Hauptmann: bürgerliche Welt, soziale Frage und ihre Schreibweisen vergleichen.
+suche: Realismus, Naturalismus, bürgerlicher Realismus, poetischer Realismus, Fontane, Effi Briest, Storm, Schimmelreiter, Keller, Hauptmann, Die Weber, Sekundenstil, Milieu, Holz, Büchner, Vormärz
+verwandt: deutsch/literaturepochen, deutsch/erzaehltexte-analysieren, deutsch/romantik, geschichte/industrialisierung
+
+Effi Briest ist siebzehn, als sie einen Mann heiraten soll, der früher ihre Mutter verehrt hat. Niemand schreit. Alle bleiben höflich. Und am Ende ist ihr Leben zerstört.
+
+## Zwei Strömungen im Vergleich
+
+| | Realismus (etwa 1848 bis 1890) | Naturalismus (etwa 1880 bis 1900) |
+|---|---|---|
+| Schauplatz | Bürgertum, Adel, Dorf | Mietskaserne, Fabrik, Kneipe |
+| Haltung | *poetisch*: Wirklichkeit gestalten, Hässliches mildern | Wirklichkeit möglichst ungefiltert zeigen |
+| Mensch | in Konflikt mit gesellschaftlichen Regeln | geprägt durch Vererbung, Milieu und Zeit |
+| Sprache | gepflegt, Humor, Symbole | Dialekt, Stammeln, Umgangssprache |
+| Gattung | Novelle, Roman | vor allem Drama |
+
+## Realismus
+
+Nach der gescheiterten **Revolution von 1848** zog sich das Bürgertum ins Private zurück. Statt großer Helden treten Durchschnittsmenschen auf.
+
+- **Theodor Fontane**, *Effi Briest* (1895): Ein alter Seitensprung führt nach Jahren zu Duell und Verstoßung. Kritik am Ehrbegriff in Preußen. Vieles steckt in Gesprächen, die ausweichen: *„Das ist ein zu weites Feld.“*
+- **Theodor Storm**, *Der Schimmelreiter* (1888): Deichgraf Hauke Haien gegen Aberglauben und Meer. Drei ineinander liegende Erzählebenen, eine **Rahmenhandlung**.
+- **Gottfried Keller**, *Kleider machen Leute* (1874): Ein armer Schneider wird für einen Grafen gehalten.
+
+## Die Novelle
+
+Eine kürzere Erzählung über, mit Goethes Worten, eine *„sich ereignete unerhörte Begebenheit“*. Typisch: straffe Handlung, Wendepunkt, oft Rahmen und ein **Dingsymbol**, das immer wiederkehrt.
+
+## Naturalismus
+
+Industrialisierung, Elend in den Städten und Darwins Lehre verändern das Menschenbild. Arno Holz brachte es auf eine Formel: **Kunst = Natur − x**. Das x, also der Eingriff des Künstlers, soll möglichst klein sein.
+
+- **Gerhart Hauptmann**, *Vor Sonnenaufgang* (1889), *Die Weber* (1892): der Aufstand schlesischer Weber 1844. Held ist eine Gruppe. Die Polizei verbot zunächst die öffentliche Aufführung in Berlin.
+- **Sekundenstil:** Erzählte Zeit und Erzählzeit sind gleich, jedes Geräusch wird notiert.
+
+> Fehler: *Realismus* heißt nicht *wie ein Foto*. Die Autoren wählten bewusst aus und verklärten.
+
+> Tipp: Achte bei Fontane auf Orte und Dinge: Schaukel, Spukhaus, Heliotrop. Sie sagen, was die Figuren verschweigen.
+
+## Aufgaben
+? Realismus oder Naturalismus? *„Nee, nee, ick hab nischt. Jar nischt.“* In einer Kellerwohnung hustet ein Kind.
+! Naturalismus: Dialekt, Armut, genaue Wiedergabe des Milieus.
+? Was ist ein Dingsymbol?
+! Ein Gegenstand, der in einer Erzählung wiederkehrt und für das zentrale Thema steht.
+? Erkläre *Kunst = Natur − x*.
+! Kunst soll der Wirklichkeit so nahe wie möglich kommen. x steht für die Grenzen und Eingriffe des Künstlers und soll klein sein.
+? Warum war *Die Weber* politisch brisant?
+! Das Stück zeigt Hunger und einen Aufstand mit Verständnis für die Arbeiter. Die Behörden fürchteten Unruhe.
+? Innstetten duelliert sich, obwohl die Affäre Jahre her ist und er kaum noch Hass empfindet. Was kritisiert Fontane?
+! Ein Ehrenkodex zwingt Menschen zu Taten, an die sie selbst nicht mehr glauben. Die Gesellschaft ist stärker als das eigene Gefühl.
+? Vergleiche das Menschenbild von Klassik und Naturalismus.
+! Klassik: Der Mensch ist frei und kann sich zur Harmonie bilden. Naturalismus: Er ist durch Herkunft und Umwelt weitgehend bestimmt.
+
+## Karten
+- Poetischer Realismus :: Wirklichkeit dichterisch gestaltet und gemildert
+- Effi Briest :: Roman von Theodor Fontane, 1895
+- Der Schimmelreiter :: Novelle von Theodor Storm, 1888
+- Novelle :: Kürzere Erzählung über eine unerhörte Begebenheit
+- Kunst = Natur − x :: Formel des Naturalismus von Arno Holz
+- Sekundenstil :: Genaues, zeitdeckendes Festhalten jedes Moments
+- Die Weber :: Drama von Gerhart Hauptmann, 1892
+
+# Literatur nach 1945
+id: literatur-nach-1945
+bereich: Literaturgeschichte
+stufe: 10-12
+kurz: Trümmerliteratur, Gruppe 47, Literatur in Ost und West, nach der Wende und heute.
+suche: Nachkriegsliteratur, Trümmerliteratur, Kahlschlag, Gruppe 47, Borchert, Böll, Grass, Eich, Inventur, Celan, Todesfuge, DDR-Literatur, Christa Wolf, Bachmann, Postmoderne, Gegenwartsliteratur, Exilliteratur
+verwandt: deutsch/kurzgeschichte, deutsch/literaturepochen, deutsch/expressionismus, geschichte/deutsche-teilung-einheit
+
+*Dies ist meine Mütze, dies ist mein Mantel.* So fängt eines der berühmtesten Gedichte von 1947 an. Mehr war nicht übrig, auch nicht von der Sprache.
+
+## Vorher: Verbot und Exil
+
+Ab 1933 verbrannten Nationalsozialisten Bücher. Autoren wie Bertolt Brecht, Anna Seghers und Thomas Mann schrieben im **Exil**. Andere blieben und schwiegen oder schrieben versteckt kritisch, die **innere Emigration**.
+
+## Trümmerliteratur (1945 bis etwa 1950)
+
+Junge Autoren misstrauten den großen Worten, die die Nationalsozialisten missbraucht hatten. Sie schrieben **karg, kurz, ohne Schmuck**: *Kahlschlag*.
+
+- **Wolfgang Borchert**, *Draußen vor der Tür* (1947): Heimkehrer Beckmann findet nirgends Platz.
+- **Günter Eich**, *Inventur*: ein Kriegsgefangener zählt auf, was er besitzt.
+- **Heinrich Böll**: Kurzgeschichten wie *Wanderer, kommst du nach Spa…*
+
+## Nach Auschwitz
+
+Theodor W. Adornos Satz von 1951 wurde berühmt: Ein Gedicht nach Auschwitz zu schreiben, sei *barbarisch*. **Paul Celan**, dessen Eltern im Holocaust starben, antwortete mit Dichtung: Die *Todesfuge* mit der *schwarzen Milch der Frühe* gibt den Ermordeten eine Stimme.
+
+## Zwei Staaten, zwei Literaturen
+
+| Bundesrepublik | DDR |
+|---|---|
+| **Gruppe 47** liest und kritisiert sich gegenseitig | Staat fordert **sozialistischen Realismus** |
+| Günter Grass, *Die Blechtrommel* (1959) | Christa Wolf, *Der geteilte Himmel* (1963) |
+| Ingeborg Bachmann, Böll | Zensur, Publikation im Westen, Ausreise |
+| 1960er politisch, 1970er **Neue Subjektivität** | nach 1976 (Biermann) gehen viele Autoren |
+
+In der Schweiz schreiben **Max Frisch** (*Homo faber*, *Andorra*) und **Friedrich Dürrenmatt** (*Der Besuch der alten Dame*, *Die Physiker*).
+
+## Seit 1989
+
+- **Wendeliteratur:** Leben vor und nach dem Mauerfall
+- **Postmoderne:** Spiel mit Zitaten und Gattungen, etwa Patrick Süskind, *Das Parfum* (1985)
+- **Erinnerung:** Bernhard Schlink, *Der Vorleser* (1995)
+- **Mehrsprachige Lebenswege:** Autorinnen und Autoren mit Familiengeschichten in mehreren Ländern, etwa Saša Stanišić, *Herkunft* (2019)
+
+> Merke: Seit 1945 gibt es keine einheitliche Epoche mehr. Du ordnest nach Zeit, Ort und Thema ein.
+
+> Fehler: *Kahlschlag* heißt nicht kunstlos. Die Schlichtheit ist genau geplant.
+
+## Aufgaben
+? Nenne drei Merkmale der Trümmerliteratur.
+! Einfache Sprache, kurze Sätze, Themen wie Krieg, Heimkehr und Hunger, keine großen Worte.
+? Was war die Gruppe 47?
+! Ein loser Kreis von Autoren und Kritikern ab 1947, in dem unveröffentlichte Texte vorgelesen und diskutiert wurden.
+? Warum passt der Titel *Inventur*?
+! Das Gedicht listet Besitz auf wie in einem Lager. Zugleich prüft das Ich, was nach dem Krieg noch gilt.
+? Was unterscheidet Exil und innere Emigration?
+! Exil: Autoren verließen das Land. Innere Emigration: Sie blieben, zogen sich zurück und schwiegen oder schrieben verdeckt.
+? Deute die *schwarze Milch der Frühe*.
+! Ein Oxymoron. Milch steht für Leben und Nahrung, Schwarz für Tod. Was nähren soll, vergiftet. Das Bild drückt aus, was mit normaler Sprache nicht zu sagen ist.
+? Diskutiere Adornos Satz mit Bezug auf Celan.
+! Er warnt davor, Leid schön zu machen oder weiterzuschreiben, als sei nichts gewesen. Celan zeigt, dass Dichtung gerade erinnern kann, wenn sie ihre Sprache verändert. Adorno hat die Aussage später selbst eingeschränkt.
+
+## Karten
+- Trümmerliteratur :: Karge Texte über Krieg, Heimkehr, Not, 1945 bis etwa 1950
+- Gruppe 47 :: Autorentreffen ab 1947 mit Lesung und Kritik
+- Todesfuge :: Gedicht von Paul Celan über die Vernichtungslager
+- Draußen vor der Tür :: Heimkehrerdrama von Wolfgang Borchert, 1947
+- Sozialistischer Realismus :: Vorgabe für Kunst in der DDR
+- Die Blechtrommel :: Roman von Günter Grass, 1959
+- Exilliteratur :: Texte von Autoren, die vor dem NS flohen
 
 # Goethe: Faust I
 id: faust

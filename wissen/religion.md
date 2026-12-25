@@ -135,6 +135,71 @@ Es sind Glaubensgeschichten, die lange mündlich weitergegeben wurden. Für Davi
 - David :: Hirtenjunge, besiegt Goliat, später König in Jerusalem
 - Bund :: Versprechen zwischen Gott und den Menschen
 
+# Propheten: Stimmen gegen das Unrecht
+id: propheten
+bereich: Bibel
+stufe: 7-10
+kurz: Amos, Jesaja und Jeremia: Was Propheten wirklich taten und wie sie Mächtigen widersprachen.
+suche: Prophet, Amos, Jesaja, Jeremia, Jona, Elija, Gerechtigkeit, Sozialkritik, Berufung, Gerichtswort, Heilswort, Schwerter zu Pflugscharen, Natan, Altes Testament
+verwandt: religion/bibel, religion/abraham-mose-david, religion/jesus-und-die-bergpredigt, politik/soziale-ungleichheit
+
+*Ich hasse eure Feste*, lässt Amos Gott sagen. Mitten auf dem Fest. Kein Wunder, dass man ihn aus dem Land warf.
+
+## Was ist ein Prophet?
+
+Ein Prophet im Alten Testament ist **kein Wahrsager**. Er deutet die *Gegenwart* aus der Sicht Gottes: So lebt ihr, und das wird daraus, wenn ihr nicht umkehrt.
+
+> Merke: *Weil ihr so handelt, wird das geschehen.* Die Zukunft ist Warnung, nicht Schicksal.
+
+Typisch sind:
+
+- **Berufung**, oft gegen den eigenen Willen (Jeremia: *Ich bin zu jung.*)
+- **Botenformel:** *So spricht der Herr*
+- **Gerichtsworte** (Anklage, Strafe) und **Heilsworte** (Trost, Hoffnung)
+- **Zeichenhandlungen:** Jeremia trägt ein Joch auf dem Nacken durch Jerusalem.
+
+## Drei Beispiele
+
+| Prophet | Zeit (v. Chr.) | Thema |
+|---|---|---|
+| **Amos** | um 760 | Viehzüchter aus dem Süden, klagt im reichen Nordreich Ausbeutung an |
+| **Jesaja** | ab etwa 740 | Vertrauen auf Gott statt auf Waffen, Friedensvision |
+| **Jeremia** | ab etwa 627 | warnt vor dem Untergang Jerusalems, wird verhaftet |
+
+Bei Amos werden Arme *für ein Paar Sandalen* verkauft (Am 2,6), Händler fälschen Waagen. Sein bekanntester Satz: *Das Recht ströme wie Wasser, die Gerechtigkeit wie ein nie versiegender Bach* (Am 5,24).
+
+Das Buch Jesaja stammt nach Ansicht der Forschung von mehreren Verfassern aus verschiedenen Jahrhunderten.
+
+## Wirkung bis heute
+
+- *Schwerter zu Pflugscharen* (Jes 2,4; Mi 4,3) wurde in den 1980er-Jahren Zeichen der Friedensbewegung in der **DDR**.
+- **Martin Luther King** zitierte Amos in *I have a dream*.
+- Auch im **Islam** gibt es Propheten: Ibrahim, Musa, Isa und als letzten Mohammed.
+
+> Fehler: Alle Kritiker *Propheten* nennen. Biblische Propheten sprechen im Auftrag Gottes. Ob man heutige Menschen so nennen kann, ist eine gute Streitfrage.
+
+## Aufgaben
+? Was ist der Unterschied zwischen einem Propheten und einem Wahrsager?
+! Der Wahrsager will eine feste Zukunft vorhersagen. Der Prophet kritisiert die Gegenwart und ruft zur Umkehr.
+? Was kritisiert Amos?
+! Ausbeutung der Armen, Betrug im Handel, ungerechte Gerichte und Gottesdienste ohne Gerechtigkeit.
+? Gerichtswort oder Heilswort? *Tröstet, tröstet mein Volk.*
+! Heilswort (Jes 40,1)
+? Warum ist Amos nicht gegen Gottesdienst an sich?
+! Er lehnt ihn ab, wenn Menschen beten und zugleich andere ausbeuten. Glaube und Handeln gehören für ihn zusammen.
+? In der Jona-Erzählung geht Ninive am Ende *nicht* unter. War Jona ein falscher Prophet?
+! Nein. Die Stadt kehrte um. Genau das war das Ziel der Drohung.
+? Formuliere ein Gerichtswort zu einem heutigen Unrecht in drei Sätzen.
+! Es sollte Adressat, Anklage und Folge enthalten, zum Beispiel: Hört, ihr, die ihr T-Shirts für drei Euro verkauft! Ihr wisst, wer dafür zwölf Stunden näht. Eure Regale werden leer sein, wenn niemand mehr mitmacht.
+
+## Karten
+- Prophet :: Deutet im Auftrag Gottes die Gegenwart und ruft zur Umkehr
+- Botenformel :: So spricht der Herr
+- Amos :: Prophet der sozialen Gerechtigkeit, um 760 v. Chr.
+- Jeremia :: Warnte vor dem Untergang Jerusalems
+- Schwerter zu Pflugscharen :: Friedensvision bei Jesaja und Micha
+- Zeichenhandlung :: Botschaft, die ein Prophet vorspielt
+
 # Weltreligionen im Überblick
 id: weltreligionen
 bereich: Weltreligionen
@@ -208,6 +273,72 @@ Alle fünf kennen eine Form der **Goldenen Regel**: Behandle andere so, wie du b
 - Gotteshaus im Judentum :: Synagoge
 - Goldene Regel :: Behandle andere so, wie du behandelt werden möchtest
 - Karma :: Folgen der eigenen Taten für dieses und spätere Leben
+
+# Kirche, Synagoge, Moschee
+id: gotteshaeuser
+bereich: Weltreligionen
+stufe: 5-7
+kurz: Räume und Gegenstände der Gotteshäuser kennen, vergleichen und wissen, wie man sich als Gast verhält.
+suche: Gotteshaus, Kirche, Synagoge, Moschee, Altar, Toraschrein, Minarett, Mihrab, Minbar, Bima, Kanzel, Taufbecken, Ewiges Licht, Tempel, Pagode
+verwandt: religion/judentum, religion/islam, religion/konfessionen, kunst/architektur-baustile
+
+Drei Häuser, drei Mal wird es innen still. In einem ziehst du die Schuhe aus, im anderen setzen Männer eine Kopfbedeckung auf, im dritten nehmen sie sie ab.
+
+## Der Vergleich
+
+| | Synagoge | Kirche | Moschee |
+|---|---|---|---|
+| Religion | Judentum | Christentum | Islam |
+| Bedeutung des Namens | *Versammlung* | *dem Herrn gehörig* | *Ort der Niederwerfung* |
+| Richtung | nach Jerusalem | oft nach Osten | nach Mekka |
+| Wichtigster Ort | **Toraschrein** mit den Schriftrollen | **Altar** | **Mihrab**, Gebetsnische |
+| Vorgelesen, gepredigt | **Bima**, Lesepult | **Ambo, Kanzel** | **Minbar**, Predigttreppe |
+| Ruf | | Glocken | Gebetsruf, oft vom **Minarett** |
+| Leitung | Rabbiner, Kantorin oder Kantor | Pfarrerin, Pfarrer, Priester | Imam |
+| Wichtigster Tag | Schabbat (Freitagabend bis Samstag) | Sonntag | Freitag |
+
+## Was dir auffallen wird
+
+- **Synagoge:** ein *Ewiges Licht* vor dem Toraschrein, oft ein siebenarmiger Leuchter (*Menora*), keine Bilder von Gott. In orthodoxen Synagogen sitzen Frauen und Männer getrennt.
+- **Kirche:** Kreuz, Taufbecken, Orgel, Bänke. *Katholisch* zusätzlich Tabernakel mit Ewigem Licht, Weihwasser, Heiligenfiguren, Beichtstuhl. *Evangelisch* meist schlichter, die Bibel liegt oft auf dem Altar.
+- **Moschee:** Teppich statt Stühle, ein Ort zum Waschen, Schriftkunst und Muster statt Bilder von Menschen.
+
+> Merke: Alle drei sind mehr als Gebetsräume: Dort wird gelernt, gefeiert, gegessen und geholfen.
+
+## Als Gast
+
+- leise sein, Handy aus, vor dem Fotografieren fragen
+- Schultern und Knie bedecken
+- Moschee: Schuhe aus, Frauen werden manchmal um ein Kopftuch gebeten
+- Synagoge: Männer und Jungen bedecken den Kopf (*Kippa*)
+- Kirche: Männer nehmen Mützen ab
+
+Synagogen in Deutschland werden oft von der Polizei bewacht, weil jüdische Menschen bedroht werden.
+
+> Fehler: *Muslime beten Mohammed an.* Sie beten allein zu Gott (*Allah* ist das arabische Wort dafür). Mohammed ist sein Prophet.
+
+## Aufgaben
+? Ordne zu: Toraschrein, Mihrab, Taufbecken, Minbar.
+! Toraschrein: Synagoge. Mihrab und Minbar: Moschee. Taufbecken: Kirche.
+? In welche Richtung beten Muslime, in welche Juden?
+! Muslime Richtung Mekka, Juden Richtung Jerusalem.
+? Warum liegen in der Moschee Teppiche?
+! Beim Gebet verbeugt man sich und berührt mit der Stirn den Boden. Darum soll er sauber und weich sein.
+? Wie erkennst du, ob eine Kirche katholisch ist?
+! Zum Beispiel an Tabernakel mit Ewigem Licht, Weihwasserbecken, Beichtstuhl und Heiligenfiguren.
+? Warum findet man in Synagoge und Moschee keine Bilder von Gott?
+! Beide Religionen lehren, dass Gott sich nicht darstellen lässt. Ein Bild könnte an seine Stelle treten.
+? Plant einen *Raum der Stille* für eure Schule. Was gehört hinein, was nicht?
+! Er sollte für alle passen: Ruhe, Kissen, sanftes Licht, klare Regeln. Feste Symbole nur einer Religion lässt man besser weg oder macht sie beweglich.
+
+## Karten
+- Synagoge :: Gotteshaus der Juden, Wort für Versammlung
+- Toraschrein :: Schrank für die Torarollen, Richtung Jerusalem
+- Mihrab :: Nische in der Moschee, zeigt Richtung Mekka
+- Minbar :: Treppe für die Freitagspredigt
+- Tabernakel :: Aufbewahrungsort der geweihten Hostien in katholischen Kirchen
+- Kippa :: Kopfbedeckung jüdischer Männer
+- Gottesdiensttage :: Freitag, Schabbat, Sonntag
 
 # Judentum
 id: judentum
@@ -633,6 +764,72 @@ Martin Luther King berief sich auf die Bergpredigt, als er gewaltfrei gegen die 
 - Woher stammt das Gebot der Nächstenliebe? :: Aus der Tora, Lev 19,18
 - Verantwortungsethik :: Max Weber: Man muss für die Folgen des Handelns einstehen
 
+# Paulus und die ersten Christen
+id: paulus-urchristentum
+bereich: Kirchengeschichte
+stufe: 6-10
+kurz: Pfingsten, Paulus und seine Reisen, Christen im Römischen Reich bis zur Staatsreligion.
+suche: Paulus, Saulus, Damaskus, Pfingsten, Urgemeinde, Apostel, Petrus, Apostelkonzil, Christenverfolgung, Nero, Konstantin, Mailänder Vereinbarung, Katakomben, Mission, Fisch
+verwandt: religion/jesus-und-die-bergpredigt, religion/bibel, religion/konfessionen, geschichte/roemisches-kaiserreich
+
+Er jagte die Anhänger Jesu. Wenige Jahre später wurde er ihr wichtigster Reisender. Was war auf dem Weg nach Damaskus passiert?
+
+## Der Anfang
+
+Nach Tod und Auferstehung Jesu trafen sich seine Anhänger in **Jerusalem**. An **Pfingsten** erfahren sie nach der Apostelgeschichte den Heiligen Geist und trauen sich, öffentlich zu reden. Sie teilten Besitz, beteten und feierten gemeinsam Mahl. Sie verstanden sich weiter als *Juden*.
+
+## Paulus
+
+- geboren in **Tarsus**, gebildeter Jude, römischer Bürger, von Beruf Zeltmacher
+- **verfolgte** die Gemeinde
+- **Damaskus-Erlebnis** (um 33): Er ist überzeugt, dass ihm der auferstandene Christus begegnet ist.
+- **Missionsreisen** durch die heutige Türkei und Griechenland
+- **Briefe** an Gemeinden, die ältesten Texte des Neuen Testaments
+- vermutlich um 64 in Rom hingerichtet
+
+> Fehler: *Aus Saulus wurde Paulus* stimmt so nicht. Er trug beide Namen, den hebräischen und den römischen.
+
+## Die große Streitfrage
+
+Müssen Nichtjuden erst jüdisch werden, also sich beschneiden lassen und alle Gebote halten, um zur Gemeinde zu gehören? Auf dem **Apostelkonzil** (um 48) einigte man sich: Nein. So konnte aus einer jüdischen Gruppe eine Weltreligion werden.
+
+Paulus schreibt: *Hier ist nicht Jude noch Grieche, nicht Sklave noch Freier, nicht Mann noch Frau; denn ihr seid alle einer in Christus* (Gal 3,28).
+
+## Christen im Römischen Reich
+
+| Jahr | Ereignis |
+|---|---|
+| 64 | Nero macht Christen für den Brand Roms verantwortlich. |
+| um 250 und ab 303 | Verfolgungen im ganzen Reich |
+| 313 | Vereinbarung von Mailand: **Konstantin** erlaubt den Glauben. |
+| 380 | Theodosius erklärt das Christentum zur Staatsreligion. |
+
+Christen fielen auf, weil sie dem Kaiser nicht opferten. Das galt als Untreue gegenüber dem Staat. Viele Jahrzehnte lebten sie aber auch weitgehend unbehelligt.
+
+Ihr Erkennungszeichen war der **Fisch**: griechisch *ICHTHYS*, Anfangsbuchstaben von *Jesus Christus, Gottes Sohn, Retter*.
+
+## Aufgaben
+? Welches Fest erinnert an den Beginn der Kirche?
+! Pfingsten
+? Welchen Beruf übte Paulus aus?
+! Zeltmacher
+? Warum wurden Christen verfolgt? Nenne zwei Gründe.
+! Sie verweigerten das Opfer für Kaiser und Götter, und sie waren als kleine, unbekannte Gruppe leicht zum Sündenbock zu machen.
+? Was entschied das Apostelkonzil?
+! Nichtjuden müssen sich nicht beschneiden lassen, um Christen zu werden.
+? Warum breitete sich das Christentum so schnell aus?
+! Gute Straßen und eine gemeinsame Sprache (Griechisch), Hilfe für Arme und Kranke, Gleichwertigkeit aller, Hoffnung über den Tod hinaus.
+? War die Erhebung zur Staatsreligion ein Gewinn für den Glauben?
+! Gewinn: Sicherheit, Einfluss, Kirchenbau. Verlust: Die Kirche wurde mit Macht verbunden, viele traten aus Vorteil bei, und nun wurden Andersgläubige benachteiligt.
+
+## Karten
+- Pfingsten :: Fest des Heiligen Geistes, Beginn der Kirche
+- Damaskus-Erlebnis :: Wendepunkt im Leben des Paulus
+- Apostelkonzil :: Um 48: Nichtjuden müssen nicht erst jüdisch werden
+- 313 :: Konstantin erlaubt das Christentum
+- 380 :: Christentum wird Staatsreligion
+- ICHTHYS :: Fisch, Erkennungszeichen der Christen
+
 # Reformation und Konfessionen
 id: reformation
 bereich: Kirchengeschichte
@@ -713,6 +910,69 @@ Gemeinsam sind Bibel, Taufe, Vaterunser und Glaubensbekenntnis. Die Bewegung fü
 - Evangelische Sakramente :: Taufe und Abendmahl
 - Ökumene :: Bewegung für die Einheit der christlichen Kirchen
 
+# Kirche im Nationalsozialismus
+id: kirche-im-ns
+bereich: Kirchengeschichte
+stufe: 9-12
+kurz: Deutsche Christen, Bekennende Kirche, Bonhoeffer und von Galen: Anpassung, Schweigen und Widerstand.
+suche: Kirchenkampf, Bekennende Kirche, Barmer Theologische Erklärung, Dietrich Bonhoeffer, Deutsche Christen, Reichskonkordat, von Galen, Weiße Rose, Stuttgarter Schuldbekenntnis, Niemöller, Edith Stein
+verwandt: geschichte/ns-diktatur, geschichte/holocaust, religion/ethische-urteilsbildung, religion/judentum
+
+*Man muss dem Rad selbst in die Speichen fallen*, forderte ein 27-jähriger Pfarrer im April 1933. Die meisten in seiner Kirche wollten das nicht hören.
+
+## Evangelische Kirche
+
+- **Deutsche Christen** wollten Glaube und NS-Ideologie verbinden. Sie forderten, Christen jüdischer Herkunft aus Ämtern zu entfernen, manche wollten das Alte Testament abschaffen.
+- Die **Bekennende Kirche** wehrte sich. Die **Barmer Theologische Erklärung** (1934) sagt: Die Kirche hört allein auf Jesus Christus, nicht auf einen anderen Führer.
+
+Grenze der Bekennenden Kirche: Sie verteidigte vor allem *sich selbst*. Zur Verfolgung der Juden schwieg sie meist.
+
+## Katholische Kirche
+
+- Im **Reichskonkordat** (Juli 1933) sicherte Hitler der Kirche Rechte zu. Er gewann Ansehen und brach die Zusagen bald.
+- 1937 kritisierte Papst Pius XI. in *Mit brennender Sorge* Rassenlehre und Vertragsbruch.
+- Bischof **Clemens August von Galen** predigte 1941 öffentlich gegen die Ermordung kranker und behinderter Menschen. Das zentrale Programm wurde danach gestoppt, heimlich ging das Morden weiter.
+
+## Dietrich Bonhoeffer (1906 bis 1945)
+
+Der Theologe nannte 1933 drei Aufgaben der Kirche gegenüber dem Staat:
+
+1. fragen, ob sein Handeln rechtmäßig ist
+2. **den Opfern helfen**, auch wenn sie nicht zur Gemeinde gehören
+3. notfalls *dem Rad selbst in die Speichen fallen*
+
+Er schloss sich dem Widerstand um die Attentäter vom 20. Juli an, obwohl er Töten für Schuld hielt. Am 9. April 1945 wurde er im KZ Flossenbürg ermordet. Sein Gedicht *Von guten Mächten* schrieb er in der Haft.
+
+## Danach
+
+Im **Stuttgarter Schuldbekenntnis** (Oktober 1945) klagten evangelische Kirchenführer sich an, *nicht mutiger bekannt* zu haben. Die Juden erwähnten sie nicht. Erst später änderten beide Kirchen ihr Verhältnis zum Judentum grundlegend, katholisch mit *Nostra aetate* (1965).
+
+> Fehler: *Die Kirche war im Widerstand.* Das stimmt nur für wenige. Die meisten passten sich an, schwiegen oder machten mit.
+
+> Tipp: Unterscheide in Klausuren Institution und Einzelne, und Widerstand für die *eigene* Kirche vom Einsatz für *andere*.
+
+## Aufgaben
+? Was wollten die Deutschen Christen?
+! Christentum und Nationalsozialismus verbinden, unter anderem Menschen jüdischer Herkunft ausschließen.
+? Was ist der Kern der Barmer Erklärung?
+! Christen sind allein Jesus Christus verpflichtet. Kein Staat und kein Führer darf bestimmen, was die Kirche verkündet.
+? Warum nützte das Reichskonkordat Hitler?
+! Ein Vertrag mit dem Papst ließ sein neues Regime vertrauenswürdig erscheinen.
+? Erkläre Bonhoeffers Bild vom Rad.
+! Es genügt nicht, die Opfer unter dem Rad zu verbinden. Man muss das Rad anhalten, also gegen den Staat selbst handeln.
+? Bonhoeffer hielt Tyrannenmord für Schuld und unterstützte ihn. Ist das ein Widerspruch?
+! Er sah: Auch Nichthandeln macht schuldig. Wer Verantwortung übernimmt, kann in einer Lage ohne saubere Lösung Schuld auf sich nehmen müssen, ohne sie schönzureden.
+? Beurteile das Stuttgarter Schuldbekenntnis.
+! Mutig, weil es gegen Widerstand in den Gemeinden Schuld aussprach. Unzureichend, weil es allgemein blieb und den Mord an den Juden nicht nannte.
+
+## Karten
+- Bekennende Kirche :: Evangelische Gegenbewegung zu den Deutschen Christen
+- Barmer Theologische Erklärung :: 1934: Kirche hört allein auf Christus
+- Reichskonkordat :: Vertrag zwischen Vatikan und Deutschem Reich, 1933
+- Clemens August von Galen :: Bischof, predigte 1941 gegen die Krankenmorde
+- Dietrich Bonhoeffer :: Theologe im Widerstand, ermordet am 9. April 1945
+- Stuttgarter Schuldbekenntnis :: Oktober 1945, evangelische Kirche
+
 # Schöpfung und Verantwortung
 id: schoepfung
 bereich: Gottesfrage
@@ -775,6 +1035,67 @@ In Genesis 1 heißt es, der Mensch solle über die Tiere *herrschen*. Lange wurd
 - Alter des Universums :: Etwa 13,8 Milliarden Jahre
 - bebauen und bewahren :: Auftrag an den Menschen in Genesis 2,15
 - Kalif im Koran :: Mensch als Statthalter mit Verantwortung für die Erde
+
+# Tod, Trauer und Hoffnung
+id: tod-und-hoffnung
+bereich: Gottesfrage
+stufe: 8-12
+kurz: Was Religionen nach dem Tod erwarten, wie man trauert und worüber beim Sterben gestritten wird.
+suche: Tod, Sterben, Trauer, Auferstehung, Leben nach dem Tod, Himmel, Wiedergeburt, Sterbehilfe, Hospiz, Bestattung, Nahtoderfahrung, Trauerphasen, Jenseits
+verwandt: religion/ethische-urteilsbildung, religion/theodizee, religion/hinduismus-und-buddhismus, religion/weltreligionen
+
+Alle wissen es, kaum jemand spricht darüber. Dabei haben Religionen seit Jahrtausenden Worte und Gesten dafür.
+
+## Was kommt danach?
+
+| Religion | Vorstellung | Bestattung |
+|---|---|---|
+| Christentum | **Auferstehung** durch Gott, wie bei Jesus | Erd- oder Feuerbestattung |
+| Judentum | verschiedene Vorstellungen, oft Auferstehung am Ende der Tage | Erdbestattung, möglichst bald, Gräber bleiben |
+| Islam | Auferstehung und Gericht, Paradies | Erdbestattung, möglichst bald, Gesicht nach Mekka |
+| Hinduismus | **Wiedergeburt** nach dem Karma, Ziel ist Erlösung (*Moksha*) | meist Verbrennung |
+| Buddhismus | Wiedergeburt ohne feste Seele, Ziel ist **Nirwana** | meist Verbrennung |
+| ohne Religion | oft: das Leben endet, es bleiben Erinnerung und Wirkung | frei gewählt |
+
+> Fehler: Christliche Auferstehung ist weder *Rückkehr in dieses Leben* noch Wiedergeburt. Gemeint ist ein neues Leben bei Gott. Paulus vergleicht es mit Samenkorn und Pflanze (1 Kor 15).
+
+## Trauern
+
+Trauer verläuft bei jedem anders. Schock, Wut, Schuldgefühle, Leere und zwischendurch Lachen sind normal und kommen nicht in fester Reihenfolge. Modelle mit *Phasen* helfen beim Verstehen, sind aber kein Fahrplan.
+
+**Rituale** geben Halt: Kerzen, Lieder, im Judentum die sieben Tage *Schiwa*, in denen Freunde ins Haus kommen.
+
+Was Trauernden hilft: da sein, zuhören, den Namen des Verstorbenen sagen, praktisch helfen. Weniger hilft: *Das Leben geht weiter.*
+
+## Würdig sterben
+
+- **Palliativmedizin** lindert Schmerzen, wenn Heilung nicht mehr möglich ist. In **Hospizen** werden Sterbende begleitet.
+- Strittig ist die **Sterbehilfe**. Töten auf Verlangen ist in Deutschland verboten. Das Bundesverfassungsgericht hat 2020 ein Recht auf selbstbestimmtes Sterben anerkannt.
+- Die Kirchen betonen den Schutz des Lebens als Geschenk. Andere stellen die Selbstbestimmung voran.
+
+> Tipp: Wenn dich das Thema gerade selbst betrifft, musst du damit nicht allein sein. Sprich mit jemandem, dem du vertraust. Die *Nummer gegen Kummer* (116 111) und die Telefonseelsorge (0800 111 0 111) sind kostenlos und anonym.
+
+## Aufgaben
+? Welche Religionen kennen Wiedergeburt?
+! Vor allem Hinduismus und Buddhismus.
+? Was unterscheidet das Ziel von Moksha und christlicher Auferstehung?
+! Moksha ist die Befreiung aus dem Kreislauf der Geburten. Auferstehung ist neues Leben bei Gott nach *einem* irdischen Leben.
+? Warum gibt es in vielen Kulturen Trauerrituale?
+! Sie geben in einer Ausnahmesituation Halt, zeigen Gemeinschaft und machen den Abschied begreifbar.
+? Was tut ein Hospiz?
+! Es begleitet Sterbende, lindert Schmerzen und unterstützt Angehörige. Es will das Leben weder verkürzen noch künstlich verlängern.
+? Erkläre das Bild vom Samenkorn bei Paulus.
+! Das Korn vergeht, und etwas Neues wächst daraus. Es ist verbunden mit dem Alten und doch ganz anders.
+? Religionskritiker sagen: *Das Jenseits ist nur ein Trost.* Nimm Stellung.
+! Dafür: Menschen wünschen sich ein Weiterleben, und Hoffnung wurde benutzt, um Unrecht zu dulden. Dagegen: Ein Wunsch beweist nicht, dass etwas falsch ist, und Hoffnung kann Kraft zum Handeln geben. Beweisen lässt sich keine Seite.
+
+## Karten
+- Auferstehung :: Neues Leben bei Gott nach dem Tod
+- Moksha :: Befreiung aus dem Kreislauf der Wiedergeburten im Hinduismus
+- Nirwana :: Erlöschen von Gier, Hass und Unwissenheit, Ziel im Buddhismus
+- Schiwa :: Sieben Trauertage im Judentum
+- Hospiz :: Begleitung Sterbender und ihrer Angehörigen
+- Palliativmedizin :: Lindert Beschwerden, wenn Heilung nicht möglich ist
 
 # Die Theodizee-Frage
 id: theodizee
@@ -929,6 +1250,76 @@ Umgekehrt gilt: Diese Erwiderungen beweisen nicht, dass es Gott gibt. Sie zeigen
 - Genetischer Fehlschluss :: Von der Herkunft einer Überzeugung auf ihre Falschheit schließen
 - Agnostizismus :: Ob es Gott gibt, lässt sich nicht wissen
 - Nihilismus :: Überzeugung, dass es keine gültigen Werte und keinen Sinn gibt
+
+# Gewissen und Verantwortung
+id: gewissen
+bereich: Ethik
+stufe: 7-11
+kurz: Woher das Gewissen kommt, ob es irren kann und warum das Gesetz Gewissensfreiheit schützt.
+suche: Gewissen, Gewissensfreiheit, Schuld, Vergebung, Verantwortung, Freud Über-Ich, Kohlberg, Zivilcourage, irrendes Gewissen, Luther, Kriegsdienstverweigerung, Nächstenliebe, Goldene Regel, Diakonie
+verwandt: religion/ethische-urteilsbildung, philosophie/kant-kategorischer-imperativ, religion/kirche-im-ns, politik/grundrechte
+
+Niemand hat gesehen, dass du das Rad umgestoßen hast. Trotzdem denkst du noch abends daran. Wer spricht da?
+
+## Was das Gewissen tut
+
+- **vorher:** es warnt oder fordert auf
+- **während** du handelst: es begleitet
+- **nachher:** es lobt oder klagt an
+
+## Woher kommt es?
+
+| Sicht | Erklärung |
+|---|---|
+| Biblisch | Dem Menschen ist das Gute *ins Herz geschrieben* (Röm 2,15). |
+| Freud | **Über-Ich:** verinnerlichte Gebote der Eltern und der Gesellschaft |
+| Kohlberg | Moralisches Urteilen **entwickelt** sich: von Angst vor Strafe über Regeln zu eigenen Grundsätzen. |
+| Thomas von Aquin | Anlage, das Gute zu tun, dazu ein Urteil der Vernunft im Einzelfall |
+
+Die Sichtweisen schließen sich nicht aus: Eine Anlage braucht Erziehung.
+
+## Kann es irren?
+
+Ja. Es kann abgestumpft, überängstlich oder falsch geprägt sein. Darum soll man es **bilden**: Informationen sammeln, andere anhören, Folgen bedenken, sich in Betroffene versetzen.
+
+> Merke: Dem Gewissen folgen heißt nicht *tun, was sich gut anfühlt*. Es verlangt oft das Unbequeme.
+
+## Beispiele
+
+- **Martin Luther** 1521 in Worms: Es sei nicht heilsam, gegen das Gewissen zu handeln.
+- **Sophie Scholl** und die *Weiße Rose* verteilten Flugblätter gegen Hitler.
+- **Grundgesetz, Artikel 4:** Die Freiheit des Gewissens ist unverletzlich. Niemand darf gegen sein Gewissen zum Kriegsdienst mit der Waffe gezwungen werden.
+
+## Schuld und Vergebung
+
+Christen glauben, dass Gott vergibt. Das ersetzt nicht den Schritt auf den anderen zu: **einsehen, aussprechen, um Verzeihung bitten, wiedergutmachen**. Vergeben kann nur, wer verletzt wurde, und niemand darf dazu gezwungen werden.
+
+## Orientierung
+
+- **Goldene Regel** (Mt 7,12): Behandle andere so, wie du behandelt werden willst. Ähnliche Sätze gibt es in vielen Religionen.
+- **Nächstenliebe:** Der Samariter (Lk 10) hilft, ohne zu fragen, wer der Verletzte ist. In dieser Tradition arbeiten *Diakonie* und *Caritas*.
+
+## Aufgaben
+? Wann meldet sich das Gewissen?
+! Vor, während und nach einer Handlung.
+? Was ist nach Freud das Gewissen?
+! Teil des Über-Ichs, die verinnerlichten Regeln von Eltern und Gesellschaft.
+? Welcher Artikel des Grundgesetzes schützt die Gewissensfreiheit?
+! Artikel 4
+? *Ich habe nur Befehle befolgt.* Warum reicht das nicht als Entschuldigung?
+! Jeder bleibt für sein Handeln verantwortlich. Ein Befehl nimmt einem nicht die Pflicht zu prüfen, ob er Unrecht verlangt.
+? Du siehst, wie in der Klassengruppe jemand fertiggemacht wird. Was wäre mutig und machbar?
+! Zum Beispiel nicht mitmachen und nichts teilen, die Person direkt anschreiben, Screenshots sichern, eine Lehrkraft oder andere Erwachsene holen, gemeinsam widersprechen.
+? Ein Terrorist beruft sich auf sein Gewissen. Woran misst du das?
+! Ein Gewissen kann irren. Prüfsteine sind Würde und Leben der anderen, Verallgemeinerbarkeit und die Bereitschaft, sich kritisieren zu lassen. Gewissensfreiheit endet, wo sie die Grundrechte anderer verletzt.
+
+## Karten
+- Über-Ich :: Bei Freud die verinnerlichten Gebote
+- Artikel 4 Grundgesetz :: Glaubens-, Gewissens- und Bekenntnisfreiheit
+- Goldene Regel :: Behandle andere so, wie du behandelt werden willst
+- Gewissensbildung :: Sich informieren, andere hören, Folgen bedenken
+- Weiße Rose :: Widerstandsgruppe um Hans und Sophie Scholl
+- Irrendes Gewissen :: Gewissen, das falsch geprägt oder schlecht informiert ist
 
 # Ethisch urteilen am Beispiel Sterbehilfe
 id: ethische-urteilsbildung

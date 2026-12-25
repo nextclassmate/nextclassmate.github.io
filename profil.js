@@ -17,14 +17,13 @@ function musikAuf(teil, instrument = null) {
 }
 function renderWerkzeuge() {
   const teil = (k) => () => rechnerAuf(k);
-  const gross = (art, titel, text, bild, auf) => el('button', { type: 'button', class: `to-karte ${art}`, onclick: auf }, el('span', { class: 'to-bild', 'aria-hidden': 'true' }, bild), el('b', {}, titel), el('small', {}, text));
   const instr = (k, name, auf) => el('button', { type: 'button', class: 'to-instr', onclick: auf }, m8Art(k), el('b', {}, name));
   $('#werkzeuge-main').replaceChildren(
     el('div', { class: 'to-gross' },
-      gross('rechner', 'Rechner', 'Mit Rechenweg und Graphen', [el('i', {}, '3x + 5 = 20'), el('em', {}, 'x = 5')], teil()),
-      gross('schrift', 'Meine Schrift', 'Text in deiner Handschrift', el('em', {}, state.profile?.name ? `Hallo ${state.profile.name}` : 'Hallo du'), () => showView('font')),
-      gross('fokus', 'Fokus-Timer', 'Lernen ohne Ablenkung', el('em', {}, `${fokusW.min}:00`), () => showView('fokus')),
-      gross('spiele', 'Spiele', 'Kurze Pause zwischendurch', el('img', { src: 'img/szene/tower.webp', alt: '', loading: 'lazy' }), () => showView('spiele'))),
+      toKachel('rechner', 'Rechner', 'Mit Rechenweg und Graphen', toRechner(), teil()),
+      toKachel('schrift', 'Meine Schrift', 'Text in deiner Handschrift', toSchrift(), () => showView('font')),
+      toKachel('fokus', 'Fokus-Timer', 'Lernen ohne Ablenkung', toFokus(fokusW.min), () => showView('fokus')),
+      toKachel('spiele', 'Spiele', 'Kurze Pause zwischendurch', toSpiele(), () => showView('spiele'))),
     el('h2', { class: 'ui-label' }, 'Musikinstrumente'),
     el('div', { class: 'to-musik' }, instr('klavier', 'Klavier', () => musikAuf('spielen')), Object.entries(MI3_DEFS).map(([k, d]) => instr(k, d.name, () => musikAuf('instrumente', k))),
       instr('drums', 'Schlagzeug', () => { musikAuf('spielen'); setTimeout(() => $('#music-main .mus-drums')?.scrollIntoView(), 60); })),
@@ -39,4 +38,5 @@ function renderWerkzeuge() {
         lnZeile('timer', 'Metronom', 'Hält dein Tempo beim Üben', () => musikAuf('werkzeuge')),
         lnZeile('ear', 'Noten und Gehör üben', 'Noten lesen, Töne erkennen', () => musikAuf('ueben')),
         lnZeile('music', 'Noten schreiben', 'Eigene Melodien aufschreiben und anhören', () => musikAuf('schreiben'))]))));
+  toNeu = false;
 }

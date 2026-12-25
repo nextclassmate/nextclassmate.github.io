@@ -473,7 +473,10 @@ function lessonLabel(l) {
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 function applyTheme() {
   const t = state.settings.theme;
-  const dark = t === 'dark' || (t === 'auto' && darkQuery.matches);
+  // „Heute“ ist immer dunkel, damit die Ringe leuchten; alle anderen Seiten folgen der Einstellung
+  const heute = currentView === 'today' && !document.body.classList.contains('logged-out');
+  const dark = heute || t === 'dark' || (t === 'auto' && darkQuery.matches);
+  document.documentElement.classList.toggle('nacht', heute);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   document.documentElement.dataset.accent = state.settings.accent || 'tinte';
   document.documentElement.classList.toggle('gross', !!state.settings.gross);
@@ -508,7 +511,7 @@ function showView(name) {
   $$('.nc-nav button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === ($(`.nc-nav button[data-view="${name}"]`) ? name : bereich)));
   $('.nc-nav [data-musik]').classList.toggle('active', name === 'music' && musikTools);
   $('#view-title').textContent = v.dataset.title;
-  document.body.dataset.view = name;
+  document.body.dataset.view = name; applyTheme();
   $('#add-btn').hidden = !(name === 'homework' || name === 'cards');
   $('#plan-edit').hidden = name !== 'timetable' || !hasOwnPlan();
   $('#coin-btn').hidden = !MIT_LOHN || !['rewards', 'spiele', 'tages'].includes(name);
@@ -516,7 +519,7 @@ function showView(name) {
   $('#settings-btn').hidden = name === 'settings';
   const h = viewHash(name);
   try { if (location.hash !== h) history[navReady ? 'pushState' : 'replaceState'](null, '', h); } catch (e) { /* egal */ }
-  render(); tagLeiste();
+  render();
   window.scrollTo(0, 0);
 }
 // Adresse öffnen: #homework, #wissen/mathe oder #wissen/mathe/pythagoras
@@ -1584,7 +1587,7 @@ function loginError(msg, form = '#login-account') {
   if (msg) buzz?.([20, 40, 20]);
 }
 function showLogin(prefill = '') {
-  document.body.classList.add('logged-out');
+  document.body.classList.add('logged-out'); applyTheme();
   $('#login').hidden = false;
   loginPanel('#login-account');
   const f = $('#login-account');
@@ -1608,7 +1611,7 @@ function showLogin(prefill = '') {
   f.password.value = ''; f.password2.value = '';
 }
 function enterApp() {
-  document.body.classList.remove('logged-out');
+  document.body.classList.remove('logged-out'); applyTheme();
   $('#login').hidden = true;
   if (isAccount()) { if (MIT_KLASSE) { ClassStore.loaded = false; ClassStore.refresh(); } setTimeout(collectReferrals, 1500); }
   updateShareCard();
@@ -1709,7 +1712,7 @@ async function showRecovery() {
     const a = getAuth();
     await sb(`/rest/v1/profiles?id=eq.${a.userId}`, { method: 'PATCH', token: await accessToken(), body: { recovery_hash: await sha256Hex(code.replace(/-/g, '')) }, headers: { Prefer: 'return=minimal' } });
   } catch (e) { toast('Notfall-Code konnte nicht gespeichert werden'); afterLogin(); return; }
-  document.body.classList.add('logged-out');
+  document.body.classList.add('logged-out'); applyTheme();
   $('#login').hidden = false;
   $('#recovery-code').textContent = code;
   loginPanel('#login-recovery');
@@ -2074,9 +2077,9 @@ function mean(arr) {
   return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
 }
 // Durchschnitt eines Fachs: schriftlich und mündlich getrennt, dann gewichtet
-function subjectAverage(subject) {
+function subjectAverage(subject, noten = state.grades) {
   const scale = gradeScale();
-  const gs = state.grades.filter((g) => sameSubject(g.subject, subject) && (g.scale || 'noten') === scale);
+  const gs = noten.filter((g) => sameSubject(g.subject, subject) && (g.scale || 'noten') === scale);
   const s = mean(gs.filter((g) => g.kind === 'schriftlich').map(gradeNumber));
   const m = mean(gs.filter((g) => g.kind === 'muendlich').map(gradeNumber));
   const w = weightFor(subject) / 100;

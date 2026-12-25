@@ -71,9 +71,6 @@ dialog { border-radius: 12px; border: 1px solid var(--line); background: var(--c
 .td-start { margin: 0 0 16px; }
 
 /* Woche */
-.wo-tage { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 8px 0 12px; } .wo-tage button { display: grid; gap: 6px; justify-items: center; padding: 4px 0; border: 0; border-radius: 8px; background: none; color: var(--muted); font: 500 13px var(--font); cursor: pointer; } .wo-tage .heute { color: var(--accent); font-weight: 600; } .wo-tage .an { background: var(--fill); }
-.wo-balken { display: flex; align-items: flex-end; width: 6px; height: 48px; border-radius: 3px; background: var(--fill); overflow: hidden; } .an .wo-balken { background: var(--line-2); } .wo-balken i { width: 100%; border-radius: 3px; background: var(--accent); }
-.wo-zahlen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0 0; } .wo-zahlen div { display: grid; align-content: start; } .wo-zahlen dd { margin: 0; font-size: 17px; font-weight: 600; } .wo-zahlen dt { font-size: 13px; line-height: 1.35; color: var(--muted); }
 
 /* ---------- Lernen ---------- */
 .w-tiles, #view-wissen .w-tiles, #view-probieren .w-tiles, .en-gitter, .w-tipps, .wa { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)) !important; gap: 8px; margin: 0 0 16px; }

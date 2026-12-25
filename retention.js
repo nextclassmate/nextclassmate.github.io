@@ -12,6 +12,10 @@ const ncDevice = () => {
 // Nutzungsstatistik nur mit Einwilligung (§ 25 TDDDG: die Geräte-Nummer wird auf dem Gerät gespeichert).
 // Unter 16 wird nie etwas gesendet (accountsOn() ist dann aus).
 const ncStatsOn = () => localStorage.getItem('schulplaner.noStats') === '0' && !(typeof isUnder16 === 'function' && isUnder16());
+// Lernzettel und Premium-Funktionen zählen erst seit Version 8.6. Wer der Statistik vorher zugestimmt hat, wird dafür noch einmal gefragt.
+const ncStatsMehr = () => ncStatsOn() && localStorage.getItem('schulplaner.statsV2') === '1';
+const ncGezaehlt = new Set();
+function ncZaehl(k, n) { const id = `${k}|${n}`; if (!ncStatsMehr() || ncGezaehlt.has(id)) return; ncGezaehlt.add(id); ncTrack(k, n); }
 // Ohne Einwilligung: nur Absturzberichte und selbst abgeschicktes Feedback, mit einer Sitzungs-Nummer,
 // die nur im Arbeitsspeicher liegt und beim Schließen der App verschwindet.
 const ncSession = (crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`).slice(0, 36);
@@ -79,17 +83,20 @@ function ncWin(reason) {
   const kennt = wins >= 5 && Date.now() - Date.parse(localStorage.getItem('schulplaner.firstwin')) > 2 * 864e5;
   if (!kennt) return;
   if (!r || (r === 'later' && wins >= 6 && !localStorage.getItem('schulplaner.rated2'))) setTimeout(ncAskRating, 3200);
-  else if (wins >= 3 && localStorage.getItem('schulplaner.noStats') == null) setTimeout(ncAskStats, 3200);
 }
+const ncStatsFrage = () => localStorage.getItem('schulplaner.noStats') == null || (ncStatsOn() && localStorage.getItem('schulplaner.statsV2') == null);
 // Einmal freundlich fragen, ob man die Nutzungsstatistik teilen möchte (Einwilligung, Standard: aus)
 function ncAskStats() {
-  if (localStorage.getItem('schulplaner.noStats') != null || !ncCanSend()) return;
-  if (ncBusy()) { clearTimeout(ncAskStats.t); ncAskStats.t = setTimeout(ncAskStats, 15000); return; }
+  if (!ncStatsFrage() || !ncCanSend()) return;
+  // Nur auf „Heute“ und wenn sonst nichts offen ist, damit die Frage niemanden beim Lernen stört
+  if (currentView !== 'today' || ncBusy() || document.hidden || document.activeElement?.matches('input, textarea, select, [contenteditable]')) { clearTimeout(ncAskStats.t); ncAskStats.t = setTimeout(ncAskStats, 15000); return; }
+  const schon = ncStatsOn();
   const dlg = el('dialog', { class: 'nc-sheet' });
-  const answer = (yes) => { localStorage.setItem('schulplaner.noStats', yes ? '0' : '1'); if (yes) toast?.('Danke, das hilft uns sehr 💜'); dlg.close(); };
+  const answer = (yes) => { if (!schon) localStorage.setItem('schulplaner.noStats', yes ? '0' : '1'); localStorage.setItem('schulplaner.statsV2', yes ? '1' : '0'); if (yes) toast?.('Danke, das hilft uns sehr 💜'); dlg.close(); };
   dlg.append(el('div', { class: 'nc-sheet-in' },
-    el('div', { class: 'nc-grab', 'aria-hidden': 'true' }), el('div', { class: 'nc-big' }, '📊'), el('h2', {}, 'Hilfst du uns, die App besser zu machen?'),
-    el('p', { class: 'muted small' }, 'Dann schickt NextClassmate, welche Bereiche und Schritte du nutzt, zusammen mit einer zufälligen Geräte-Nummer an unseren Server in der EU. Ohne Namen, ohne Hausaufgaben, Noten oder andere Inhalte. Das ist freiwillig und lässt sich in den Einstellungen unter „App verbessern“ jederzeit abschalten. ',
+    el('div', { class: 'nc-grab', 'aria-hidden': 'true' }), el('div', { class: 'nc-big' }, '📊'), el('h2', { tabindex: '-1', autofocus: '', style: 'outline:0' }, schon ? 'Dürfen wir auch Lernzettel zählen?' : 'Hilfst du uns, die App noch besser zu machen?'),
+    el('p', { class: 'muted small' }, schon ? 'Du teilst schon deine Nutzungsstatistik, danke! Neu dazu kommen würde, welche Lernzettel du öffnest und welche Premium-Funktionen du antippst. Sagst du Nein, bleibt alles wie bisher. Ausschalten kannst du die Statistik jederzeit in den Einstellungen unter „App verbessern“. ' : 'Es wäre cool, wenn du teilst, was du in der App benutzt. So sehen wir, was gut ankommt und was wir verbessern sollten. Ohne Namen, ohne Noten und ohne deine Einträge.'),
+    el('p', { class: 'muted small' }, schon ? '' : 'Geschickt wird, welche Bereiche, Lernzettel, Schritte und Premium-Funktionen du nutzt, mit einer zufälligen Geräte-Nummer an unseren Server in der EU. Das ist freiwillig, und du kannst es in den Einstellungen unter „App verbessern“ jederzeit ausschalten. ',
       el('a', { href: 'rechtliches.html#datenschutz', target: '_blank', rel: 'noopener' }, 'Mehr dazu')),
     el('div', { class: 'row gap' }, el('button', { class: 'btn grow', onclick: () => answer(false) }, 'Nein, danke'), el('button', { class: 'btn grow', onclick: () => answer(true) }, 'Ja, gerne'))));
   dlg.addEventListener('cancel', (e) => e.preventDefault());
@@ -152,10 +159,10 @@ function ncOpenFeedback(mood = 'idea') {
   const legal = document.getElementById('legal-card');
   if (legal) {
     const young = typeof isUnder16 === 'function' && isUnder16();
-    const cb = el('input', { type: 'checkbox', class: 'switch', checked: ncStatsOn(), disabled: young, onchange: (e) => { if (e.target.checked) localStorage.setItem('schulplaner.noStats', '0'); else { localStorage.setItem('schulplaner.noStats', '1'); localStorage.removeItem('schulplaner.device'); } toast?.(e.target.checked ? 'Danke, das hilft uns, die App besser zu machen 💜' : 'Okay, die Nutzungsstatistik ist aus.'); } });
+    const cb = el('input', { type: 'checkbox', class: 'switch', checked: ncStatsOn(), disabled: young, onchange: (e) => { if (e.target.checked) { localStorage.setItem('schulplaner.noStats', '0'); localStorage.setItem('schulplaner.statsV2', '1'); } else { localStorage.setItem('schulplaner.noStats', '1'); localStorage.removeItem('schulplaner.device'); } toast?.(e.target.checked ? 'Danke, das hilft uns, die App besser zu machen 💜' : 'Okay, die Nutzungsstatistik ist aus.'); } });
     legal.after(el('p', { class: 'ui-label' }, 'App verbessern'), el('div', { class: 'ui-group' },
       el('label', { class: 'ui-row' }, uiTile('chart-column', 'var(--blue)'), el('span', { class: 'ui-row-t' }, el('b', {}, 'Nutzungsstatistik teilen'),
-        el('small', {}, young ? 'Unter 16 wird keine Nutzungsstatistik gesendet.' : 'Welche Bereiche und Schritte genutzt werden, mit einer zufälligen Geräte-Nummer. Ohne Namen, ohne Inhalte. Freiwillig, jederzeit abschaltbar.')), cb),
+        el('small', {}, young ? 'Unter 16 wird keine Nutzungsstatistik gesendet.' : 'Welche Bereiche, Lernzettel und Schritte du nutzt und welche Premium-Funktionen du antippst, mit einer zufälligen Geräte-Nummer. Ohne Namen, ohne Inhalte. Freiwillig, jederzeit abschaltbar.')), cb),
       el('p', { class: 'set-note' }, 'Absturzberichte (Fehlermeldung, Datei, App-Version) werden ab 16 ohne Geräte-Nummer gesendet, damit wir Fehler beheben können. ', el('a', { href: 'rechtliches.html#datenschutz', target: '_blank', rel: 'noopener' }, 'Mehr dazu'))));
   }
 })();
@@ -169,6 +176,12 @@ function ncOpenFeedback(mood = 'idea') {
   document.getElementById('login-account')?.addEventListener('submit', () => ncTrack('login', 'account_submit'));
   if (typeof showView === 'function') { const o = showView; showView = function (name, ...a) { const r = o.call(this, name, ...a); const k = `schulplaner.v.${todayIso?.() || ''}`; let s = []; try { s = JSON.parse(sessionStorage.getItem(k)) || []; } catch (e) { s = []; } if (!s.includes(name)) { s.push(name); sessionStorage.setItem(k, JSON.stringify(s)); ncTrack('view', name); } return r; }; }
 })();
+
+/* ---------- Beim Öffnen einmal nach der Statistik fragen. Beim allerersten Mal noch nicht, da gibt es genug zu lesen ---------- */
+if (localStorage.getItem('schulplaner.firstOpen')) {
+  setTimeout(ncAskStats, 4000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { clearTimeout(ncAskStats.t); ncAskStats.t = setTimeout(ncAskStats, 4000); } });
+}
 
 /* ---------- Jeden Tag: öffnen zählen, am nächsten Tag „Willkommen zurück“ ---------- */
 (function ncDaily() {

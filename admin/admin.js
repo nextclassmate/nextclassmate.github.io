@@ -84,7 +84,7 @@ async function laden() {
   const nr = ++anfrage;
   $('neu-laden').classList.add('dreht');
   try {
-    const neu = await server('/rest/v1/rpc/admin_board', { tage }, await zugang());
+    const [neu] = await Promise.all([zugang().then((t) => server('/rest/v1/rpc/admin_board', { tage }, t)), zettelLaden()]);
     if (nr !== anfrage) return;
     daten = neu;
     // Am ersten Tag gibt es bei den Konten nur einen Punkt, dann sind die Geräte aufschlussreicher
@@ -206,6 +206,18 @@ const person = (p) => el('li', {}, el('span', { class: 'kopfbild', style: `--c:$
   el('div', {}, el('strong', {}, `${p.name}${p.ich ? ' (du)' : ''}`), el('small', {}, `Dabei seit ${lang(p.seit)}`)),
   el('span', { class: `pille${p.zuletzt === daten.heute ? ' an' : ''}` }, her(p.zuletzt)));
 
+// Namen der Lernzettel stehen in der App-Datei wissen/index.json, der Server kennt nur die Kürzel
+let zettelNamen = null;
+async function zettelLaden() {
+  if (zettelNamen) return;
+  zettelNamen = {};
+  try { for (const z of await (await fetch('../wissen/index.json')).json()) zettelNamen[`${z.f}/${z.i}`] = z.t; } catch (e) { zettelNamen = null; }
+}
+const zettel = (id) => { const [fach, kuerzel = ''] = String(id).split('/'); return `${zettelNamen?.[id] || grossAnfang(kuerzel.replace(/-/g, ' '))} (${bereich(fach)})`; };
+const PREMIUM_NAME = { landschaft: 'Heute als Landschaft', heft: 'Karten aus deinem Heft', monat: 'Monatsrückblick', szenen: 'Neue Hintergründe', noten: 'Mehr aus deinen Noten', scan: 'Scannen ohne Grenze', nachhilfe: 'Üben nach schlechter Note', widgets: 'Widgets' };
+const SQL_ALT = 'Für diese Zahl braucht der Server ein Update. Führ die neue admin-board.sql einmal in Supabase aus.';
+const wiederText = (w) => (w.alt ? `${Math.round(w.da / w.alt * 100)} %` : '–');
+
 /* ---------- Kacheln ---------- */
 function verlaufKachel() {
   const teile = abschnitte(), k = daten.konten_tage, g = daten.geraete_tage, konten = verlauf === 'konten';
@@ -259,7 +271,8 @@ function neueKachel() {
     saeulen(gruppen.map((g) => {
       const t = g.flatMap((a) => a.tage), wert = t.reduce((a, d) => a + (daten.neu_tage[d] || 0), 0);
       return { name: g[0].kurz, wert, tipp: `${t.length === 1 ? g[0].lang : `${kurz(t[0], { day: 'numeric', month: 'short' })} bis ${kurz(t.at(-1), { day: 'numeric', month: 'short' })}`}\n${zahlwort(wert, 'neues Konto', 'neue Konten')}` };
-    })));
+    })),
+    daten.wieder?.alt ? el('p', { class: 'fuss' }, `Nach einer Woche noch da: ${wiederText(daten.wieder)}`) : null);
 }
 const tabelle = (kopf, zeilen) => el('table', {}, el('thead', {}, el('tr', {}, kopf.map((k) => el('th', { scope: 'col' }, k)))), el('tbody', {}, zeilen.map((z) => el('tr', {}, z.map((x) => el('td', {}, x))))));
 
@@ -287,9 +300,13 @@ function nutzungSeite() {
     kachel('grau', 'Bereiche', null, daten.bereiche.length ? tabelle(['Bereich', 'Geräte', 'Geöffnet'], daten.bereiche.map((b) => [bereich(b.name), de(b.geraete), de(b.anzahl)])) : leer('Noch keine Zahlen in diesem Zeitraum.')),
     kachel('grau', 'Spiele und Übungen (gesamt)', null, daten.spiele.length ? tabelle(['Spiel', 'Konten mit Bestwert'], daten.spiele.map((s) => [spiel(s.name), de(s.konten)])) : leer('Noch keine Bestwerte.')),
     kachel('grau', 'Tag für Tag', null, tabelle(['Tag', 'Aktive Konten', 'Geräte', 'Neue Konten'], tageListe.map((t) => [kurz(t, { weekday: 'short', day: 'numeric', month: 'numeric' }), daten.konten_tage[t] == null ? 'nicht gezählt' : de(daten.konten_tage[t]), de(daten.geraete_tage[t] || 0), de(daten.neu_tage[t] || 0)]))),
+    kachel('grau', 'Wer kommt wieder?', null, !daten.wieder ? leer(SQL_ALT) : !daten.wieder.alt ? leer('Noch ist kein Konto älter als eine Woche.')
+      : [el('p', { class: 'gross' }, wiederText(daten.wieder), el('small', {}, `${de(daten.wieder.da)} von ${zahlwort(daten.wieder.alt, 'Konto', 'Konten')}`)), el('p', {}, 'wurden eine Woche nach dem Anlegen oder später noch benutzt.'), el('p', { class: 'fuss' }, 'Zählt alle Konten, die mindestens eine Woche alt sind, egal welcher Zeitraum oben gewählt ist.')]),
+    kachel('grau', 'Beliebteste Lernzettel', null, !daten.zettel ? leer(SQL_ALT) : daten.zettel.length ? tabelle(['Lernzettel', 'Geräte'], daten.zettel.map((z) => [zettel(z.name), de(z.geraete)])) : leer('Noch keine Zahlen. Gezählt wird erst ab Version 8.6 und nur mit Zustimmung.')),
     kachel('grau', 'Interesse an Premium', null, el('p', { class: 'gross' }, de(daten.premium), el('small', {}, daten.premium === 1 ? 'Konto will Bescheid bekommen' : 'Konten wollen Bescheid bekommen')), el('p', { class: 'fuss' }, 'Zählt nur Konten. Wer ohne Konto auf „Sag mir Bescheid“ tippt, ist nicht dabei.')),
+    kachel('grau', 'Angetippte Premium-Funktionen', null, !daten.premium_was ? leer(SQL_ALT) : daten.premium_was.length ? tabelle(['Funktion', 'Geräte'], daten.premium_was.map((x) => [PREMIUM_NAME[x.name] || grossAnfang(x.name), de(x.geraete)])) : leer('Noch keine Zahlen. Gezählt wird erst ab Version 8.6 und nur mit Zustimmung.')),
     kachel('grau', 'Technik', null, tabelle(['App-Version', 'Geräte'], daten.versionen.map((v) => [v.name, de(v.geraete)])), el('p', { class: 'fuss' }, `Die Datenbank ist ${de(daten.speicher / 1048576)} MB groß.`))),
-  el('p', { class: 'hinweis' }, 'Bereiche, Geräte und Versionen zählen nur Geräte, die in der App der Statistik zugestimmt haben. In Wirklichkeit sind es also mehr. Unter 16-Jährige werden nie gezählt.'));
+  el('p', { class: 'hinweis' }, 'Bereiche, Lernzettel, Premium-Funktionen, Geräte und Versionen zählen nur Geräte, die in der App der Statistik zugestimmt haben. In Wirklichkeit sind es also mehr. Unter 16-Jährige werden nie gezählt.'));
 }
 
 /* ---------- Zeichnen ---------- */

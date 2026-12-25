@@ -1,7 +1,8 @@
 -- NextClassmate: Admin-Board (Seite /admin/)
 -- Einmal komplett im Supabase "SQL Editor" ausführen. Mehrmals ausführen macht nichts kaputt.
 --
--- >>> VORHER: Trag in der nächsten Zeile deinen Benutzernamen aus der App ein. <<<
+-- >>> BEIM ERSTEN MAL: Trag in der nächsten Zeile deinen Benutzernamen aus der App ein. <<<
+-- Bei Updates kannst du die Zeile so lassen, dann bleibt dein Konto Admin.
 select set_config('nc.admin', 'HIER-DEIN-BENUTZERNAME', false);
 
 -- Wer darf rein? Genau ein Konto. Gemerkt wird die Konto-Nummer, nicht der Name:
@@ -16,6 +17,7 @@ do $$
 declare nm text := lower(trim(current_setting('nc.admin'))); uid uuid;
 begin
   if nm = 'hier-dein-benutzername' then
+    if exists (select 1 from public.admin_konto) then return; end if; -- schon eingerichtet: Das Admin-Konto bleibt
     raise exception 'Bitte zuerst oben im Text deinen Benutzernamen eintragen und dann nochmal auf Run klicken.';
   end if;
   select id into uid from public.profiles where username = nm;
@@ -111,6 +113,14 @@ begin
     'bereiche', coalesce((select jsonb_agg(jsonb_build_object('name', name, 'anzahl', c, 'geraete', g) order by c desc, name) from (
         select name, count(*) c, count(distinct device) g from ev
          where kind = 'view' and statistik and tag >= von and name is not null group by name order by 2 desc limit 40) x), '[]'::jsonb),
+    -- Von den Konten, die mindestens eine Woche alt sind: Wie viele wurden nach dem 7. Tag noch benutzt?
+    'wieder', (select jsonb_build_object('alt', count(*), 'da', count(*) filter (where tag >= seit + 7)) from k where seit <= heute - 7),
+    'zettel', coalesce((select jsonb_agg(jsonb_build_object('name', name, 'geraete', g) order by g desc, name) from (
+        select name, count(distinct device) g from ev where kind = 'zettel' and statistik and tag >= von and name is not null
+         group by name order by 2 desc, 1 limit 20) x), '[]'::jsonb),
+    'premium_was', coalesce((select jsonb_agg(jsonb_build_object('name', name, 'geraete', g) order by g desc, name) from (
+        select name, count(distinct device) g from ev where kind = 'premium' and statistik and tag >= von and name is not null
+         group by name order by 2 desc, 1 limit 20) x), '[]'::jsonb),
     'spiele', coalesce((select jsonb_agg(jsonb_build_object('name', game, 'konten', c) order by c desc, game) from (
         select game, count(*) c from public.game_scores group by game order by 2 desc, 1 limit 40) x), '[]'::jsonb),
     'feedback', coalesce((select jsonb_agg(jsonb_build_object('tag', tag, 'text', name, 'version', version, 'bereich', view) order by at desc) from (

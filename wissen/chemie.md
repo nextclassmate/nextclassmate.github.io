@@ -1337,7 +1337,7 @@ Aus vielen kleinen **Monomeren** entsteht ein **Polymer**, ein Makromolekül aus
 2. **Kettenwachstum:** Das neue Radikal greift das nächste Ethenmolekül an, immer wieder.
 3. **Abbruch:** Zum Beispiel treffen zwei Radikale aufeinander und verbinden sich.
 
-$$ n\ \ce{CH2=CH2} \longrightarrow \ce{-[CH2-CH2]_n-} $$
+$$ n\ \ce{CH2=CH2} \longrightarrow {-}[\ce{CH2-CH2}]_n{-} $$
 
 ## Drei Arten
 

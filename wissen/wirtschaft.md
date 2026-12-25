@@ -380,6 +380,74 @@ Für die Schule heißt das: Erst das Modell richtig zeichnen, dann seine Grenzen
 - Was liefern Haushalte an Unternehmen? :: Arbeit, Boden und Kapital
 - Zwei Dinge, die der Kreislauf nicht zeigt :: Umweltverbrauch und unbezahlte Arbeit
 
+# Soziale Marktwirtschaft
+id: soziale-marktwirtschaft
+bereich: Gesamtwirtschaft
+stufe: 9-12
+kurz: Markt und Staat im Gleichgewicht: Wirtschaftsordnungen vergleichen, magisches Viereck und Tarifpolitik verstehen.
+suche: Soziale Marktwirtschaft, Ludwig Erhard, Planwirtschaft, freie Marktwirtschaft, Wirtschaftsordnung, magisches Viereck, Kartellamt, Wettbewerb, Tarifautonomie, Gewerkschaft, Mindestlohn
+verwandt: wirtschaft/angebot-und-nachfrage, politik/sozialstaat, wirtschaft/bip-und-konjunktur, geschichte/deutsche-teilung-einheit
+
+Wer entscheidet, wie viele Turnschuhe hergestellt werden: ein Plan der Regierung oder Millionen Käufer? Jede Gesellschaft braucht darauf eine Antwort.
+
+## Drei Ordnungen
+
+| | Freie Marktwirtschaft | Soziale Marktwirtschaft | Zentralverwaltungswirtschaft |
+|---|---|---|---|
+| Wer plant? | Haushalte und Unternehmen | Haushalte und Unternehmen | der Staat |
+| Eigentum | privat | privat, *verpflichtet* aber | überwiegend Staat |
+| Preise | Angebot und Nachfrage | Angebot und Nachfrage, mit Regeln | vom Staat festgelegt |
+| Problem | Ungleichheit, Monopole | Streit um das richtige Maß | Mangel, wenig Anreize |
+| Beispiel | Modell, England im 19. Jh. | Bundesrepublik | DDR |
+
+Reine Formen gibt es kaum, fast alle Staaten sind Mischungen.
+
+## Die Idee
+
+**Ludwig Erhard** und **Alfred Müller-Armack** prägten das Konzept nach 1945. Müller-Armack wollte *die Freiheit auf dem Markt mit dem sozialen Ausgleich verbinden*.
+
+> Merke: So viel Markt wie möglich, so viel Staat wie nötig.
+
+## Was der Staat tut
+
+- **Wettbewerb schützen:** Das **Bundeskartellamt** verbietet Preisabsprachen und prüft Fusionen.
+- **Sozial ausgleichen:** Sozialversicherung, Steuern, Kündigungsschutz, Mindestlohn
+- **Konjunktur stützen:** in Krisen etwa durch Investitionen oder Kurzarbeitergeld
+- **Güter bereitstellen,** die der Markt nicht liefert: Straßen, Polizei, Schulen
+- **Umwelt schützen:** zum Beispiel durch einen Preis für CO₂
+
+## Das magische Viereck
+
+Das Stabilitätsgesetz von 1967 nennt vier Ziele: **stabile Preise, hoher Beschäftigungsstand, außenwirtschaftliches Gleichgewicht, stetiges und angemessenes Wachstum**. *Magisch* heißt es, weil sich kaum alle gleichzeitig erreichen lassen. Oft kommen Umweltschutz und gerechte Verteilung dazu.
+
+## Tarifautonomie
+
+Löhne und Arbeitszeiten handeln **Gewerkschaften** und **Arbeitgeberverbände** ohne den Staat aus. Mittel im Konflikt sind Warnstreik, Streik und Aussperrung. Während ein Tarifvertrag läuft, gilt die **Friedenspflicht**.
+
+> Fehler: *Sozial* heißt nicht, dass der Staat alles bezahlt. Nach dem **Subsidiaritätsprinzip** hilft er erst, wenn Einzelne oder kleinere Einheiten es nicht selbst schaffen.
+
+## Aufgaben
+? Wer legt in einer Marktwirtschaft die Preise fest?
+! Angebot und Nachfrage auf dem Markt.
+? Nenne die vier Ziele des magischen Vierecks.
+! Stabile Preise, hoher Beschäftigungsstand, außenwirtschaftliches Gleichgewicht, stetiges und angemessenes Wachstum.
+? Drei Tankstellen vereinbaren denselben Preis. Was ist das Problem, und wer greift ein?
+! Eine verbotene Preisabsprache (Kartell). Sie schaltet den Wettbewerb aus, Kunden zahlen zu viel. Zuständig ist das Bundeskartellamt.
+? Warum mussten Menschen in der DDR auf ein Auto oft mehr als zehn Jahre warten?
+! Der Staat plante Mengen und Preise. Es wurde weniger hergestellt als gewünscht, und die Betriebe hatten kaum Anreize, mehr oder besser zu produzieren.
+? Zeige einen Zielkonflikt im magischen Viereck.
+! Gibt der Staat viel Geld aus, sinkt die Arbeitslosigkeit. Steigt die Nachfrage aber zu stark, steigen auch die Preise.
+? Soll der Staat Mieten begrenzen? Argumentiere aus Sicht der Sozialen Marktwirtschaft.
+! Dafür: Wohnen ist lebensnotwendig, Schwächere brauchen Schutz. Dagegen: Niedrige Preise können dazu führen, dass weniger gebaut wird. Ein Mittelweg wäre Neubau fördern und Haushalte mit Wohngeld unterstützen.
+
+## Karten
+- Soziale Marktwirtschaft :: Freier Markt verbunden mit sozialem Ausgleich durch den Staat
+- Zentralverwaltungswirtschaft :: Der Staat plant Produktion und Preise
+- Magisches Viereck :: Preisstabilität, Beschäftigung, außenwirtschaftliches Gleichgewicht, Wachstum
+- Bundeskartellamt :: Schützt den Wettbewerb
+- Tarifautonomie :: Gewerkschaften und Arbeitgeber verhandeln ohne den Staat
+- Subsidiarität :: Hilfe von oben erst, wenn es unten nicht geht
+
 # Bruttoinlandsprodukt und Konjunktur
 id: bip-und-konjunktur
 bereich: Gesamtwirtschaft

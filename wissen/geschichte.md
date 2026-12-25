@@ -324,6 +324,72 @@ Es folgten rund zwei Jahrhunderte vergleichsweise großer innerer Ruhe, die *Pax
 - Prinzipat :: Herrschaft des Augustus ab 27 v. Chr., Monarchie mit republikanischer Fassade
 - Ende des Weströmischen Kaisertums :: 476 n. Chr.
 
+# Das Römische Kaiserreich
+id: roemisches-kaiserreich
+bereich: Antike
+stufe: 6-11
+kurz: Von Augustus bis zum Ende Westroms: Macht des Kaisers, Leben in den Provinzen, Limes und Aufstieg des Christentums.
+suche: Rom, Augustus, Prinzipat, Pax Romana, Provinzen, Romanisierung, Limes, Germanen, Varusschlacht, Christentum, Konstantin, Völkerwanderung, Spätantike, Untergang Roms
+verwandt: geschichte/roemische-republik, geschichte/karl-der-grosse, latein/roemischer-alltag
+
+Nach fast hundert Jahren Bürgerkrieg versprach ein Mann Frieden und sagte, er stelle die Republik wieder her. In Wahrheit begann mit ihm die Kaiserzeit.
+
+## Augustus und der Prinzipat
+
+Octavian, der Adoptivsohn Caesars, besiegte seine Gegner und erhielt 27 v. Chr. vom Senat den Ehrennamen **Augustus** („der Erhabene“). Senat und Beamte blieben bestehen. Augustus vereinte aber die wichtigsten Befugnisse und den Befehl über die meisten Legionen auf sich.
+
+> Merke: **Prinzipat** heißt diese Herrschaft: außen Republik, innen Alleinherrschaft. Augustus nannte sich *princeps*, Erster unter Gleichen.
+
+## Zwei Jahrhunderte Frieden
+
+Die **Pax Romana** brachte im Inneren weitgehend Ruhe. Handel, Straßen und Städte wuchsen. Unter Trajan war das Reich 117 n. Chr. am größten, von Britannien bis Mesopotamien. An den Grenzen und bei Aufständen gab es trotzdem Krieg.
+
+In den **Provinzen** übernahmen viele Menschen Sprache, Bäder, Recht und Mode der Römer. Das nennt man **Romanisierung**. Umgekehrt übernahmen auch Römer Kulte und Speisen aus den Provinzen. 212 bekamen fast alle freien Bewohner das Bürgerrecht.
+
+## Römer und Germanen
+
+- **9 n. Chr.:** In der Varusschlacht vernichten Germanen unter Arminius drei Legionen. Rom gibt den Plan auf, das Land bis zur Elbe zu beherrschen.
+- **Limes:** Rund 550 km befestigte Grenze zwischen Rhein und Donau, mit Wachtürmen und Kastellen.
+
+> Fehler: Der Limes war keine undurchdringliche Mauer. An Übergängen wurde gehandelt, zum Beispiel mit Vieh, Bernstein, Glas und Keramik.
+
+## Das Christentum setzt sich durch
+
+| Zeit | Ereignis |
+|---|---|
+| 1. bis 3. Jh. | Christen lehnen den Kaiserkult ab und werden zeitweise verfolgt |
+| 313 | Konstantin und Licinius erlauben die freie Ausübung der Religion |
+| 380 | Theodosius I. verpflichtet auf das katholische Christentum, bald werden andere Kulte verboten |
+
+## Das Ende im Westen
+
+Seit dem 3. Jahrhundert häuften sich Krisen: schnell wechselnde Kaiser, teure Heere, Angriffe an mehreren Grenzen. 395 wurde das Reich dauerhaft geteilt. In der Zeit der **Völkerwanderung** gründeten germanische Gruppen eigene Reiche auf römischem Boden. **476** setzte der Heerführer Odoaker den letzten Kaiser im Westen ab. Das Oströmische Reich (**Byzanz**) bestand bis 1453.
+
+> Tipp: Historiker streiten, ob Rom *unterging* oder sich *verwandelte*. Recht, Sprache und Kirche lebten weiter. Nenne im Urteil beide Sichtweisen.
+
+## Aufgaben
+? Wie hieß Augustus ursprünglich, und seit wann trug er den Ehrennamen?
+! Octavian. Der Senat verlieh ihm den Namen 27 v. Chr.
+? Was bedeutet Pax Romana?
+! Römischer Friede: rund 200 Jahre ohne große Kriege im Inneren des Reichs.
+? Ordne zeitlich: Teilung des Reichs, Varusschlacht, größte Ausdehnung, Konstantins Religionsfreiheit.
+! Varusschlacht (9), größte Ausdehnung (117), Religionsfreiheit (313), Teilung (395).
+? Nenne zwei Beispiele für Romanisierung und eins für den umgekehrten Einfluss.
+! Romanisierung: Bau von Thermen, lateinische Sprache. Umgekehrt: Römer übernahmen etwa den Kult der ägyptischen Göttin Isis.
+? Warum schaffte Augustus die Republik nicht offen ab?
+! Caesar war ermordet worden, weil viele ihn für einen König hielten. Augustus ließ die alten Formen bestehen und beruhigte so die Senatoren.
+? Beurteile: *476 ging die römische Welt unter.*
+! Im Westen endete das Kaisertum. Für viele änderte sich der Alltag aber zunächst wenig, Ostrom bestand fast 1000 Jahre weiter, Latein, Recht und Kirche blieben. Das Datum ist eher eine Markierung als ein plötzlicher Bruch.
+
+## Karten
+- Prinzipat :: Herrschaftsform seit Augustus: Alleinherrschaft hinter republikanischer Fassade
+- Pax Romana :: Etwa 200 Jahre innerer Friede in der Kaiserzeit
+- Romanisierung :: Übernahme römischer Lebensweise in den Provinzen
+- Limes :: Befestigte Grenze Roms, in Deutschland rund 550 km zwischen Rhein und Donau
+- 313 :: Freie Religionsausübung, auch für Christen
+- 380 :: Christentum wird verbindliche Religion im Reich
+- 476 :: Absetzung des letzten weströmischen Kaisers
+
 # Herrschaft und Gesellschaft im Mittelalter
 id: mittelalter-gesellschaft
 bereich: Mittelalter
@@ -577,6 +643,78 @@ Enge Gassen, Abfall und verschmutztes Wasser begünstigten Krankheiten. Holzhäu
 - Ausbildung im Handwerk :: Lehrling, Geselle, Meister
 - Große Pest in Europa :: 1347 bis 1353, etwa ein Drittel der Menschen starb
 
+# Karl der Große und das Frankenreich
+id: karl-der-grosse
+bereich: Mittelalter
+stufe: 6-9
+kurz: Wie aus dem Frankenreich ein Kaiserreich wurde, wie Karl es regierte und warum er heute umstritten ist.
+suche: Karl der Große, Franken, Chlodwig, Karolinger, Kaiserkrönung 800, Aachen, Pfalz, Reisekönigtum, Sachsenkriege, Königsboten, Vertrag von Verdun, Byzanz, Islam
+verwandt: geschichte/roemisches-kaiserreich, geschichte/mittelalter-gesellschaft, religion/islam
+
+Am Weihnachtstag des Jahres 800 setzte der Papst in Rom einem fränkischen König eine Krone auf. Zum ersten Mal seit 476 gab es im Westen wieder einen Kaiser.
+
+## Drei Erben Roms
+
+Um das Jahr 750 war der Mittelmeerraum dreigeteilt:
+
+| Raum | Religion | Zentrum |
+|---|---|---|
+| Byzantinisches Reich | griechisch geprägtes Christentum | Konstantinopel |
+| Islamische Reiche | Islam, daneben Juden und Christen | erst Damaskus, dann Bagdad |
+| Frankenreich | lateinisches Christentum | wechselnde Pfalzen, später Aachen |
+
+## Der Aufstieg der Franken
+
+- **Um 500:** König **Chlodwig** eint die Franken und lässt sich katholisch taufen. Das bringt ihm die Unterstützung der Kirche.
+- **751:** Pippin setzt den letzten Merowingerkönig ab, der Papst stützt ihn. Die **Karolinger** sind Könige.
+- **768:** Pippins Sohn **Karl** wird König.
+
+## Karl als Eroberer
+
+Karl führte in fast jedem Jahr Krieg. Er eroberte das Langobardenreich in Italien und unterwarf in Kriegen von 772 bis 804 die **Sachsen**. Sie wurden zur Taufe gezwungen. Nach Berichten der Zeit ließ er bei Verden 782 Tausende hinrichten.
+
+## Wie regiert man ohne Hauptstadt?
+
+Karl zog mit seinem Hof von **Pfalz** zu Pfalz (**Reisekönigtum**). Nur wer sich zeigte, konnte Recht sprechen und Treue einfordern. Außerdem
+
+- verwalteten **Grafen** einzelne Gebiete,
+- schützten **Markgrafen** die Grenzen,
+- kontrollierten **Königsboten**, immer zu zweit, ob alle seine Befehle befolgten.
+
+## Bildung
+
+Karl holte Gelehrte wie **Alkuin** an den Hof. Klöster und Bischofskirchen sollten Schulen einrichten. Eine klare Schrift, die **karolingische Minuskel**, wurde Vorbild unserer Kleinbuchstaben.
+
+## Nach Karl
+
+Er starb 814 in Aachen. Seine Enkel teilten das Reich 843 im **Vertrag von Verdun** in drei Teile. Aus dem westlichen entwickelte sich später Frankreich, aus dem östlichen das deutsche Reich.
+
+> Fehler: Karl war weder Deutscher noch Franzose. Beide Länder gab es noch nicht.
+
+> Tipp: Karl wird als *Vater Europas* gefeiert, in Aachen gibt es den Karlspreis. Frag immer auch, wie die Sachsen das gesehen hätten.
+
+## Aufgaben
+? Wann und von wem wurde Karl zum Kaiser gekrönt?
+! Am 25. Dezember 800 in Rom von Papst Leo III.
+? Was ist eine Pfalz?
+! Ein Königshof mit Wohnräumen, Kirche und Wirtschaftsgebäuden, an dem der König auf Reisen wohnte und regierte.
+? Warum reiste der König ständig herum?
+! Es gab keine Hauptstadt und kaum schriftliche Verwaltung. Er musste anwesend sein, um zu richten und Treue zu sichern. Außerdem konnte ein Ort den großen Hof nicht lange ernähren.
+? Welchen Vorteil hatten Papst und Karl von der Kaiserkrönung?
+! Der Papst gewann einen starken Beschützer. Karl stand nun über anderen Königen und galt als Nachfolger der römischen Kaiser.
+? Warum schickte Karl die Königsboten zu zweit?
+! Meist waren es ein Geistlicher und ein weltlicher Adliger. Sie sollten sich gegenseitig kontrollieren und waren schwerer zu bestechen.
+? Darf man eine Schule nach Karl dem Großen benennen? Nenne ein Argument dafür und eins dagegen.
+! Dafür: Er förderte Bildung und prägte Europa. Dagegen: Er führte Eroberungskriege und erzwang Taufen mit Gewalt. Begründe, was für dich schwerer wiegt.
+
+## Karten
+- 800 :: Kaiserkrönung Karls des Großen in Rom
+- Reisekönigtum :: Der König regiert, indem er von Pfalz zu Pfalz zieht
+- Königsboten :: Kontrollierten im Auftrag Karls die Grafen
+- Vertrag von Verdun 843 :: Teilung des Frankenreichs unter Karls Enkeln
+- Karolingische Minuskel :: Klare Schrift, Vorbild unserer Kleinbuchstaben
+- Drei Machtbereiche um 750 :: Byzanz, islamische Reiche, Frankenreich
+
 # Reformation und Dreißigjähriger Krieg
 id: reformation-dreissigjaehriger-krieg
 bereich: Frühe Neuzeit
@@ -703,6 +841,74 @@ Folgen:
 - Heliozentrisches Weltbild :: Die Planeten kreisen um die Sonne
 - Mäzen :: Förderer von Kunst und Wissenschaft
 - Kopernikus :: Veröffentlichte 1543 das heliozentrische Weltbild
+
+# Hexenverfolgung
+id: hexenverfolgung
+bereich: Frühe Neuzeit
+stufe: 7-10
+kurz: Warum in Europa Zehntausende als Hexen getötet wurden, wie ein Prozess ablief und welche Irrtümer sich halten.
+suche: Hexen, Hexenprozess, Hexenhammer, Folter, Besagung, Sündenbock, Friedrich Spee, Johann Weyer, Frühe Neuzeit, Kleine Eiszeit
+verwandt: geschichte/reformation-dreissigjaehriger-krieg, geschichte/renaissance-buchdruck, geschichte/absolutismus-aufklaerung
+
+Eine Kuh stirbt, Hagel vernichtet die Ernte, und im Dorf beginnt die Suche nach Schuldigen. Zwischen dem 15. und 18. Jahrhundert endete das für rund 60.000 Menschen in Europa mit der Hinrichtung.
+
+## Zahlen und Zeit
+
+- mindestens 25.000 der Opfer im Heiligen Römischen Reich
+- Höhepunkt etwa **1580 bis 1650**
+- im Reich waren die meisten Opfer **Frauen**, daneben auch Männer und Kinder
+
+> Fehler: Die großen Hexenverfolgungen gehören nicht ins *finstere Mittelalter*, sondern in die **Frühe Neuzeit**. Die meisten Urteile sprachen **weltliche** Gerichte, nicht die Kirche.
+
+## Was man Hexen vorwarf
+
+Gelehrte setzten aus altem Zauberglauben und Teufelslehre ein festes Bild zusammen: Pakt mit dem Teufel, Flug zum Hexensabbat, Schadenzauber. Das Buch *Hexenhammer* (1486/87) verbreitete es durch den Buchdruck.
+
+## Warum gerade dann?
+
+- **Not:** Die *Kleine Eiszeit* brachte kalte Sommer, Missernten und Teuerung, dazu kamen Seuchen und Krieg.
+- **Angst und Glaube:** Religiöse Spaltung, Teufelsfurcht
+- **Sündenböcke:** Nachbarschaftsstreit, Neid, Misstrauen gegen Außenseiter
+- **Recht und Herrschaft:** Folter war erlaubt, in kleinen Gebieten fehlte oft eine Kontrolle von oben.
+
+> Merke: Eine Ursache allein erklärt nichts. Not gab es auch anderswo ohne Verfolgung. Erst zusammen mit dem Hexenglauben und einem Gericht, das mitmachte, kam es zu Prozessen.
+
+## Ein Prozess ohne Ausweg
+
+1. **Beschuldigung**, oft durch Nachbarn
+2. **Verhör**, dann **Folter** bis zum Geständnis
+3. **Besagung:** Unter Folter mussten Namen von angeblichen Mittätern genannt werden. So wurden aus einem Fall viele.
+4. **Urteil**, meist Tod auf dem Scheiterhaufen
+
+## Widerspruch
+
+Der Arzt **Johann Weyer** hielt viele Angeklagte schon 1563 für kranke, nicht für schuldige Menschen. Der Jesuit **Friedrich Spee** schrieb 1631 in der *Cautio Criminalis*, dass unter Folter jeder alles gesteht. Mit stärkerer staatlicher Kontrolle und der Aufklärung endeten die Prozesse. In Glarus in der Schweiz wurde 1782 mit Anna Göldi eine der letzten Frauen in Europa hingerichtet.
+
+## Und heute?
+
+In manchen Ländern werden Menschen bis heute als Hexen beschuldigt und angegriffen. Das Muster *Schuldige suchen statt Ursachen klären* findet sich auch bei Hetze im Netz.
+
+## Aufgaben
+? In welche Epoche fällt der Höhepunkt der Hexenverfolgung?
+! In die Frühe Neuzeit, etwa 1580 bis 1650.
+? Was ist eine Besagung?
+! Die Nennung angeblicher Mitschuldiger unter Folter. Sie löste Kettenreaktionen aus.
+? Welche Rolle spielte der Buchdruck?
+! Er verbreitete Schriften wie den Hexenhammer und Flugblätter mit Schauergeschichten. Später verbreitete er auch die Schriften der Gegner.
+? Erkläre, warum eine Angeklagte kaum eine Chance hatte.
+! Gestand sie, wurde sie verurteilt. Gestand sie nicht, wurde sie weiter gefoltert, und ihr Schweigen galt manchen als Hilfe des Teufels.
+? Verbinde Kleine Eiszeit und Hexenverfolgung in einer Kausalkette.
+! Kalte, nasse Sommer führen zu Missernten, diese zu Hunger und Teuerung. Die Menschen suchen Schuldige, der Hexenglaube bietet eine Erklärung (Wetterzauber), es kommt zu Anklagen.
+? Warum ist Spees Argument gegen die Folter bis heute wichtig?
+! Er zeigt, dass Geständnisse unter Zwang nichts beweisen. Deshalb ist Folter heute verboten, und erzwungene Aussagen dürfen vor Gericht nicht verwertet werden.
+
+## Karten
+- Zeitraum der stärksten Verfolgung :: Etwa 1580 bis 1650
+- Zahl der Hingerichteten in Europa :: Rund 60.000
+- Hexenhammer :: Buch von 1486/87, das den Hexenglauben verbreitete
+- Besagung :: Erzwungene Nennung angeblicher Mitschuldiger
+- Friedrich Spee :: Jesuit, kritisierte 1631 Folter und Hexenprozesse
+- Kleine Eiszeit :: Kältere Phase mit Missernten in der Frühen Neuzeit
 
 # Absolutismus und Aufklärung
 id: absolutismus-aufklaerung
@@ -885,6 +1091,14 @@ Frauen hatten die Revolution mitgetragen, etwa beim Zug nach Versailles im Oktob
 > Merke: Der dritte Stand war keine Einheit. Reiches Bürgertum, Kleinbürger (Sansculotten) und Bauern verfolgten verschiedene Ziele. Das erklärt, warum die Revolution nach 1789 weiterging.
 
 ## Aufgaben
+? Nenne die drei Stände und sage, wer die meisten Steuern zahlte.
+! Erster Stand: Geistlichkeit, zweiter: Adel, dritter: alle übrigen, rund 98 Prozent. Der dritte zahlte fast alle Steuern.
+? Was geschah am 14. Juli 1789, und warum ist der Tag heute Nationalfeiertag?
+! Menschen in Paris stürmten die Bastille, ein Gefängnis und Symbol königlicher Willkür. Der Tag steht für den Aufstand gegen die alte Ordnung.
+? Ordne zeitlich: Hinrichtung des Königs, Ballhausschwur, Sturz Robespierres, Erklärung der Menschenrechte.
+! Ballhausschwur (Juni 1789), Menschenrechte (August 1789), Hinrichtung (Januar 1793), Sturz Robespierres (Juli 1794).
+? Für wen galt die Freiheit von 1789 nicht? Nenne zwei Gruppen.
+! Zum Beispiel Frauen, die kein Wahlrecht bekamen, und versklavte Menschen in den Kolonien. Olympe de Gouges kritisierte das 1791 mit einer eigenen Erklärung der Rechte der Frau.
 ? Warum war die Frage „Abstimmung nach Ständen oder nach Köpfen" entscheidend?
 ! Nach Ständen konnten Klerus und Adel den Dritten Stand immer 2 zu 1 überstimmen. Der Dritte Stand stellte aber rund die Hälfte der Abgeordneten. Nach Köpfen konnte er mit einigen Überläufern aus Klerus und Adel Mehrheiten gewinnen.
 ? Die Verfassung von 1791 band das Wahlrecht an eine Steuerleistung. Vergleiche das mit Artikel 1 der Menschenrechtserklärung.
@@ -974,6 +1188,78 @@ Gründe für das Scheitern:
 - Kleindeutsche Lösung :: Nationalstaat ohne Österreich unter Führung Preußens
 - Hauptgrund für das Scheitern :: Das Parlament hatte keine eigenen Machtmittel gegen die Fürsten
 
+# Napoleon und der Wiener Kongress
+id: napoleon-wiener-kongress
+bereich: Revolutionen
+stufe: 8-11
+kurz: Napoleons Aufstieg und Fall, was er in Deutschland veränderte und wie Europa 1815 neu geordnet wurde.
+suche: Napoleon, Code civil, Rheinbund, Säkularisation, preußische Reformen, Montgelas, Befreiungskriege, Völkerschlacht, Waterloo, Wiener Kongress, Metternich, Restauration, Deutscher Bund, Karlsbader Beschlüsse, Hambacher Fest
+verwandt: geschichte/franzoesische-revolution, geschichte/revolution-1848, geschichte/reichsgruendung-kaiserreich
+
+Ein General von Korsika machte sich zum Kaiser und warf in zehn Jahren die Landkarte Europas um. Danach versuchten Fürsten, die Uhr zurückzudrehen.
+
+## Aufstieg
+
+- **1799:** Napoleon Bonaparte stürzt die Regierung und wird Erster Konsul.
+- **1804:** Er krönt sich in Paris zum Kaiser der Franzosen.
+
+Der **Code civil** von 1804 sicherte Gleichheit vor dem Gesetz, Schutz des Eigentums und Trennung von Staat und Kirche im Eherecht. Er galt auch in besetzten Gebieten. Frauen stellte er allerdings unter die Vormundschaft des Ehemanns, und die Presse wurde zensiert.
+
+## Deutschland wird umgebaut
+
+| Jahr | Veränderung |
+|---|---|
+| 1803 | Kirchengebiete und viele kleine Herrschaften gehen an größere Staaten |
+| 1806 | **Rheinbund** unter Napoleons Schutz, Franz II. legt die Kaiserkrone nieder: Ende des Heiligen Römischen Reichs |
+| 1806 | Bayern wird Königreich, der Minister Montgelas modernisiert den Staat |
+| 1806 | Preußen verliert bei Jena und Auerstedt |
+
+Preußen antwortete mit **Reformen** (Stein, Hardenberg): Ende der Leibeigenschaft der Bauern, Selbstverwaltung der Städte, Gewerbefreiheit, Wehrpflicht, Bildungsreform durch Humboldt.
+
+## Fall
+
+1812 zog Napoleon mit rund 600.000 Soldaten nach Russland. Hunger, Kälte, Krankheiten und Kämpfe vernichteten die Armee. In den **Befreiungskriegen** verlor er 1813 die **Völkerschlacht bei Leipzig** und nach kurzer Rückkehr am 18. Juni 1815 die Schlacht bei **Waterloo**.
+
+## Der Wiener Kongress 1814 bis 1815
+
+Unter Leitung von **Metternich** verhandelten die Mächte nach diesen Grundsätzen:
+
+- **Restauration:** Wiederherstellung der alten Ordnung
+- **Legitimität:** Rückkehr der rechtmäßigen Herrscherhäuser
+- **Gleichgewicht:** Kein Staat soll zu mächtig werden
+- **Solidarität:** Fürsten helfen sich gegen Revolutionen
+
+Statt eines Nationalstaats entstand der **Deutsche Bund**, ein lockerer Zusammenschluss von rund 40 Staaten und freien Städten.
+
+## Die Enttäuschten
+
+Viele hatten für *Einheit und Freiheit* gekämpft. Studenten feierten 1817 auf der Wartburg. 1819 verschärften die **Karlsbader Beschlüsse** Zensur und Überwachung. 1832 forderten beim **Hambacher Fest** bis zu 30.000 Menschen Freiheit und ein geeintes Deutschland, unter Fahnen in Schwarz, Rot und Gold.
+
+> Merke: **Liberal** heißt damals: Verfassung und Rechte. **National** heißt: ein gemeinsamer Staat. Beides gehörte für viele zusammen.
+
+## Aufgaben
+? In welchem Jahr endete das Heilige Römische Reich, und warum?
+! 1806. Viele Fürsten traten dem Rheinbund bei, und Kaiser Franz II. legte unter dem Druck Napoleons die Krone nieder.
+? Was regelte der Code civil? Nenne zwei Fortschritte und eine Schwäche.
+! Fortschritte: Gleichheit der Männer vor dem Gesetz, Schutz des Eigentums. Schwäche: Ehefrauen waren ihren Männern untergeordnet.
+? Erkläre den Unterschied zwischen Restauration und Reform.
+! Restauration stellt alte Verhältnisse wieder her. Reform verändert Bestehendes, ohne es ganz umzustürzen.
+? Warum bekamen die Deutschen 1815 keinen Nationalstaat?
+! Die Fürsten wollten ihre Macht behalten, Österreich und Preußen waren Konkurrenten, und die Großmächte fürchteten einen starken Staat in der Mitte Europas.
+? Eine Karikatur zeigt Männer mit Maulkörben um einen Tisch. Worauf spielt sie an?
+! Auf die Zensur und das Redeverbot nach den Karlsbader Beschlüssen von 1819. Bekannt ist sie als *Der Denkerclub*.
+? Beurteile: War Napoleon für die deutschen Staaten Befreier oder Unterdrücker?
+! Für Befreier sprechen Rechtsgleichheit, moderne Verwaltung und das Ende vieler Vorrechte. Für Unterdrücker sprechen Besatzung, hohe Abgaben und Soldaten für seine Kriege. Ein gutes Urteil unterscheidet nach Ort und Gruppe.
+
+## Karten
+- Code civil :: Bürgerliches Gesetzbuch Napoleons von 1804
+- Rheinbund :: Bund deutscher Staaten unter Napoleons Schutz seit 1806
+- Völkerschlacht :: Niederlage Napoleons bei Leipzig im Oktober 1813
+- Ziele des Wiener Kongresses :: Restauration, Legitimität, Gleichgewicht, Solidarität
+- Deutscher Bund :: Lockerer Bund von rund 40 Staaten ab 1815
+- Karlsbader Beschlüsse 1819 :: Zensur und Überwachung gegen Liberale und Nationale
+- Hambacher Fest 1832 :: Große Kundgebung für Freiheit und Einheit
+
 # Industrialisierung und Soziale Frage
 id: industrialisierung
 bereich: 19. Jahrhundert
@@ -1029,6 +1315,14 @@ Bismarcks Ziel war nicht nur Hilfe. Die Versicherungen sollten Arbeiter an den S
 > Merke: Die Industrialisierung brachte zunächst Not und auf lange Sicht steigenden Wohlstand. Beides gehört in ein Urteil. Dass sich die Lage besserte, war auch Ergebnis politischer Kämpfe.
 
 ## Aufgaben
+? Welche Maschine lieferte unabhängig von Wind und Wasser Kraft?
+! Die Dampfmaschine, die James Watt entscheidend verbesserte.
+? Warum gilt die Eisenbahn als Motor der Industrialisierung in Deutschland?
+! Sie brauchte Eisen, Kohle und Maschinen und machte zugleich den Transport billig und schnell.
+? Nenne drei Probleme von Arbeiterfamilien in den Städten.
+! Zum Beispiel niedrige Löhne, enge und feuchte Wohnungen, Kinderarbeit, keine Absicherung bei Krankheit oder Unfall.
+? Vergleiche zwei Wege, die Soziale Frage zu lösen: Unternehmer und Arbeiterbewegung.
+! Unternehmer wie Krupp boten Werkswohnungen und Kassen an, erwarteten dafür aber Treue. Die Arbeiterbewegung forderte mit Gewerkschaften und Parteien selbst Rechte ein.
 ? Erkläre, warum der Zollverein die Industrialisierung förderte.
 ! Ohne Binnenzölle wurden Waren billiger und schneller transportiert. Es entstand ein großer Markt, auf dem sich Massenproduktion lohnte. Einheitlichere Bedingungen erleichterten zudem Investitionen.
 ? Ein Spinner arbeitet sechs Tage je Woche von 5 bis 20 Uhr mit zusammen zwei Stunden Pause. Berechne die Wochenarbeitszeit und vergleiche mit 40 Stunden.
@@ -1179,6 +1473,71 @@ Der Wettlauf erzeugte Krisen, etwa in Marokko 1905/06 und 1911. Zusammen mit der
 - Völkermord an Herero und Nama :: 1904 bis 1908 in Deutsch-Südwestafrika
 - Maji-Maji-Krieg :: Aufstand in Deutsch-Ostafrika 1905 bis 1907
 
+# Die Russische Revolution
+id: russische-revolution
+bereich: 20. Jahrhundert
+stufe: 8-12
+kurz: Zwei Revolutionen in einem Jahr, Lenins Weg an die Macht und wie daraus Stalins Diktatur wurde.
+suche: Russische Revolution, 1917, Lenin, Bolschewiki, Zar Nikolaus II., Februarrevolution, Oktoberrevolution, Sowjet, Brest-Litowsk, Sowjetunion, Stalin, Holodomor, Großer Terror, Kommunismus
+verwandt: geschichte/erster-weltkrieg, geschichte/kalter-krieg, geschichte/industrialisierung
+
+Im Februar 1917 standen Frauen in Petrograd für Brot an. Acht Monate später regierte dort eine Partei, die die ganze Welt umstürzen wollte.
+
+## Russland vor 1917
+
+Zar **Nikolaus II.** herrschte fast unbeschränkt. Vier von fünf Menschen lebten auf dem Land, viele in Armut. In den Städten arbeiteten Hunderttausende unter schlechten Bedingungen. Der Erste Weltkrieg brachte Millionen Tote und Verwundete, Hunger und Teuerung.
+
+## Zwei Revolutionen
+
+| | Februarrevolution | Oktoberrevolution |
+|---|---|---|
+| Auslöser | Streiks und Hungerproteste, Soldaten laufen über | Provisorische Regierung führt den Krieg weiter |
+| Träger | breite Bevölkerung | **Bolschewiki** unter **Lenin** |
+| Ergebnis | Zar dankt ab, Provisorische Regierung und Arbeiterräte (**Sowjets**) nebeneinander | Regierung wird gestürzt, Bolschewiki übernehmen die Macht |
+
+> Fehler: Nicht wundern über die Monate. In Russland galt noch der julianische Kalender, der 13 Tage nachging. Nach unserem Kalender war es im März und am 7. November.
+
+Lenins Losung war *Frieden, Land, Brot*. Bei der Wahl zur Verfassunggebenden Versammlung bekamen die Bolschewiki nur rund ein Viertel der Stimmen. Im Januar 1918 lösten sie das Parlament auf.
+
+## Krieg gegen das eigene Volk
+
+- **März 1918:** Frieden von **Brest-Litowsk** mit Deutschland, unter großen Gebietsverlusten
+- **1918 bis etwa 1922:** Bürgerkrieg zwischen *Roten* und *Weißen*, mit Terror auf beiden Seiten und Hungersnot
+- **Dezember 1922:** Gründung der **Sowjetunion**
+
+## Stalins Diktatur
+
+Nach Lenins Tod 1924 schaltete **Josef Stalin** seine Rivalen aus.
+
+- **Zwangskollektivierung:** Bauern verlieren ihr Land an Großbetriebe. In der Hungersnot 1932/33 starben Millionen, besonders in der Ukraine. Dort heißt sie **Holodomor**. Der Bundestag bewertete sie 2022 als Völkermord.
+- **Industrialisierung** mit Fünfjahresplänen
+- **Großer Terror 1937/38:** rund 680.000 Menschen werden nach sowjetischen Akten hingerichtet, viele weitere kommen in Lager (**Gulag**).
+
+> Merke: Marx erwartete die Revolution in einem hoch industrialisierten Land. Sie kam in einem Agrarland, durch eine straff geführte Kaderpartei. Das ist Lenins Abwandlung.
+
+## Aufgaben
+? Wer regierte Russland bis zur Februarrevolution?
+! Zar Nikolaus II.
+? Was war ein Sowjet?
+! Ein Rat aus gewählten Vertretern von Arbeitern und Soldaten, später auch Bauern.
+? Erkläre die Losung *Frieden, Land, Brot*. Wen sprach sie an?
+! Frieden: die Soldaten. Land: die Bauern. Brot: die hungernden Menschen in den Städten.
+? Warum scheiterte die Provisorische Regierung?
+! Sie führte den Krieg weiter, verschob die Landreform und musste die Macht mit den Sowjets teilen. So verlor sie Rückhalt.
+? Warum unterstützte die deutsche Führung 1917 Lenins Rückreise aus der Schweiz?
+! Sie hoffte, dass er Russland destabilisiert und aus dem Krieg führt. Dann könnten deutsche Truppen an die Westfront verlegt werden.
+? War die Oktoberrevolution eine Revolution oder ein Staatsstreich?
+! Für Staatsstreich spricht: Eine gut organisierte Minderheit übernahm in wenigen Stunden zentrale Orte und löste später das gewählte Parlament auf. Für Revolution spricht: Staat, Besitz und Gesellschaft wurden grundlegend umgestürzt, und viele Arbeiter und Soldaten unterstützten sie. Lege dar, welchen Maßstab du anlegst.
+
+## Karten
+- Februarrevolution 1917 :: Sturz des Zaren
+- Oktoberrevolution 1917 :: Machtübernahme der Bolschewiki unter Lenin
+- Sowjet :: Rat der Arbeiter, Soldaten und Bauern
+- Brest-Litowsk :: Friede zwischen Russland und den Mittelmächten im März 1918
+- Gründung der Sowjetunion :: Dezember 1922
+- Holodomor :: Hungersnot in der Ukraine 1932/33 mit Millionen Toten
+- Gulag :: System der sowjetischen Straf- und Arbeitslager
+
 # Der Erste Weltkrieg und der Versailler Vertrag
 id: erster-weltkrieg
 bereich: 20. Jahrhundert
@@ -1228,6 +1587,14 @@ Fast alle Parteien lehnten den Vertrag ab, unterschreiben musste ihn die junge R
 - Verbreitet ist heute eine mittlere Sicht: Deutschland und Österreich-Ungarn gingen das Risiko eines großen Krieges bewusst ein, aber auch andere verschärften die Lage.
 
 ## Aufgaben
+? Welches Ereignis löste die Julikrise aus?
+! Das Attentat auf den österreichischen Thronfolger Franz Ferdinand und seine Frau Sophie am 28. Juni 1914 in Sarajevo.
+? Nenne drei Waffen, die den Krieg veränderten.
+! Zum Beispiel Maschinengewehr, Giftgas, Panzer, Flugzeug und U-Boot.
+? Warum ist 1917 ein Epochenjahr?
+! Die USA traten in den Krieg ein, und in Russland kam es zu zwei Revolutionen. Beide Länder prägten danach das Jahrhundert.
+? Was bedeutet „Heimatfront“?
+! Auch die Menschen zu Hause waren in den Krieg eingespannt: Frauen arbeiteten in Rüstungsbetrieben, Lebensmittel waren knapp, viele hungerten.
 ? Warum wurde aus einem Konflikt zwischen Österreich-Ungarn und Serbien binnen einer Woche ein europäischer Krieg?
 ! Bündnisse und Militärpläne wirkten wie eine Kette. Russland stützte Serbien, Deutschland stützte Österreich-Ungarn. Der Schlieffenplan verlangte bei einem Krieg mit Russland sofort den Angriff auf Frankreich durch Belgien. Das zog Großbritannien hinein.
 ? Erkläre am Beispiel Verdun, was ein Stellungs- und Abnutzungskrieg ist.
@@ -1297,6 +1664,14 @@ Neu und demokratisch waren Grundrechte, allgemeines Wahlrecht und Verhältniswah
 > Fehler: „Hitler wurde vom Volk zum Kanzler gewählt." Die NSDAP hatte nie eine absolute Mehrheit bei freien Wahlen und verlor im November 1932 sogar Stimmen. Hindenburg ernannte ihn.
 
 ## Aufgaben
+? Seit wann durften Frauen in Deutschland auf nationaler Ebene wählen?
+! Das Recht wurde im November 1918 eingeführt. Zum ersten Mal wählten sie im Januar 1919 die Nationalversammlung.
+? Warum gelten die Jahre 1924 bis 1929 als „Goldene Zwanziger“, und für wen galt das nicht?
+! Wirtschaft und Kultur erholten sich, Kino, Radio und Nachtleben blühten vor allem in Großstädten. Viele Arbeitslose und Bauern hatten davon wenig.
+? Wie wirkte sich der Börsenkrach von 1929 auf Deutschland aus?
+! Kurzfristige Kredite aus den USA wurden abgezogen, Firmen gingen pleite. Anfang 1932 waren rund sechs Millionen Menschen arbeitslos gemeldet. Radikale Parteien gewannen Stimmen.
+? Was ist ein Präsidialkabinett?
+! Eine Regierung ohne Mehrheit im Reichstag, die sich auf Notverordnungen des Reichspräsidenten stützt.
 ? Erkläre das Zusammenspiel der Artikel 48 und 25.
 ! Mit Artikel 48 erließ der Präsident Verordnungen mit Gesetzeskraft. Der Reichstag konnte verlangen, sie aufzuheben. Drohte das, löste der Präsident ihn nach Artikel 25 auf. Bis zur Neuwahl galt die Verordnung, das Parlament verlor also seine Kontrolle.
 ? Berechne, um wie viele Prozentpunkte die NSDAP zwischen Mai 1928 und Juli 1932 zulegte und auf das Wievielfache ihr Anteil stieg.
@@ -1364,6 +1739,14 @@ Am 30. Januar 1933 war Hitler Kanzler einer Koalition mit nur zwei weiteren Nati
 Widerstand leistete eine kleine Minderheit unter Lebensgefahr: Kommunisten und Sozialdemokraten, einzelne Christen, Georg **Elser** mit seinem Attentat 1939, die **Weiße Rose** mit Flugblättern 1942/43 und Militärs um Stauffenberg am **20. Juli 1944**. Auch das Verstecken Verfolgter war Widerstand.
 
 ## Aufgaben
+? An welchem Tag wurde Hitler Reichskanzler, und wer ernannte ihn?
+! Am 30. Januar 1933, ernannt von Reichspräsident Paul von Hindenburg.
+? Was bedeutet „Gleichschaltung“? Nenne zwei Beispiele.
+! Alle Bereiche werden der NS-Führung unterstellt oder verboten. Beispiele: Auflösung der Gewerkschaften im Mai 1933, Verbot aller anderen Parteien bis Juli 1933.
+? Welche Aufgabe hatte die Hitlerjugend?
+! Sie sollte junge Menschen von der Familie lösen, im Sinn der Ideologie erziehen und auf Krieg und Mutterrolle vorbereiten.
+? Nenne drei Beispiele für Widerstand.
+! Zum Beispiel die Weiße Rose um Hans und Sophie Scholl, Georg Elsers Anschlag 1939 und das Attentat vom 20. Juli 1944.
 ? Warum gilt die Reichstagsbrandverordnung als Grundlage der Diktatur?
 ! Sie setzte Grundrechte wie persönliche Freiheit, Meinungs- und Pressefreiheit außer Kraft und blieb bis 1945 in Geltung. Damit konnten Gegner ohne Gerichtsurteil festgehalten werden, und der Wahlkampf der Linken wurde erdrückt.
 ? Für das Ermächtigungsgesetz war eine Zweidrittelmehrheit der Abstimmenden nötig. Prüfe das am Ergebnis 444 zu 94 und erkläre, warum es trotzdem nicht rechtmäßig zustande kam.
@@ -1635,3 +2018,136 @@ Die **Treuhandanstalt** privatisierte die Staatsbetriebe. Viele wurden geschloss
 - 9. November 1989 :: Fall der Berliner Mauer
 - Zwei-plus-Vier-Vertrag :: 12. September 1990, volle Souveränität für das vereinte Deutschland
 - 3. Oktober 1990 :: Beitritt der DDR zur Bundesrepublik, Tag der Deutschen Einheit
+
+# Deutschland 1945 bis 1949
+id: nachkriegszeit
+bereich: Nach 1945
+stufe: 9-12
+kurz: Trümmer, Flucht und Neubeginn: Potsdamer Konferenz, Entnazifizierung, Berlin-Blockade und zwei Staatsgründungen.
+suche: Nachkriegszeit, Besatzungszonen, Potsdamer Konferenz, Entnazifizierung, Nürnberger Prozesse, Vertreibung, Währungsreform, Marshallplan, Berlin-Blockade, Luftbrücke, Grundgesetz, Gründung BRD DDR
+verwandt: geschichte/zweiter-weltkrieg, geschichte/deutsche-teilung-einheit, geschichte/kalter-krieg, politik/grundrechte
+
+Am 8. Mai 1945 war der Krieg in Europa vorbei. Vier Jahre später gab es zwei deutsche Staaten, obwohl das 1945 niemand beschlossen hatte.
+
+## Ein Land in Trümmern
+
+- Städte zerstört, Lebensmittel knapp, Schwarzmarkt
+- Überlebende der Lager, befreite Zwangsarbeiter und Kriegsgefangene ohne Zuhause
+- rund **12 Millionen Flüchtlinge und Vertriebene** aus den Ostgebieten und Osteuropa
+
+> Merke: Der 8. Mai war für Verfolgte eine **Befreiung**. Viele Deutsche empfanden ihn damals als Niederlage. Bundespräsident Weizsäcker nannte ihn 1985 einen Tag der Befreiung für alle.
+
+## Die Potsdamer Konferenz
+
+Im Sommer 1945 berieten die USA, die Sowjetunion und Großbritannien. Deutschland und Berlin waren in vier **Besatzungszonen** beziehungsweise Sektoren geteilt, auch für Frankreich. Vereinbart wurden die **vier D**:
+
+| Ziel | Bedeutung |
+|---|---|
+| Denazifizierung | Einfluss der Nationalsozialisten beseitigen |
+| Demilitarisierung | Armee und Rüstung auflösen |
+| Demokratisierung | Parteien, freie Presse, neue Schulbücher |
+| Dezentralisierung | Macht und große Konzerne aufteilen |
+
+In **Nürnberg** standen 1945/46 führende Nationalsozialisten vor einem internationalen Gericht. Zwölf Angeklagte wurden zum Tode verurteilt. Bei der Entnazifizierung füllten Millionen Fragebögen aus. Viele Belastete wurden aber bald als *Mitläufer* eingestuft und kehrten in ihre Berufe zurück.
+
+## Auseinander statt gemeinsam
+
+1. **Sowjetische Zone:** Bodenreform, Verstaatlichung. Im April 1946 wird die SPD mit der KPD zur **SED** vereinigt, unter massivem Druck.
+2. **Westzonen:** Die USA und Großbritannien legen ihre Zonen 1947 zusammen (*Bizone*). Der **Marshallplan** hilft beim Wiederaufbau.
+3. **20. und 21. Juni 1948:** **Währungsreform** im Westen mit der D-Mark. Über Nacht sind die Schaufenster voll.
+4. **Juni 1948 bis Mai 1949:** Die Sowjetunion sperrt die Landwege nach West-Berlin (**Berlin-Blockade**). Die Westmächte versorgen die Stadt fast ein Jahr über die **Luftbrücke**.
+
+## Zwei Staaten
+
+- **23. Mai 1949:** Das **Grundgesetz** wird verkündet, die Bundesrepublik entsteht. Es sollte vorläufig sein, bis zur Einheit.
+- **7. Oktober 1949:** Gründung der **DDR**
+
+## Aufgaben
+? Welche vier Mächte besetzten Deutschland?
+! USA, Sowjetunion, Großbritannien und Frankreich.
+? Nenne die vier D mit je einem Beispiel.
+! Denazifizierung (Verbot der NSDAP), Demilitarisierung (Auflösung der Wehrmacht), Demokratisierung (Zulassung von Parteien), Dezentralisierung (Entflechtung von Konzernen).
+? Wie konnte West-Berlin die Blockade überstehen?
+! Flugzeuge der Westmächte brachten fast ein Jahr lang Lebensmittel, Kohle und Medikamente in die Stadt.
+? Welche Probleme gab es bei der Aufnahme der Vertriebenen?
+! Wohnungen und Nahrung waren knapp. Viele wurden als Fremde abgelehnt, obwohl sie Deutsche waren. Langfristig trugen sie zum Aufbau bei.
+? Warum heißt es *Grundgesetz* und nicht *Verfassung*?
+! Die Länderchefs wollten die Teilung nicht festschreiben. Der Name sollte zeigen, dass es vorläufig ist. Seit 1990 gilt es für ganz Deutschland.
+? War 1945 eine *Stunde Null*? Beurteile.
+! Dafür: Staat und Wirtschaft waren zusammengebrochen, vieles begann neu. Dagegen: Menschen, Denkweisen und oft auch Beamte und Richter blieben dieselben. Der Begriff kann außerdem Verantwortung verdecken.
+
+## Karten
+- Potsdamer Konferenz :: Juli und August 1945, Beschlüsse über das besiegte Deutschland
+- Die vier D :: Denazifizierung, Demilitarisierung, Demokratisierung, Dezentralisierung
+- SED :: 1946 aus KPD und SPD in der Sowjetischen Zone erzwungen vereinigt
+- Währungsreform :: Einführung der D-Mark im Westen im Juni 1948
+- Luftbrücke :: Versorgung West-Berlins aus der Luft 1948/49
+- 23. Mai 1949 :: Verkündung des Grundgesetzes
+- 7. Oktober 1949 :: Gründung der DDR
+
+# Entkolonialisierung
+id: entkolonialisierung
+bereich: Nach 1945
+stufe: 9-12
+kurz: Wie Kolonien in Asien und Afrika unabhängig wurden und welche Folgen der Kolonialherrschaft bis heute wirken.
+suche: Entkolonialisierung, Dekolonisation, Kolonien, Indien, Gandhi, Afrikanisches Jahr 1960, Algerienkrieg, Kongo, Neokolonialismus, Blockfreie, Namibia, Herero und Nama
+verwandt: geschichte/imperialismus, geschichte/kalter-krieg, geo/entwicklung-disparitaeten, englisch/british-empire-commonwealth
+
+1945 hatten die Vereinten Nationen 51 Mitglieder, heute sind es 193. Ein großer Teil der neuen Staaten waren früher Kolonien.
+
+## Warum zerfielen die Kolonialreiche?
+
+- **Schwäche:** Großbritannien und Frankreich waren nach zwei Weltkriegen erschöpft und verschuldet.
+- **Widerspruch:** Kolonialsoldaten kämpften gegen Hitler für die Freiheit und lebten selbst ohne politische Rechte.
+- **Unabhängigkeitsbewegungen:** Es gab sie schon lange, nun wurden sie stärker.
+- **Weltlage:** Die UN-Charta nennt die Selbstbestimmung der Völker. USA und Sowjetunion lehnten die alten Reiche ab und suchten Verbündete.
+
+> Fehler: Unabhängigkeit wurde nicht einfach *gewährt*. Meist ging jahrzehntelanger Widerstand voraus.
+
+## Verschiedene Wege
+
+| Land | Unabhängig | Weg |
+|---|---|---|
+| Indien und Pakistan | 1947 | Massenprotest, gewaltloser Widerstand unter **Gandhi**, dann blutige Teilung mit Millionen Flüchtlingen |
+| Ghana | 1957 | Verhandlungen, Proteste, Streiks |
+| Algerien | 1962 | Krieg gegen Frankreich seit 1954 mit Hunderttausenden Toten |
+| Angola, Mosambik | 1975 | lange Kriege gegen Portugal |
+
+**1960** wurden allein in Afrika 17 Staaten unabhängig. Es heißt deshalb *Afrikanisches Jahr*.
+
+## Schwieriger Start
+
+- **Grenzen** stammten oft aus Verhandlungen der Europäer und trennten oder vermischten Bevölkerungsgruppen.
+- **Wirtschaft:** auf wenige Rohstoffe für den Export ausgerichtet
+- **Verwaltung:** Einheimische hatten kaum Zugang zu höherer Bildung und Ämtern.
+- **Kalter Krieg:** Die Supermächte stützten auch Diktatoren und Bürgerkriegsparteien, etwa im Kongo nach dem Mord an Patrice Lumumba 1961.
+
+**Neokolonialismus** nennen Kritiker es, wenn formell freie Staaten wirtschaftlich abhängig bleiben.
+
+## Deutschland und seine Kolonien
+
+Das Deutsche Reich verlor seine Kolonien im Ersten Weltkrieg. Im heutigen **Namibia** hatten deutsche Truppen zwischen 1904 und 1908 Zehntausende **Herero und Nama** getötet. Die Bundesregierung spricht seit 2021 von Völkermord. Über Entschädigung, Straßennamen und die Rückgabe von Kulturgütern wie der Benin-Bronzen wird weiter diskutiert.
+
+> Tipp: Achte in Quellen auf die Perspektive. *Schutzgebiet* und *Entdeckung* sind Wörter der Kolonialmächte.
+
+## Aufgaben
+? Was bedeutet Entkolonialisierung?
+! Der Vorgang, in dem Kolonien politisch unabhängig werden. Im weiteren Sinn auch der Abbau kolonialer Denkweisen.
+? Warum heißt 1960 Afrikanisches Jahr?
+! In diesem Jahr wurden 17 afrikanische Staaten unabhängig.
+? Was war das Besondere an Gandhis Widerstand?
+! Er setzte auf Gewaltlosigkeit: Boykott britischer Waren, Streiks, gezielte Verstöße gegen ungerechte Gesetze wie beim Salzmarsch 1930.
+? Erkläre, wie der Zweite Weltkrieg die Entkolonialisierung beschleunigte.
+! Er schwächte die Kolonialmächte finanziell und militärisch, zerstörte den Mythos ihrer Überlegenheit und machte ihre Freiheitsversprechen unglaubwürdig, solange Kolonien unfrei blieben.
+? Warum war der Export nur eines Rohstoffs für neue Staaten gefährlich?
+! Fällt der Weltmarktpreis, brechen Einnahmen und Arbeitsplätze weg. Verarbeitete Waren mussten teuer eingeführt werden.
+? *Die Probleme vieler Staaten Afrikas sind allein Folgen des Kolonialismus.* Nimm Stellung.
+! Koloniale Grenzen, Ausbeutung und fehlende Bildung wirken nach. Dazu kommen aber Einmischung im Kalten Krieg, Korruption, Kriege und der Weltmarkt. Außerdem sind 54 Staaten sehr verschieden. *Allein* ist deshalb zu einfach.
+
+## Karten
+- Entkolonialisierung :: Kolonien werden politisch unabhängig
+- Unabhängigkeit Indiens :: 1947
+- Afrikanisches Jahr :: 1960, 17 Staaten werden unabhängig
+- Algerienkrieg :: 1954 bis 1962 gegen Frankreich
+- Neokolonialismus :: Fortdauernde wirtschaftliche Abhängigkeit früherer Kolonien
+- Herero und Nama :: Opfer des deutschen Völkermords 1904 bis 1908 im heutigen Namibia

@@ -59,8 +59,13 @@ function kopfBauen(bild, aufgaben, neben) {
   const werte = ringWerte(bild, aufgaben);
   return el('div', { class: 'hk' }, kopfRinge(bild, werte), kopfText(bild, werte, neben, 'hk-rechts'));
 }
+// Mit Namen „Hallo Lina“, sonst passend zur Uhrzeit
+function hallo(mins) {
+  const name = (state.profile?.name || '').trim();
+  return name ? `Hallo ${name}` : mins < 300 || mins >= 1080 ? 'Guten Abend' : mins < 660 ? 'Guten Morgen' : 'Guten Tag';
+}
 function kopfText(bild, werte, neben, klasse) {
-  return el('div', { class: klasse },
+  return el('div', { class: klasse }, bild.s.art !== 'leer' && el('h2', { class: 'hk-hallo' }, hallo(bild.mins)),
     el('dl', { class: 'hk-werte' }, werte.map((w, i) => el('div', { class: `r${i + 1}` }, el('dt', {}, w.l), el('dd', {}, String(w.n), el('small', {}, w.e))))),
     kopfDanach(bild), neben && el('p', { class: 'hk-neben' }, neben));
 }

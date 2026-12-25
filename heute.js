@@ -138,8 +138,6 @@ function tdAufgaben(packTag) {
   }
   const karten = decks().reduce((x, d) => x + dueCards(d).length, 0);
   if (karten) zeile({ icon: 'layers', t: `${karten} ${karten === 1 ? 'Karteikarte' : 'Karteikarten'} wiederholen`, s: 'Heute dran', auf: () => startLearn(decks(), false) });
-  // Ein Lernvorschlag: Wiederholung, sonst etwas Neues aus den heutigen Fächern
-  if (typeof wk !== 'undefined' && wk.index) { const v = drVorschlaege().find(([, g]) => !test || !g.includes(drWann(test.date))); if (v) zeile({ bild: hwBild(wName(v[0].f)), t: v[0].t, s: `Vorschlag · ${wName(v[0].f)}`, vorschlag: true, auf: () => themaAuf(v[0]) }); }
   return out;
 }
 function tdTun(packTag) {

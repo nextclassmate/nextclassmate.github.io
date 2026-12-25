@@ -68,7 +68,7 @@ a { color: var(--accent); }
 @media (hover: hover) { .nc-icon:hover { background: var(--fill); } .nc-add:hover { background: var(--accent); opacity: .9; } }
 
 /* Untere Leiste (Handy) */
-.nc-tabs { position: fixed; inset: auto 0 0; z-index: 25; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--bg); border-top: 1px solid var(--line); padding: 0 4px env(safe-area-inset-bottom); }
+.nc-tabs { position: fixed; inset: auto 0 0; z-index: 25; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--bg); border-top: 1px solid var(--line); padding: 0 4px env(safe-area-inset-bottom); }
 .nc-tabs button { border: 0; background: none; min-height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--muted); font-size: 11.5px; font-weight: 550; cursor: pointer; }
 .nc-tabs svg { width: 22px; height: 22px; stroke-width: 1.8; } .nc-tabs .active { color: var(--accent); font-weight: 700; } .nc-tabs .active svg { stroke-width: 2.3; }
 
@@ -115,9 +115,9 @@ body.logged-out :is(.nc-top, .nc-tabs, .nc-nav), body.logged-out main { display:
 .icon-btn { border-radius: 8px; box-shadow: none; }
 
 /* Reiter, Umschalter, Auswahl */
-.nc-tabrow, #klasse-main .segmented, .kd-tabs { display: flex; gap: 24px; background: none; padding: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; margin: 0 0 22px; overflow-x: auto; scrollbar-width: none; }
-.nc-tabrow button, .kd-tabs button, .kd-tabs button.active { flex: none; border: 0; border-radius: 0; background: none; box-shadow: none; padding: 0; min-height: 46px; color: var(--muted); font-size: 16px; font-weight: 550; cursor: pointer; border-bottom: 2.5px solid transparent; margin-bottom: -1px; }
-.nc-tabrow button.active, .kd-tabs button.active { color: var(--text); font-weight: 700; border-bottom-color: var(--accent); }
+.nc-tabrow, #klasse-main .segmented { display: flex; gap: 24px; background: none; padding: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; margin: 0 0 22px; overflow-x: auto; scrollbar-width: none; }
+.nc-tabrow button { flex: none; border: 0; border-radius: 0; background: none; box-shadow: none; padding: 0; min-height: 46px; color: var(--muted); font-size: 16px; font-weight: 550; cursor: pointer; border-bottom: 2.5px solid transparent; margin-bottom: -1px; }
+.nc-tabrow button.active { color: var(--text); font-weight: 700; border-bottom-color: var(--accent); }
 .segmented { background: var(--fill); border-radius: 8px; padding: 3px; } .segmented button { border-radius: 6px; min-height: 36px; font-size: 14.5px; font-weight: 550; color: var(--muted); } .segmented button.active, :root[data-theme="dark"] .segmented button.active { background: var(--bg); color: var(--text); box-shadow: 0 0 0 1px var(--line-2); font-weight: 650; }
 .en-ti { display: none; } .en-tabs button, .mus-tabs button { min-height: 38px !important; }
 .nc-chips, .fq-grades, .fq-filt, .k-langs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
@@ -191,9 +191,7 @@ dialog { border-radius: 14px; border: 1px solid var(--line); background: var(--b
 @media (max-width: 999px) { #settings-btn { display: none; } }
 .tl-time { font-variant-numeric: normal; }
 /* Stundenplan */
-.tt-tools .btn { min-width: 0; }
 .tl.past, .tl.past * { opacity: 1; } .tl-list .tl-time :is(b, span), .tt-grid * { font-family: var(--font); font-variant-numeric: normal; }
-.kd-tabs.segmented { background: none; padding: 0; } .kd-tabs.segmented button.active { box-shadow: none; background: none; } .k-lead { color: var(--muted); margin-top: 0; }
 .tt-grid .slot, .tt-grid [class*="cell"] { border-radius: 5px; box-shadow: none; }
 
 /* Noten */
@@ -206,7 +204,7 @@ dialog { border-radius: 14px; border: 1px solid var(--line); background: var(--b
 .ring-track { stroke: var(--line-2); } .ring-val { stroke: var(--accent); } .ring-text b { color: var(--text); } .ring-text span { color: var(--muted); }
 .ue-top > *, .ue-sel > * { min-width: 0; } .ue-top { grid-template-columns: minmax(0, 1fr); } @media (min-width: 800px) { .ue-top { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .ring-val { filter: none; } .cp-icon { display: none; } .chart-pick { min-height: 48px; border-radius: 8px !important; box-shadow: none !important; background: none !important; border: 1px solid var(--line-2) !important; transform: none !important; color: var(--text) !important; } .chart-pick.on { border-color: var(--accent) !important; color: var(--accent) !important; font-weight: 700; }
-.tt-tools .btn { font-size: 15px; gap: 6px; padding-inline: 6px; } .tt-tools .btn svg { width: 17px; height: 17px; flex: none; } .tt-time span { font-family: var(--font) !important; letter-spacing: -.02em; }
+.tt-time span { font-family: var(--font) !important; letter-spacing: -.02em; }
 #view-settings .ui-row > svg:first-child, #view-settings .ui-row > .ui-tile { color: var(--muted) !important; } #view-settings > * { max-width: 720px; margin-left: 0; margin-right: 0; }
 .hw-check, .check { box-shadow: none !important; outline: 0; }
 .flix.left:not(.tut-flix):not(.ig-flix) { left: calc(var(--nav) + 8px); } @media (max-width: 999px) { .flix.left:not(.tut-flix):not(.ig-flix) { left: 6px; } }
@@ -250,7 +248,7 @@ dialog.focus-dlg { background: #0e1118; } .focus-dlg .focus-ring::before { backd
 .st-row > svg:first-child { width: 26px; height: 26px; color: var(--accent); flex: none; } .st-row > svg:last-child { width: 18px; height: 18px; color: var(--muted); flex: none; }
 .st-row span { flex: 1; min-width: 0; } .st-row b { display: block; font-size: 17px; font-weight: 650; } .st-row small { display: block; font-size: 14.5px; color: var(--muted); margin-top: 2px; } .st-row:active { background: var(--fill); }
 @media (hover: hover) { .st-row:hover { border-color: var(--accent); } }
-.plan-tabs { gap: 18px; } .plan-tabs button { font-size: 15px; } @media (min-width: 1000px) { .plan-tabs { display: none; } }
+.haupt-tabs { gap: 18px; } .haupt-tabs button { font-size: 15px; } .haupt-tabs[hidden] { display: none; } @media (min-width: 1000px) { .haupt-tabs { gap: 30px; margin-bottom: 26px; } .haupt-tabs button { font-size: 16px; } }
 .g-start { margin: 8px 0 24px; } .g-start .nc-chips { margin-top: 14px; }
 dialog.hilfe { width: min(620px, 100vw); max-width: 100vw; max-height: 100dvh; margin: auto; padding: 0; border: 0; border-radius: 16px; background: var(--card); color: var(--text); }
 .hilfe-top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: calc(14px + env(safe-area-inset-top)) 20px 10px; background: var(--card); } .hilfe-top h2 { margin: 0; font-size: 24px; }
@@ -260,6 +258,6 @@ dialog.hilfe { width: min(620px, 100vw); max-width: 100vw; max-height: 100dvh; m
 /* Nur Textseiten: Rechner, Zeichnen, Karten und Spiele rechnen mit Pixeln und bleiben, wie sie sind */
 .gross :is(#view-today, #view-wissen, #view-ueben, #view-homework, #view-events, #view-grades, #view-klasse, #view-settings, #view-cards) { zoom: 1.16; }
 .gross .nc-tabs button span { font-size: 13px; } .gross .nc-nav button { font-size: 17px; } .gross .hilfe-list { zoom: 1.12; }
-.nc-empty-ic svg { width: 40px; height: 40px; color: var(--accent); } .gross .plan-tabs { gap: 12px; } .gross .plan-tabs button { font-size: 13.5px; }
+.nc-empty-ic svg { width: 40px; height: 40px; color: var(--accent); } .gross .haupt-tabs { gap: 12px; } .gross .haupt-tabs button { font-size: 13.5px; }
 .hero[hidden] { display: none; } .mix-top + .ui-bar { margin-bottom: 18px; }
 @media (max-width: 640px) { .ue-sel { display: grid !important; grid-template-columns: 1fr; } .ue-sel select { width: 100%; max-width: none; } .ue-mix > .btn { width: 100%; } }

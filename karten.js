@@ -102,14 +102,13 @@ function renderCards() {
   const deck = kDeck(openDeckId), hero = $('#cards-hero'), main = $('#cards-main');
   if (!deck) openDeckId = null;
   hero.hidden = true;
-  $('#view-cards').dataset.title = 'Karteikarten'; $('#view-title').textContent = 'Karteikarten';
+  $('#view-cards .lern-tabs').hidden = !!deck;
   if (deck) { main.replaceChildren(...deckDetail(deck)); return; }
-  const TABS = { karten: ['Karteikarten', 'Deine eigenen Karten, zum Beispiel für den nächsten Test.', ktOwn], vokabeln: ['Vokabeln', 'Fertige Wörter für deine Sprachen, nach Themen sortiert.', ktVocab], quiz: ['Quiz', 'Fertige Fragen zu deinen Schulfächern.', ktQuiz] };
+  const TABS = { karten: ['Meine Karten', ktOwn], vokabeln: ['Vokabeln', ktVocab], quiz: ['Quiz', ktQuiz] };
   const tab = TABS[kt.tab] ? kt.tab : 'karten';
   main.replaceChildren(
-    el('div', { class: 'segmented kd-tabs', role: 'tablist' }, Object.entries(TABS).map(([k, [n]]) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(k === tab), class: k === tab ? 'active' : '', onclick: () => { kt.tab = k; ktSave(); renderCards(); } }, n))),
-    el('p', { class: 'k-lead' }, TABS[tab][1]),
-    ...TABS[tab][2]());
+    el('div', { class: 'segmented k-wahl', role: 'tablist' }, Object.entries(TABS).map(([k, [n]]) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(k === tab), class: k === tab ? 'active' : '', onclick: () => { kt.tab = k; ktSave(); renderCards(); } }, n))),
+    ...TABS[tab][1]());
 }
 function deckRow(d, tile) {
   const due = d.pack ? 0 : dueCards(d).length, sit = kCount(d)[2];

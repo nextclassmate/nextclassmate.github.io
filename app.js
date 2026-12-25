@@ -492,11 +492,11 @@ let currentView = 'today';
 // Fünf Hauptbereiche: Heute, Lernen, Tools, Plan und Einstellungen. Jede Seite gehört zu genau einem davon
 const NAV_PLAN = ['homework', 'timetable', 'grades'], NAV_TOOLS = ['werkzeuge', 'calc', 'fokus', 'font', 'spiele'], NAV_MEHR = ['settings', 'klasse', 'rewards'];
 let musikTools = false; // Musikinstrumente aus „Tools“ geöffnet: Dann führt der Pfeil dorthin zurück und nicht ins Fach Musik
-const navGroup = (name) => name === 'today' ? 'today' : NAV_PLAN.includes(name) ? 'homework' : NAV_TOOLS.includes(name) || (name === 'music' && musikTools) ? 'werkzeuge' : NAV_MEHR.includes(name) ? 'settings' : 'wissen';
+const navGroup = (name) => ['today', 'ki'].includes(name) ? name : NAV_PLAN.includes(name) ? 'homework' : NAV_TOOLS.includes(name) || (name === 'music' && musikTools) ? 'werkzeuge' : NAV_MEHR.includes(name) ? 'settings' : 'wissen';
 // Unterseiten: wohin der Pfeil oben links zurückführt
 const NAV_ZURUECK = { settings: 'today', calc: 'werkzeuge', fokus: 'werkzeuge', font: 'werkzeuge', spiele: 'werkzeuge', klasse: 'settings', rewards: 'settings' };
 // Frühere und ausgeblendete Seiten: Alte Links führen an die passende Stelle
-const navZiel = (name) => name === 'events' ? 'homework' : name === 'profil' || (name === 'rewards' && !MIT_LOHN) ? 'settings' : name === 'klasse' && !MIT_KLASSE ? 'today' : name;
+const navZiel = (name) => name === 'events' ? 'homework' : name === 'profil' || (name === 'rewards' && !MIT_LOHN) ? 'settings' : (name === 'klasse' && !MIT_KLASSE) || (name === 'ki' && !MIT_KI) ? 'today' : name;
 const isPractice = (name) => ['tages', 'probieren', 'lerntyp', 'schnell'].includes(name);
 let navReady = false; // erst nach dem Start wandern Seitenwechsel in den Verlauf, damit „Zurück“ funktioniert
 const viewHash = (name) => `#${name === 'schnell' && typeof schnellHash === 'function' ? schnellHash() : name === 'wissen' && typeof wissenHash === 'function' ? wissenHash() : name === 'probieren' && typeof probierenHash === 'function' ? probierenHash() : name}`;
@@ -543,10 +543,8 @@ function renderMenuAccount() {
 }
 $('#sm-account').addEventListener('click', () => showView('settings'));
 $('.nc-nav [data-musik]').addEventListener('click', () => musikAuf('instrumente'));
-$$('[data-ki]').forEach((b) => { b.hidden = !MIT_KI; b.addEventListener('click', () => $('#dlg-ki').showModal()); });
+$$('[data-ki]').forEach((b) => { b.hidden = !MIT_KI; });
 $('.nc-tabs').classList.toggle('mit-ki', MIT_KI);
-$('#ki-ziel').textContent = `${KI_AB_NUTZERN.toLocaleString('de-DE')} Nutzer`;
-$('#ki-teilen').addEventListener('click', () => { $('#dlg-ki').close(); shareApp(); });
 if (MIT_LOHN) $('#gutschein').hidden = false;
 $$('.nc-nav [data-view="klasse"]').forEach((b) => { b.hidden = !MIT_KLASSE; }); $$('.nc-nav [data-view="rewards"]').forEach((b) => { b.hidden = !MIT_LOHN; });
 $$('.nc-nav button[data-view]:not([data-view="calc"]), .nc-tabs button[data-view]').forEach((b) => b.addEventListener('click', () => {
@@ -639,6 +637,7 @@ function render() {
   if (currentView === 'cards') renderCards();
   if (currentView === 'fokus') renderFokus();
   if (currentView === 'probieren' && typeof renderProbieren === 'function') renderProbieren();
+  if (currentView === 'ki' && typeof renderKi === 'function') renderKi();
   if (currentView === 'schnell' && typeof renderSchnell === 'function') schnellZeigen();
   if (currentView === 'lerntyp' && typeof renderLerntyp === 'function') renderLerntyp();
   if (currentView === 'klasse') renderKlasse();

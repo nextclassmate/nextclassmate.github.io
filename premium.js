@@ -48,6 +48,17 @@ function pmSzenenKnopf() {
   return el('button', { type: 'button', class: 'pm-mehr', onclick: () => premiumAuf('szenen') }, bild, el('span', {}, 'Mehr'), pmZeichen(true));
 }
 
+// Der Wunsch steht nur in den eigenen Einstellungen. Es geht nichts raus, die App meldet sich selbst, wenn PREMIUM_DA auf true steht
+function pmBescheid() {
+  const box = el('div', { class: 'pm-bescheid', 'aria-live': 'polite' });
+  const zeig = () => box.replaceChildren(...(state.settings.premiumBescheid
+    ? [el('p', { class: 'pm-ja' }, uiIcon('check'), 'Du siehst es hier in der App, sobald Premium da ist.'), el('button', { type: 'button', class: 'nc-link', onclick: () => setz(false) }, 'Doch nicht')]
+    : [el('p', { class: 'pm-klein' }, 'Noch gibt es nichts zu kaufen.'), el('button', { type: 'button', class: 'btn primary', onclick: () => setz(true) }, uiIcon('bell'), 'Sag mir Bescheid')]));
+  const setz = (an) => { if (an) state.settings.premiumBescheid = true; else delete state.settings.premiumBescheid; save(); zeig(); $('button', box).focus({ preventScroll: true }); };
+  zeig();
+  return box;
+}
+
 function premiumAuf(k = 'heft', hinweis = '') {
   const dlg = el('dialog', { class: 'pm', 'aria-labelledby': 'pm-titel' }), bild = el('div', { class: 'pm-bild' }), titel = el('h2', { id: 'pm-titel' }), text = el('p', {});
   const wahl = el('div', { class: 'pm-wahl', role: 'group', 'aria-label': 'Das kommt mit Premium' }, Object.entries(PREMIUM).filter(([id]) => id !== 'scan').map(([id, p]) => el('button', { type: 'button', 'data-k': id, 'aria-label': p.name, onclick: () => zeig(id) }, uiIcon(p.icon), el('span', {}, p.kurz))));
@@ -58,7 +69,7 @@ function premiumAuf(k = 'heft', hinweis = '') {
     $$('button', wahl).forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === id));
   };
   dlg.append(bild, el('div', { class: 'pm-text' }, el('p', { class: 'pm-bald' }, uiIcon('crown'), 'Premium kommt bald'), titel, text, wahl,
-    el('p', { class: 'pm-klein' }, 'Noch gibt es nichts zu kaufen.'), el('button', { type: 'button', class: 'btn primary', onclick: () => dlg.close() }, 'Okay')));
+    pmBescheid(), el('button', { type: 'button', class: 'btn', onclick: () => dlg.close() }, 'Schließen')));
   zeig(PREMIUM[k] ? k : 'heft');
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => dlg.remove());
@@ -71,5 +82,6 @@ if (MIT_PREMIUM) {
   $('#imp-paste-btn .ui-chev').replaceWith(pmZeichen()); $('.imp-tip').hidden = true;
   $('#install-card').after(pmZeile('widgets', 'Widgets', 'Ringe und Tests auf dem Homescreen'));
   $('#view-settings .ui-label').before(el('div', { class: 'ui-group pm-gruppe' }, pmZeile('', 'Das kommt mit Premium', 'Schau dir an, was geplant ist')));
+  if (PREMIUM_DA && state.settings.premiumBescheid) setTimeout(() => { delete state.settings.premiumBescheid; save(); toast('Premium ist da. Du findest es in den Einstellungen.'); }, 2500);
   if (currentView === 'today') renderToday(); // „Heute“ wurde schon gezeichnet, bevor diese Datei da war
 }

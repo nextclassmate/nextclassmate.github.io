@@ -27,13 +27,13 @@ Eine **Quelle** stammt aus der Zeit, die du untersuchst, oder von Menschen, die 
 3. **Erklären:** Welche Ereignisse und Begriffe muss man kennen, um den Text zu verstehen? Welche Absicht steckt dahinter, und mit welchen sprachlichen Mitteln wird sie verfolgt?
 4. **Beurteilen:** Wie glaubwürdig ist die Aussage? Was verschweigt sie? Wie wirkte sie damals, wie bewertest du sie heute?
 
-> Beispiel: Ein guter Einleitungssatz enthält alle Eckdaten. „In seiner Rede vor der Budgetkommission des preußischen Abgeordnetenhauses vom 30. September 1862 wirbt der neue Ministerpräsident Otto von Bismarck für die umstrittene Heeresreform."
+> Beispiel: Ein guter Einleitungssatz enthält alle Eckdaten. „In seiner Rede vor der Budgetkommission des preußischen Abgeordnetenhauses vom 30. September 1862 wirbt der neue Ministerpräsident Otto von Bismarck für die umstrittene Heeresreform.“
 
 ## Glaubwürdigkeit prüfen
 
 Frag nach **Nähe** (war die Person dabei?), **Interesse** (was gewinnt sie durch diese Darstellung?) und **Adressat** (vor wem spricht sie?). Ein privates Tagebuch verfolgt andere Zwecke als eine Wahlkampfrede. Danach vergleichst du mit anderen Quellen.
 
-> Fehler: „Die Quelle ist subjektiv, also wertlos." Fast jede Quelle ist subjektiv. Gerade die Einseitigkeit verrät dir, was jemand dachte oder erreichen wollte.
+> Fehler: „Die Quelle ist subjektiv, also wertlos.“ Fast jede Quelle ist subjektiv. Gerade die Einseitigkeit verrät dir, was jemand dachte oder erreichen wollte.
 
 ## Bilder und Karikaturen
 
@@ -48,8 +48,8 @@ Ein **Sachurteil** misst eine Handlung an den Maßstäben und Möglichkeiten der
 ! a) Quelle, denn der Brief stammt aus der untersuchten Zeit. b) Darstellung, sie wertet Quellen im Rückblick aus. c) Für das Kaiserreich ist der Film eine (künstlerische) Darstellung. Fragt man, wie die 1950er-Jahre auf das Kaiserreich blickten, ist er eine Quelle.
 ? Ein General schreibt 1920 seine Erinnerungen und gibt der Heimat die Schuld an der Niederlage von 1918. Prüfe die Glaubwürdigkeit.
 ! Er war dabei und kennt militärische Einzelheiten. Er hat aber ein starkes Interesse daran, eigene Fehler abzuwälzen, und er schreibt im Rückblick für die Öffentlichkeit. Seine Schuldzuweisung ist also mit anderen Quellen zu prüfen, etwa mit internen Lageberichten vom Herbst 1918. Als Quelle für die Rechtfertigungsversuche der Militärführung ist der Text trotzdem wertvoll.
-? Sachurteil oder Werturteil? „Das Sozialistengesetz verfehlte sein Ziel, denn die Sozialdemokratie bekam danach mehr Stimmen als zuvor."
-! Ein Sachurteil. Es misst das Gesetz an seinem eigenen Ziel, also an der Wirksamkeit. Ein Werturteil wäre: „Das Gesetz war Unrecht, weil es Grundrechte verletzte."
+? Sachurteil oder Werturteil? „Das Sozialistengesetz verfehlte sein Ziel, denn die Sozialdemokratie bekam danach mehr Stimmen als zuvor.“
+! Ein Sachurteil. Es misst das Gesetz an seinem eigenen Ziel, also an der Wirksamkeit. Ein Werturteil wäre: „Das Gesetz war Unrecht, weil es Grundrechte verletzte.“
 ? Warum gehört die Beschreibung eines Bildes vor die Deutung?
 ! Wer sofort deutet, übersieht Einzelheiten, die nicht zur ersten Idee passen. Die Beschreibung liefert die Belege, auf die sich die Deutung stützen muss, und macht sie für andere überprüfbar.
 
@@ -241,7 +241,7 @@ Bürger war nur, wer männlich, frei, erwachsen und Sohn athenischer Eltern war.
 | Stimmrecht | freie Männer mit Bürgerrecht | alle Staatsangehörigen ab dem Wahlalter |
 | Schutz des Einzelnen | keine Grundrechte gegen den Staat | Grundrechte, Verfassungsgericht |
 
-> Fehler: Athen war nicht „undemokratisch, weil es Sklaven gab". Genauer: Innerhalb der Bürgerschaft war die Beteiligung ungewöhnlich hoch, die Bürgerschaft selbst war aber eine Minderheit.
+> Fehler: Athen war nicht „undemokratisch, weil es Sklaven gab“. Genauer: Innerhalb der Bürgerschaft war die Beteiligung ungewöhnlich hoch, die Bürgerschaft selbst war aber eine Minderheit.
 
 ## Aufgaben
 ? Athen hat nach einer Schätzung 40 000 Bürger bei 250 000 Einwohnern. Wie groß ist der Anteil der Stimmberechtigten?
@@ -250,7 +250,7 @@ Bürger war nur, wer männlich, frei, erwachsen und Sohn athenischer Eltern war.
 ! Beim Los hat jeder Bürger die gleiche Chance, Geld und Beredsamkeit helfen nicht. Ein Heer zu führen verlangt dagegen Erfahrung. Darum wurden die Strategen gewählt und durften auch mehrmals hintereinander im Amt sein.
 ? Erkläre, wie die Tagegelder die Demokratie veränderten.
 ! Wer von seiner Arbeit lebte, konnte sich einen Tag im Gericht oder im Rat vorher kaum leisten. Der Ausgleich machte das Recht auf Teilnahme für Ärmere praktisch nutzbar.
-? „Athen ist das Vorbild unserer Demokratie." Nimm Stellung.
+? „Athen ist das Vorbild unserer Demokratie.“ Nimm Stellung.
 ! Dafür spricht die Grundidee, dass politische Macht von den Bürgern ausgeht und offen debattiert wird. Dagegen spricht, dass die Mehrheit der Bewohner ausgeschlossen war und Grundrechte sowie Gewaltenteilung fehlten. Ein mögliches Ergebnis: Athen ist ein Vorläufer in der Idee, aber kein Vorbild im Aufbau.
 
 ## Karten
@@ -284,7 +284,7 @@ Zwei Regeln sollten Alleinherrschaft verhindern: **Annuität**, also ein Jahr Am
 
 ## Patrizier und Plebejer
 
-Zunächst hatten nur **Patrizier**, der alte Adel, Zugang zu den Ämtern. Die **Plebejer**, alle übrigen Bürger, erkämpften in den Ständekämpfen Schritt für Schritt Rechte. Sie erhielten eigene Vertreter, die **Volkstribunen**, die mit ihrem Veto („ich verbiete") Beschlüsse stoppen konnten. Seit 287 v. Chr. galten Beschlüsse der Plebejer für alle Römer.
+Zunächst hatten nur **Patrizier**, der alte Adel, Zugang zu den Ämtern. Die **Plebejer**, alle übrigen Bürger, erkämpften in den Ständekämpfen Schritt für Schritt Rechte. Sie erhielten eigene Vertreter, die **Volkstribunen**, die mit ihrem Veto („ich verbiete“) Beschlüsse stoppen konnten. Seit 287 v. Chr. galten Beschlüsse der Plebejer für alle Römer.
 
 ## Die Krise
 
@@ -435,7 +435,7 @@ Die **Pest** tötete ab 1347 in wenigen Jahren schätzungsweise ein Drittel der 
 ! Das Kloster ist Grundherr, die Bauern schulden Abgaben und Dienste. Der Herzog ist Vasall des Königs und schuldet vor allem Kriegsdienst, Rat und Treue. Das ist Lehnswesen.
 ? Warum gaben manche freien Bauern ihren Hof freiwillig an einen Grundherrn?
 ! Freie mussten selbst Kriegsdienst leisten und die Ausrüstung bezahlen. Das ruinierte viele. Unter einem Grundherrn verloren sie Freiheit, gewannen aber Schutz und entgingen dem Kriegsdienst.
-? „Stadtluft macht frei." Was stimmt an dem Satz, was nicht?
+? „Stadtluft macht frei.“ Was stimmt an dem Satz, was nicht?
 ! Richtig ist, dass Unfreie nach Jahr und Tag vielerorts nicht mehr zurückgefordert werden konnten. Falsch wäre der Schluss, alle Städter seien gleich gewesen: Bürgerrecht und Ratssitz hingen an Besitz, große Gruppen blieben ausgeschlossen.
 ? Nenne eine wirtschaftliche Folge der Pest und erkläre sie.
 ! Weil viele Arbeitskräfte starben, konnten Überlebende höhere Löhne oder bessere Bedingungen verlangen. Zugleich blieben Felder unbebaut, und Orte wurden aufgegeben.
@@ -805,7 +805,7 @@ Der Kern seiner Lehre: Der Mensch wird allein durch Gottes **Gnade** und allein 
 
 ## Warum Fürsten und Bauern mitmachten
 
-Viele Fürsten schlossen sich aus Überzeugung an, aber es gab auch handfeste Vorteile: Sie konnten Kirchengut einziehen, wurden Oberhaupt ihrer Landeskirche und stärkten sich gegen den Kaiser. Die Bauern bezogen Luthers „Freiheit eines Christenmenschen" auf ihre Lage und forderten 1525 in den **Zwölf Artikeln** unter anderem das Ende der Leibeigenschaft. Luther stellte sich gegen den Aufstand, die Heere der Fürsten schlugen ihn blutig nieder.
+Viele Fürsten schlossen sich aus Überzeugung an, aber es gab auch handfeste Vorteile: Sie konnten Kirchengut einziehen, wurden Oberhaupt ihrer Landeskirche und stärkten sich gegen den Kaiser. Die Bauern bezogen Luthers „Freiheit eines Christenmenschen“ auf ihre Lage und forderten 1525 in den **Zwölf Artikeln** unter anderem das Ende der Leibeigenschaft. Luther stellte sich gegen den Aufstand, die Heere der Fürsten schlugen ihn blutig nieder.
 
 Der **Augsburger Religionsfrieden** von 1555 erlaubte den Reichsständen die Wahl zwischen katholischem und lutherischem Bekenntnis. Die Untertanen mussten folgen oder auswandern. Die Reformierten (Calvinisten) waren nicht einbezogen.
 
@@ -836,7 +836,7 @@ Söldnerheere lebten vom Land, durch das sie zogen. Hunger und Seuchen töteten 
 ## Aufgaben
 ? Unterscheide Anlass und Ursachen des Dreißigjährigen Krieges.
 ! Anlass war der Prager Fenstersturz 1618. Ursachen waren die ungelösten Glaubenskonflikte seit 1555, der Streit zwischen Kaiser und Ständen um Macht und die Rivalität europäischer Mächte, vor allem zwischen Habsburg und Frankreich.
-? Warum ist der Kriegseintritt Frankreichs 1635 ein Argument gegen die Bezeichnung „Religionskrieg"?
+? Warum ist der Kriegseintritt Frankreichs 1635 ein Argument gegen die Bezeichnung „Religionskrieg“?
 ! Frankreich war katholisch, kämpfte aber mit dem lutherischen Schweden gegen den katholischen Kaiser. Ausschlaggebend war das Interesse, die Habsburger zu schwächen. Die Religion erklärt also nur einen Teil des Krieges.
 ? Nenne zwei Gründe, warum sich Luthers Lehre schneller verbreitete als frühere Kirchenkritik.
 ! Erstens machte der Buchdruck Flugschriften billig und schnell. Zweitens schützten ihn mächtige Landesherren, die selbst Interesse an mehr Unabhängigkeit von Kaiser und Papst hatten.
@@ -1002,11 +1002,11 @@ Zwei Antworten auf dieselbe Frage: Woher kommt das Recht zu herrschen? Von Gott,
 
 **Merkantilismus** bedeutet: Der Staat lenkt die Wirtschaft, damit möglichst viel Geld ins Land kommt. Minister Colbert ließ teure Fertigwaren in Manufakturen herstellen und ausführen. Rohstoffe sollten billig ins Land, fremde Fertigwaren wurden mit hohen Zöllen belegt.
 
-> Fehler: „Absolut" hieß nicht allmächtig. Ludwig musste auf Privilegien, Provinzrechte und seine Geldgeber Rücksicht nehmen. Die Forschung versteht Absolutismus heute eher als Anspruch denn als Wirklichkeit. Auch der Satz „Der Staat bin ich" ist nicht belegt.
+> Fehler: „Absolut“ hieß nicht allmächtig. Ludwig musste auf Privilegien, Provinzrechte und seine Geldgeber Rücksicht nehmen. Die Forschung versteht Absolutismus heute eher als Anspruch denn als Wirklichkeit. Auch der Satz „Der Staat bin ich“ ist nicht belegt.
 
 ## Was Aufklärung heißt
 
-> Quelle: „Aufklärung ist der Ausgang des Menschen aus seiner selbst verschuldeten Unmündigkeit. Unmündigkeit ist das Unvermögen, sich seines Verstandes ohne Leitung eines anderen zu bedienen." (Immanuel Kant, 1784)
+> Quelle: „Aufklärung ist der Ausgang des Menschen aus seiner selbst verschuldeten Unmündigkeit. Unmündigkeit ist das Unvermögen, sich seines Verstandes ohne Leitung eines anderen zu bedienen.“ (Immanuel Kant, 1784)
 
 Aufklärer verlangten, dass sich Behauptungen vor der **Vernunft** rechtfertigen müssen, auch in Religion und Politik. Sie setzten auf Bildung, Toleranz und angeborene Rechte. In Salons, Zeitschriften und der *Encyclopédie* entstand eine kritische Öffentlichkeit.
 
@@ -1022,7 +1022,7 @@ Gemeinsam ist Locke und Rousseau die Idee des **Gesellschaftsvertrags**: Herrsch
 
 ## Aufgeklärter Absolutismus
 
-Einige Fürsten griffen Ideen auf, ohne Macht abzugeben. Friedrich II. von Preußen (1740 bis 1786) sah sich als „ersten Diener des Staates", schaffte die Folter weitgehend ab und duldete verschiedene Bekenntnisse. Zugleich führte er Eroberungskriege, bevorzugte den Adel und beteiligte niemanden an der Macht. Das Motto lautete sinngemäß: alles für das Volk, nichts durch das Volk.
+Einige Fürsten griffen Ideen auf, ohne Macht abzugeben. Friedrich II. von Preußen (1740 bis 1786) sah sich als „ersten Diener des Staates“, schaffte die Folter weitgehend ab und duldete verschiedene Bekenntnisse. Zugleich führte er Eroberungskriege, bevorzugte den Adel und beteiligte niemanden an der Macht. Das Motto lautete sinngemäß: alles für das Volk, nichts durch das Volk.
 
 Auch viele Aufklärer dachten nicht zu Ende: Rechte galten ihnen meist als Rechte weißer Männer. Olympe de Gouges antwortete 1791 mit einer Erklärung der Rechte der Frau.
 
@@ -1033,7 +1033,7 @@ Auch viele Aufklärer dachten nicht zu Ende: Rechte galten ihnen meist als Recht
 ! Die Wolle ist ein billiger Rohstoff, der Stoff eine teure Fertigware. Die Verarbeitung im Land schafft Arbeit, und der Verkauf im Ausland bringt mehr Geld ein, als die Einfuhr kostet. Ziel ist genau diese aktive Handelsbilanz.
 ? Wer würde einer Volksabstimmung über Gesetze eher zustimmen, Montesquieu oder Rousseau?
 ! Rousseau. Für ihn kann der Wille des Volkes nicht vertreten werden, es soll selbst über Gesetze entscheiden. Montesquieu geht es um gegenseitige Kontrolle der Gewalten und um Volksvertreter.
-? Ist „aufgeklärter Absolutismus" ein Widerspruch in sich?
+? Ist „aufgeklärter Absolutismus“ ein Widerspruch in sich?
 ! In der Begründung nicht völlig: Der Herrscher rechtfertigt sich mit Nutzen und Vernunft statt nur mit Gott, und es gibt Reformen. In der Machtfrage bleibt der Widerspruch, denn die Untertanen werden nicht mündig und bestimmen nicht mit. Reformen hängen allein vom Willen des Fürsten ab.
 
 ## Karten
@@ -1135,7 +1135,7 @@ Um neue Steuern durchzusetzen, rief Ludwig XVI. die **Generalstände** ein. Dort
 
 Am **14. Juli** stürmten Pariser die Bastille. Auf dem Land griffen Bauern Schlösser an. Anfang August hob die Versammlung die Feudalrechte auf, am **26. August** beschloss sie die **Erklärung der Menschen- und Bürgerrechte**.
 
-> Quelle: „Die Menschen werden frei und gleich an Rechten geboren und bleiben es." (Erklärung der Menschen- und Bürgerrechte, 1789, Artikel 1)
+> Quelle: „Die Menschen werden frei und gleich an Rechten geboren und bleiben es.“ (Erklärung der Menschen- und Bürgerrechte, 1789, Artikel 1)
 
 ## Drei Phasen
 
@@ -1169,7 +1169,7 @@ Frauen hatten die Revolution mitgetragen, etwa beim Zug nach Versailles im Oktob
 ! Ballhausschwur (Juni 1789), Menschenrechte (August 1789), Hinrichtung (Januar 1793), Sturz Robespierres (Juli 1794).
 ? Für wen galt die Freiheit von 1789 nicht? Nenne zwei Gruppen.
 ! Zum Beispiel Frauen, die kein Wahlrecht bekamen, und versklavte Menschen in den Kolonien. Olympe de Gouges kritisierte das 1791 mit einer eigenen Erklärung der Rechte der Frau.
-? Warum war die Frage „Abstimmung nach Ständen oder nach Köpfen" entscheidend?
+? Warum war die Frage „Abstimmung nach Ständen oder nach Köpfen“ entscheidend?
 ! Nach Ständen konnten Klerus und Adel den Dritten Stand immer 2 zu 1 überstimmen. Der Dritte Stand stellte aber rund die Hälfte der Abgeordneten. Nach Köpfen konnte er mit einigen Überläufern aus Klerus und Adel Mehrheiten gewinnen.
 ? Die Verfassung von 1791 band das Wahlrecht an eine Steuerleistung. Vergleiche das mit Artikel 1 der Menschenrechtserklärung.
 ! Artikel 1 verspricht gleiche Rechte von Geburt an. Das Zensuswahlrecht unterscheidet dagegen nach Besitz, und Frauen waren ganz ausgeschlossen. Rechtliche Gleichheit und politische Mitbestimmung fielen also auseinander. Die Interessen des wohlhabenden Bürgertums setzten sich durch.
@@ -1214,7 +1214,7 @@ Mitte der 1840er-Jahre verschärften Missernten, hohe Preise und Arbeitslosigkei
 
 ## Die Paulskirche
 
-Am **18. Mai 1848** trat in Frankfurt die Nationalversammlung zusammen. Gewählt hatten die volljährigen, „selbstständigen" Männer. Unter den Abgeordneten waren viele Beamte, Richter und Professoren, kaum Handwerker und keine Arbeiter.
+Am **18. Mai 1848** trat in Frankfurt die Nationalversammlung zusammen. Gewählt hatten die volljährigen, „selbstständigen“ Männer. Unter den Abgeordneten waren viele Beamte, Richter und Professoren, kaum Handwerker und keine Arbeiter.
 
 Sie musste zugleich Staat, Verfassung und Grenzen schaffen. Strittig waren vor allem:
 
@@ -1240,13 +1240,13 @@ Gründe für das Scheitern:
 > Merke: Gescheitert heißt nicht folgenlos. Preußen blieb ein Verfassungsstaat, wenn auch mit Dreiklassenwahlrecht, und die Grundrechte von 1848 waren Vorbild für die Weimarer Verfassung und das Grundgesetz.
 
 ## Aufgaben
-? Ordne zu: „Pressefreiheit", „ein deutsches Parlament", „Abschaffung der Zollgrenzen". Liberal, national oder beides?
+? Ordne zu: „Pressefreiheit“, „ein deutsches Parlament“, „Abschaffung der Zollgrenzen“. Liberal, national oder beides?
 ! Pressefreiheit ist eine liberale Forderung. Ein deutsches Parlament ist beides: Mitsprache und staatliche Einheit. Das Ende der Zollgrenzen ist wirtschaftlich liberal und fördert zugleich die nationale Einigung.
 ? Erkläre den Unterschied zwischen großdeutscher und kleindeutscher Lösung und das Problem der großdeutschen.
 ! Großdeutsch schließt die deutschsprachigen Gebiete Österreichs ein, kleindeutsch lässt Österreich draußen, sodass Preußen führt. Bei der großdeutschen Lösung hätte Österreich seinen Vielvölkerstaat staatsrechtlich teilen müssen. Dazu war die Regierung in Wien nicht bereit.
 ? Warum lehnte der preußische König die Kaiserkrone ab? Was sagt das über sein Verständnis von Herrschaft?
 ! Er sah sich als Herrscher von Gottes Gnaden. Eine Krone von Volksvertretern hätte bedeutet, dass seine Macht vom Volk stammt. Außerdem drohte Streit mit Österreich. Er lehnte also das Prinzip der Volkssouveränität ab.
-? „Die Paulskirche hat zu lange geredet." Prüfe diese Kritik.
+? „Die Paulskirche hat zu lange geredet.“ Prüfe diese Kritik.
 ! Es stimmt, dass die Beratungen Monate dauerten, während die Fürsten sich erholten. Die Versammlung musste aber Grundrechte und einen Staat neu entwerfen, ohne Vorbild in Deutschland. Entscheidender war, dass ihr Machtmittel fehlten. Auch eine schnellere Verfassung hätte die Fürsten nicht gezwungen, sie anzunehmen.
 
 ## Karten
@@ -1423,7 +1423,7 @@ Was 1848 von unten misslang, geschah 1871 von oben: Preußen einigte Deutschland
 
 ## Einigung durch drei Kriege
 
-> Quelle: „Nicht durch Reden und Majoritätsbeschlüsse werden die großen Fragen der Zeit entschieden (…), sondern durch Eisen und Blut." (Otto von Bismarck, 30. September 1862)
+> Quelle: „Nicht durch Reden und Majoritätsbeschlüsse werden die großen Fragen der Zeit entschieden (…), sondern durch Eisen und Blut.“ (Otto von Bismarck, 30. September 1862)
 
 1. **1864** gegen Dänemark, gemeinsam mit Österreich, um Schleswig und Holstein
 2. **1866** gegen Österreich. Der Deutsche Bund endet, Preußen gründet den Norddeutschen Bund.
@@ -1495,9 +1495,9 @@ Zwischen etwa 1880 und 1914 brachten wenige Industriestaaten große Teile der We
 - **Wirtschaftlich:** Rohstoffe, Absatzmärkte, Anlage von Kapital. Viele deutsche Kolonien kosteten den Staat allerdings mehr, als sie einbrachten.
 - **Machtpolitisch:** Prestige, Flottenstützpunkte, Wettlauf der Großmächte.
 - **Innenpolitisch:** Nationale Begeisterung sollte von sozialen Spannungen ablenken (Sozialimperialismus).
-- **Ideologisch:** Man behauptete eine Überlegenheit der „weißen Rasse" und eine Aufgabe, andere zu „zivilisieren". Der **Sozialdarwinismus** übertrug den Kampf ums Dasein fälschlich auf Völker.
+- **Ideologisch:** Man behauptete eine Überlegenheit der „weißen Rasse“ und eine Aufgabe, andere zu „zivilisieren“. Der **Sozialdarwinismus** übertrug den Kampf ums Dasein fälschlich auf Völker.
 
-> Quelle: „Wir wollen niemand in den Schatten stellen, aber wir verlangen auch unseren Platz an der Sonne." (Bernhard von Bülow im Reichstag, 6. Dezember 1897)
+> Quelle: „Wir wollen niemand in den Schatten stellen, aber wir verlangen auch unseren Platz an der Sonne.“ (Bernhard von Bülow im Reichstag, 6. Dezember 1897)
 
 ## Die Aufteilung Afrikas
 
@@ -1518,17 +1518,17 @@ In **Deutsch-Südwestafrika** erhoben sich 1904 die Herero, später auch die Nam
 
 In Deutsch-Ostafrika starben im **Maji-Maji-Krieg** (1905 bis 1907) weit über hunderttausend Menschen, die meisten durch Hunger, weil die Kolonialtruppen Felder und Vorräte zerstörten.
 
-> Fehler: „Die Kolonien haben auch Straßen und Schulen bekommen, also glich es sich aus." Straßen und Bahnen führten meist von Minen und Plantagen zur Küste. Sie dienten in erster Linie der Ausbeutung.
+> Fehler: „Die Kolonien haben auch Straßen und Schulen bekommen, also glich es sich aus.“ Straßen und Bahnen führten meist von Minen und Plantagen zur Küste. Sie dienten in erster Linie der Ausbeutung.
 
 ## Weg in den Konflikt
 
 Der Wettlauf erzeugte Krisen, etwa in Marokko 1905/06 und 1911. Zusammen mit der Flottenrüstung verschärfte er das Misstrauen vor 1914.
 
 ## Aufgaben
-? Ordne die Aussage einem Motiv zu: „Unsere Fabriken brauchen Kautschuk und Käufer für ihre Stoffe."
+? Ordne die Aussage einem Motiv zu: „Unsere Fabriken brauchen Kautschuk und Käufer für ihre Stoffe.“
 ! Ein wirtschaftliches Motiv: Kautschuk ist ein Rohstoff, die Käufer stehen für Absatzmärkte.
-? Analysiere das Bild vom „Platz an der Sonne". Was macht es sprachlich, was verschweigt es?
-! Die Metapher klingt harmlos und gerecht, als ginge es nur um einen fairen Anteil unter Großmächten. „Verlangen" zeigt aber den Anspruch. Verschwiegen werden die Menschen, die dort leben und deren Land beansprucht wird.
+? Analysiere das Bild vom „Platz an der Sonne“. Was macht es sprachlich, was verschweigt es?
+! Die Metapher klingt harmlos und gerecht, als ginge es nur um einen fairen Anteil unter Großmächten. „Verlangen“ zeigt aber den Anspruch. Verschwiegen werden die Menschen, die dort leben und deren Land beansprucht wird.
 ? Warum wird der Krieg gegen die Herero als Völkermord eingestuft?
 ! Entscheidend ist die Absicht, eine Gruppe ganz oder teilweise zu vernichten. Darauf deuten der Schießbefehl von Trothas, das Abdrängen in die Wüste mit Besetzung der Wasserstellen und die tödlichen Bedingungen in den Lagern hin. Es ging also über das Niederschlagen eines Aufstands hinaus.
 ? Erläutere zwei Langzeitfolgen des Kolonialismus.
@@ -1626,7 +1626,7 @@ Den **Anlass** gab das Attentat von **Sarajevo**: Am 28. Juni 1914 erschoss der 
 
 | Datum 1914 | Ereignis |
 |---|---|
-| 5./6. Juli | Deutschland sagt Österreich-Ungarn volle Unterstützung zu („Blankoscheck") |
+| 5./6. Juli | Deutschland sagt Österreich-Ungarn volle Unterstützung zu („Blankoscheck“) |
 | 23. Juli | Ultimatum Österreich-Ungarns an Serbien |
 | 28. Juli | Österreich-Ungarn erklärt Serbien den Krieg |
 | 30. Juli | Russland ordnet die Generalmobilmachung an |
@@ -1653,7 +1653,7 @@ Fast alle Parteien lehnten den Vertrag ab, unterschreiben musste ihn die junge R
 ## Wer war schuld?
 
 - **Fritz Fischer** (1961): Die deutsche Führung strebte nach Weltmacht und trägt den entscheidenden Teil der Verantwortung.
-- **Christopher Clark** (2012): Alle Mächte handelten wie „Schlafwandler", niemand übersah die Folgen.
+- **Christopher Clark** (2012): Alle Mächte handelten wie „Schlafwandler“, niemand übersah die Folgen.
 - Verbreitet ist heute eine mittlere Sicht: Deutschland und Österreich-Ungarn gingen das Risiko eines großen Krieges bewusst ein, aber auch andere verschärften die Lage.
 
 ## Aufgaben
@@ -1731,7 +1731,7 @@ Neu und demokratisch waren Grundrechte, allgemeines Wahlrecht und Verhältniswah
 - Die Wirtschaftskrise trieb Wähler zu den Extremen.
 - Um Hindenburg entschieden wenige Männer, Hitler am 30. Januar 1933 zum Kanzler zu machen.
 
-> Fehler: „Hitler wurde vom Volk zum Kanzler gewählt." Die NSDAP hatte nie eine absolute Mehrheit bei freien Wahlen und verlor im November 1932 sogar Stimmen. Hindenburg ernannte ihn.
+> Fehler: „Hitler wurde vom Volk zum Kanzler gewählt.“ Die NSDAP hatte nie eine absolute Mehrheit bei freien Wahlen und verlor im November 1932 sogar Stimmen. Hindenburg ernannte ihn.
 
 ## Aufgaben
 ? Seit wann durften Frauen in Deutschland auf nationaler Ebene wählen?
@@ -1748,7 +1748,7 @@ Neu und demokratisch waren Grundrechte, allgemeines Wahlrecht und Verhältniswah
 ! $37{,}3 - 2{,}6 = 34{,}7$ Prozentpunkte. $37{,}3 : 2{,}6 \approx 14{,}3$. Der Anteil stieg also auf gut das Vierzehnfache.
 ? Wer gewann, wer verlor durch die Inflation 1923?
 ! Verlierer waren Menschen mit Sparguthaben, Kriegsanleihen und festen Einkommen, vor allem in der Mittelschicht. Gewinner waren Schuldner und Besitzer von Sachwerten wie Häusern oder Fabriken, auch der Staat wurde seine inneren Schulden fast los. Der Verlust kostete die Republik Vertrauen.
-? „Die Weimarer Verfassung war schuld am Ende der Republik." Beurteile.
+? „Die Weimarer Verfassung war schuld am Ende der Republik.“ Beurteile.
 ! Sie enthielt Schwächen, vor allem die Macht des Präsidenten und den fehlenden Schutz vor Verfassungsfeinden. Unter Ebert stützte Artikel 48 aber die Republik, unter Hindenburg höhlte er sie aus. Entscheidend war, wie die Verfassung genutzt wurde, und dass zu viele Verantwortliche und Wähler die Demokratie nicht wollten.
 
 ## Karten
@@ -1783,13 +1783,13 @@ Am 30. Januar 1933 war Hitler Kanzler einer Koalition mit nur zwei weiteren Nati
 | 30. Juni 1934 | Ermordung der SA-Führung und anderer Gegner |
 | 2. August 1934 | Tod Hindenburgs, Hitler vereinigt die Ämter von Kanzler und Präsident |
 
-> Quelle: „Freiheit und Leben kann man uns nehmen, die Ehre nicht." (Otto Wels, SPD, im Reichstag gegen das Ermächtigungsgesetz, 23. März 1933)
+> Quelle: „Freiheit und Leben kann man uns nehmen, die Ehre nicht.“ (Otto Wels, SPD, im Reichstag gegen das Ermächtigungsgesetz, 23. März 1933)
 
 **Gleichschaltung** heißt der Prozess, in dem Länder, Verbände, Presse und Vereine auf die Linie der NSDAP gebracht wurden. Der Begriff *Machtergreifung* stammt aus der NS-Propaganda. *Machtübertragung* oder *Machtübernahme* trifft es besser, denn konservative Politiker verhalfen Hitler ins Amt.
 
 ## Ideologie
 
-- **Rassenlehre und Antisemitismus:** Menschen wurden in höher- und minderwertige „Rassen" eingeteilt, Juden zum Feind erklärt.
+- **Rassenlehre und Antisemitismus:** Menschen wurden in höher- und minderwertige „Rassen“ eingeteilt, Juden zum Feind erklärt.
 - **Volksgemeinschaft:** Das Versprechen von Zusammenhalt für die einen beruhte auf dem Ausschluss der anderen.
 - **Führerprinzip:** Befehle von oben, Gehorsam von unten
 - **Lebensraum:** Eroberungen im Osten auf Kosten der dortigen Bevölkerung
@@ -1819,12 +1819,12 @@ Widerstand leistete eine kleine Minderheit unter Lebensgefahr: Kommunisten und S
 ! Zum Beispiel die Weiße Rose um Hans und Sophie Scholl, Georg Elsers Anschlag 1939 und das Attentat vom 20. Juli 1944.
 ? Warum gilt die Reichstagsbrandverordnung als Grundlage der Diktatur?
 ! Sie setzte Grundrechte wie persönliche Freiheit, Meinungs- und Pressefreiheit außer Kraft und blieb bis 1945 in Geltung. Damit konnten Gegner ohne Gerichtsurteil festgehalten werden, und der Wahlkampf der Linken wurde erdrückt.
-? Für das Ermächtigungsgesetz war eine Zweidrittelmehrheit der Abstimmenden nötig. Prüfe das am Ergebnis 444 zu 94 und erkläre, warum es trotzdem nicht rechtmäßig zustande kam.
+? Für das Ermächtigungsgesetz war eine Zweidrittelmehrheit der Anwesenden nötig. Prüfe das am Ergebnis 444 zu 94 und erkläre, warum es trotzdem nicht rechtmäßig zustande kam.
 ! Abgestimmt haben $444 + 94 = 538$ Abgeordnete, zwei Drittel davon sind rund 359. Die Mehrheit war rechnerisch erreicht. Die 81 gewählten Kommunisten durften aber nicht teilnehmen, weitere SPD-Abgeordnete waren verhaftet oder geflohen, und bewaffnete SA und SS bedrohten die Anwesenden. Von einer freien Entscheidung kann keine Rede sein.
-? Beurteile die Begriffe „Machtergreifung" und „Machtübertragung".
-! „Machtergreifung" betont Hitlers eigene Tat und stammt aus der Selbstdarstellung der NSDAP. „Machtübertragung" hebt hervor, dass Hindenburg und Konservative ihm das Amt gaben. Für den 30. Januar passt der zweite Begriff besser. Für die folgenden Monate, in denen die Nationalsozialisten mit Gewalt mehr Macht an sich rissen, erklärt er allein zu wenig.
-? Erkläre die Kehrseite des Begriffs „Volksgemeinschaft".
-! Der Begriff versprach Gleichheit und Halt. Dazugehören durfte aber nur, wer als „rassisch" und politisch passend galt. Juden, Sinti und Roma, Kranke, Homosexuelle und politische Gegner wurden ausgeschlossen, verfolgt und ermordet. Der Ausschluss war Bestandteil der Idee.
+? Beurteile die Begriffe „Machtergreifung“ und „Machtübertragung“.
+! „Machtergreifung“ betont Hitlers eigene Tat und stammt aus der Selbstdarstellung der NSDAP. „Machtübertragung“ hebt hervor, dass Hindenburg und Konservative ihm das Amt gaben. Für den 30. Januar passt der zweite Begriff besser. Für die folgenden Monate, in denen die Nationalsozialisten mit Gewalt mehr Macht an sich rissen, erklärt er allein zu wenig.
+? Erkläre die Kehrseite des Begriffs „Volksgemeinschaft“.
+! Der Begriff versprach Gleichheit und Halt. Dazugehören durfte aber nur, wer als „rassisch“ und politisch passend galt. Juden, Sinti und Roma, Kranke, Homosexuelle und politische Gegner wurden ausgeschlossen, verfolgt und ermordet. Der Ausschluss war Bestandteil der Idee.
 
 ## Karten
 - Reichstagsbrandverordnung :: 28. Februar 1933, setzt wesentliche Grundrechte außer Kraft
@@ -1833,7 +1833,7 @@ Widerstand leistete eine kleine Minderheit unter Lebensgefahr: Kommunisten und S
 - Führerprinzip :: Entscheidungen von oben ohne Kontrolle, Gehorsam von unten
 - Weiße Rose :: Widerstandsgruppe um Hans und Sophie Scholl, Flugblätter 1942/43
 - 20. Juli 1944 :: Gescheitertes Attentat Stauffenbergs auf Hitler
-- 2. August 1934 :: Hindenburg stirbt, Hitler wird „Führer und Reichskanzler"
+- 2. August 1934 :: Hindenburg stirbt, Hitler wird „Führer und Reichskanzler“
 
 # Der Zweite Weltkrieg
 id: zweiter-weltkrieg
@@ -1847,7 +1847,7 @@ Deutschland begann am 1. September 1939 einen Krieg, der über 60 Millionen Mens
 
 ## Der Weg in den Krieg
 
-Hitler sprach öffentlich vom Frieden und bereitete den Krieg vor: Wehrpflicht 1935, Einmarsch ins entmilitarisierte Rheinland 1936, „Anschluss" Österreichs im März 1938. Großbritannien und Frankreich setzten auf **Appeasement**, also Zugeständnisse, um einen Krieg zu verhindern. Im **Münchner Abkommen** vom September 1938 überließen sie Deutschland das Sudetengebiet. Im März 1939 besetzte Hitler trotzdem Prag.
+Hitler sprach öffentlich vom Frieden und bereitete den Krieg vor: Wehrpflicht 1935, Einmarsch ins entmilitarisierte Rheinland 1936, „Anschluss“ Österreichs im März 1938. Großbritannien und Frankreich setzten auf **Appeasement**, also Zugeständnisse, um einen Krieg zu verhindern. Im **Münchner Abkommen** vom September 1938 überließen sie Deutschland das Sudetengebiet. Im März 1939 besetzte Hitler trotzdem Prag.
 
 Am 23. August 1939 schlossen Deutschland und die Sowjetunion einen Nichtangriffspakt. Ein geheimes Zusatzprotokoll teilte Osteuropa in Interessengebiete auf.
 
@@ -1867,7 +1867,7 @@ Am 23. August 1939 schlossen Deutschland und die Sowjetunion einen Nichtangriffs
 
 ## Vernichtungskrieg im Osten
 
-Der Krieg gegen Polen und die Sowjetunion war von Beginn an anders geplant als der im Westen. Ziel war „Lebensraum", die Bevölkerung sollte vertrieben, versklavt oder ermordet werden.
+Der Krieg gegen Polen und die Sowjetunion war von Beginn an anders geplant als der im Westen. Ziel war „Lebensraum“, die Bevölkerung sollte vertrieben, versklavt oder ermordet werden.
 
 - Der **Kommissarbefehl** verlangte, politische Offiziere der Roten Armee zu erschießen.
 - Rund drei Millionen sowjetische Kriegsgefangene starben in deutschem Gewahrsam, vor allem durch Hunger.
@@ -1877,7 +1877,7 @@ Der Krieg gegen Polen und die Sowjetunion war von Beginn an anders geplant als d
 
 Die Sowjetunion verlor etwa 27 Millionen Menschen, mehr als jedes andere Land.
 
-> Fehler: „Die Verbrechen beging nur die SS, die Wehrmacht blieb sauber." Diese Legende verbreiteten ehemalige Generäle nach 1945. Teile der Wehrmacht waren an Verbrechen unmittelbar beteiligt.
+> Fehler: „Die Verbrechen beging nur die SS, die Wehrmacht blieb sauber.“ Diese Legende verbreiteten ehemalige Generäle nach 1945. Teile der Wehrmacht waren an Verbrechen unmittelbar beteiligt.
 
 ## Kriegsende
 
@@ -1931,7 +1931,7 @@ In **Auschwitz** starben mindestens 1,1 Millionen Menschen, etwa eine Million da
 
 ## Weitere Opfergruppen
 
-Ermordet wurden auch **Sinti und Roma** (nach Schätzungen bis zu 500 000), Millionen polnische und sowjetische Zivilisten und Kriegsgefangene, politische Gegner, Homosexuelle und Zeugen Jehovas. Unter dem Tarnwort „**Euthanasie**" töteten Ärzte und Pfleger rund 200 000 Kranke und Menschen mit Behinderung im Reichsgebiet.
+Ermordet wurden auch **Sinti und Roma** (nach Schätzungen bis zu 500 000), Millionen polnische und sowjetische Zivilisten und Kriegsgefangene, politische Gegner, Homosexuelle und Zeugen Jehovas. Unter dem Tarnwort „**Euthanasie**“ töteten Ärzte und Pfleger rund 200 000 Kranke und Menschen mit Behinderung im Reichsgebiet.
 
 ## Täter und Mitwisser
 
@@ -1950,7 +1950,7 @@ Im **Nürnberger Prozess** (1945/46) verurteilten die Alliierten Hauptkriegsverb
 ! Seit Sommer 1941 erschossen Einsatzgruppen bereits Hunderttausende, und in Chelmno wurde seit Dezember 1941 mit Gas gemordet. Die Konferenz im Januar 1942 klärte Zuständigkeiten und band die Ministerien ein.
 ? Erkläre, wie Gesetze die Verfolgung vorbereiteten.
 ! Gesetze machten Unrecht zur scheinbar normalen Verwaltungssache. Die Nürnberger Gesetze legten fest, wer als Jude galt, und nahmen den Betroffenen Rechte. Damit war die Gruppe erfasst, vereinzelt und schutzlos, was spätere Schritte erleichterte.
-? Was lässt sich gegen den Satz „Davon haben wir nichts gewusst" einwenden?
+? Was lässt sich gegen den Satz „Davon haben wir nichts gewusst“ einwenden?
 ! Boykott, Pogrome und Deportationen fanden öffentlich statt, Hausrat der Deportierten wurde versteigert. Soldaten berichteten von Erschießungen. Einzelheiten über die Vernichtungslager kannten viele nicht, dass den Verschleppten Furchtbares geschah, konnte man aber wissen. Der Satz diente nach 1945 oft der Entlastung.
 ? Warum sprechen Historiker von arbeitsteiligem Massenmord?
 ! Kein Einzelner führte die ganze Tat aus. Beamte, Eisenbahner, Polizisten, Ärzte und Wachleute übernahmen Teilschritte und konnten sich so einreden, nicht verantwortlich zu sein. Gerade diese Aufteilung machte das Verbrechen in diesem Ausmaß möglich.
@@ -1972,7 +1972,7 @@ kurz: Warum aus Verbündeten Gegner wurden, wo es fast zum Atomkrieg kam und wie
 suche: Ost-West-Konflikt, Truman-Doktrin, Marshallplan, Eiserner Vorhang, Kubakrise, NATO, Warschauer Pakt, Entspannungspolitik, Gorbatschow, Stellvertreterkrieg
 verwandt: geschichte/zweiter-weltkrieg, geschichte/deutsche-teilung-einheit, politik/internationale-sicherheit
 
-Von etwa 1947 bis 1991 standen sich zwei Supermächte gegenüber, die einander mehrfach hätten vernichten können. Direkt gegeneinander Krieg geführt haben sie nie. Darum heißt der Konflikt „kalt", auch wenn er in Asien, Afrika und Lateinamerika Millionen Tote forderte.
+Von etwa 1947 bis 1991 standen sich zwei Supermächte gegenüber, die einander mehrfach hätten vernichten können. Direkt gegeneinander Krieg geführt haben sie nie. Darum heißt der Konflikt „kalt“, auch wenn er in Asien, Afrika und Lateinamerika Millionen Tote forderte.
 
 ## Zwei Systeme
 
@@ -2053,7 +2053,7 @@ Die **Staatssicherheit** überwachte die Bevölkerung mit am Ende rund 90 000 ha
 
 ## Neue Ostpolitik
 
-Bis Ende der 1960er-Jahre erkannte Bonn die DDR nicht an. Bundeskanzler **Willy Brandt** setzte auf „Wandel durch Annäherung": Verträge mit Moskau und Warschau (1970) und der **Grundlagenvertrag** mit der DDR (1972) erleichterten Reisen und Kontakte. Kritiker sahen darin eine Hinnahme der Teilung.
+Bis Ende der 1960er-Jahre erkannte Bonn die DDR nicht an. Bundeskanzler **Willy Brandt** setzte auf „Wandel durch Annäherung“: Verträge mit Moskau und Warschau (1970) und der **Grundlagenvertrag** mit der DDR (1972) erleichterten Reisen und Kontakte. Kritiker sahen darin eine Hinnahme der Teilung.
 
 ## 1989/90: Friedliche Revolution und Einheit
 
@@ -2071,13 +2071,13 @@ Die **Treuhandanstalt** privatisierte die Staatsbetriebe. Viele wurden geschloss
 
 ## Aufgaben
 ? Warum ließ die SED-Führung 1961 die Mauer bauen? Vergleiche mit ihrer Begründung.
-! Die DDR verlor durch die Flucht laufend Arbeitskräfte und Ansehen, ihr Bestand war gefährdet. Offiziell hieß die Mauer „antifaschistischer Schutzwall" gegen den Westen. Die Sperranlagen waren aber so gebaut, dass sie Menschen an der Flucht aus der DDR hinderten.
-? Erkläre die Idee „Wandel durch Annäherung".
+! Die DDR verlor durch die Flucht laufend Arbeitskräfte und Ansehen, ihr Bestand war gefährdet. Offiziell hieß die Mauer „antifaschistischer Schutzwall“ gegen den Westen. Die Sperranlagen waren aber so gebaut, dass sie Menschen an der Flucht aus der DDR hinderten.
+? Erkläre die Idee „Wandel durch Annäherung“.
 ! Statt die DDR zu ignorieren, sollte man mit ihr reden und Verträge schließen. Mehr Kontakte sollten das Leben der Menschen erleichtern und die DDR auf lange Sicht öffnen. Die Teilung wurde also nicht gebilligt, sondern als Ausgangspunkt für Veränderung genommen.
 ? Wieso war der Zwei-plus-Vier-Vertrag nötig? Reichte der Wille der Deutschen nicht?
 ! Nach 1945 gab es keinen Friedensvertrag, die vier Mächte hatten Rechte in Bezug auf Deutschland als Ganzes und Berlin. Nur mit ihrer Zustimmung konnte ein vereintes Deutschland souverän werden. Auch Fragen wie die Grenze zu Polen, die Truppenstärke und die Bündniszugehörigkeit mussten geklärt werden.
-? „1989 war eine Revolution, keine Wende." Nimm Stellung.
-! Für Revolution spricht, dass Bürger von unten ein Herrschaftssystem stürzten, und zwar ohne Blutvergießen. „Wende" verwendete der neue SED-Chef Egon Krenz im Oktober 1989 und meinte damit eine Kurskorrektur durch die Partei. Der Begriff verdeckt also die Leistung der Demonstrierenden, ist im Alltag aber geläufig.
+? „1989 war eine Revolution, keine Wende.“ Nimm Stellung.
+! Für Revolution spricht, dass Bürger von unten ein Herrschaftssystem stürzten, und zwar ohne Blutvergießen. „Wende“ verwendete der neue SED-Chef Egon Krenz im Oktober 1989 und meinte damit eine Kurskorrektur durch die Partei. Der Begriff verdeckt also die Leistung der Demonstrierenden, ist im Alltag aber geläufig.
 
 ## Karten
 - 23. Mai 1949 :: Verkündung des Grundgesetzes, Gründung der Bundesrepublik

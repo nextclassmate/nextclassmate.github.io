@@ -21,3 +21,5 @@ const KI_AB_NUTZERN = 100; // so viele Nutzer nennt die Ankündigung als Ziel
 const MIT_PREMIUM = true;
 // Auf true stellen, sobald es Premium gibt: Wer Bescheid haben wollte, sieht es dann einmal beim Öffnen der App
 const PREMIUM_DA = false;
+// Ob dieser Nutzer Premium hat. Solange man es nicht kaufen kann, hat es niemand
+const hatPremium = () => false;

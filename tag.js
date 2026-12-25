@@ -57,18 +57,22 @@ function kopfDanach({ s, ende }) {
 /* ---------- Zeichnen ---------- */
 function kopfBauen(bild, aufgaben, neben) {
   const werte = ringWerte(bild, aufgaben);
-  return el('div', { class: 'hk' }, kopfRinge(bild, werte), el('div', { class: 'hk-rechts' },
+  return el('div', { class: 'hk' }, kopfRinge(bild, werte), kopfText(bild, werte, neben, 'hk-rechts'));
+}
+function kopfText(bild, werte, neben, klasse) {
+  return el('div', { class: klasse },
     el('dl', { class: 'hk-werte' }, werte.map((w, i) => el('div', { class: `r${i + 1}` }, el('dt', {}, w.l), el('dd', {}, String(w.n), el('small', {}, w.e))))),
-    kopfDanach(bild), neben && el('p', { class: 'hk-neben' }, neben)));
+    kopfDanach(bild), neben && el('p', { class: 'hk-neben' }, neben));
 }
 let kopfNeu = true; // nur beim ersten Zeigen bewegt sich der Kopf an seine Stelle
 function renderHero(now, aufgaben) {
   const week = weekOf(now), wx = weatherNow(); loadWeather();
   $('#view-title').textContent = now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
   const neben = [week && `${week}-Woche`, wx && `${wx.temp}°, ${wx.text}${wx.rain >= 60 ? ', Regenjacke mitnehmen' : ''}`].filter(Boolean).join(' · ');
-  const k = kopfBauen(tagBild(now, aufgaben.filter((x) => !x.fertig).length), aufgaben, neben);
+  const bild = tagBild(now, aufgaben.filter((x) => !x.fertig).length), mitWahl = MIT_PREMIUM && typeof premiumAuf === 'function' && bild.s.art !== 'leer', k = mitWahl && lsAn() ? el('div', {}, lsKopf(bild, aufgaben), kopfText(bild, ringWerte(bild, aufgaben), neben, 'hk ls-rest')) : kopfBauen(bild, aufgaben, neben);
   if (kopfNeu && !document.body.classList.contains('logged-out')) { k.classList.add('los'); kopfNeu = false; }
-  $('#today-hero').replaceChildren(k);
+  // Oben links wählt man zwischen Ringen und Landschaft (landschaft.js)
+  $('#today-hero').replaceChildren(...[mitWahl && lsWahl(), k].filter(Boolean));
   tagLeiste();
 }
 // Die Browserleiste hat die Farbe der Seite darunter

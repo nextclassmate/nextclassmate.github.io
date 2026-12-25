@@ -616,7 +616,7 @@ function render() {
   if (currentView === 'timetable') renderTimetable();
   if (currentView === 'homework') renderHomework();
   if (currentView === 'settings') renderSettings();
-  if (currentView === 'grades') renderGrades();
+  if (currentView === 'grades') renderGrades(); else if (MIT_PREMIUM) chartPreview = null;
   if (currentView === 'rewards') renderRewards();
   if (currentView === 'font' && typeof renderFont === 'function') renderFont(); // schrift.js lädt nach dieser Datei
   if (currentView === 'cards') renderCards();
@@ -4212,10 +4212,16 @@ function ownedCharts() {
   return r.ownedCharts;
 }
 let chartPreview = null;
+// Diese Diagramme gehören zu Premium: Antippen zeigt ein ausgegrautes Beispiel. Die Noten selbst bleiben unberührt
+const chartPremium = (id) => MIT_PREMIUM && ['bubbles', 'timeline'].includes(id);
+function chartBeispiel() {
+  const reihe = { Mathe: [4, 3, 3, 2, 2], Deutsch: [2, 3, 2, 2, 1], Englisch: [3, 2, 1, 2, 1], Bio: [2, 1, 2, 1, 1], Geschichte: [5, 4, 4, 3, 3] };
+  return Object.entries(reihe).map(([name, werte], n) => ({ name, avg: mean(werte), count: werte.length, grades: werte.map((v, i) => ({ value: String(v), scale: 'noten', kind: 'schriftlich', date: `2026-${['09-08', '09-29', '10-20', '11-17', '12-08'][i].replace(/\d$/, (z) => String((Number(z) + n) % 10))}` })) }));
+}
 function currentChart() {
   if (chartPreview) return chartPreview;
   const c = state.gradeSettings.chart;
-  return ownedCharts().includes(c) ? c : gradeSubjects().filter((n) => subjectAverage(n).avg != null).length > 2 ? 'radar' : 'bars';
+  return ownedCharts().includes(c) && !chartPremium(c) ? c : gradeSubjects().filter((n) => subjectAverage(n).avg != null).length > 2 ? 'radar' : 'bars';
 }
 function pickChart(c) {
   if (!ownedCharts().includes(c.id)) {
@@ -4226,7 +4232,8 @@ function pickChart(c) {
     return;
   }
   endPreview(false);
-  state.gradeSettings.chart = c.id;
+  if (chartPremium(c.id)) { chartPreview = c.id; renderGrades(); return; }
+  chartPreview = null; state.gradeSettings.chart = c.id;
   save(); buzz(8); renderGrades();
 }
 function renderChartCard(avgs, scale) {
@@ -4234,12 +4241,18 @@ function renderChartCard(avgs, scale) {
   $('#chart-picker').replaceChildren(...CHARTS.map((c) => {
     const owned = ownedCharts().includes(c.id);
     return el('button', { class: `chart-pick ${c.id === cur ? 'on' : ''} ${owned ? '' : 'locked'}`, onclick: () => pickChart(c), title: owned ? c.name : `${c.name} · ${c.price} Münzen` },
-      el('span', { class: 'cp-icon' }, c.icon), el('span', {}, c.name), !owned && el('i', {}, `🔒 ${c.price}`));
+      el('span', { class: 'cp-icon' }, c.icon), el('span', {}, c.name), chartPremium(c.id) && pmZeichen(true), !owned && el('i', {}, `🔒 ${c.price}`));
   }));
   const hints = { bars: 'Länger = besser.', radar: 'Je weiter außen, desto besser.', columns: 'Höher = besser.', rings: 'Ein voller Ring ist die Bestnote.', bubbles: 'Größer = besser.', timeline: 'Alle Noten über die Zeit, gute Noten oben.' };
   $('#chart-hint').textContent = hints[cur];
   const fn = { bars: gradeBars, radar: gradeRadar, columns: gradeColumns, rings: gradeRings, bubbles: gradeBubbles, timeline: gradeTimeline }[cur];
-  $('#grades-chart').innerHTML = fn(avgs, scale);
+  const premium = chartPremium(cur), bild = $('#grades-chart');
+  bild.innerHTML = premium ? fn(chartBeispiel(), 'noten') : fn(avgs, scale);
+  bild.classList.toggle('pm-beispiel', premium);
+  if (premium) {
+    $('#chart-hint').textContent = 'Das ist ein Beispiel, nicht deine Noten.';
+    bild.append(el('button', { type: 'button', class: 'pm-davor', onclick: () => premiumAuf('noten') }, el('span', { class: 'pm-bald' }, uiIcon('crown'), 'Premium kommt bald')));
+  }
   $('#grades-chart').dataset.chart = cur;
 }
 const noData = (n) => `<p class="muted small">Sobald du Noten einträgst, erscheint hier dein Diagramm.${n ? ` (${n})` : ''}</p>`;

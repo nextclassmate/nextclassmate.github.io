@@ -12,7 +12,7 @@ const ncDevice = () => {
 // Nutzungsstatistik nur mit Einwilligung (§ 25 TDDDG: die Geräte-Nummer wird auf dem Gerät gespeichert).
 // Unter 16 wird nie etwas gesendet (accountsOn() ist dann aus).
 const ncStatsOn = () => localStorage.getItem('schulplaner.noStats') === '0' && !(typeof isUnder16 === 'function' && isUnder16());
-// Lernzettel und Premium-Funktionen zählen erst seit Version 8.5. Wer der Statistik vorher zugestimmt hat, wird dafür noch einmal gefragt.
+// Lernzettel und Premium-Funktionen zählen erst seit Version 8.6. Wer der Statistik vorher zugestimmt hat, wird dafür noch einmal gefragt.
 const ncStatsMehr = () => ncStatsOn() && localStorage.getItem('schulplaner.statsV2') === '1';
 const ncGezaehlt = new Set();
 function ncZaehl(k, n) { const id = `${k}|${n}`; if (!ncStatsMehr() || ncGezaehlt.has(id)) return; ncGezaehlt.add(id); ncTrack(k, n); }

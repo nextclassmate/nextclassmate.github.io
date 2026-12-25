@@ -51,14 +51,7 @@ function enTipps(n) {
   const rest = [...auf.slice(1 + tag % (auf.length - 1)), ...auf.slice(1, 1 + tag % (auf.length - 1))];
   return [auf[0], ...rest.sort((a, b) => (m.includes(b.f) || !m.length) - (m.includes(a.f) || !m.length))].slice(0, n);
 }
-// Vorschau: das echte Startbild des Werkzeugs, sonst sein Symbol
-// Bilder der Werkzeuge macht werkzeuge/vorschaubilder.cjs
-function enVorschau(x) {
-  if (!x.id) return el('span', { class: 'en-bild' }, uiIcon(x.icon));
-  const img = el('img', { src: `img/wz/${x.id}.webp`, alt: '', width: '360', height: '270', loading: 'lazy', decoding: 'async', onerror: () => img.replaceWith(uiIcon(x.icon)) });
-  return el('span', { class: 'en-bild' }, img);
-}
-function enKarte(x) { return el('button', { type: 'button', class: 'en-karte', onclick: x.go }, enVorschau(x), el('b', {}, x.n), el('span', { class: 'en-f' }, wName(x.f))); }
+function enKarte(x) { return el('button', { type: 'button', class: 'en-karte', onclick: x.go }, uiIcon(x.icon), el('span', {}, el('b', {}, x.n), el('small', { class: 'en-f' }, wName(x.f)))); }
 function enZeile(x) { return el('button', { type: 'button', class: 'ui-row', onclick: x.go }, uiIcon(x.icon), el('span', { class: 'ui-row-t' }, el('b', {}, x.n), el('small', {}, x.s)), x.t === 'quiz' && el('span', { class: 'ui-val' }, x.g && x.g !== 'basics' ? `Klasse ${x.g}` : 'Quiz'), el('span', { class: 'ui-chev' }, uiIcon('chevron-right'))); }
 function enSuche(q, f) {
   const w = sNorm(q).split(/[^a-z0-9]+/).filter(Boolean);

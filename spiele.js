@@ -147,7 +147,6 @@ function renderSpiele() {
   if (!box) return;
   const g = sp.game;
   spFixed(box, g);
-  document.querySelector('#view-spiele .lern-tabs').hidden = !!(g || sp.cool || sp.setup);
   // Übersicht, Spielseite mit Vorschau (vorschau.js) und Cooldown (cooldown.js)
   if (!g) { box.replaceChildren(...(sp.cool ? coolView() : sp.setup ? spDetailView(sp.setup) : spHubView())); pvStart(); return; }
   const info = SP_GAMES.find((x) => x.id === g.id);

@@ -87,7 +87,7 @@ body.logged-out :is(.nc-top, .nc-tabs, .nc-nav), body.logged-out main { display:
 @media (min-width: 1000px) {
   body { padding-bottom: 0; } .nc-tabs { display: none; }
   .nc-nav { position: fixed; inset: 0 auto 0 0; z-index: 21; width: var(--nav); display: flex; flex-direction: column; border-right: 1px solid var(--line); background: var(--bg); }
-  body:not(.logged-out) .nc-top, body:not(.logged-out) main { margin-left: var(--nav); max-width: none; } .nc-top-in { max-width: 1160px; padding: 0 40px; min-height: 76px; } .nc-top h1 { font-size: 28px; } main > .view { max-width: 1080px; } main { padding: 0 40px 64px; }
+  body:not(.logged-out) .nc-top, body:not(.logged-out) main { margin-left: var(--nav); max-width: none; } .nc-top-in { max-width: 1160px; margin: 0; padding: 0 40px; min-height: 76px; } .nc-top h1 { font-size: 28px; } main > .view { max-width: 1080px; } main { padding: 0 40px 64px; }
   .nn-head { padding: 16px 12px 8px 18px; } .nn-search { min-height: 38px; } .nn-search kbd { display: block; font: 600 12px var(--font); border: 1px solid var(--line-2); border-radius: 4px; padding: 0 6px; }
   .nn-scroll button { min-height: 34px; font-size: 15px; } .nn-scroll svg { width: 17px; height: 17px; } .nn-faecher { grid-template-columns: 1fr; } .nn-faecher button { min-height: 30px; font-size: 14.5px; }
   .nc-only-s { display: none; }

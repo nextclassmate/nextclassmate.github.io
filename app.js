@@ -625,7 +625,7 @@ function render() {
   renderSubjectOptions();
   renderHolidays();
   if (currentView === 'today') renderToday();
-  if (currentView === 'werkzeuge') renderWerkzeuge();
+  if (currentView === 'werkzeuge') renderWerkzeuge(); else if (typeof toNeu !== 'undefined') toNeu = true;
   if (currentView === 'wissen' && typeof renderWissen === 'function') renderWissen();
   if (currentView === 'ueben' && typeof renderUeben === 'function') renderUeben();
   if (currentView === 'timetable') renderTimetable();

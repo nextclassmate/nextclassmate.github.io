@@ -234,6 +234,7 @@ function renderToday() {
   const noten = tdNoten(); $('#today-noten').replaceChildren(...(noten ? [noten] : []));
   const bald = tdBald(); $('#today-bald').replaceChildren(...(bald ? [bald] : []));
   $('#today-week').classList.remove('ruhig'); $('#today-week').replaceChildren(...(hasPlan || Object.keys(state.stats || {}).length ? [weekCard()] : []));
+  if (MIT_PREMIUM && typeof lsKarte === 'function') $('#today-land').replaceChildren(...(hasPlan || state.events.length || state.homework.length ? [lsKarte()] : []));
   // Lernzeit und nächster Test stehen auf dem Handy nebeneinander
   $('#view-today .td-grid').classList.toggle('paar', Boolean(bald && $('#today-week').firstChild));
 }

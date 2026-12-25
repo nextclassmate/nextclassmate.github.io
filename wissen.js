@@ -155,7 +155,7 @@ async function wArtikel(box, key) {
   if (currentView !== 'wissen' || wissenHash() !== key) return;
   if (!a) { box.replaceChildren(el('div', { class: 'nc-leer' }, el('p', {}, 'Dieses Thema gibt es nicht mehr.'), el('button', { class: 'btn', onclick: () => wissenOpen(wk.fach) }, `Alles zu ${wName(wk.fach)}`))); return; }
   const id = `${a.fach}/${a.id}`, w = wData(), I = wFind(id) || { v: a.von, z: a.bis, w: 3 };
-  w.zuletzt = [id, ...w.zuletzt.filter((x) => x !== id)].slice(0, 12); save();
+  w.zuletzt = [id, ...w.zuletzt.filter((x) => x !== id)].slice(0, 12); save(); if (typeof ncZaehl === 'function') ncZaehl('zettel', id);
   const body = el('div', { class: 'w-body' }); body.append(...wHtml(a.body));
   const heads = $$('h2', body), list = wk.index.filter((x) => x.f === a.fach && x.b === a.bereich), pos = list.findIndex((x) => x.i === a.id), next = list[pos + 1];
   const rel = [...a.verwandt.map(wFind), next].filter((x, i, l) => x && l.indexOf(x) === i);

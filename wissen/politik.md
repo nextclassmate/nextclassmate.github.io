@@ -46,6 +46,14 @@ Die **Menschenwürde** ist die Ausnahme. Sie darf nicht gegen anderes abgewogen 
 > Fehler: „Meinungsfreiheit heißt, dass mir niemand widersprechen darf." Sie schützt vor staatlichen Verboten, nicht vor Kritik. Beleidigung, Volksverhetzung und bewusst falsche Tatsachenbehauptungen sind nicht oder nur eingeschränkt geschützt.
 
 ## Aufgaben
+? In welchem Artikel steht: *Die Würde des Menschen ist unantastbar*?
+! In Artikel 1 Absatz 1 des Grundgesetzes.
+? Welches Grundrecht ist betroffen? a) Du schreibst einen kritischen Leserbrief. b) Jemand öffnet deine Post.
+! a) Meinungsfreiheit (Artikel 5). b) Briefgeheimnis (Artikel 10).
+? Darf man unter Berufung auf die Meinungsfreiheit andere beleidigen?
+! Nein. Sie findet ihre Schranken unter anderem in den allgemeinen Gesetzen und im Recht der persönlichen Ehre.
+? An wen wendet man sich, wenn man sich durch den Staat in einem Grundrecht verletzt sieht?
+! Zuerst an die normalen Gerichte. Ist der Rechtsweg erschöpft, ist eine Verfassungsbeschwerde beim Bundesverfassungsgericht möglich.
 ? Menschenrecht oder Bürgerrecht? a) Glaubensfreiheit, b) Versammlungsfreiheit nach Artikel 8, c) Recht auf Leben
 ! a) Menschenrecht, sie gilt für alle. b) Bürgerrecht, Artikel 8 beginnt mit „Alle Deutschen". Menschen ohne deutschen Pass sind durch einfache Gesetze und die Europäische Menschenrechtskonvention geschützt. c) Menschenrecht.
 ? Eine Schule will zur Vorbeugung von Mobbing alle privaten Handys durchsuchen. Prüfe die Verhältnismäßigkeit.
@@ -203,6 +211,14 @@ Benutzt wird das Verfahren nach **Sainte-Laguë**. Eine einfache Rechenart dafü
 Die **Verhältniswahl** bildet Meinungen genau ab, führt aber meist zu Koalitionen. Bei der **Mehrheitswahl**, etwa in Großbritannien, gewinnt nur der Wahlkreissieger. Das bringt häufig klare Mehrheiten, aber viele Stimmen bleiben wirkungslos.
 
 ## Aufgaben
+? Nenne die fünf Wahlgrundsätze aus Artikel 38.
+! Allgemein, unmittelbar, frei, gleich und geheim.
+? Wofür stehen Erst- und Zweitstimme?
+! Die Erststimme geht an eine Person im Wahlkreis. Die Zweitstimme geht an die Landesliste einer Partei und entscheidet über die Sitzverteilung.
+? Ab welchem Alter darf man bei der Bundestagswahl wählen?
+! Ab 18 Jahren. Bei manchen Landtags- und Kommunalwahlen, etwa in Berlin und Brandenburg, darf man schon mit 16.
+? Jemand fotografiert den ausgefüllten Stimmzettel in der Wahlkabine. Welcher Grundsatz ist berührt?
+! Die geheime Wahl. Fotografieren und Filmen ist in der Wahlkabine verboten.
 ? Eine Partei bekommt 4,2 % der Zweitstimmen und gewinnt vier Wahlkreise. Zieht sie nach der derzeitigen Regel ein?
 ! Ja. Sie liegt zwar unter fünf Prozent, hat aber mindestens drei Wahlkreise gewonnen. Sie nimmt deshalb mit ihrem Zweitstimmenanteil an der Sitzverteilung teil und erhält deutlich mehr als vier Sitze.
 ? Berechne aus der Tabelle, wie viele Sitze CDU, CSU und SPD zusammen haben und ob das die Mehrheit ist.
@@ -830,6 +846,147 @@ Hilfe bieten Faktenchecks, etwa von *Correctiv*, der *dpa* oder dem *ARD-Faktenf
 - Nachricht und Kommentar :: Bericht über Tatsachen; gekennzeichnete Meinung
 - Umgekehrte Bildersuche :: Zeigt, wo ein Bild schon früher veröffentlicht wurde
 - Filterblase :: Man sieht vor allem Inhalte, die zur eigenen Meinung passen
+
+# Migration und Asyl
+id: migration-asyl
+bereich: Gesellschaft
+stufe: 7-12
+kurz: Warum Menschen wandern, wer Asyl bekommt, was Integration heißt und worüber gestritten wird.
+suche: Migration, Flucht, Asyl, Asylrecht, Genfer Flüchtlingskonvention, Push- und Pull-Faktoren, Integration, Einwanderung, Einwanderungsgeschichte, Einbürgerung, GEAS, Gastarbeiter
+verwandt: politik/grundrechte, geo/bevoelkerung, politik/eu-institutionen, geschichte/nachkriegszeit
+
+Rund jeder vierte Mensch in Deutschland hat eine Einwanderungsgeschichte. 2025 waren es 26,3 Prozent. So zählt das Statistische Bundesamt alle, die seit 1950 selbst eingewandert sind oder deren beide Eltern es sind.
+
+## Warum Menschen gehen
+
+| Push-Faktoren (drücken weg) | Pull-Faktoren (ziehen an) |
+|---|---|
+| Krieg, Verfolgung | Sicherheit, Rechtsstaat |
+| Armut, Arbeitslosigkeit | Arbeit, höherer Lohn |
+| Dürre, Naturkatastrophen | Bildung |
+| Diskriminierung | Familie und Freunde vor Ort |
+
+> Merke: Meist wirken mehrere Gründe zusammen. Die meisten Geflüchteten weltweit bleiben im eigenen Land oder in einem Nachbarland.
+
+## Nicht jede Migration ist Flucht
+
+- **EU-Bürger** dürfen in jedem EU-Land leben und arbeiten.
+- **Arbeits- und Bildungsmigration** aus anderen Staaten braucht ein Visum oder einen Aufenthaltstitel.
+- **Familiennachzug** ist unter Bedingungen möglich.
+- **Schutzsuchende** stellen einen Asylantrag.
+
+## Wer bekommt Schutz?
+
+- **Asyl nach Artikel 16a Grundgesetz:** *Politisch Verfolgte genießen Asylrecht.* Wer über einen sicheren Drittstaat einreist, kann sich darauf nicht berufen.
+- **Flüchtlingsschutz nach der Genfer Konvention von 1951:** bei Verfolgung wegen Religion, Nationalität, politischer Überzeugung, Zugehörigkeit zu einer sozialen Gruppe oder aus rassistischen Gründen
+- **Subsidiärer Schutz:** bei ernsthafter Gefahr, etwa Folter oder Krieg
+
+Über Anträge entscheidet das **BAMF**. Dagegen kann man klagen. Niemand darf in ein Land zurückgeschickt werden, in dem Folter droht.
+
+Seit dem **12. Juni 2026** gelten in der EU gemeinsame neue Regeln (**GEAS**): Verfahren schon an den Außengrenzen, schnellere Entscheidungen und ein Ausgleich zwischen den Staaten durch Aufnahme oder Geld. Befürworter erwarten mehr Ordnung, Kritiker befürchten Haftbedingungen und weniger Schutz.
+
+## Einwanderungsland Deutschland
+
+- nach 1945: rund 12 Millionen Flüchtlinge und Vertriebene
+- 1955 bis 1973: Anwerbung von *Gastarbeitern*, etwa aus Italien und der Türkei
+- seit den 1990er-Jahren: Spätaussiedler, Geflüchtete aus den Jugoslawienkriegen
+- 2015/16 viele Menschen aus Syrien, seit 2022 aus der Ukraine
+
+## Integration
+
+**Integration** heißt, dass alle am Leben teilhaben können: Sprache, Schule, Arbeit, Wohnen, Mitbestimmung. Sie verlangt etwas von Zugewanderten *und* von der Gesellschaft. **Assimilation** bedeutet dagegen völlige Anpassung, **Segregation** getrenntes Nebeneinander.
+
+> Tipp: Prüfe bei Zahlen immer, wer gemeint ist: Ausländer, Geflüchtete und Menschen mit Einwanderungsgeschichte sind drei verschiedene Gruppen.
+
+## Aufgaben
+? Push oder Pull? a) Krieg, b) gute Universitäten, c) Dürre, d) Verwandte im Zielland
+! a) Push, b) Pull, c) Push, d) Pull
+? Eine Spanierin zieht für einen Job nach Berlin. Braucht sie ein Visum?
+! Nein. Als EU-Bürgerin darf sie in jedem EU-Land wohnen und arbeiten.
+? Jemand flieht, weil er als Journalist die Regierung kritisiert hat. Auf welchen Grund kann er sich berufen?
+! Auf Verfolgung wegen seiner politischen Überzeugung.
+? Erkläre den Unterschied zwischen Integration und Assimilation.
+! Bei der Integration nehmen alle teil und dürfen ihre Kultur behalten, solange Gesetze gelten. Assimilation verlangt, die eigene Kultur aufzugeben.
+? Warum verteilen EU-Staaten die Verantwortung für Schutzsuchende?
+! Sonst müssten Länder an den Außengrenzen wie Italien oder Griechenland fast alles allein tragen.
+? *Deutschland braucht Zuwanderung.* Sammle ein Argument dafür und eins dagegen und nenne, was man prüfen müsste.
+! Dafür: Viele Ältere gehen in Rente, Fachkräfte fehlen. Dagegen: Wohnungen und Schulen sind vielerorts knapp. Prüfen müsste man, wie schnell Zugewanderte Arbeit finden und was der Ausbau kostet.
+
+## Karten
+- Push-Faktor :: Grund, der Menschen aus ihrer Heimat drängt
+- Pull-Faktor :: Grund, der ein Zielland anziehend macht
+- Artikel 16a Grundgesetz :: Asylrecht für politisch Verfolgte
+- Genfer Flüchtlingskonvention :: Abkommen von 1951, regelt, wer Flüchtling ist
+- BAMF :: Bundesamt für Migration und Flüchtlinge, entscheidet über Asylanträge
+- Integration :: Gleichberechtigte Teilhabe am gesellschaftlichen Leben
+
+# Soziale Ungleichheit
+id: soziale-ungleichheit
+bereich: Gesellschaft
+stufe: 8-12
+kurz: Einkommen, Bildung und Chancen: wie man Armut misst, woher Ungleichheit kommt und was man dagegen tun kann.
+suche: soziale Ungleichheit, Armut, Reichtum, relative Armut, Armutsgefährdung, Schichten, Milieus, Bildungschancen, Einkommen, Vermögen, Teilhabe, Gini-Koeffizient
+verwandt: politik/sozialstaat, philosophie/gerechtigkeit, politik/migration-asyl
+
+Zwei Kinder gehen in dieselbe Klasse. Eins hat ein eigenes Zimmer und Nachhilfe, das andere teilt sich ein Zimmer zu dritt. Beide schreiben denselben Test.
+
+## Was damit gemeint ist
+
+**Soziale Ungleichheit** besteht, wenn wertvolle Güter und Chancen dauerhaft ungleich verteilt sind. Vier Bereiche hängen eng zusammen: **Einkommen und Vermögen, Bildung, Beruf, Gesundheit**. Benachteiligend wirken können außerdem Geschlecht, Herkunft, Behinderung oder Alter.
+
+> Merke: *Verschieden* ist noch nicht *ungleich*. Lange Haare sind ein Unterschied. Schlechtere Chancen wegen des Namens sind Ungleichheit.
+
+## Arm in einem reichen Land
+
+| | absolute Armut | relative Armut |
+|---|---|---|
+| Bedeutung | das Nötigste zum Überleben fehlt | deutlich weniger als in der Gesellschaft üblich |
+| Messung | fester Betrag pro Tag | weniger als 60 Prozent des mittleren Einkommens |
+
+In Deutschland waren 2025 nach vorläufigen Zahlen **16,1 Prozent** der Menschen **armutsgefährdet**, rund 13,3 Millionen. Die Grenze lag für Alleinlebende bei 1.446 € netto im Monat. Besonders oft betroffen sind Alleinerziehende, Alleinlebende und Arbeitslose.
+
+> Fehler: Die Quote misst **Einkommensungleichheit**, nicht direkt Not. Würden alle doppelt so viel verdienen, bliebe sie gleich.
+
+Vermögen, also Häuser, Firmen oder Erspartes, ist noch viel ungleicher verteilt als Einkommen.
+
+## Modelle der Gesellschaft
+
+- **Schichten:** Einteilung nach Einkommen, Bildung und Beruf in oben, Mitte und unten
+- **Milieus:** Gruppen mit ähnlicher Lage *und* ähnlichen Werten und Lebensstilen
+
+## Bildung als Schlüssel
+
+In Deutschland hängt der Schulerfolg stark vom Elternhaus ab. Gründe sind zum Beispiel Bücher und Hilfe zu Hause, Geld für Nachhilfe, Erwartungen von Eltern und Lehrkräften und die frühe Aufteilung auf Schulformen.
+
+## Was tun?
+
+- **Umverteilen:** progressive Steuern, Kindergeld, Grundsicherung
+- **Chancen verbessern:** gute Kitas, Ganztagsschulen, Lernmittelfreiheit, BAföG
+- **Schützen:** Mindestlohn, Gesetze gegen Diskriminierung
+
+Strittig ist das Maß. Die einen betonen, Unterschiede spornten an. Die anderen sagen, zu große Unterschiede zerstörten Zusammenhalt und Chancen.
+
+## Aufgaben
+? Absolute oder relative Armut? a) Eine Familie hat kein sauberes Trinkwasser. b) Ein Kind kann aus Geldmangel nie mit auf Klassenfahrt.
+! a) absolute, b) relative Armut
+? Nenne drei Bereiche, in denen sich soziale Ungleichheit zeigt.
+! Zum Beispiel Einkommen, Bildung und Gesundheit.
+? Das mittlere Einkommen Alleinlebender beträgt 2.400 €. Ab wann gilt jemand als armutsgefährdet?
+! Unter $0{,}6 \cdot 2400 = 1440$ €.
+? Was erklärt das Milieumodell besser als das Schichtmodell?
+! Warum Menschen mit gleichem Einkommen ganz verschieden leben, wählen und einkaufen. Es bezieht Werte und Lebensstil ein.
+? Beschreibe einen Kreislauf, in dem sich Armut vererben kann.
+! Wenig Geld, enge Wohnung und wenig Unterstützung, schlechterer Abschluss, schlechter bezahlte Arbeit, wieder wenig Geld. Durchbrechen lässt er sich etwa mit guter Förderung in Kita und Schule.
+? Soll Nachhilfe für alle kostenlos sein? Begründe mit zwei Gerechtigkeitsbegriffen.
+! Chancengerechtigkeit spricht dafür, weil Kinder unabhängig vom Geld der Eltern lernen können. Bedarfsgerechtigkeit spricht eher dafür, gezielt die zu fördern, die es brauchen, statt allen dasselbe zu geben.
+
+## Karten
+- Soziale Ungleichheit :: Dauerhaft ungleiche Verteilung wertvoller Güter und Chancen
+- Absolute Armut :: Das Nötigste zum Überleben fehlt
+- Armutsgefährdet :: Weniger als 60 % des mittleren Einkommens
+- Milieu :: Gruppe mit ähnlicher Lebenslage und ähnlichen Werten
+- Soziale Mobilität :: Auf- oder Abstieg zwischen gesellschaftlichen Positionen
+- Progressive Steuer :: Höhere Einkommen zahlen einen höheren Prozentsatz
 
 # Der Sozialstaat
 id: sozialstaat

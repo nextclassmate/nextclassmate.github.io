@@ -209,6 +209,157 @@ Genauso funktionieren die Zusammensetzungen: *something, somebody, somewhere* un
 - some oder any beim Angebot? :: some: *Would you like some tea?*
 - ein Rat :: a piece of advice
 
+# Plural, Genitiv und Pronomen
+id: plurals-possessives
+bereich: Grammatik
+stufe: 5-6
+kurz: Mehrzahl bilden, Besitz mit ’s und of ausdrücken und my, mine, me richtig einsetzen.
+suche: plural, possessive, genitive, s-Genitiv, of-phrase, pronouns, my, mine, me, irregular plural, children, their, there, its, it’s, this, these
+verwandt: englisch/some-any-much-many, englisch/questions-negation, englisch/word-order
+
+*My sisters friends dogs.* Ohne die kleinen Striche weiß niemand, wem die Hunde gehören.
+
+## Plural
+
+| Regel | Beispiel |
+|---|---|
+| + s | dog, dogs |
+| nach s, x, ch, sh: + es | bus, buses; box, boxes |
+| Konsonant + y: ies | baby, babies (aber: boy, boys) |
+| f oder fe: oft ves | knife, knives |
+| unregelmäßig | man, men; child, children; foot, feet; mouse, mice |
+| unverändert | sheep, fish |
+
+> Fehler: *Informations*, *homeworks* und *furnitures* gibt es nicht. Diese Wörter haben keinen Plural: *some information*, *two pieces of furniture*.
+
+## Besitz
+
+- **Person im Singular:** ’s, *Tom’s bike*
+- **Plural auf s:** nur ’, *my parents’ car*
+- **Plural ohne s:** ’s, *the children’s room*
+- **Dinge:** meist mit *of*, *the door of the house*
+
+> Merke: *my friend’s dog*: ein Freund. *my friends’ dog*: mehrere Freunde.
+
+## Pronomen
+
+| Subjekt | Objekt | Begleiter | allein stehend |
+|---|---|---|---|
+| I | me | my | mine |
+| you | you | your | yours |
+| he | him | his | his |
+| she | her | her | hers |
+| it | it | its | |
+| we | us | our | ours |
+| they | them | their | theirs |
+
+*This is my pen. It’s mine. Give it to me.*
+
+*They* benutzt man auch für eine einzelne Person, wenn man ihr Geschlecht nicht nennt: *Someone forgot their bag.*
+
+## This, that, these, those
+
+Nah: *this* (eins), *these* (mehrere). Weiter weg: *that*, *those*.
+
+> Fehler: **it’s** heißt *it is*. **its** heißt *sein, ihr*. Test: Kannst du *it is* einsetzen? Dann mit Apostroph.
+
+## Aufgaben
+? Bilde den Plural: city, watch, day, tooth, wife.
+! cities, watches, days, teeth, wives
+? Setze den Apostroph: *my brothers room* (ein Bruder), *the girls team* (viele Mädchen)
+! my brother’s room, the girls’ team
+? its oder it’s? *The cat is washing … face. … very funny.*
+! its face, It’s very funny
+? Ersetze: *This is Emma’s book.* → *This is … book. It’s …*
+! her book, It’s hers
+? their, there oder they’re? *… going to … house over …*
+! They’re going to their house over there.
+? Übersetze: *Die Namen der Kinder stehen auf der ersten Seite des Buches.*
+! The children’s names are on the first page of the book.
+? Finde drei Fehler: *Those womans car is new. There very happy with it.*
+! Those women’s car is new. They’re very happy with it. (Plural women, Apostroph, They’re)
+
+## Karten
+- Plural von child :: children
+- Plural von baby :: babies
+- it’s :: it is oder it has
+- its :: sein, ihr (Besitz bei Dingen und Tieren)
+- das Auto meiner Eltern :: my parents’ car
+- Das ist meins. :: It’s mine.
+- those :: jene, weiter weg, Mehrzahl
+
+# Wortstellung im Satz
+id: word-order
+bereich: Grammatik
+stufe: 5-8
+kurz: Subjekt, Verb, Objekt: Zeit, Ort und Häufigkeit im englischen Satz an die richtige Stelle setzen.
+suche: word order, SVO, Satzstellung, adverbs of frequency, place and time, always, never, Straßenverkehrsordnung, inversion, emphasis
+verwandt: englisch/questions-negation, englisch/simple-present-present-progressive, englisch/adjectives-adverbs
+
+Deutsch: *Gestern habe ich im Park einen Fuchs gesehen.* Englisch: *Yesterday I saw a fox in the park.* Das Verb klebt am Subjekt, das Objekt am Verb.
+
+## Die Grundregel
+
+$$ \text{Subject} + \text{Verb} + \text{Object} $$
+
+Merkhilfe: **S**traßen**v**erkehrs**o**rdnung.
+
+> Merke: Zwischen Verb und Objekt darf nichts stehen. *I like very much pizza* ist falsch, *I like pizza very much* richtig.
+
+Auch nach einem vorangestellten Wort bleibt die Reihenfolge: *Today **I am** tired.* Nicht *Today am I tired*.
+
+## Ort vor Zeit
+
+Am Satzende: **place before time**, wie im Alphabet P vor T.
+
+*We played football **in the garden yesterday**.*
+
+Die Zeit darf auch ganz an den Anfang: *Yesterday we played football in the garden.*
+
+## Häufigkeit
+
+*always, usually, often, sometimes, never* stehen
+
+- **vor** dem Vollverb: *She **often reads** comics.*
+- **nach** *be*: *He **is never** late.*
+- **nach** dem ersten Hilfsverb: *I **have never** been to York.*
+
+Längere Angaben wie *every day* und *twice a week* stehen am Ende.
+
+## Nebensätze
+
+Im Englischen ändert sich nichts: *I stayed at home because I **was** ill.* Im Deutschen wandert das Verb ans Ende, im Englischen nie.
+
+## Umstellung zur Betonung
+
+Beginnt ein Satz mit *never*, *rarely*, *not only* oder *hardly*, dreht sich die Reihenfolge wie in einer Frage: *Never **have I seen** such a mess.* Das klingt gehoben und passt in Aufsätze der Oberstufe.
+
+> Tipp: Deutsche Sätze erst zerlegen: Wer? Tut? Was? Wo? Wann? Dann in dieser Reihenfolge schreiben.
+
+## Aufgaben
+? Ordne: *plays / every Friday / she / tennis*
+! She plays tennis every Friday.
+? Ordne: *in Berlin / we / last week / were*
+! We were in Berlin last week.
+? Setze *always* ein: *My dad is tired on Mondays.*
+! My dad is always tired on Mondays.
+? Verbessere: *Tomorrow go we to the cinema.*
+! Tomorrow we are going to the cinema.
+? Verbessere: *I know that he very well English speaks.*
+! I know that he speaks English very well.
+? Übersetze: *Abends hört mein Bruder oft in seinem Zimmer Musik.*
+! In the evening my brother often listens to music in his room.
+? Beginne mit *Never before*: *I had never felt so alone before.*
+! Never before had I felt so alone.
+
+## Karten
+- Grundreihenfolge :: Subject, Verb, Object
+- Ort oder Zeit zuerst (am Satzende)? :: Place before time
+- often mit Vollverb :: Vor dem Vollverb: She often reads
+- often mit be :: Nach be: He is often late
+- Wortstellung im Nebensatz :: Bleibt gleich: because I was ill
+- Never have I seen … :: Inversion zur Betonung
+
 # Adjektive steigern, Adverbien bilden
 id: adjectives-adverbs
 bereich: Grammatik
@@ -516,6 +667,84 @@ Die meisten Modalverben gibt es nicht in allen Zeiten. Dann brauchst du einen Er
 - should :: sollte, ein Rat
 - Form nach einem Modalverb :: Grundform ohne to
 
+# Phrasal verbs und falsche Freunde
+id: phrasal-verbs
+bereich: Grammatik
+stufe: 7-11
+kurz: Verben mit kleinen Wörtern verstehen, richtig trennen und die häufigsten Übersetzungsfallen vermeiden.
+suche: phrasal verbs, false friends, falsche Freunde, look after, give up, become, get, put off, turn down, idioms, collocations, make, do, Wortschatz
+verwandt: englisch/mediation, englisch/modalverben, englisch/comment-essay
+
+*I become a steak* sagt im Restaurant nur jemand, der gleich gegrillt wird.
+
+## Was ist ein phrasal verb?
+
+Verb + kleines Wort ergibt eine **neue Bedeutung**:
+
+| Grundverb | Phrasal verbs |
+|---|---|
+| look | look **after** (sich kümmern), look **for** (suchen), look **forward to** (sich freuen auf), look **up** (nachschlagen) |
+| give | give **up** (aufgeben), give **away** (verschenken, verraten) |
+| get | get **up** (aufstehen), get **on with** (sich verstehen), get **over** (hinwegkommen) |
+| turn | turn **on, off** (ein-, ausschalten), turn **down** (ablehnen, leiser stellen) |
+| put | put **on** (anziehen), put **off** (verschieben), put **up with** (sich gefallen lassen) |
+| take | take **off** (ausziehen, abheben), take **after** (nach jemandem kommen) |
+
+## Trennbar oder nicht?
+
+- **Trennbar:** *Turn off the light* oder *Turn the light off.*
+- Mit Pronomen **muss** es in die Mitte: *Turn **it** off.* Nicht *turn off it*.
+- **Untrennbar:** *Look after the dog. Look after it.*
+
+> Merke: Nach *look forward to* steht die ing-Form: *I look forward to **seeing** you.*
+
+## False friends
+
+| Englisch | heißt | nicht | dafür sagt man |
+|---|---|---|---|
+| become | werden | bekommen | get |
+| actual | tatsächlich | aktuell | current |
+| eventually | schließlich | eventuell | possibly |
+| sensible | vernünftig | sensibel | sensitive |
+| gift | Geschenk | Gift | poison |
+| chef | Koch | Chef | boss |
+| gymnasium | Turnhalle | Gymnasium | secondary school, grammar school |
+| brave | mutig | brav | well-behaved |
+| spend | ausgeben, verbringen | spenden | donate |
+
+## Make oder do?
+
+- **make:** etwas entsteht: *make a cake, a mistake, a decision, noise*
+- **do:** Tätigkeit, Pflicht: *do homework, sport, the dishes, a favour*
+
+> Tipp: Lerne ganze Sätze, nicht Einzelwörter. In formellen Texten ersetzt oft ein Verb den Ausdruck: *put off* wird *postpone*, *find out* wird *discover*.
+
+## Aufgaben
+? Übersetze: *Zieh deine Schuhe aus!*
+! Take off your shoes! (Take your shoes off!)
+? Ersetze das Objekt durch ein Pronomen: *She turned down the offer.*
+! She turned it down.
+? Was sagt die Person wirklich? *My brother is a very sensible boy.*
+! Mein Bruder ist ein sehr vernünftiger Junge.
+? make oder do? … a mistake, … your homework, … an effort, … the shopping
+! make, do, make, do
+? Übersetze: *Ich habe zum Geburtstag ein Fahrrad bekommen. Eventuell wird es morgen geliefert.*
+! I got a bike for my birthday. It may be delivered tomorrow. (Nicht *became* und nicht *eventually*)
+? Setze ein: *I can’t put … … this noise any longer.*
+! up with
+? Formuliere förmlicher: *They put off the meeting and looked into the problem.*
+! They postponed the meeting and investigated the problem.
+
+## Karten
+- look after :: sich kümmern um
+- give up :: aufgeben
+- put off :: verschieben
+- turn down :: ablehnen, leiser stellen
+- bekommen auf Englisch :: get, receive
+- eventually :: schließlich, am Ende
+- sensible :: vernünftig
+- look forward to :: sich freuen auf, danach -ing
+
 # If-Sätze: Bedingungen ausdrücken
 id: if-saetze
 bereich: Grammatik
@@ -753,6 +982,84 @@ Hier nimmst du eine Person und den Infinitiv mit *to*: *Open the window!* wird z
 - Befehl in der indirekten Rede :: *told/asked* + Person + *(not) to* + Grundform
 - yesterday, tomorrow in der indirekten Rede :: *the day before*, *the next day*
 
+# Past perfect und alle Zeiten im Überblick
+id: tenses-overview
+bereich: Grammatik
+stufe: 8-11
+kurz: Das past perfect verwenden und alle englischen Zeiten auf einer Tabelle vergleichen.
+suche: past perfect, past progressive, tenses, Zeiten, Zeitformen, present perfect progressive, had done, by the time, signal words, irregular verbs, unregelmäßige Verben
+verwandt: englisch/simple-past-present-perfect, englisch/future-forms, englisch/reported-speech, englisch/simple-present-present-progressive
+
+*When I arrived, she left.* Wir haben uns gesehen. *When I arrived, she had left.* Haben wir nicht. Ein *had* entscheidet.
+
+## Past perfect
+
+**had + past participle**: *had seen, had gone, had worked*
+
+Es zeigt, dass etwas **vor** einem anderen Ereignis der Vergangenheit geschah.
+
+> Beispiel: *The film **had** already **started** when we got to the cinema.*
+
+Signalwörter: *after, before, by the time, already, just, until*. Bei klarer Reihenfolge genügt oft das simple past.
+
+## Past progressive
+
+**was/were + -ing**: Etwas war gerade im Gange, als etwas anderes passierte. *I **was reading** when the phone **rang**.*
+
+## Der Überblick
+
+| | simple | progressive | perfect | perfect progressive |
+|---|---|---|---|---|
+| **past** | I worked | I was working | I had worked | I had been working |
+| **present** | I work | I am working | I have worked | I have been working |
+| **future** | I will work | I will be working | I will have worked | I will have been working |
+
+Was die Spalten bedeuten:
+
+- **simple:** Tatsache, Gewohnheit, abgeschlossen
+- **progressive:** gerade im Verlauf
+- **perfect:** davor geschehen, mit Bezug auf später
+- **perfect progressive:** davor begonnen, die *Dauer* ist wichtig
+
+> Merke: *I **have lived** here for ten years*: Ich wohne noch hier. *I **lived** here for ten years*: Das ist vorbei.
+
+## Unregelmäßige Verben in Gruppen
+
+| Muster | Beispiele |
+|---|---|
+| alle gleich | cut, cut, cut; put, put, put |
+| zwei gleich | buy, bought, bought; teach, taught, taught |
+| i, a, u | sing, sang, sung; begin, began, begun |
+| o, e, en | break, broke, broken; write, wrote, written |
+| Einzelgänger | go, went, gone; be, was/were, been |
+
+> Fehler: *When I had come home, I had eaten.* Nur das frühere Ereignis steht im past perfect: *After I had come home, I ate.*
+
+## Aufgaben
+? Nenne die drei Formen: take, think, swim, know.
+! take, took, taken; think, thought, thought; swim, swam, swum; know, knew, known
+? Setze ein: *After she (finish) … her homework, she (go) … out.*
+! had finished, went
+? *While we (have) … dinner, the lights (go) … out.*
+! were having, went
+? Was ist der Unterschied? *He was crying when I came. He cried when I came.*
+! Erster Satz: Er weinte schon vorher. Zweiter Satz: Er fing an, als oder weil ich kam.
+? *She (learn) … English for six years and still loves it.*
+! has been learning (oder has learned)
+? *By the time we got there, they (wait) … for two hours.*
+! had been waiting
+? Verbessere: *I have seen him yesterday. He was looked tired because he has worked all night.*
+! I saw him yesterday. He looked tired because he had worked (had been working) all night.
+
+## Karten
+- Bildung des past perfect :: had + past participle
+- Verwendung des past perfect :: Etwas geschah vor einem anderen Ereignis der Vergangenheit
+- Past progressive :: was/were + -ing, Handlung war im Verlauf
+- go :: went, gone
+- begin :: began, begun
+- buy :: bought, bought
+- by the time :: bis, als (Signal für past perfect)
+
 # Gerund oder Infinitive
 id: gerund-infinitive
 bereich: Grammatik
@@ -904,6 +1211,80 @@ Präpositionen rücken im normalen Englisch ans Ende: *the people I work **with*
 - Present Participle, Past Participle: Bedeutung :: aktiv: *a barking dog*; passiv: *a broken window*
 - Nachdem er gegessen hatte, ging er. (Partizip) :: *Having eaten, he left.*
 - Dangling participle :: Partizip, das sich nicht auf das Subjekt des Hauptsatzes bezieht. Ein Fehler.
+
+# Emails und Briefe schreiben
+id: emails-letters
+bereich: Schreiben
+stufe: 6-10
+kurz: Persönliche und förmliche Mails auf Englisch aufbauen, mit passender Anrede, Ton und Schluss.
+suche: email, letter, formal, informal, application, Bewerbung, Dear Sir or Madam, Yours sincerely, complaint, enquiry, Brief, letter to the editor, cover letter, CV
+verwandt: englisch/mediation, englisch/comment-essay, wirtschaft/bewerbung
+
+*Hey, gimme the job!* ist verständlich. Den Job bekommst du damit nicht.
+
+## Persönlich oder förmlich?
+
+| | informal | formal |
+|---|---|---|
+| Anrede | Hi Sam, / Dear Sam, | Dear Ms Green, / Dear Sir or Madam, |
+| Kurzformen | I’m, don’t | I am, do not |
+| Wortwahl | get, great, sorry | receive, excellent, apologise |
+| Bitte | Can you …? | I would be grateful if you could … |
+| Schluss | Love, / Best wishes, | Yours sincerely, / Kind regards, |
+
+> Merke: Kennst du den Namen: *Dear Ms Green* und *Yours sincerely*. Kennst du ihn nicht: *Dear Sir or Madam* und *Yours faithfully* (britisch).
+
+Nach der Anrede beginnt der erste Satz im Englischen **groß**, auch nach einem Komma.
+
+## Aufbau einer förmlichen Mail
+
+1. **Subject:** kurz und genau, *Question about summer course*
+2. **Grund:** *I am writing to ask about …*
+3. **Einzelheiten:** ein Gedanke pro Absatz
+4. **Bitte oder nächster Schritt:** *Could you please send me …?*
+5. **Schluss:** *I look forward to hearing from you.*
+
+## Nützliche Sätze
+
+- *Thank you for your email.*
+- *I am interested in …*
+- *Unfortunately, the headphones do not work.*
+- *I would like a refund* (Geld zurück) *or a replacement* (Ersatz).
+- *Please find attached my CV.*
+
+## Persönliche Mail
+
+Frag nach dem anderen, erzähle etwas, geh auf Fragen ein: *How are you? Guess what happened last week! Write back soon.*
+
+## Bewerbung auf Englisch
+
+Der **CV** ist tabellarisch, das Neueste oben. In Großbritannien und den USA lässt man Foto, Alter und Familienstand weg. Der **cover letter** beantwortet: Warum diese Stelle? Warum ich? Mit Beleg: *I have looked after my two cousins every Friday for a year.*
+
+> Fehler: *I look forward to **hear** from you.* Richtig ist *to **hearing***. Und *Mrs* ist nur für verheiratete Frauen, *Ms* passt immer.
+
+> Tipp: Lies die Aufgabe und hake jeden geforderten Punkt ab. Fehlt einer, kostet das mehr als ein Kommafehler.
+
+## Aufgaben
+? Formell oder informell? a) *I would like to enquire about …* b) *What’s up?*
+! a) formell, b) informell
+? Welcher Schluss passt zu *Dear Mr Khan*?
+! Yours sincerely,
+? Mach förmlicher: *Can you send me some info?*
+! Could you please send me some information? Oder: I would be grateful if you could send me some information.
+? Mach förmlicher: *I want my money back. The phone’s broken.*
+! I would like a refund as the phone does not work.
+? Finde zwei Fehler: *Dear Mrs Brown, i am writing to ask about the job. I look forward to hear from you.*
+! *I* groß und *to hearing*. (Ist ihr Familienstand unbekannt, wäre auch *Ms* besser.)
+? Schreibe den Einstieg einer Bewerbung für einen Ferienjob in einem Café in Leeds (zwei Sätze).
+! Zum Beispiel: I am writing to apply for the summer job at your café which I saw on your website. I am 16 years old, I enjoy working with people and I have already helped at our school café.
+
+## Karten
+- Förmliche Anrede ohne Namen :: Dear Sir or Madam,
+- Schluss bei bekanntem Namen :: Yours sincerely,
+- I look forward to … :: hearing from you
+- refund :: Rückerstattung
+- Please find attached … :: Im Anhang finden Sie …
+- CV :: Lebenslauf (amerikanisch: résumé)
 
 # Textanalyse auf Englisch schreiben
 id: textanalyse-englisch
@@ -1317,6 +1698,216 @@ Der Sprecher stellt einen Vergleich vor und verwirft ihn sofort: Der Sommer ist 
 - First Folio :: Sammelausgabe von 1623 mit 36 Stücken
 - word scenery :: Ort, Zeit und Stimmung werden durch Sprache statt Kulisse geschaffen
 - thou, thee, thy :: du, dich/dir, dein
+
+# The United Kingdom
+id: united-kingdom
+bereich: Landeskunde
+stufe: 5-10
+kurz: Die vier Landesteile, London, König und Parlament, Schule und Alltag in Großbritannien kennen.
+suche: United Kingdom, Great Britain, England, Scotland, Wales, Northern Ireland, London, Parliament, King, Brexit, school uniform, Union Jack, Edinburgh, House of Commons, Schottland, Westminster
+verwandt: englisch/british-empire-commonwealth, englisch/shakespeare-sonett, englisch/usa
+
+Sag in Edinburgh nie, wie schön *England* ist. Du bist in Schottland.
+
+## One state, four parts
+
+| Teil | Hauptstadt | Symbol |
+|---|---|---|
+| England | London | Rose |
+| Scotland | Edinburgh | Distel (*thistle*) |
+| Wales | Cardiff | Drache, Lauch |
+| Northern Ireland | Belfast | Kleeblatt (*shamrock*) |
+
+- **Great Britain:** die große Insel, also England, Schottland und Wales
+- **United Kingdom (UK):** Great Britain und Nordirland, rund 69 Millionen Menschen
+- **Republic of Ireland:** ein eigener Staat, Hauptstadt Dublin
+
+## Who rules?
+
+- **King Charles III** ist seit 2022 Staatsoberhaupt. Er repräsentiert, regiert aber nicht.
+- Das **Parliament** in Westminster hat zwei Kammern: das gewählte **House of Commons** mit 650 Abgeordneten und das **House of Lords**, das nicht gewählt wird.
+- Der **Prime Minister** führt die Regierung.
+- **Wahlrecht:** *first past the post*. In jedem Wahlkreis gewinnt, wer die meisten Stimmen hat. Kleine Parteien kommen so schwer ins Parlament.
+- **Devolution:** Schottland, Wales und Nordirland haben eigene Parlamente für viele Bereiche.
+
+## Brexit
+
+2016 stimmten rund 52 Prozent für den Austritt aus der EU, am 31. Januar 2020 trat das UK aus. Schottland und Nordirland hatten mehrheitlich für den Verbleib gestimmt. Beim schottischen Referendum 2014 waren rund 55 Prozent gegen die Unabhängigkeit.
+
+## Everyday life
+
+- Links fahren, in Pfund (*pounds and pence*) zahlen
+- Viele Schulen haben **uniforms** und *assembly*. Mit 16 schreibt man **GCSEs**, mit 18 **A-levels**.
+- Typische Mahlzeiten: *full English breakfast*, *Sunday roast*, *curry*
+- **Bonfire Night** am 5. November erinnert daran, dass Guy Fawkes 1605 das Parlament nicht sprengen konnte.
+
+> Tipp: Höflichkeit zählt: *Could I …, please?* und *Sorry* hört man ständig.
+
+> Fehler: *The UK has no constitution.* Es hat eine, aber sie steht nicht in *einem* Dokument, sondern in Gesetzen, Urteilen und Gewohnheiten.
+
+## Aufgaben
+? Which countries belong to Great Britain?
+! England, Scotland and Wales.
+? What is the capital of Wales?
+! Cardiff
+? What is the difference between the King and the Prime Minister?
+! The King is the head of state and has a symbolic role. The Prime Minister leads the government and makes political decisions.
+? A party gets 12% of the votes nationwide but only 5 of 650 seats. How is that possible?
+! With *first past the post* only the winner in each constituency gets a seat. A party can come second or third everywhere and win almost nothing.
+? What exams do students take at 16 and at 18 in England?
+! GCSEs at 16 and A-levels at 18.
+? Give one argument for and one against Scottish independence.
+! For: Scotland could decide everything itself, for example rejoin the EU. Against: strong economic ties with England and an uncertain currency.
+
+## Karten
+- United Kingdom :: Great Britain and Northern Ireland
+- Great Britain :: England, Scotland, Wales
+- capital of Scotland :: Edinburgh
+- House of Commons :: Gewählte Kammer, 650 Abgeordnete
+- first past the post :: Mehrheitswahl: wer im Wahlkreis vorn liegt, gewinnt den Sitz
+- devolution :: Übertragung von Macht an Schottland, Wales, Nordirland
+- 5 November :: Bonfire Night, Guy Fawkes
+
+# The United States
+id: usa
+bereich: Landeskunde
+stufe: 7-12
+kurz: Bundesstaaten, Verfassung, Präsidentenwahl und wichtige Stationen der Geschichte der USA.
+suche: USA, United States, Congress, Senate, President, Supreme Court, checks and balances, electoral college, constitution, Bill of Rights, federalism, Native Americans, New York, Thanksgiving, gun laws
+verwandt: englisch/american-dream, englisch/civil-rights, geschichte/amerikanische-revolution
+
+Man kann in den USA Millionen Stimmen mehr bekommen und die Präsidentenwahl trotzdem verlieren. 2016 ist genau das passiert.
+
+## The country
+
+50 Bundesstaaten, Hauptstadt **Washington, D.C.**, rund 340 Millionen Menschen. Von der Ost- zur Westküste liegen vier Zeitzonen, mit Alaska und Hawaii sind es sechs.
+
+## Checks and balances
+
+Die Verfassung von **1787** verteilt die Macht auf drei Gewalten, die sich gegenseitig bremsen:
+
+| Gewalt | Wer? | Kann zum Beispiel |
+|---|---|---|
+| Legislative | **Congress:** Senate (100) und House of Representatives (435) | Gesetze beschließen, ein Veto mit Zweidrittelmehrheit überstimmen, den Präsidenten anklagen (*impeachment*) |
+| Exekutive | **President** | Veto einlegen, Richter vorschlagen, Truppen befehligen |
+| Judikative | **Supreme Court**, neun Richter auf Lebenszeit | Gesetze für verfassungswidrig erklären |
+
+Die ersten zehn Zusätze heißen **Bill of Rights** (1791). Der erste schützt Religion, Rede und Presse. Um den zweiten, das Waffenrecht, wird heftig gestritten.
+
+## How to become President
+
+1. **Primaries und Caucuses:** Die Parteien wählen ihre Kandidaten.
+2. **Election Day:** alle vier Jahre, Dienstag nach dem ersten Montag im November
+3. **Electoral College:** 538 Wahlleute, **270** sind nötig. In fast allen Staaten bekommt der Sieger alle Stimmen des Staates.
+
+Deshalb kämpfen Kandidaten vor allem in den **swing states**. Ein Präsident darf höchstens zweimal gewählt werden. Die großen Parteien sind **Democrats** und **Republicans**.
+
+## Short history
+
+- **vor 1492:** Millionen **Native Americans** leben auf dem Kontinent. Krankheiten, Kriege und Vertreibung kosten sehr viele das Leben. Auf dem *Trail of Tears* in den 1830ern starben Tausende.
+- **1776** Declaration of Independence
+- **1861 bis 1865** Civil War, danach Ende der Sklaverei
+- **20. Jahrhundert** Weltmacht, Kalter Krieg
+- **2001** Anschläge vom 11. September
+
+> Fehler: *America* und *USA* gleichsetzen. Auch Kanada, Mexiko und Brasilien liegen in Amerika.
+
+> Tipp: Bei Diskussionen hilft die Frage: Entscheidet das der Bund oder der Staat? Todesstrafe, Schule und Abtreibung sind je nach Staat verschieden geregelt.
+
+## Aufgaben
+? What are the two houses of Congress?
+! The Senate and the House of Representatives.
+? How many electoral votes does a candidate need to win?
+! 270 of 538
+? Why do candidates visit swing states so often?
+! The result there is open. The other states are usually safe for one party, so campaigning there changes little.
+? How can a candidate win the popular vote but lose the election?
+! Large majorities in a few states count no more than narrow ones. Narrow wins in many states bring more electors.
+? The President wants a law that Congress rejects. What does *checks and balances* mean here?
+! The President cannot pass the law alone. Congress makes laws, and courts can stop orders that break the constitution.
+? Should the Electoral College be abolished? Give one argument for each side.
+! For: every vote should count the same. Against: it forces candidates to win support in different states, and smaller states keep some weight.
+
+## Karten
+- checks and balances :: Die drei Gewalten kontrollieren sich gegenseitig
+- Electoral College :: 538 Wahlleute, 270 sind für den Sieg nötig
+- Congress :: Senate (100) und House of Representatives (435)
+- Bill of Rights :: Erste zehn Verfassungszusätze, 1791
+- swing state :: Staat mit offenem Wahlausgang
+- impeachment :: Anklage eines Präsidenten durch das Repräsentantenhaus
+- Trail of Tears :: Vertreibung von Native Americans in den 1830er-Jahren
+
+# From Slavery to Civil Rights
+id: civil-rights
+bereich: Landeskunde
+stufe: 9-12
+kurz: Sklaverei, Rassentrennung, Rosa Parks und Martin Luther King bis Black Lives Matter.
+suche: civil rights movement, slavery, Martin Luther King, Rosa Parks, segregation, Jim Crow, African Americans, I have a dream, Malcolm X, Black Lives Matter, Little Rock, Emancipation, racism
+verwandt: englisch/usa, englisch/american-dream, englisch/stilmittel-englisch, music/jazz
+
+1. Dezember 1955, Montgomery, Alabama. Eine Schwarze Frau soll im Bus aufstehen, damit ein Weißer sitzen kann. Rosa Parks bleibt sitzen.
+
+## Timeline
+
+| Jahr | Ereignis |
+|---|---|
+| 1619 | Erste Afrikaner werden nach Virginia verschleppt. |
+| 1861 bis 1865 | Civil War |
+| 1865 | 13. Zusatzartikel: Sklaverei verboten |
+| 1896 | *Plessy v. Ferguson*: „separate but equal“ ist erlaubt. |
+| 1954 | *Brown v. Board of Education*: Trennung in Schulen verfassungswidrig |
+| 1955/56 | Montgomery Bus Boycott |
+| 1957 | **Little Rock Nine**: Neun Schüler brauchen Soldaten, um zur Schule zu gehen. |
+| 1963 | March on Washington, *I have a dream* |
+| 1964 | **Civil Rights Act** verbietet Diskriminierung. |
+| 1965 | **Voting Rights Act** schützt das Wahlrecht. |
+| 1968 | Martin Luther King wird ermordet. |
+
+## Jim Crow
+
+Nach dem Ende der Sklaverei erließen Südstaaten Gesetze, die Schwarze und Weiße trennten: in Schulen, Bussen, Restaurants. Steuern und Lesetests hielten Schwarze vom Wählen ab. Lynchmorde blieben meist ungestraft.
+
+## Two ways
+
+- **Martin Luther King** setzte auf **gewaltlosen Widerstand**: Boykott, Sitzstreik, Marsch. Das Ziel war *integration*.
+- **Malcolm X** forderte Stolz, Selbstbestimmung und das Recht, sich *„by any means necessary“* zu wehren. Nach einer Reise nach Mekka 1964 äußerte er sich offener gegenüber Weißen. 1965 wurde er ermordet.
+
+> Fehler: Rosa Parks war nicht einfach müde. Sie war seit Jahren Aktivistin. Der Boykott war organisiert und dauerte 381 Tage.
+
+## I have a dream
+
+King spricht vor dem Lincoln Memorial wie ein Prediger: Er wiederholt Satzanfänge (**anaphora**), stellt Gegensätze gegenüber (**antithesis**) und zitiert Bibel und Unabhängigkeitserklärung. So zeigt er, dass Amerika sein eigenes Versprechen brechen würde.
+
+## And today?
+
+2008 wurde Barack Obama zum ersten Schwarzen Präsidenten gewählt. Trotzdem bleiben Unterschiede bei Einkommen, Vermögen und Haftstrafen groß. Nach dem Tod von George Floyd 2020 gingen unter dem Motto **Black Lives Matter** Millionen auf die Straße.
+
+> Tipp: Sprich auf Englisch von *Black people* oder *African Americans*. *Colored* und *Negro* stehen nur in alten Quellen, zitiere sie mit Abstand.
+
+## Aufgaben
+? What did Rosa Parks refuse to do?
+! She refused to give up her seat on a bus to a white passenger.
+? What did the Civil Rights Act of 1964 change?
+! It made discrimination because of race, colour, religion, sex or national origin illegal, for example in public places and at work.
+? Explain *separate but equal* and why it was a lie.
+! The law allowed separate facilities if they were equal. In reality those for Black people were much worse, and separation itself treats people as inferior.
+? Why was the bus boycott effective?
+! Most passengers were Black, so the company lost a lot of money. In the end the Supreme Court declared bus segregation unconstitutional.
+? Compare King and Malcolm X in two sentences.
+! King wanted integration through nonviolent protest. Malcolm X stressed Black pride and self-defence and doubted that white society would change by itself.
+? Why did King quote the Declaration of Independence?
+! It says that all men are created equal. He showed that he demanded nothing new, only what America had promised.
+? Is the civil rights movement finished? Discuss briefly.
+! Legally a lot was achieved: voting rights, no legal segregation. But inequality in income, housing and policing remains. So the legal fight was largely won, the social one was not.
+
+## Karten
+- segregation :: Rassentrennung
+- Jim Crow laws :: Gesetze zur Rassentrennung in den Südstaaten
+- 13th Amendment :: Verbot der Sklaverei, 1865
+- Brown v. Board of Education :: 1954, Trennung in Schulen verfassungswidrig
+- Montgomery Bus Boycott :: 1955/56, ausgelöst durch Rosa Parks
+- Civil Rights Act :: 1964, verbietet Diskriminierung
+- nonviolent resistance :: Gewaltloser Widerstand, Weg von Martin Luther King
 
 # The American Dream
 id: american-dream

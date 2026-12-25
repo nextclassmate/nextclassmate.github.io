@@ -386,6 +386,216 @@ Als Gründungsjahr gilt **753 v. Chr.**
 - Lares und Penates :: Schutzgötter von Haus und Familie
 - Gott des Handels :: Merkur, griechisch Hermes
 
+# Rom: die Stadt und ihre Bauten
+id: stadt-rom
+bereich: Kultur
+stufe: 5-8
+kurz: Forum, Kolosseum, Circus, Thermen und Aquädukte: Was wo stand und wozu es diente.
+suche: Rom, Forum Romanum, Kolosseum, Circus Maximus, Kapitol, Palatin, Thermen, Aquädukt, Pantheon, Tempel, Ostia, Architektur, sieben Hügel, Gladiatoren
+verwandt: latein/roemischer-alltag, latein/roemische-goetter, latein/roemische-geschichte, kunst/architektur-baustile
+
+Um 100 nach Christus lebte in Rom wahrscheinlich rund eine Million Menschen. So viele hatte danach lange keine Stadt in Europa mehr.
+
+## Die Lage
+
+Rom liegt am **Tiber**, der Sage nach auf **sieben Hügeln**. Auf dem **Palatin** wohnten Reiche und später die Kaiser, davon kommt das Wort *Palast*. Auf dem **Kapitol** stand der Tempel des Jupiter. Waren kamen über den Hafen **Ostia**.
+
+## Die wichtigsten Bauten
+
+| Bau | Wozu? | Gut zu wissen |
+|---|---|---|
+| **Forum Romanum** | Markt, Politik, Gericht, Tempel | Hier lag die *Curia*, der Sitz des Senats. |
+| **Kolosseum** | Gladiatoren- und Tierkämpfe | eröffnet 80 n. Chr., Platz für rund 50 000 Menschen |
+| **Circus Maximus** | Wagenrennen | noch viel größer als das Kolosseum |
+| **Thermen** | Baden, Sport, Treffpunkt | kaltes, lauwarmes und heißes Bad |
+| **Pantheon** | Tempel | Kuppel aus Beton, 43 m Durchmesser, bis heute erhalten |
+| **Triumphbogen** | Ehrung für Siege | etwa der Titusbogen |
+
+## Technik
+
+- **Aquädukte** führten Wasser aus den Bergen in die Stadt, allein durch leichtes *Gefälle*. Die meisten Strecken lagen unterirdisch, nur Täler überquerte man auf Bögen.
+- Die **Cloaca Maxima** leitete Abwasser in den Tiber.
+- **Römischer Beton** aus Kalk und Vulkanasche machte große Kuppeln möglich.
+- **Fußbodenheizung** (*Hypokausten*): Heiße Luft strömte unter dem Boden.
+
+## Brot und Spiele
+
+Kaiser bezahlten Getreide und Spiele, um beliebt zu bleiben. Der Dichter Juvenal spottete: *panem et circenses*. Gladiatoren waren meist Sklaven, Gefangene oder Verurteilte, einige meldeten sich freiwillig. Nicht jeder Kampf endete tödlich, denn ihre Ausbildung war teuer.
+
+> Fehler: *Cäsar saß im Kolosseum.* Er starb 44 v. Chr., gebaut wurde es über 100 Jahre später.
+
+> Tipp: Rom wird oft beschrieben als *caput mundi*, Hauptstadt der Welt. Such in Texten nach *forum, templum, via, porta, murus*, dann weißt du, wo du bist.
+
+## Aufgaben
+? Wo tagte der Senat?
+! Meist in der Curia am Forum Romanum.
+? Wohin geht ein Römer, der a) baden, b) ein Wagenrennen sehen, c) einen Prozess verfolgen will?
+! a) in die Thermen, b) in den Circus Maximus, c) auf das Forum
+? Welches deutsche Wort stammt vom Hügel Palatin?
+! Palast
+? Wie floss das Wasser im Aquädukt ohne Pumpen?
+! Die Leitung hatte durchgehend leichtes Gefälle, das Wasser floss von allein.
+? Übersetze: *In foro multi homines sunt.*
+! Auf dem Forum sind viele Menschen.
+? Warum ließen Kaiser teure Spiele veranstalten?
+! Sie zeigten Macht und Großzügigkeit und lenkten von Problemen ab. Zufriedene Bürger machen seltener Aufstände.
+
+## Karten
+- Forum Romanum :: Zentrum für Politik, Gericht, Handel und Religion
+- Kolosseum :: Amphitheater, eröffnet 80 n. Chr.
+- Circus Maximus :: Bahn für Wagenrennen
+- Aquädukt :: Wasserleitung mit Gefälle
+- panem et circenses :: Brot und Spiele
+- Ostia :: Hafen von Rom an der Tibermündung
+- Curia :: Sitzungsgebäude des Senats
+
+# Latein lebt weiter
+id: latein-heute
+bereich: Kultur
+stufe: 5-9
+kurz: Lehnwörter, Fremdwörter und romanische Sprachen: wie du mit Latein andere Wörter knackst.
+suche: Lehnwörter, Fremdwörter, romanische Sprachen, Wortbildung, Präfixe, Sprichwörter, Redewendungen, Latein im Alltag, Etymologie, Wortfamilien, Wappen
+verwandt: latein/roemischer-alltag, deutsch/sprachwandel, deutsch/wortbildung
+
+*Fenster, Mauer, Straße, Wein.* Vier Wörter, vier Stücke Latein, seit fast zwei Jahrtausenden im Deutschen.
+
+## Lehnwort oder Fremdwort?
+
+- **Lehnwörter** sind früh übernommen und klingen heute deutsch: *murus* wurde Mauer, *fenestra* Fenster, *strata* Straße, *vinum* Wein, *tegula* Ziegel. Die Germanen lernten von den Römern Steinbau und Weinbau.
+- **Fremdwörter** sehen noch lateinisch aus: *Kommunikation, Motor, Familie, sozial*.
+
+## Töchter des Lateinischen
+
+Aus dem gesprochenen **Vulgärlatein** entstanden die romanischen Sprachen.
+
+| Latein | Italienisch | Spanisch | Französisch | Deutsch |
+|---|---|---|---|---|
+| amicus | amico | amigo | ami | Freund |
+| aqua | acqua | agua | eau | Wasser |
+| bonus | buono | bueno | bon | gut |
+| nox, noctis | notte | noche | nuit | Nacht |
+
+Auch **Englisch** hat sehr viele lateinische Wörter, meist über das Französische: *library* (liber), *animal*, *question* (quaerere).
+
+## Vorsilben sind Schlüssel
+
+| Präfix | Bedeutung | Beispiel |
+|---|---|---|
+| ad- | zu, heran | Advent (*venire*, kommen) |
+| con- | zusammen | Konferenz (*ferre*, bringen) |
+| ex- | heraus | Export (*portare*, tragen) |
+| in- | hinein oder un- | Import, inaktiv |
+| re- | zurück, wieder | Reaktion |
+| sub- | unter | Subtraktion |
+| trans- | hinüber | Transport |
+
+## Redewendungen
+
+- *carpe diem*: nutze den Tag (Horaz)
+- *alea iacta est*: der Würfel ist gefallen (Caesar zugeschrieben)
+- *veni, vidi, vici*: ich kam, sah, siegte (Caesar)
+- *cogito, ergo sum*: ich denke, also bin ich (Descartes)
+- *in dubio pro reo*: im Zweifel für den Angeklagten
+
+Abkürzungen: *etc.* (et cetera, und das Übrige), *a. m.* (ante meridiem, vormittags), *PS* (post scriptum, nach dem Geschriebenen).
+
+> Fehler: Ähnliches ist nicht immer Verwandtes, und Bedeutungen verschieben sich. *Virus* hieß Gift, *villa* Landhaus, *classis* oft Flotte.
+
+> Tipp: Lerne zu jeder Vokabel ein Fremdwort. *Audire* bleibt mit *Audio* leichter hängen.
+
+## Aufgaben
+? Von welchem lateinischen Wort stammen *Mauer*, *Wein*, *Fenster*?
+! *murus*, *vinum*, *fenestra*
+? Zerlege und erkläre *Export*, *Import* und *Transport*.
+! *portare* tragen: heraustragen, hineintragen, hinübertragen
+? Welches lateinische Verb steckt in *Video*, *Audio* und *Lektion*?
+! *videre* sehen, *audire* hören, *legere* lesen
+? Was bedeuten *a. m.* und *p. m.*?
+! *ante meridiem* vor dem Mittag, *post meridiem* nach dem Mittag
+? Spanisch *mano*, italienisch *mano*, französisch *main*: Welches lateinische Wort, welche Bedeutung?
+! *manus*, Hand. Dazu passt *manuell*.
+? Erkläre ohne Wörterbuch: *Invasion*, *Kollaboration*, *subterran*.
+! *in-vadere* eindringen: Einmarsch. *con-laborare* zusammenarbeiten: Zusammenarbeit, oft mit dem Feind. *sub terra*: unterirdisch.
+
+## Karten
+- Lehnwort :: Früh übernommen und eingedeutscht, etwa Mauer
+- Fremdwort :: Herkunft noch sichtbar, etwa Kommunikation
+- Romanische Sprachen :: Zum Beispiel Italienisch, Spanisch, Französisch, Portugiesisch, Rumänisch
+- trans- :: hinüber, durch
+- in dubio pro reo :: Im Zweifel für den Angeklagten
+- carpe diem :: Nutze den Tag
+- Vulgärlatein :: Gesprochenes Latein, Grundlage der romanischen Sprachen
+
+# Von Romulus bis Augustus
+id: roemische-geschichte
+bereich: Kultur
+stufe: 6-10
+kurz: Königszeit, Republik und Kaiserzeit mit Ämtern, Krisen und den wichtigsten Daten im Überblick.
+suche: römische Geschichte, Königszeit, Republik, Konsul, Senat, Ständekämpfe, Punische Kriege, Hannibal, Caesar, Augustus, Prinzipat, cursus honorum, Volkstribun, Gracchen, SPQR
+verwandt: latein/caesar-de-bello-gallico, latein/stadt-rom, latein/cicero, geschichte/roemisches-kaiserreich
+
+753 schlüpft Rom aus dem Ei. Der Merkspruch stimmt, die Geschichte dahinter ist eine Sage. Wer lateinische Texte liest, braucht das Gerüst trotzdem.
+
+## Drei Zeitalter
+
+| Zeit | Wer regiert? | Stichworte |
+|---|---|---|
+| **Königszeit** (753 bis etwa 509 v. Chr.) | Könige, der Sage nach sieben | Romulus und Remus, Tarquinius Superbus |
+| **Republik** (etwa 509 bis 27 v. Chr.) | Konsuln, Senat, Volksversammlungen | Eroberungen, Bürgerkriege |
+| **Kaiserzeit** (ab 27 v. Chr.) | Kaiser | Augustus, Nero, Trajan, Konstantin |
+
+476 n. Chr. wurde der letzte weströmische Kaiser abgesetzt. Das Oströmische Reich bestand bis 1453.
+
+## So funktionierte die Republik
+
+Zwei Grundsätze sollten Alleinherrschaft verhindern: **Annuität** (Amt nur ein Jahr) und **Kollegialität** (mindestens zwei pro Amt).
+
+Die Ämterlaufbahn, der **cursus honorum**:
+
+1. *Quästor*: Finanzen
+2. *Ädil*: Märkte, Spiele, Straßen
+3. *Prätor*: Gericht
+4. *Konsul*: Regierung und Heer
+
+Die **Volkstribunen** schützten die Plebejer und konnten mit *veto* (*ich verbiete*) Beschlüsse stoppen. In Notlagen gab es einen **Diktator** für höchstens sechs Monate.
+
+**SPQR** steht für *Senatus Populusque Romanus*, Senat und Volk von Rom.
+
+## Wendepunkte
+
+- **Ständekämpfe** (bis 287 v. Chr.): Plebejer erkämpfen sich Rechte gegenüber den Patriziern.
+- **Punische Kriege** (264 bis 146 v. Chr.): Kampf gegen Karthago. Hannibal zieht mit Elefanten über die Alpen und siegt 216 bei Cannae, verliert aber 202 bei Zama.
+- **Gracchen** (133 und 123 v. Chr.): Landreform scheitert, beide Brüder sterben gewaltsam.
+- **Caesar** überschreitet 49 v. Chr. den Rubikon, wird Diktator auf Lebenszeit und am **15. März 44 v. Chr.** ermordet.
+- **Octavian** besiegt 31 v. Chr. bei Actium Antonius und Kleopatra und heißt ab 27 v. Chr. **Augustus**.
+
+> Merke: Augustus ließ die Ämter bestehen, vereinte aber die wichtigsten Vollmachten in seiner Hand. Er nannte sich *princeps*, Erster unter Bürgern. Darum heißt diese Ordnung **Prinzipat**.
+
+> Fehler: Caesar war kein Kaiser. Das Wort *Kaiser* kommt aber von seinem Namen.
+
+## Aufgaben
+? Ordne: Actium, Gründung Roms, Ermordung Caesars, Cannae.
+! 753, 216, 44 und 31 v. Chr.: Gründung, Cannae, Caesar, Actium
+? Was bedeuten Annuität und Kollegialität?
+! Ämter dauern ein Jahr und werden von mindestens zwei Personen ausgeübt.
+? Welches Amt sorgte für die Spiele?
+! Der Ädil
+? Was bedeutet SPQR?
+! *Senatus Populusque Romanus*, Senat und Volk von Rom
+? Warum war Caesars Diktatur auf Lebenszeit ein Bruch mit der Tradition?
+! Eine Diktatur war auf sechs Monate begrenzt. Ohne Ende glich sie der verhassten Königsherrschaft.
+? War Augustus ein Retter der Republik oder ihr Ende?
+! Er selbst sagte, er habe sie wiederhergestellt, und brachte Frieden nach langen Bürgerkriegen. Tatsächlich lagen Heer und entscheidende Vollmachten bei ihm. Die Republik lebte nur der Form nach weiter.
+
+## Karten
+- 753 v. Chr. :: Sagenhafte Gründung Roms
+- 44 v. Chr. :: Ermordung Caesars an den Iden des März
+- 27 v. Chr. :: Octavian erhält den Namen Augustus
+- cursus honorum :: Reihenfolge der Ämter: Quästor, Ädil, Prätor, Konsul
+- Volkstribun :: Vertreter der Plebs mit Vetorecht
+- Prinzipat :: Herrschaft des Princeps, begründet von Augustus
+- Hannibal :: Karthagischer Feldherr, Sieger von Cannae, Verlierer von Zama
+
 # Der AcI
 id: aci
 bereich: Satzbau
@@ -656,6 +866,72 @@ Sie sind gleichzeitig zu verstehen.
 - me invito :: gegen meinen Willen
 - Unterschied zum PC :: Das Bezugswort ist kein Teil des übrigen Satzes.
 - his rebus cognitis :: nachdem er dies erfahren hatte, auf diese Nachricht hin
+
+# Konditionalsätze
+id: konditionalsaetze
+bereich: Satzbau
+stufe: 8-11
+kurz: Realis, Potentialis und Irrealis am Modus erkennen und mit dem passenden deutschen Konjunktiv übersetzen.
+suche: Konditionalsatz, si, nisi, Realis, Potentialis, Irrealis, Bedingungssatz, Konjunktiv, wenn, falls, Protasis, Apodosis
+verwandt: latein/konjunktiv-nebensaetze, latein/uebersetzen-methode, englisch/if-saetze
+
+*Si tacuisses, philosophus mansisses.* Hättest du geschwiegen, wärst du ein Philosoph geblieben. Ein Konjunktiv, und aus einer Bedingung wird ein Vorwurf.
+
+## Die Fälle
+
+| Typ | Form | Aussage | Übersetzung |
+|---|---|---|---|
+| **Realis** | Indikativ | Tatsache oder offen | *Wenn du das sagst, irrst du.* |
+| **Potentialis** | Konjunktiv Präsens (oder Perfekt) | möglich, vorgestellt | *Falls du das sagen solltest, dürftest du dich irren.* |
+| **Irrealis der Gegenwart** | Konjunktiv Imperfekt | jetzt nicht wahr | *Wenn du das sagtest, würdest du dich irren.* |
+| **Irrealis der Vergangenheit** | Konjunktiv Plusquamperfekt | damals nicht wahr | *Wenn du das gesagt hättest, hättest du dich geirrt.* |
+
+Dieselbe Reihe auf Latein:
+
+1. *Si hoc dicis, erras.*
+2. *Si hoc dicas, erres.*
+3. *Si hoc diceres, errares.*
+4. *Si hoc dixisses, erravisses.*
+
+> Merke: Konjunktiv **Imperfekt** heißt irreal *jetzt*. Konjunktiv **Plusquamperfekt** heißt irreal *damals*.
+
+## Verneinung und Verwandte
+
+- **nisi:** wenn nicht, außer
+- **si non:** verneint ein einzelnes Wort
+- **sin:** wenn aber
+- **etsi, etiamsi:** auch wenn
+- **si quis:** wenn jemand (nach *si, nisi, ne, num* fällt das *ali-* von *aliquis* weg)
+
+## Gemischte Fälle
+
+*Si tum fugisset, nunc viveret.* Wenn er damals geflohen wäre, würde er jetzt leben. Jede Hälfte bekommt ihre eigene Zeit.
+
+> Fehler: Im Deutschen den Irrealis mit Indikativ übersetzen. Dann verschwindet, dass es gar nicht stimmt.
+
+> Tipp: Erst beide Prädikate bestimmen, Modus und Tempus notieren, dann übersetzen.
+
+## Aufgaben
+? Bestimme den Typ: *Si venis, gaudeo.*
+! Realis: Wenn du kommst, freue ich mich.
+? Bestimme und übersetze: *Si venires, gauderem.*
+! Irrealis der Gegenwart: Wenn du kämst, würde ich mich freuen.
+? Setze diesen Satz in den Irrealis der Vergangenheit.
+! *Si venisses, gavisus essem.* (Eine Frau sagt *gavisa essem*.) Wenn du gekommen wärst, hätte ich mich gefreut.
+? Übersetze: *Nisi me adiuvisses, perissem.*
+! Wenn du mir nicht geholfen hättest, wäre ich zugrunde gegangen.
+? Was bedeutet *si quis hoc neget*?
+! Falls jemand dies bestreiten sollte (Potentialis).
+? Übersetze: *Si Hannibal Romam oppugnavisset, fortasse nunc Latine non loqueremur.*
+! Wenn Hannibal Rom angegriffen hätte, würden wir jetzt vielleicht kein Latein sprechen.
+
+## Karten
+- Realis :: Indikativ, offene Bedingung
+- Potentialis :: Konjunktiv Präsens, etwas ist denkbar
+- Irrealis der Gegenwart :: Konjunktiv Imperfekt in beiden Sätzen
+- Irrealis der Vergangenheit :: Konjunktiv Plusquamperfekt in beiden Sätzen
+- nisi :: wenn nicht
+- si quis :: wenn jemand
 
 # Gerundium und Gerundivum
 id: gerundium-gerundiv
@@ -1000,6 +1276,79 @@ Viele Daktylen wirken schnell, viele Spondeen schwer. Vergil lässt Pferde galop
 - Zäsur :: Einschnitt durch ein Wortende innerhalb eines Versfußes
 - In welchem Versmaß stehen Aeneis und Metamorphosen? :: Hexameter
 
+# Ovid und Vergil
+id: ovid-vergil
+bereich: Dichtung
+stufe: 9-12
+kurz: Die Metamorphosen und die Aeneis: Inhalt, Zeit des Augustus und wie man Dichtung deutet.
+suche: Ovid, Vergil, Metamorphosen, Aeneis, Aeneas, Dido, Daphne, Apollo, Pyramus und Thisbe, Narziss, Ikarus, Epos, Musenanruf, Augustus, Verbannung, pius, Phaedrus, Martial
+verwandt: latein/hexameter-distichon, latein/roemische-goetter, deutsch/gedichtanalyse, latein/roemische-geschichte
+
+Ein Mädchen flieht vor einem Gott und wird zum Baum. Ein Mann trägt seinen Vater aus einer brennenden Stadt. Beide Bilder kennt Europa seit 2000 Jahren.
+
+## Vergil: Aeneis
+
+**Vergil** (70 bis 19 v. Chr.) erzählt in 12 Büchern, wie der Trojaner **Aeneas** nach Italien kommt, wo seine Nachkommen Rom gründen werden.
+
+- **Buch 1 bis 6:** Irrfahrt, Liebe zu **Dido** in Karthago, Abstieg in die Unterwelt (Vorbild *Odyssee*)
+- **Buch 7 bis 12:** Krieg in Latium (Vorbild *Ilias*)
+
+*Arma virumque cano*, Waffen und den Mann besinge ich. So beginnt das Werk.
+
+Aeneas heißt **pius**: Er erfüllt seine Pflicht gegenüber Göttern, Familie und künftigem Volk. Dafür verlässt er Dido, die sich das Leben nimmt. Das Epos verbindet Rom mit den Göttern und ehrt **Augustus**, zeigt aber auch, was der Sieg kostet.
+
+## Ovid: Metamorphosen
+
+**Ovid** (43 v. Chr. bis etwa 17 n. Chr.) erzählt rund 250 Verwandlungssagen vom Anfang der Welt bis zu seiner Zeit.
+
+| Erzählung | Verwandlung |
+|---|---|
+| Apollo und **Daphne** | Sie wird zum Lorbeerbaum. |
+| **Narcissus** | Er verliebt sich in sein Spiegelbild und wird zur Blume. |
+| **Pyramus und Thisbe** | Maulbeeren färben sich rot, Vorbild für *Romeo und Julia*. |
+| **Lykische Bauern** | Sie verweigern Latona Wasser und werden zu Fröschen. |
+| **Philemon und Baucis** | Das gastfreundliche Paar wird zu zwei Bäumen. |
+
+Auch **Daedalus und Ikarus** gehören dazu. 8 n. Chr. verbannte Augustus Ovid ans Schwarze Meer, nach Ovids Worten wegen *carmen et error*, eines Gedichts und eines Fehlers.
+
+## Kleine Formen
+
+- **Phaedrus** (1. Jahrhundert n. Chr.) schreibt Fabeln in Versen, etwa *Lupus et agnus*.
+- **Martial** (etwa 40 bis 104 n. Chr.) schreibt **Epigramme**: kurz, spöttisch, mit Pointe am Schluss.
+
+## So deutest du Dichtung
+
+1. **Inhalt** klären und gliedern
+2. **Metrum:** Viele Spondeen wirken schwer, viele Daktylen schnell.
+3. **Wortstellung:** Ein **Hyperbaton** trennt, was zusammengehört, und kann das Bild nachmalen.
+4. **Stilmittel** mit Zitat und Wirkung
+5. **Deutung:** Was sagt der Text über Menschen und Macht?
+
+> Fehler: Nur Stilmittel aufzählen. Ohne Wirkung am Text gibt es dafür kaum Punkte.
+
+## Aufgaben
+? Wer schrieb die Aeneis, wer die Metamorphosen?
+! Vergil die Aeneis, Ovid die Metamorphosen.
+? Was bedeutet *pius* bei Aeneas?
+! Pflichtbewusst gegenüber Göttern, Familie und Vaterland, mehr als das deutsche *fromm*.
+? Welche Verwandlung erklärt, warum Sieger Lorbeer tragen?
+! Die der Daphne. Apollo macht den Lorbeer zu seinem heiligen Baum.
+? Übersetze: *Arma virumque cano.*
+! Waffen und den Mann besinge ich.
+? Warum war die Aeneis für Augustus politisch nützlich?
+! Seine Familie, die Julier, führte sich auf Aeneas und Venus zurück. Seine Herrschaft erscheint so als Ziel göttlicher Planung.
+? Handelt Aeneas gegenüber Dido richtig?
+! Aus römischer Sicht ja, die Pflicht steht über dem privaten Glück. Menschlich verletzt er sie schwer, und Vergil gibt ihrem Schmerz viel Raum. Eine gute Antwort nennt beides und belegt es am Text.
+
+## Karten
+- Aeneis :: Epos Vergils über Aeneas, 12 Bücher
+- Metamorphosen :: Ovids Sammlung von rund 250 Verwandlungssagen
+- pius :: pflichtbewusst gegenüber Göttern, Familie, Staat
+- Dido :: Königin von Karthago, von Aeneas verlassen
+- carmen et error :: Ovids Erklärung für seine Verbannung 8 n. Chr.
+- Hyperbaton :: Zusammengehörige Wörter stehen getrennt
+- Epigramm :: Kurzes Gedicht mit Pointe, bei Martial
+
 # Cäsar: De bello Gallico
 id: caesar-de-bello-gallico
 bereich: Autoren
@@ -1075,6 +1424,155 @@ Für die gallische Seite war der Krieg eine Katastrophe mit sehr vielen Toten un
 - castra ponere, castra movere :: ein Lager aufschlagen; das Lager abbrechen, aufbrechen
 - proelium committere :: eine Schlacht beginnen
 - Wirkung der dritten Person :: Der Text erscheint sachlich und neutral.
+
+# Cicero
+id: cicero
+bereich: Autoren
+stufe: 10-12
+kurz: Leben, Reden und Philosophie: Catilina, Verres, der Staat und Ciceros Redekunst.
+suche: Cicero, Catilina, Verres, Rede, Rhetorik, De re publica, De oratore, Philippicae, homo novus, Konsul, Philosophie, Stoa, O tempora o mores, Epikur, Seneca
+verwandt: latein/roemische-geschichte, latein/uebersetzen-methode, deutsch/rede-analysieren, philosophie/glueck-und-gutes-leben
+
+*Quo usque tandem abutere, Catilina, patientia nostra?* Wie lange noch willst du unsere Geduld missbrauchen? So beginnt keine höfliche Rede. So beginnt ein Angriff.
+
+## Leben
+
+- **106 v. Chr.** geboren in Arpinum. Er ist ein **homo novus**: Vor ihm war niemand in der Familie Konsul.
+- **70** Anklage gegen **Verres**, der als Statthalter Sizilien ausgeplündert hatte. Cicero wird zum berühmtesten Redner Roms.
+- **63** Konsul. Er deckt die Verschwörung des **Catilina** auf und lässt fünf Mitverschwörer ohne Prozess hinrichten.
+- **58** muss er deshalb ins Exil, 57 darf er zurück.
+- **44/43** greift er in den *Philippischen Reden* Marcus Antonius an und wird am 7. Dezember 43 ermordet.
+
+## Werke
+
+| Bereich | Titel | Inhalt |
+|---|---|---|
+| Reden | *In Verrem*, *In Catilinam* | Anklage und Politik |
+| Redekunst | *De oratore* | der ideale Redner |
+| Staat | *De re publica* | die beste Verfassung |
+| Ethik | *De officiis*, *De finibus* | Pflichten, höchstes Gut |
+| Briefe | *Ad Atticum* | privat, erstaunlich offen |
+
+**De re publica:** *Est igitur res publica res populi.* Der Staat ist Sache des Volkes. Ein Volk ist dabei nicht irgendeine Menge, sondern verbunden durch Recht und gemeinsamen Nutzen. Am besten findet Cicero eine **Mischverfassung** aus Königtum, Adels- und Volksherrschaft.
+
+## Philosophie auf Latein
+
+Cicero übertrug griechische Gedanken ins Lateinische und erfand dafür Wörter.
+
+- **Stoa:** Glück durch Tugend und Vernunft, Gelassenheit gegenüber dem Schicksal. Später vertritt sie **Seneca**.
+- **Epikur:** Glück durch *Lust*, gemeint ist vor allem Freiheit von Schmerz und Angst.
+
+## So schreibt er
+
+- lange, kunstvolle **Perioden**: Das Prädikat des Hauptsatzes kommt oft spät.
+- **Trikolon** mit steigender Länge
+- **rhetorische Fragen** und **Ausrufe**: *O tempora, o mores!*
+- **Anapher:** *Nihil … nihil … nihil …*
+- **Praeteritio:** Er sagt, was er angeblich verschweigt.
+
+> Tipp: Bei langen Sätzen zuerst Subjunktionen und Prädikate markieren und Nebensätze einklammern. Übrig bleibt der Hauptsatz.
+
+> Fehler: Ciceros Bild von Catilina als neutralen Bericht lesen. Er ist Partei und will überzeugen.
+
+## Aufgaben
+? Was ist ein *homo novus*?
+! Der Erste aus einer Familie, der ein hohes Amt wie das Konsulat erreicht.
+? Wofür wurde Verres angeklagt?
+! Er hatte als Statthalter die Provinz Sizilien ausgebeutet und geplündert.
+? Übersetze: *O tempora, o mores! Senatus haec intellegit, consul videt; hic tamen vivit.*
+! O Zeiten, o Sitten! Der Senat begreift dies, der Konsul sieht es; dieser aber lebt.
+? Welche Stilmittel enthält diese Stelle?
+! Ausruf mit Anapher (*o*), Parallelismus (*senatus intellegit, consul videt*) und Antithese (*hic tamen vivit*).
+? Warum war die Hinrichtung der Verschwörer umstritten?
+! Römische Bürger hatten das Recht, vor einem Todesurteil an die Volksversammlung zu appellieren. Cicero berief sich auf den Notstand und den Senat.
+? Erkläre den Satz *res publica res populi* und vergleiche ihn mit Artikel 20 des Grundgesetzes.
+! Der Staat gehört dem Volk. Das erinnert an *Alle Staatsgewalt geht vom Volke aus*. Bei Cicero sollen aber die Angesehensten führen, gleiches Wahlrecht für alle ist nicht gemeint.
+
+## Karten
+- Cicero, Lebensdaten :: 106 bis 43 v. Chr.
+- 63 v. Chr. :: Ciceros Konsulat und die Verschwörung des Catilina
+- homo novus :: Erster seiner Familie im hohen Amt
+- Verres :: Statthalter Siziliens, von Cicero angeklagt
+- res publica res populi :: Der Staat ist Sache des Volkes
+- Praeteritio :: Etwas erwähnen, indem man sagt, man übergehe es
+- Höchstes Gut der Stoa :: Die Tugend
+
+# Unregelmäßige Verben: esse, posse, ire, velle, ferre
+id: unregelmaessige-verben
+bereich: Formenlehre
+stufe: 6-9
+kurz: Die häufigsten unregelmäßigen Verben im Präsens und Perfekt sicher erkennen und übersetzen.
+suche: esse, posse, ire, velle, nolle, malle, ferre, sum, possum, eo, volo, nolo, fero, tuli, unregelmäßige Verben, Komposita, fieri
+verwandt: latein/konjugationen-zeiten, latein/deponentien, latein/aci
+
+Fünf kleine Verben stehen in fast jedem lateinischen Text. Wer *tuli* nicht als Form von *ferre* erkennt, sucht im Wörterbuch lange.
+
+## Das Präsens
+
+| | esse (sein) | posse (können) | ire (gehen) | velle (wollen) | ferre (tragen) |
+|---|---|---|---|---|---|
+| ich | sum | possum | eo | volo | fero |
+| du | es | potes | is | vis | fers |
+| er, sie, es | est | potest | it | vult | fert |
+| wir | sumus | possumus | imus | volumus | ferimus |
+| ihr | estis | potestis | itis | vultis | fertis |
+| sie | sunt | possunt | eunt | volunt | ferunt |
+
+> Merke: *posse* ist *pot* + *esse*. Vor *s* wird aus *pot* ein *pos*: pos-sum, pot-es.
+
+## Die anderen Zeiten
+
+| | Imperfekt | Futur I | Perfekt |
+|---|---|---|---|
+| esse | eram | ero | fui |
+| posse | poteram | potero | potui |
+| ire | ibam | ibo | ii |
+| velle | volebam | volam | volui |
+| ferre | ferebam | feram | **tuli** |
+
+Ab dem Perfekt ist alles regelmäßig: *tul-i, tul-isti, tul-it*. Das PPP von *ferre* heißt **latum**.
+
+## Die Verwandten von velle
+
+- **nolle** (nicht wollen): nolo, non vis, non vult, nolumus, non vultis, nolunt
+- **malle** (lieber wollen): malo, mavis, mavult, malumus, mavultis, malunt
+
+*Noli* mit Infinitiv ist ein Verbot: *Noli timere!* heißt *Fürchte dich nicht!*
+
+## Komposita
+
+Eine Vorsilbe verändert die Bedeutung, die Formen bleiben gleich.
+
+- **esse:** *adesse* da sein, helfen; *abesse* weg sein; *prodesse* nützen
+- **ire:** *abire* weggehen; *redire* zurückkehren; *transire* überqueren
+- **ferre:** *afferre* herbeibringen; *auferre* wegtragen (abstuli, ablatum); *referre* zurückbringen, berichten
+
+> Fehler: *is* kann zweierlei sein: *du gehst* oder das Pronomen *er, dieser*. Nur der Satz entscheidet.
+
+## Aufgaben
+? Übersetze: possumus, ibat, vis, fuerunt.
+! wir können, er ging, du willst, sie sind gewesen (sie waren)
+? Bilde die 3. Person Plural Präsens von esse, ire und ferre.
+! sunt, eunt, ferunt
+? Von welchem Verb stammt *tulit*, und was heißt es?
+! Von *ferre*: er, sie, es hat getragen (brachte).
+? Übersetze: *Servus aquam ferre non vult.*
+! Der Sklave will das Wasser nicht tragen.
+? Setze ins Perfekt: *potest*, *eunt*, *fers*.
+! potuit, ierunt, tulisti
+? Übersetze: *Noli abire! Amici tibi adesse volunt.*
+! Geh nicht weg! Die Freunde wollen dir helfen.
+? Erkläre die Form *ablatum*.
+! PPP von *auferre* (wegtragen): weggetragen, weggenommen.
+
+## Karten
+- fero, ferre :: tuli, latum, tragen, bringen
+- Zusammensetzung von posse :: pot + esse
+- noli mit Infinitiv :: Verbot: tu das nicht
+- malle :: lieber wollen
+- Futur I von esse :: ero, eris, erit, erimus, eritis, erunt
+- sie gehen :: eunt
+- prodesse :: nützen
 
 # Adjektive steigern
 id: komparation
@@ -1160,3 +1658,78 @@ Das **Adverb** im Komparativ endet auf *-ius* (*celerius*, schneller), im Superl
 - Steigerung von magnus :: maior, maximus
 - quam + Superlativ :: möglichst
 - ablativus comparationis :: Ablativ beim Vergleich, übersetzt mit *als*
+
+# Deponentien
+id: deponentien
+bereich: Formenlehre
+stufe: 7-10
+kurz: Verben mit passiven Formen und aktiver Bedeutung erkennen und richtig übersetzen.
+suche: Deponens, Deponentien, Semideponentien, hortari, loqui, sequi, uti, mori, Partizip Perfekt, passive Form, aktive Bedeutung
+verwandt: latein/konjugationen-zeiten, latein/participium-coniunctum, latein/unregelmaessige-verben
+
+*Loquitur* sieht aus wie *er wird gesprochen*. Es heißt aber *er spricht*. Diese Verben haben ihr Aktiv „abgelegt“ (*deponere*).
+
+## Die Grundregel
+
+> Merke: Passive Form, aktive Bedeutung.
+
+Du erkennst ein Deponens nur, wenn du die Vokabel kennst. Im Wörterbuch steht es mit *-or*: *hortor, hortari, hortatus sum*.
+
+## Formen
+
+| Konjugation | Infinitiv | er, sie, es (Präsens) | Perfekt | Bedeutung |
+|---|---|---|---|---|
+| a | hortari | hortatur | hortatus est | ermahnen |
+| e | vereri | veretur | veritus est | fürchten, verehren |
+| i | partiri | partitur | partitus est | teilen |
+| konsonantisch | loqui | loquitur | locutus est | sprechen |
+| gemischt | pati | patitur | passus est | leiden, zulassen |
+
+Weitere wichtige: *sequi* folgen (secutus), *uti* benutzen (usus, mit **Ablativ**), *mori* sterben (mortuus), *proficisci* aufbrechen (profectus), *nasci* geboren werden (natus), *arbitrari* meinen, *conari* versuchen.
+
+## Der Imperativ
+
+Er überrascht: *hortare!* (ermahne!) sieht aus wie ein aktiver Infinitiv. Im Plural *hortamini!*
+
+## Partizipien
+
+- **PPP-Form, aktiv und vorzeitig:** *locutus* heißt *nachdem er gesprochen hat*. Das können normale Verben nicht.
+- Das PPA ist auch in der Form aktiv: *sequens* folgend.
+- Das **Gerundivum** bleibt passiv: *vir hortandus*, ein Mann, der ermahnt werden muss.
+
+> Beispiel: *Milites flumen transgressi castra posuerunt.* Die Soldaten schlugen, nachdem sie den Fluss überschritten hatten, ein Lager auf.
+
+## Semideponentien
+
+Halb und halb: im Präsens aktiv, im Perfekt passiv geformt, immer aktiv übersetzt.
+
+- *audere, audeo, ausus sum* wagen
+- *gaudere, gaudeo, gavisus sum* sich freuen
+- *solere, soleo, solitus sum* gewohnt sein
+
+> Fehler: *utuntur gladiis* wörtlich mit *sie werden durch Schwerter benutzt* übersetzen. Richtig: *Sie benutzen Schwerter.*
+
+## Aufgaben
+? Übersetze: loquuntur, hortatus sum, sequitur, moriemur.
+! sie sprechen, ich habe ermahnt, er folgt, wir werden sterben
+? Deponens oder echtes Passiv? *laudatur, conatur, mittitur, utitur*
+! Deponentien: *conatur* (er versucht), *utitur* (er benutzt). Passiv: *laudatur*, *mittitur*.
+? Übersetze: *Discipuli magistrum sequuntur.*
+! Die Schüler folgen dem Lehrer.
+? Welchen Kasus verlangt *uti*? Übersetze *Caesar consilio amici usus est.*
+! Ablativ. Caesar hat den Rat des Freundes genutzt.
+? Übersetze: *Haec locutus abiit.*
+! Nachdem er dies gesagt hatte, ging er weg.
+? Bestimme *ausi sunt* und übersetze.
+! 3. Person Plural Perfekt des Semideponens *audere*: sie haben gewagt.
+? *Sequere me!* Welche Form ist das?
+! Imperativ Singular von *sequi*: Folge mir!
+
+## Karten
+- Deponens :: Passive Form, aktive Bedeutung
+- loqui :: loquor, locutus sum, sprechen
+- uti :: utor, usus sum, benutzen, mit Ablativ
+- mori :: morior, mortuus sum, sterben
+- Semideponens :: Präsens aktiv, Perfekt passiv geformt
+- Partizip Perfekt eines Deponens :: Aktiv und vorzeitig
+- proficisci :: proficiscor, profectus sum, aufbrechen

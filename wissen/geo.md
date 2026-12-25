@@ -449,6 +449,77 @@ Zum Küstenschutz gehören Deiche, Sperrwerke, Dünenpflege und Sandvorspülunge
 - Warft :: Künstlicher Hügel, auf dem Häuser stehen
 - Abstand zweier Hochwasser :: Etwa 12 Stunden 25 Minuten
 
+# Alpen und Höhenstufen
+id: alpen
+bereich: Deutschland und Europa
+stufe: 5-9
+kurz: Wie die Alpen entstanden, warum es oben kälter ist und was Tourismus und Klimawandel verändern.
+suche: Alpen, Hochgebirge, Höhenstufen, Baumgrenze, Schneegrenze, Gletscher, Lawine, Alm, Transitverkehr, Zugspitze, Mont Blanc, Massentourismus, Föhn, Trogtal, Moräne
+verwandt: geo/plattentektonik, geo/tourismus, geo/klimawandel, geo/klimazonen-vegetation
+
+Oben auf der Zugspitze liegen Steine mit versteinerten Meerestieren. Der höchste Punkt Deutschlands war einmal Meeresboden.
+
+## Entstehung
+
+Die Afrikanische Platte schiebt sich gegen die Eurasische. Ablagerungen eines alten Meeres wurden zusammengedrückt, **gefaltet** und angehoben. Alpen sind ein junges **Faltengebirge**. Sie heben sich noch heute um ein bis zwei Millimeter im Jahr, zugleich trägt Erosion sie ab.
+
+**Acht Staaten** haben Anteil: Frankreich, Monaco, Italien, Schweiz, Liechtenstein, Österreich, Deutschland, Slowenien. Höchster Berg ist der **Mont Blanc** (2026 gemessen: 4 807 m, seine Eiskappe ändert die Höhe immer wieder), in Deutschland die **Zugspitze** (2 962 m).
+
+## Höhenstufen
+
+> Merke: Pro 100 m Höhe wird es im Mittel um etwa **0,6 °C** kälter.
+
+| Höhe (Nordalpen, etwa) | Stufe | Was wächst dort? |
+|---|---|---|
+| bis 800 m | Hügelstufe | Laubwald, Obst, Äcker |
+| bis 1 400 m | Bergwald | Buche, Tanne, Fichte |
+| bis 1 800 m | Nadelwald | Fichte, Lärche, bis zur **Baumgrenze** |
+| bis 2 500 m | Mattenstufe | Gräser, Kräuter, Almen |
+| darüber | Fels- und Schneestufe | Flechten, Eis |
+
+In den Südalpen liegen die Grenzen höher, denn dort ist es wärmer.
+
+## Vom Eis geformt
+
+In den Kaltzeiten schürften Gletscher breite **Trogtäler** in U-Form und hinterließen Schuttwälle, die **Moränen**. Flüsse dagegen graben V-förmige Täler.
+
+## Nutzen und Risiken
+
+| Nutzung | Vorteil | Problem |
+|---|---|---|
+| Tourismus | Arbeit, Einkommen | Pisten, Verkehr, Wasser für Schneekanonen |
+| Transit (Brenner, Gotthard) | schneller Handel | Lärm und Abgase in engen Tälern |
+| Wasserkraft | erneuerbarer Strom | veränderte Flüsse |
+| Almwirtschaft | pflegt die Landschaft | harte Arbeit, wenig Ertrag |
+
+**Bergwald** schützt Dörfer vor Lawinen, Steinschlag und Muren.
+
+## Klimawandel
+
+Die Alpen erwärmen sich etwa doppelt so stark wie der Durchschnitt der Erde. Gletscher schmelzen, auftauender **Permafrost** lockert Fels, tiefe Skigebiete verlieren Schnee. Flüssen fehlt im Sommer langfristig Schmelzwasser.
+
+## Aufgaben
+? Welcher ist der höchste Berg der Alpen?
+! Mont Blanc, rund 4 807 m
+? Im Tal (800 m) sind es 20 °C. Wie warm ist es etwa auf 2 300 m?
+! 1 500 m höher: $15 \cdot 0{,}6 = 9$ Grad kälter, also etwa 11 °C.
+? Woran erkennst du ein Gletschertal?
+! An der breiten U-Form mit steilen Wänden (Trogtal).
+? Erkläre die Meeresfossilien auf der Zugspitze.
+! Der Kalk entstand am Meeresboden. Als die Platten zusammenstießen, wurden die Schichten gefaltet und angehoben.
+? Warum ist die Rodung eines Bergwalds für eine Piste riskant?
+! Wurzeln halten Boden, Bäume bremsen Schnee und Steine. Ohne sie steigt die Gefahr von Lawinen, Muren und Hochwasser.
+? Ein Dorf auf 1 000 m will neue Schneekanonen kaufen. Berate den Gemeinderat.
+! Kurzfristig sichern sie Gäste. Sie brauchen aber viel Wasser und Strom und funktionieren nur bei Kälte. In dieser Höhe wird Schnee immer unsicherer. Sinnvoll ist, Angebote ohne Schnee auszubauen, etwa Wandern, Rad und Kultur.
+
+## Karten
+- Faltengebirge :: Entsteht, wenn Platten zusammenstoßen und Schichten gefaltet werden
+- Temperaturabnahme mit der Höhe :: Etwa 0,6 °C pro 100 m
+- Baumgrenze :: Höhe, oberhalb der keine Bäume mehr wachsen
+- Trogtal :: U-förmiges, vom Gletscher geformtes Tal
+- Moräne :: Schutt, den ein Gletscher abgelagert hat
+- Alpenstaaten :: Frankreich, Monaco, Italien, Schweiz, Liechtenstein, Österreich, Deutschland, Slowenien
+
 # Tag, Nacht und Jahreszeiten
 id: jahreszeiten
 bereich: Physische Geografie
@@ -650,6 +721,83 @@ Trifft Sonnenlicht steil auf, verteilt sich die Energie auf eine kleine Fläche.
 - Kontinentales Klima :: Meeresfern, kalte Winter, warme Sommer, große Amplitude
 - Luv und Lee :: Luv: dem Wind zugewandt und feucht. Lee: abgewandt und trocken.
 - Taiga und Tundra :: Taiga: borealer Nadelwald. Tundra: baumlos über Dauerfrostboden.
+
+# Boden: wertvoll und langsam
+id: boden
+bereich: Physische Geografie
+stufe: 7-12
+kurz: Wie Boden entsteht, was Horizonte verraten, welche Bodentypen es gibt und wie man ihn schützt.
+suche: Boden, Bodentypen, Bodenhorizonte, Bodenart, Braunerde, Schwarzerde, Podsol, Ferralsol, Humus, Verwitterung, Erosion, Versiegelung, Löss, Bodenversalzung, Sand Schluff Ton
+verwandt: geo/fluss-verwitterung, geo/landwirtschaft, geo/desertifikation, geo/tropischer-regenwald, bio/wald-und-boden
+
+Für einen Zentimeter Boden braucht die Natur bei uns oft hundert Jahre oder mehr. Ein einziger Starkregen kann ihn an einem Nachmittag wegspülen.
+
+## Wie Boden entsteht
+
+Fünf Dinge wirken zusammen: **Gestein, Klima, Relief, Lebewesen, Zeit.** Dazu kommt der Mensch. Gestein verwittert, Pflanzenreste werden zu Humus, Wasser verlagert Stoffe.
+
+## Das Bodenprofil
+
+| Horizont | Was ist das? |
+|---|---|
+| **O** | Streu, Laub und Nadeln |
+| **A** | Oberboden, dunkel durch Humus, belebt |
+| **B** | Unterboden, oft braun durch Eisenoxide, Stoffe angereichert |
+| **C** | Ausgangsgestein |
+
+## Bodenart: Wie groß sind die Körner?
+
+| | Sand | Schluff | Ton |
+|---|---|---|---|
+| Korngröße | 2 bis 0,063 mm | 0,063 bis 0,002 mm | unter 0,002 mm |
+| Wasser | läuft schnell durch | wird gut gehalten und abgegeben | wird sehr fest gehalten |
+| Nährstoffe | wenig | mittel | viel |
+| Bearbeiten | leicht | leicht | schwer |
+
+**Lehm** ist eine Mischung aus allen dreien und für Äcker sehr gut.
+
+> Tipp: Fingerprobe: Sand rieselt und lässt sich nicht formen. Ton lässt sich zu einer dünnen Wurst rollen und glänzt.
+
+## Bodentypen
+
+- **Schwarzerde:** auf Löss, dicker Humus, sehr fruchtbar. Magdeburger Börde, Ukraine.
+- **Braunerde:** typisch für Mitteleuropa, mittel bis gut
+- **Podsol:** auf Sand unter Nadelwald oder Heide, ausgewaschen und sauer
+- **Ferralsol:** immerfeuchte Tropen, tief verwittert, rot, nährstoffarm
+
+> Fehler: *Bodenart* (Korngröße) und *Bodentyp* (Entwicklung und Horizonte) sind nicht dasselbe.
+
+## Gefahren und Schutz
+
+| Gefahr | Gegenmittel |
+|---|---|
+| Erosion durch Wasser und Wind | Hecken, Pflügen quer zum Hang, Boden bedeckt halten |
+| Verdichtung durch schwere Maschinen | breite Reifen, nicht bei Nässe fahren |
+| **Versiegelung** durch Straßen und Häuser | Brachflächen nutzen, entsiegeln |
+| Versalzung bei Bewässerung | Tröpfchenbewässerung, Entwässerung |
+
+## Aufgaben
+? Nenne die vier Horizonte O, A, B, C mit je einem Stichwort.
+! O Streu, A humusreicher Oberboden, B Unterboden, C Gestein
+? Welche Bodenart lässt Regen am schnellsten versickern?
+! Sand
+? Warum sind Böden in der Magdeburger Börde so ertragreich?
+! Schwarzerde aus Löss: viel Humus, gute Wasserspeicherung, viele Nährstoffe.
+? Warum ist Lehm für Pflanzen besser als reiner Ton?
+! Ton hält Wasser so fest, dass Wurzeln es kaum bekommen, und enthält wenig Luft. Lehm speichert Wasser und bleibt durchlüftet.
+? Im Regenwald wächst alles üppig, der Boden ist aber arm. Wie passt das zusammen?
+! Die Nährstoffe stecken in den Pflanzen. Abgestorbenes wird sehr schnell zersetzt, Pilze leiten die Nährstoffe direkt zurück. Nach einer Rodung ist der Kreislauf unterbrochen.
+? Auf einem Hang mit Mais entstehen nach Gewitter tiefe Rinnen. Schlage drei Maßnahmen vor.
+! Quer zum Hang bearbeiten, Zwischenfrüchte oder Mulch als Bodendecke, Hecken oder Grasstreifen als Bremse.
+
+## Karten
+- A-Horizont :: Humusreicher Oberboden
+- C-Horizont :: Ausgangsgestein
+- Löss :: Vom Wind abgelagerter, fruchtbarer Staub
+- Schwarzerde :: Sehr fruchtbarer Bodentyp mit dicker Humusschicht
+- Podsol :: Saurer, ausgewaschener Boden auf Sand
+- Bodenart :: Einteilung nach Korngröße: Sand, Schluff, Ton
+- Bodenversiegelung :: Boden wird durch Bauten wasser- und luftdicht bedeckt
 
 # Die atmosphärische Zirkulation
 id: atmosphaerische-zirkulation
@@ -1017,6 +1165,72 @@ Flusstäler sind fruchtbar und gut erschlossen, Vulkanböden ertragreich, Küste
 - Bedingung für tropische Wirbelstürme :: Meerestemperatur über etwa 26 °C
 - Schutz vor Hochwasser :: Auen, Rückhaltebecken, Deiche, weniger Versiegelung
 
+# Meere und Polargebiete
+id: meere-polargebiete
+bereich: Mensch und Umwelt
+stufe: 7-12
+kurz: Meeresströmungen, Überfischung, Plastik und der Unterschied zwischen Arktis und Antarktis.
+suche: Meer, Ozean, Golfstrom, Arktis, Antarktis, Meereis, Überfischung, Plastikmüll, Korallenbleiche, Versauerung, Nordwestpassage, Aquakultur, Tiefsee, Antarktisvertrag, Inuit
+verwandt: geo/klimawandel, geo/kueste-gezeiten, geo/atmosphaerische-zirkulation, geo/ressourcen
+
+71 Prozent der Erde sind Wasser. Eigentlich müsste sie *Meer* heißen.
+
+## Das Meer als Klimaanlage
+
+Wind und Unterschiede in Temperatur und Salzgehalt treiben **Strömungen** an. Der **Golfstrom** und seine Verlängerung, der *Nordatlantikstrom*, bringen Wärme nach Europa. Kaltes, salzreiches Wasser ist dichter, sinkt im Nordatlantik ab und fließt in der Tiefe zurück.
+
+Die Ozeane haben über 90 Prozent der zusätzlichen Wärme des Klimawandels aufgenommen und etwa ein Viertel des CO₂, das wir ausstoßen.
+
+## Arktis und Antarktis
+
+| | Arktis (Norden) | Antarktis (Süden) |
+|---|---|---|
+| Was ist es? | gefrorenes **Meer**, von Land umgeben | **Kontinent**, von Meer umgeben |
+| Eis | Meereis, wenige Meter dick | Eisschild, bis über 4 km dick |
+| Tiere | Eisbär, Walross | Pinguine, Robben |
+| Menschen | rund 4 Millionen, darunter Inuit und Samen | keine Bewohner, nur Forschung |
+| Recht | Anrainerstaaten streiten um Gebiete | **Antarktisvertrag** (1959): nur friedliche Nutzung |
+
+> Merke: Schmilzt **Meereis**, steigt der Meeresspiegel fast nicht, es schwimmt ja schon. Schmilzt **Landeis** in Grönland oder der Antarktis, steigt er.
+
+**Rückkopplung:** Helles Eis wirft Sonnenlicht zurück (*Albedo*). Schmilzt es, nimmt dunkles Wasser mehr Wärme auf, und es schmilzt noch mehr.
+
+## Bedrohtes Meer
+
+- **Überfischung:** Mehr als ein Drittel der Fischbestände gilt als überfischt. Gegenmittel sind Fangquoten, Schutzgebiete und größere Maschen gegen **Beifang**.
+- **Plastik:** Millionen Tonnen gelangen jedes Jahr ins Meer und zerfallen zu **Mikroplastik**.
+- **Versauerung:** Gelöstes CO₂ senkt den pH-Wert. Muscheln und Korallen bilden schwerer Kalk.
+- **Korallenbleiche:** Bei Hitze stoßen Korallen ihre Algen ab, verlieren Farbe und Nahrung.
+
+## Wettlauf im Norden
+
+Weniger Eis macht Seewege frei, etwa die **Nordostpassage** entlang Russlands, die kürzer ist als der Weg durch den Suezkanal. Auch Öl, Gas und seltene Metalle locken. Zugleich verlieren Inuit Jagdgebiete, und ein Ölunfall wäre im Eis kaum zu beherrschen.
+
+> Fehler: Eisbären fressen keine Pinguine. Sie leben an entgegengesetzten Enden der Erde.
+
+## Aufgaben
+? Welches Gebiet ist ein Kontinent: Arktis oder Antarktis?
+! Die Antarktis
+? Ein Eiswürfel schmilzt im vollen Glas. Läuft es über? Übertrage das auf das Meereis.
+! Nein, er verdrängt schon vorher sein Gewicht an Wasser. Auch schmelzendes Meereis hebt den Meeresspiegel fast nicht.
+? Warum ist es in Norwegens Häfen im Winter eisfrei, in Labrador auf gleicher Breite nicht?
+! Der Nordatlantikstrom bringt Norwegen warmes Wasser. Vor Labrador fließt ein kalter Strom nach Süden.
+? Erkläre die Eis-Albedo-Rückkopplung in drei Schritten.
+! Es wird wärmer, Eis schmilzt. Dunkles Wasser nimmt mehr Sonnenenergie auf. Dadurch wird es noch wärmer.
+? Aquakultur entlastet wilde Fische. Stimmt das?
+! Nur teilweise. Karpfen oder Muscheln brauchen kaum Fischfutter. Lachse werden auch mit Fischmehl aus Wildfang gefüttert, dazu kommen Abfälle und Medikamente im Wasser.
+? Soll man in der Arktis Öl fördern? Nenne je zwei Argumente.
+! Dafür: Arbeitsplätze und Einnahmen, weniger Abhängigkeit von anderen Lieferanten. Dagegen: hohes Unfallrisiko im Eis, zusätzliche Emissionen in einer Region, die sich besonders schnell erwärmt.
+
+## Karten
+- Arktis :: Gefrorenes Meer am Nordpol, von Land umgeben
+- Antarktis :: Kontinent am Südpol mit dickem Eisschild
+- Albedo :: Anteil des Lichts, den eine Fläche zurückwirft
+- Beifang :: Ungewollt mitgefangene Tiere
+- Korallenbleiche :: Korallen stoßen bei Hitze ihre Algen ab
+- Antarktisvertrag :: 1959: nur friedliche Nutzung und Forschung
+- Anteil des Meeres an der Erdoberfläche :: Etwa 71 Prozent
+
 # Energieträger und Energiewende
 id: energietraeger
 bereich: Mensch und Umwelt
@@ -1155,6 +1369,142 @@ Im **Pariser Abkommen** von 2015 vereinbarten die Staaten, die Erwärmung deutli
 - Mitigation und Adaptation :: Klimaschutz und Anpassung an die Folgen
 - Pariser Abkommen :: 2015, deutlich unter 2 °C bleiben, 1,5 °C anstreben
 - Warum steigt der Meeresspiegel? :: Landeis schmilzt und wärmeres Wasser dehnt sich aus
+
+# Afrika südlich der Sahara
+id: afrika
+bereich: Humangeografie
+stufe: 7-12
+kurz: Ein Kontinent mit 54 Staaten: Landschaften, Städte, Rohstoffe, koloniale Grenzen und Chancen.
+suche: Afrika, Subsahara, Sahel, Savanne, Nigeria, Lagos, Kenia, Südafrika, Kolonialismus, Rohstoffe, Coltan, Kakao, Bevölkerungswachstum, Megastadt, Terms of Trade, Klischees
+verwandt: geo/entwicklung-disparitaeten, geo/bevoelkerung, geo/desertifikation, geschichte/entkolonialisierung, geschichte/imperialismus
+
+*Sprechen Sie Afrikanisch?* Es gibt über 2 000 Sprachen auf dem Kontinent. Allein in Nigeria sind es rund 500.
+
+## Größer als gedacht
+
+Afrika hat **54 Staaten**, gut 1,5 Milliarden Menschen und ist rund 30 Millionen km² groß. USA, China, Indien und halb Europa passen zusammen hinein. Auf vielen Weltkarten wirkt es zu klein, weil die *Mercatorprojektion* Gebiete nahe den Polen vergrößert.
+
+## Von Nord nach Süd
+
+Die Klimazonen liegen fast spiegelbildlich zum Äquator: Regenwald in der Mitte, dann **Feucht-, Trocken- und Dornstrauchsavanne**, dann Wüste (Sahara, Namib), am Rand Winterregengebiete.
+
+Der **Sahel** am Südrand der Sahara ist besonders von Dürre bedroht.
+
+## Jung und städtisch
+
+Etwa 60 Prozent der Menschen sind jünger als 25. Bis 2050 könnten nach UN-Schätzungen rund 2,5 Milliarden dort leben. **Lagos, Kinshasa, Kairo** sind Megastädte. Junge Bevölkerung ist eine Chance, *wenn* es Schulen und Arbeit gibt.
+
+## Reich an Rohstoffen
+
+| Land | Rohstoff |
+|---|---|
+| DR Kongo | Kobalt, Coltan, Kupfer |
+| Nigeria, Angola | Erdöl |
+| Côte d’Ivoire, Ghana | Kakao |
+| Südafrika | Platin, Gold |
+
+> Merke: **Rohstofffluch:** Trotz Schätzen bleiben viele Menschen arm, wenn wenige Eliten und Konzerne verdienen, Preise schwanken und die Verarbeitung anderswo stattfindet.
+
+## Folgen der Kolonialzeit
+
+Um 1914 beherrschten Europäer fast den ganzen Kontinent. Viele Grenzen wurden ohne Rücksicht auf die Bewohner gezogen, Bahnlinien führten von der Mine zum Hafen statt von Stadt zu Stadt. Das wirkt nach, erklärt aber nicht alles: Regierung, Handel und Klima zählen auch.
+
+## Was sich bewegt
+
+- **M-Pesa** aus Kenia: Bezahlen per Handy seit 2007, lange vor vielen Ländern Europas
+- Kenia gewinnt den größten Teil seines Stroms aus erneuerbaren Quellen, vor allem Erdwärme.
+- Die **Afrikanische Freihandelszone** (AfCFTA) soll Zölle zwischen den Staaten abbauen.
+- **Nollywood**, Nigerias Filmindustrie, gehört nach der Zahl der Filme zu den größten der Welt.
+
+> Fehler: Von *Afrika* sprechen, wenn du ein Land meinst. *In Afrika herrscht Krieg* ist so ungenau wie *In Europa regnet es*.
+
+## Aufgaben
+? Wie viele Staaten hat Afrika?
+! 54 (von den Vereinten Nationen anerkannt)
+? Ordne vom Äquator nach Norden: Wüste, Trockensavanne, Regenwald, Feuchtsavanne.
+! Regenwald, Feuchtsavanne, Trockensavanne, Wüste
+? Warum wirkt Afrika auf vielen Karten kleiner als es ist?
+! Die Mercatorprojektion vergrößert Flächen nahe den Polen. Grönland wirkt fast so groß wie Afrika, ist aber etwa 14-mal kleiner.
+? Erkläre den Rohstofffluch mit zwei Ursachen.
+! Zum Beispiel Korruption, weil Einnahmen bei wenigen landen, und Abhängigkeit von schwankenden Weltmarktpreisen.
+? Ghana exportiert Kakaobohnen und importiert Schokolade. Welches Problem steckt dahinter?
+! Der größte Gewinn entsteht bei Verarbeitung und Verkauf, also außerhalb. Zölle auf verarbeitete Waren und fehlende Fabriken erschweren es, das zu ändern.
+? Untersuche ein Spendenplakat mit einem weinenden Kind. Welches Afrikabild entsteht?
+! Es zeigt Hilflosigkeit und verschweigt Alltag, Erfolge und Vielfalt. Der Betrachter erscheint als Retter. Es bringt Geld, verfestigt aber Vorurteile. Besser sind Menschen mit Namen, die selbst handeln.
+
+## Karten
+- Zahl der Staaten Afrikas :: 54
+- Sahel :: Trockener Übergangsraum südlich der Sahara
+- Rohstofffluch :: Reichtum an Rohstoffen, aber Armut der Bevölkerung
+- M-Pesa :: Bezahlsystem per Handy aus Kenia
+- Mercatorprojektion :: Winkeltreue Karte, vergrößert Flächen nahe den Polen
+- Kobalt :: Rohstoff für Akkus, vor allem aus der DR Kongo
+
+# USA: Wirtschaft und Raum
+id: usa-raum
+bereich: Humangeografie
+stufe: 8-12
+kurz: Großlandschaften, Sun Belt, Silicon Valley, Agrobusiness und die typische Stadt in den USA.
+suche: USA, Nordamerika, Manufacturing Belt, Rust Belt, Sun Belt, Silicon Valley, Agrobusiness, Great Plains, Suburb, Edge City, Tornado, Fracking, CBD, Rocky Mountains
+verwandt: englisch/usa, geo/stadtentwicklung, geo/landwirtschaft, geo/strukturwandel-ruhrgebiet
+
+Detroit war die Stadt der Autos und hatte 1950 rund 1,85 Millionen Einwohner. Heute sind es etwa ein Drittel davon. Zur selben Zeit wuchs Phoenix mitten in der Wüste.
+
+## Natur von West nach Ost
+
+**Küstengebirge, Rocky Mountains, Great Plains** (trocken) und **Central Lowlands** (feuchter), **Appalachen, Küstenebene.**
+
+Weil kein Gebirge quer liegt, stoßen kalte Luft aus Kanada und warme aus dem Golf ungebremst aufeinander. In der **Tornado Alley** entstehen so mehr Tornados als irgendwo sonst. Kalte Einbrüche im Winter heißen *Blizzards*.
+
+Der **100. Längengrad** galt lange als Grenze: Westlich davon reicht der Regen kaum für Ackerbau ohne Bewässerung.
+
+## Vom Rust Belt zum Sun Belt
+
+| | Rust Belt | Sun Belt |
+|---|---|---|
+| Lage | Große Seen, Nordosten | Süden und Westen |
+| Früher | *Manufacturing Belt*: Kohle, Stahl, Autos | wenig Industrie |
+| Heute | Schrumpfen, teils Neuanfang mit Medizin, Bildung | Wachstum: IT, Raumfahrt, Rüstung, Öl |
+| Gründe | alte Fabriken, Konkurrenz, Automatisierung | billiges Land, niedrige Steuern, Sonne, Zuwanderung |
+
+Das **Silicon Valley** bei San Francisco lebt von der Nähe zur Universität Stanford, von Risikokapital und davon, dass Fachleute schnell wechseln und Ideen mitnehmen. So etwas heißt **Cluster**.
+
+## Agrobusiness
+
+Landwirtschaft als Industrie: riesige Flächen, Maschinen, Gentechnik, Verträge mit Konzernen. **Feedlots** mästen Zehntausende Rinder. Große Exporte sind Mais und Soja. Folgen sind Erosion, Nitrat im Grundwasser und das Leeren des **Ogallala-Aquifers**, eines riesigen Grundwasserspeichers.
+
+## Die Stadt
+
+- **CBD (Downtown):** Hochhäuser, Büros
+- **Übergangszone:** Lager, ärmere Viertel, teils aufgewertet (*Gentrifizierung*)
+- **Suburbs:** Einfamilienhäuser, weit ausgedehnt, ohne Auto kaum erreichbar
+- **Edge Cities:** Büros und Einkaufszentren am Autobahnkreuz
+
+Straßen verlaufen oft im **Schachbrettmuster**. Menschen wohnen nach Einkommen und Herkunft häufig getrennt (**Segregation**), auch als Folge früherer Diskriminierung bei Krediten (*Redlining*).
+
+> Fehler: *Rust Belt gleich tot.* Pittsburgh lebte vom Stahl und ist heute für Medizin und Robotik bekannt.
+
+## Aufgaben
+? Nenne die Großlandschaften von West nach Ost.
+! Küstengebirge, Rocky Mountains, Great Plains, Central Lowlands, Appalachen, Küstenebene
+? Warum gibt es in den USA so viele Tornados?
+! Kalte, trockene Luft aus dem Norden trifft auf feuchtwarme vom Golf. Kein Querriegel aus Gebirge trennt sie.
+? Nenne drei Standortvorteile des Sun Belt.
+! Zum Beispiel günstiges Bauland, niedrige Steuern, Arbeitskräfte durch Zuwanderung, mildes Klima.
+? Vergleiche den Rust Belt mit dem Ruhrgebiet.
+! Beide lebten von Kohle und Stahl und verloren Arbeitsplätze. Im Ruhrgebiet lenkte der Staat den Wandel stärker, mit Universitäten und sozialer Absicherung. In den USA zogen mehr Menschen einfach weg.
+? Warum ist Bewässerung über den Ogallala-Aquifer nicht nachhaltig?
+! Es wird viel mehr Wasser entnommen, als durch Niederschlag nachkommt. Das Wasser hat sich über Jahrtausende gesammelt.
+? Erkläre, warum Firmen ins teure Silicon Valley ziehen.
+! Der Vorteil der Nähe überwiegt: Fachkräfte, Geldgeber, Forschung und Partner sind vor Ort, Wissen verbreitet sich schnell.
+
+## Karten
+- Rust Belt :: Alte Industrieregion im Nordosten, geprägt von Strukturwandel
+- Sun Belt :: Wachstumsregion im Süden und Westen
+- Cluster :: Räumliche Ballung verwandter Firmen und Einrichtungen
+- CBD :: Central Business District, Geschäftszentrum
+- Agrobusiness :: Industriell betriebene Landwirtschaft
+- Edge City :: Büro- und Einkaufszentrum am Stadtrand
 
 # Bevölkerungsentwicklung und demografischer Übergang
 id: bevoelkerung
@@ -1680,6 +2030,81 @@ Enge Verflechtung macht anfällig. In der Corona-Pandemie fehlten Masken und Com
 - WTO :: Welthandelsorganisation, seit 1995
 - Rana Plaza :: Eingestürzte Textilfabrik in Bangladesch, 2013, über 1.100 Tote
 - Rolle des Containers :: Senkt Zeit und Kosten des Seetransports stark
+
+# China: Aufstieg einer Weltmacht
+id: china
+bereich: Wirtschaftsgeografie
+stufe: 9-12
+kurz: Öffnung seit 1978, Sonderwirtschaftszonen, Küste und Inland, Bevölkerung und Neue Seidenstraße.
+suche: China, Sonderwirtschaftszone, Shenzhen, Deng Xiaoping, Neue Seidenstraße, Belt and Road, Ein-Kind-Politik, Wanderarbeiter, Hukou, Drei-Schluchten-Damm, Disparitäten, Joint Venture, Weltmacht
+verwandt: geo/globalisierung, geo/bevoelkerung, geo/stadtentwicklung, politik/internationale-sicherheit
+
+Shenzhen bestand um 1980 aus kleinen Orten und Reisfeldern. Heute leben dort über 17 Millionen Menschen, mehr als in Österreich und Slowenien zusammen.
+
+## Der Raum
+
+China hat rund 1,4 Milliarden Menschen. Die allermeisten leben im **Osten**: Ebenen, Monsunregen, fruchtbare Böden. Der Westen ist Hochland und Wüste.
+
+## Die Öffnung ab 1978
+
+Unter **Deng Xiaoping** wurde aus der Planwirtschaft eine *sozialistische Marktwirtschaft*. Die Kommunistische Partei behielt die Macht.
+
+- **Sonderwirtschaftszonen** (1980, zuerst Shenzhen): niedrige Steuern und einfache Regeln locken ausländische Firmen.
+- **Joint Ventures:** Gemeinschaftsfirmen, über die auch Wissen ins Land kam
+- Millionen **Wanderarbeiter** ziehen vom Land in die Fabriken.
+
+Hunderte Millionen Menschen kamen aus extremer Armut. China ist heute größter Warenexporteur der Welt und baut selbst Spitzentechnik: Elektroautos, Batterien, Solarzellen.
+
+## Ungleich verteilt
+
+| | Küste | Landesinneres |
+|---|---|---|
+| Einkommen | hoch | niedriger |
+| Wirtschaft | Export, Hightech, Dienstleistung | Landwirtschaft, Rohstoffe, neue Industrie |
+| Menschen | Zuzug | Abwanderung |
+
+Das Meldesystem **Hukou** bindet Schule und Sozialleistungen an den Heimatort. Kinder von Wanderarbeitern bleiben deshalb oft bei den Großeltern zurück.
+
+## Bevölkerung
+
+Die **Ein-Kind-Politik** (etwa 1980 bis 2015) senkte die Geburten, mit Zwang und großem Leid. Folgen: Alterung und mehr Männer als Frauen. Seit 2022 schrumpft die Bevölkerung, Indien ist seit 2023 bevölkerungsreicher.
+
+## Neue Seidenstraße
+
+Seit 2013 finanziert China unter dem Namen *Belt and Road Initiative* Häfen, Bahnen und Kraftwerke in vielen Ländern.
+
+- **Chancen:** Infrastruktur, Handel
+- **Kritik:** Schulden, Abhängigkeit, wenig Mitsprache, Umweltschäden
+
+## Schattenseiten
+
+Keine freien Wahlen, Zensur und Überwachung, Unterdrückung der Uiguren in Xinjiang. China stößt am meisten CO₂ aus, baut aber auch mehr Wind- und Solarkraft als jedes andere Land.
+
+> Tipp: Bei CO₂ immer zwei Zahlen vergleichen: gesamt und **pro Kopf**. Dazu die Frage: Für wen werden die Waren hergestellt?
+
+> Fehler: *Made in China* mit *billig* gleichsetzen. Das passte zu den 1990ern.
+
+## Aufgaben
+? Was ist eine Sonderwirtschaftszone?
+! Ein Gebiet mit eigenen Regeln, etwa niedrigen Steuern, um ausländische Firmen anzuziehen.
+? Warum lebt die Bevölkerung vor allem im Osten?
+! Dort gibt es Ebenen, genug Regen, fruchtbare Böden und Zugang zum Meer.
+? Welche Vorteile hatten Joint Ventures für beide Seiten?
+! Ausländische Firmen bekamen Marktzugang und günstige Arbeitskräfte, China Kapital und Technik.
+? Nenne zwei Spätfolgen der Ein-Kind-Politik.
+! Alternde Bevölkerung mit wenigen Jüngeren und Männerüberschuss.
+? Ein afrikanisches Land bekommt einen Kredit für eine Bahnlinie. Welche Fragen sollte es stellen?
+! Wie hoch sind Zinsen und Sicherheiten? Wer baut und bekommt die Arbeitsplätze? Nützt die Strecke den Menschen oder nur dem Export? Was passiert bei Zahlungsausfall?
+? *China ist noch ein Entwicklungsland.* Nimm Stellung.
+! Dafür: Pro Kopf ist das Einkommen deutlich niedriger als in Westeuropa, es gibt große Unterschiede. Dagegen: Hightech, Raumfahrt, zweitgrößte Volkswirtschaft, Kreditgeber. Am besten passt *Schwellenland mit Weltmachtanspruch*.
+
+## Karten
+- Beginn der Reform- und Öffnungspolitik :: 1978 unter Deng Xiaoping
+- Shenzhen :: Erste und bekannteste Sonderwirtschaftszone
+- Hukou :: Meldesystem, das Rechte an den Heimatort bindet
+- Joint Venture :: Gemeinschaftsfirma inländischer und ausländischer Partner
+- Belt and Road Initiative :: Chinas weltweites Infrastrukturprogramm seit 2013
+- Ein-Kind-Politik :: Etwa 1980 bis 2015
 
 # Der tropische Regenwald
 id: tropischer-regenwald

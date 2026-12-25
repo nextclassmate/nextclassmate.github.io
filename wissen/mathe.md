@@ -680,6 +680,79 @@ Faktorisieren macht aus einer Summe ein Produkt. Das hilft beim Kürzen und beim
 - Faktorisieren :: Eine Summe als Produkt schreiben, zum Beispiel durch Ausklammern
 - $x^2 + 7x + 12$ als Produkt :: $(x+3)(x+4)$, weil $3 + 4 = 7$ und $3 \cdot 4 = 12$
 
+# Wurzeln und reelle Zahlen
+id: wurzeln-reelle-zahlen
+bereich: Zahlen und Terme
+stufe: 8-10
+kurz: Mit Quadratwurzeln rechnen, teilweise die Wurzel ziehen und verstehen, warum √2 kein Bruch ist.
+suche: Quadratwurzel, Wurzelgesetze, irrational, reelle Zahlen, Heron-Verfahren, Radikand, teilweise Wurzelziehen, Nenner rational machen, Zahlbereiche, Intervallschachtelung
+verwandt: mathe/potenzen-wurzeln-logarithmen, mathe/satz-des-pythagoras, mathe/quadratische-funktionen
+
+Ein Quadrat mit 2 m² Fläche hat eine ganz bestimmte Seitenlänge. Aber kein Bruch der Welt trifft sie genau.
+
+## Was eine Wurzel ist
+
+$\sqrt{a}$ ist die **nicht negative** Zahl, die mit sich selbst multipliziert $a$ ergibt. $a$ heißt **Radikand** und darf nicht negativ sein.
+
+> Fehler: $\sqrt{9} = 3$ und nicht $\pm 3$. Die *Gleichung* $x^2 = 9$ hat dagegen zwei Lösungen, $3$ und $-3$.
+
+Außerdem gilt $\sqrt{x^2} = |x|$, zum Beispiel $\sqrt{(-5)^2} = 5$.
+
+## Rechenregeln
+
+$$ \sqrt{a} \cdot \sqrt{b} = \sqrt{a \cdot b} \qquad \frac{\sqrt a}{\sqrt b} = \sqrt{\frac ab} $$
+
+> Fehler: Bei plus geht das **nicht**: $\sqrt{9 + 16} = 5$, aber $\sqrt 9 + \sqrt{16} = 7$.
+
+**Teilweise Wurzelziehen:** Quadratzahl abspalten: $\sqrt{72} = \sqrt{36 \cdot 2} = 6\sqrt 2$.
+
+**Zusammenfassen** wie bei Variablen: $5\sqrt 3 - 2\sqrt 3 = 3\sqrt 3$.
+
+**Nenner rational machen:** $\frac{6}{\sqrt 3} = \frac{6 \cdot \sqrt 3}{3} = 2\sqrt 3$.
+
+## Irrationale Zahlen
+
+$\sqrt 2 = 1{,}41421356\ldots$ hat unendlich viele Nachkommastellen ohne Periode. Solche Zahlen heißen **irrational**. Auch $\pi$ gehört dazu.
+
+*Beweisidee:* Angenommen $\sqrt 2 = \frac{p}{q}$, vollständig gekürzt. Dann ist $p^2 = 2q^2$, also $p$ gerade, $p = 2k$. Daraus folgt $q^2 = 2k^2$, also ist auch $q$ gerade. Dann war der Bruch nicht gekürzt, ein Widerspruch.
+
+| Menge | Inhalt |
+|---|---|
+| $\mathbb N$ | natürliche Zahlen |
+| $\mathbb Z$ | dazu negative ganze Zahlen |
+| $\mathbb Q$ | dazu alle Brüche |
+| $\mathbb R$ | dazu die irrationalen Zahlen |
+
+## Näherung mit Heron
+
+Starte mit einer Schätzung $x$ und bilde immer wieder den Mittelwert von $x$ und $\frac ax$.
+
+> Beispiel: $\sqrt{10}$, Start 3: $\frac12\left(3 + \frac{10}{3}\right) \approx 3{,}1667$, dann $\approx 3{,}1623$. Schon auf vier Stellen genau.
+
+## Aufgaben
+? Berechne $\sqrt{121}$, $\sqrt{0{,}25}$ und $\sqrt{\frac{4}{9}}$.
+! $11$, $0{,}5$ und $\frac23$
+? Zwischen welchen ganzen Zahlen liegt $\sqrt{50}$?
+! Zwischen 7 und 8, denn $49 < 50 < 64$.
+? Ziehe teilweise die Wurzel: $\sqrt{48}$ und $\sqrt{200}$.
+! $4\sqrt 3$ und $10\sqrt 2$
+? Berechne $\sqrt 2 \cdot \sqrt{18}$ und $\frac{\sqrt{75}}{\sqrt 3}$.
+! $\sqrt{36} = 6$ und $\sqrt{25} = 5$
+? Vereinfache $\sqrt{27} + \sqrt{12}$.
+! $3\sqrt 3 + 2\sqrt 3 = 5\sqrt 3$
+? Rational oder irrational? $\sqrt{16}$, $\sqrt 7$, $0{,}\overline{6}$, $\pi$
+! $\sqrt{16} = 4$ und $0{,}\overline 6 = \frac23$ sind rational, $\sqrt 7$ und $\pi$ irrational.
+? Für welche $x$ ist $\sqrt{2x - 6}$ definiert?
+! $2x - 6 \geq 0$, also $x \geq 3$.
+
+## Karten
+- Radikand :: Zahl unter der Wurzel, nicht negativ
+- $\sqrt{a} \cdot \sqrt{b}$ :: $\sqrt{ab}$
+- $\sqrt{a + b}$ :: Lässt sich nicht aufteilen
+- $\sqrt{72}$ vereinfacht :: $6\sqrt 2$
+- Irrationale Zahl :: Nicht als Bruch darstellbar, unendlich ohne Periode
+- $\sqrt{x^2}$ :: $|x|$
+
 # Potenzen, Wurzeln und Logarithmen
 id: potenzen-wurzeln-logarithmen
 bereich: Zahlen und Terme
@@ -1242,6 +1315,77 @@ In der Wirklichkeit gibt es fast immer eine Grenze, etwa Platz oder Nahrung. Dan
 - Verdopplungszeit :: $T_2 = \frac{\lg 2}{\lg q}$
 - Durch welchen Punkt geht jeder Graph $y = q^x$? :: $(0 \mid 1)$
 - Zerfall mit bekannter Halbwertszeit :: $f(t) = a \cdot \left(\frac{1}{2}\right)^{t/T_{1/2}}$
+
+# Potenzfunktionen
+id: potenzfunktionen
+bereich: Funktionen
+stufe: 9-11
+kurz: Graphen von xⁿ für gerade, ungerade und negative Exponenten erkennen, verschieben und strecken.
+suche: Potenzfunktion, Exponent, Parabel höherer Ordnung, Hyperbel, Symmetrie, Asymptote, verschieben, strecken, spiegeln, Wurzelfunktion, Umkehrfunktion
+verwandt: mathe/quadratische-funktionen, mathe/ganzrationale-funktionen, mathe/bruchterme, mathe/potenzen-wurzeln-logarithmen
+
+Verdoppelst du die Kante eines Würfels, wird sein Volumen achtmal so groß. Dahinter steckt $f(x) = x^3$.
+
+## Positive Exponenten
+
+```graph
+x: -2.5..2.5
+y: -5..6
+f: x^2 | x²
+f: x^3 | x³
+f: x^4 | x⁴
+```
+
+| | $n$ gerade | $n$ ungerade |
+|---|---|---|
+| Beispiel | $x^2$, $x^4$ | $x^3$, $x^5$ |
+| Symmetrie | achsensymmetrisch zur y-Achse | punktsymmetrisch zum Ursprung |
+| Wertemenge | $y \geq 0$ | alle reellen Zahlen |
+| gemeinsame Punkte | $(0\mid0)$, $(1\mid1)$, $(-1\mid1)$ | $(0\mid0)$, $(1\mid1)$, $(-1\mid-1)$ |
+
+Je größer $n$, desto flacher verläuft der Graph zwischen $-1$ und $1$ und desto steiler außerhalb.
+
+## Negative Exponenten
+
+$x^{-1} = \frac1x$ und $x^{-2} = \frac{1}{x^2}$ sind bei $x = 0$ nicht definiert. Die Graphen heißen **Hyperbeln**, die Achsen sind Asymptoten. Auch hier gilt: gerader Exponent bedeutet Achsensymmetrie, ungerader Punktsymmetrie.
+
+## Wurzelfunktionen
+
+$f(x) = \sqrt x = x^{\frac12}$ ist für $x \geq 0$ definiert und die **Umkehrfunktion** von $x^2$ (für $x \geq 0$). Der Graph entsteht durch Spiegeln an der Geraden $y = x$.
+
+## Verändern: $a \cdot (x - d)^n + e$
+
+- $|a| > 1$: gestreckt, $0 < |a| < 1$: gestaucht, $a < 0$: an der x-Achse gespiegelt
+- $d$: Verschiebung nach rechts
+- $e$: Verschiebung nach oben
+
+> Fehler: $(x + 2)^3$ ist nach **links** verschoben, nicht nach rechts. Denn $x + 2 = x - (-2)$.
+
+> Merke: Wird $x$ verdoppelt, wächst $x^n$ auf das $2^n$-Fache.
+
+## Aufgaben
+? Welche Symmetrie hat $f(x) = x^6$, welche $g(x) = x^{-3}$?
+! $f$ ist achsensymmetrisch zur y-Achse, $g$ punktsymmetrisch zum Ursprung.
+? Liegt $(-2 \mid -8)$ auf dem Graphen von $x^3$?
+! $(-2)^3 = -8$, ja.
+? Was ist für $x = 0{,}5$ größer: $x^2$ oder $x^4$?
+! $0{,}25$ gegen $0{,}0625$, also $x^2$.
+? Beschreibe, wie $g(x) = -(x-1)^4 + 3$ aus $x^4$ entsteht.
+! An der x-Achse gespiegelt, um 1 nach rechts und um 3 nach oben verschoben.
+? $f(x) = a \cdot x^3$ geht durch $(2 \mid 4)$. Bestimme $a$.
+! $8a = 4$, also $a = 0{,}5$.
+? Der Radius einer Kugel wird verdreifacht. Wie ändern sich Oberfläche und Volumen?
+! Die Oberfläche wächst auf das $3^2 = 9$-Fache, das Volumen auf das $3^3 = 27$-Fache.
+? Löse $x^4 = 81$ und $x^3 = -27$.
+! $x = \pm 3$ und $x = -3$
+
+## Karten
+- Symmetrie bei geradem Exponenten :: Achsensymmetrisch zur y-Achse
+- Symmetrie bei ungeradem Exponenten :: Punktsymmetrisch zum Ursprung
+- Gemeinsamer Punkt aller $x^n$ :: $(1 \mid 1)$
+- Graph von $\frac1x$ :: Hyperbel mit den Achsen als Asymptoten
+- $(x + 2)^3$ gegenüber $x^3$ :: Um 2 nach links verschoben
+- Umkehrfunktion von $x^2$ für $x \geq 0$ :: $\sqrt x$
 
 # Sinusfunktion und Bogenmaß
 id: sinusfunktion
@@ -2217,6 +2361,82 @@ Die **Normale** steht dort senkrecht zur Tangente. Ihre Steigung ist $-\frac{1}{
 - Einheit von $f'$ :: Einheit von $f$ pro Einheit von $x$
 - Wo ist $|x|$ nicht ableitbar? :: Bei $x = 0$, dort hat der Graph einen Knick
 
+# Grenzwerte und Asymptoten
+id: grenzwerte-asymptoten
+bereich: Analysis
+stufe: 10-12
+kurz: Verhalten im Unendlichen und an Definitionslücken bestimmen und gebrochen-rationale Funktionen untersuchen.
+suche: Grenzwert, Limes, Asymptote, waagerecht, senkrecht, schief, Polstelle, hebbare Lücke, Stetigkeit, gebrochen-rational, Zählergrad, Nennergrad, Polynomdivision
+verwandt: mathe/bruchterme, mathe/ganzrationale-funktionen, mathe/kurvendiskussion, mathe/ableitung
+
+Was passiert mit $\frac{1}{x}$, wenn $x$ eine Million ist? Und wenn $x$ ein Millionstel ist? Grenzwerte beschreiben beides exakt.
+
+## Schreibweise
+
+$$ \lim_{x \to \infty} \frac{1}{x} = 0 $$
+
+Man liest: Der **Limes** von $\frac1x$ für $x$ gegen unendlich ist 0. Die Funktion kommt der 0 beliebig nahe.
+
+## Waagerechte und schiefe Asymptoten
+
+Vergleiche den Grad von Zähler $z$ und Nenner $n$:
+
+| Fall | Verhalten für $x \to \pm\infty$ | Beispiel |
+|---|---|---|
+| $z < n$ | $y = 0$ | $\frac{3x}{x^2+1}$ |
+| $z = n$ | $y$ = Quotient der Leitkoeffizienten | $\frac{4x^2}{2x^2-1}$, also $y = 2$ |
+| $z = n+1$ | schiefe Asymptote | $\frac{x^2+1}{x} = x + \frac1x$, also $y = x$ |
+
+> Tipp: Kürze durch die höchste Potenz des Nenners: $\frac{4x+1}{2x-3} = \frac{4 + \frac1x}{2 - \frac3x} \to \frac42 = 2$.
+
+## An den Definitionslücken
+
+Der Nenner ist 0 bei $x_0$.
+
+- **Zähler ungleich 0:** **Polstelle** mit senkrechter Asymptote $x = x_0$. Prüfe beide Seiten: mit oder ohne *Vorzeichenwechsel*?
+- **Zähler auch 0:** Kürzen. Verschwindet der Faktor im Nenner ganz, ist die Lücke **hebbar**: Der Graph hat nur ein Loch.
+
+> Beispiel: $\frac{x^2-4}{x-2} = x + 2$ für $x \neq 2$. Loch bei $(2 \mid 4)$, keine Polstelle.
+
+```graph
+x: -5..7
+y: -6..10
+f: (2*x+1)/(x-1) | f(x) = (2x+1)/(x−1)
+f: 2 | y = 2
+```
+
+Hier ist $x = 1$ Polstelle mit Vorzeichenwechsel und $y = 2$ waagerechte Asymptote.
+
+## Stetigkeit
+
+Anschaulich lässt sich der Graph einer **stetigen** Funktion auf einem Intervall ohne Absetzen zeichnen. Genau: $\lim_{x \to x_0} f(x) = f(x_0)$.
+
+> Fehler: Ein Graph darf eine waagerechte Asymptote *schneiden*. Sie beschreibt nur das Verhalten weit außen.
+
+## Aufgaben
+? Bestimme $\lim_{x \to \infty} \frac{5}{x^2}$.
+! 0
+? Bestimme die waagerechte Asymptote von $\frac{6x^2 - x}{3x^2 + 2}$.
+! Gleicher Grad: $y = \frac63 = 2$
+? Welche Definitionslücken hat $\frac{x}{x^2-9}$, und welcher Art sind sie?
+! $x = 3$ und $x = -3$. Der Zähler ist dort nicht 0, also Polstellen.
+? Untersuche $\frac{x^2 - x - 6}{x - 3}$ bei $x = 3$.
+! $\frac{(x-3)(x+2)}{x-3} = x + 2$. Hebbare Lücke, Loch bei $(3 \mid 5)$.
+? Hat $\frac{1}{(x-2)^2}$ bei $x = 2$ einen Vorzeichenwechsel?
+! Nein, der Nenner ist immer positiv. Auf beiden Seiten geht die Funktion gegen $+\infty$.
+? Bestimme die schiefe Asymptote von $\frac{x^2 + 3x + 1}{x}$.
+! $x + 3 + \frac1x$, also $y = x + 3$.
+? Gib eine Funktion mit Polstelle bei $x = -1$ und waagerechter Asymptote $y = 4$ an.
+! Zum Beispiel $f(x) = \frac{1}{x+1} + 4$.
+
+## Karten
+- $\lim_{x \to \infty} \frac1x$ :: 0
+- Zählergrad kleiner als Nennergrad :: Asymptote $y = 0$
+- Zählergrad gleich Nennergrad :: Quotient der Leitkoeffizienten
+- Polstelle :: Nenner 0, Zähler nicht 0
+- Hebbare Lücke :: Faktor lässt sich kürzen, Graph hat ein Loch
+- Stetig in $x_0$ :: Grenzwert und Funktionswert stimmen überein
+
 # Ableitungsregeln
 id: ableitungsregeln
 bereich: Analysis
@@ -3021,6 +3241,81 @@ Langfristig hat A also 60 % und B 40 % der Kunden, hier unabhängig vom Start. D
 - Verteilung nach n Schritten :: $\vec{v}_n = M^n \cdot \vec{v}_0$
 - Einheitsmatrix :: Einsen auf der Diagonale, sonst Nullen, ändert beim Multiplizieren nichts
 
+# Diagramme lesen und zeichnen
+id: diagramme
+bereich: Stochastik
+stufe: 5-8
+kurz: Säulen-, Kreis- und Liniendiagramme verstehen, selbst zeichnen und Tricks in Zeitungsgrafiken erkennen.
+suche: Diagramm, Säulendiagramm, Balkendiagramm, Kreisdiagramm, Liniendiagramm, Strichliste, Häufigkeit, Mittelwert, Durchschnitt, manipulierte Diagramme
+verwandt: mathe/daten-boxplot, mathe/prozentrechnung, informatik/tabellenkalkulation, geo/klimadiagramme
+
+Zwei Zeitungen zeigen dieselben Zahlen. In der einen sieht es nach Absturz aus, in der anderen passiert fast nichts. Schuld ist die Achse.
+
+## Vom Zählen zur Grafik
+
+1. Fragen und **Strichliste** führen
+2. **absolute Häufigkeit** zählen: 6 von 24
+3. **relative Häufigkeit** berechnen: $\frac{6}{24} = 25\,\%$
+4. passendes Diagramm wählen
+
+## Welches Diagramm wofür?
+
+| Diagramm | Gut für | Beispiel |
+|---|---|---|
+| Säulen, Balken | Werte vergleichen | Lieblingsfächer |
+| Kreis | Anteile an einem Ganzen | Wahlergebnis |
+| Linie | Verlauf über die Zeit | Temperatur am Tag |
+
+> Merke: Beim Kreisdiagramm sind 100 % gleich 360°. Also ist **1 % gleich 3,6°**.
+
+> Beispiel: 25 % sind $25 \cdot 3{,}6° = 90°$, ein Viertelkreis.
+
+## Selbst zeichnen
+
+- Achsen beschriften, mit Einheit
+- gleiche Abstände auf der Achse
+- Säulen gleich breit
+- Überschrift: Was zeigt es, wann, wen?
+
+## Der Durchschnitt
+
+Alle Werte addieren und durch ihre Anzahl teilen. Bei 4, 7, 5 und 8 ist es $24 : 4 = 6$.
+
+> Fehler: Der Durchschnitt muss kein Wert sein, den es wirklich gibt. *1,4 Kinder pro Familie* ist nur eine Rechengröße.
+
+## So wird getrickst
+
+- Die y-Achse beginnt nicht bei 0, kleine Unterschiede wirken riesig.
+- Die Abstände auf der Achse sind ungleich.
+- Bilder werden in Höhe *und* Breite verdoppelt und wirken viermal so groß.
+- Es fehlt, wie viele Leute gefragt wurden.
+
+> Tipp: Schau zuerst auf die Achsen, dann auf die Säulen.
+
+## Aufgaben
+? Von 30 Kindern kommen 12 zu Fuß. Gib die relative Häufigkeit in Prozent an.
+! $\frac{12}{30} = 40\,\%$
+? Welches Diagramm passt: a) dein Größenwachstum seit der Geburt, b) Sitzverteilung in einem Parlament?
+! a) Liniendiagramm, b) Kreis- oder Halbkreisdiagramm
+? Wie groß ist der Winkel für 15 % im Kreisdiagramm?
+! $15 \cdot 3{,}6° = 54°$
+? Ein Sektor hat 126°. Wie viel Prozent sind das?
+! $126 : 3{,}6 = 35\,\%$
+? Berechne den Durchschnitt der Noten 2, 3, 1, 4, 2, 3.
+! $15 : 6 = 2{,}5$
+? Lena hat in vier Tests im Schnitt 8 Punkte. Wie viele braucht sie im fünften für einen Schnitt von 9?
+! Nötig sind $5 \cdot 9 = 45$ Punkte, sie hat $4 \cdot 8 = 32$. Also 13 Punkte.
+? Eine Grafik zeigt 98 und 100 mit einer Achse, die bei 97 beginnt. Was ist das Problem?
+! Die Säulen sind 1 und 3 Einheiten hoch. 100 wirkt dreimal so groß wie 98, obwohl der Unterschied nur rund 2 % beträgt.
+
+## Karten
+- 1 % im Kreisdiagramm :: 3,6°
+- Relative Häufigkeit :: Anzahl geteilt durch Gesamtzahl
+- Diagramm für einen zeitlichen Verlauf :: Liniendiagramm
+- Diagramm für Anteile :: Kreisdiagramm
+- Durchschnitt :: Summe der Werte geteilt durch ihre Anzahl
+- Häufigster Trick :: Achse beginnt nicht bei 0
+
 # Mittelwert, Median und Boxplot
 id: daten-boxplot
 bereich: Stochastik
@@ -3280,6 +3575,82 @@ Wie viele Wörter ergeben die Buchstaben von OTTO? Vier Plätze, aber O und T ko
 - PIN mit 4 Ziffern :: $10^4$ Möglichkeiten
 - $0!$ :: 1
 - Zwei Fragen vor jeder Aufgabe :: Reihenfolge wichtig? Wiederholung erlaubt?
+
+# Vierfeldertafel und verknüpfte Ereignisse
+id: vierfeldertafel
+bereich: Stochastik
+stufe: 9-11
+kurz: Zwei Merkmale in einer Tafel ordnen, Schnitt und Vereinigung berechnen und bedingte Wahrscheinlichkeiten ablesen.
+suche: Vierfeldertafel, Schnittmenge, Vereinigungsmenge, Gegenereignis, Additionssatz, Mengendiagramm, Venn, bedingte Wahrscheinlichkeit, Unabhängigkeit, Und, Oder
+verwandt: mathe/wahrscheinlichkeit, mathe/daten-boxplot, mathe/kombinatorik
+
+Wie viele aus deiner Klasse mögen Pizza *und* spielen Fußball? Bei zwei Merkmalen verliert man leicht den Überblick. Die Vierfeldertafel nicht.
+
+## Die Sprache
+
+| Zeichen | Bedeutung |
+|---|---|
+| $\overline A$ | nicht A (Gegenereignis) |
+| $A \cap B$ | A **und** B |
+| $A \cup B$ | A **oder** B, auch beide |
+
+> Fehler: *Oder* schließt in der Mathematik *beide* ein. *Entweder oder* ist etwas anderes.
+
+## Eine Tafel ausfüllen
+
+Von 100 Jugendlichen spielen 40 ein Instrument, 55 machen Sport, 25 beides.
+
+| | Sport | kein Sport | Summe |
+|---|---|---|---|
+| **Instrument** | 25 | 15 | **40** |
+| **kein Instrument** | 30 | 30 | **60** |
+| **Summe** | **55** | **45** | **100** |
+
+Fett sind die Randsummen. Aus vier passenden Angaben folgt der Rest durch Addieren und Subtrahieren.
+
+## Der Additionssatz
+
+$$ P(A \cup B) = P(A) + P(B) - P(A \cap B) $$
+
+Der Schnitt wird abgezogen, weil er sonst doppelt zählt. Hier: $0{,}40 + 0{,}55 - 0{,}25 = 0{,}70$.
+
+## Bedingte Wahrscheinlichkeit
+
+Du kennst schon etwas, also schaust du nur noch in *eine* Zeile oder Spalte:
+
+$$ P_B(A) = \frac{P(A \cap B)}{P(B)} $$
+
+> Beispiel: Wie wahrscheinlich spielt jemand ein Instrument, *wenn* er Sport macht? $\frac{25}{55} \approx 45\,\%$. Umgekehrt: Sport, wenn Instrument: $\frac{25}{40} = 62{,}5\,\%$. Das ist nicht dasselbe.
+
+## Unabhängig?
+
+$A$ und $B$ sind **stochastisch unabhängig**, wenn $P(A \cap B) = P(A) \cdot P(B)$. Hier: $0{,}40 \cdot 0{,}55 = 0{,}22 \neq 0{,}25$, also abhängig.
+
+> Tipp: Signalwörter: *von den Sportlern*, *wenn*, *unter denen, die* deuten auf eine bedingte Wahrscheinlichkeit. *und* ohne Bedingung meint den Schnitt.
+
+## Aufgaben
+? Lies aus der Tafel ab: Wie viele machen weder Sport noch Musik?
+! 30
+? $P(A) = 0{,}3$. Wie groß ist $P(\overline A)$?
+! 0,7
+? $P(A) = 0{,}5$, $P(B) = 0{,}4$, $P(A \cap B) = 0{,}1$. Berechne $P(A \cup B)$.
+! $0{,}5 + 0{,}4 - 0{,}1 = 0{,}8$
+? In einer Schule mit 200 Kindern tragen 80 eine Brille. 110 sind Mädchen, davon 50 mit Brille. Wie viele Jungen haben keine Brille?
+! Jungen: 90. Jungen mit Brille: $80 - 50 = 30$. Ohne: $90 - 30 = 60$.
+? Wie wahrscheinlich ist in dieser Schule ein Kind mit Brille ein Mädchen?
+! $\frac{50}{80} = 62{,}5\,\%$
+? Sind Brille und Mädchen in dieser Schule unabhängig?
+! $P(\text{B}) \cdot P(\text{M}) = 0{,}4 \cdot 0{,}55 = 0{,}22$, aber $P(\text{B} \cap \text{M}) = 0{,}25$. Nicht unabhängig.
+? Ein Würfel: A gerade Zahl, B größer als 3. Gib $A \cap B$, $A \cup B$ und deren Wahrscheinlichkeiten an.
+! $A \cap B = \{4; 6\}$ mit $\frac13$, $A \cup B = \{2; 4; 5; 6\}$ mit $\frac23$.
+
+## Karten
+- $A \cap B$ :: A und B treten beide ein
+- $A \cup B$ :: Mindestens eins von beiden tritt ein
+- Additionssatz :: $P(A \cup B) = P(A) + P(B) - P(A \cap B)$
+- Bedingte Wahrscheinlichkeit :: $P_B(A) = \frac{P(A \cap B)}{P(B)}$
+- Unabhängigkeit :: $P(A \cap B) = P(A) \cdot P(B)$
+- Randsumme :: Summe einer Zeile oder Spalte der Vierfeldertafel
 
 # Binomialverteilung
 id: binomialverteilung

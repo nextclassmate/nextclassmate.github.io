@@ -83,13 +83,6 @@ function drFerien(n = 3) {
   const land = LAND_CODES[state.profile?.land]; if (!land || state.profile?.school === 'Uni / Hochschule') return [];
   return (FERIEN[land] || []).filter(([, bis]) => bis >= todayIso()).slice(0, n);
 }
-function drTermine() {
-  const art = (ic, n, sub, type) => el('button', { class: 'tm-art', onclick: () => openEvent(null, { type }) }, uiIcon(ic), el('b', {}, n), el('span', {}, sub));
-  const nutzen = (ic, t) => el('li', {}, uiIcon(ic), el('span', {}, t));
-  return [leerStand('calendar-days', 'Noch keine Termine.', 'Trag deinen ersten Termin ein. Fach und Datum reichen.'),
-    el('div', { class: 'tm-arten' }, art('pencil', 'Klassenarbeit', 'Mit Themen und Lernplan', 'klassenarbeit'), art('list-checks', 'Test', 'Auch Vokabeltests', 'test'), art('mic', 'Referat', 'Mit Vorbereitungszeit', 'referat'), art('bus', 'Ausflug', 'Oder etwas anderes', 'ausflug')),
-    wHead('Das bekommst du dafür'), el('ul', { class: 'tm-nutzen' }, nutzen('timer', 'Du siehst jeden Tag, wie viel Zeit noch bleibt.'), nutzen('book-open', 'Unter „Lernen“ und „Üben“ stehen Erklärung, Quiz und Karten zu genau deinem Thema.'), nutzen('calendar-check', 'Ein Lernplan verteilt die Themen auf die Tage davor.'))];
-}
 function drFerienListe() {
   const l = drFerien(); if (!l.length) return state.profile?.land ? [] : [wHead('Ferien'), el('p', { class: 'muted' }, 'Trag in den Einstellungen dein Bundesland ein, dann stehen hier deine Ferien. '), el('button', { class: 'btn', onclick: () => showView('settings') }, 'Bundesland eintragen')];
   return [wHead(`Ferien in ${state.profile.land}`), el('ul', { class: 'tm-ferien' }, l.map(([a, b, n]) => el('li', {}, el('b', {}, n), el('span', {}, `${formatDate(a, false)} bis ${formatDate(b, false)}`), el('em', {}, a <= todayIso() ? 'läuft gerade' : drWann(a)))))];

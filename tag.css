@@ -1,57 +1,53 @@
-/* NextClassmate – Kopf der Heute-Seite in drei Fassungen (tag.js). Große Flächen nutzen --feld, die Erkennungsfarbe. */
+/* NextClassmate – Kopf der Heute-Seite (tag.js): Satz, Füllstand und Tagesring auf einer Fläche in der Erkennungsfarbe --feld */
 @font-face { font-family: 'Bodoni Tag'; src: url(vendor/fonts/bodoni-tag.woff2) format('woff2'); font-weight: 500; font-display: swap; }
 @font-face { font-family: 'Bodoni Tag'; src: url(vendor/fonts/bodoni-tag-ext.woff2) format('woff2'); font-weight: 500; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1EFF, U+2C60-2C7F, U+A720-A7FF; }
-.hk { --tief: color-mix(in srgb, var(--feld) 74%, #000); position: relative; isolation: isolate; overflow: hidden; background: var(--feld); color: #fff; padding: 0 20px 20px; }
+.hk { --tief: color-mix(in srgb, var(--feld) 70%, #000); position: relative; isolation: isolate; overflow: hidden; background: var(--feld); color: #fff; padding: 0 20px 22px; }
 .hk p, .hk h2 { margin: 0; } .hk-neben { font-size: 14px; opacity: .88; }
-.hk .hk-fach { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
-.hk .hk-knopf { display: inline-block; min-height: 44px; margin-top: 16px; padding: 0 16px; border: 0; border-radius: 8px; background: #fff; color: #17191c; font: 600 15px var(--font); cursor: pointer; }
+.hk .hk-knopf { display: inline-block; min-height: 44px; margin-top: 20px; padding: 0 16px; border: 0; border-radius: 8px; background: #fff; color: #17191c; font: 600 15px var(--font); cursor: pointer; }
 .hk :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-/* 1 Füllstand */
-.hk1 { display: flex; flex-direction: column; min-height: 344px; } .hk-fuell { position: absolute; inset: 0; z-index: -1; background: var(--tief); transform: scaleY(var(--p)); transform-origin: bottom; }
-.hk-zahl { margin: 12px 0 0 -7px !important; font-size: 168px; font-weight: 800; line-height: .88; letter-spacing: -.07em; font-variant-numeric: tabular-nums; } .hk-zahl.lang { margin-left: -4px !important; font-size: 112px; line-height: 1.12; letter-spacing: -.055em; }
-.hk-text h2 { font-size: 32px; font-weight: 750; line-height: 1.12; letter-spacing: -.03em; overflow-wrap: break-word; hyphens: manual; } .hk-text h2.lang { font-size: 21px; } .hk-text p { text-wrap: pretty; margin-top: 4px; font-size: 16px; line-height: 1.4; } .hk1 .hk-text { margin: 12px 0 24px; } .hk1 .hk-text h2.lang { font-size: 27px; }
-.hk-tag { display: flex; gap: 5px; margin-top: auto; } .hk-tag span { flex: var(--d) 1 0; min-width: 0; overflow: hidden; padding-top: 7px; border-top: 4px solid rgba(255, 255, 255, .34); font-size: 13px; font-weight: 550; color: rgba(255, 255, 255, .85); } .hk-tag :is(.war, .jetzt) { border-color: #fff; } .hk-tag .jetzt { font-weight: 800; color: #fff; }
+/* Füllstand */
+.hk-fuell { position: absolute; inset: 0; z-index: -1; background: var(--tief); transform: translateY(calc((1 - var(--p)) * 100%)); } .hk-fuell svg { position: absolute; left: 0; bottom: calc(100% - 1px); width: 200%; height: 14px; fill: var(--tief); }
 
-/* 2 Tagesring */
-.hk2 { --ring: color-mix(in srgb, var(--feld) 76%, #fff); background: #0b0b0d; } .hk-rund { position: relative; width: min(100%, 330px); margin: 0 auto; } .hk-ring svg { display: block; width: 100%; } .hk-ring path { fill: none; stroke: #2b2d32; stroke-width: 27; } .hk-ring .an { stroke: var(--ring); } .hk-ring text { fill: #a4a9b1; font: 600 13px var(--font); text-anchor: middle; } .hk-ring .jetzt { fill: #fff; font-weight: 800; }
-.hk-mitte { position: absolute; inset: 40% 0 auto; text-align: center; } .hk-mitte b { display: block; font-size: 70px; font-weight: 700; line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; } .hk-mitte span { font-size: 15px; color: #a4a9b1; }
-.hk-unten { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: 4px; } .hk-unten .hk-text { min-width: 0; } .hk2 .hk-text h2:not(.lang) { font-size: 26px; } .hk2 .hk-text p { font-size: 15px; color: #a4a9b1; } .hk-rest { flex: none; font-size: 26px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; color: var(--ring); white-space: nowrap; }
-
-/* 3 Satz */
-.hk-satz { --g: 45px; --platz: calc(100vw - 40px); padding-top: 14px; font: 500 45px/1.2 'Bodoni Tag', Didot, 'Bodoni 72', Georgia, serif; font-size: min(var(--g), calc(var(--platz) / var(--w) / .54)); letter-spacing: -.015em; overflow-wrap: break-word; hyphens: manual; text-wrap: pretty; } .hk-satz.eng { --g: 38px; } .hk-satz.eng2 { --g: 31px; }
+/* Satz */
+.hk-satz { --g: 45px; --platz: calc(100vw - 40px); padding-top: 14px; font: 500 45px/1.2 'Bodoni Tag', Didot, 'Bodoni 72', Georgia, serif; font-size: min(var(--g), calc(var(--platz) / var(--w) / .54)); letter-spacing: -.015em; overflow-wrap: break-word; hyphens: manual; text-wrap: pretty; } .hk-satz.eng { --g: 37px; } .hk-satz.eng2 { --g: 30px; }
 .gross .hk-satz { --platz: calc(100vw / 1.16 - 40px); } .hk-fest { white-space: nowrap; }
 .hk-wort.war { opacity: .62; background: linear-gradient(currentColor, currentColor) 0 58% / 100% 2.5px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .hk-wort.jetzt { position: relative; display: inline-block; max-width: 100%; margin: 0 0 -.03em -.12em; padding: .03em .12em .14em; border: 0; border-radius: 0; background: #fff; color: var(--feld); font: inherit; line-height: 1.02; letter-spacing: inherit; text-align: left; } button.hk-wort { cursor: pointer; }
 .hk-wort.jetzt::after { content: ''; position: absolute; left: 0; bottom: 0; width: calc(var(--p) * 100%); height: 5px; background: var(--feld); opacity: .55; }
-.hk-stand { margin-top: 20px !important; font-size: 16px; font-weight: 550; line-height: 1.4; }
+
+/* Tagesring */
+.hk-unten { display: flex; align-items: center; gap: 18px; margin-top: 26px; } .hk-ring { position: relative; flex: none; width: 124px; } .hk-ring svg { display: block; width: 100%; } .hk-ring path { fill: none; stroke: rgba(255, 255, 255, .3); stroke-width: 11; } .hk-ring .an { stroke: #fff; }
+.hk-ring p { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; } .hk-ring b { font-size: 42px; font-weight: 750; line-height: .95; letter-spacing: -.05em; font-variant-numeric: tabular-nums; } .hk-ring .lang b { font-size: 31px; } .hk-ring span { font-size: 13px; } .hk-ring p svg { width: 48px; height: 48px; stroke-width: 2.4; } .hk-ring p svg path { stroke: #fff; stroke-width: 2.4; }
+.hk-text { min-width: 0; } .hk-text h2 { font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; } .hk-text p { margin-top: 3px; font-size: 15.5px; line-height: 1.4; text-wrap: pretty; }
 
 /* Auf dem Handy reicht die Farbe bis an den Rand, samt Kopfzeile */
 #today-hero { margin-bottom: 16px; }
 @media (max-width: 899px) {
   #today-hero { margin: -8px -16px 16px; } .gross #today-hero { margin-inline: calc(-16px / 1.16); }
-  body[data-view="today"] .nc-top { background: var(--feld); color: #fff; } :root[data-heute="2"] body[data-view="today"] .nc-top { background: #0b0b0d; }
+  body[data-view="today"] .nc-top { background: var(--feld); color: #fff; }
   body[data-view="today"] .nc-top :is(.nc-icon, #settings-btn) { color: #fff; } body[data-view="today"] .nc-top .nc-icon:is(:hover, :active) { background: rgba(255, 255, 255, .14); } body[data-view="today"] #view-title { padding-left: 4px; font-size: 16px; font-weight: 600; letter-spacing: 0; }
   #view-today:not([hidden]) { animation: none; }
+  #view-today :is(.td-a, .td-b) { display: contents; } #today-tun { order: 1; } #today-noten { order: 2; } #today-day { order: 3; } #today-bald { order: 4; } #today-week { order: 5; } #today-holiday { order: 6; }
 }
 @media (min-width: 641px) and (max-width: 899px) { #today-hero { margin-inline: -20px; } .gross #today-hero { margin-inline: calc(-20px / 1.16); } }
-@media (min-width: 900px) {
-  .hk { border-radius: 12px; padding: 28px 32px; } .hk1 { min-height: 320px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 32px; align-content: space-between; align-items: center; } .hk-zahl { font-size: 208px; } .hk-zahl.lang { font-size: 150px; } .hk1 .hk-text { margin: 0; } .hk-text h2 { font-size: 44px; } .hk1 :is(.hk-tag, .hk-neben) { grid-column: 1 / -1; }
-  .hk2 { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 0 48px; align-items: center; } .hk2 .hk-neben { grid-column: 1 / -1; } .hk2 .hk-text h2:not(.lang) { font-size: 40px; } .hk2 .hk-text h2.lang { font-size: 32px; } .hk2 .hk-text p { font-size: 17px; } .hk-unten { flex-wrap: wrap; margin: 0; } .hk-rest { font-size: 40px; }
-  .hk-satz { max-width: 21em; padding: 0; --g: 58px; --platz: 640px; } .hk-satz.eng { --g: 50px; } .hk-satz.eng2 { --g: 40px; }
+@media (min-width: 700px) {
+  .hk { display: grid; grid-template-columns: minmax(0, 1fr) 216px; gap: 0 40px; align-items: center; min-height: 340px; } .hk-satz { --g: 54px; --platz: 420px; } .hk-satz.eng { --g: 45px; } .hk-satz.eng2 { --g: 37px; }
+  .hk-unten { flex-direction: column; gap: 14px; margin: 14px 0 0; text-align: center; } .hk-ring { width: 196px; } .hk-ring b { font-size: 70px; } .hk-ring .lang b { font-size: 50px; } .hk-ring span { font-size: 15px; } .hk-ring p svg { width: 76px; height: 76px; } .hk-text h2 { font-size: 20px; }
 }
-@media (max-width: 374px) { .hk-satz { --g: 38px; } .hk-satz.eng { --g: 34px; } .hk-satz.eng2 { --g: 28px; } .hk-zahl { font-size: 150px; } .hk-zahl.lang { font-size: 96px; } }
+@media (min-width: 900px) { .hk { border-radius: 12px; padding: 28px 32px; } .hk-unten { margin: 0; } .hk-satz { max-width: 21em; padding-top: 8px; } }
+@media (min-width: 1200px) { .hk { grid-template-columns: minmax(0, 1fr) 240px; min-height: 380px; } .hk-ring { width: 220px; } .hk-satz { --g: 60px; --platz: 600px; } .hk-satz.eng { --g: 52px; } .hk-satz.eng2 { --g: 42px; } }
+@media (max-width: 374px) { .hk-satz { --g: 38px; } .hk-satz.eng { --g: 33px; } .hk-satz.eng2 { --g: 27px; } .hk-ring { width: 108px; } .hk-ring b { font-size: 36px; } .hk-unten { gap: 14px; } .hk-text h2 { font-size: 20px; } }
 
-/* Einmal beim Öffnen läuft der Tag an seine Stelle */
+/* Noten auf Heute */
+.tn { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: center; margin-top: 6px; } .tn-ring { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; } .tn-ring .ring, .tn-ring svg { width: 104px; height: 104px; } .tn-ring .ring-text b { font-size: 25px; font-weight: 700; } .tn-ring .ring-text span { font-size: 12.5px; }
+.tn ul { list-style: none; margin: 0; padding: 0; } .tn li button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 10px; width: 100%; min-height: 44px; align-content: center; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 15px; text-align: left; cursor: pointer; } .tn li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tn li b { font-weight: 640; font-variant-numeric: tabular-nums; }
+.tn li i { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--fill-2); overflow: hidden; } .tn li u { display: block; height: 100%; border-radius: 3px; background: var(--c); } .td-noten > .btn { margin-top: 12px; }
+
+/* Beim Öffnen läuft der Tag an seine Stelle, danach bewegt sich nur noch die Oberfläche ganz ruhig */
 @media (prefers-reduced-motion: no-preference) {
-  .los .hk-fuell { animation: hkSteigt 1.1s .1s cubic-bezier(.2, .8, .2, 1) backwards; } .los .hk-ring .an { stroke-dasharray: 1 1; animation: hkRing .34s linear backwards; animation-delay: calc(.1s + var(--n) * .28s); }
+  .hk-fuell svg { animation: hkWelle 14s var(--t) linear infinite; }
+  .los .hk-fuell { animation: hkSteigt 1.4s .1s cubic-bezier(.2, .8, .2, 1) backwards; } .los .hk-ring .an { stroke-dasharray: 1 1; animation: hkRing .3s linear backwards; animation-delay: calc(.2s + var(--n) * .24s); }
   .los .hk-wort.war { animation: hkStrich .34s ease-out backwards; animation-delay: calc(.25s + var(--n) * .22s); } .los .hk-wort.jetzt::after { animation: hkBalken .7s .6s ease-out backwards; }
 }
-@keyframes hkSteigt { from { transform: scaleY(0); } } @keyframes hkRing { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } } @keyframes hkStrich { from { opacity: 1; background-size: 0 2.5px; } } @keyframes hkBalken { from { width: 0; } }
-
-/* Aussuchen */
-#dlg-heute { width: min(420px, calc(100vw - 24px)); } .hk-wahl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .hk-wahl > button { display: grid; gap: 8px; justify-items: center; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 15px; cursor: pointer; }
-.hk-probe { display: block; text-align: left; width: 100%; aspect-ratio: 9 / 11; overflow: hidden; border-radius: 10px; box-shadow: 0 0 0 1px var(--line-2); background: var(--feld); container-type: inline-size; } .hk-wahl > button:nth-child(2) .hk-probe { background: #0b0b0d; } .hk-wahl > [aria-checked="true"] .hk-probe { box-shadow: 0 0 0 2px var(--card), 0 0 0 5px var(--accent); } .hk-wahl > button > b { font-weight: 550; } .hk-wahl > [aria-checked="true"] > b { color: var(--accent); font-weight: 650; }
-.hk-probe .hk { display: block; width: 350px; min-height: 428px; padding: 24px 20px; border-radius: 0; transform: scale(.3); transform-origin: 0 0; } .hk-probe .hk1 { display: flex; } .hk-probe .hk-satz { --g: 45px; --platz: 310px; } .hk-probe .hk-satz.eng { --g: 40px; } .hk-probe .hk-satz.eng2 { --g: 32px; } .hk-probe .hk-zahl { font-size: 168px; } .hk-probe .hk-zahl.lang { font-size: 112px; } .hk-probe .hk-text h2 { font-size: 30px; } .hk-probe .hk-text p { font-size: 16px; } .hk-probe .hk-rest { font-size: 26px; } .hk-probe .hk-unten { flex-wrap: nowrap; }
-@supports (width: 1cqw) and (scale: calc(100cqw / 350px)) { .hk-probe .hk { transform: scale(calc(100cqw / 350px)); } }
-#heute-text { margin: 0; min-height: 1.5em; }
+@keyframes hkWelle { to { transform: translateX(-50%); } } @keyframes hkSteigt { from { transform: translateY(100%); } } @keyframes hkRing { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } } @keyframes hkStrich { from { opacity: 1; background-size: 0 2.5px; } } @keyframes hkBalken { from { width: 0; } }

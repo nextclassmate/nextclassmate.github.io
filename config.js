@@ -10,3 +10,10 @@ window.KLASSLY_CONFIG = {
   // Instagram-Name ohne @. Leer = kein Hinweis in der App
   instagram: 'nextclassmate',
 };
+// Ausgeblendete Bereiche. Auf true stellen, dann sind sie wieder da: Gespeicherte Daten bleiben erhalten.
+const MIT_KLASSE = false; // Klasse mit Chat und geteilten Hausaufgaben
+const MIT_LOHN = false;   // Münzen, Trophäen, Level und Shop. Ohne sie ist alles frei, was es vorher zu kaufen gab
+
+// Platzhalter für den geplanten KI-Bot: Knopf in der Mitte der Leiste. Auf false stellen, dann ist er weg
+const MIT_KI = true;
+const KI_AB_NUTZERN = 100; // so viele Nutzer nennt die Ankündigung als Ziel

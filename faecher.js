@@ -313,7 +313,7 @@ function fqResult(subj, m) {
       el('p', {}, `${r.right} von ${r.total} richtig`, res.record ? el('b', { class: 'geo-rec' }, ' · Neuer Rekord!') : ''),
       r.perfectRound ? el('p', { class: 'fq-perfect' }, '💯 Alles richtig! +30 Bonus') : null,
       (r.best || 0) >= 3 ? el('p', { class: 'muted small' }, `🔥 Längste Serie: ${r.best} richtig hintereinander`) : null,
-      res.trophies ? el('p', { class: 'fq-troph' }, `+${res.trophies} 🏆 für die Spiele-Ecke`) : el('p', { class: 'muted small' }, 'Ab 5 richtigen Antworten gibt es 🏆 für die Spiele-Ecke.'),
+      !MIT_LOHN ? null : res.trophies ? el('p', { class: 'fq-troph' }, `+${res.trophies} 🏆 für die Spiele-Ecke`) : el('p', { class: 'muted small' }, 'Ab 5 richtigen Antworten gibt es 🏆 für die Spiele-Ecke.'),
       el('div', { class: 'row gap wrap geo-res-btns' },
         (r.missed || []).length ? el('button', { class: 'btn primary', onclick: () => {
           const miss = r.missed.map((q) => (q.type ? q : { ...q, opts: fq.mix(q.opts) }));

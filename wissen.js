@@ -184,7 +184,8 @@ async function wArtikel(box, key) {
       el('div', { class: 'w-metarow' }, el('span', { class: 'w-meta' }, `${wLevel(I)}, etwa ${I.w} Minuten`), mark,
         el('button', { class: 'nc-icon', 'aria-label': 'Drucken oder als PDF sichern', title: 'Drucken oder als PDF sichern', onclick: () => print() }, uiIcon('printer')))),
     S.length > 1 && leiste, S.map(([k]) => F[k]),
-    rel.length > 0 && el('section', { class: 'w-rel' }, el('h2', {}, 'Verwandte Themen'), el('div', { class: 'w-list' }, rel.slice(0, 4).map((x) => wRow(x, { fach: x.f !== a.fach }))))));
+    rel.length > 0 && el('section', { class: 'w-rel' }, el('h2', {}, 'Verwandte Themen'), el('div', { class: 'w-list' }, rel.slice(0, 4).map((x) => wRow(x, { fach: x.f !== a.fach })))),
+    el('p', { class: 'w-druck' }, `© ${new Date().getFullYear()} NextClassmate, nur zum eigenen Lernen · nextclassmate.github.io`)));
   gehe(wk.schritt?.id === id ? wk.schritt.k : 'lernen');
   window.scrollTo(0, 0);
 }
@@ -272,7 +273,7 @@ function wPasst(a) { const g = parseInt(state.profile?.grade, 10); return !g || 
 
 /* ---------- Suche ---------- */
 const sNorm = (t) => String(t).toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u');
-const S_ORTE = [['Stundenplan', 'calendar-days', 'timetable', 'plan stunden vertretung'], ['Hausaufgaben', 'notebook-pen', 'homework', 'aufgaben heft'], ['Kalender', 'calendar-check', 'events', 'tests termine klassenarbeit klausur prufung referat lernplan'], ['Noten', 'chart-column', 'grades', 'schnitt durchschnitt zeugnis'], ['Klasse', 'message-circle', 'klasse', 'chat mitschuler'], ['Rechner', 'calculator', 'calc', 'taschenrechner gleichung graph ableitung integral matrix'], ['Prozent und Zinsen', 'percent', 'calc', 'dreisatz rabatt zinsrechnung', 'proz'], ['Einheiten umrechnen', 'ruler', 'calc', 'umrechnen langen flachen zeit temperatur', 'umr'], ['Geometrie-Rechner', 'triangle-right', 'calc', 'flache volumen umfang dreieck kreis', 'form'], ['Zahlen untersuchen', 'hash', 'calc', 'teiler ggt kgv primzahl primfaktoren', 'zahl'], ['Steckbrief-Aufgaben', 'target', 'calc', 'funktion bestimmen steckbriefaufgabe', 'stk'], ['Meine Schrift', 'signature', 'font', 'handschrift goodnotes'], ['Karteikarten', 'layers', 'cards', 'stapel lernen vokabeln'], ['Fokus-Timer', 'timer', 'fokus', 'pomodoro konzentration pause'], ['Belohnungen', 'trophy', 'rewards', 'munzen shop level'], ['Üben', 'layers', 'ueben', 'aufgaben losungen quiz'], ['Ausprobieren', 'shapes', 'probieren', 'entdecken quiz ubungen werkzeuge interaktiv'], ['Spiele', 'gamepad-2', 'spiele', 'pause'], ['Profil', 'circle-user', 'profil', 'fortschritt level hilfe konto'], ['Werkzeuge', 'wrench', 'werkzeuge', 'rechner timer schrift'], ['Einstellungen', 'settings', 'settings', 'konto passwort dunkel farbe sicherung impressum datenschutz']];
+const S_ORTE = [['Stundenplan', 'calendar-days', 'timetable', 'plan stunden vertretung'], ['Hausaufgaben', 'notebook-pen', 'homework', 'aufgaben heft'], ['Kalender', 'calendar-check', 'homework', 'tests termine klassenarbeit klausur prufung referat lernplan'], ['Noten', 'chart-column', 'grades', 'schnitt durchschnitt zeugnis'], ['Rechner', 'calculator', 'calc', 'taschenrechner gleichung graph ableitung integral matrix'], ['Prozent und Zinsen', 'percent', 'calc', 'dreisatz rabatt zinsrechnung', 'proz'], ['Einheiten umrechnen', 'ruler', 'calc', 'umrechnen langen flachen zeit temperatur', 'umr'], ['Geometrie-Rechner', 'triangle-right', 'calc', 'flache volumen umfang dreieck kreis', 'form'], ['Zahlen untersuchen', 'hash', 'calc', 'teiler ggt kgv primzahl primfaktoren', 'zahl'], ['Steckbrief-Aufgaben', 'target', 'calc', 'funktion bestimmen steckbriefaufgabe', 'stk'], ['Meine Schrift', 'signature', 'font', 'handschrift goodnotes'], ['Karteikarten', 'layers', 'cards', 'stapel lernen vokabeln'], ['Fokus-Timer', 'timer', 'fokus', 'pomodoro konzentration pause'], ['Musikinstrumente', 'music', 'music', 'klavier gitarre geige flote schlagzeug harfe trompete metronom instrument'], ['Üben', 'layers', 'ueben', 'aufgaben losungen quiz'], ['Ausprobieren', 'shapes', 'probieren', 'entdecken quiz ubungen werkzeuge interaktiv'], ['Spiele', 'gamepad-2', 'spiele', 'pause'], ['Profil', 'circle-user', 'settings', 'name klasse schule hilfe konto'], ['Tools', 'layout-grid', 'werkzeuge', 'werkzeuge rechner timer schrift'], ['Einstellungen', 'settings', 'settings', 'konto passwort dunkel farbe sicherung impressum datenschutz']];
 function sucheIn(q, { fach = null, oder = false } = {}) {
   const words = sNorm(q).split(/[^a-z0-9]+/).filter((w) => w.length > (oder ? 3 : 0)); if (!words.length || !wk.index) return [];
   const near = (w, t) => w.length > 4 && t.split(/[^a-z0-9]+/).some((x) => Math.abs(x.length - w.length) < 2 && x[0] === w[0] && editDistance(x, w) === 1);
@@ -299,7 +300,7 @@ function sucheAuf(q = '') {
 function sucheZeichnen() {
   const q = suQ.value.trim(), zu = () => dlgSuche.close();
   const link = (a) => { const r = wRow(a, { fach: true }); r.addEventListener('click', zu); return r; };
-  const ort = ([t, ic, v, , teil]) => el('button', { class: 'ui-row', onclick: () => { zu(); if (teil) { calc.mode = teil; saveCalc(); } showView(v); } }, uiIcon(ic), el('span', { class: 'ui-row-t' }, el('b', {}, t)));
+  const ort = ([t, ic, v, , teil]) => el('button', { class: 'ui-row', onclick: () => { zu(); if (teil) { calc.mode = teil; saveCalc(); } if (v === 'music') musikAuf('instrumente'); else showView(v); } }, uiIcon(ic), el('span', { class: 'ui-row-t' }, el('b', {}, t)));
   if (!q) {
     const last = wData().zuletzt.map(wFind).filter(Boolean).slice(0, 4);
     suOut.replaceChildren(...(last.length ? [wHead('Zuletzt gelesen'), el('div', { class: 'w-list' }, last.map(link))] : []), wHead('Fächer'), el('div', { class: 'nc-chips' }, Object.entries(W_FAECHER).map(([f, n]) => el('button', { onclick: () => { zu(); wissenOpen(f); } }, n))));
@@ -331,18 +332,19 @@ document.addEventListener('keydown', (e) => {
   if (document.body.classList.contains('logged-out') || document.querySelector('dialog[open]')) return;
   if ((e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) && !document.activeElement?.isContentEditable) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); sucheAuf(); }
 });
-$('#top-back').addEventListener('click', () => { if (currentView === 'wissen' && wk.id) wissenOpen(wk.fach); else if (currentView === 'wissen') wissenOpen(); else if (W_FAECHER[currentView]) wissenOpen(currentView); else if (currentView === 'probieren' && enW.id) probierenAuf(); else if (currentView === 'probieren' && enW.f) { const f = enW.f; enW.f = ''; if (enW.von) wissenOpen(f); else showView('probieren'); } else if (NAV_ZURUECK[currentView]) showView(NAV_ZURUECK[currentView]); else showView('ueben'); });
+$('#top-back').addEventListener('click', () => { if (currentView === 'music' && musikTools) showView('werkzeuge'); else if (currentView === 'wissen' && wk.id) wissenOpen(wk.fach); else if (currentView === 'wissen') wissenOpen(); else if (W_FAECHER[currentView]) wissenOpen(currentView); else if (currentView === 'probieren' && enW.id) probierenAuf(); else if (currentView === 'probieren' && enW.f) { const f = enW.f; enW.f = ''; if (enW.von) wissenOpen(f); else showView('probieren'); } else if (NAV_ZURUECK[currentView]) showView(NAV_ZURUECK[currentView]); else showView('ueben'); });
 // Quizseiten der Fächer bekommen denselben Kopf wie die Lernzettel
 function fachKopf(name) {
   if (!W_FAECHER[name] || name === 'lernen') return;
   const v = $(`#view-${name}`); if (!v) return;
   $('#top-back').hidden = false;
   if (!$('.nc-tabrow', v)) v.prepend(fachSuche(name), wTabs(name, 'quiz'));
+  if (name === 'music') { $$('.nc-tabrow, .f-such, .f-suche', v).forEach((x) => { x.hidden = musikTools; }); if (musikTools) $('#view-title').textContent = 'Musikinstrumente'; }
 }
 { const o = showView; showView = function (name, ...a) { const r = o.call(this, name, ...a); fachKopf(name); if (isPractice(name)) $('#top-back').hidden = false; return r; }; }
 
 /* ---------- Lernen und Plan: Reiter oben auf der Seite, auf Handy und Computer gleich ---------- */
-const LERN_TABS = [['wissen', 'Themen'], ['ueben', 'Üben'], ['cards', 'Karteikarten'], ['werkzeuge', 'Werkzeuge']];
-const PLAN_TABS = [['timetable', 'Stundenplan'], ['homework', 'Hausaufgaben'], ['events', 'Kalender'], ['grades', 'Noten']];
+const LERN_TABS = [['wissen', 'Themen'], ['ueben', 'Üben'], ['cards', 'Karteikarten']];
+const PLAN_TABS = [['homework', 'Kalender und Aufgaben', 'Kalender'], ['timetable', 'Stundenplan'], ['grades', 'Noten']];
 const reiterAuf = (k) => { if (k === 'wissen') return wissenOpen(); if (k === 'cards') openDeckId = null; showView(k); };
 for (const [name, cls, tabs] of [['Lernen', 'lern-tabs', LERN_TABS], ['Plan', 'plan-tabs', PLAN_TABS]]) for (const [v] of tabs) $(`#view-${v}`).prepend(el('div', { class: `nc-tabrow haupt-tabs ${cls}`, role: 'tablist', 'aria-label': name }, tabs.map(([k, n]) => el('button', { role: 'tab', 'aria-selected': String(k === v), class: k === v ? 'active' : '', onclick: () => reiterAuf(k) }, n))));

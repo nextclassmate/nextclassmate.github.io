@@ -146,17 +146,17 @@ function spCard(x) {
     uiIcon(SP_SYMBOL[x.id]),
     el('span', { class: 'pv-txt' }, el('b', {}, x.name, m >= 0 && el('span', { class: 'pv-medal', role: 'img', 'aria-label': `Medaille ${SP_MEDAL[m].name || ''}` }, uiIcon('medal'))),
       top.length ? el('span', { class: 'pv-top' }, top.map((p, i) => el('span', { class: p.me ? 'me' : '' }, el('i', {}, `${i + 1}`), el('span', { class: 'pv-name' }, p.name), el('em', {}, spNum(p.best)))))
-        : el('small', {}, mine ? `Dein Rekord: ${spNum(mine)}` : sp.wins[x.id] ? `${sp.wins[x.id]}× gewonnen` : x.sub)), el('span', { class: 'pv-cost', title: 'Kosten pro Runde' }, uiIcon('trophy'), String(spCost(x.id))));
+        : el('small', {}, mine ? `Dein Rekord: ${spNum(mine)}` : sp.wins[x.id] ? `${sp.wins[x.id]}× gewonnen` : x.sub)), MIT_LOHN && el('span', { class: 'pv-cost', title: 'Kosten pro Runde' }, uiIcon('trophy'), String(spCost(x.id))));
 }
 function spHubView() {
   const n = spTrophies();
-  const bal = el('div', { class: 'card sp-kasse' }, el('div', { class: 'sp-kasse-n' }, uiIcon('trophy'), el('span', { class: 'ui-num' }, String(n))),
-    el('p', { class: 'muted small grow' }, n ? 'Trophäen gibt es in den Lernspielen und für jede neue Medaille.' : 'Mit 5 richtigen Antworten in einem Lernspiel bekommst du Trophäen.'),
-    n < 3 ? el('button', { class: 'btn small-btn', onclick: () => showView('mathe') }, 'Zu den Lernspielen') : null,
+  const bal = el('div', { class: 'card sp-kasse' }, MIT_LOHN && el('div', { class: 'sp-kasse-n' }, uiIcon('trophy'), el('span', { class: 'ui-num' }, String(n))),
+    el('p', { class: 'muted small grow' }, !MIT_LOHN ? 'Kurze Runden für die Pause.' : n ? 'Trophäen gibt es in den Lernspielen und für jede neue Medaille.' : 'Mit 5 richtigen Antworten in einem Lernspiel bekommst du Trophäen.'),
+    MIT_LOHN && n < 3 ? el('button', { class: 'btn small-btn', onclick: () => showView('mathe') }, 'Zu den Lernspielen') : null,
     el('button', { class: 'btn sp-snd', 'aria-label': sp.sound ? 'Töne ausschalten' : 'Töne einschalten', title: sp.sound ? 'Töne an' : 'Töne aus', onclick: () => { sp.sound = !sp.sound; spSave(); renderSpiele(); if (sp.sound) sfx('point'); } }, uiIcon(sp.sound ? 'volume-2' : 'volume-x')));
   const [tid, ziel] = spTag(), fertig = spTagFertig(), tn = SP_GAMES.find((x) => x.id === tid).name, serie = fertig ? sp.day.n : 0;
   const tag = el('button', { class: `card sp-tag ${fertig ? 'fertig' : ''}`, onclick: () => { sp.setup = tid; renderSpiele(); window.scrollTo(0, 0); } }, uiIcon(SP_SYMBOL[tid]),
-    el('span', { class: 'sp-tag-t' }, el('small', {}, 'Tagesaufgabe'), el('b', {}, `${tn}: ${ziel}`), el('span', {}, fertig ? (serie > 1 ? `Geschafft, ${serie} Tage in Folge` : 'Geschafft. Morgen kommt die nächste') : `Bringt ${SP_TAG_LOHN} Trophäen`)), uiIcon(fertig ? 'check' : 'chevron-right'));
+    el('span', { class: 'sp-tag-t' }, el('small', {}, 'Tagesaufgabe'), el('b', {}, `${tn}: ${ziel}`), el('span', {}, fertig ? (serie > 1 ? `Geschafft, ${serie} Tage in Folge` : 'Geschafft. Morgen kommt die nächste') : MIT_LOHN ? `Bringt ${SP_TAG_LOHN} Trophäen` : 'Schaffst du das?')), uiIcon(fertig ? 'check' : 'chevron-right'));
   const sect = (name, grp) => [el('p', { class: 'ui-label' }, name), el('div', { class: 'pv-grid' }, SP_GAMES.filter((x) => x.group === grp).map(spCard))];
   return [bal, tag, ...sect('Action', 'action'), ...sect('Knobeln', 'knobel'), el('p', { class: 'ui-label' }, 'Zum Runterkommen'), coolCard(), ...(typeof instaCard === 'function' ? [instaCard()].filter(Boolean) : []), el('div', { id: 'flix-shop' }, flixShopCard())];
 }
@@ -170,8 +170,8 @@ const SP_EXTRAS = {
 };
 function spDetailView(id) {
   const x = SP_GAMES.find((q) => q.id === id), broke = spTrophies() < spCost(id), o = pvCanvases[`${id}-gross`], m = SP_MEDALS[id], mine = spMyBest(id), arcade = !!m;
-  const back = el('div', { class: 'geo-head' }, el('button', { class: 'btn small-btn', onclick: () => { sp.setup = null; renderSpiele(); window.scrollTo(0, 0); } }, uiIcon('chevron-left'), ' Alle Spiele'), el('span', { class: 'grow' }), el('span', { class: 'ui-chip', style: '--c:var(--orange)' }, uiIcon('trophy'), String(spTrophies())));
-  const go = el('button', { class: 'btn primary pv-go', onclick: () => (broke ? showView('mathe') : spStart(id)) }, broke ? `${spLack(id)}. Zu den Lernspielen` : `Spielen für ${spCost(id)} ${spCost(id) === 1 ? 'Trophäe' : 'Trophäen'}`);
+  const back = el('div', { class: 'geo-head' }, el('button', { class: 'btn small-btn', onclick: () => { sp.setup = null; renderSpiele(); window.scrollTo(0, 0); } }, uiIcon('chevron-left'), ' Alle Spiele'), el('span', { class: 'grow' }), MIT_LOHN && el('span', { class: 'ui-chip', style: '--c:var(--orange)' }, uiIcon('trophy'), String(spTrophies())));
+  const go = el('button', { class: 'btn primary pv-go', onclick: () => (broke ? showView('mathe') : spStart(id)) }, broke ? `${spLack(id)}. Zu den Lernspielen` : !MIT_LOHN ? 'Spielen' : `Spielen für ${spCost(id)} ${spCost(id) === 1 ? 'Trophäe' : 'Trophäen'}`);
   const lvl = el('div', { class: 'segmented' }, [['leicht', 'Normal'], ['schwer', 'Schwer']].map(([l, t]) => el('button', { class: sp.level === l ? 'active' : '', onclick: () => { sp.level = l; spSave(); renderSpiele(); } }, t)));
   const left = el('div', { class: 'card pv-main', style: `--c:${x.c}` }, el('div', { class: 'pv-big' }, pvCanvas(id, true), el('span', { class: `pv-hint ${o?.touched ? 'weg' : ''}` }, 'Tipp rein und probier es aus')),
     el('h2', {}, x.name), el('p', { class: 'muted' }, x.sub), arcade ? lvl : null, go);
@@ -180,7 +180,7 @@ function spDetailView(id) {
     id === 'snake' ? snakeSkinCard() : null,
     SP_EXTRAS[id] ? el('div', { class: 'ui-group' }, SP_EXTRAS[id].map(([t, s, ic]) => el('div', { class: 'ui-row' }, el('span', { class: 'pv-ic' }, ic), el('span', { class: 'ui-row-t' }, el('b', {}, t), el('small', {}, s))))) : null,
     m ? el('div', { class: 'card' }, el('div', { class: 'ui-head' }, el('h2', {}, 'Medaillen'), mine ? el('span', { class: 'ui-chip' }, `Rekord ${spNum(mine)}`) : null),
-      el('div', { class: 'pv-medals' }, SP_MEDAL.map((q, i) => el('div', { class: i <= spBestMedal(id) ? 'on' : '' }, el('i', {}, q.icon), el('b', {}, spNum(m[i])), el('small', {}, i <= spBestMedal(id) ? 'geschafft' : `+${q.pay} Trophäe${q.pay > 1 ? 'n' : ''}`))))) : null,
+      el('div', { class: 'pv-medals' }, SP_MEDAL.map((q, i) => el('div', { class: i <= spBestMedal(id) ? 'on' : '' }, el('i', {}, q.icon), el('b', {}, spNum(m[i])), el('small', {}, i <= spBestMedal(id) ? 'geschafft' : !MIT_LOHN ? 'offen' : `+${q.pay} Trophäe${q.pay > 1 ? 'n' : ''}`))))) : null,
     spHasBoard(id) && !(id === 'memo' && sp.memo.vs) ? worldBoardCard(spBoard(id), 'P.') : null);
   return [back, el('div', { class: 'pv-detail' }, left, right)];
 }

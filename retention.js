@@ -148,7 +148,6 @@ function ncOpenFeedback(mood = 'idea') {
   const old = document.getElementById('feedback-btn');
   if (old) { const b = old.cloneNode(true); old.replaceWith(b); b.addEventListener('click', () => ncOpenFeedback('idea')); }
   // Immer erreichbar: „Feedback geben“ im Menü
-  document.querySelector('.nc-nav [data-go="feedback"]')?.addEventListener('click', () => ncOpenFeedback('idea'));
   // Statistik abschalten können (Einstellungen)
   const legal = document.getElementById('legal-card');
   if (legal) {

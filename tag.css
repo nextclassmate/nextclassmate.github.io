@@ -27,11 +27,13 @@
 @media (max-width: 899px) {
   body[data-view="today"] #view-title { font-size: 16px; font-weight: 600; letter-spacing: 0; }
   #view-today .td-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 0 12px; } #view-today .td-grid :is(.td-a, .td-b) { display: contents; } .td-grid [id] { grid-column: 1 / -1; } .td-grid [id]:empty { display: none; }
-  #today-tun { order: 1; } #today-noten { order: 2; } #today-week { order: 3; } #today-bald { order: 4; } #today-day { order: 5; } #today-holiday { order: 6; }
+  #today-tun { order: 1; } #today-day { order: 2; } #today-noten { order: 3; } #today-week { order: 4; } #today-bald { order: 5; } #today-holiday { order: 6; }
   .td-grid.paar #today-week { grid-column: 1; } .td-grid.paar #today-bald { grid-column: 2; } .td-grid.paar > div > :is(#today-week, #today-bald) { display: grid; } #view-today .td-grid.paar :is(.wo, .td-bald) { min-width: 0; padding: 16px; }
   /* Aufgaben stehen auf dem Handy direkt auf der Fläche */
   #view-today .td-grid .td-tun { padding: 0; margin-bottom: 26px; background: none; }
 }
+/* Auf breiten Bildschirmen geht der Notenschnitt unter Stundenplan und Lernzeit über die ganze Breite */
+@media (min-width: 900px) { #today-noten { grid-column: 1 / -1; } .td-noten:has(.tn) { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0 56px; align-items: end; } .td-noten .tn { margin: 0; } }
 @media (min-width: 640px) { .hk { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: center; } .hk-werte { padding-top: 0; } }
 @media (min-width: 900px) { .hk { grid-template-columns: 340px minmax(0, 1fr); gap: 56px; padding: 8px 0 14px; } .hk-ring { width: 340px; } .hk-werte { gap: 22px; } .hk-werte dd { font-size: 44px; } .hk-werte small { font-size: 20px; } .hk-werte dt { font-size: 15px; } .hk-werte div { border-top-width: 4px; padding-top: 12px; } }
 @media (min-width: 1200px) { .hk { grid-template-columns: 380px minmax(0, 1fr); gap: 72px; } .hk-ring { width: 380px; } .hk-ring b { font-size: 78px; } .hk-ring p { font-size: 18px; } .hk-ring p span { max-width: 160px; } .hk-werte dd { font-size: 54px; } }

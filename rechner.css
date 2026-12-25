@@ -1,7 +1,7 @@
 /* NextClassmate – Rechner: Anzeige, Tasten, Rechenweg, Verlauf und die übrigen Mathe-Bereiche */
 
 /* ---------- Bereiche ---------- */
-#view-calc { max-width: 1000px; margin: 0 auto; }
+#view-calc { max-width: 1080px; margin: 0 auto; }
 #calc-main { min-width: 0; }
 #calc-main:not([data-mode="calc"]) > :not(.calc-modes) { max-width: 720px; margin-left: auto; margin-right: auto; }
 .calc-modes { position: relative; display: flex; gap: 6px; margin: 0 -12px 12px; padding: 2px 12px; overflow-x: auto; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, transparent, #000 14px calc(100% - 26px), transparent); mask: linear-gradient(90deg, transparent, #000 14px calc(100% - 26px), transparent); }

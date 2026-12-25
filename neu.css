@@ -16,7 +16,7 @@
   --r-sm: 6px; --r-md: 8px; --r-lg: 10px; --r-xl: 12px; --radius: 10px;
   --sh-1: none; --sh-2: 0 8px 32px rgba(16, 20, 30, .14); --shadow: none; --glow: transparent;
   --font: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; --lese: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --nav: 236px; --on-accent: #fff;
+  --on-accent: #fff;
 }
 :root[data-theme="dark"], :root[data-theme="dark"][data-accent] {
   --bg: #111214; --card: #1a1c1f; --text: #eceef0; --muted: #9ea4ac; --line: #2a2d32; --line-2: #3b3f46;
@@ -71,28 +71,13 @@ a { color: var(--accent); }
 .nc-tabs svg { width: 22px; height: 22px; stroke-width: 1.8; } .nc-tabs .active { color: var(--accent); font-weight: 700; } .nc-tabs .active svg { stroke-width: 2.3; }
 
 /* Seitenleiste am Computer; auf Handy und Tablet übernimmt die untere Leiste */
-.nc-nav { display: none; }
-.nn-brand { display: flex; align-items: center; gap: 10px; border: 0; background: none !important; padding: 6px 0; font-size: 17px; color: var(--text) !important; cursor: pointer; } .nn-brand b { font-weight: 750; letter-spacing: -.02em; } .nn-brand img { border-radius: 7px; }
-.nn-search { margin: 4px 16px 10px; display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 8px; background: none; color: var(--muted); font-size: 15px; cursor: pointer; } .nn-search span { flex: 1; text-align: left; } .nn-search kbd { display: none; }
-.nn-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 12px 16px; }
-.nn-scroll button { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--text); font-size: 17px; font-weight: 500; text-align: left; cursor: pointer; }
-.nn-scroll svg { width: 19px; height: 19px; stroke-width: 1.8; color: var(--muted); }
-.nn-scroll button.active { background: var(--fill); font-weight: 700; } .nn-scroll button.active svg { color: var(--accent); }
-.nn-sec { margin: 18px 10px 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
-.nn-faecher { display: grid; grid-template-columns: 1fr 1fr; }
-.nn-foot { display: flex; align-items: center; gap: 4px; border-top: 1px solid var(--line); padding: 8px 12px; }
-.nn-account { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; border: 0; background: none; color: var(--text); padding: 6px; text-align: left; border-radius: 8px; cursor: pointer; } .nn-account > span:last-child { min-width: 0; display: flex; flex-direction: column; line-height: 1.25; } .nn-account b, .nn-account small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nn-account small { color: var(--muted); font-size: 12.5px; }
 .nn-avatar { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--text); color: var(--bg); font-weight: 700; font-size: 14px; }
-body.logged-out :is(.nc-top, .nc-tabs, .nc-nav), body.logged-out main { display: none; } body.logged-out { padding: 0; }
+body.logged-out :is(.nc-top, .nc-tabs), body.logged-out main { display: none; } body.logged-out { padding: 0; }
+/* Tablet und Mac: gleiche Leiste unten wie auf dem Handy, die Knöpfe bleiben in der Mitte beisammen */
 @media (min-width: 1000px) {
-  body { padding-bottom: 0; } .nc-tabs { display: none; }
-  .nc-nav { position: fixed; inset: 0 auto 0 0; z-index: 21; width: var(--nav); display: flex; flex-direction: column; border-right: 1px solid var(--line); background: var(--bg); }
-  body:not(.logged-out) .nc-top, body:not(.logged-out) main { margin-left: var(--nav); max-width: none; } .nc-top-in { max-width: 1160px; margin: 0; padding: 0 40px; min-height: 76px; } .nc-top h1 { font-size: 28px; } main > .view { max-width: 1080px; } main { padding: 0 40px 64px; }
-  .nn-head { padding: 16px 12px 8px 18px; } .nn-search { min-height: 38px; } .nn-search kbd { display: block; font: 600 12px var(--font); border: 1px solid var(--line-2); border-radius: 4px; padding: 0 6px; }
-  .nn-scroll button { min-height: 34px; font-size: 15px; } .nn-scroll svg { width: 17px; height: 17px; } .nn-faecher { grid-template-columns: 1fr; } .nn-faecher button { min-height: 30px; font-size: 14.5px; }
-  .nc-only-s { display: none; }
+  .nc-tabs { padding-inline: calc(50% - 330px); } body .nc-tabs button { min-height: 60px; font-size: 13px; }
+  .nc-top-in, main { max-width: 1160px; padding-inline: 40px; } .nc-top-in { min-height: 76px; } .nc-top h1 { font-size: 28px; }
 }
-@media (hover: hover) { .nn-scroll button:hover, .nn-account:hover { background: var(--fill-2); } .nn-scroll button.active:hover { background: var(--fill); } }
 
 /* ---------- Bausteine ---------- */
 .card { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: 18px 0 22px; margin: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -247,7 +232,7 @@ dialog.hilfe { width: min(620px, 100vw); max-width: 100vw; max-height: 100dvh; m
 @media (max-width: 640px) { dialog.hilfe { width: 100vw; height: 100dvh; border-radius: 0; margin: 0; } }
 /* Nur Textseiten: Rechner, Zeichnen, Karten und Spiele rechnen mit Pixeln und bleiben, wie sie sind */
 .gross :is(#view-werkzeuge, #view-today, #view-wissen, #view-ueben, #view-homework, #view-grades, #view-klasse, #view-settings, #view-cards) { zoom: 1.16; }
-.gross .nc-tabs button span { font-size: 13px; } .gross .nc-nav button { font-size: 17px; } .gross .hilfe-list { zoom: 1.12; }
+.gross .nc-tabs button span { font-size: 13px; } .gross .hilfe-list { zoom: 1.12; }
 .nc-empty-ic svg { width: 40px; height: 40px; color: var(--accent); } .gross .haupt-tabs { gap: 12px; } .gross .haupt-tabs button { font-size: 13.5px; }
 .hero[hidden] { display: none; } .mix-top + .ui-bar { margin-bottom: 18px; }
 @media (max-width: 640px) { .ue-sel { display: grid !important; grid-template-columns: 1fr; } .ue-sel select { width: 100%; max-width: none; } .ue-mix > .btn { width: 100%; } }

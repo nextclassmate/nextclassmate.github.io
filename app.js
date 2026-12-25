@@ -508,8 +508,6 @@ function showView(name) {
   $$('.view').forEach((x) => (x.hidden = x !== v));
   const bereich = navGroup(name);
   $$('.nc-tabs button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === bereich));
-  $$('.nc-nav button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === ($(`.nc-nav button[data-view="${name}"]`) ? name : bereich)));
-  $('.nc-nav [data-musik]').classList.toggle('active', name === 'music' && musikTools);
   $('#view-title').textContent = v.dataset.title;
   document.body.dataset.view = name; applyTheme();
   $('#add-btn').hidden = !(name === 'homework' || name === 'cards');
@@ -533,26 +531,14 @@ function openHash(hash) {
 }
 window.addEventListener('popstate', () => { navReady = false; if (!openHash(location.hash)) showView('today'); navReady = true; });
 
-// Konto unten in der Seitenleiste
-function renderMenuAccount() {
-  const a = getAuth(), acc = a && a.mode === 'account';
-  const name = state.profile?.name || (acc ? a.username : 'Gast');
-  $('#sm-avatar').textContent = (name || '?').slice(0, 1).toUpperCase();
-  $('#sm-acc-name').textContent = name;
-  $('#sm-acc-user').textContent = acc ? `@${a.username}` : 'Nur auf diesem Gerät';
-}
-$('#sm-account').addEventListener('click', () => showView('settings'));
-$('.nc-nav [data-musik]').addEventListener('click', () => musikAuf('instrumente'));
 $$('[data-ki]').forEach((b) => { b.hidden = !MIT_KI; });
 $('.nc-tabs').classList.toggle('mit-ki', MIT_KI);
 if (MIT_LOHN) $('#gutschein').hidden = false;
-$$('.nc-nav [data-view="klasse"]').forEach((b) => { b.hidden = !MIT_KLASSE; }); $$('.nc-nav [data-view="rewards"]').forEach((b) => { b.hidden = !MIT_LOHN; });
-$$('.nc-nav button[data-view]:not([data-view="calc"]), .nc-tabs button[data-view]').forEach((b) => b.addEventListener('click', () => {
+$$('.nc-tabs button[data-view]').forEach((b) => b.addEventListener('click', () => {
   if (b.dataset.view === 'wissen' && typeof wissenOpen === 'function') wissenOpen(); else showView(b.dataset.view);
 }));
 // Rechner immer mit dem Taschenrechner öffnen, nicht mit einer angefangenen Kopfrechen-Runde
 function rechnerAuf(teil) { if (teil) { calc.mode = teil; saveCalc(); } else if (calc.mode === 'sprint') { calc.mode = 'calc'; saveCalc(); } showView('calc'); }
-$('.nc-nav [data-view="calc"]').addEventListener('click', () => rechnerAuf());
 $('#settings-btn').addEventListener('click', () => showView('settings'));
 $$('.set-go').forEach((b) => b.addEventListener('click', () => showView(b.dataset.go)));
 // Gutschein-Codes (Beta: zum Testen; vor dem Start entfernen)
@@ -621,7 +607,6 @@ $('#add-btn').addEventListener('click', () => {
 /* ---------- Darstellung ---------- */
 
 function render() {
-  if (typeof renderMenuAccount === 'function' && $('#sm-avatar')) renderMenuAccount();
   renderSubjectOptions();
   renderHolidays();
   if (currentView === 'today') renderToday();

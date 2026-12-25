@@ -331,7 +331,6 @@ dlgSuche.addEventListener('keydown', (e) => {
   e.preventDefault(); const to = i + (e.key === 'ArrowDown' ? 1 : -1); (to < 0 ? suQ : items[Math.min(to, items.length - 1)])?.focus();
 });
 $('#top-search').addEventListener('click', () => sucheAuf());
-$('#nn-search').addEventListener('click', () => sucheAuf());
 document.addEventListener('keydown', (e) => {
   if (document.body.classList.contains('logged-out') || document.querySelector('dialog[open]')) return;
   if ((e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) && !document.activeElement?.isContentEditable) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); sucheAuf(); }

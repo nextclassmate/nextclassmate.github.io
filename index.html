@@ -200,10 +200,10 @@
       <button id="top-back" class="nc-icon" aria-label="Zurück" hidden><i data-ic="chevron-left"></i></button>
       <h1 id="view-title">Heute</h1>
       <button id="coin-btn" class="coin-btn" aria-label="Belohnungen" hidden><i data-ic="coins"></i><b id="coin-count">0</b><span id="streak-mini" class="streak-mini"></span></button>
-      <button id="top-search" class="nc-icon nc-only-s" aria-label="Suchen"><i data-ic="search"></i></button>
+      <button id="top-search" class="nc-icon" aria-label="Suchen" title="Suchen (Taste /)"><i data-ic="search"></i></button>
       <button id="plan-edit" class="btn plan-edit" hidden><i data-ic="pencil"></i> Bearbeiten</button>
       <button id="add-btn" class="nc-icon nc-add" aria-label="Neu" hidden><i data-ic="plus"></i></button>
-      <button id="settings-btn" class="nc-icon nc-only-s" aria-label="Einstellungen" title="Einstellungen"><i data-ic="settings"></i></button>
+      <button id="settings-btn" class="nc-icon" aria-label="Einstellungen" title="Einstellungen"><i data-ic="settings"></i></button>
     </div>
   </header>
 
@@ -218,11 +218,11 @@
           <div id="today-day"></div>
         </div>
         <div class="td-b">
-          <div id="today-noten"></div>
           <div id="today-bald"></div>
           <div id="today-week"></div>
           <div id="today-holiday"></div>
         </div>
+        <div id="today-noten"></div>
       </div>
     </section>
 
@@ -655,35 +655,6 @@
     <button data-view="homework"><i data-ic="calendar-days"></i><span>Plan</span></button>
     <button data-view="werkzeuge"><i data-ic="layout-grid"></i><span>Tools</span></button>
   </nav>
-
-  <aside class="nc-nav" aria-label="Seitenleiste">
-    <div class="nn-head">
-      <button class="nn-brand" data-view="today" aria-label="NextClassmate, zur Startseite"><img src="icons/blau-klein-96.png" alt="" width="34" height="34"><span><b>NextClassmate</b><small class="nc-von">von M.O.L DOC</small></span></button>
-    </div>
-    <button class="nn-search" id="nn-search"><i data-ic="search"></i><span>Suchen</span><kbd>/</kbd></button>
-    <div class="nn-scroll">
-      <button data-view="today"><i data-ic="house"></i><span>Heute</span></button>
-      <button data-view="wissen"><i data-ic="library"></i><span>Lernen</span></button>
-      <button data-view="homework"><i data-ic="calendar-days"></i><span>Plan</span></button>
-      <button data-view="werkzeuge"><i data-ic="layout-grid"></i><span>Tools</span></button>
-      <button data-ki data-view="ki"><i data-ic="bot"></i><span>KI-Bot</span><small>kommt noch</small></button>
-      <button data-view="settings"><i data-ic="settings"></i><span>Einstellungen</span></button>
-      <p class="nn-sec">Schnell zu</p>
-      <button data-view="timetable"><i data-ic="grid-3x3"></i><span>Stundenplan</span></button>
-      <button data-view="grades"><i data-ic="chart-column"></i><span>Noten</span></button>
-      <button data-view="calc"><i data-ic="calculator"></i><span>Rechner</span></button>
-      <button data-view="font"><i data-ic="signature"></i><span>Meine Schrift</span></button>
-      <button data-view="fokus"><i data-ic="timer"></i><span>Fokus-Timer</span></button>
-      <button data-musik><i data-ic="music"></i><span>Musikinstrumente</span></button>
-      <button data-view="spiele"><i data-ic="gamepad-2"></i><span>Spiele</span></button>
-      <button data-view="klasse" hidden><i data-ic="users"></i><span>Klasse</span></button>
-      <button data-view="rewards" hidden><i data-ic="trophy"></i><span>Belohnungen</span></button>
-      <button data-hilfe><i data-ic="circle-help"></i><span>Hilfe</span></button>
-    </div>
-    <div class="nn-foot">
-      <button class="nn-account" id="sm-account" aria-label="Einstellungen und Konto"><span class="nn-avatar" id="sm-avatar">?</span><span><b id="sm-acc-name">Gast</b><small id="sm-acc-user"></small></span></button>
-    </div>
-  </aside>
 
   <!-- Dialog: Stundenplan-Feld -->
   <dialog id="dlg-lesson">

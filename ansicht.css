@@ -95,7 +95,7 @@ dialog.focus-dlg, dialog.focus-dlg[open] { background: #12151d; color: #f3f4f8; 
 
 /* ---------- Marke ---------- */
 .nc-von { font-size: 12.5px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
-.nn-brand span { display: grid; text-align: left; line-height: 1.2; } .nn-brand .nc-von { font-size: 11.5px; } .login-brand .nc-von { display: block; margin-top: 2px; } .age-card h1 { margin-bottom: 0; } .age-card .nc-von { display: block; margin: 4px 0 14px; font-size: 14px; }
+.login-brand .nc-von { display: block; margin-top: 2px; } .age-card h1 { margin-bottom: 0; } .age-card .nc-von { display: block; margin: 4px 0 14px; font-size: 14px; }
 
 /* ---------- Was gerade dran ist ---------- */
 .ue-suche { margin: 0 0 18px; }
@@ -214,7 +214,6 @@ dialog.focus-dlg, dialog.focus-dlg[open] { background: #12151d; color: #f3f4f8; 
 @media (max-width: 1100px) { .w-tipps { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
 @media (max-width: 640px) { .kl-neu { grid-template-columns: minmax(0, 1fr); gap: 14px; } .kl-neu > .nico { height: 170px; } .kl-neu .kl-btns .btn { width: 100%; } .k-today > .nico { height: 112px; } .k-today:has(> .nico) .btn { grid-column: 1 / -1; width: 100%; } .k-today:has(> .nico) > .nico { grid-row: 1; margin-bottom: -14px; z-index: 0; } .k-today:has(> .nico) .btn { z-index: 1; } }
 .login .login-logo { flex-direction: row; font-family: var(--font); gap: 4px 18px; justify-content: flex-start; font-size: 13.5px; line-height: 1.45; } .login-logo .md-logo { flex: none; width: 104px; height: 48px; background: var(--text); -webkit-mask: url(img/marke/moldoc-hell.webp) center / contain no-repeat; mask: url(img/marke/moldoc-hell.webp) center / contain no-repeat; } .login-logo a { color: inherit; }
-@media (min-width: 1000px) { #view-calc { margin-left: 0; } }
 
 /* ---------- Monatskalender bei Tests und Termine ---------- */
 .ev-seite { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 24px 48px; align-items: start; } .ev-kal { padding: 18px 18px 14px; border: 1px solid var(--line-2); border-radius: 16px; } .ev-kopf { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; } .ev-kopf b { margin-right: auto; font-size: 18px; } .ev-pfeil { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--text); cursor: pointer; } .ev-pfeil svg { width: 20px; height: 20px; }
@@ -228,7 +227,6 @@ dialog.focus-dlg, dialog.focus-dlg[open] { background: #12151d; color: #f3f4f8; 
   #cards-main:has(> .k-today) { max-width: none; } .k-today ~ .ui-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; } }
 
 /* ---------- Aufgeräumt: wenige Hauptpunkte, je Seite eine Hauptsache ---------- */
-.nn-strich { border: 0; border-top: 1px solid var(--line); margin: 12px 10px; }
 .plan-edit { min-height: 40px; padding: 0 14px; font-size: 15px; gap: 7px; } .plan-edit svg { width: 16px; height: 16px; } .plan-edit[hidden] { display: none; }
 .tt-mehr { font-size: 18px; margin: 28px 0 6px; } .tt-mehr[hidden] { display: none; }
 #view-timetable .tt-foot { margin: 0; }

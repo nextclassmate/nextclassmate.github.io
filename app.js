@@ -486,29 +486,34 @@ darkQuery.addEventListener('change', applyTheme);
 let currentView = 'today';
 
 // Welcher Punkt in der Leiste zu welcher Seite gehört
-// Vier Hauptbereiche: Heute, Lernen, Plan und Profil. Jede Seite gehört zu genau einem davon
-const NAV_PLAN = ['timetable', 'homework', 'events', 'grades'], NAV_PROFIL = ['profil', 'klasse', 'rewards', 'settings'];
-const navGroup = (name) => name === 'today' ? 'today' : NAV_PLAN.includes(name) ? 'timetable' : NAV_PROFIL.includes(name) ? 'profil' : 'wissen';
+// Fünf Hauptbereiche: Heute, Lernen, Tools, Plan und Einstellungen. Jede Seite gehört zu genau einem davon
+const NAV_PLAN = ['homework', 'timetable', 'grades'], NAV_TOOLS = ['werkzeuge', 'calc', 'fokus', 'font', 'spiele'], NAV_MEHR = ['settings', 'klasse', 'rewards'];
+let musikTools = false; // Musikinstrumente aus „Tools“ geöffnet: Dann führt der Pfeil dorthin zurück und nicht ins Fach Musik
+const navGroup = (name) => name === 'today' ? 'today' : NAV_PLAN.includes(name) ? 'homework' : NAV_TOOLS.includes(name) || (name === 'music' && musikTools) ? 'werkzeuge' : NAV_MEHR.includes(name) ? 'settings' : 'wissen';
 // Unterseiten: wohin der Pfeil oben links zurückführt
-const NAV_ZURUECK = { calc: 'werkzeuge', fokus: 'werkzeuge', font: 'werkzeuge', spiele: 'werkzeuge', klasse: 'profil', rewards: 'profil', settings: 'profil' };
+const NAV_ZURUECK = { settings: 'today', calc: 'werkzeuge', fokus: 'werkzeuge', font: 'werkzeuge', spiele: 'werkzeuge', klasse: 'settings', rewards: 'settings' };
+// Frühere und ausgeblendete Seiten: Alte Links führen an die passende Stelle
+const navZiel = (name) => name === 'events' ? 'homework' : name === 'profil' || (name === 'rewards' && !MIT_LOHN) ? 'settings' : name === 'klasse' && !MIT_KLASSE ? 'today' : name;
 const isPractice = (name) => ['tages', 'probieren'].includes(name);
 let navReady = false; // erst nach dem Start wandern Seitenwechsel in den Verlauf, damit „Zurück“ funktioniert
 const viewHash = (name) => `#${name === 'wissen' && typeof wissenHash === 'function' ? wissenHash() : name === 'probieren' && typeof probierenHash === 'function' ? probierenHash() : name}`;
 function showView(name) {
+  name = navZiel(name); if (name !== 'music') musikTools = false;
   if (name !== currentView && typeof endPreview === 'function') endPreview(false); // Vorschau beim Wechseln beenden
   currentView = name;
   const v = $(`#view-${name}`);
   $$('.view').forEach((x) => (x.hidden = x !== v));
   const bereich = navGroup(name);
   $$('.nc-tabs button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === bereich));
-  $$('.nc-nav button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === (NAV_ZURUECK[name] ? name : bereich)));
+  $$('.nc-nav button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === ($(`.nc-nav button[data-view="${name}"]`) ? name : bereich)));
+  $('.nc-nav [data-musik]').classList.toggle('active', name === 'music' && musikTools);
   $('#view-title').textContent = v.dataset.title;
   document.body.dataset.view = name;
-  $('#add-btn').hidden = !(name === 'homework' || name === 'events' || name === 'cards');
+  $('#add-btn').hidden = !(name === 'homework' || name === 'cards');
   $('#plan-edit').hidden = name !== 'timetable' || !hasOwnPlan();
-  $('#coin-btn').hidden = !['rewards', 'spiele', 'tages'].includes(name);
+  $('#coin-btn').hidden = !MIT_LOHN || !['rewards', 'spiele', 'tages'].includes(name);
   $('#top-back').hidden = !NAV_ZURUECK[name];
-  $('#settings-btn').hidden = name !== 'today';
+  $('#settings-btn').hidden = name === 'settings';
   const h = viewHash(name);
   try { if (location.hash !== h) history[navReady ? 'pushState' : 'replaceState'](null, '', h); } catch (e) { /* egal */ }
   render(); tagLeiste();
@@ -519,7 +524,7 @@ function openHash(hash) {
   let path = String(hash).replace(/^#/, '');
   try { path = decodeURIComponent(path); } catch (e) { return false; }
   const [name, ...rest] = path.split('/');
-  if (!/^[a-z]+$/.test(name) || !document.getElementById(`view-${name}`)) return false;
+  if (!/^[a-z]+$/.test(name) || !document.getElementById(`view-${navZiel(name)}`)) return false;
   if (name === 'wissen' && typeof wissenOpen === 'function') wissenOpen(rest[0], rest[1]); else if (name === 'probieren' && typeof probierenAuf === 'function') probierenAuf(rest[0]); else showView(name);
   return true;
 }
@@ -533,7 +538,14 @@ function renderMenuAccount() {
   $('#sm-acc-name').textContent = name;
   $('#sm-acc-user').textContent = acc ? `@${a.username}` : 'Nur auf diesem Gerät';
 }
-$('#sm-account').addEventListener('click', () => showView('profil'));
+$('#sm-account').addEventListener('click', () => showView('settings'));
+$('.nc-nav [data-musik]').addEventListener('click', () => musikAuf('instrumente'));
+$$('[data-ki]').forEach((b) => { b.hidden = !MIT_KI; b.addEventListener('click', () => $('#dlg-ki').showModal()); });
+$('.nc-tabs').classList.toggle('mit-ki', MIT_KI);
+$('#ki-ziel').textContent = `${KI_AB_NUTZERN.toLocaleString('de-DE')} Nutzer`;
+$('#ki-teilen').addEventListener('click', () => { $('#dlg-ki').close(); shareApp(); });
+if (MIT_LOHN) $('#gutschein').hidden = false;
+$$('.nc-nav [data-view="klasse"]').forEach((b) => { b.hidden = !MIT_KLASSE; }); $$('.nc-nav [data-view="rewards"]').forEach((b) => { b.hidden = !MIT_LOHN; });
 $$('.nc-nav button[data-view]:not([data-view="calc"]), .nc-tabs button[data-view]').forEach((b) => b.addEventListener('click', () => {
   if (b.dataset.view === 'wissen' && typeof wissenOpen === 'function') wissenOpen(); else showView(b.dataset.view);
 }));
@@ -601,8 +613,7 @@ $('#redeem-btn').addEventListener('click', () => {
 $('#redeem-code').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#redeem-btn').click(); });
 
 $('#add-btn').addEventListener('click', () => {
-  if (currentView === 'events') openEvent();
-  else if (currentView === 'cards') { const d = openDeckId && deckById(openDeckId); if (d) openImport(d); else openDeck(); }
+  if (currentView === 'cards') { const d = openDeckId && deckById(openDeckId); if (d) openImport(d); else openDeck(); }
   else openHomework();
 });
 
@@ -613,13 +624,11 @@ function render() {
   renderSubjectOptions();
   renderHolidays();
   if (currentView === 'today') renderToday();
-  if (currentView === 'profil') renderProfil();
   if (currentView === 'werkzeuge') renderWerkzeuge();
   if (currentView === 'wissen' && typeof renderWissen === 'function') renderWissen();
   if (currentView === 'ueben' && typeof renderUeben === 'function') renderUeben();
   if (currentView === 'timetable') renderTimetable();
   if (currentView === 'homework') renderHomework();
-  if (currentView === 'events') renderEvents();
   if (currentView === 'settings') renderSettings();
   if (currentView === 'grades') renderGrades();
   if (currentView === 'rewards') renderRewards();
@@ -741,47 +750,8 @@ function renderTimetable() {
   box.replaceChildren(...parts);
 }
 
-/* Hausaufgaben */
-/* Termine */
-function eventItem(e) {
-  const tage = daysBetween(todayIso(), e.date), art = EVENT_TYPES[e.type] || 'Termin', themen = topicsOf(e).join(', ');
-  // Der eigene Name zählt nur, wenn er mehr sagt als Art und Fach
-  const eigen = e.title && ![art, `${art} ${e.subject}`, `${art}: ${e.subject}`].includes(e.title) ? e.title : '';
-  return el('li', {}, el('button', { type: 'button', class: 'ev', onclick: () => openEvent(e) }, e.subject ? hwBild(e.subject) : el('span', { class: 'fz hw-bild' }, uiIcon('calendar-days')),
-    el('span', { class: 'ev-t' }, el('b', {}, [e.subject, eigen || art].filter(Boolean).join(': ')), el('span', {}, formatDate(e.date)), themen && el('span', {}, themen)),
-    tage >= 0 && el('span', { class: `bald-n ${tage < 4 ? 'nah' : ''}` }, el('b', {}, tage === 0 ? 'heute' : tage), tage > 0 && el('i', {}, tage === 1 ? 'Tag' : 'Tage'))));
-}
-
-function renderEvents() {
-  const box = $('#events-list');
-  const today = todayIso();
-  const upcoming = state.events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
-  const past = state.events.filter((e) => e.date < today).sort((a, b) => b.date.localeCompare(a.date));
-  if (!upcoming.length && !past.length) {
-    box.replaceChildren(el('div', { class: 'ev-seite' }, el('div', { class: 'ev-links' }, drTermine()), evKalender()), ...drFerienListe());
-    return;
-  }
-  const parts = [];
-  // nach Monat gruppieren
-  let month = '';
-  let ul = null;
-  for (const e of upcoming) {
-    const m = parseIso(e.date).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
-    if (m !== month) {
-      month = m;
-      ul = el('ul', { class: 'ev-list' });
-      parts.push(wHead(m), ul);
-    }
-    ul.append(eventItem(e));
-  }
-  if (!upcoming.length) parts.push(leerStand('calendar-days', 'Keine Termine.', 'In nächster Zeit steht nichts an.'));
-  if (past.length) {
-    parts.push(el('details', { class: 'hw-fertig' }, el('summary', {}, `Vergangen (${past.length})`, uiIcon('chevron-down')), el('ul', { class: 'ev-list' }, past.slice(0, 20).map(eventItem))));
-  }
-  box.replaceChildren(el('div', { class: 'ev-seite' }, el('div', { class: 'ev-links' }, parts), evKalender()), ...drFerienListe());
-}
 // Kalender: Monat mit Punkten oder Woche mit allem, was ansteht. Ein Tipp auf einen Tag zeigt ihn oder trägt dort etwas ein
-let evMonat = 0, evWoche = 0;
+let evMonat = 0, evWoche = 0, evTag = null; // evTag: angetippter Tag
 function evKalender() {
   const wochen = state.settings.kalenderAnsicht === 'woche', neu = () => $('.ev-kal').replaceWith(evKalender());
   const mo = addDays(mondayOf(new Date()), 7 * evWoche), heute = parseIso(todayIso()), erster = new Date(heute.getFullYear(), heute.getMonth() + evMonat, 1, 12), kurz = (d) => d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' });
@@ -798,7 +768,7 @@ function evMonatsblatt(erster) {
   const zelle = (t) => {
     const d = iso(new Date(erster.getFullYear(), erster.getMonth(), t, 12)), [ev, ha] = evAm(d);
     const text = [...ev.map((e) => e.title || e.subject), ha.length && `${ha.length} Hausaufgabe${ha.length > 1 ? 'n' : ''}`].filter(Boolean).join(', ');
-    return el('button', { type: 'button', class: [d === todayIso() && 'heute', d < todayIso() && 'vorbei', ev.length && 'voll'].filter(Boolean).join(' '), title: text, 'aria-label': `${t}. ${erster.toLocaleDateString('de-DE', { month: 'long' })}${text ? ': ' + text : ''}`, onclick: () => (ev.length ? openEvent(ev[0]) : openEvent(null, { date: d })) },
+    return el('button', { type: 'button', 'aria-pressed': String(d === evTag), class: [d === evTag && 'wahl', d === todayIso() && 'heute', d < todayIso() && 'vorbei', ev.length && 'voll'].filter(Boolean).join(' '), title: text, 'aria-label': `${t}. ${erster.toLocaleDateString('de-DE', { month: 'long' })}${text ? ': ' + text : ''}`, onclick: () => { evTag = evTag === d ? null : d; renderHomework(); } },
       String(t), el('i', {}, ev.slice(0, 3).map((e) => el('u', { style: `background:${subjectColor(e.subject)}` })), ha.length ? el('u', { class: 'ha' }) : null));
   };
   return [el('div', { class: 'ev-tage' }, DAY_SHORT_ALLE.map((t) => el('span', {}, t)), Array.from({ length: leer }, () => el('span')), Array.from({ length: tage }, (_, i) => zelle(i + 1))),
@@ -817,6 +787,7 @@ function evWochenliste(mo) {
 
 /* Einstellungen */
 function renderSettings() {
+  renderProfil();
   renderInstallCard();
   renderNotifyInfo();
   renderPatternPicker();
@@ -829,7 +800,7 @@ function renderSettings() {
   $('#p-city').value = state.profile?.weatherPlace?.name || '';
   $$('#accent-picker button').forEach((b) => {
     b.classList.toggle('active', b.dataset.accent === (state.settings.accent || 'tinte'));
-    const locked = !state.rewards.ownedAccents.includes(b.dataset.accent);
+    const locked = !hatFarbe(b.dataset.accent);
     b.hidden = !accentZeigen(b.dataset.accent);
     b.classList.toggle('locked', locked);
     b.replaceChildren(...(locked ? [uiIcon('lock')] : []));
@@ -1638,7 +1609,7 @@ function showLogin(prefill = '') {
 function enterApp() {
   document.body.classList.remove('logged-out');
   $('#login').hidden = true;
-  if (isAccount()) { ClassStore.loaded = false; ClassStore.refresh(); setTimeout(collectReferrals, 1500); }
+  if (isAccount()) { if (MIT_KLASSE) { ClassStore.loaded = false; ClassStore.refresh(); } setTimeout(collectReferrals, 1500); }
   updateShareCard();
   if (!(startHash.length > 1 && openHash(startHash))) showView('today'); // Link auf einen Lernzettel gilt auch nach der Anmeldung
   maybeTutorial();
@@ -2067,7 +2038,7 @@ $('#p-grade').addEventListener('change', (e) => { state.profile = { ...state.pro
 $('#p-land').addEventListener('change', (e) => setLand(e.target.value));
 $$('#accent-picker button').forEach((b) => b.addEventListener('click', () => {
   const a = b.dataset.accent;
-  if (!state.rewards.ownedAccents.includes(a)) { buyAccent(a); return; }
+  if (!hatFarbe(a)) { buyAccent(a); return; }
   state.settings.accent = a;
   save(); applyTheme(); renderSettings();
 }));
@@ -2149,9 +2120,10 @@ function renderGrades() {
     el('div', { class: 'ring-row' },
       gradeRing(total, scale),
       el('div', { class: 'ring-side' },
-        el('p', { class: 'date' }, scale === 'punkte' ? 'Punkteschnitt' : 'Notendurchschnitt'),
+        el('p', { class: 'date' }, scale === 'punkte' ? 'Punkteschnitt' : 'Dein Schnitt'),
         best && el('p', { class: 'ring-best' }, `Stärkstes Fach: ${best.name}`),
-        el('p', { class: 'hero-motivate' }, motivation(allGrades, total, scale)))),
+        el('p', { class: 'hero-motivate' }, motivation(allGrades, total, scale)),
+        el('p', { class: 'ring-zahl' }, `${allGrades.length} ${allGrades.length === 1 ? 'Note' : 'Noten'} in ${withAvg.length} von ${subjects.length} Fächern`))),
   ].filter(Boolean));
   $('#grades-hero').hidden = !allGrades.length;
   if (!subjects.length) {
@@ -2159,12 +2131,15 @@ function renderGrades() {
     return;
   }
   const leer = avgs.filter((a) => !a.count);
-  $('#grades-list').replaceChildren(el('div', { class: 'ui-group' }, avgs.filter((a) => a.count).map((a) => el('button', { type: 'button', class: 'g-zeile', onclick: () => openGrades(a.name) },
-    el('span', { class: 'g-fach' }, el('b', {}, a.name),
-      el('span', { class: 'gc-chips' }, a.grades.slice(-6).map((g) => el('span', { class: `g-chip ${g.kind}`, title: g.kind === 'schriftlich' ? 'Schriftlich' : 'Mündlich' }, String(g.value)))),
-      el('small', {}, `Schriftlich ${fmtAvg(a.s, scale)} · Mündlich ${fmtAvg(a.m, scale)}`)),
-    a.grades.length > 1 && trendBadge(gradeTrend(a.grades, scale)),
-    el('b', { class: `g-avg ${avgClass(a.avg, scale)}` }, fmtAvg(a.avg, scale)), uiIcon('chevron-right', 'ui-chev')))),
+  $('#grades-list').replaceChildren(...avgs.filter((a) => a.count).map((a) => {
+    const kurve = el('div', { class: 'gc-chart' }); kurve.innerHTML = subjectMiniChart(a.grades, scale, subjectColor(a.name), a.avg);
+    return el('button', { type: 'button', class: 'card grade-card', style: `--c:${subjectColor(a.name)}`, onclick: () => openGrades(a.name) },
+      el('div', { class: 'gc-head' }, el('span', { class: 'subj-tag' }, a.name), el('span', { class: 'spacer' }),
+        a.grades.length > 1 && trendBadge(gradeTrend(a.grades, scale)), el('b', { class: `g-avg ${avgClass(a.avg, scale)}` }, fmtAvg(a.avg, scale))),
+      kurve,
+      el('div', { class: 'gc-fuss' }, el('span', { class: 'gc-chips' }, a.grades.slice(-8).map((g) => el('span', { class: `g-chip ${g.kind}`, title: g.kind === 'schriftlich' ? 'Schriftlich' : 'Mündlich' }, String(g.value)))),
+        el('small', {}, `Schriftlich ${fmtAvg(a.s, scale)} · Mündlich ${fmtAvg(a.m, scale)}`)));
+  }),
   ...(leer.length ? [el('section', { class: 'gc-leer' }, el('h2', {}, 'Noch ohne Note'), el('div', { class: 'hw-faecher' }, leer.map((a) => el('button', { type: 'button', style: `--c:${subjectColor(a.name)}`, onclick: () => openGrades(a.name) }, el('i'), a.name))))] : []));
 }
 
@@ -2354,6 +2329,7 @@ const TREES = [
 ];
 // Kleine Auswahl; früher gekaufte Farben und Hintergründe bleiben sichtbar
 const ACCENT_WAHL = ['tinte', 'gruen', 'lila', 'rot'], PATTERN_WAHL = ['keins', 'punkte', 'karo', 'wellen', 'terrazzo'];
+const hatFarbe = (a) => !MIT_LOHN || state.rewards.ownedAccents.includes(a);
 const accentZeigen = (a) => ACCENT_WAHL.includes(a) || state.rewards.ownedAccents.includes(a) || state.settings.accent === a;
 const patternZeigen = (k) => PATTERN_WAHL.includes(k) || state.settings.pattern === k || (PATTERNS[k].price > 0 && ownedPatterns().includes(k));
 const ACCENT_NAMES = { tinte: 'Königsblau', lila: 'Lila', blau: 'Blau', gruen: 'Grün', gelb: 'Gelb', pink: 'Pink', rot: 'Rot' };
@@ -2387,7 +2363,7 @@ function normalizeRewards(r = {}, settings = {}) {
 function earn(amount, reason, kind) {
   const r = state.rewards;
   // Serien-Bonus: ab 3 Tagen in Folge bringt Lernen 50 % mehr
-  if (LEARN_KINDS.includes(kind) && streak() >= 3) { amount = Math.round(amount * 1.5); reason += ' · Serien-Bonus'; }
+  if (MIT_LOHN && LEARN_KINDS.includes(kind) && streak() >= 3) { amount = Math.round(amount * 1.5); reason += ' · Serien-Bonus'; }
   const levelBefore = levelInfo(r.total).level;
   r.coins += amount;
   r.total += amount;
@@ -2399,7 +2375,7 @@ function earn(amount, reason, kind) {
   if (LEARN_KINDS.includes(kind)) q.focus = true;
   if (q.hw && q.pack && q.focus && !q.bonus) {
     q.bonus = true; r.coins += 15; r.total += 15;
-    setTimeout(() => { toast('🎉 Alle Tagesziele geschafft! +15 Münzen'); confetti(60); buzz([20, 40, 20, 40, 60]); }, 1200);
+    if (MIT_LOHN) setTimeout(() => { toast('🎉 Alle Tagesziele geschafft! +15 Münzen'); confetti(60); buzz([20, 40, 20, 40, 60]); }, 1200);
   }
   if (!r.days.includes(today)) {
     r.days.push(today);
@@ -2408,6 +2384,8 @@ function earn(amount, reason, kind) {
     if (s > 0 && s % 5 === 0) { bonus = 20; r.coins += bonus; r.total += bonus; }
   }
   save();
+  // Ohne Belohnungen zählt alles im Hintergrund weiter, angezeigt wird nur, was erledigt ist
+  if (!MIT_LOHN) { if (['hw', 'pack', 'plan'].includes(kind)) toast(`${reason} ✓`); return; }
   renderCoins();
   toast(bonus ? `+${amount} Münzen ${reason} · Bonus +${bonus} für ${streak()} Tage in Folge!` : `+${amount} Münzen ${reason}`);
   const lv = levelInfo(r.total);
@@ -2456,6 +2434,7 @@ function missedStreakDays() {
   return n >= 2 ? { missed, before: n } : null;
 }
 function checkStreakRescue() {
+  if (!MIT_LOHN) return;
   const r = state.rewards;
   const gap = missedStreakDays();
   if (!gap || r.rescueAsked === todayIso()) return;
@@ -2742,7 +2721,7 @@ function gradeBars(avgs, scale) {
     const w = Math.max(4, goodness(a.avg, scale) * 100);
     return `<div class="bar-row" title="${escapeHtml(a.name)}: ${fmtAvg(a.avg, scale)}">
       <span class="bar-name">${escapeHtml(a.name)}</span>
-      <span class="bar-track"><span class="bar" style="width:${w}%"></span></span>
+      <span class="bar-track"><span class="bar" style="width:${w}%;background:${subjectColor(a.name)}"></span></span>
       <b class="bar-val">${fmtAvg(a.avg, scale)}</b></div>`;
   }).join('') + '</div>';
 }
@@ -2841,6 +2820,7 @@ const PATTERNS = {
 };
 const PATTERN_KEYS = Object.keys(PATTERNS);
 function ownedPatterns() {
+  if (!MIT_LOHN) return PATTERN_KEYS;
   const r = state.rewards;
   if (!r.ownedPatterns) r.ownedPatterns = PATTERN_KEYS.filter((k) => PATTERNS[k].price === 0);
   return r.ownedPatterns;
@@ -3141,7 +3121,7 @@ function regularSkip(date, l) {
 // Vertretungen aus der Klasse gelten für alle, die den Klassen-Stundenplan nutzen
 function classFollowing() {
   const k = state.klasse;
-  return !!(k && k.cls && k.cls.timetable && k.followClass && !isUnder16());
+  return MIT_KLASSE && !!(k && k.cls && k.cls.timetable && k.followClass && !isUnder16());
 }
 function classChangeOf(date, l) {
   if (!classFollowing()) return null;
@@ -3239,13 +3219,15 @@ function gradeRing(avg, scale) {
   }));
   return wrap;
 }
+// Auf dem Handy werden die Diagramme schmaler gezeichnet, damit die Schrift lesbar bleibt
+const diaBreite = () => (matchMedia('(max-width: 640px)').matches ? 360 : 520);
 // Netzdiagramm über alle Fächer (außen = besser)
 function gradeRadar(avgs, scale) {
   const rows = avgs.filter((a) => a.avg != null);
   if (rows.length < 3) {
     return `<p class="muted small">Sobald du in mindestens drei Fächern Noten hast, entsteht hier dein persönliches Fächer-Netz. (${rows.length} von 3)</p>`;
   }
-  const W = 520, H = 330, cx = W / 2, cy = H / 2 + 4, R = 112;
+  const W = diaBreite(), H = W < 500 ? 230 : 330, cx = W / 2, cy = H / 2 + 4, R = W < 500 ? 80 : 112;
   const n = rows.length;
   const ang = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / n;
   const pt = (i, r) => [cx + Math.cos(ang(i)) * r, cy + Math.sin(ang(i)) * r];
@@ -3264,9 +3246,9 @@ function gradeRadar(avgs, scale) {
   });
   svg += '</g>';
   rows.forEach((a, i) => {
-    const [x, y] = pt(i, R + 22);
+    const [x, y] = pt(i, R + (W < 500 ? 14 : 22));
     const anchor = Math.abs(x - cx) < 8 ? 'middle' : x > cx ? 'start' : 'end';
-    const name = a.name.length > 11 ? a.name.slice(0, 10) + '…' : a.name;
+    const max = W < 500 && anchor !== 'middle' ? 8 : 11, name = a.name.length > max ? a.name.slice(0, max - 1) + '…' : a.name;
     svg += `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${anchor}" class="r-label">${escapeHtml(name)}<tspan class="r-val" dx="4">${fmtAvg(a.avg, scale)}</tspan></text>`;
   });
   return svg + '</svg>';
@@ -3350,7 +3332,7 @@ const TUTORIAL_KEY = 'schulplaner.tutorial';
 const TUT_STEPS = [
   { art: 'graduation-cap', title: 'Willkommen bei NextClassmate', text: 'Hier findest du Erklärungen zu jedem Fach, kannst üben und deinen Schulalltag planen.' },
   { art: 'search', title: 'Etwas nicht verstanden?', text: 'Tippe oben auf die Lupe und gib das Thema ein, zum Beispiel „Bruchrechnung“. Du bekommst eine Erklärung mit Beispielen und Aufgaben.' },
-  { art: 'calendar-check', title: 'Nichts mehr vergessen', text: 'Unter „Plan“ stehen Stundenplan, Hausaufgaben, Kalender und Noten. Auf „Heute“ siehst du dann, was ansteht. Wenn du nicht weiterweißt, findest du unter „Profil“ die Hilfe.' },
+  { art: 'calendar-check', title: 'Nichts mehr vergessen', text: 'Unter „Plan“ stehen Kalender, Hausaufgaben, Stundenplan und Noten. Auf „Heute“ siehst du dann, was ansteht. Wenn du nicht weiterweißt, findest du unter „Einstellungen“ die Hilfe.' },
 ];
 let tutStep = 0;
 function showTutorial(fromStart = true) {
@@ -3370,7 +3352,6 @@ function endTutorial() {
   $('#tutorial').hidden = true;
   localStorage.setItem(TUTORIAL_KEY, '1');
   kopfNeu = true; showView('today');
-  setTimeout(heuteWahlEinmal, 900);
 }
 /* Beta-Hinweis: einmal zeigen */
 const BETA_KEY = 'schulplaner.beta';
@@ -3773,11 +3754,11 @@ async function shareText(title, text, url, copiedMsg) {
 const APP_URL = location.hostname === 'leopoldbeuer-code.github.io' ? 'https://nextclassmate.github.io/' : new URL('./', location.href).href;
 function shareApp() {
   const me = isAccount() && getAuth()?.username;
-  const url = me ? `${APP_URL}?ref=${encodeURIComponent(me.toLowerCase())}` : APP_URL;
+  const url = me && MIT_LOHN ? `${APP_URL}?ref=${encodeURIComponent(me.toLowerCase())}` : APP_URL;
   shareText('NextClassmate',
     'NextClassmate: Lernzettel zu 20 Fächern, Aufgaben mit Lösungsweg, Karteikarten und dein Stundenplan an einem Ort. Kostenlos und ohne Werbung.'
-      + (me ? ' Wenn du über diesen Link ein Konto erstellst, bekommst du 50 Münzen geschenkt' : '')
-      + ' Und mit dem Code LEOPOLD bekommst du noch 200 Münzen extra (Einstellungen, Gutschein-Code). Hier geht es los:',
+      + (me && MIT_LOHN ? ' Wenn du über diesen Link ein Konto erstellst, bekommst du 50 Münzen geschenkt' : '')
+      + (MIT_LOHN ? ' Und mit dem Code LEOPOLD bekommst du noch 200 Münzen extra (Einstellungen, Gutschein-Code).' : '') + ' Hier geht es los:',
     url, 'Text und Link kopiert ✓');
 }
 async function shareInvite() {
@@ -4219,6 +4200,7 @@ setupDialog(dlgReport, (action, f) => {
 (function handleJoinLink() {
   const code = new URLSearchParams(location.search).get('join');
   if (!code) return;
+  if (!MIT_KLASSE) { history.replaceState(null, '', location.pathname); setTimeout(() => toast('Die Klasse gibt es in der App gerade nicht'), 1500); return; }
   state.klasse.pendingJoin = code.toUpperCase().slice(0, 6);
   const ref = new URLSearchParams(location.search).get('ref');
   if (ref && /^[a-z0-9_.-]{3,20}$/i.test(ref)) try { localStorage.setItem('schulplaner.ref', ref.toLowerCase()); } catch (e) { /* egal */ }
@@ -4235,6 +4217,7 @@ const CHARTS = [
   { id: 'timeline', icon: '⟋', name: 'Verlauf', price: 100 },
 ];
 function ownedCharts() {
+  if (!MIT_LOHN) return CHARTS.map((c) => c.id);
   const r = state.rewards;
   if (!Array.isArray(r.ownedCharts)) r.ownedCharts = ['bars', 'radar'];
   return r.ownedCharts;
@@ -4243,7 +4226,7 @@ let chartPreview = null;
 function currentChart() {
   if (chartPreview) return chartPreview;
   const c = state.gradeSettings.chart;
-  return ownedCharts().includes(c) ? c : 'bars';
+  return ownedCharts().includes(c) ? c : gradeSubjects().filter((n) => subjectAverage(n).avg != null).length > 2 ? 'radar' : 'bars';
 }
 function pickChart(c) {
   if (!ownedCharts().includes(c.id)) {
@@ -4274,17 +4257,18 @@ const noData = (n) => `<p class="muted small">Sobald du Noten einträgst, ersche
 function gradeColumns(avgs, scale) {
   const rows = avgs.filter((a) => a.avg != null);
   if (!rows.length) return noData();
-  const W = 520, H = 240, B = 40, T = 26, gap = 14;
+  const W = diaBreite(), H = 240, B = 40, T = 26, gap = W < 500 ? 8 : 14;
   const w = Math.min(70, (W - gap * (rows.length + 1)) / rows.length);
+  const zeichen = Math.floor((w + gap) / 7), kurz = (n) => (n.length <= zeichen ? n : zeichen < 5 ? n.slice(0, 2) : n.slice(0, zeichen - 1) + '…');
   const x0 = (W - (rows.length * w + (rows.length - 1) * gap)) / 2;
   let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Säulen">`;
   rows.forEach((a, i) => {
     const g = Math.max(0.04, goodness(a.avg, scale)), h = g * (H - B - T), x = x0 + i * (w + gap), y = H - B - h;
     const id = 'cg' + uid();
     svg += `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${subjectColor(a.name)}"/><stop offset="1" stop-color="${subjectColor(a.name)}" stop-opacity=".55"/></linearGradient></defs>`;
-    svg += `<g class="col" style="animation-delay:${i * 60}ms"><title>${escapeHtml(a.name)}: ${fmtAvg(a.avg, scale)}</title><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="url(#${id})"/>`;
+    svg += `<g class="col" style="animation-delay:${i * 60}ms"><title>${escapeHtml(a.name)}: ${fmtAvg(a.avg, scale)}</title><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="url(#${id})"/>`;
     svg += `<text x="${x + w / 2}" y="${y - 8}" text-anchor="middle" class="c-val">${fmtAvg(a.avg, scale)}</text></g>`;
-    svg += `<text x="${x + w / 2}" y="${H - 16}" text-anchor="middle" class="c-name">${escapeHtml(a.name.length > 8 ? a.name.slice(0, 7) + '…' : a.name)}</text>`;
+    svg += `<text x="${x + w / 2}" y="${H - 16}" text-anchor="middle" class="c-name">${escapeHtml(kurz(a.name))}</text>`;
   });
   return svg + '</svg>';
 }
@@ -4299,7 +4283,7 @@ function gradeRings(avgs, scale) {
       + `<circle cx="${S / 2}" cy="${S / 2}" r="${r}" fill="none" stroke="${col}" stroke-opacity=".16" stroke-width="${sw}"/>`
       + `<circle class="ring-arc" cx="${S / 2}" cy="${S / 2}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${(C * g).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${S / 2} ${S / 2})" style="--len:${(C * g).toFixed(1)};animation-delay:${i * 60}ms"/>`
       + `<text x="${S / 2}" y="${S / 2 + 6}" text-anchor="middle" class="mr-val">${fmtAvg(a.avg, scale)}</text></svg>`
-      + `<span class="mr-name">${i === 0 && rows.length > 1 ? '🏆 ' : ''}${escapeHtml(a.name)}</span></div>`;
+      + `<span class="mr-name">${escapeHtml(a.name)}</span></div>`;
   }).join('') + '</div>';
 }
 // Blasen: je besser die Note, desto größer die Blase. Die Blasen werden eng um die größte gepackt.
@@ -4341,7 +4325,7 @@ function gradeTimeline(avgs, scale) {
   if (all.length < 2) return noData('mindestens 2 Noten');
   const dates = all.map((g) => parseIso(g.date || todayIso()).getTime());
   const min = Math.min(...dates), max = Math.max(...dates), span = Math.max(1, max - min);
-  const W = 520, H = 230, L = 30, R = 14, T = 14, B = 28;
+  const W = diaBreite(), H = 230, L = 30, R = 14, T = 14, B = 28;
   // Alle Noten am selben Tag? Dann nebeneinander in der Reihenfolge, statt alle auf einem Punkt
   const sameDay = new Set(dates).size < 2;
   const order = all.slice().sort((p, q) => (p.date || '').localeCompare(q.date || ''));
@@ -4455,14 +4439,14 @@ async function claimReferral() {
   try {
     const ok = await ClassStore.rpc('claim_referral', { ref });
     localStorage.removeItem(REF_KEY);
-    if (ok === true) {
+    if (ok === true && MIT_LOHN) {
       earn(REF_WELCOME, `Willkommensbonus · eingeladen von ${ref}`);
       setTimeout(() => { toast(`🎁 ${ref} hat dich eingeladen: +${REF_WELCOME} Münzen`); confetti(60); }, 800);
     }
   } catch (e) { /* Server noch nicht eingerichtet: später nochmal */ }
 }
 async function collectReferrals() {
-  if (!accountsOn() || !isAccount()) return;
+  if (!MIT_LOHN || !accountsOn() || !isAccount()) return;
   try {
     const n = await ClassStore.rpc('collect_referrals');
     if (n > 0) {
@@ -4475,7 +4459,7 @@ function updateShareCard() {
   const p = $('#share-reward');
   if (!p) return;
   const on = accountsOn() && isAccount();
-  p.hidden = !accountsOn() || isUnder16();
+  p.hidden = !MIT_LOHN || !accountsOn() || isUnder16();
   p.innerHTML = on
     ? ` Für jeden Freund, der über deinen Link ein Konto erstellt, bekommst du <b>${REF_REWARD} Münzen</b> und er <b>${REF_WELCOME}</b>.`
     : ` Mit einem Konto bekommst du <b>${REF_REWARD} Münzen</b> für jeden Freund, der über deinen Link dazukommt.`;
@@ -4511,11 +4495,6 @@ showView('today');
 document.addEventListener('DOMContentLoaded', () => { if (startHash.length > 1 && startHash !== '#today') openHash(startHash); navReady = true; });
 maybeTutorial();
 setTimeout(maybeBetaNotice, 1200);
-setTimeout(heuteWahlEinmal, 2400);
-$('#dlg-beta').addEventListener('close', () => setTimeout(heuteWahlEinmal, 400));
-$('#heute-btn').addEventListener('click', heuteWahl);
-$('#heute-fertig').addEventListener('click', () => $('#dlg-heute').close());
-$('#dlg-heute').addEventListener('close', () => { state.settings.heute = heuteArt(); save(); });
 
 // Jede Minute aktualisieren (z. B. "Jetzt"-Markierung)
 setInterval(() => { if (currentView === 'today' && !document.querySelector('dialog[open]') && !document.activeElement?.matches('#view-today input')) renderToday(); }, 60000);

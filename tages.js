@@ -77,7 +77,7 @@ function tcPool() {
       const box = orig.call(this, subj, m, ...a);
       const res = fqs.run?.result;
       if (subj === 'tages' && box) box.prepend(el('div', { class: 'card tc-res' }, res?.tagesBonus
-        ? [el('b', {}, `${res.tagesStreak} ${res.tagesStreak === 1 ? 'Tag' : 'Tage'} in Folge`), el('p', { class: 'muted small' }, res.trophies ? `Heute gibt es doppelte Trophäen: +${res.trophies}` : 'Morgen wartet die nächste Challenge.')]
+        ? [el('b', {}, `${res.tagesStreak} ${res.tagesStreak === 1 ? 'Tag' : 'Tage'} in Folge`), el('p', { class: 'muted small' }, MIT_LOHN && res.trophies ? `Heute gibt es doppelte Trophäen: +${res.trophies}` : 'Morgen wartet die nächste Challenge.')]
         : [el('b', {}, 'Die heutige Challenge hast du schon geschafft'), el('p', { class: 'muted small' }, 'Du kannst weiter üben. Den Bonus gibt es morgen wieder.')], tcDots()));
       return box;
     };

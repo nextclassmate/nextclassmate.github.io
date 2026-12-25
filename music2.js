@@ -121,7 +121,7 @@ function earCard() {
     if (ear.done) {
       const t = ear.right >= 9 ? 2 : ear.right >= 7 ? 1 : 0;
       card.replaceChildren(head, el('div', { class: 'ear-res' }, el('div', { class: 'geo-res-score' }, `${ear.right}/${EAR_ROUND}`), el('p', {}, ear.right >= 9 ? 'Super Ohren! 🦡' : ear.right >= 6 ? 'Gut gehört!' : 'Weiter üben, das wird!'),
-        t ? el('p', { class: 'fq-troph' }, `+${t} 🏆 für die Spiele-Ecke`) : el('p', { class: 'muted small' }, 'Ab 7 richtigen gibt es 🏆.'),
+        !MIT_LOHN ? null : t ? el('p', { class: 'fq-troph' }, `+${t} 🏆 für die Spiele-Ecke`) : el('p', { class: 'muted small' }, 'Ab 7 richtigen gibt es 🏆.'),
         el('button', { class: 'btn primary', onclick: () => { ear.n = 0; ear.right = 0; ear.done = false; earNext(); draw(); earPlay(); } }, '↻ Nochmal')));
       return;
     }
@@ -274,7 +274,7 @@ function musQuizCard() {
     if (mq.done) {
       const t = mq.right >= 9 ? 3 : mq.right >= 7 ? 2 : mq.right >= 5 ? 1 : 0;
       card.replaceChildren(head, el('div', { class: 'ear-res' }, el('div', { class: 'geo-res-score' }, String(mq.score), el('span', {}, ' Punkte')), el('p', {}, `${mq.right} von ${FQ_ROUND} richtig · Rekord ${best()}`),
-        t ? el('p', { class: 'fq-troph' }, `+${t} 🏆 für die Spiele-Ecke`) : el('p', { class: 'muted small' }, 'Ab 5 richtigen gibt es 🏆.'),
+        !MIT_LOHN ? null : t ? el('p', { class: 'fq-troph' }, `+${t} 🏆 für die Spiele-Ecke`) : el('p', { class: 'muted small' }, 'Ab 5 richtigen gibt es 🏆.'),
         el('button', { class: 'btn primary', onclick: restart }, '↻ Nochmal spielen')));
       return;
     }
@@ -328,7 +328,7 @@ let musTab = localStorage.getItem('schulplaner.musictab') || 'spielen';
     const sc = songCard(), ec = earCard(), qc = musQuizCard();
     // Beim Mitspielen: Lied direkt über dem Klavier, gespielte Noten ausblenden
     if (played && song.on && !song.done) played.classList.add('mus-off');
-    const groups = { spielen: song.on && !song.done ? [sc, piano, played, drums] : [played, piano, sc, drums], ueben: [qc, nqc, tqc, ec], schreiben: [writer, trans], werkzeuge: [met, tips] };
+    const groups = { spielen: song.on && !song.done ? [sc, piano, played, drums] : [piano, played, sc, drums], ueben: [qc, nqc, tqc, ec], schreiben: [writer, trans], werkzeuge: [met, tips] };
     const tabs = el('div', { class: 'segmented mus-tabs', role: 'tablist' }, MUS_TABS.map(([k, n]) => el('button', { role: 'tab', class: musTab === k ? 'active' : '', 'aria-selected': musTab === k ? 'true' : 'false', onclick: () => {
       musTab = k; localStorage.setItem('schulplaner.musictab', k);
       if (k !== 'spielen' && song.on) songStop();

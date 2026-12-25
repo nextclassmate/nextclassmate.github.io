@@ -14,7 +14,7 @@ $('#tt-start').append(
 $('#tt-foot').append(
   planRow('camera', 'var(--green)', 'Vom Foto übernehmen', 'Gedruckter Plan oder Screenshot', () => scanPlan()),
   planRow('clock', 'var(--orange)', 'Unterrichtszeiten', 'Schulbeginn, Stunden und Pausen', () => openTimes()),
-  planRow('users', 'var(--blue)', 'Mit Klasse teilen', 'Andere können deinen Plan übernehmen', () => shareClassPlan()));
+  ...(MIT_KLASSE ? [planRow('users', 'var(--blue)', 'Mit Klasse teilen', 'Andere können deinen Plan übernehmen', () => shareClassPlan())] : []));
 $('#plan-edit').addEventListener('click', () => openPainter());
 
 /* ---------- Schnell eintragen ---------- */

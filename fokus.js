@@ -21,7 +21,7 @@ function renderFokus() {
   const zahl = el('b', {}, fokusW.min), info = el('p', { class: 'fk-info' });
   const text = () => {
     const ges = fokusW.min * fokusW.runden + FOCUS_PAUSE * (fokusW.runden - 1), ende = new Date(Date.now() + ges * 60000);
-    info.textContent = `Fertig um ${ende.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr, du bekommst ${fokusCoins(fokusW.min) * fokusW.runden} Münzen.`;
+    info.textContent = `Fertig um ${ende.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr${MIT_LOHN ? `, du bekommst ${fokusCoins(fokusW.min) * fokusW.runden} Münzen` : ''}.`;
   };
   const regler = el('input', { type: 'range', min: 5, max: 90, step: 5, value: fokusW.min, 'aria-label': 'Länge in Minuten', style: `--p:${(fokusW.min - 5) / 0.85}%`,
     oninput: (e) => { fokusW.min = Number(e.target.value); zahl.textContent = fokusW.min; e.target.style.setProperty('--p', `${(fokusW.min - 5) / 0.85}%`); $$('.fk-vor button', box).forEach((b) => b.classList.toggle('active', Number(b.dataset.m) === fokusW.min)); text(); }, onchange: fokusMerken });

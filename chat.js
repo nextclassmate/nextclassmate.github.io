@@ -44,14 +44,14 @@ function chatMarkSeen() {
 }
 function chatUnread() {
   const k = state.klasse;
-  if (!k.cls || isUnder16()) return 0;
+  if (!MIT_KLASSE || !k.cls || isUnder16()) return 0;
   const seen = chatSeen();
   if (seen == null) { chatMarkSeen(); return 0; }
   return chatItems().filter((x) => x.at > seen && x.by !== k.username).length;
 }
 function chatBadge() {
   const n = chatUnread();
-  const btn = document.querySelector('.nc-nav button[data-view="klasse"]'), menu = document.querySelector('.nc-tabs button[data-view="profil"]');
+  const btn = document.querySelector('.nc-nav button[data-view="klasse"]'), menu = document.querySelector('.nc-tabs button[data-view="settings"]');
   if (btn) {
     let b = btn.querySelector('.im-badge');
     if (!b) btn.append(b = el('b', { class: 'im-badge' }));

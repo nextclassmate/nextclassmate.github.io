@@ -211,7 +211,7 @@ function chResult(card, head, right, best, t, again) {
   chPut(card, head, el('div', { class: 'ear-res' }, el('div', { class: 'geo-res-score' }, `${right}/10`),
     el('p', {}, right >= 9 ? 'Ausgezeichnet, Chemie-Profi! 🦡' : right >= 6 ? 'Gut gemacht!' : 'Weiter üben, das wird!'),
     el('p', { class: 'muted small' }, `Rekord: ${best}/10`),
-    t ? el('p', { class: 'fq-troph' }, `+${t} 🏆 für die Spiele-Ecke`) : el('p', { class: 'muted small' }, 'Ab 5 richtigen gibt es 🏆.'),
+    !MIT_LOHN ? null : t ? el('p', { class: 'fq-troph' }, `+${t} 🏆 für die Spiele-Ecke`) : el('p', { class: 'muted small' }, 'Ab 5 richtigen gibt es 🏆.'),
     el('button', { class: 'btn primary', onclick: again }, '↻ Nochmal')));
 }
 function chPickNew(id, gen, keyOf, seen) {

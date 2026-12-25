@@ -20,7 +20,7 @@ function instaCard() {
       el('b', {}, 'NextClassmate auf Instagram'),
       el('p', { class: 'muted small' }, `Neue Funktionen und kurze Videos findest du bei @${name}. Instagram ist ab 13.`)),
     el('div', { class: 'insta-btns' },
-      got ? null : el('button', { class: 'btn', onclick: instaGift }, `${INSTA_GIFT} Münzen abholen`),
+      got || !MIT_LOHN ? null : el('button', { class: 'btn', onclick: instaGift }, `${INSTA_GIFT} Münzen abholen`),
       el('a', { class: 'btn primary', href: `https://www.instagram.com/${name}/`, target: '_blank', rel: 'noopener noreferrer' }, 'Profil ansehen')));
 }
 function instaGift() {

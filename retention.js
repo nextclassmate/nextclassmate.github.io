@@ -186,7 +186,7 @@ function ncOpenFeedback(mood = 'idea') {
       if (document.body.classList.contains('logged-out')) return;
       const st = typeof streak === 'function' ? streak() : 0;
       const open = (state?.homework || []).filter((h) => !h.done).length;
-      toast?.(st >= 2 ? `🔥 ${st} Tage in Folge! Schön, dass du wieder da bist.` : `🦡 Willkommen zurück! ${open ? `Du hast ${open} offene ${open === 1 ? 'Aufgabe' : 'Aufgaben'}.` : 'Heute schon ein Quiz? Jede gute Runde bringt 🏆.'}`);
+      toast?.(st >= 2 ? `🔥 ${st} Tage in Folge! Schön, dass du wieder da bist.` : `🦡 Willkommen zurück! ${open ? `Du hast ${open} offene ${open === 1 ? 'Aufgabe' : 'Aufgaben'}.` : 'Heute schon ein Quiz?'}`);
     }, 2500);
   }
 })();

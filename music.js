@@ -517,7 +517,7 @@ function noteQuizCard() {
   setTimeout(() => draw(), 0);
   return el('div', { class: 'card nq-card' },
     el('div', { class: 'row gap wrap' }, el('h2', { class: 'grow' }, '🎯 Noten lesen üben'), clefSeg),
-    el('p', { class: 'muted small' }, 'Welche Note ist das? Tipp auf den Buchstaben. Alle 10 richtigen in Folge gibt es Münzen.'),
+    el('p', { class: 'muted small' }, 'Welche Note ist das? Tipp auf den Buchstaben. ' + (MIT_LOHN ? 'Alle 10 richtigen in Folge gibt es Münzen.' : '')),
     staff, el('div', { class: 'nq-btns' }, btns), fb, stats);
 }
 

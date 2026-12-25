@@ -20,7 +20,7 @@ function nicoTausch() {
 }
 let nicoProbe = null; // Farbe, die gerade nur anprobiert wird
 function flixShopCard() {
-  const r = flixGear(), an = nicoPulli(), zeigt = nicoProbe || an, meins = (p) => !p.price || r.flixOwned.includes(p.id), fehlt = zeigt.price - r.coins;
+  const r = flixGear(), an = nicoPulli(), zeigt = nicoProbe || an, meins = (p) => !MIT_LOHN || !p.price || r.flixOwned.includes(p.id), fehlt = zeigt.price - r.coins;
   const nimm = (p) => { r.flixWear.pulli = p.id; nicoProbe = null; save(); renderFlixShop(); };
   return el('div', { class: 'card nico-shop' }, nicoBild('hallo', { pulli: zeigt, alt: `Nico im Pullover, Farbe ${zeigt.name}` }),
     el('div', {}, el('h2', {}, 'Nicos Pullover'), el('p', { class: 'muted' }, 'Nico ist deine Spielfigur. Such ihm eine Farbe aus.'),

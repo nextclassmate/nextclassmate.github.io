@@ -1,4 +1,4 @@
-/* NextClassmate – Hausaufgaben: übersichtliche Liste nach Tagen oder ein Heft zum Umblättern. */
+/* NextClassmate – Hausaufgaben und Kalender auf einer Seite: Liste nach Tagen mit Monatsblatt oder ein Heft zum Umblättern. */
 'use strict';
 let heftMonday = null; // Montag der Woche, die im Heft aufgeschlagen ist
 let hwErledigt = false; // Abschnitt „Erledigt“ aufgeklappt
@@ -40,11 +40,12 @@ function homeworkItem(h, when = true) {
       h.steps.map((st, i) => el('button', { type: 'button', class: `vt-step ${st.done ? 'on' : ''} ${!st.done && st.date < today ? 'late' : ''}`,
         onclick: () => toggleVtStep(h, i) }, st.done && uiIcon('check'), st.t.replace(/^\P{L}+/u, ''), !st.done && el('small', {}, ` ${relativeDay(st.date)}`)))));
 }
-function testRow(e) {
-  return el('li', { class: 'hw-row test', style: `--c:${subjectColor(e.subject)}` }, uiIcon('calendar-check', 'tu-ic'),
-    el('button', { type: 'button', class: 'hw-main', onclick: () => viewTest(e) },
-      el('span', { class: 'hw-text' }, topicsOf(e).join(', ') || 'Themen eintragen'),
-      el('span', { class: 'hw-sub' }, fachName(e.subject || 'Termin'), el('span', { class: 'late' }, EVENT_TYPES[e.type] || 'Test'))),
+function testRow(e, when = false) {
+  const plan = PLAN_TYPES.includes(e.type), art = EVENT_TYPES[e.type] || 'Termin', themen = topicsOf(e).join(', '), eigen = e.title && ![art, `${art} ${e.subject}`, `${art}: ${e.subject}`].includes(e.title) ? e.title : '';
+  return el('li', { class: 'hw-row test', style: `--c:${subjectColor(e.subject)}` }, uiIcon(plan ? 'calendar-check' : 'calendar-days', 'tu-ic'),
+    el('button', { type: 'button', class: 'hw-main', onclick: () => (plan ? viewTest(e) : openEvent(e)) },
+      el('span', { class: 'hw-text' }, themen || eigen || (plan ? 'Themen eintragen' : art)),
+      el('span', { class: 'hw-sub' }, e.subject && fachName(e.subject), el('span', { class: plan ? 'late' : '' }, art), when && el('span', {}, relativeDay(e.date)))),
     uiIcon('chevron-right', 'ui-chev'));
 }
 // Fächer des letzten Schultags: ein Tipp, und die Aufgabe steht für die nächste Stunde bereit
@@ -56,28 +57,39 @@ function hwSchnell() {
   }
   const neu = (subject) => openHomework(null, subject ? { subject, due: nextLessonDate(subject, tag) || iso(addDays(new Date(), 1)) } : null);
   return el('section', { class: 'hw-neu' }, el('h2', {}, faecher.length ? `Was hast du ${iso(tag) === todayIso() ? 'heute' : `am ${tag.toLocaleDateString('de-DE', { weekday: 'long' })}`} aufbekommen?` : 'Was hast du auf?'),
-    el('div', { class: 'hw-faecher' }, faecher.map((s) => el('button', { type: 'button', style: `--c:${subjectColor(s)}`, onclick: () => neu(s) }, el('i'), s)), el('button', { type: 'button', class: 'mehr', onclick: () => neu() }, uiIcon('plus'), faecher.length ? 'Anderes Fach' : 'Hausaufgabe eintragen')));
+    el('div', { class: 'hw-faecher' }, faecher.map((s) => el('button', { type: 'button', style: `--c:${subjectColor(s)}`, onclick: () => neu(s) }, el('i'), s)), el('button', { type: 'button', class: 'mehr', onclick: () => neu() }, uiIcon('plus'), faecher.length ? 'Anderes Fach' : 'Hausaufgabe eintragen'), el('button', { type: 'button', class: 'mehr', onclick: () => openEvent() }, uiIcon('plus'), 'Test oder Termin')));
 }
 function hwListe() {
   const heute = todayIso(), offen = state.homework.filter((h) => !h.done).sort((a, b) => a.due.localeCompare(b.due)), fertig = state.homework.filter((h) => h.done).sort((a, b) => b.due.localeCompare(a.due)), teile = [hwSchnell()];
   const gruppe = (titel, sub, zeilen, cls = '') => el('section', { class: `hw-gruppe ${cls}` }, el('header', {}, el('h2', {}, titel), sub && el('span', {}, sub)), el('ul', { class: 'hw-list' }, zeilen));
   const spaet = offen.filter((h) => h.due < heute); if (spaet.length) teile.push(gruppe('Überfällig', '', spaet.map((h) => homeworkItem(h)), 'spaet'));
   for (let i = 0; i < 8; i++) {
-    const d = addDays(new Date(), i), ds = iso(d), hw = offen.filter((h) => h.due === ds), tests = state.events.filter((e) => e.date === ds && PLAN_TYPES.includes(e.type));
+    const d = addDays(new Date(), i), ds = iso(d), hw = offen.filter((h) => h.due === ds), tests = state.events.filter((e) => e.date === ds);
     if (!hw.length && !tests.length) continue;
     const lang = d.toLocaleDateString('de-DE', { weekday: 'long' }), dat = d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' });
-    teile.push(gruppe(i === 0 ? 'Für heute' : i === 1 ? 'Für morgen' : `Für ${lang}`, i < 2 ? `${lang}, ${dat}` : dat, [...tests.map(testRow), ...hw.map((h) => homeworkItem(h, false))]));
+    teile.push(gruppe(i === 0 ? 'Für heute' : i === 1 ? 'Für morgen' : `Für ${lang}`, i < 2 ? `${lang}, ${dat}` : dat, [...tests.map((e) => testRow(e)), ...hw.map((h) => homeworkItem(h, false))]));
   }
-  const rest = offen.filter((h) => daysBetween(heute, h.due) > 7); if (rest.length) teile.push(gruppe('Später', '', rest.map((h) => homeworkItem(h))));
+  const rest = [...offen.filter((h) => daysBetween(heute, h.due) > 7).map((h) => [h.due, homeworkItem(h)]), ...state.events.filter((e) => daysBetween(heute, e.date) > 7).map((e) => [e.date, testRow(e, true)])].sort((a, b) => a[0].localeCompare(b[0]));
+  if (rest.length) teile.push(gruppe('Später', '', rest.map((x) => x[1])));
   if (!offen.length) teile.push(leerStand('circle-check', fertig.length ? 'Alles erledigt.' : 'Noch keine Hausaufgaben.', fertig.length ? 'Du hast aktuell keine offenen Aufgaben.' : 'Trag oben deine erste Aufgabe ein. Sie steht dann hier, bis du sie abhakst.'));
   if (fertig.length) teile.push(el('details', { class: 'hw-fertig', open: hwErledigt || null, ontoggle: (e) => { hwErledigt = e.currentTarget.open; } }, el('summary', {}, `Erledigt (${fertig.length})`, uiIcon('chevron-down')), el('ul', { class: 'hw-list' }, fertig.slice(0, 40).map((h) => homeworkItem(h)))));
-  return teile;
+  const vorbei = state.events.filter((e) => e.date < heute).sort((a, b) => b.date.localeCompare(a.date));
+  if (vorbei.length) teile.push(el('details', { class: 'hw-fertig' }, el('summary', {}, `Vergangene Termine (${vorbei.length})`, uiIcon('chevron-down')), el('ul', { class: 'hw-list' }, vorbei.slice(0, 40).map((e) => testRow(e, true)))));
+  return [...teile, ...drFerienListe()];
+}
+// Der im Kalender angetippte Tag mit allem, was ansteht
+function hwTag() {
+  if (!evTag) return null;
+  const d = parseIso(evTag), [ev, ha] = evAm(evTag), frei = holidayOn(evTag);
+  return el('section', { class: 'card ev-tag', 'aria-live': 'polite' }, el('div', { class: 'td-h' }, el('h2', {}, d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })), el('button', { type: 'button', class: 'nc-icon', 'aria-label': 'Tag schließen', onclick: () => { evTag = null; renderHomework(); } }, uiIcon('x'))),
+    ev.length + ha.length ? el('ul', { class: 'hw-list' }, ev.map((e) => testRow(e)), ha.map((h) => homeworkItem(h, false))) : el('p', { class: 'muted' }, frei ? `${frei.name}. Hier steht nichts an.` : 'Hier steht noch nichts an.'),
+    el('div', { class: 'td-neu' }, el('button', { type: 'button', class: 'btn', onclick: () => openHomework(null, { due: evTag }) }, uiIcon('plus'), 'Hausaufgabe'), el('button', { type: 'button', class: 'btn', onclick: () => openEvent(null, { date: evTag }) }, uiIcon('plus'), 'Test')));
 }
 function renderHomework() {
   const heft = state.settings.heftStyle === 'paper', zeige = (v) => { state.settings.heftStyle = v; save(); renderHomework(); };
   $('#homework-list').replaceChildren(
     el('div', { class: 'segmented hw-ansicht', role: 'tablist', 'aria-label': 'Ansicht' }, [['modern', 'Liste'], ['paper', 'Heft']].map(([v, n]) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(heft === (v === 'paper')), class: heft === (v === 'paper') ? 'active' : '', onclick: () => zeige(v) }, n))),
-    ...(heft ? [heftAnsicht()] : hwListe()));
+    heft ? heftAnsicht() : el('div', { class: 'ev-seite' }, el('div', { class: 'ev-links' }, hwListe()), el('div', { class: 'ev-rechts' }, evKalender(), hwTag())));
 }
 
 /* ---------- Heft ---------- */

@@ -494,7 +494,7 @@ const navGroup = (name) => name === 'today' ? 'today' : NAV_PLAN.includes(name) 
 const NAV_ZURUECK = { settings: 'today', calc: 'werkzeuge', fokus: 'werkzeuge', font: 'werkzeuge', spiele: 'werkzeuge', klasse: 'settings', rewards: 'settings' };
 // Frühere und ausgeblendete Seiten: Alte Links führen an die passende Stelle
 const navZiel = (name) => name === 'events' ? 'homework' : name === 'profil' || (name === 'rewards' && !MIT_LOHN) ? 'settings' : name === 'klasse' && !MIT_KLASSE ? 'today' : name;
-const isPractice = (name) => ['tages', 'probieren'].includes(name);
+const isPractice = (name) => ['tages', 'probieren', 'lerntyp'].includes(name);
 let navReady = false; // erst nach dem Start wandern Seitenwechsel in den Verlauf, damit „Zurück“ funktioniert
 const viewHash = (name) => `#${name === 'wissen' && typeof wissenHash === 'function' ? wissenHash() : name === 'probieren' && typeof probierenHash === 'function' ? probierenHash() : name}`;
 function showView(name) {
@@ -636,6 +636,7 @@ function render() {
   if (currentView === 'cards') renderCards();
   if (currentView === 'fokus') renderFokus();
   if (currentView === 'probieren' && typeof renderProbieren === 'function') renderProbieren();
+  if (currentView === 'lerntyp' && typeof renderLerntyp === 'function') renderLerntyp();
   if (currentView === 'klasse') renderKlasse();
   if (currentView === 'calc' && typeof renderCalc === 'function') renderCalc();
   if (currentView === 'music' && typeof renderMusic === 'function') renderMusic();

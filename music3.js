@@ -595,12 +595,5 @@ function mi3Rerender() {
     if (musTab === 'instrumente') tabs.querySelectorAll('button').forEach((b) => { if (b !== btn) { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); } });
     const card = mi3Card(); card.hidden = musTab !== 'instrumente';
     box.append(card);
-    // Im Spielen-Tab: Instrumente gut sichtbar direkt unter dem Klavier-Umschalter
-    const pianoCard = box.querySelector('.music-card');
-    if (pianoCard && musTab === 'spielen') {
-      const strip = el('div', { class: 'mi3-strip' }, el('span', { class: 'muted small' }, 'Mehr Instrumente mit eigener Oberfläche:'),
-        el('div', { class: 'mi3-strip-row' }, Object.entries(MI3_DEFS).map(([k, d]) => el('button', { title: d.name, onclick: () => { mi3.cur = k; mi3Save(); musTab = 'instrumente'; localStorage.setItem('schulplaner.musictab', 'instrumente'); if (song.on) songStop(); renderMusic(); window.scrollTo({ top: 0 }); } }, el('span', {}, d.ic), el('small', {}, d.name)))));
-      pianoCard.querySelector('.mus-instr')?.after(strip);
-    }
   };
 })();

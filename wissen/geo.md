@@ -950,6 +950,73 @@ Falsche Bewässerung schadet ebenfalls: Wasser verdunstet, gelöstes Salz bleibt
 - Ursache für das Schrumpfen des Aralsees :: Zuflüsse wurden für Baumwollfelder abgeleitet
 - Vier menschliche Ursachen :: Überweidung, Abholzung, ungeeigneter Ackerbau, falsche Bewässerung
 
+# Naturgefahren und Risiko
+id: naturgefahren
+bereich: Mensch und Umwelt
+stufe: 7-10
+kurz: Warum aus Naturereignissen Katastrophen werden, wie Schutz funktioniert und was die Ahrtal-Flut lehrt.
+suche: Naturgefahren, Naturkatastrophe, Naturrisiko, Hochwasser, Ahrtal, Erdbeben, Tsunami, Hurrikan, Taifun, Tornado, Lawine, Sturmflut, Dürre, Vulnerabilität, Frühwarnsystem, Katastrophenschutz
+verwandt: geo/plattentektonik, geo/kueste-gezeiten, geo/klimawandel, geo/fluss-verwitterung
+
+Ein Erdbeben in der menschenleeren Wüste ist ein Naturereignis. Dasselbe Beben unter einer Großstadt ist eine Katastrophe.
+
+## Drei Begriffe
+
+- **Naturereignis:** Vorgang in der Natur, etwa ein Sturm
+- **Naturgefahr:** Er könnte Menschen oder Werte treffen.
+- **Naturkatastrophe:** Er hat großen Schaden angerichtet, Betroffene können sich nicht allein helfen.
+
+> Merke: Risiko hängt von zwei Dingen ab: Wie wahrscheinlich und stark ist das Ereignis, und wie **verwundbar** sind die Menschen? Verwundbar machen zum Beispiel Armut, schlechte Häuser und fehlende Warnung.
+
+## Überblick
+
+| Gefahr | Ursache | Schutz |
+|---|---|---|
+| Erdbeben | Spannungen an Plattengrenzen lösen sich ruckartig | erdbebensicheres Bauen, Übungen |
+| Tsunami | Seebeben hebt Wasser an | Frühwarnung, höher gelegene Fluchtorte |
+| Vulkanausbruch | aufsteigendes Magma | Überwachung, Evakuierung |
+| Tropischer Wirbelsturm | warmes Meer (über etwa 26 °C), feuchte Luft | Vorhersage, Schutzräume |
+| Hochwasser | Starkregen, Schneeschmelze, versiegelte Böden | Rückhaltebecken, Auen, Deiche |
+| Lawine | instabile Schneeschichten am Hang | Schutzwald, Verbauungen, Sperrungen |
+
+**Hurrikan, Taifun, Zyklon** sind verschiedene Namen für denselben Sturmtyp in verschiedenen Meeren. Ein **Tornado** ist viel kleiner und entsteht an Gewitterwolken, auch in Deutschland.
+
+## Fallbeispiel Ahrtal 2021
+
+Im Juli 2021 fielen in Teilen von Rheinland-Pfalz und Nordrhein-Westfalen in kurzer Zeit extreme Regenmengen. In Deutschland starben mehr als 180 Menschen, die meisten im Ahrtal.
+
+Mehrere Ursachen kamen zusammen: durchnässte Böden, ein enges Tal mit steilen Hängen, Häuser direkt am Fluss, Brücken, an denen sich Treibgut staute, und Warnungen, die zu spät kamen oder nicht verstanden wurden. Der Klimawandel macht solche Starkregen wahrscheinlicher.
+
+## Warum Menschen trotzdem dort leben
+
+Flusstäler sind fruchtbar und gut erschlossen, Vulkanböden ertragreich, Küsten bringen Handel und Tourismus. Manche haben auch kein Geld, um wegzuziehen.
+
+> Tipp: Bei Hochwasserwarnung nie in den Keller gehen. Die Tür lässt sich gegen das Wasser nicht mehr öffnen. Informiere dich über Radio oder eine Warn-App.
+
+## Aufgaben
+? Naturereignis oder Naturkatastrophe? Ein Vulkan bricht auf einer unbewohnten Insel aus.
+! Naturereignis, denn niemand kommt zu Schaden.
+? Worin unterscheiden sich Hurrikan und Tornado?
+! Der Hurrikan entsteht über warmem Meer, ist Hunderte Kilometer breit und dauert Tage. Der Tornado entsteht an einer Gewitterwolke, ist meist nur einige Hundert Meter breit und dauert Minuten.
+? Warum sterben bei gleich starken Beben in reichen Ländern oft weniger Menschen?
+! Häuser sind stabiler gebaut, es gibt Übungen, schnelle Rettung und gute Krankenhäuser. Die Verwundbarkeit ist geringer.
+? Wie verstärkt versiegelter Boden ein Hochwasser?
+! Auf Asphalt und Beton kann Regen nicht versickern. Er fließt schnell in Kanäle und Flüsse, der Pegel steigt rascher.
+? Nenne eine technische und eine natürliche Schutzmaßnahme gegen Hochwasser.
+! Technisch: Deich oder Rückhaltebecken. Natürlich: Auen wieder überfluten lassen, damit der Fluss Platz hat.
+? Du bist am Strand, und das Meer zieht sich plötzlich weit zurück. Was tust du?
+! Sofort auf eine Anhöhe oder in ein hohes stabiles Gebäude laufen. Das kann ein Tsunami ankündigen.
+? Sollten zerstörte Häuser am Fluss an derselben Stelle wieder aufgebaut werden? Nenne je ein Argument.
+! Dafür: Heimat, Besitz, Versicherung zahlt oft nur am selben Ort. Dagegen: Gefahr für Menschen und erneute Kosten. Ein Kompromiss ist angepasstes Bauen ohne Wohnräume im Erdgeschoss.
+
+## Karten
+- Naturkatastrophe :: Naturereignis mit großem Schaden für Menschen
+- Verwundbarkeit (Vulnerabilität) :: Wie leicht Menschen durch ein Ereignis zu Schaden kommen
+- Tsunami :: Flutwelle, meist durch ein Seebeben
+- Hurrikan, Taifun, Zyklon :: Namen für tropische Wirbelstürme in verschiedenen Meeren
+- Bedingung für tropische Wirbelstürme :: Meerestemperatur über etwa 26 °C
+- Schutz vor Hochwasser :: Auen, Rückhaltebecken, Deiche, weniger Versiegelung
+
 # Energieträger und Energiewende
 id: energietraeger
 bereich: Mensch und Umwelt
@@ -1415,6 +1482,73 @@ Die erste Ziffer verrät die Haltung: **0** Bio, **1** Freiland, **2** Bodenhalt
 - Folge von zu viel Gülle :: Nitrat im Grundwasser
 - Drei natürliche Faktoren des Anbaus :: Boden, Klima, Relief
 
+# Tourismus
+id: tourismus
+bereich: Wirtschaftsgeografie
+stufe: 5-9
+kurz: Warum Menschen reisen, was Orte daran verdienen und verlieren und wie Urlaub nachhaltiger wird.
+suche: Tourismus, Massentourismus, sanfter Tourismus, nachhaltiger Tourismus, Overtourism, Alpen, Skigebiet, Mittelmeer, Kreuzfahrt, Saison, Reisen, Butler
+verwandt: geo/kueste-gezeiten, geo/klimawandel, geo/europa-ueberblick, geo/globalisierung
+
+Ein Fischerdorf mit 800 Einwohnern bekommt einen Flughafen. Zwanzig Jahre später gibt es 15.000 Hotelbetten und kaum noch Fischer.
+
+## Warum und wie Menschen reisen
+
+Motive sind Erholung, Natur, Kultur, Sport, Familie, Abenteuer oder Arbeit. Früher konnten sich nur wenige Reisen leisten. Möglich wurde der **Massentourismus** durch bezahlten Urlaub, höhere Löhne, Autos und günstige Flüge.
+
+## Was ein Ort braucht
+
+- **natürliche Voraussetzungen:** Strand, Berge, Klima
+- **vom Menschen Gemachtes:** Altstadt, Museen, Freizeitparks
+- **Infrastruktur:** Verkehr, Hotels, Restaurants, Ärzte
+
+## Gewinn und Preis
+
+| | Vorteile | Nachteile |
+|---|---|---|
+| Wirtschaft | Arbeitsplätze, Steuern, neue Straßen | oft nur Saisonarbeit, Gewinne gehen an große Konzerne, Abhängigkeit |
+| Gesellschaft | Austausch, Bräuche werden gepflegt | hohe Mieten, Gedränge, Kultur wird zur Show |
+| Umwelt | Geld für Schutzgebiete | Müll, Wasserverbrauch, Flächenverbrauch, CO₂ durch Flüge |
+
+Kommen so viele Gäste, dass Einwohner und Umwelt leiden, spricht man von **Overtourism**. Beispiele sind Venedig und Barcelona.
+
+## Beispiel Alpen
+
+Skifahren bringt vielen Tälern das meiste Geld. Für Pisten werden Wälder gerodet und Hänge planiert, der Boden trägt dann leichter ab. Weil es wärmer wird, brauchen immer mehr Gebiete Schneekanonen mit viel Wasser und Strom. Manche Orte setzen deshalb auf Wandern, Radfahren und Winter ohne Ski.
+
+## Sanfter Tourismus
+
+- anreisen mit Bahn oder Bus, seltener und dafür länger reisen
+- in Unterkünften aus der Region wohnen und essen
+- auf Wegen bleiben, Tiere nicht stören
+- Besucherzahlen begrenzen, etwa durch Eintritt oder feste Zeiten
+
+> Merke: Nachhaltig ist Tourismus, wenn er der **Umwelt**, der **Wirtschaft** und den **Menschen vor Ort** auf Dauer nützt.
+
+> Fehler: *Tourismus ist schlecht für die Natur.* Ohne Besucher fehlt manchen Schutzgebieten das Geld. Entscheidend sind Menge und Regeln.
+
+## Aufgaben
+? Nenne vier Gründe, warum Menschen verreisen.
+! Zum Beispiel Erholung, Kultur, Sport und Besuch bei der Familie.
+? Natürliche Voraussetzung oder Infrastruktur? a) Sandstrand, b) Bahnhof, c) Berge, d) Hotel
+! a) und c) natürliche Voraussetzung, b) und d) Infrastruktur
+? Warum ist Saisonarbeit für Einheimische schwierig?
+! Sie verdienen nur einige Monate im Jahr und müssen im Rest der Zeit andere Arbeit finden oder wegziehen.
+? Vergleiche zwei Reisen: Flug für drei Tage nach Mallorca, Zugfahrt für zehn Tage an die Ostsee.
+! Der Flug verursacht viel mehr CO₂ und bringt nur wenige Urlaubstage. Bei der Zugreise verteilt sich der Aufwand auf zehn Tage, und Orte in der Nähe verdienen mehr.
+? Venedig verlangt an manchen Tagen Eintritt von Tagesgästen. Was spricht dafür, was dagegen?
+! Dafür: weniger Gedränge, Geld für den Erhalt der Stadt. Dagegen: Es trifft ärmere Gäste stärker und hält womöglich nur wenige ab.
+? Ein Skigebiet auf 1.100 m Höhe will neue Schneekanonen kaufen. Berate den Ort.
+! Wegen der Erwärmung wird Schnee in dieser Höhe seltener, und Kunstschnee braucht Kälte. Die Investition ist riskant. Besser wären Angebote fürs ganze Jahr wie Wandern, Radwege oder Wellness.
+
+## Karten
+- Massentourismus :: Reisen sehr vieler Menschen an dieselben Orte
+- Sanfter Tourismus :: Reisen, das Umwelt und Menschen vor Ort schont
+- Overtourism :: So viele Gäste, dass Einwohner und Umwelt leiden
+- Infrastruktur :: Straßen, Bahnen, Hotels, Ärzte und Ähnliches
+- Saison :: Zeit im Jahr mit den meisten Gästen
+- Drei Seiten der Nachhaltigkeit :: Umwelt, Wirtschaft, Gesellschaft
+
 # Standortfaktoren und Strukturwandel im Ruhrgebiet
 id: strukturwandel-ruhrgebiet
 bereich: Wirtschaftsgeografie
@@ -1624,3 +1758,75 @@ Schutz versprechen Reservate, gesicherte Landrechte indigener Völker, kontrolli
 - Hauptursachen der großflächigen Rodung :: Rinderweiden, Soja, Palmöl, Holz, Bergbau
 - Agroforstwirtschaft :: Mischung von Bäumen und Feldfrüchten nach dem Vorbild des Stockwerkbaus
 - Warum ist der Boden arm? :: Sehr alt, tief verwittert, speichert Nährstoffe schlecht
+
+# Rohstoffe und Ressourcen
+id: ressourcen
+bereich: Mensch und Umwelt
+stufe: 9-12
+kurz: Vom Handy bis zum Holz: welche Rohstoffe wir brauchen, wer den Preis zahlt und wie man sie schont.
+suche: Rohstoffe, Ressourcen, Reserven, seltene Erden, Lithium, Kobalt, Coltan, Recycling, Kreislaufwirtschaft, virtuelles Wasser, Ressourcenkonflikt, Lieferkettengesetz, Kongo
+verwandt: geo/energietraeger, geo/globalisierung, geo/entwicklung-disparitaeten, chemie/metalle-und-rost
+
+In einem Smartphone stecken Dutzende Metalle aus aller Welt. Vieles davon landet nach ein paar Jahren in einer Schublade.
+
+## Begriffe
+
+- **Rohstoff:** unbearbeiteter Stoff aus der Natur
+- **Ressourcen:** alle vermuteten Vorkommen, auch die heute noch nicht abbaubaren
+- **Reserven:** der Teil, der bekannt ist und sich mit heutiger Technik wirtschaftlich abbauen lässt
+
+> Merke: Steigt der Preis oder verbessert sich die Technik, werden aus Ressourcen Reserven. Deshalb verschieben sich Vorhersagen wie *in 40 Jahren ist Schluss*.
+
+| Art | Beispiele | erneuerbar? |
+|---|---|---|
+| Energierohstoffe | Kohle, Öl, Gas | nein |
+| Metalle | Eisen, Kupfer, Lithium | nein, aber wiederverwertbar |
+| Steine und Erden | Sand, Kies, Kalk | nein |
+| Biotische Rohstoffe | Holz, Fisch, Baumwolle | ja, wenn man nicht zu viel nimmt |
+
+## Kritische Rohstoffe
+
+**Seltene Erden** sind 17 Metalle, etwa Neodym für Magnete in Windrädern und E-Motoren. Sie sind nicht wirklich selten, kommen aber meist nur in kleinen Anteilen vor. Der größte Teil wird in **China** gewonnen und verarbeitet. **Kobalt** für Akkus kommt überwiegend aus der **Demokratischen Republik Kongo**. Solche Abhängigkeiten machen Lieferungen politisch erpressbar.
+
+## Der versteckte Preis
+
+- **Umwelt:** gerodete Wälder, giftige Schlämme, hoher Wasserverbrauch
+- **Menschen:** gefährliche Arbeit, teils Kinderarbeit, Vertreibung
+- **Konflikte:** Bewaffnete Gruppen finanzieren sich mit Rohstoffen.
+
+**Ressourcenfluch** heißt die Beobachtung, dass manche rohstoffreiche Länder arm bleiben: Einnahmen gehen an wenige, andere Wirtschaftszweige verkümmern, Korruption nimmt zu. Zwangsläufig ist das nicht, wie Norwegen und Botsuana zeigen.
+
+**Virtuelles Wasser** steckt unsichtbar in Produkten. Für ein Baumwoll-T-Shirt sind es im Weltdurchschnitt rund 2.500 Liter.
+
+## Besser wirtschaften
+
+1. **Vermeiden:** Dinge länger nutzen, teilen, reparieren
+2. **Wiederverwenden:** gebraucht kaufen
+3. **Recyceln:** Metalle zurückgewinnen
+4. **Kontrollieren:** Unternehmen für ihre Lieferketten verantwortlich machen
+
+In der **Kreislaufwirtschaft** wird schon beim Entwurf daran gedacht, dass man Teile tauschen und trennen kann.
+
+## Aufgaben
+? Was ist der Unterschied zwischen Reserven und Ressourcen?
+! Reserven sind bekannt und heute wirtschaftlich abbaubar. Ressourcen umfassen auch vermutete und noch nicht abbaubare Vorkommen.
+? Ist Holz ein erneuerbarer Rohstoff?
+! Ja, aber nur, wenn nicht mehr gefällt wird, als nachwächst.
+? Warum sind seltene Erden trotz ihres Namens ein politisches Thema?
+! Förderung und Verarbeitung liegen größtenteils in einem Land. Andere Staaten sind abhängig und können unter Druck gesetzt werden.
+? Ein T-Shirt enthält 2.500 l virtuelles Wasser. Wie viele Badewannen mit 150 l sind das?
+! $2500 : 150 \approx 17$ Badewannen
+? Erkläre den Ressourcenfluch in einer Wirkungskette.
+! Hohe Rohstoffeinnahmen, Konzentration auf den Export, andere Branchen werden vernachlässigt, wenige kontrollieren das Geld, Korruption und Abhängigkeit vom Weltmarktpreis.
+? Verlängert ein Handy, das vier statt zwei Jahre genutzt wird, die Reichweite der Rohstoffe? Begründe.
+! Ja. Pro Nutzungsjahr werden nur halb so viele Geräte hergestellt, also sinkt auch der Bedarf an Rohstoffen und Energie für die Herstellung.
+? Deutschland könnte selbst Lithium fördern. Nenne ein Argument dafür und eins dagegen.
+! Dafür: weniger Abhängigkeit, strenge Umweltregeln. Dagegen: Eingriff in Landschaft und Grundwasser vor Ort, möglicherweise höhere Kosten.
+
+## Karten
+- Reserven :: Bekannte, heute wirtschaftlich abbaubare Vorkommen
+- Seltene Erden :: 17 Metalle, wichtig für Magnete und Elektronik
+- Virtuelles Wasser :: Wasser, das bei der Herstellung eines Produkts gebraucht wurde
+- Ressourcenfluch :: Reiche Vorkommen, trotzdem Armut und Korruption
+- Kreislaufwirtschaft :: Produkte so nutzen, dass Material möglichst nicht verloren geht
+- Wichtigstes Förderland für Kobalt :: Demokratische Republik Kongo

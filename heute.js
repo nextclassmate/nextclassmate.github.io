@@ -123,7 +123,6 @@ function tdAufgaben(packTag) {
   if (karten) zeile({ icon: 'layers', t: `${karten} ${karten === 1 ? 'Karteikarte' : 'Karteikarten'} wiederholen`, wann: 'Heute', auf: () => startLearn(decks(), false) });
   return out;
 }
-const tdOffeneAufgaben = (tag = nextSchoolDay(new Date())) => tdAufgaben(tag).filter((x) => !x.fertig).length;
 function tdTun(packTag) {
   const l = tdAufgaben(packTag), pack = tdPack(packTag), offen = l.filter((x) => !x.fertig), fertig = l.filter((x) => x.fertig);
   const reihe = (x) => el('li', { class: `tu ${x.fertig ? 'fertig' : ''}` },
@@ -146,11 +145,22 @@ function tdPack(tag) {
     el('button', { type: 'button', class: 'tu-t', 'aria-expanded': String(tdTasche), onclick: () => { tdTasche = !tdTasche; renderToday(); } }, el('b', {}, 'Tasche packen'), el('span', {}, alle ? 'Alles drin' : `${n} von ${items.length} eingepackt, für ${dayWhen(tag)}`)), uiIcon('chevron-down', 'ui-chev')), tdTasche && inhalt) };
 }
 
+/* ---------- Noten: der Schnitt und die Fächer mit den neuesten Noten ---------- */
+function tdNoten() {
+  const scale = gradeScale(), fach = gradeSubjects().map((name) => ({ ...subjectAverage(name), name })).filter((a) => a.avg != null);
+  const kopf = (alle) => el('div', { class: 'td-h' }, el('h2', {}, 'Noten'), alle && el('button', { type: 'button', class: 'nc-more', onclick: () => showView('grades') }, 'Alle'));
+  if (!fach.length) return Object.keys(state.timetable).length ? el('section', { class: 'card td-noten' }, kopf(), el('p', { class: 'muted' }, 'Trag deine erste Note ein. Dann siehst du hier deinen Schnitt.'), el('button', { type: 'button', class: 'btn', onclick: () => showView('grades') }, uiIcon('plus'), 'Note')) : null;
+  const neu = (a) => a.grades.reduce((x, g) => (g.date > x ? g.date : x), '');
+  const zeig = fach.sort((a, b) => neu(b).localeCompare(neu(a))).slice(0, 4), schnitt = mean(fach.map((a) => a.avg));
+  return el('section', { class: 'card td-noten' }, kopf(true), el('div', { class: 'tn' }, el('button', { type: 'button', class: 'tn-ring', 'aria-label': 'Alle Noten ansehen', onclick: () => showView('grades') }, gradeRing(schnitt, scale)),
+    el('ul', {}, zeig.map((a) => el('li', {}, el('button', { type: 'button', style: `--c:${subjectColor(a.name)}`, onclick: () => openGrades(a.name) }, el('span', {}, a.name), el('b', {}, fmtAvg(a.avg, scale)), el('i', {}, el('u', { style: `width:${Math.max(5, goodness(a.avg, scale) * 100).toFixed(0)}%` }))))))));
+}
+
 /* ---------- Kommt bald: die nächsten Tests und Termine ---------- */
 function tdBald() {
   const l = state.events.filter((e) => e.date >= todayIso()).sort((a, b) => a.date.localeCompare(b.date));
   if (!l.length) return null;
-  return el('section', { class: 'card td-bald' }, el('div', { class: 'td-h' }, el('h2', {}, 'Tests und Termine'), el('button', { type: 'button', class: 'nc-more', onclick: () => showView('events') }, 'Alle')),
+  return el('section', { class: 'card td-bald' }, el('div', { class: 'td-h' }, el('h2', {}, 'Tests und Termine'), el('button', { type: 'button', class: 'nc-more', onclick: () => showView('homework') }, 'Alle')),
     el('ul', {}, l.slice(0, 3).map((e) => { const n = daysBetween(todayIso(), e.date); return el('li', { class: 'tu' }, el('button', { type: 'button', class: 'tu-t', onclick: () => viewTest(e) }, el('b', {}, [e.subject, EVENT_TYPES[e.type] || 'Termin'].filter(Boolean).join(': ')), el('span', {}, formatDate(e.date))), el('span', { class: 'tu-wann' }, n === 0 ? 'Heute' : n === 1 ? 'Morgen' : `in ${n} Tagen`)); })));
 }
 
@@ -169,13 +179,14 @@ function renderToday() {
     if (prev && (i > vorbei || tdGanz) && toMinutes(lessonTimes(l).start) - toMinutes(lessonTimes(prev).end) >= 60) rows.push(el('li', { class: 'tl-gap' }, 'Freistunde'));
     if (i >= vorbei || tdGanz) rows.push(lessonRow(l, d1, isToday, mins));
   });
-  renderHero(now, tdOffeneAufgaben(packDay));
+  renderHero(now, tdAufgaben(packDay));
   $('#today-tun').replaceChildren(...(hasPlan || state.homework.length || state.events.length ? [tdTun(packDay)] : []));
   if (typeof wk !== 'undefined' && !wk.index) wIndex().then(() => currentView === 'today' && renderToday()).catch(() => {});
   $('#today-day').replaceChildren(!hasPlan ? todayStart() : el('section', { class: 'card td-day' },
     el('div', { class: 'td-h' }, el('h2', {}, isToday ? 'Heute im Stundenplan' : far ? `Erster Schultag, ${formatDate(d1, false)}` : `Stundenplan ${dayName(day1)}`), el('button', { type: 'button', class: 'nc-more', onclick: () => showView('timetable') }, 'Ganze Woche')),
     rows.length ? el('ul', { class: 'tl-list' }, rows) : el('p', { class: 'muted' }, `Für ${dayWhen(day1)} ist kein Unterricht eingetragen.`),
     vorbei > 0 && vorbei < lessons.length && el('button', { type: 'button', class: 'nc-link', onclick: () => { tdGanz = !tdGanz; renderToday(); } }, tdGanz ? 'Vergangene ausblenden' : vorbei === 1 ? 'Vergangene Stunde anzeigen' : `${vorbei} vergangene Stunden anzeigen`)));
+  const noten = tdNoten(); $('#today-noten').replaceChildren(...(noten ? [noten] : []));
   const bald = tdBald(); $('#today-bald').replaceChildren(...(bald ? [bald] : []));
   $('#today-week').classList.remove('ruhig'); $('#today-week').replaceChildren(...(hasPlan || Object.keys(state.stats || {}).length ? [weekCard()] : []));
 }

@@ -52,7 +52,7 @@ function geo2SprintCard() {
     if (!gsp.on) {
       geo2Put(card, head,
         gsp.done ? el('div', { class: 'ear-res' }, el('div', { class: 'geo-res-score' }, String(gsp.score), el('span', {}, ' Länder')), el('p', {}, gsp.rec ? '🏆 Neuer Rekord!' : `Rekord: ${geo2Best(k)}`), gsp.miss ? el('p', { class: 'muted small' }, `${gsp.miss} daneben getippt`) : null,
-          gsp.trophies ? el('p', { class: 'fq-troph' }, `+${gsp.trophies} 🏆 für die Spiele-Ecke`) : el('p', { class: 'muted small' }, 'Ab 6 Ländern gibt es 🏆.'))
+          !MIT_LOHN ? null : gsp.trophies ? el('p', { class: 'fq-troph' }, `+${gsp.trophies} 🏆 für die Spiele-Ecke`) : el('p', { class: 'muted small' }, 'Ab 6 Ländern gibt es 🏆.'))
           : el('p', { class: 'muted small' }, gsp.kind === 'land' ? 'Du hast 60 Sekunden. Tippe so viele gesuchte Länder an wie möglich!' : 'Du hast 60 Sekunden. Du siehst eine Hauptstadt und tippst das passende Land an.'),
         el('div', { class: 'ear-play' }, el('button', { class: 'btn primary', onclick: () => { geo2ResetZoom(); gsp.on = true; gsp.done = false; gsp.score = 0; gsp.miss = 0; gsp.last = []; gsp.end = Date.now() + 60000; gsp.flash = null; geo2SprintNext(); draw(); gsp.timer = setInterval(tick, 200); } }, gsp.done ? '↻ Nochmal' : '▶ Los geht’s'),
           el('span', { class: 'muted small' }, `🏆 Rekord ${geo2Best(k)}`)));

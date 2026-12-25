@@ -85,7 +85,7 @@ function bioResult(card, head, right, max, key, label, again) {
   bioPut(card, head, el('div', { class: 'ear-res' }, el('div', { class: 'geo-res-score' }, `${right}/${max}`),
     el('p', {}, right / max >= 0.9 ? 'Super, Bio-Profi! 🦡' : right / max >= 0.6 ? 'Gut gemacht!' : 'Weiter üben, das wird!'),
     el('p', { class: 'muted small' }, `Rekord: ${bioBest(key)}/${max}`),
-    t ? el('p', { class: 'fq-troph' }, `+${t} 🏆 für die Spiele-Ecke`) : el('p', { class: 'muted small' }, 'Ab der Hälfte richtig gibt es 🏆.'),
+    !MIT_LOHN ? null : t ? el('p', { class: 'fq-troph' }, `+${t} 🏆 für die Spiele-Ecke`) : el('p', { class: 'muted small' }, 'Ab der Hälfte richtig gibt es 🏆.'),
     el('button', { class: 'btn primary', onclick: again }, '↻ Nochmal')));
 }
 function bioPickNew(id, gen, keyOf, seen) {

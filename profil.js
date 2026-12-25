@@ -1,42 +1,42 @@
-/* NextClassmate – Profil und Werkzeuge: zwei Übersichtsseiten. Alles, was nicht auf Heute, Lernen oder Plan steht, ist von hier erreichbar. */
+/* NextClassmate – Tools: Rechner, Schrift, Fokus-Timer, Instrumente und Spiele. Dazu der Kopf der Einstellungen mit deinem Profil. */
 'use strict';
 
 function renderProfil() {
-  const a = getAuth(), konto = a && a.mode === 'account', r = state.rewards, lv = levelInfo(r.total), p = state.profile || {}, name = p.name || (konto ? a.username : 'Gast');
-  const klasse = p.grade ? (/^\d/.test(p.grade) ? `Klasse ${p.grade}` : p.grade) : '', neu = typeof chatUnread === 'function' ? chatUnread() : 0;
-  const ueberDich = () => { showView('settings'); const d = $('#p-name').closest('details'); d.open = true; d.scrollIntoView({ block: 'center' }); };
-  $('#profil-main').replaceChildren(
-    el('section', { class: 'card pr-kopf' }, el('span', { class: 'nn-avatar' }, name.slice(0, 1).toUpperCase()),
-      el('div', {}, el('h2', {}, name), el('p', {}, [klasse, p.school].filter(Boolean).join(', ') || 'Klasse und Schule sind noch nicht eingetragen.'), el('p', {}, konto ? `Angemeldet als @${a.username}` : 'Ohne Konto, nur auf diesem Gerät')),
-      el('button', { type: 'button', class: 'btn small-btn', onclick: ueberDich }, 'Bearbeiten')),
-    el('div', { class: 'pr-spalten' },
-      el('div', {}, el('section', { class: 'card pr-stand' }, el('div', { class: 'td-h' }, el('h2', {}, 'Fortschritt'), el('span', {}, `Level ${lv.level}, ${lv.name}`)),
-        el('div', { class: 'ui-bar', role: 'progressbar', 'aria-label': 'Fortschritt bis zum nächsten Level', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(Math.round(lv.progress * 100)) }, el('i', { style: `width:${lv.progress * 100}%` })),
-        el('dl', { class: 'wo-zahlen' }, [[r.coins, 'Münzen'], [streak(), 'Tage in Folge'], [r.focusMinutes < 60 ? `${r.focusMinutes} Min.` : `${Math.round(r.focusMinutes / 60)} Std.`, 'Fokus gesamt']].map(([n, t]) => el('div', {}, el('dd', {}, n), el('dt', {}, t))))),
-        weekCard()),
-      el('div', {}, ...lnGruppe('', [
-        lnZeile('users', 'Klasse', 'Chat, Hausaufgaben und Tests teilen', () => showView('klasse'), neu ? `${neu} neu` : ''),
-        lnZeile('trophy', 'Belohnungen', 'Tagesziele, Münzen und Shop', () => showView('rewards'))]),
-      ...lnGruppe('', [
-        lnZeile('sun', 'Heute-Seite aussuchen', HEUTE_ARTEN[heuteArt() - 1][1], heuteWahl),
-        lnZeile('settings', 'Einstellungen', 'Aussehen, Benachrichtigungen, Sicherung', () => showView('settings')),
-        lnZeile('circle-help', 'Hilfe', 'So geht’s, Schritt für Schritt', hilfeAuf),
-        lnZeile('message-square', 'Fehler melden oder Idee schicken', '', () => $('#feedback-btn').click()),
-        lnZeile('share', 'Freunden zeigen', '', () => $('#share-app').click())]))));
+  const a = getAuth(), konto = a && a.mode === 'account', p = state.profile || {}, name = p.name || (konto ? a.username : 'Gast');
+  const klasse = p.grade ? (/^\d/.test(p.grade) ? `Klasse ${p.grade}` : p.grade) : '';
+  const ueberDich = () => { const d = $('#p-name').closest('details'); d.open = true; d.scrollIntoView({ block: 'center' }); };
+  $('#profil-main').replaceChildren(el('span', { class: 'nn-avatar' }, name.slice(0, 1).toUpperCase()),
+    el('div', {}, el('h2', {}, name), el('p', {}, [klasse, p.school].filter(Boolean).join(', ') || 'Klasse und Schule sind noch nicht eingetragen.')),
+    el('button', { type: 'button', class: 'btn small-btn', onclick: ueberDich }, 'Bearbeiten'));
 }
 
+// Musikinstrumente gehören zu den Tools und zum Fach Musik. Von hier aus führt der Pfeil zurück zu den Tools
+function musikAuf(teil, instrument = null) {
+  musTab = teil; localStorage.setItem('schulplaner.musictab', teil);
+  mi3.cur = instrument; mi3Save(); musikTools = true; showView('music');
+}
 function renderWerkzeuge() {
   const teil = (k) => () => rechnerAuf(k);
-  $('#werkzeuge-main').replaceChildren(el('div', { class: 'pr-spalten' },
-    el('div', {}, ...lnGruppe('Konzentrieren und schreiben', [
-      lnZeile('timer', 'Fokus-Timer', 'Ohne Ablenkung lernen, mit Pausen', () => showView('fokus')),
-      lnZeile('signature', 'Meine Schrift', 'Text in deiner eigenen Handschrift', () => showView('font'))]),
-    ...lnGruppe('Pause', [lnZeile('gamepad-2', 'Spiele', 'Kurze Runden für zwischendurch', () => showView('spiele'))])),
-    el('div', {}, ...lnGruppe('Rechnen', [
-      lnZeile('calculator', 'Rechner', 'Taschenrechner, Gleichungen und Graphen', teil()),
-      lnZeile('percent', 'Prozent und Zinsen', 'Auch Dreisatz und Rabatt', teil('proz')),
-      lnZeile('ruler', 'Einheiten umrechnen', 'Länge, Fläche, Zeit und mehr', teil('umr')),
-      lnZeile('triangle-right', 'Geometrie', 'Flächen, Volumen und Umfang', teil('form')),
-      lnZeile('hash', 'Zahlen untersuchen', 'Teiler, ggT, kgV und Primzahlen', teil('zahl')),
-      lnZeile('target', 'Funktion bestimmen', 'Steckbriefaufgaben mit Rechenweg', teil('stk'))]))));
+  const gross = (art, titel, text, bild, auf) => el('button', { type: 'button', class: `to-karte ${art}`, onclick: auf }, el('span', { class: 'to-bild', 'aria-hidden': 'true' }, bild), el('b', {}, titel), el('small', {}, text));
+  const instr = (k, name, auf) => el('button', { type: 'button', class: 'to-instr', onclick: auf }, m8Art(k), el('b', {}, name));
+  $('#werkzeuge-main').replaceChildren(
+    el('div', { class: 'to-gross' },
+      gross('rechner', 'Rechner', 'Mit Rechenweg und Graphen', [el('i', {}, '3x + 5 = 20'), el('em', {}, 'x = 5')], teil()),
+      gross('schrift', 'Meine Schrift', 'Text in deiner Handschrift', el('em', {}, state.profile?.name ? `Hallo ${state.profile.name}` : 'Hallo du'), () => showView('font')),
+      gross('fokus', 'Fokus-Timer', 'Lernen ohne Ablenkung', el('em', {}, `${fokusW.min}:00`), () => showView('fokus')),
+      gross('spiele', 'Spiele', 'Kurze Pause zwischendurch', el('img', { src: 'img/szene/tower.webp', alt: '', loading: 'lazy' }), () => showView('spiele'))),
+    el('h2', { class: 'ui-label' }, 'Musikinstrumente'),
+    el('div', { class: 'to-musik' }, instr('klavier', 'Klavier', () => musikAuf('spielen')), Object.entries(MI3_DEFS).map(([k, d]) => instr(k, d.name, () => musikAuf('instrumente', k))),
+      instr('drums', 'Schlagzeug', () => { musikAuf('spielen'); setTimeout(() => $('#music-main .mus-drums')?.scrollIntoView(), 60); })),
+    el('div', { class: 'pr-spalten' },
+      el('div', {}, ...lnGruppe('Mehr zum Rechnen', [
+        lnZeile('percent', 'Prozent und Zinsen', 'Auch Dreisatz und Rabatt', teil('proz')),
+        lnZeile('ruler', 'Einheiten umrechnen', 'Länge, Fläche, Zeit und mehr', teil('umr')),
+        lnZeile('triangle-right', 'Geometrie', 'Flächen, Volumen und Umfang', teil('form')),
+        lnZeile('hash', 'Zahlen untersuchen', 'Teiler, ggT, kgV und Primzahlen', teil('zahl')),
+        lnZeile('target', 'Funktion bestimmen', 'Steckbriefaufgaben mit Rechenweg', teil('stk'))])),
+      el('div', {}, ...lnGruppe('Mehr zur Musik', [
+        lnZeile('timer', 'Metronom', 'Hält dein Tempo beim Üben', () => musikAuf('werkzeuge')),
+        lnZeile('ear', 'Noten und Gehör üben', 'Noten lesen, Töne erkennen', () => musikAuf('ueben')),
+        lnZeile('music', 'Noten schreiben', 'Eigene Melodien aufschreiben und anhören', () => musikAuf('schreiben'))]))));
 }

@@ -163,7 +163,7 @@ function enResult(card, head, right, best, t, again) {
   enPut(card, head, el('div', { class: 'ear-res' }, el('div', { class: 'geo-res-score' }, `${right}/10`),
     el('p', {}, right >= 9 ? 'Excellent! 🦡' : right >= 6 ? 'Well done!' : 'Keep practising, das wird!'),
     el('p', { class: 'muted small' }, `Rekord: ${best}/10`),
-    t ? el('p', { class: 'fq-troph' }, `+${t} 🏆 für die Spiele-Ecke`) : el('p', { class: 'muted small' }, 'Ab 5 richtigen gibt es 🏆.'),
+    !MIT_LOHN ? null : t ? el('p', { class: 'fq-troph' }, `+${t} 🏆 für die Spiele-Ecke`) : el('p', { class: 'muted small' }, 'Ab 5 richtigen gibt es 🏆.'),
     el('button', { class: 'btn primary', onclick: again }, '↻ Nochmal')));
 }
 const enBest = (k) => Number(localStorage.getItem(`schulplaner.en.${k}`) || 0);

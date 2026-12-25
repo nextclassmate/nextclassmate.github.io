@@ -5,13 +5,13 @@
 const SP_COST = 1; // 🏆 pro Runde (Standard)
 // Jedes Spiel kostet unterschiedlich viel: Klassiker günstig, Action-Spiele teurer
 const SP_PRICE = { ttt: 1, memo: 1, four: 1, snake: 2, tower: 2, fly: 3, brick: 3 };
-const spCost = (id) => SP_PRICE[id] || SP_COST;
+const spCost = (id) => (MIT_LOHN ? SP_PRICE[id] || SP_COST : 0);
 const spLack = (id) => `Dir ${spCost(id) - spTrophies() === 1 ? 'fehlt 1 🏆' : `fehlen ${spCost(id) - spTrophies()} 🏆`}`;
 
 // Trophäen verdienen (aus Lernspielen aufgerufen). Gibt die Anzahl zurück.
 function earnTrophy(n, reason) {
   n = Math.max(0, Math.floor(n || 0));
-  if (!n || typeof state === 'undefined' || !state.rewards) return 0;
+  if (!MIT_LOHN || !n || typeof state === 'undefined' || !state.rewards) return 0;
   state.rewards.trophies = (Number(state.rewards.trophies) || 0) + n;
   state.rewards.trophiesTotal = (Number(state.rewards.trophiesTotal) || 0) + n;
   save();
@@ -152,11 +152,11 @@ function renderSpiele() {
   const info = SP_GAMES.find((x) => x.id === g.id);
   const canFs = !!document.documentElement.requestFullscreen;
   const top = el('div', { class: 'geo-head' }, el('button', { class: 'btn small-btn', 'aria-label': 'Spiel verlassen', title: 'Zurück', onclick: () => { const id = g.id; spStop(); sp.setup = id; renderSpiele(); } }, uiIcon('chevron-left')),
-    canFs ? el('button', { class: 'btn small-btn sp-fs-btn', 'aria-label': 'Ganzer Bildschirm', title: 'Ganzer Bildschirm', onclick: () => spFullscreen() }, document.fullscreenElement ? '🗗' : '⛶') : null, el('b', { class: 'grow' }, info.name), el('span', { class: 'geo-stats' }, `${spTrophies()} 🏆`));
+    canFs ? el('button', { class: 'btn small-btn sp-fs-btn', 'aria-label': 'Ganzer Bildschirm', title: 'Ganzer Bildschirm', onclick: () => spFullscreen() }, document.fullscreenElement ? '🗗' : '⛶') : null, el('b', { class: 'grow' }, info.name), MIT_LOHN && el('span', { class: 'geo-stats' }, `${spTrophies()} 🏆`));
   const body = ({ ttt: tttView, memo: memoView, four: fourView, snake: snakeView, fly: flyView, tower: towerView, brick: brickView })[g.id]();
-  const end = g.over ? el('div', { class: 'card sp-over' }, SP_MEDALS[g.id] ? spResultView(g, info) : null, g.streak >= 2 ? el('div', { class: 'sp-streak' }, `🔥 ${g.streak} Siege in Folge gegen Nico!${g.streakPay ? ' +1 🏆' : ` Noch ${3 - (g.streak % 3)} bis +1 🏆`}`) : null, g.sterne ? el('div', { class: 'sp-sterne', role: 'img', 'aria-label': `${g.sterne} von 3 Sternen` }, [1, 2, 3].map((i) => el('i', { class: i <= g.sterne ? 'on' : '' }, uiIcon('star')))) : null, el('b', {}, g.result), g.tagDa ? el('div', { class: 'sp-tag-da' }, uiIcon('check'), `Tagesaufgabe geschafft, +${SP_TAG_LOHN} Trophäen`) : null,
+  const end = g.over ? el('div', { class: 'card sp-over' }, SP_MEDALS[g.id] ? spResultView(g, info) : null, g.streak >= 2 ? el('div', { class: 'sp-streak' }, `🔥 ${g.streak} Siege in Folge gegen Nico!${!MIT_LOHN ? '' : g.streakPay ? ' +1 🏆' : ` Noch ${3 - (g.streak % 3)} bis +1 🏆`}`) : null, g.sterne ? el('div', { class: 'sp-sterne', role: 'img', 'aria-label': `${g.sterne} von 3 Sternen` }, [1, 2, 3].map((i) => el('i', { class: i <= g.sterne ? 'on' : '' }, uiIcon('star')))) : null, el('b', {}, g.result), g.tagDa ? el('div', { class: 'sp-tag-da' }, uiIcon('check'), `Tagesaufgabe geschafft, +${SP_TAG_LOHN} Trophäen`) : null,
     el('div', { class: 'sp-over-btns' }, el('button', { class: 'btn', onclick: () => { spStop(); renderSpiele(); } }, 'Fertig'),
-      el('button', { class: 'btn primary', disabled: spTrophies() < spCost(g.id), onclick: () => spStart(g.id) }, spTrophies() < spCost(g.id) ? spLack(g.id) : `Nochmal (${spCost(g.id)} 🏆)`))) : null;
+      el('button', { class: 'btn primary', disabled: spTrophies() < spCost(g.id), onclick: () => spStart(g.id) }, spTrophies() < spCost(g.id) ? spLack(g.id) : MIT_LOHN ? `Nochmal (${spCost(g.id)} 🏆)` : 'Nochmal'))) : null;
   const board = g.over && (['fly', 'tower', 'snake', 'brick'].includes(g.id) || (g.id === 'memo' && !g.vs)) && typeof worldBoardCard === 'function' ? worldBoardCard(g, 'P.') : null;
   // Arcade-Spiele: Ergebnis liegt über dem eingefrorenen Spielfeld, im selben festen Bildschirm
   const arcade = SP_FIXED_ARCADE.includes(g.id);
@@ -195,8 +195,8 @@ function spResultView(g, info) {
     el('div', { class: `sp-medal m${m}` }, m >= 0 ? SP_MEDAL[m].icon : info.icon),
     el('div', { class: 'sp-score', 'data-to': s }, g.counted ? String(s) : '0'),
     g.rec ? el('div', { class: 'sp-rec' }, '🎉 NEUER REKORD!') : el('div', { class: 'muted small' }, `Rekord: ${sp.best[g.id] || 0}`),
-    g.medalNew ? el('div', { class: 'sp-medal-new' }, `${SP_MEDAL[m].icon} ${SP_MEDAL[m].name}-Medaille freigeschaltet: +${g.medalNew} 🏆`) : null,
-    nx < t.length ? el('div', { class: 'sp-next' }, el('span', {}, `Nächstes Ziel: ${SP_MEDAL[nx].icon} ${SP_MEDAL[nx].name} ab ${t[nx]}${spBestMedal(g.id) < nx ? ` · +${SP_MEDAL[nx].pay} 🏆` : ''}`),
+    g.medalNew ? el('div', { class: 'sp-medal-new' }, `${SP_MEDAL[m].icon} ${SP_MEDAL[m].name}-Medaille freigeschaltet${MIT_LOHN ? `: +${g.medalNew} 🏆` : ''}`) : null,
+    nx < t.length ? el('div', { class: 'sp-next' }, el('span', {}, `Nächstes Ziel: ${SP_MEDAL[nx].icon} ${SP_MEDAL[nx].name} ab ${t[nx]}${MIT_LOHN && spBestMedal(g.id) < nx ? ` · +${SP_MEDAL[nx].pay} 🏆` : ''}`),
       el('div', { class: 'sp-bar' }, el('i', { style: `width:${Math.min(100, Math.round(s / t[nx] * 100))}%` })))
       : el('div', { class: 'sp-next' }, '💎 Diamant! Mehr geht nicht.'));
 }
@@ -277,7 +277,7 @@ setTimeout(wbBackfill, 6000);
 // Einmal pro Konto/Gerät-Stand: 5 🏆 Willkommen + 1 🏆 je gespeicherter guter Runde (ab 5 richtig), höchstens 30.
 function trophyStartBonus() {
   const r = typeof state !== 'undefined' && state.rewards;
-  if (!r || r.trophyStart) return;
+  if (!MIT_LOHN || !r || r.trophyStart) return;
   let n = 0;
   const count = (obj) => { for (const list of Object.values(obj || {})) n += (list || []).filter((x) => (Number(x.right) || 0) >= 5).length; };
   try { count(fqs.scores); } catch (e) { /* egal */ }

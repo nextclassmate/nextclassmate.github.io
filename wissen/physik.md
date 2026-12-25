@@ -781,6 +781,75 @@ Schwerelos ist die Besatzung nicht, weil dort keine Gravitation wirkt. Sie ist n
 - Zweites keplersches Gesetz :: Die Linie Sonne–Planet überstreicht in gleichen Zeiten gleiche Flächen
 - Drittes keplersches Gesetz :: $\frac{T^2}{a^3}$ ist für alle Planeten der Sonne gleich
 
+# Waagerechter Wurf
+id: waagerechter-wurf
+bereich: Mechanik
+stufe: 10-12
+kurz: Zwei Bewegungen gleichzeitig: Fallzeit, Wurfweite, Bahnkurve und Aufprallgeschwindigkeit berechnen.
+suche: waagerechter Wurf, horizontaler Wurf, Wurfparabel, Wurfweite, freier Fall, Superposition, Überlagerung, Unabhängigkeitsprinzip, Bahnkurve, Fallzeit
+verwandt: physik/beschleunigte-bewegung, physik/gleichfoermige-bewegung, mathe/quadratische-funktionen, mathe/satz-des-pythagoras
+
+Eine Kugel fällt vom Tisch, eine zweite wird im selben Moment waagerecht weggeschossen. Welche ist zuerst unten? Beide gleichzeitig.
+
+## Zwei Bewegungen, die sich nicht stören
+
+| Richtung | Bewegung | Formeln |
+|---|---|---|
+| waagerecht (x) | gleichförmig | $x = v_0 \cdot t$, $v_x = v_0$ |
+| senkrecht (y) | freier Fall | $y = \frac{1}{2} g t^2$, $v_y = g \cdot t$ |
+
+> Merke: Die **Fallzeit** hängt nur von der Höhe ab, nicht von der Abwurfgeschwindigkeit. Das heißt **Unabhängigkeitsprinzip**. Luftwiderstand wird vernachlässigt.
+
+## Die Bahnkurve
+
+Aus $t = \frac{x}{v_0}$ folgt eine Parabel. Mit der Abwurfhöhe $h$ gilt:
+
+$$ y(x) = h - \frac{g}{2 v_0^2} \cdot x^2 $$
+
+```graph
+x: 0..25
+y: 0..22
+xname: Weite in m
+yname: Höhe in m
+f: 20-9.81/(2*100)*x^2 | Abwurf mit 10 m/s
+f: 20-9.81/(2*25)*x^2 | Abwurf mit 5 m/s
+```
+
+## Rechnen in drei Schritten
+
+> Beispiel: Ein Ball fliegt mit 10 m/s waagerecht von einem 20 m hohen Turm.
+> 1. **Fallzeit:** $t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{40}{9{,}81}} \approx 2{,}02$ s
+> 2. **Weite:** $x = 10 \cdot 2{,}02 \approx 20{,}2$ m
+> 3. **Aufprall:** $v_y = 9{,}81 \cdot 2{,}02 \approx 19{,}8$ m/s, gesamt $v = \sqrt{10^2 + 19{,}8^2} \approx 22{,}2$ m/s
+
+> Fehler: Geschwindigkeiten in x- und y-Richtung einfach addieren. Sie stehen senkrecht aufeinander, du brauchst den Satz des Pythagoras.
+
+Der Aufprallwinkel gegen den Boden ergibt sich aus $\tan\alpha = \frac{v_y}{v_x}$.
+
+> Tipp: Der Energieerhaltungssatz liefert dieselbe Aufprallgeschwindigkeit: $v = \sqrt{v_0^2 + 2gh}$. Gut als Kontrolle.
+
+## Aufgaben
+? Welche Bewegung liegt waagerecht vor, welche senkrecht?
+! Waagerecht gleichförmig, senkrecht gleichmäßig beschleunigt (freier Fall).
+? Die Abwurfgeschwindigkeit wird verdoppelt. Was passiert mit Fallzeit und Wurfweite?
+! Die Fallzeit bleibt gleich, die Weite verdoppelt sich.
+? Eine Kugel rollt mit 1,5 m/s von einem 0,80 m hohen Tisch. Wie weit entfernt landet sie?
+! $t = \sqrt{\frac{1{,}6}{9{,}81}} \approx 0{,}40$ s, $x = 1{,}5 \cdot 0{,}40 \approx 0{,}61$ m
+? Ein Flugzeug fliegt in 500 m Höhe mit 60 m/s und wirft ein Hilfspaket ab. Wie weit vor dem Ziel muss es abwerfen (ohne Luftwiderstand)?
+! $t = \sqrt{\frac{1000}{9{,}81}} \approx 10{,}1$ s, $x = 60 \cdot 10{,}1 \approx 606$ m
+? Ein Stein landet 12 m vor einer 45 m hohen Klippe. Wie schnell wurde er geworfen?
+! $t = \sqrt{\frac{90}{9{,}81}} \approx 3{,}03$ s, $v_0 = \frac{12}{3{,}03} \approx 4{,}0$ m/s
+? Bei welcher Fallhöhe ist $v_y$ so groß wie $v_0 = 10$ m/s, und wie groß ist dann der Winkel?
+! $t = \frac{10}{9{,}81} \approx 1{,}02$ s, $y = \frac{1}{2} \cdot 9{,}81 \cdot 1{,}02^2 \approx 5{,}1$ m. Der Winkel beträgt 45°.
+
+## Karten
+- Fallzeit beim waagerechten Wurf :: $t = \sqrt{\frac{2h}{g}}$
+- Wurfweite :: $x = v_0 \cdot t$
+- Form der Bahnkurve :: Parabel
+- Unabhängigkeitsprinzip :: Waagerechte und senkrechte Bewegung beeinflussen sich nicht
+- Gesamtgeschwindigkeit :: $v = \sqrt{v_x^2 + v_y^2}$
+- Wovon hängt die Fallzeit ab? :: Nur von der Höhe und von g
+
 # Magnete und Magnetfeld
 id: magnetismus
 bereich: Elektrizitätslehre
@@ -1172,6 +1241,83 @@ Bei **Kurzsichtigkeit** liegt das scharfe Bild vor der Netzhaut, eine Zerstreuun
 - Reelles und virtuelles Bild :: Reell: auf einem Schirm auffangbar. Virtuell: nur durch die Linse sichtbar
 - Bedingung für Totalreflexion :: Vom dichteren zum dünneren Stoff und Winkel größer als der Grenzwinkel
 - Linse bei Kurzsichtigkeit :: Zerstreuungslinse
+
+# Licht und Farben
+id: farben-spektrum
+bereich: Optik
+stufe: 7-10
+kurz: Warum ein Prisma Farben zeigt, wie Bildschirme und Drucker mischen und weshalb der Himmel blau ist.
+suche: Farben, Spektrum, Prisma, Dispersion, Regenbogen, additive Farbmischung, subtraktive Farbmischung, RGB, CMYK, Infrarot, Ultraviolett, Wellenlänge, Körperfarben
+verwandt: physik/lichtbrechung-linsen, kunst/farbenlehre, informatik/bild-und-ton, bio/auge-und-ohr
+
+Dein Bildschirm hat nur drei Farben. Schau mit einer Lupe auf eine weiße Fläche, dann siehst du sie.
+
+## Weiß ist ein Gemisch
+
+Fällt weißes Licht durch ein **Prisma**, wird es in Farben zerlegt: Rot, Orange, Gelb, Grün, Blau, Violett. Der Grund heißt **Dispersion**: Blaues und violettes Licht wird stärker gebrochen als rotes. Dieses Farbband heißt **Spektrum**. Beim **Regenbogen** wirken Wassertropfen wie Prismen.
+
+## Vor Rot und hinter Violett
+
+| Bereich | Wellenlänge | Beispiel |
+|---|---|---|
+| Ultraviolett (UV) | unter etwa 380 nm | Sonnenbrand, Echtheitsprüfung von Geldscheinen |
+| sichtbar | etwa 380 bis 780 nm | violett bis rot |
+| Infrarot (IR) | über etwa 780 nm | Wärmestrahlung, Fernbedienung |
+
+## Licht mischen: additiv
+
+Bildschirme und Scheinwerfer mischen **Licht**. Grundfarben sind **Rot, Grün, Blau**.
+
+- Rot + Grün = Gelb
+- Grün + Blau = Cyan
+- Rot + Blau = Magenta
+- alle drei = **Weiß**
+
+## Farbstoffe mischen: subtraktiv
+
+Tinte und Malfarbe **verschlucken** Teile des Lichts. Grundfarben sind **Cyan, Magenta, Gelb**.
+
+- Cyan + Gelb = Grün
+- Cyan + Magenta = Blau
+- Magenta + Gelb = Rot
+- alle drei = fast **Schwarz**, Drucker haben deshalb zusätzlich schwarze Tinte
+
+> Merke: Mehr Licht macht heller, mehr Farbstoff macht dunkler.
+
+## Warum ist eine Tomate rot?
+
+Sie absorbiert die meisten Farben und wirft vor allem rotes Licht zurück. In rein grünem Licht sieht sie fast schwarz aus, denn es ist kein Rot da, das sie zurückwerfen könnte.
+
+## Himmelblau und Abendrot
+
+Luftteilchen **streuen** blaues Licht viel stärker als rotes. Deshalb kommt Blau aus allen Richtungen. Abends ist der Weg durch die Luft lang, das Blau ist weggestreut, Rot bleibt übrig.
+
+> Fehler: Der Himmel ist nicht blau, weil er das Meer spiegelt. Es ist eher umgekehrt.
+
+## Aufgaben
+? Nenne die Farben des Spektrums von Rot bis Violett.
+! Rot, Orange, Gelb, Grün, Blau, Violett.
+? Welche Farbe wird im Prisma stärker gebrochen, Rot oder Violett?
+! Violett.
+? Ein Bildschirmpunkt leuchtet rot und grün. Welche Farbe siehst du?
+! Gelb.
+? Eine rote Rose wird nur mit blauem Licht beleuchtet. Wie sieht sie aus?
+! Fast schwarz. Sie wirft hauptsächlich Rot zurück, und davon ist nichts da.
+? Warum ist die Mischung aller Malfarben braunschwarz, die Mischung aller Lichtfarben aber weiß?
+! Jeder Farbstoff verschluckt einen Teil des Lichts, am Ende bleibt fast nichts. Beim Mischen von Licht kommt dagegen immer Licht dazu.
+? Wo muss die Sonne stehen, wenn du einen Regenbogen siehst?
+! Hinter dir, und der Regen ist vor dir. Das Licht wird in den Tropfen gebrochen und zurückgeworfen.
+? Warum kann man sich hinter einer Glasscheibe kaum einen Sonnenbrand holen?
+! Gewöhnliches Fensterglas lässt sichtbares Licht durch, hält aber den größten Teil der UV-B-Strahlung zurück, die Sonnenbrand auslöst.
+
+## Karten
+- Dispersion :: Verschiedene Farben werden verschieden stark gebrochen
+- Additive Grundfarben :: Rot, Grün, Blau
+- Subtraktive Grundfarben :: Cyan, Magenta, Gelb
+- Rotes und grünes Licht zusammen :: Gelb
+- Infrarot :: Unsichtbares Licht jenseits von Rot, Wärmestrahlung
+- Ultraviolett :: Unsichtbares Licht jenseits von Violett
+- Warum ist der Himmel blau? :: Luft streut blaues Licht stärker als rotes
 
 # Schall und Töne
 id: schall

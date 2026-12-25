@@ -715,6 +715,76 @@ Er starb 814 in Aachen. Seine Enkel teilten das Reich 843 im **Vertrag von Verdu
 - Karolingische Minuskel :: Klare Schrift, Vorbild unserer Kleinbuchstaben
 - Drei Machtbereiche um 750 :: Byzanz, islamische Reiche, Frankenreich
 
+# Jüdisches Leben in Deutschland
+id: juedisches-leben
+bereich: Mittelalter
+stufe: 7-12
+kurz: 1700 Jahre Geschichte: Zusammenleben, Verfolgung, Gleichberechtigung, Schoah und Neubeginn.
+suche: Judentum, Juden in Deutschland, SchUM-Städte, Pogrom, Ghetto, Schutzjuden, Moses Mendelssohn, Emanzipation, Antisemitismus, Antijudaismus, Schoah, Zentralrat
+verwandt: religion/judentum, geschichte/holocaust, geschichte/stadt-im-mittelalter, geschichte/kreuzzuege
+
+Im Jahr 321 erlaubte Kaiser Konstantin der Stadt Köln, Juden in den Stadtrat zu berufen. Es ist der älteste schriftliche Beleg für jüdisches Leben nördlich der Alpen.
+
+## Mittelalter: Blüte und Gewalt
+
+Speyer, Worms und Mainz waren berühmte Zentren jüdischer Gelehrsamkeit (**SchUM-Städte**, heute UNESCO-Welterbe). Zugleich gab es Verfolgung:
+
+- **1096:** Kreuzfahrer ermorden Tausende Juden im Rheinland.
+- **1348 bis 1350:** Juden werden beschuldigt, Brunnen vergiftet und die Pest gebracht zu haben. Viele Gemeinden werden ausgelöscht.
+
+Aus Zünften waren Juden ausgeschlossen. Kirchliche Zinsverbote für Christen und andere Berufsverbote drängten manche in den Geldhandel. Daraus entstand ein Vorurteil, das bis heute nachwirkt.
+
+> Fehler: Nur wenige Juden waren reich. Die meisten lebten vom Kleinhandel oder waren arm.
+
+## Frühe Neuzeit und Aufklärung
+
+Viele Städte vertrieben Juden oder zwangen sie in eine abgeschlossene Gasse (*Ghetto*), etwa in Frankfurt. Fürsten verkauften einzelnen Schutzbriefe. Der Philosoph **Moses Mendelssohn** (1729 bis 1786) in Berlin wurde zum Vorbild der jüdischen Aufklärung. Lessing setzte seinem Freund mit *Nathan der Weise* ein Denkmal.
+
+## Der Weg zur Gleichberechtigung
+
+Im 19. Jahrhundert bekamen Juden schrittweise gleiche Rechte (**Emanzipation**), im ganzen Reich ab 1871. Sie prägten Wissenschaft, Kunst und Wirtschaft. Rund 100.000 jüdische Soldaten dienten im Ersten Weltkrieg.
+
+Zur selben Zeit entstand etwas Neues:
+
+| Antijudaismus | Antisemitismus |
+|---|---|
+| gegen die Religion gerichtet | behauptet eine *Rasse* |
+| Taufe galt als Ausweg | kein Ausweg möglich |
+
+## Schoah
+
+1933 lebten rund 500.000 Juden in Deutschland, weniger als ein Prozent der Bevölkerung. Etwa sechs Millionen Juden in Europa wurden von den Nationalsozialisten und ihren Helfern ermordet.
+
+## Neubeginn
+
+Nach 1945 blieben zunächst nur wenige. Ab 1990 kamen über 200.000 jüdische Zuwanderer aus der ehemaligen Sowjetunion. Heute gibt es wieder Gemeinden, Schulen und Rabbinerseminare. Zugleich brauchen Synagogen Polizeischutz. 2019 versuchte ein Rechtsextremist in **Halle**, die Synagoge zu stürmen, und erschoss zwei Menschen.
+
+> Merke: Jüdische Geschichte ist mehr als Verfolgung. Sie ist ein Teil der deutschen Geschichte.
+
+## Aufgaben
+? Seit wann ist jüdisches Leben auf dem Gebiet des heutigen Deutschlands belegt?
+! Seit 321 durch ein Edikt Kaiser Konstantins für Köln.
+? Welche drei Städte bilden die SchUM-Städte?
+! Speyer, Worms und Mainz.
+? Warum arbeiteten manche Juden im Mittelalter im Geldhandel?
+! Zünfte nahmen sie nicht auf, viele Berufe waren ihnen verboten. Christen durften nach Kirchenrecht keine Zinsen nehmen. So blieb ihnen dieser Bereich.
+? Warum glaubten Menschen die Lüge von den vergifteten Brunnen?
+! Niemand kannte die Ursache der Pest. Viele suchten Schuldige, Vorurteile bestanden schon, und manche hatten Schulden bei jüdischen Geldverleihern, die sie so loswurden.
+? Erkläre den Unterschied zwischen Antijudaismus und Antisemitismus.
+! Antijudaismus lehnt die Religion ab. Antisemitismus richtet sich gegen Menschen wegen einer angeblichen Rasse, unabhängig von ihrem Glauben.
+? Woran erkennst du, ob Kritik an der israelischen Regierung antisemitisch wird?
+! Sachliche Kritik an Politik ist zulässig. Antisemitisch wird es, wenn alle Juden verantwortlich gemacht werden, alte Vorurteile benutzt werden, dem Staat das Existenzrecht abgesprochen oder der Holocaust verharmlost wird.
+? Nenne ein Beispiel für jüdisches Leben heute in deiner Region.
+! Zum Beispiel eine Gemeinde, eine Synagoge, ein Museum, ein Restaurant oder jüdische Kulturtage. In vielen Orten erinnern außerdem Stolpersteine an Verfolgte.
+
+## Karten
+- Ältester Beleg 321 :: Edikt Konstantins für Köln
+- SchUM-Städte :: Speyer, Worms, Mainz
+- Emanzipation :: Rechtliche Gleichstellung im 19. Jahrhundert, reichsweit ab 1871
+- Antisemitismus :: Judenfeindschaft, die sich auf eine angebliche Rasse beruft
+- Moses Mendelssohn :: Philosoph der jüdischen Aufklärung in Berlin
+- Schoah :: Hebräisches Wort für den Mord an rund sechs Millionen Juden
+
 # Reformation und Dreißigjähriger Krieg
 id: reformation-dreissigjaehriger-krieg
 bereich: Frühe Neuzeit
@@ -2151,3 +2221,71 @@ Das Deutsche Reich verlor seine Kolonien im Ersten Weltkrieg. Im heutigen **Nami
 - Algerienkrieg :: 1954 bis 1962 gegen Frankreich
 - Neokolonialismus :: Fortdauernde wirtschaftliche Abhängigkeit früherer Kolonien
 - Herero und Nama :: Opfer des deutschen Völkermords 1904 bis 1908 im heutigen Namibia
+
+# Die europäische Einigung
+id: europaeische-einigung
+bereich: Nach 1945
+stufe: 9-12
+kurz: Von der Kohle zum Euro: wichtige Schritte, Motive und Krisen der europäischen Einigung seit 1950.
+suche: Europäische Union, EGKS, Montanunion, Schuman-Plan, Römische Verträge, EWG, Schengen, Maastricht, Euro, Osterweiterung, Lissabon, Brexit
+verwandt: politik/eu-institutionen, geschichte/nachkriegszeit, geschichte/kalter-krieg, geo/europa-ueberblick
+
+Zwischen 1870 und 1945 führten Deutschland und Frankreich drei große Kriege gegeneinander. Fünf Jahre nach dem letzten schlug Frankreichs Außenminister vor, die Rohstoffe für Waffen gemeinsam zu verwalten.
+
+## Warum Einigung?
+
+- **Frieden:** Wer wirtschaftlich verflochten ist, führt kaum Krieg.
+- **Wohlstand:** gemeinsamer Markt statt Zölle
+- **Sicherheit:** Zusammenhalt gegenüber der Sowjetunion
+- **Kontrolle:** Westdeutschland einbinden, nicht ausschließen
+
+## Die wichtigsten Schritte
+
+| Jahr | Schritt |
+|---|---|
+| 1950 | **Schuman-Plan** am 9. Mai, heute Europatag |
+| 1951 | Vertrag über die Gemeinschaft für Kohle und Stahl (**EGKS**): Belgien, Deutschland, Frankreich, Italien, Luxemburg, Niederlande |
+| 1957 | **Römische Verträge:** Europäische Wirtschaftsgemeinschaft (EWG) |
+| 1973 bis 1986 | Beitritte, darunter Großbritannien, Griechenland, Spanien, Portugal |
+| 1985 | **Schengen:** Abbau der Grenzkontrollen vereinbart, umgesetzt ab 1995 |
+| 1992 | **Maastricht:** Gründung der Europäischen Union, Weg zum Euro |
+| 2002 | Euro-Bargeld |
+| 2004 | **Osterweiterung:** zehn neue Mitglieder |
+| 2009 | Vertrag von **Lissabon** tritt in Kraft: mehr Rechte für das Parlament |
+| 2020 | **Brexit:** Großbritannien tritt aus. Die EU hat 27 Mitglieder. |
+
+> Merke: Zwei Richtungen: **Erweiterung** heißt mehr Mitglieder, **Vertiefung** heißt mehr gemeinsame Entscheidungen.
+
+## Streit und Krisen
+
+- **Schuldenkrise ab 2010:** Hilfen für Griechenland und andere, verbunden mit harten Sparauflagen
+- **Migration 2015:** Streit um die Verteilung von Schutzsuchenden
+- **Rechtsstaat:** Verfahren gegen Mitgliedstaaten wegen Eingriffen in Justiz und Medien
+- **Krieg gegen die Ukraine seit 2022:** gemeinsame Sanktionen, die Ukraine und Moldau wurden Beitrittskandidaten
+
+2012 erhielt die EU den **Friedensnobelpreis**.
+
+> Tipp: Verwechsle nicht den **Europarat** (46 Staaten, Menschenrechte, Straßburg) mit dem **Europäischen Rat** (Staats- und Regierungschefs der EU).
+
+## Aufgaben
+? Welche sechs Staaten gründeten die EGKS?
+! Belgien, Deutschland, Frankreich, Italien, Luxemburg und die Niederlande.
+? Warum begann die Einigung ausgerechnet mit Kohle und Stahl?
+! Beide waren für Rüstung nötig. Eine gemeinsame Kontrolle machte heimliche Aufrüstung schwer und half beim Wiederaufbau.
+? Erweiterung oder Vertiefung? a) Einführung des Euro, b) Beitritt Polens, c) mehr Rechte für das Parlament
+! a) Vertiefung, b) Erweiterung, c) Vertiefung
+? Was änderte Schengen im Alltag?
+! An vielen Binnengrenzen fallen regelmäßige Kontrollen weg. Vorübergehend dürfen Staaten sie aber wieder einführen.
+? Warum war 1989 eine Voraussetzung für die Osterweiterung?
+! Mit dem Ende der kommunistischen Herrschaft wurden die Staaten Ostmitteleuropas frei, sich für Demokratie, Marktwirtschaft und die EU zu entscheiden.
+? *Die EU ist ein Friedensprojekt, das niemand mehr braucht.* Nimm Stellung.
+! Zwischen Mitgliedern gab es keinen Krieg, für Jüngere ist das selbstverständlich. Der Krieg gegen die Ukraine zeigt aber, dass Frieden in Europa nicht sicher ist. Außerdem lösen Staaten Fragen wie Klima, Handel und Sicherheit gemeinsam besser. Kritisch bleiben Bürokratie und Bürgerferne.
+
+## Karten
+- 9. Mai 1950 :: Schuman-Plan, heute Europatag
+- EGKS :: Gemeinschaft für Kohle und Stahl, Vertrag 1951
+- Römische Verträge :: 1957, Gründung der EWG
+- Maastricht :: Vertrag von 1992, Gründung der EU
+- Osterweiterung :: 2004, zehn neue Mitglieder
+- Schengen :: Wegfall regelmäßiger Kontrollen an Binnengrenzen
+- Erweiterung und Vertiefung :: Mehr Mitglieder; mehr gemeinsame Entscheidungen

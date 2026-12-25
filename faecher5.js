@@ -292,7 +292,7 @@ function kuMixCard() {
         else { st.tries++; if (typeof sfx === 'function') sfx('nope'); toast?.(d < 25 ? 'Knapp! Noch ein bisschen.' : 'Noch nicht. Tipp: Gelb = Rot + Grün, Lila = Rot + Blau.'); }
         draw();
       } }, 'Prüfen'), el('button', { class: 'btn', onclick: () => { newGoal(); draw(); } }, 'Neue Farbe')),
-      el('p', { class: 'muted small' }, 'Alle 3 Treffer gibt es 1 🏆. Gut zu wissen: Rot + Grün = Gelb, Grün + Blau = Cyan, alle drei = Weiß.'));
+      el('p', { class: 'muted small' }, (MIT_LOHN ? 'Alle 3 Treffer gibt es 1 🏆. ' : '') + 'Gut zu wissen: Rot + Grün = Gelb, Grün + Blau = Cyan, alle drei = Weiß.'));
   };
   draw(); return card;
 }

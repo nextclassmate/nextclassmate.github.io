@@ -1,5 +1,5 @@
 /* NextClassmate – Premium-Vorschau: Ein kleines Zeichen zeigt, was später zu Premium gehört. Antippen öffnet einen kurzen Blick darauf.
-   Noch gibt es nichts zu kaufen: keine Preise, kein Datum, nichts wird gespeichert. Schalter MIT_PREMIUM in config.js, Aussehen in premium.css. */
+   Noch gibt es nichts zu kaufen: keine Preise, kein Datum, gezählt wird das Antippen nur mit Einwilligung zur Statistik. Schalter MIT_PREMIUM in config.js, Aussehen in premium.css. */
 'use strict';
 
 /* ---------- Bilder ---------- */
@@ -61,9 +61,10 @@ function pmBescheid() {
   return box;
 }
 
-function premiumAuf(k = 'heft', hinweis = '') {
+function premiumAuf(k = '', hinweis = '') {
+  if (PREMIUM[k]) ncZaehl('premium', k); // ohne k wurde nur die Übersicht geöffnet, das sagt nichts über eine Funktion
   const dlg = el('dialog', { class: 'pm', 'aria-labelledby': 'pm-titel' }), bild = el('div', { class: 'pm-bild' }), titel = el('h2', { id: 'pm-titel' }), text = el('p', {});
-  const wahl = el('div', { class: 'pm-wahl', role: 'group', 'aria-label': 'Das kommt mit Premium' }, Object.entries(PREMIUM).filter(([, p]) => p.kurz).map(([id, p]) => el('button', { type: 'button', 'data-k': id, 'aria-label': p.name, onclick: () => zeig(id) }, uiIcon(p.icon), el('span', {}, p.kurz))));
+  const wahl = el('div', { class: 'pm-wahl', role: 'group', 'aria-label': 'Das kommt mit Premium' }, Object.entries(PREMIUM).filter(([, p]) => p.kurz).map(([id, p]) => el('button', { type: 'button', 'data-k': id, 'aria-label': p.name, onclick: () => { zeig(id); ncZaehl('premium', id); } }, uiIcon(p.icon), el('span', {}, p.kurz))));
   const zeig = (id) => {
     const p = PREMIUM[id];
     bild.className = `pm-bild ${id}`; bild.innerHTML = `<svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${p.bild()}</svg>`;

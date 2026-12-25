@@ -850,7 +850,7 @@ $('#reset-all').addEventListener('click', () => {
   state = defaultState();
   save();
   // Auch Lernstand, Spielstände, Werkzeuge usw. löschen. Es bleiben nur Anmeldung, Abgleich, Altersabfrage und die Statistik-Entscheidung.
-  const keep = [STORAGE_KEY, AUTH_KEY, SYNC_KEY, AGE_KEY, 'schulplaner.noStats'];
+  const keep = [STORAGE_KEY, AUTH_KEY, SYNC_KEY, AGE_KEY, 'schulplaner.noStats', 'schulplaner.statsV2'];
   Object.keys(localStorage).filter((k) => k.startsWith('schulplaner.') && !keep.includes(k)).forEach((k) => localStorage.removeItem(k));
   sessionStorage.clear();
   toast('Alle Daten gelöscht');

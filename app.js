@@ -766,7 +766,25 @@ function renderEvents() {
   if (past.length) {
     parts.push(el('details', { class: 'hw-fertig' }, el('summary', {}, `Vergangen (${past.length})`, uiIcon('chevron-down')), el('ul', { class: 'ev-list' }, past.slice(0, 20).map(eventItem))));
   }
-  box.replaceChildren(...parts, ...drFerienListe());
+  box.replaceChildren(el('div', { class: 'ev-seite' }, el('div', { class: 'ev-links' }, parts), evKalender()), ...drFerienListe());
+}
+// Monat auf einen Blick: Punkte für Tests und Hausaufgaben, ein Tipp auf einen Tag trägt dort etwas ein
+let evMonat = 0;
+function evKalender() {
+  const heute = parseIso(todayIso()), erster = new Date(heute.getFullYear(), heute.getMonth() + evMonat, 1, 12);
+  const leer = (erster.getDay() + 6) % 7, tage = new Date(erster.getFullYear(), erster.getMonth() + 1, 0).getDate();
+  const iso = (t) => `${erster.getFullYear()}-${String(erster.getMonth() + 1).padStart(2, '0')}-${String(t).padStart(2, '0')}`;
+  const weiter = (n, name, icon) => el('button', { type: 'button', class: 'ev-pfeil', 'aria-label': name, onclick: () => { evMonat += n; $('.ev-kal').replaceWith(evKalender()); } }, uiIcon(icon));
+  const zelle = (t) => {
+    const d = iso(t), ev = state.events.filter((e) => e.date === d), ha = state.homework.filter((h) => h.due === d && !h.done);
+    const text = [...ev.map((e) => e.title || e.subject), ha.length && `${ha.length} Hausaufgabe${ha.length > 1 ? 'n' : ''}`].filter(Boolean).join(', ');
+    return el('button', { type: 'button', class: [d === todayIso() && 'heute', d < todayIso() && 'vorbei', ev.length && 'voll'].filter(Boolean).join(' '), title: text, 'aria-label': `${t}. ${erster.toLocaleDateString('de-DE', { month: 'long' })}${text ? ': ' + text : ''}`, onclick: () => (ev.length ? openEvent(ev[0]) : openEvent(null, { date: d })) },
+      String(t), el('i', {}, ev.slice(0, 3).map((e) => el('u', { style: `background:${subjectColor(e.subject)}` })), ha.length ? el('u', { class: 'ha' }) : null));
+  };
+  return el('aside', { class: 'ev-kal', 'aria-label': 'Kalender' },
+    el('div', { class: 'ev-kopf' }, el('b', {}, erster.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' })), weiter(-1, 'Monat zurück', 'chevron-left'), weiter(1, 'Monat vor', 'chevron-right')),
+    el('div', { class: 'ev-tage' }, ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map((t) => el('span', {}, t)), Array.from({ length: leer }, () => el('span')), Array.from({ length: tage }, (_, i) => zelle(i + 1))),
+    el('p', { class: 'ev-legende' }, el('u', {}), 'Test oder Termin', el('u', { class: 'ha' }), 'Hausaufgabe'));
 }
 
 /* Einstellungen */

@@ -122,6 +122,8 @@ function tdAufgaben(packTag) {
     if (!themen.length) zeile({ icon: 'calendar-check', fach: test.subject, t: 'Themen für den Test auswählen', s: wann, auf });
     else if (dran.length) zeile({ fertig: gelernt, fach: test.subject, t: `Lernen: ${dran.join(', ')}`, s: wann, auf, haken: () => { test.learned = Array.isArray(test.learned) ? test.learned : []; if (gelernt) test.learned = test.learned.filter((d) => d !== heute); else { test.learned.push(heute); if (test.lohn !== heute) { test.lohn = heute; track('plan'); earn(5, 'Für den Test gelernt', 'plan'); } } save(); render(); } });
   }
+  // Themen, die heute zum Wiederholen dran sind: gleich üben
+  if (typeof wDue === 'function') wDue().slice(0, 2).forEach((a) => zeile({ icon: 'repeat', t: `Wiederholen: ${a.t}`, s: wName(a.f), wann: 'Heute', auf: () => schnellAuf(`${a.f}/${a.i}`, { teil: a.c > 3 ? 'ueben' : 'lesen' }) }));
   const karten = decks().reduce((x, d) => x + dueCards(d).length, 0);
   if (karten) zeile({ icon: 'layers', t: `${karten} ${karten === 1 ? 'Karteikarte' : 'Karteikarten'} wiederholen`, wann: 'Heute', auf: () => startLearn(decks(), false) });
   return out;
@@ -209,6 +211,8 @@ function renderToday() {
     if (i >= vorbei || tdGanz) rows.push(lessonRow(l, d1, isToday, mins));
   });
   renderHero(now, tdAufgaben(packDay));
+  // Ohne Stundenplan steht der Weg zum Test ganz oben, sonst unter den Ringen
+  const weg = $('#today-schnell'); weg.replaceChildren(...(typeof schnellKarte === 'function' ? [schnellKarte()] : [])); if (hasPlan) $('#today-hero').after(weg); else $('#today-hero').before(weg);
   $('#today-tun').replaceChildren(...(hasPlan || state.homework.length || state.events.length ? [tdTun(packDay)] : []));
   if (typeof wk !== 'undefined' && !wk.index) wIndex().then(() => currentView === 'today' && renderToday()).catch(() => {});
   $('#today-day').replaceChildren(!hasPlan ? todayStart() : el('section', { class: 'card td-day' },

@@ -497,9 +497,9 @@ const navGroup = (name) => name === 'today' ? 'today' : NAV_PLAN.includes(name) 
 const NAV_ZURUECK = { settings: 'today', calc: 'werkzeuge', fokus: 'werkzeuge', font: 'werkzeuge', spiele: 'werkzeuge', klasse: 'settings', rewards: 'settings' };
 // Frühere und ausgeblendete Seiten: Alte Links führen an die passende Stelle
 const navZiel = (name) => name === 'events' ? 'homework' : name === 'profil' || (name === 'rewards' && !MIT_LOHN) ? 'settings' : name === 'klasse' && !MIT_KLASSE ? 'today' : name;
-const isPractice = (name) => ['tages', 'probieren', 'lerntyp'].includes(name);
+const isPractice = (name) => ['tages', 'probieren', 'lerntyp', 'schnell'].includes(name);
 let navReady = false; // erst nach dem Start wandern Seitenwechsel in den Verlauf, damit „Zurück“ funktioniert
-const viewHash = (name) => `#${name === 'wissen' && typeof wissenHash === 'function' ? wissenHash() : name === 'probieren' && typeof probierenHash === 'function' ? probierenHash() : name}`;
+const viewHash = (name) => `#${name === 'schnell' && typeof schnellHash === 'function' ? schnellHash() : name === 'wissen' && typeof wissenHash === 'function' ? wissenHash() : name === 'probieren' && typeof probierenHash === 'function' ? probierenHash() : name}`;
 function showView(name) {
   name = navZiel(name); if (name !== 'music') musikTools = false;
   if (name !== currentView && typeof endPreview === 'function') endPreview(false); // Vorschau beim Wechseln beenden
@@ -528,7 +528,7 @@ function openHash(hash) {
   try { path = decodeURIComponent(path); } catch (e) { return false; }
   const [name, ...rest] = path.split('/');
   if (!/^[a-z]+$/.test(name) || !document.getElementById(`view-${navZiel(name)}`)) return false;
-  if (name === 'wissen' && typeof wissenOpen === 'function') wissenOpen(rest[0], rest[1]); else if (name === 'probieren' && typeof probierenAuf === 'function') probierenAuf(rest[0]); else showView(name);
+  if (name === 'wissen' && typeof wissenOpen === 'function') wissenOpen(rest[0], rest[1]); else if (name === 'schnell' && typeof schnellAuf === 'function') { const o = snOffen(), id = rest.join('/'); if (sn.id === id && sn.teil !== 'wahl') showView(name); else if (id) schnellAuf(id, o?.id === id ? o : {}); else schnellWahl(); } else if (name === 'probieren' && typeof probierenAuf === 'function') probierenAuf(rest[0]); else showView(name);
   return true;
 }
 window.addEventListener('popstate', () => { navReady = false; if (!openHash(location.hash)) showView('today'); navReady = true; });
@@ -639,6 +639,7 @@ function render() {
   if (currentView === 'cards') renderCards();
   if (currentView === 'fokus') renderFokus();
   if (currentView === 'probieren' && typeof renderProbieren === 'function') renderProbieren();
+  if (currentView === 'schnell' && typeof renderSchnell === 'function') schnellZeigen();
   if (currentView === 'lerntyp' && typeof renderLerntyp === 'function') renderLerntyp();
   if (currentView === 'klasse') renderKlasse();
   if (currentView === 'calc' && typeof renderCalc === 'function') renderCalc();
@@ -1242,7 +1243,7 @@ function openEvent(e = null, preset = null) {
   f.title.value = e ? e.title : '';
   f.subject.value = e ? e.subject : (preset?.subject || '');
   f.date.value = e ? e.date : (preset?.date || iso(addDays(new Date(), 7)));
-  f.note.value = e ? e.note || '' : '';
+  f.note.value = e ? e.note || '' : preset?.note || '';
   dlgFehler(f, ''); $('.dlg-mehr', f).open = !!state.settings.toCal || !!e && ![EVENT_TYPES[e.type], `${EVENT_TYPES[e.type]} ${e.subject}`].includes(e.title);
   drEventThemen(); dlgEvent.showModal();
 }
@@ -1616,11 +1617,11 @@ function enterApp() {
   if (isAccount()) { if (MIT_KLASSE) { ClassStore.loaded = false; ClassStore.refresh(); } setTimeout(collectReferrals, 1500); }
   updateShareCard();
   if (!(startHash.length > 1 && openHash(startHash))) showView('today'); // Link auf einen Lernzettel gilt auch nach der Anmeldung
-  maybeTutorial();
   setTimeout(maybeBetaNotice, 900);
 }
 function afterLogin() {
-  if (!state.profile?.name) { showProfileStep(); return; }
+  // Wer ohne Konto startet, ist sofort drin. Name, Schule und Klasse stehen in den Einstellungen
+  if (isAccount() && !state.profile?.name) { showProfileStep(); return; }
   enterApp();
 }
 function showProfileStep() {
@@ -3360,6 +3361,9 @@ function endTutorial() {
 /* Beta-Hinweis: einmal zeigen */
 const BETA_KEY = 'schulplaner.beta';
 function maybeBetaNotice() {
+  // Am ersten Tag stört der Hinweis nur
+  const erster = localStorage.getItem('schulplaner.firstOpen');
+  if (!erster || erster === todayIso() || currentView === 'schnell') return;
   if (localStorage.getItem(BETA_KEY) || document.body.classList.contains('logged-out') || !$('#tutorial').hidden || document.querySelector('dialog[open]')) return;
   $('#dlg-beta').showModal();
 }
@@ -3374,9 +3378,6 @@ $('#tut-next').addEventListener('click', () => {
 });
 $('#tut-skip').addEventListener('click', endTutorial);
 $('#tutorial-again').addEventListener('click', () => showTutorial(true));
-function maybeTutorial() {
-  if (!localStorage.getItem(TUTORIAL_KEY) && !document.body.classList.contains('logged-out')) setTimeout(() => showTutorial(true), 400);
-}
 
 
 /* ---------- Packliste für morgen ---------- */
@@ -4479,17 +4480,20 @@ if (!localStorage.getItem(AGE_KEY)) {
   document.body.classList.add('age-check');
   $('#age-gate').hidden = false;
 }
-$('#age-ok').addEventListener('click', () => {
-  localStorage.setItem(AGE_KEY, 'ok');
+// Nach der Altersfrage geht es ohne Konto direkt los. Ein Konto gibt es weiter in den Einstellungen
+const ohneKonto = () => setAuth({ mode: 'local', at: new Date().toISOString() });
+function alterGesagt(alter, konto = false) {
+  localStorage.setItem(AGE_KEY, alter);
   $('#age-gate').hidden = true;
   document.body.classList.remove('age-check');
-});
-$('#age-under').addEventListener('click', () => {
-  localStorage.setItem(AGE_KEY, 'under');
-  $('#age-gate').hidden = true;
-  document.body.classList.remove('age-check');
-  if (!$('#login').hidden) showLogin();
-});
+  if (getAuth()) return;
+  if (konto) { showLogin(); setLoginMode('login'); $('#login-account').classList.remove('zu'); return; }
+  if (localStorage.getItem('schulplaner.hadAccount') && alter === 'ok') { showLogin(); return; }
+  ohneKonto(); enterApp();
+}
+$('#age-ok').addEventListener('click', () => alterGesagt('ok'));
+$('#age-under').addEventListener('click', () => alterGesagt('under'));
+$('#age-konto').addEventListener('click', () => alterGesagt('ok', true));
 if (!getAuth()) showLogin();
 else if (isAccount()) { adoptUsername(); syncNow(); }
 setTimeout(() => { if (getAuth() && document.body.classList.contains('logged-out') === false) checkStreakRescue(); }, 1200);
@@ -4497,7 +4501,6 @@ const startHash = location.hash;
 showView('today');
 // Nach dem Neuladen oder über einen Link direkt zur richtigen Seite, aber erst wenn alle Dateien geladen sind (sonst bleibt sie leer)
 document.addEventListener('DOMContentLoaded', () => { if (startHash.length > 1 && startHash !== '#today') openHash(startHash); navReady = true; });
-maybeTutorial();
 setTimeout(maybeBetaNotice, 1200);
 
 // Jede Minute aktualisieren (z. B. "Jetzt"-Markierung)
@@ -4722,7 +4725,7 @@ function installAsk(force = false) {
   const blocked = ios ? (s.neverIos || s.done || (s.at && Date.now() - s.at < 864e5))
     : (s.never || s.done || (s.n || 0) >= 3 || (s.at && Date.now() - s.at < 3 * 864e5));
   if (!force && blocked) return;
-  if (document.getElementById('ia-sheet')) return;
+  if (document.getElementById('ia-sheet') || (!force && currentView === 'schnell')) return;
   iaSet({ n: (s.n || 0) + 1, at: Date.now() });
   const close = () => { sheet.classList.remove('in'); setTimeout(() => sheet.remove(), 250); };
   const fox = el('img', { class: 'ia-fox', src: 'icons/blau-klein-96.png', alt: '', width: 48, height: 48 });
@@ -4763,7 +4766,7 @@ function maybeAskNotify() {
   if (!localStorage.getItem('schulplaner.firstwin')) return; // erst nach dem ersten Erfolg fragen
   const st = naState();
   if (st.never || (st.next && Date.now() < st.next)) return;
-  if (document.body.classList.contains('logged-out') || !$('#tutorial').hidden || document.querySelector('dialog[open]')) { setTimeout(maybeAskNotify, 20000); return; }
+  if (currentView === 'schnell' || document.body.classList.contains('logged-out') || !$('#tutorial').hidden || document.querySelector('dialog[open]')) { setTimeout(maybeAskNotify, 20000); return; }
   const fx = $('#na-flix');
   fx.replaceChildren(nicoBild('hallo'));
   $('#dlg-notify-ask').showModal();

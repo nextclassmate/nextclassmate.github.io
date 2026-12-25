@@ -37,6 +37,7 @@ const PREMIUM = {
   szenen: { name: 'Neue Hintergründe', kurz: 'Szenen', icon: 'image', bild: pmSzenen, text: 'Neue bewegte Szenen für deinen Fokus-Timer, zum Beispiel Polarlichter über den Bergen.' },
   noten: { name: 'Mehr aus deinen Noten', kurz: 'Noten', icon: 'chart-line', bild: pmNoten, text: 'Der Verlauf zeigt, wie sich jedes Fach entwickelt. Die Blasen zeigen auf einen Blick, wo du stark bist.' },
   scan: { name: 'Scannen, so oft du willst', icon: 'camera', bild: pmHeft, text: 'Fotografier so viele Vokabelseiten, wie du brauchst. Einmal im Monat bleibt gratis.' },
+  nachhilfe: { name: 'Zusammen üben nach einer schlechten Note', icon: 'bot', bild: kiTafelRechnung, text: 'Du schickst dem KI-Bot das Thema, und ihr geht es Schritt für Schritt noch mal durch. Den Lernzettel dazu gibt es immer gratis.' },
   widgets: { name: 'Widgets', kurz: 'Widgets', icon: 'smartphone', bild: pmWidgets, text: 'Deine Ringe und der nächste Test direkt auf dem Homescreen. Das geht erst mit der App aus dem App Store.' },
 };
 
@@ -62,7 +63,7 @@ function pmBescheid() {
 
 function premiumAuf(k = 'heft', hinweis = '') {
   const dlg = el('dialog', { class: 'pm', 'aria-labelledby': 'pm-titel' }), bild = el('div', { class: 'pm-bild' }), titel = el('h2', { id: 'pm-titel' }), text = el('p', {});
-  const wahl = el('div', { class: 'pm-wahl', role: 'group', 'aria-label': 'Das kommt mit Premium' }, Object.entries(PREMIUM).filter(([id]) => id !== 'scan').map(([id, p]) => el('button', { type: 'button', 'data-k': id, 'aria-label': p.name, onclick: () => zeig(id) }, uiIcon(p.icon), el('span', {}, p.kurz))));
+  const wahl = el('div', { class: 'pm-wahl', role: 'group', 'aria-label': 'Das kommt mit Premium' }, Object.entries(PREMIUM).filter(([, p]) => p.kurz).map(([id, p]) => el('button', { type: 'button', 'data-k': id, 'aria-label': p.name, onclick: () => zeig(id) }, uiIcon(p.icon), el('span', {}, p.kurz))));
   const zeig = (id) => {
     const p = PREMIUM[id];
     bild.className = `pm-bild ${id}`; bild.innerHTML = `<svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${p.bild()}</svg>`;

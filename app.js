@@ -473,8 +473,8 @@ function lessonLabel(l) {
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 function applyTheme() {
   const t = state.settings.theme;
-  // „Heute“ ist immer dunkel, damit die Ringe leuchten; alle anderen Seiten folgen der Einstellung
-  const heute = currentView === 'today' && !document.body.classList.contains('logged-out');
+  // „Heute“ und der KI-Bot sind immer dunkel; alle anderen Seiten folgen der Einstellung
+  const heute = ['today', 'ki'].includes(currentView) && !document.body.classList.contains('logged-out');
   const dark = heute || t === 'dark' || (t === 'auto' && darkQuery.matches);
   document.documentElement.classList.toggle('nacht', heute);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
@@ -622,7 +622,7 @@ function render() {
   if (currentView === 'cards') renderCards();
   if (currentView === 'fokus') renderFokus();
   if (currentView === 'probieren' && typeof renderProbieren === 'function') renderProbieren();
-  if (currentView === 'ki' && typeof renderKi === 'function') renderKi();
+  if (currentView === 'ki' && typeof renderKi === 'function') renderKi(); else if (typeof ki !== 'undefined') ki.neu = true;
   if (currentView === 'schnell' && typeof renderSchnell === 'function') schnellZeigen();
   if (currentView === 'lerntyp' && typeof renderLerntyp === 'function') renderLerntyp();
   if (currentView === 'klasse') renderKlasse();

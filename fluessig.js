@@ -103,8 +103,8 @@ function flDinge(s, aufgaben, breit) {
 /* ---------- Bühne ---------- */
 let flB = null; // es gibt nur eine, sie bleibt beim Neuzeichnen von „Heute“ stehen
 function flBuehne() {
-  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches, flaeche = el('canvas', { 'aria-hidden': 'true' }), blasen = el('div', { class: 'fl-blasen' }), gross = el('b', { class: 'fl-gross' }), titel = el('strong'), text = el('span'), schrift = el('button', { type: 'button', class: 'fl-schrift', onclick: () => stand.auf() }, gross, titel, text);
-  const box = el('div', { class: 'fl' }, el('div', { class: 'fl-feld' }, flaeche), schrift, blasen); let g = null; try { g = flGrafik(flaeche); } catch (e) { console.warn(e.message); } box.classList.toggle('ohne', !g);
+  let ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches; const feld = el('div', { class: 'fl-feld' }), blasen = el('div', { class: 'fl-blasen' }), gross = el('b', { class: 'fl-gross' }), titel = el('strong'), text = el('span'), schrift = el('button', { type: 'button', class: 'fl-schrift', onclick: () => stand.auf() }, gross, titel, text);
+  const box = el('div', { class: 'fl' }, feld, schrift, blasen); let g = null, versuche = 0;
   const y = new Float32Array(FL_SAEULEN), v = new Float32Array(FL_SAEULEN), hoehe = new Float32Array(FL_SAEULEN), kreise = new Float32Array(FL_KREISE * 4), tropfen = new Float32Array(FL_TROPFEN * 3), zahlBild = document.createElement('canvas');
   let stand = null, B = 0, H = 0, S = 0, ab = 0, links = 0, peg = 0, ziel = 0, t = 0, letztes = 0, lauf = 0, wach = 0, sichtbar = true, offen = null, farbe = [0.15, 0.28, 1], grund = [0.027, 0.031, 0.047], zahl = [0, 0, 1, 1], ein = null, stand1 = '', scharf = 2, zaeh = 0;
   let kugeln = []; const perlen = Array.from({ length: 6 }, (_, i) => ({ r: 6 + (i * 37 % 11), x: 0, y: 0, tempo: 16 + i * 5, p: i * 1.7 })), regen = Array.from({ length: FL_TROPFEN }, () => ({ r: 0, x: 0, y: 0, vx: 0, vy: 0 }));
@@ -122,6 +122,14 @@ function flBuehne() {
     let s = S; const setz = () => { c.font = `850 ${s}px Inter, system-ui, sans-serif`; if ('letterSpacing' in c) c.letterSpacing = `${-0.07 * s}px`; }; setz(); const max = B - 44, m = c.measureText(stand.gross).width; if (m > max) { s *= max / m; setz(); }
     c.fillText(stand.gross, w / 2 - ('letterSpacing' in c ? 0.035 * s : 0), S * 0.73 - (S - s) * 0.2 + 2); zahl = [(B - w) / 2, 14, w, h]; g?.schrift(zahlBild); gross.style.fontSize = `${s}px`;
   }
+
+  // Das Gerät darf die Grafik jederzeit wegnehmen, etwa im Hintergrund. Dann gibt es eine neue Leinwand, bis dahin steht das einfache Bild da
+  function leinwand() {
+    const flaeche = el('canvas', { 'aria-hidden': 'true' }); try { g = flGrafik(flaeche); } catch (e) { console.warn(e.message); g = null; } feld.replaceChildren(...(g ? [flaeche] : [])); box.classList.toggle('ohne', !g); if (g && zahlBild.width) g.schrift(zahlBild);
+    flaeche.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (!g || !flaeche.isConnected) return; g = null; feld.replaceChildren(); box.classList.add('ohne'); if (!document.hidden) setTimeout(nochmal, 500); });
+  }
+  function nochmal() { if (g || document.hidden || versuche++ > 8) return; leinwand(); wecken(); }
+  leinwand();
 
   /* ---------- Blasen ---------- */
   function inhalt(k) {
@@ -146,7 +154,7 @@ function flBuehne() {
   function auf(k) {
     if (offen === k) return; if (offen) zu(); offen = k; k.el.setAttribute('aria-expanded', 'true');
     const gr = Math.min(B * 0.4, 168), kasten = el('div', { class: 'fl-auf', role: 'dialog', 'aria-label': k.d.ganz[0], style: `width:${gr * 2}px;height:${gr * 2}px` }, el('b', { style: k.d.ganz[0].length > 40 ? 'font-size:19px' : '' }, k.d.ganz[0]), el('span', {}, k.d.ganz[1]), el('div', {}, k.d.tun.map(([n, tun, art], i) => el('button', { type: 'button', class: i ? '' : 'erst', onclick: () => { if (art === 'platzt') { const w = k; zu(); platzen(w); setTimeout(tun, ruhig ? 0 : 260); } else { zu(); tun(); } } }, n))));
-    k.gr = gr; k.kasten = kasten; box.classList.add('eine'); blasen.append(kasten); kasten.querySelector('button').focus({ preventScroll: true }); wecken(); if (ruhig) bild(performance.now());
+    k.gr = gr; k.kasten = kasten; box.classList.add('eine'); blasen.append(kasten); kasten.querySelector('button').focus({ preventScroll: true }); wecken();
   }
   function zu() { const k = offen; if (!k) return; offen = null; k.kasten?.remove(); k.kasten = null; k.el.setAttribute('aria-expanded', 'false'); box.classList.remove('eine'); wecken(); }
   function platzen(k) {
@@ -195,16 +203,18 @@ function flBuehne() {
     g?.mal({ B, H, dpr: Math.min(scharf, B > 900 ? 1.5 : 2, devicePixelRatio || 1), t, peg, farbe, grund, hoehe, kreise, tropfen, zahl, zahlDa: zd, strahl: ein ? ein.strahl : [0, 0, 0] });
   }
   function bild(jetzt) {
-    lauf = 0; if (!box.isConnected || !stand) return; const dt = flKlemm((jetzt - (letztes || jetzt)) / 1000, 0, 0.034);
+    lauf = 0; if (!box.isConnected || !stand) return; const dt = flKlemm((jetzt - (letztes || jetzt)) / 1000, 0, 0.12);
     // Nach ein paar ruhigen Sekunden reichen halb so viele Bilder, das schont den Akku
     if (!ruhig && !ein && jetzt - wach > 5000 && letztes && jetzt - letztes < 30) { weiter(); return; }
     // Schafft das Handy die Bilder nicht, wird gröber gezeichnet statt geruckelt
-    if (letztes && jetzt - wach < 5000 && scharf > 1) { zaeh = jetzt - letztes > 25 ? zaeh + 1 : Math.max(0, zaeh - 0.5); if (zaeh > 12) { scharf = Math.max(1, scharf - 0.5); zaeh = 0; } }
-    letztes = jetzt; if (!ruhig) rechnen(dt || 0.016); malen(); weiter();
+    if (letztes && jetzt - wach < 5000) { zaeh = jetzt - letztes > (scharf > 1 ? 25 : 60) ? zaeh + 1 : Math.max(0, zaeh - 0.5); if (zaeh > 12) { zaeh = 0; if (scharf > 1) scharf = Math.max(1, scharf - 0.5); else if (!ein) { ruhig = true; wecken(); return; } } }
+    letztes = jetzt; const n = Math.max(1, Math.ceil(dt / 0.034)); for (let i = 0; i < n; i++) rechnen(dt / n || 0.016); malen(); weiter();
   }
   function weiter() { if (!lauf && sichtbar && !document.hidden && !ruhig && !api.probe) lauf = requestAnimationFrame(bild); }
-  function wecken() { wach = performance.now(); weiter(); }
-  new IntersectionObserver((e) => { sichtbar = e[e.length - 1].isIntersecting; if (sichtbar) { letztes = 0; wecken(); } }).observe(box); document.addEventListener('visibilitychange', () => { letztes = 0; wecken(); }); addEventListener('resize', () => { if (stand && box.isConnected) api.zeig(stand, letzteListe); });
+  function wecken() { wach = performance.now(); if (ruhig) stellen(); else weiter(); }
+  // Ohne Bewegung: gleich den fertigen Zustand zeichnen
+  let stellt = false; function stellen(n = 150) { if (stellt || !stand || api.probe) return; stellt = true; requestAnimationFrame(() => { for (let i = 0; i < n; i++) rechnen(0.016); malen(); malen(); stellt = false; }); }
+  new IntersectionObserver((e) => { sichtbar = e[e.length - 1].isIntersecting; if (sichtbar) { letztes = 0; wecken(); } }).observe(box); document.addEventListener('visibilitychange', () => { letztes = 0; versuche = 0; if (!document.hidden) { nochmal(); wecken(); } }); addEventListener('resize', () => { if (stand && box.isConnected) api.zeig(stand, letzteListe); });
   let letzteListe = [];
   const api = {
     box, probe: false,
@@ -212,7 +222,7 @@ function flBuehne() {
       stand = neu; letzteListe = liste; if (gross.textContent !== neu.gross) gross.textContent = neu.gross; titel.textContent = neu.titel; text.textContent = neu.text; if (!messen()) return;
       const f = getComputedStyle(box); farbe = auflesen(f.getPropertyValue('--hell') ? 'var(--hell)' : '#2747ff'); grund = auflesen('var(--bg)'); const s = `${neu.gross}|${B}|${H}`; if (s !== stand1) { stand1 = s; schreiben(); }
       ziel = pegel(); if (!peg) peg = ziel; const l = JSON.stringify([liste.map((d) => [d.k, d.gross, d.b, d.t]), B, H]); if (l !== api.l) { api.l = l; setzen(liste); } else kugeln.forEach((k) => { k.d = liste.find((d) => d.k === k.d.k) || k.d; });
-      if (ruhig) { peg = ziel; kugeln.forEach((k, i) => { if (k.y > H) k.y = ab + 160 + (i % 3) * 90; }); for (let i = 0; i < 500; i++) rechnen(0.016); malen(); malen(); } else wecken();
+      if (ruhig) { peg = ziel; kugeln.forEach((k, i) => { if (k.y > H) k.y = ab + 160 + (i % 3) * 90; }); stellen(500); } else wecken();
     },
     // Beim Öffnen: ganz läuft die Farbe herein, kurz steigt sie nur
     herein() { if (ruhig || !B) return; peg = H + 40; ein = { t: 0, x: B * (B > 700 ? 0.6 : 0.66), b: Math.min(46, B * 0.085), strahl: [0, 0, 0] }; y.fill(0); v.fill(0); kugeln.forEach((k, i) => { k.a = 0; k.r = 4; k.y = H + 60 + i * 50; }); wecken(); },

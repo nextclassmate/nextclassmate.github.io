@@ -28,17 +28,13 @@ function schnellWeiter() { const o = snOffen(); if (o) schnellAuf(o.id, o); else
 function schnellZurueck() { if (abZurueck()) return; if (sn.teil === 'wahl') showView('today'); else schnellWahl(); }
 
 /* ---------- Einstieg auf „Heute“ ---------- */
-// [Titel, Text, Ziel, kurze Fassung für die Kachel auf „Heute“]
-function schnellAngebot() {
-  const o = snOffen(), thema = o && wFind(o.id), test = drTests().find((e) => daysBetween(todayIso(), e.date) <= 3), th = test && drThemen(test).filter(snPasst);
-  const plan = typeof abKarte === 'function' && abKarte(); if (plan) return plan;
-  if (thema) return ['Weiterlernen', thema.t, schnellWeiter];
-  if (test) return [`${test.subject}: ${EVENT_TYPES[test.type] || 'Test'} ${drWann(test.date).replace(/ /g, '\u00a0')}?`, th.length ? 'Dein Lernplan für heute ist fertig.' : 'Sag, was drankommt, und du bekommst deinen Lernplan.', () => abAusTest(test), [`Lernplan ${test.subject}`, th.length ? 'Für heute fertig' : 'Sag, was drankommt']];
-  return ['Morgen Test?', 'Lernplan in einer Minute', () => schnellWahl()];
-}
 function schnellKarte() {
-  const [t, s, auf] = schnellAngebot();
-  return el('button', { type: 'button', class: 'sn-karte', onclick: auf }, el('span', {}, el('b', {}, t), el('small', {}, s)), uiIcon('arrow-right'));
+  const o = snOffen(), thema = o && wFind(o.id), test = drTests().find((e) => daysBetween(todayIso(), e.date) <= 3), th = test && drThemen(test).filter(snPasst);
+  const karte = (t, s, auf) => el('button', { type: 'button', class: 'sn-karte', onclick: auf }, el('span', {}, el('b', {}, t), el('small', {}, s)), uiIcon('arrow-right'));
+  const plan = typeof abKarte === 'function' && abKarte(); if (plan) return karte(...plan);
+  if (thema) return karte('Weiterlernen', thema.t, schnellWeiter);
+  if (test) return karte(`${test.subject}: ${EVENT_TYPES[test.type] || 'Test'} ${drWann(test.date).replace(/ /g, '\u00a0')}?`, th.length ? 'Dein Lernplan für heute ist fertig.' : 'Sag, was drankommt, und du bekommst deinen Lernplan.', () => abAusTest(test));
+  return karte('Morgen Test?', 'Sag, was drankommt, und du bekommst deinen Lernplan.', () => schnellWahl());
 }
 
 /* ---------- 1. Thema finden ---------- */

@@ -61,12 +61,13 @@ dialog { border-radius: 12px; border: 1px solid var(--line); background: var(--c
 #view-today .td-grid { gap: 0 16px; } @media (min-width: 900px) { #view-today .td-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
 .td-sub { margin: -10px 0 16px; color: var(--muted); font-size: 15px; }
 .td-h { display: flex; align-items: center; gap: 12px; margin: 0 0 4px; min-height: 32px; } .td-h h2 { font-size: 17px; margin: 0; } .td-h > span { font-size: 14px; color: var(--muted); } .td-h > :last-child:not(h2) { margin-left: auto; }
-.td-tun > ul { list-style: none; margin: 0; padding: 0; } .tu { display: flex; align-items: center; gap: 12px; min-height: 56px; border-top: 0; } .td-tun > ul > li + li, .td-bald li + li { border-top: 1px solid var(--line) !important; } .tu-ic { flex: none; width: 20px; height: 20px; margin: 0 2px; color: var(--muted); }
+.td-tun > ul, .td-bald > ul { list-style: none; margin: 0; padding: 0; } .tu { display: flex; align-items: center; gap: 12px; min-height: 56px; border-top: 0; } .td-tun > ul > li + li, .td-bald li + li { border-top: 1px solid var(--line) !important; } .tu-ic { flex: none; width: 20px; height: 20px; margin: 0 2px; color: var(--muted); }
 .tu-t { flex: 1; min-width: 0; padding: 8px 0; } .tu-t span { display: flex; flex-wrap: wrap; gap: 0 8px; } .tu .hw-check { margin: 0; } .tu-ic { margin: 0 2px !important; } .tu-wann { flex: none; font-size: 14px; color: var(--muted); } .tu-wann.spaet { color: var(--danger); font-weight: 550; } .tu.fertig .tu-t b { color: var(--muted); font-weight: 450 !important; }
 .td-frei { margin: 4px 0 8px; color: var(--muted); font-size: 15px; } .td-frei b { color: var(--text); font-weight: 550; } .td-neu { gap: 8px; margin-top: 12px; }
 .td-ha svg { width: 14px; height: 14px; }
 .tl { grid-template-columns: 52px minmax(0, 1fr); } .tl-card { border-left: 2px solid color-mix(in srgb, var(--c) 70%, var(--line-2)); padding-left: 12px; margin: 8px 0; } .tl-time b { font-size: 14px; font-weight: 550; } .tl.now .tl-t b { font-weight: 620 !important; } .tl-bar { display: none; } .tl-add { width: 40px; height: 40px; }
 .td-day .nc-link { margin: 4px 0 -8px; } #view-today .holiday-card { padding: 12px 16px; } .td-falte .td-pfeil { display: none; } .td-falte:not(.offen) > :not(.td-kopf) { display: block !important; } .td-kopf { margin: 0; min-height: 28px; } .td-kopf > svg { display: none; } .td-kopf h2 { font-size: 16px; } .holiday-card p { margin: 0; }
+.td-start { margin: 0 0 16px; }
 
 /* Woche */
 

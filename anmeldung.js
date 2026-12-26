@@ -58,8 +58,9 @@ function anmeldung(ab = '') {
     const s = Math.min(150, 29000 / Math.max(1, mess.measureText(n).width + 24)), f = s / 100, br = mess.measureText(n).width * f, x = -br / 2 - (n.includes('i') ? 0 : 9), i = n.indexOf('i');
     return { n, s, x, ball: !n ? [-120, 22, 11] : i >= 0 ? [x + (mess.measureText(n.slice(0, i)).width + mess.measureText('i').width / 2) * f, 33 - s * 0.66, Math.max(6, s * 0.1)] : [x + br + s * 0.1, 33 - s * 0.07, Math.max(6, s * 0.09)] };
   }
+  let letzte = 0, verlust = 0, takt = 1; // Uhr der Bewegung, takt = Dauer des letzten Bildes in Sechzigstelsekunden
   const weich = {}; // Werte, die ihrem Ziel sanft folgen
-  const folg = (k, ziel, schnell = 0.2) => { const x = weich[k] ?? ziel; return (weich[k] = Math.abs(ziel - x) < 0.001 || RUHIG ? ziel : x + (ziel - x) * schnell); };
+  const folg = (k, ziel, schnell = 0.2) => { const x = weich[k] ?? ziel; return (weich[k] = Math.abs(ziel - x) < 0.001 || RUHIG ? ziel : x + (ziel - x) * (1 - (1 - schnell) ** takt)); };
 
   const kachelZahl = (n) => txt(0, 33, String(n).length > 2 ? 74 : 92, n, W);
   function kacheln(t) {
@@ -96,7 +97,7 @@ function anmeldung(ab = '') {
         return l.map((k, j) => { const s = stufe(j, n), h = s.h * feder(von(t, 0.3 + j * 0.05, 0.75 + j * 0.05)), an = da && j === i; return `<rect x="${s.x - s.b / 2}" y="${165 - h}" width="${s.b}" height="${Math.max(0, h + 10)}" rx="${Math.min(7, s.b / 3)}" fill="${an ? K : W}"/>${h > 18 ? txt(s.x, 156, n > 12 ? 11.5 : 14, k, an ? W : K) : ''}`; }).join('') + (t > 0.55 ? txt(-150, -28, 112, zahl, W, 'links') : ''); } },
     land: { bg: K, h: 410,
       ball(t, w) { const z = landOrt(), h = [0, -20 + 9 * Math.sin(t * 2.4), 15]; if (w < 0 || !z) return h; const p = von(w, 0, 0.75), v = this.vorher || h; return [misch(v[0], z[0], aus(von(p, 0, 0.7))), p < 0.35 ? v[1] - Math.sin(p / 0.35 * PI / 2) * 46 : misch(v[1] - 46, z[1], prall(von(p, 0.35, 1))), misch(v[2], z[2], p)]; },
-      fest: () => a.land, bild: (t) => `<g class="staaten ${t > 1.6 ? 'steht' : ''}" transform="scale(${KS}) translate(-750 -1000)">${ANM_KARTE.items.slice().sort((x, y) => y[3] - x[3]).map((i, n) => `<path class="staat ${CODE_LAND[i[0]] === a.land ? 'da' : ''}" style="--n:${n}" d="${i[1]}"/>`).join('')}</g>` },
+      fest: () => a.land, rein: (g, t) => g.firstChild.childNodes.forEach((n, i) => { const p = aus(von(t, 0.35 + i * 0.045, 0.85 + i * 0.045)); setz(n, { opacity: p, transform: `translate(0 ${-1290 * (1 - p)})` }); }), bild: () => `<g class="staaten" transform="scale(${KS}) translate(-750 -1000)">${ANM_KARTE.items.slice().sort((x, y) => y[3] - x[3]).map((i) => `<path class="staat ${CODE_LAND[i[0]] === a.land ? 'da' : ''}" opacity="0" d="${i[1]}"/>`).join('')}</g>` },
     fach: { bg: K, zeit: 1.1, i: () => FAECHER.indexOf(a.fach),
       idle(t) { const f = [0, 1, 5, 3], q = Math.max(0, t - 0.9) / 0.5, i = Math.floor(q) % 4, p = q % 1; const b = wurf([...block(f[i]), 20], [...block(f[(i + 1) % 4]), 20], einAus(p), 26); return b; },
       ball(t, w) { if (w < 0) return this.idle(t); const z = einAus(von(w, 0.05, 0.65)); return wurf(this.idle(t - w), a.fach === 'Mathe' ? [0, 50, 24] : [118, -112, 24], z, 40); },
@@ -182,7 +183,7 @@ function anmeldung(ab = '') {
   const FRAGEN = FOLGE.filter((k) => !S[k].voll && !(k === 'alter' && ALTER));
   const dabei = (k) => !(k === 'alter' && ALTER) && !(k === 'klasse' && !a.schule) && !(k === 'land' && a.schule === 'Uni / Hochschule') && !(k === 'datum' && (!a.fach || a.fach === 'Kein Test'));
   let seite = 'start', s = S.start, anfang = 0, wahlZeit = -1, alt = null, wechsel = 0, letzterBall = [0, 0, 20], letzterOrt = null, raf = 0, sperre = false, gespeichert = false;
-  const jetzt = () => performance.now() / 1000;
+  const jetzt = () => performance.now() / 1000 - verlust;
   const nachbar = (r) => { let i = FOLGE.indexOf(seite) + r; while (FOLGE[i] && !dabei(FOLGE[i])) i += r; return FOLGE[i]; };
   const vor = () => geh(nachbar(1));
   // Nach „Passt“ ist gespeichert, nach dem Konto gibt es kein Zurück mehr
@@ -234,13 +235,13 @@ function anmeldung(ab = '') {
   function zu(tun) {
     clearTimeout(warte); const [x, y] = letzterOrt || [innerWidth / 2, innerHeight / 2]; box.style.setProperty('--x', `${x}px`); box.style.setProperty('--y', `${y}px`);
     document.body.classList.remove('age-check'); $('#age-gate').hidden = true; tun(); box.classList.add('zu'); box.inert = true;
-    setTimeout(() => { cancelAnimationFrame(raf); raf = -1; box.remove(); }, RUHIG ? 30 : 760);
+    setTimeout(() => { cancelAnimationFrame(raf); raf = -1; box.remove(); for (const x of ['resize', 'scroll']) window.visualViewport?.removeEventListener(x, tastatur); }, RUHIG ? 30 : 760);
   }
 
   function geh(k) {
     if (!k) return; clearTimeout(warte); const nurStart = !box.isConnected;
-    if (!nurStart) { alt = { s, r: letztesR, ball: letzterOrt, art: gNeu.innerHTML, trafo: gNeu.getAttribute('transform') }; gAlt.innerHTML = alt.art; gAlt.setAttribute('transform', alt.trafo); wechsel = jetzt(); }
-    seite = k; s = S[k]; s.vorher = null; s.tipp = null; anfang = jetzt(); wahlZeit = -1; gNeu.dataset.fest = '\u0000';
+    if (!nurStart) { alt = { s, r: letztesR, ball: letzterOrt, }; gAlt.replaceChildren(...gNeu.childNodes); setz(gAlt, { transform: gNeu.getAttribute('transform') }); setz(fAlt, { fill: s.bg }); stil(eAlt, 'display', ''); wechsel = jetzt(); }
+    seite = k; s = S[k]; s.vorher = null; s.tipp = null; anfang = jetzt(); wahlZeit = -1; gNeu._fest = gNeu._html = null;
     if ((k === 'land' && a.land) || (k === 'datum' && a.datum)) wahlZeit = anfang + 0.4;
     if (k === 'name') ['nx', 'ny', 'nr'].forEach((x) => delete weich[x]);
     const bauen = () => {
@@ -258,34 +259,65 @@ function anmeldung(ab = '') {
 
   /* ---------- Zeichnen ---------- */
   const NS = 'http://www.w3.org/2000/svg', knoten = (t, at = {}, ...k) => { const n = document.createElementNS(NS, t); Object.entries(at).forEach(([x, y]) => n.setAttribute(x, y)); n.append(...k); return n; };
-  const rahmen = knoten('rect'), iris = knoten('circle'), fAlt = knoten('rect', { width: '100%', height: '100%' }), fNeu = knoten('rect', { width: '100%', height: '100%' }), gAlt = knoten('g'), gNeu = knoten('g'), rand = knoten('rect', { fill: 'none', stroke: '#2b2e38', 'stroke-width': 1.5 }), kreis = knoten('circle', { fill: Y }), drauf = knoten('g');
-  const bild = knoten('svg', { class: 'an-bild', 'aria-hidden': 'true' }, knoten('defs', {}, knoten('clipPath', { id: 'an-rahmen' }, rahmen), knoten('clipPath', { id: 'an-iris' }, iris)), knoten('g', { 'clip-path': 'url(#an-rahmen)' }, fAlt, gAlt, knoten('g', { 'clip-path': 'url(#an-iris)' }, fNeu, gNeu)), rand, kreis, drauf);
+  // Drei Ebenen, die das Handy einzeln auf der Grafikkarte bewegt: altes Bild, neues Bild, Ball. So wird beim Wechsel und beim Springen nichts neu gezeichnet
+  const ebene = (...k) => knoten('svg', { class: 'an-ebene' }, ...k), voll = (at) => knoten('rect', { width: '100%', height: '100%', ...at });
+  const fAlt = voll(), fNeu = voll(), gAlt = knoten('g'), gNeu = knoten('g'), rand = knoten('rect', { fill: 'none', stroke: '#2b2e38', 'stroke-width': 1.5, rx: 20 }), drauf = knoten('g');
+  const eAlt = ebene(fAlt, gAlt), eNeu = ebene(fNeu, gNeu), rahmen = el('div', { class: 'an-ebene' }, eAlt, eNeu), kugel = el('i', { class: 'an-kugel' });
+  const bild = el('div', { class: 'an-bild', 'aria-hidden': 'true' }, rahmen, kugel, ebene(rand, drauf));
+  // Nur schreiben, was sich geändert hat, sonst zeichnet der Browser die ganze Fläche neu
+  const setz = (n, at) => { for (const k in at) { const v = String(at[k]); if (n.getAttribute(k) !== v) n.setAttribute(k, v); } }, stil = (n, k, v) => { if (n['_' + k] !== v) { n['_' + k] = v; n.style[k] = v; } };
+  const vorlage = knoten('g');
+  function gleiche(ist, soll) {
+    if (ist.nodeName !== soll.nodeName) { ist.replaceWith(soll); return; }
+    if (ist.nodeType !== 1) { if (ist.data !== soll.data) ist.data = soll.data; return; }
+    for (const { name } of [...ist.attributes]) if (!soll.hasAttribute(name)) ist.removeAttribute(name);
+    for (const { name, value } of soll.attributes) if (ist.getAttribute(name) !== value) ist.setAttribute(name, value);
+    kinder(ist, soll);
+  }
+  function kinder(ist, soll) { const a = [...ist.childNodes], b = [...soll.childNodes]; b.forEach((n, i) => (a[i] ? gleiche(a[i], n) : ist.append(n))); a.slice(b.length).forEach((n) => n.remove()); }
+  const zeichne = (g, html) => { if (g._html === html) return; g._html = html; vorlage.innerHTML = html; kinder(g, vorlage); };
   const zurueckKnopf = el('button', { type: 'button', 'aria-label': 'Zurück', onclick: zurueck }, uiIcon('chevron-left')), balken = el('div', { class: 'an-balken', role: 'progressbar', 'aria-label': 'Fortschritt', 'aria-valuemin': 0, 'aria-valuemax': FRAGEN.length }, el('i'));
   const platz = el('div', { class: 'an-platz', onclick: (e) => { if (!s.tipp) return; const r = platz.getBoundingClientRect(), m = masstab(r); s.tipp((e.clientX - r.left - r.width / 2) / m, (e.clientY - r.top - r.height / 2) / m); } });
   const ui = el('form', { class: 'an-ui', id: 'an-form', novalidate: true, onsubmit: (e) => { e.preventDefault(); absenden(); } }), fuss = el('div', { class: 'an-fuss' });
   const box = el('div', { class: 'anm', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'an-titel' }, el('div', { class: 'an-oben' }, zurueckKnopf, balken), platz, ui, fuss);
   box.prepend(bild);
+  box.addEventListener('touchstart', () => {}, { passive: true }); // sonst zeigt Safari beim Antippen kein :active
+  // Ist die Handy-Tastatur offen, passt sich die Seite in den freien Platz darüber ein: Frage, Feld und Knopf bleiben sichtbar
+  let ortVorher = null, ortSeit = -1, platzOrt = null;
+  function tastatur() {
+    const v = window.visualViewport; if (!v || !box.isConnected) return;
+    const auf = v.scale < 1.05 && bild.clientHeight - v.height > 120 && !!document.activeElement?.matches?.('.an-feld input');
+    if (auf !== box.classList.contains('tippt')) { ortVorher = platzOrt; ortSeit = jetzt(); }
+    box.classList.toggle('tippt', auf); box.classList.toggle('eng', auf && v.height < 330);
+    box.style.setProperty('--frei', `${v.height}px`); box.style.height = auf ? `${v.height}px` : ''; box.style.top = auf ? `${v.offsetTop}px` : ''; if (auf) box.scrollTop = 0; wach();
+  }
+  for (const x of ['resize', 'scroll']) window.visualViewport?.addEventListener(x, tastatur);
+  box.addEventListener('focusout', () => setTimeout(tastatur, 60));
   const masstab = (r) => Math.min(r.width / (s.w || 358), r.height / (s.h || 330));
   let letztesR = null; const TR = 0.7;
   function male() {
     if (raf === -1) return;
+    // War das Handy kurz beschäftigt, geht die Bewegung dort weiter, wo sie war, statt zu springen
+    const echt = performance.now() / 1000, pause = letzte ? echt - letzte : 0; takt = Math.min(3, pause * 60) || 1; if (pause > 0.05) verlust += pause - 0.034; letzte = echt;
     // Der Ladebildschirm liegt noch darüber: erst danach anfangen
     if (seite === 'start' && !alt) { const b = $('#nc-boot:not(.done)'); box.classList.toggle('wartet', !!b); if (b) anfang = jetzt(); }
-    const n = jetzt(), t = RUHIG ? 6 : n - anfang, w = wahlZeit < 0 ? -1 : RUHIG ? 6 : Math.max(-1, n - wahlZeit), r = platz.getBoundingClientRect(), W0 = innerWidth, H0 = innerHeight;
-    const zR = s.voll ? [0, 0, W0, H0, 0] : [r.left, r.top, r.width, r.height, 20], p = alt ? einAus(von(n, wechsel, wechsel + TR)) : 1, R = alt && !RUHIG ? zR.map((x, i) => misch(alt.r[i], x, p)) : zR;
+    const n = jetzt(), t = RUHIG ? 6 : n - anfang, w = wahlZeit < 0 ? -1 : RUHIG ? 6 : Math.max(-1, n - wahlZeit), W0 = innerWidth, H0 = bild.clientHeight;
+    let r = platzOrt = platz.getBoundingClientRect();
+    if (ortVorher && !RUHIG) { const q = aus(von(n, ortSeit, ortSeit + 0.35)), v = ortVorher; r = { left: misch(v.left, r.left, q), top: misch(v.top, r.top, q), width: misch(v.width, r.width, q), height: misch(v.height, r.height, q) }; if (q >= 1) ortVorher = null; }
+    const zR = s.voll ? [0, 0, W0, H0, 0] : [r.left, r.top, r.width, r.height, 20], wechselt = alt && !RUHIG, p = wechselt ? einAus(von(n, wechsel, wechsel + TR)) : 1, R = wechselt ? zR.map((x, i) => misch(alt.r[i], x, p)) : zR;
     const m = masstab(r), cx = r.left + r.width / 2, cy = r.top + r.height / 2 - (s.cy || 0) * m, tr = `translate(${cx} ${cy}) scale(${m})`;
-    if (s.fest) { const f = s.fest(t); if (gNeu.dataset.fest !== f) { gNeu.dataset.fest = f; gNeu.innerHTML = s.bild(t, w); } } else gNeu.innerHTML = s.bild(t, w);
-    gNeu.setAttribute('transform', tr); fNeu.setAttribute('fill', s.bg);
+    if (s.fest) { const f = s.fest(t); if (gNeu._fest !== f) { gNeu._fest = f; zeichne(gNeu, s.bild(t, w)); } s.rein(gNeu, t); } else zeichne(gNeu, s.bild(t, w));
+    setz(gNeu, { transform: tr }); setz(fNeu, { fill: s.bg });
     // Während des Wechsels steht der Ball der neuen Seite still und der alte fliegt zu ihm
     letzterBall = s.ball(alt ? Math.max(t, TR) : t, w); let o = [cx + letzterBall[0] * m, cy + letzterBall[1] * m, letzterBall[2] * m];
-    if (alt && !RUHIG) o = wurf(alt.ball, o, p, 40);
+    if (wechselt) o = wurf(alt.ball, o, p, 40);
     letzterOrt = o; letztesR = R;
-    for (const [e, x] of [[rahmen, 0], [rand, 0.75]]) { e.setAttribute('x', R[0] + x); e.setAttribute('y', R[1] + x); e.setAttribute('width', Math.max(0, R[2] - 2 * x)); e.setAttribute('height', Math.max(0, R[3] - 2 * x)); e.setAttribute('rx', R[4]); }
-    rand.style.display = s.bg === K && !s.voll ? '' : 'none';
-    iris.setAttribute('cx', o[0]); iris.setAttribute('cy', o[1]); iris.setAttribute('r', alt && !RUHIG ? aus(von(n, wechsel + 0.1, wechsel + TR)) * Math.hypot(W0, H0) : 99999);
-    kreis.setAttribute('cx', o[0]); kreis.setAttribute('cy', o[1]); kreis.setAttribute('r', Math.max(0, o[2]));
-    if (alt) { fAlt.setAttribute('fill', alt.s.bg); gAlt.setAttribute('transform', alt.trafo); if (p >= 1 || RUHIG) { alt = null; gAlt.replaceChildren(); } }
-    drauf.innerHTML = !alt && s.drauf ? s.drauf(t, w) : ''; drauf.setAttribute('transform', tr);
+    stil(rahmen, 'clipPath', s.voll && !wechselt ? 'none' : `inset(${R[1].toFixed(1)}px ${(W0 - R[0] - R[2]).toFixed(1)}px ${(H0 - R[1] - R[3]).toFixed(1)}px ${R[0].toFixed(1)}px round ${R[4].toFixed(1)}px)`);
+    stil(eNeu, 'clipPath', wechselt ? `circle(${(aus(von(n, wechsel + 0.1, wechsel + TR)) * Math.hypot(W0, H0)).toFixed(1)}px at ${o[0].toFixed(1)}px ${o[1].toFixed(1)}px)` : 'none');
+    stil(rand, 'display', s.bg === K && !s.voll && !wechselt ? '' : 'none'); if (!wechselt) setz(rand, { x: R[0] + 0.75, y: R[1] + 0.75, width: Math.max(0, R[2] - 1.5), height: Math.max(0, R[3] - 1.5) });
+    stil(kugel, 'transform', `translate3d(${(o[0] - 48).toFixed(2)}px, ${(o[1] - 48).toFixed(2)}px, 0) scale(${(Math.max(0, o[2]) / 48).toFixed(4)})`);
+    if (alt && (p >= 1 || RUHIG)) { alt = null; gAlt.replaceChildren(); stil(eAlt, 'display', 'none'); }
+    zeichne(drauf, !alt && s.drauf ? s.drauf(t, w) : ''); setz(drauf, { transform: tr });
     raf = RUHIG ? 0 : requestAnimationFrame(male);
   }
   const wach = () => { if (RUHIG) requestAnimationFrame(male); else if (!raf) raf = requestAnimationFrame(male); };

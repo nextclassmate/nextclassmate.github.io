@@ -21,7 +21,8 @@ function ncZaehl(k, n) { const id = `${k}|${n}`; if (!ncStatsMehr() || ncGezaehl
 const ncSession = (crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`).slice(0, 36);
 // Alte Geräte-Nummern ohne Einwilligung (aus Versionen vor 2.99) entfernen
 if (!ncStatsOn()) localStorage.removeItem('schulplaner.device');
-const ncQ = []; let ncOff = false;
+// Beim Entwickeln auf dem eigenen Rechner geht nichts an den Server, sonst stehen Testfehler im Admin-Board
+const ncQ = []; let ncOff = /^(localhost|127\.|\[::1\])/.test(location.hostname);
 function ncTrack(k, n, force) {
   if (!ncStatsOn() && !force) return;
   ncQ.push({ k, n: n == null ? null : String(n).slice(0, 300), v: NC_VER, w: typeof currentView === 'string' ? currentView : '' });
@@ -126,7 +127,7 @@ function ncAskRating() {
 }
 
 /* ---------- Feedback in der App (anonym), E-Mail bleibt als Alternative ---------- */
-const ncCanSend = () => typeof accountsOn === 'function' && accountsOn();
+const ncCanSend = () => !ncOff && typeof accountsOn === 'function' && accountsOn();
 function ncFeedbackForm(dlg, mood, onDone) {
   const ta = el('textarea', { rows: 4, maxlength: 280, placeholder: mood === 'bug' ? 'Was ist passiert? Wo hast du getippt?' : 'Was sollen wir besser machen? Was fehlt dir?', class: 'nc-ta' });
   const withCrash = el('input', { type: 'checkbox', checked: true, id: 'nc-crash' });

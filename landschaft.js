@@ -1,5 +1,5 @@
 /* NextClassmate – Heute als Landschaft (Premium): Tests und Aufgaben sind Berge, der Weg nach vorn ist die Zeit.
-   Oben links auf „Heute“ schaltet man zwischen Tagesbogen und Landschaft um. Ohne Premium öffnet die Landschaft eine Vorschau:
+   Oben rechts auf „Heute“ schaltet man zwischen Uhr und Landschaft um. Ohne Premium öffnet die Landschaft eine Vorschau:
    ein Flug über eine Beispielwoche. Mit Premium (hatPremium in config.js) stehen dort die eigenen Tests und Aufgaben.
    Gezeichnet wird mit WebGL 2, ohne Bibliothek. Das Gelände wird einmal berechnet, danach bewegt sich nur die Kamera. */
 'use strict';

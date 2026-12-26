@@ -58,10 +58,10 @@ function hkJetzt(bild) {
     const titel = s.art === 'pause' ? 'Pause' : s.v, text = s.art === 'pause' ? `Danach ${s.v}${s.room ? `, ${s.room}` : ''}` : s.d.replace(/\u00a0?· /g, ', ').replace(/^bis (.*?) Uhr, (.*?)(, .*)?$/, '$2, bis $1 Uhr');
     return kachel(breit('b', `${hkUhr(mins, s.min)}${zahl(rest[0], rest[1], s.art === 'gleich' ? 'bis es losgeht' : s.art === 'pause' ? 'Pause' : 'bis zum Ende')}`), titel, text, () => (s.l ? openChange(s.l, todayIso()) : showView('timetable')));
   }
-  const sonne = `<g transform="translate(-28 -4)">${BILDER.spanisch[1].replace('M0 104H240V180H0Z', 'M0 104H400V190H0Z')}</g>`;
+  const sonne = `<g transform="translate(-28 -4)">${BILDER.spanisch[1].replace('M0 104H240V180H0Z', 'M-200 104H600V500H-200Z')}</g>`;
   if (s.art === 'ferien') return kachel(breit('s', `${sonne}${zahl(s.big, s.big === 1 ? 'Tag frei' : 'Tage frei').replace('y="98"', 'y="84"').replace('y="128"', 'y="140"')}`), s.v, s.d, () => showView('homework'));
   if (s.art === 'leer') return kachel(breit('b', `<g transform="translate(60 -4)">${BILDER.foto[1]}</g>`), 'Stundenplan eintragen', 'Am schnellsten mit einem Foto', () => showView('timetable'));
-  return kachel(mins >= 1080 || s.art === 'aus' && mins >= 960 ? breit('s', `<g transform="translate(60 -2)">${BILDER.morgen[1]}</g>`) : breit('s', `<g transform="translate(60 -4)">${BILDER.spanisch[1].replace('M0 104H240V180H0Z', 'M-70 104H330V190H-70Z')}</g>`), s.v, s.d, () => showView('timetable'));
+  return kachel(mins >= 1080 || s.art === 'aus' && mins >= 960 ? breit('s', `<g transform="translate(60 -2)">${BILDER.morgen[1]}</g>`) : breit('s', `<g transform="translate(60 -4)">${BILDER.spanisch[1].replace('M0 104H240V180H0Z', 'M-300 104H600V500H-300Z')}</g>`), s.v, s.d, () => showView('timetable'));
 }
 
 /* ---------- Kleine Kacheln ---------- */

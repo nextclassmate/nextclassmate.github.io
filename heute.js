@@ -53,7 +53,7 @@ function dayStatus(now) {
   const tag = held.map((l) => ({ n: subj(l), a: T(l)[0], b: T(l)[1] }));
   const cur = held.find((l) => { const [a, b] = T(l); return mins >= a && mins < b; });
   const next = held.find((l) => T(l)[0] > mins);
-  // Was danach kommt, für die Zeile unter dem Tagesbogen
+  // Was danach kommt, für die Zeile unter der Uhr
   const kurz = (l) => l && { l, v: subj(l), room: room(l), start: T(l)[2] };
   const dann = kurz(cur ? next : held[held.indexOf(next) + 1]);
   if (cur) {

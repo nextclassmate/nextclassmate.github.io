@@ -473,8 +473,8 @@ function lessonLabel(l) {
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 function applyTheme() {
   const t = state.settings.theme;
-  // „Heute“ ist immer dunkel, damit der Tagesbogen leuchtet; alle anderen Seiten folgen der Einstellung
-  const heute = currentView === 'today' && !document.body.classList.contains('logged-out');
+  // Nur die Landschaft auf „Heute“ ist immer dunkel, alles andere folgt der Einstellung
+  const heute = currentView === 'today' && Object.keys(state.timetable).length > 0 && typeof lsAn === 'function' && lsAn() && !document.body.classList.contains('logged-out');
   const dark = heute || t === 'dark' || (t === 'auto' && darkQuery.matches);
   document.documentElement.classList.toggle('nacht', heute);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';

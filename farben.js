@@ -24,7 +24,7 @@ function fbSicher(l, schritt, c, h, flaechen, soll) {
 }
 
 /* ---------- Alle Werte für eine Farbe ---------- */
-// art: hell, dunkel oder nacht („Heute“)
+// art: hell, dunkel oder nacht („Heute“ mit Landschaft)
 function farbWerte({ h, c, g }, art) {
   const grau = c < 0.02, w = {};
   if (g) {
@@ -73,17 +73,14 @@ const fbTupfer = (h, c) => (c < 0.02 ? '#17191c' : fbHex(0.66, c, h));
 
 // Zwei kleine Seiten aus der App, damit man die Farbe sieht, bevor sie überall gilt
 function fbMuster() {
-  const bogen = el('div', { class: 'fb-bogen' });
-  bogen.innerHTML = `<svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke-width="11"><path class="bahn" d="M24 96A51 51 0 1 1 96 96"/><path class="voll" pathLength="100" stroke-dasharray="62 200" d="M24 96A51 51 0 1 1 96 96"/></g><g fill="none" stroke-width="4"><path class="bahn zwei" d="M34 86A37 37 0 1 1 86 86"/><path class="zwei" pathLength="100" stroke-dasharray="40 200" d="M34 86A37 37 0 1 1 86 86"/></g></svg>`;
-  bogen.append(el('b', {}, '23'));
   const leiste = () => el('div', { class: 'fb-leiste' }, uiIcon('house'), uiIcon('library'), el('i', {}), uiIcon('calendar-days'));
-  const nacht = el('div', { class: 'fb-seite' }, el('b', {}, 'Heute'), bogen, el('div', { class: 'fb-karte' }, el('span', {}, 'Mathe'), el('small', {}, 'morgen')), leiste());
+  const heute = el('div', { class: 'fb-seite' }, el('p', { class: 'fb-satz' }, el('s', {}, 'Bio'), ', ', el('b', {}, 'Mathe'), ' und Kunst.'), el('div', { class: 'fb-karte' }, el('span', {}, 'Englisch'), el('small', {}, 'heute')), el('div', { class: 'fb-karte' }, el('span', {}, 'Mathe'), el('small', {}, 'morgen')), leiste());
   const tag = el('div', { class: 'fb-seite' }, el('b', {}, 'Lernen'), el('div', { class: 'fb-feld' }, el('span', {}, 'Weiterüben'), el('i', {})), el('div', { class: 'fb-karte' }, el('span', {}, 'Bio'), el('small', {}, '12 Karten')), el('div', { class: 'fb-karte' }, el('span', {}, 'Englisch'), el('small', {}, '8 Karten')), leiste());
-  const box = el('div', { class: 'fb-muster', 'aria-hidden': 'true' }, nacht, tag);
+  const box = el('div', { class: 'fb-muster', 'aria-hidden': 'true' }, heute, tag);
   return [box, (e) => {
-    const t = state.settings.theme, dunkel = t === 'dark' || (t === 'auto' && darkQuery.matches), text = { nacht: '#ffffff', dunkel: '#eceef0', hell: '#17191c' };
-    for (const [seite, art] of [[nacht, 'nacht'], [tag, dunkel ? 'dunkel' : 'hell']]) {
-      const w = { ...farbWerte({ ...e, g: true }, art), ...(e.g ? {} : { hell: { '--bg': '#f5f6f7', '--card': '#ffffff', '--muted': '#686e76' }, dunkel: { '--bg': '#111214', '--card': '#1a1c1f', '--muted': '#9ea4ac' }, nacht: { '--bg': '#07080c', '--card': '#10131b', '--muted': '#9ba3b4' } }[art]), ...farbWerte(e, art), '--text': text[art] };
+    const t = state.settings.theme, dunkel = t === 'dark' || (t === 'auto' && darkQuery.matches), text = { dunkel: '#eceef0', hell: '#17191c' }, art = dunkel ? 'dunkel' : 'hell';
+    for (const seite of [heute, tag]) {
+      const w = { ...farbWerte({ ...e, g: true }, art), ...(e.g ? {} : { hell: { '--bg': '#f5f6f7', '--card': '#ffffff', '--muted': '#686e76' }, dunkel: { '--bg': '#111214', '--card': '#1a1c1f', '--muted': '#9ea4ac' } }[art]), ...farbWerte(e, art), '--text': text[art] };
       for (const [n, v] of Object.entries(w)) seite.style.setProperty(n, v);
     }
   }];

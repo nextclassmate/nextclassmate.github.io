@@ -1,5 +1,5 @@
 /* NextClassmate – Heute als Landschaft (Premium): Tests und Aufgaben sind Berge, der Weg nach vorn ist die Zeit.
-   Oben links auf „Heute“ schaltet man zwischen Tagesbogen und Landschaft um. Ohne Premium öffnet die Landschaft eine Vorschau:
+   Im Kopf von „Heute“ schaltet man zwischen Satz und Landschaft um. Ohne Premium öffnet die Landschaft eine Vorschau:
    ein Flug über eine Beispielwoche. Mit Premium (hatPremium in config.js) stehen dort die eigenen Tests und Aufgaben.
    Gezeichnet wird mit WebGL 2, ohne Bibliothek. Das Gelände wird einmal berechnet, danach bewegt sich nur die Kamera. */
 'use strict';
@@ -231,13 +231,12 @@ function lsAuswahl(aktiv, tun) {
   return el('div', { class: 'ls-auswahl', role: 'group', 'aria-label': 'Landschaft' }, Object.entries(LS_WELTEN).map(([k, w]) => el('button', { type: 'button', class: `ls-${k}`, 'aria-pressed': String(k === aktiv), onclick: () => tun(k) }, el('span', {}, w.name))));
 }
 
-/* ---------- Umschalter oben links auf „Heute“ ---------- */
+/* ---------- Umschalter im Kopf von „Heute“ ---------- */
 const lsAn = () => MIT_PREMIUM && hatPremium() && state.settings.heuteBild === 'land';
 function lsWahl() {
-  const an = lsAn(), bogen = el('i', { class: 'ls-bogen' }), knopf = (aktiv, name, inhalt, tun) => el('button', { type: 'button', 'aria-pressed': String(aktiv), 'aria-label': name, title: name, onclick: tun }, inhalt);
-  bogen.innerHTML = `<svg viewBox="0 0 300 262">${bogenBahn(128, [[1, 1], [1, 1], [1, 1], [1, 0], [1, 0]], 12, 'r1')}</svg>`;
+  const an = lsAn(), knopf = (aktiv, name, inhalt, tun) => el('button', { type: 'button', 'aria-pressed': String(aktiv), 'aria-label': name, title: name, onclick: tun }, inhalt);
   const setz = (v) => { if (v) state.settings.heuteBild = v; else delete state.settings.heuteBild; save(); renderToday(); $('.ls-schalter [aria-pressed="true"]')?.focus({ preventScroll: true }); };
-  return el('div', { class: 'ls-schalter', role: 'group', 'aria-label': 'Ansicht' }, knopf(!an, 'Tagesbogen', bogen, () => an && setz('')),
+  return el('div', { class: 'ls-schalter', role: 'group', 'aria-label': 'Ansicht' }, knopf(!an, 'Dein Tag als Satz', el('i', { class: 'ls-satz' }, 'Aa'), () => an && setz('')),
     knopf(an, hatPremium() ? 'Landschaft' : 'Landschaft, kommt mit Premium', [el('i', { class: `ls-bildchen ls-${lsArt()}` }), !hatPremium() && pmZeichen(true)].filter(Boolean), () => (hatPremium() ? !an && setz('land') : lsVorschau())));
 }
 

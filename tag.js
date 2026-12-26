@@ -1,7 +1,10 @@
-/* NextClassmate – der Kopf von „Heute“: der Tagesbogen für Schultag, Aufgaben und Lernzeit, darunter die Werte und die nächste Stunde.
+/* NextClassmate – der Kopf von „Heute“: der Tag als Satz, der sich selbst durchstreicht. Mit Premium steht dort auf Wunsch die Landschaft (landschaft.js).
    Alle Angaben zum Tag kommen aus tagBild(). */
 'use strict';
 
+const ZAHLWORT = ['null', 'eine', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf'];
+const zahlwort = (n) => ZAHLWORT[n] || String(n);
+const aufgabenWort = (n) => `${zahlwort(n)} ${n === 1 ? 'Aufgabe' : 'Aufgaben'}`;
 // Restzeit: unter 100 Minuten als Minuten, sonst als Stunden wie 2:15
 const restZeit = (m) => (m < 100 ? [String(m), m === 1 ? 'Minute' : 'Minuten'] : [`${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`, 'Stunden']);
 
@@ -12,14 +15,12 @@ function tagBild(now, offen) {
   // Gleiche Fächer direkt hintereinander zählen als ein Block
   (s.tag || []).forEach((x) => { const v = tag[tag.length - 1]; if (v && sameSubject(v.n, x.n)) v.b = x.b; else tag.push({ ...x }); });
   tag.forEach((x) => { x.war = mins >= x.b; x.jetzt = !x.war && mins >= x.a && s.art !== 'gleich'; x.p = x.war ? 1 : Math.max(0, (mins - x.a) / (x.b - x.a)); });
-  // In der Pause und vor der Schule ist schon die nächste Stunde hervorgehoben
-  if (['gleich', 'pause'].includes(s.art) && !tag.some((x) => x.jetzt)) { const n = tag.find((x) => !x.war); if (n) n.jetzt = true; }
   const ende = tag.length ? tag[tag.length - 1].b : 0;
   return { s, tag, offen, ende, mins, bis: ende - Math.max(mins, tag[0]?.a || 0), rest: s.min != null ? restZeit(s.min) : null };
 }
-const LERNZIEL = 25; // Minuten am Tag für die inneren Striche, so lang wie eine Fokus-Runde
+const LERNZIEL = 25; // Minuten am Tag, so lang wie eine Fokus-Runde
 
-/* ---------- Tagesbogen: Schultag, Aufgaben, Lernzeit ---------- */
+/* ---------- Unter der Landschaft: Schultag, Aufgaben, Lernzeit ---------- */
 function ringWerte(t, aufgaben) {
   const { s, tag, ende, mins } = t, a = tag[0]?.a || 0, fertig = aufgaben.length - t.offen, min = (state.stats[todayIso()] || {}).focusMin || 0;
   const teil = tag.length ? Math.min(1, Math.max(0, (mins - a) / (ende - a))) : 0, tage = s.art === 'ferien' ? daysBetween(s.hol.start, s.hol.end) + 1 : 0;
@@ -35,27 +36,6 @@ function ringMitte({ s, offen, rest }) {
   if (s.art === 'leer') return [null, 'Hallo', state.profile?.name || ''];
   return offen ? [String(offen), offen === 1 ? 'Aufgabe' : 'Aufgaben', 'offen'] : [null, 'Alles', 'erledigt'];
 }
-/* Der Tagesbogen ist unten offen und besteht aus Stücken: außen eins pro Schulstunde, in der Mitte eins pro Aufgabe, innen ein Strich pro Lernminute.
-   Er ist bewusst eigenständig gestaltet. Geschlossene Ringe ineinander gehören zu Apples Fitness-App und dürfen laut deren Richtlinien nicht nachgebaut werden. */
-const BOGEN = 270;
-const bogenOrt = (r, g) => { const w = (g + 135) * Math.PI / 180; return `${(150 + r * Math.cos(w)).toFixed(2)} ${(150 + r * Math.sin(w)).toFixed(2)}`; };
-const bogenStueck = (r, a, b) => `M${bogenOrt(r, a)}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${bogenOrt(r, b)}`;
-// teile: [Länge, gefüllt 0 bis 1]; die Lücken sind auf jeder Bahn gleich breit
-function bogenBahn(r, teile, luecke, klasse) {
-  const summe = teile.reduce((s, x) => s + x[0], 0), frei = BOGEN - luecke * (teile.length - 1);
-  let g = 0;
-  return `<g class="${klasse}">${teile.map(([l, p], i) => { const a = g, b = g + frei * l / summe; g = b + luecke; const d = bogenStueck(r, a, b);
-    return `<path class="bahn" d="${d}"/>${p > 0 ? `<path class="an" style="--n:${(a / BOGEN).toFixed(2)}" d="${p < 1 ? bogenStueck(r, a, a + Math.max(1.5, (b - a) * p)) : d}"/>` : ''}`; }).join('')}</g>`;
-}
-function kopfRinge(t, werte, aufgaben) {
-  const [gross, zeile1, zeile2] = ringMitte(t), [tag, auf, lern] = werte;
-  const ring = el('div', { class: 'hk-ring', role: 'img', 'aria-label': [gross, zeile1, zeile2].filter(Boolean).join(' ') });
-  const stunden = t.tag.length ? t.tag.map((x) => [x.b - x.a, x.p]) : [[1, tag.p]], n = Math.min(14, aufgaben.length), fertig = Math.round(auf.p * n);
-  const striche = Array.from({ length: LERNZIEL }, (_, i) => { const g = i * BOGEN / (LERNZIEL - 1), an = i < Math.round(lern.p * LERNZIEL); return `<path class="${an ? 'an' : 'bahn'}" ${an ? `style="--n:${(i / LERNZIEL).toFixed(2)}"` : ''} d="M${bogenOrt(92, g)}L${bogenOrt(101, g)}"/>`; }).join('');
-  ring.innerHTML = `<svg viewBox="0 0 300 262">${bogenBahn(136, stunden, 3, 'r1')}${bogenBahn(114, n ? Array.from({ length: n }, (_, i) => [1, i < fertig ? 1 : 0]) : [[1, 0]], 3.5, 'r2')}<g class="r3">${striche}</g></svg>`;
-  ring.append(el('p', { class: t.s.art === 'leer' ? 'gruss' : '' }, gross ? el('b', { class: gross.length > 3 ? 'lang' : '' }, gross) : t.s.art !== 'leer' && uiIcon('check'), el('span', {}, zeile1), zeile2 && el('span', { class: zeile2.length > 13 ? 'klein' : '' }, zeile2)));
-  return ring;
-}
 // Darunter steht, was als Nächstes kommt
 function kopfDanach({ s, ende }) {
   if (s.art === 'leer') return el('button', { type: 'button', class: 'btn primary hk-knopf', onclick: () => showView('timetable') }, 'Stundenplan eintragen');
@@ -67,11 +47,34 @@ function kopfDanach({ s, ende }) {
   return s.d ? el('p', { class: 'hk-satz' }, s.art === 'ferien' ? `${s.v}. ${s.d}` : s.d) : null;
 }
 
-/* ---------- Zeichnen ---------- */
-function kopfBauen(bild, aufgaben, neben) {
-  const werte = ringWerte(bild, aufgaben);
-  return el('div', { class: 'hk' }, kopfRinge(bild, werte, aufgaben), kopfText(bild, werte, neben, 'hk-rechts'));
+/* ---------- Der Tag als Satz ---------- */
+const langesWort = (x) => Math.max(...String(x || '').split(/[\s-]+/).map((w) => w.length));
+// Das markierte Wort und das Satzzeichen dahinter bleiben in einer Zeile
+const fest = (wort, danach) => el('span', { class: 'hs-fest' }, wort, danach);
+function kopfSatz(t) {
+  const { s, tag, offen, rest } = t, marke = (x, danach = '') => fest(el('span', { class: 'hs-wort jetzt', style: '--p:0' }, x), danach);
+  let satz, stand = s.d;
+  if (['stunde', 'pause', 'gleich'].includes(s.art)) {
+    satz = tag.flatMap((x, i) => {
+      const wort = el(x.jetzt ? 'button' : 'span', { class: `hs-wort ${x.jetzt ? 'jetzt' : x.war ? 'war' : ''}`, style: `--p:${x.p};--n:${i}`, ...(x.jetzt && s.l ? { type: 'button', title: 'Ausfall oder Vertretung eintragen', onclick: () => openChange(s.l, todayIso()) } : {}) }, x.n);
+      const danach = i < tag.length - 2 ? ',' : i === tag.length - 2 ? '' : '.';
+      return [x.jetzt ? fest(wort, danach) : wort, x.jetzt ? '' : danach, i === tag.length - 2 ? ' und ' : ' '];
+    });
+    satz.push(offen ? `Dann noch ${aufgabenWort(offen)}.` : 'Dann hast du frei.');
+    stand = s.art === 'stunde' ? `Noch ${rest.join(' ')}, ${s.d}` : s.art === 'pause' ? `Noch ${rest.join(' ')} Pause. ${s.d} mit ${s.v}.` : `${s.v} beginnt in ${rest.join(' ')}, ${s.d}`;
+  } else if (s.art === 'ferien') satz = [marke(s.v, '.'), ' ', s.big === 1 ? 'Heute ist der letzte freie Tag.' : `Noch ${zahlwort(s.big)} Tage frei.`];
+  else if (s.art === 'leer') { satz = [`Hallo${state.profile?.name ? ` ${state.profile.name}` : ''}. Womit fangen wir `, marke('heute'), ' an?']; stand = ''; }
+  else {
+    const vorn = s.art === 'aus' ? 'Schule geschafft. ' : /fällt aus/.test(s.v) ? 'Heute fällt alles aus. ' : `${new Date().toLocaleDateString('de-DE', { weekday: 'long' })}, kein Unterricht. `;
+    satz = offen ? [vorn, 'Noch ', marke(aufgabenWort(offen), '.')] : [vorn, 'Du hast ', marke('frei', '.')];
+  }
+  const texte = satz.map((x) => (typeof x === 'string' ? x : x.textContent)), lang = texte.join('').length;
+  // Das längste Wort muss in eine Zeile passen, sonst wird der ganze Satz etwas kleiner
+  const breit = Math.max(...satz.map((x, i) => (x.className === 'hs-fest' ? texte[i].length + 0.5 : langesWort(texte[i]))));
+  return [el('p', { class: `hs-satz ${lang > 135 ? 'eng2' : lang > 90 ? 'eng' : ''}`, style: `--w:${breit}` }, satz), stand && el('p', { class: 'hs-stand' }, stand), s.art === 'leer' && el('button', { type: 'button', class: 'hs-knopf', onclick: () => showView('timetable') }, 'Stundenplan eintragen')];
 }
+
+/* ---------- Zeichnen ---------- */
 // Mit Namen „Hallo Lina“, sonst passend zur Uhrzeit
 function hallo(mins) {
   const name = (state.profile?.name || '').trim();
@@ -87,14 +90,14 @@ function renderHero(now, aufgaben) {
   const week = weekOf(now), wx = weatherNow(); loadWeather();
   $('#view-title').textContent = now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
   const neben = [week && `${week}-Woche`, wx && `${wx.temp}°, ${wx.text}${wx.rain >= 60 ? ', Regenjacke mitnehmen' : ''}`].filter(Boolean).join(' · ');
-  const bild = tagBild(now, aufgaben.filter((x) => !x.fertig).length), mitWahl = MIT_PREMIUM && typeof premiumAuf === 'function' && bild.s.art !== 'leer', k = mitWahl && lsAn() ? el('div', {}, lsKopf(bild, aufgaben), kopfText(bild, ringWerte(bild, aufgaben), neben, 'hk ls-rest')) : kopfBauen(bild, aufgaben, neben);
+  const bild = tagBild(now, aufgaben.filter((x) => !x.fertig).length), land = typeof lsAn === 'function' && lsAn() && bild.s.art !== 'leer', wahl = MIT_PREMIUM && typeof lsWahl === 'function' && bild.s.art !== 'leer' && lsWahl();
+  const k = land ? el('div', {}, wahl, lsKopf(bild, aufgaben), kopfText(bild, ringWerte(bild, aufgaben), neben, 'hk ls-rest')) : el('div', { class: 'hs' }, neben && el('p', { class: 'hs-neben' }, neben), kopfSatz(bild), wahl);
   if (kopfNeu && !document.body.classList.contains('logged-out')) { k.classList.add('los'); kopfNeu = false; }
-  // Oben links wählt man zwischen Tagesbogen und Landschaft (landschaft.js)
-  $('#today-hero').replaceChildren(...[mitWahl && lsWahl(), k].filter(Boolean));
-  tagLeiste();
+  $('#today-hero').replaceChildren(k);
+  if (document.documentElement.classList.contains('nacht') !== land) applyTheme(); else tagLeiste();
 }
-// Die Browserleiste hat die Farbe der Seite darunter
+// Die Browserleiste nimmt auf „Heute“ die Farbe des Kopfs an, sonst die der Seite darunter
 function tagLeiste() {
-  const dunkel = document.documentElement.dataset.theme === 'dark';
-  $('meta[name="theme-color"]').setAttribute('content', document.documentElement.style.getPropertyValue('--bg') || (document.documentElement.classList.contains('nacht') ? '#07080c' : dunkel ? '#111214' : '#f5f6f7'));
+  const w = document.documentElement, f = (n) => getComputedStyle(w).getPropertyValue(n).trim(), satz = currentView === 'today' && !document.body.classList.contains('logged-out') && !w.classList.contains('nacht') && matchMedia('(max-width: 899px)').matches;
+  $('meta[name="theme-color"]').setAttribute('content', (satz && f('--feld')) || f('--bg') || '#f5f6f7');
 }

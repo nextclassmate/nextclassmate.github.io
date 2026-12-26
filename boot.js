@@ -4,6 +4,14 @@
    auskommt – so kann eingeschleuster Code im Ernstfall nicht ausgeführt werden. */
 window.ncBootT0 = Date.now();
 
+/* Schutz vor Einbettung in fremde Seiten (Clickjacking): In einem Rahmen startet die App nicht und bleibt leer.
+   Der passende Header (frame-ancestors) lässt sich bei GitHub Pages nicht setzen, im <meta> ignorieren ihn die Browser. */
+if (window.top !== window.self) {
+  document.documentElement.hidden = true;
+  window.stop();
+  throw new Error('NextClassmate läuft nicht in einem fremden Rahmen');
+}
+
 /* iPhone und iPad vergrößern beim Antippen eines Feldes die ganze Seite und merken sich das. Dann lässt sich alles hin- und herschieben.
    maximum-scale=1 verhindert das und setzt eine alte Vergrößerung zurück. In Safari geht Zoomen mit zwei Fingern weiterhin. */
 (function () {

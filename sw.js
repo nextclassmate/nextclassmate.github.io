@@ -251,6 +251,7 @@ const SHELL = [
   './vendor/flags/TwemojiCountryFlags.woff2',
   './rechtliches.html',
   './umzug.html',
+  './umzug.js?v=1',
   './manifest.webmanifest',
   './icons/blau-192.png',
   './icons/blau-512.png',

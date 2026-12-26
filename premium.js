@@ -10,10 +10,7 @@ function pmHeft() {
     ${karte(20, 'apple', 'Apfel', 0)}${karte(80, 'house', 'Haus', 1)}${karte(140, 'bread', 'Brot', 2)}`;
 }
 function pmSzenen() {
-  return `<defs><linearGradient id="pmN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081028"/><stop offset="1" stop-color="#1b3a5c"/></linearGradient><linearGradient id="pmL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dffc8" stop-opacity="0"/><stop offset=".75" stop-color="#4be3a4" stop-opacity=".75"/><stop offset="1" stop-color="#4be3a4" stop-opacity="0"/></linearGradient></defs>
-    <rect width="400" height="210" fill="url(#pmN)"/>${[[30, 24], [84, 52], [140, 18], [206, 40], [262, 14], [318, 46], [372, 22], [352, 78], [52, 84]].map(([x, y]) => `<circle class="stern" cx="${x}" cy="${y}" r="1.6"/>`).join('')}
-    <path class="licht" fill="url(#pmL)" d="M-20 20C60 60 120 -10 200 30S340 60 420 10V110C340 150 280 90 200 122S60 140 -20 110Z"/><path class="licht zwei" fill="url(#pmL)" d="M-20 50C70 20 150 70 230 40S350 20 420 60V130C340 100 260 150 190 124S50 100 -20 140Z"/>
-    <path class="berg" d="M0 210V150L58 104L104 146L164 88L232 156L286 112L344 158L400 122V210Z"/><path class="berg vorn" d="M0 210V182L90 156L180 186L270 160L400 190V210Z"/>`;
+  return '<image href="img/fokus/polarlicht.webp" width="400" height="210" preserveAspectRatio="xMidYMid slice"/>';
 }
 function pmMonat() {
   const m = [0, 2, 1, 3, 0, 0, 1, 2, 3, 1, 2, 0, 1, 0, 3, 2, 4, 2, 1, 0, 2, 1, 3, 2, 4, 3, 0, 1], f = ['Oktober', 'November', 'Dezember'], l = [92, 64, 38];

@@ -18,7 +18,7 @@ const W_MAP = [[/mathe|algebra|geometrie/, 'mathe'], [/deutsch|literatur/, 'deut
   [/gesch/, 'geschichte'], [/geo|erdk/, 'geo'], [/wirtschaft|bwl|vwl|recht|rechnungs/, 'wirtschaft'], [/polit|sozial|sowi|gemeinsch|gesellschaft/, 'politik'], [/philo/, 'philosophie'], [/reli|ethik|werte/, 'religion'], [/psych|pädag|paedag/, 'psychologie'], [/kunst/, 'kunst'], [/musik/, 'music'], [/sport/, 'sport']];
 const fachOf = (name) => (W_MAP.find(([re]) => re.test(String(name || '').toLowerCase())) || [])[1] || null;
 const wName = (id) => W_FAECHER[id] || id;
-const wBild = (id, cls = '') => biBild(biFach(id), `klein ${cls}`);
+const wBild = (id, cls = '') => fachZeichen(wName(id), cls);
 const wLevel = (a) => (a.v >= 11 ? 'Oberstufe' : a.z >= 11 ? `Klasse ${a.v} bis Oberstufe` : a.v === a.z ? `Klasse ${a.v}` : `Klasse ${a.v} bis ${a.z}`);
 const wPl = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 
@@ -96,12 +96,12 @@ function wStart() {
   const w = wData(), last = w.zuletzt.map(wFind).filter(Boolean).slice(0, 3), merk = w.merk.map(wFind).filter(Boolean), tipps = drVorschlaege().slice(0, 3);
   const n = (f) => wk.index.filter((a) => a.f === f).length;
   const mine = [...new Set(Object.keys(state.subjects || {}).map(fachOf).filter(Boolean))], zeig = mine.length ? mine : ['mathe', 'deutsch', 'englisch', 'bio', 'geschichte', 'physik'];
-  const tile = (f) => biKachel(biFach(f), wName(f), wPl(n(f), 'Thema', 'Themen'), `#wissen/${f}`);
+  const tile = (f) => el('a', { class: 'w-tile', href: `#wissen/${f}` }, wBild(f), el('b', {}, wName(f)), el('span', {}, wPl(n(f), 'Thema', 'Themen')));
   const test = typeof ltKarte === 'function'; // „Wie lernst du?“: vor dem ersten Test weiter oben, danach unten bei „Lernen lernen“
   return [
     el('button', { class: 'w-search', onclick: () => sucheAuf() }, uiIcon('search'), el('span', {}, 'Was möchtest du verstehen?')),
     schnellKarte(),
-    wHead(mine.length ? 'Deine Fächer' : 'Fächer', el('a', { class: 'nc-more', href: '#wissen/alle' }, 'Alle Fächer')), el('div', { class: 'bi-drei' }, zeig.map(tile)),
+    wHead(mine.length ? 'Deine Fächer' : 'Fächer', el('a', { class: 'nc-more', href: '#wissen/alle' }, 'Alle Fächer')), el('div', { class: 'w-tiles' }, zeig.map(tile)),
     test && !ltLaden() && ltKarte(),
     ...(tipps.length ? [wHead('Vorschläge für dich'), el('div', { class: 'w-tipps' }, tipps.map(([a, grund]) => el('a', { class: 'w-tipp', href: `#wissen/${a.f}/${a.i}` }, wBild(a.f), el('span', {}, el('em', {}, grund), el('b', {}, a.t), el('small', {}, `${wName(a.f)}, ${wLevel(a)}`)))))] : []),
     ...(last.length ? [wHead('Zuletzt gelesen'), el('div', { class: 'w-list' }, last.map((a) => wRow(a, { fach: true })))] : []),

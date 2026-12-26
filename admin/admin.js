@@ -57,7 +57,7 @@ async function zugang() {
 async function abmelden(text = '') {
   const s = sitzung();
   localStorage.removeItem(SITZUNG);
-  daten = null;
+  daten = null; widgetSkript = ''; widgetText = ''; pushText = '';
   $('inhalt').replaceChildren();
   $('board').hidden = true; $('tor').hidden = false;
   $('tor-fehler').textContent = text;
@@ -284,6 +284,7 @@ const SEITEN = {
   feedback: { name: 'Feedback', icon: 'message-square', c: '#e07b12', anzahl: () => daten.feedback.length, bau: () => eintraege('Feedback aus der App', daten.feedback, (f) => [el('p', {}, f.text), el('small', {}, `${lang(f.tag)} · ${bereich(f.bereich)} · Version ${f.version || '?'}`)], 'Noch kein Feedback. Es kommt ohne Namen an.') },
   fehler: { name: 'Fehler', icon: 'bug', c: '#7c4ddb', anzahl: () => daten.fehler.length, bau: () => eintraege(`Fehler in den letzten ${tage} Tagen`, daten.fehler, (f) => [el('code', {}, f.text), el('small', {}, `${f.anzahl}-mal · zuletzt ${lang(f.zuletzt)} · Version ${f.version || '?'}`)], 'Keine Fehler in diesem Zeitraum.') },
   meldungen: { name: 'Meldungen', icon: 'flag', c: '#d92d45', anzahl: () => daten.meldungen.length, bau: () => eintraege('Gemeldete Beiträge', daten.meldungen, (m) => [el('p', {}, el('b', {}, m.grund), m.notiz ? `: ${m.notiz}` : ''), el('p', {}, `„${m.text || ''}“ von ${m.von || 'unbekannt'}`), el('small', {}, lang(m.tag))], 'Keine Meldungen. Die Klasse mit dem Chat ist in der App gerade ausgeblendet.') },
+  handy: { name: 'Aufs Handy', icon: 'smartphone', c: '#0f8a5f', bau: () => el('div', {}, pushKachel(), widgetSeite()) },
 };
 const eintraege = (titel, liste, zeile, nichts) => kachel('grau', titel, null, liste.length ? el('ul', { class: 'eintraege' }, liste.map((x) => el('li', {}, zeile(x)))) : leer(nichts));
 function nutzerSeite() {
@@ -307,6 +308,94 @@ function nutzungSeite() {
     kachel('grau', 'Angetippte Premium-Funktionen', null, !daten.premium_was ? leer(SQL_ALT) : daten.premium_was.length ? tabelle(['Funktion', 'Geräte'], daten.premium_was.map((x) => [PREMIUM_NAME[x.name] || grossAnfang(x.name), de(x.geraete)])) : leer('Noch keine Zahlen. Gezählt wird erst ab Version 8.6 und nur mit Zustimmung.')),
     kachel('grau', 'Technik', null, tabelle(['App-Version', 'Geräte'], daten.versionen.map((v) => [v.name, de(v.geraete)])), el('p', { class: 'fuss' }, `Die Datenbank ist ${de(daten.speicher / 1048576)} MB groß.`))),
   el('p', { class: 'hinweis' }, 'Bereiche, Lernzettel, Premium-Funktionen, Geräte und Versionen zählen nur Geräte, die in der App der Statistik zugestimmt haben. In Wirklichkeit sind es also mehr. Unter 16-Jährige werden nie gezählt.'));
+}
+
+/* ---------- Push-Nachrichten ---------- */
+let pushText = '', pushAbo = null;
+const kannPush = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const bytes = (b64) => Uint8Array.from(atob(b64.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+if (kannPush) {
+  navigator.serviceWorker.register('sw.js').then((r) => r.pushManager.getSubscription()).then((a) => { pushAbo = a; if (daten) zeichnen(); }).catch(() => {});
+}
+// Ruft die Edge Function. Ohne Anmeldung, genau wie die Datenbank es später macht: Klappt es hier, klappt es auch dort.
+async function pushFunktion() {
+  try { return (await server('/functions/v1/admin-push', {})).oeffentlich; }
+  catch (e) {
+    throw new Error(e.status === 404 || e.code === 'offline' ? 'Die Funktion „admin-push“ fehlt noch in Supabase.' : e.status === 401 ? 'Schalte bei der Funktion „admin-push“ in Supabase noch „Verify JWT“ aus.' : 'Die Funktion „admin-push“ antwortet nicht richtig. Versuch es gleich nochmal.');
+  }
+}
+async function pushAn(knopf) {
+  knopf.disabled = true; pushText = '';
+  try {
+    // Safari zeigt die Erlaubnis-Frage nur direkt nach dem Tippen, deshalb kommt sie zuerst
+    if (await Notification.requestPermission() !== 'granted') throw new Error('Mitteilungen sind nicht erlaubt. Du kannst sie in den Einstellungen vom iPhone unter „NC Admin“ einschalten.');
+    const schluessel = await pushFunktion();
+    await navigator.serviceWorker.register('sw.js');
+    const reg = await navigator.serviceWorker.ready;
+    const abo = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(schluessel) });
+    await server('/rest/v1/rpc/admin_push_an', { abo: abo.toJSON() }, await zugang());
+    pushAbo = abo; daten.push.geraete ||= 1;
+    await pushFunktion();
+    pushText = 'Push ist an. Gleich kommt eine Nachricht zur Probe.';
+  } catch (e) { pushText = e instanceof ServerFehler || e instanceof DOMException ? 'Das hat nicht geklappt. Versuch es gleich nochmal.' : e.message; }
+  zeichnen();
+}
+async function pushAus(knopf) {
+  knopf.disabled = true;
+  try {
+    await server('/rest/v1/rpc/admin_push_aus', { ziel: pushAbo.endpoint }, await zugang());
+    await pushAbo.unsubscribe(); pushAbo = null; pushText = 'Push ist auf diesem Gerät aus.';
+  } catch (e) { pushText = 'Das Ausschalten hat nicht geklappt. Versuch es gleich nochmal.'; }
+  zeichnen();
+}
+function pushKachel() {
+  const inhalt = daten.push === undefined ? leer(SQL_ALT)
+    : !kannPush ? leer('Auf dem iPhone geht das nur in der App vom Homebildschirm: Öffne diese Seite in Safari, tipp auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Öffne das neue Symbol „NC Admin“, melde dich dort an und komm hierher zurück.')
+      : el('div', {}, el('p', {}, 'Du bekommst eine Nachricht bei neuem Feedback, Meldungen und Fehlern. Neue Konten kommen einmal am Tag ab 18 Uhr zusammen. Von 22 bis 7 Uhr ist Ruhe.'),
+        pushAbo ? el('button', { class: 'knopf still', onclick: (e) => pushAus(e.currentTarget) }, uiIcon('bell'), 'Push ausschalten')
+          : el('button', { class: 'knopf', onclick: (e) => pushAn(e.currentTarget) }, uiIcon('bell'), 'Push einschalten'),
+        daten.push.takt ? null : el('p', { class: 'fuss' }, 'In Supabase sind „pg_cron“ und „pg_net“ noch aus. Schalte beide unter Database, Extensions ein und führ admin-board.sql nochmal aus, sonst kommen keine Nachrichten.'));
+  return kachel('grau', 'Push-Nachrichten', null, inhalt, el('p', { role: 'status' }, pushText), el('p', { class: 'fuss' }, 'In den Nachrichten stehen nur Anzahlen, keine Namen und keine Texte.'));
+}
+
+/* ---------- Widget für den Homebildschirm ---------- */
+let widgetSkript = '', widgetText = '';
+async function widgetNeu(knopf) {
+  knopf.disabled = true; widgetText = '';
+  try {
+    const vorlage = await fetch('widget.js?v=1').then((r) => { if (!r.ok) throw new ServerFehler(r.status); return r.text(); });
+    const schluessel = await server('/rest/v1/rpc/admin_widget_schluessel', { an: true }, await zugang());
+    widgetSkript = vorlage.replace('%SERVER%', CFG.supabaseUrl).replace('%OEFFENTLICH%', CFG.supabaseAnonKey).replace('%SCHLUESSEL%', schluessel);
+    daten.widget = new Date().toISOString();
+  } catch (e) { widgetText = e.code === 'PGRST202' ? SQL_ALT : 'Das hat nicht geklappt. Versuch es gleich nochmal.'; }
+  zeichnen();
+}
+async function widgetSperren(knopf) {
+  knopf.disabled = true;
+  try { await server('/rest/v1/rpc/admin_widget_schluessel', { an: false }, await zugang()); daten.widget = null; widgetSkript = ''; widgetText = 'Der Schlüssel ist gesperrt. Das Widget bekommt keine Zahlen mehr.'; }
+  catch (e) { widgetText = 'Das Sperren hat nicht geklappt. Versuch es gleich nochmal.'; }
+  zeichnen();
+}
+async function widgetKopieren() {
+  try { await navigator.clipboard.writeText(widgetSkript); widgetText = 'Kopiert. Weiter mit Schritt 3.'; }
+  catch (e) { widgetText = 'Kopieren ging nicht. Lade die Seite neu und versuch es nochmal.'; }
+  zeichnen();
+}
+function widgetSeite() {
+  if (daten.widget === undefined) return kachel('grau', 'Widget', null, leer(SQL_ALT));
+  const erster = widgetSkript ? el('button', { class: 'knopf', onclick: widgetKopieren }, uiIcon('copy'), 'Skript kopieren')
+    : el('button', { class: 'knopf', onclick: (e) => widgetNeu(e.currentTarget) }, uiIcon('smartphone'), daten.widget ? 'Neues Skript erstellen' : 'Skript erstellen');
+  return el('div', {}, kachel('grau', 'Zahlen auf dem Homebildschirm', null,
+    el('ol', { class: 'schritte' },
+      el('li', {}, 'Lade die kostenlose App ', el('a', { href: 'https://apps.apple.com/de/app/scriptable/id1405459188', target: '_blank', rel: 'noopener' }, 'Scriptable'), ' auf dein iPhone.'),
+      el('li', {}, widgetSkript ? 'Das Skript ist fertig. Kopier es:' : 'Erstell hier dein Skript und kopier es:', el('div', {}, erster)),
+      el('li', {}, 'Öffne Scriptable, tipp oben rechts auf das Plus, füg das Skript ein und tipp unten rechts auf Abspielen. Jetzt siehst du die Zahlen. Nenn das Skript oben „NC Admin“.'),
+      el('li', {}, 'Halte den Homebildschirm gedrückt, tipp auf „Bearbeiten“, „Widget hinzufügen“ und such Scriptable. Wähl eine Größe.'),
+      el('li', {}, 'Halte das neue Widget gedrückt, tipp auf „Widget bearbeiten“ und wähl bei „Script“ dein „NC Admin“.')),
+    el('p', { role: 'status' }, widgetText),
+    daten.widget && !widgetSkript ? el('p', { class: 'fuss' }, `Dein Schlüssel ist vom ${lang(daten.widget.slice(0, 10))}. Ein neues Skript ersetzt ihn, dann musst du es in Scriptable auch neu einfügen.`) : null,
+    daten.widget ? el('div', {}, el('button', { class: 'knopf still', onclick: (e) => widgetSperren(e.currentTarget) }, uiIcon('lock'), 'Schlüssel sperren')) : null),
+  el('p', { class: 'hinweis' }, 'Im Skript steckt ein eigener Schlüssel, nicht dein Passwort. Er kann nur Zahlen lesen, keine Namen und kein Feedback. Schick das Skript trotzdem niemandem. Das iPhone entscheidet selbst, wann es ein Widget auffrischt, meistens etwa alle 15 bis 30 Minuten.'));
 }
 
 /* ---------- Zeichnen ---------- */

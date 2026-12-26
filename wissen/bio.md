@@ -1764,88 +1764,606 @@ Das Signal muss über einen Spalt zur nächsten Zelle:
 - Welches Ion löst die Transmitterausschüttung aus? :: $\ce{Ca^2+}$
 - EPSP und IPSP :: Erregendes und hemmendes Potenzial an der Empfängerzelle
 
-# Mitose und Meiose
-id: mitose-meiose
-bereich: Genetik
-stufe: 9-12
-kurz: Du unterscheidest die beiden Zellteilungen, benennst die Phasen und erklärst, wie genetische Vielfalt entsteht.
-suche: Zellteilung, Chromosom, Chromatid, diploid, haploid, Prophase, Metaphase, Anaphase, Telophase, Interphase, Crossing-over, Keimzellen, Trisomie 21, Zellzyklus, Karyogramm
-verwandt: bio/zelle, bio/dna-replikation, bio/mendel-vererbung
+# Genetik Grundlagen: Gene, Chromosomen, DNA
+id: gene-grundlagen
+bereich: Genetik: Vererbung und Mendel
+stufe: 7-10
+kurz: Was ein Gen ist, wo es in der Zelle steckt und warum du deinen Eltern ähnlich siehst.
+suche: Genetik, Vererbung, Gene, Gen, Chromosom, Erbgut, Erbinformation, DNA, DNS, Zellkern, Allel, Genom, diploid, haploid, Merkmal, Vererbungslehre
+verwandt: bio/gregor-mendel, bio/mendelsche-regeln, bio/zelle, bio/dna-replikation
 
-Jeder Mensch beginnt als eine Zelle. Damit daraus ein Körper wird, braucht es Teilungen, die exakt kopieren. Damit Kinder sich von ihren Eltern unterscheiden, braucht es eine zweite Art, die halbiert und mischt.
+Augenfarbe, Blutgruppe, die Form der Ohrläppchen: Vieles an dir hast du von deinen Eltern geerbt. Die **Genetik** ist die Lehre von der Vererbung. Sie erklärt, wie solche Merkmale weitergegeben werden.
 
-## Chromosomen
+## Vom Zellkern zum Gen
 
-Menschliche Körperzellen haben 46 Chromosomen, je 23 von Mutter und Vater. Sie sind **diploid** (2n). Zueinander gehörende Chromosomen heißen **homolog**: gleiche Gene, aber eventuell verschiedene Varianten. Ei- und Samenzellen sind **haploid** (n) mit 23 Chromosomen.
-
-Vor jeder Teilung wird die DNA verdoppelt. Ein Chromosom besteht danach aus zwei identischen **Schwesterchromatiden**, die am Centromer zusammenhängen.
-
-```svg Mitose ergibt zwei gleiche Zellen, Meiose vier verschiedene mit halbem Satz
-<svg viewBox="0 0 560 290"><text class="s-tb" x="130" y="22" text-anchor="middle">Mitose</text><text class="s-tb" x="415" y="22" text-anchor="middle">Meiose</text><circle class="s-a" cx="130" cy="65" r="28"/><text class="s-t" x="130" y="70" text-anchor="middle">2n</text><path class="s-line" d="M114 95L88 148M95.1 142.4L88 148L88.1 139"/><path class="s-line" d="M146 95L172 148M171.9 139L172 148L164.9 142.4"/><circle class="s-a" cx="80" cy="178" r="28"/><circle class="s-a" cx="180" cy="178" r="28"/><text class="s-t" x="80" y="183" text-anchor="middle">2n</text><text class="s-t" x="180" y="183" text-anchor="middle">2n</text><text class="s-t" x="130" y="238" text-anchor="middle">2 gleiche Zellen</text><circle class="s-a" cx="415" cy="65" r="28"/><text class="s-t" x="415" y="70" text-anchor="middle">2n</text><path class="s-line" d="M394 88L366 112M374.7 109.7L366 112L369.6 103.8"/><path class="s-line" d="M436 88L464 112M460.4 103.8L464 112L455.3 109.7"/><circle class="s-b" cx="350" cy="136" r="24"/><circle class="s-b" cx="480" cy="136" r="24"/><text class="s-t" x="350" y="141" text-anchor="middle">n</text><text class="s-t" x="480" y="141" text-anchor="middle">n</text><path class="s-line" d="M340 161L325 188M332.4 182.8L325 188L325.5 179"/><path class="s-line" d="M360 161L375 188M374.5 179L375 188L367.6 182.8"/><path class="s-line" d="M470 161L455 188M462.4 182.8L455 188L455.5 179"/><path class="s-line" d="M490 161L505 188M504.5 179L505 188L497.6 182.8"/><circle class="s-c" cx="318" cy="210" r="19"/><circle class="s-c" cx="382" cy="210" r="19"/><circle class="s-c" cx="448" cy="210" r="19"/><circle class="s-c" cx="512" cy="210" r="19"/><text class="s-t" x="318" y="215" text-anchor="middle">n</text><text class="s-t" x="382" y="215" text-anchor="middle">n</text><text class="s-t" x="448" y="215" text-anchor="middle">n</text><text class="s-t" x="512" y="215" text-anchor="middle">n</text><text class="s-t" x="415" y="254" text-anchor="middle">4 verschiedene Zellen</text><text class="s-tm" x="280" y="105" text-anchor="middle">Meiose I trennt Homologe</text><text class="s-tm" x="253" y="150" text-anchor="middle">Meiose II</text><text class="s-tm" x="253" y="167" text-anchor="middle">trennt</text><text class="s-tm" x="253" y="184" text-anchor="middle">Chromatiden</text></svg>
+```svg Vom Großen zum Kleinen: Im Kern liegen die Chromosomen, sie bestehen aus DNA, ein Gen ist ein Stück davon.
+<svg viewBox="0 0 560 180"><circle class="s-a" cx="70" cy="85" r="55"/><circle class="s-d" cx="70" cy="85" r="22"/><path class="s-thin" d="M135 85H165M158 80L165 85L158 90"/><path class="s-la" d="M190 45L225 125M225 45L190 125"/><circle class="s-a" cx="207.5" cy="85" r="6"/><path class="s-thin" d="M245 85H275M268 80L275 85L268 90"/><rect class="s-c" x="375" y="50" width="85" height="70" rx="8"/><path class="s-thin" d="M300 73.4V96.6M310 65.3V104.7M320 63.1V106.9M330 67.5V102.5M340 77.2V92.8M360 100.0V70.0M370 106.2V63.8M380 106.1V63.9M390 99.6V70.4M410 76.8V93.2M420 67.2V102.8M430 63.1V106.9M440 65.5V104.5M450 73.8V96.2M470 97.0V73.0M480 104.9V65.1M490 106.9V63.1M500 102.2V67.8M510 92.4V77.6M530 69.7V100.3M540 63.7V106.3"/><path class="s-la" d="M290 85.0L295 91.0L300 96.6L305 101.3L310 104.7L315 106.6L320 106.9L325 105.5L330 102.5L335 98.2L340 92.8L345 86.9L350 80.8L355 75.0L360 70.0L365 66.2L370 63.8L375 63.0L380 63.9L385 66.4L390 70.4L395 75.4L400 81.2L405 87.3L410 93.2L415 98.5L420 102.8L425 105.6L430 106.9L435 106.6L440 104.5L445 101.0L450 96.2L455 90.6L460 84.6L465 78.6L470 73.0L475 68.4L480 65.1L485 63.3L490 63.1L495 64.7L500 67.8L505 72.2L510 77.6L515 83.5L520 89.6L525 95.3L530 100.3L535 104.0L540 106.3"/><path class="s-lb" d="M290 85.0L295 79.0L300 73.4L305 68.7L310 65.3L315 63.4L320 63.1L325 64.5L330 67.5L335 71.8L340 77.2L345 83.1L350 89.2L355 95.0L360 100.0L365 103.8L370 106.2L375 107.0L380 106.1L385 103.6L390 99.6L395 94.6L400 88.8L405 82.7L410 76.8L415 71.5L420 67.2L425 64.4L430 63.1L435 63.4L440 65.5L445 69.0L450 73.8L455 79.4L460 85.4L465 91.4L470 97.0L475 101.6L480 104.9L485 106.7L490 106.9L495 105.3L500 102.2L505 97.8L510 92.4L515 86.5L520 80.4L525 74.7L530 69.7L535 66.0L540 63.7"/><text class="s-t" x="70" y="165" text-anchor="middle">Zelle mit Kern</text><text class="s-t" x="207" y="165" text-anchor="middle">Chromosom</text><text class="s-t" x="320" y="165" text-anchor="middle">DNA</text><text class="s-t" x="417" y="165" text-anchor="middle">Gen</text></svg>
 ```
 
-## Die Mitose
+- Im **Zellkern** fast jeder Körperzelle liegt dein Erbgut.
+- Es ist auf 46 **Chromosomen** verteilt. Das sind lange Fäden, die sich vor der Zellteilung dicht aufwickeln.
+- Jeder Faden besteht aus **DNA** und Eiweißen. Die DNA sieht aus wie eine verdrehte Strickleiter.
+- Ein **Gen** ist ein Abschnitt der DNA. Die meisten Gene, die man in der Schule bespricht, enthalten den Bauplan für ein Protein.
 
-Die meiste Zeit verbringt die Zelle in der **Interphase**: Sie wächst, arbeitet und verdoppelt in der S-Phase ihre DNA. Dann folgen:
+Der Mensch hat rund 20 000 solcher Protein-Gene. Alle Gene und die übrige DNA zusammen heißen **Genom**.
 
-1. **Prophase:** Chromosomen verdichten sich, die Kernhülle löst sich auf, der Spindelapparat entsteht.
-2. **Metaphase:** Die Chromosomen ordnen sich in der Mitte an.
-3. **Anaphase:** Die Chromatiden werden getrennt und zu den Polen gezogen.
-4. **Telophase:** Neue Kernhüllen bilden sich, anschließend teilt sich das Plasma (Cytokinese).
+> Beispiel: Stell dir eine Bibliothek vor. Der Zellkern ist das Haus, die Chromosomen sind die Bücher, die Gene sind einzelne Rezepte darin. Geschrieben ist alles mit nur vier Buchstaben: A, T, G und C.
 
-> Tipp: Merkwort **P-M-A-T**: Prophase, Metaphase (Mitte), Anaphase (auseinander), Telophase.
+## Warum alles doppelt da ist
 
-## Die Meiose
+Von jedem Chromosom hast du zwei: eines von der Mutter, eines vom Vater. Aus 46 werden so **23 Paare**. Körperzellen heißen deshalb **diploid** (doppelter Satz).
 
-Sie läuft nur bei der Bildung der Keimzellen ab und umfasst zwei Teilungen nach *einer* Verdopplung.
+Ei- und Samenzellen haben nur 23 Chromosomen, sie sind **haploid** (einfacher Satz). Bei der Befruchtung ergeben 23 und 23 wieder 46.
 
-- **Meiose I (Reduktionsteilung):** Homologe Chromosomen lagern sich zu Paaren und werden getrennt. Der Chromosomensatz halbiert sich.
-- **Meiose II:** Die Chromatiden werden getrennt, ähnlich wie bei der Mitose.
+| Zelle | Chromosomen |
+|---|---|
+| Hautzelle | 46 |
+| Eizelle | 23 |
+| Samenzelle | 23 |
+| befruchtete Eizelle | 46 |
 
-Für Vielfalt sorgen drei Mechanismen:
+## Gleiches Gen, verschiedene Varianten
 
-- **Zufällige Verteilung** der Paare: beim Menschen $2^{23} \approx 8{,}4$ Millionen Kombinationen pro Keimzelle.
-- **Crossing-over:** Homologe Chromosomen tauschen in der Prophase I Abschnitte aus.
-- **Befruchtung:** Der Zufall bestimmt, welche Keimzellen sich treffen.
+Weil Chromosomen paarweise vorkommen, hast du auch die meisten Gene zweimal. Die beiden Ausgaben können sich unterscheiden. Eine solche Variante heißt **Allel**.
 
-| | Mitose | Meiose |
-|---|---|---|
-| Zweck | Wachstum, Erneuerung | Keimzellen |
-| Teilungen | 1 | 2 |
-| Tochterzellen | 2, diploid, erbgleich | 4, haploid, verschieden |
-| Homologe paaren sich | nein | ja |
+- Sind beide Allele gleich, ist man in diesem Merkmal **reinerbig**.
+- Sind sie verschieden, ist man **mischerbig**.
+- Ein **dominantes** Allel setzt sich im Aussehen durch, ein **rezessives** zeigt sich nur, wenn es doppelt vorliegt.
 
-> Fehler: Nach der Meiose I sind die Zellen bereits haploid, obwohl jedes Chromosom noch aus zwei Chromatiden besteht. Gezählt werden Chromosomen, also Centromere, nicht Chromatiden.
+Geschwister bekommen von ihren Eltern jeweils eine andere Mischung der Allele. Darum sind sie sich ähnlich, aber nicht gleich. Nur eineiige Zwillinge starten mit fast demselben Erbgut.
 
-Trennt sich ein Paar nicht (**Non-Disjunction**), hat die Keimzelle ein Chromosom zu viel oder zu wenig. Ist Chromosom 21 nach der Befruchtung dreifach vorhanden, entsteht das Down-Syndrom (Trisomie 21).
+> Merke: Gen heißt „welches Merkmal“, Allel heißt „welche Variante davon“.
+
+## Nicht alles steht in den Genen
+
+Narben, deine Sprache oder gefärbte Haare sind nicht vererbt. Bei vielem wirken Gene und Umwelt zusammen, zum Beispiel bei der Körpergröße: Die Anlage gibt einen Bereich vor, Ernährung und Gesundheit entscheiden mit.
+
+> Fehler: „Das Gen für Intelligenz“ oder „das Gen für Sportlichkeit“ gibt es nicht. An solchen Eigenschaften sind sehr viele Gene und die Umwelt beteiligt.
 
 ## Aufgaben
-? Eine Zelle hat 2n = 8 Chromosomen. Wie viele Chromosomen und Chromatiden hat sie a) in der Metaphase der Mitose, b) pro Zelle nach Meiose I, c) pro Zelle nach Meiose II?
-! a) 8 Chromosomen, 16 Chromatiden. b) 4 Chromosomen, 8 Chromatiden. c) 4 Chromosomen mit je einem Chromatid, also 4.
-? In einem Präparat siehst du Chromosomen in einer Reihe in der Zellmitte. Welche Phase ist das? Was folgt?
-! Metaphase. Danach trennt die Anaphase die Schwesterchromatiden und zieht sie zu den Polen.
-? Warum wäre es ein Problem, wenn Keimzellen durch Mitose entstünden?
-! Sie wären diploid. Nach der Befruchtung hätte das Kind 92 Chromosomen, und die Zahl würde sich in jeder Generation verdoppeln.
-? Das Krebsmittel Paclitaxel verhindert den Abbau der Spindelfasern. Warum trifft es vor allem Tumorzellen, und warum fallen auch Haare aus?
-! Ohne funktionierenden Spindelapparat bleibt die Mitose stecken, die Zelle stirbt. Tumorzellen teilen sich häufig und sind besonders betroffen. Zellen der Haarwurzeln teilen sich ebenfalls oft.
+? Ordne nach der Größe, das Größte zuerst: Gen, Zelle, Chromosom, Zellkern.
+! Zelle, Zellkern, Chromosom, Gen.
+? Wie viele Chromosomen haben eine Muskelzelle und eine Samenzelle des Menschen?
+! Die Muskelzelle hat in jedem Zellkern 46, die Samenzelle 23.
+? Erkläre den Unterschied zwischen Gen und Allel an der Blütenfarbe einer Erbse.
+! Das Gen ist der DNA-Abschnitt, der die Blütenfarbe beeinflusst. Die Allele sind seine Varianten, zum Beispiel eine für violette und eine für weiße Blüten.
+? Vererbt, durch die Umwelt entstanden oder beides? a) Blutgruppe b) Narbe am Knie c) Körpergröße
+! a) Vererbt. b) Umwelt. c) Beides.
+? Warum müssen Ei- und Samenzelle den halben Chromosomensatz haben?
+! Sonst würde sich die Zahl in jeder Generation verdoppeln: aus 46 würden 92, dann 184. Mit je 23 kommt bei der Befruchtung wieder 46 heraus.
+? Ein Hund hat in seinen Körperzellen 78 Chromosomen. Wie viele Paare sind das, und wie viele Chromosomen hat eine Eizelle?
+! 39 Paare. Eine Eizelle hat 39 Chromosomen.
+? Zwei Geschwister haben dieselben Eltern und sehen trotzdem verschieden aus. Erkläre das mit dem Wort Allel.
+! Jedes Kind bekommt von jedem Elternteil nur eines der beiden Allele, und welches, entscheidet der Zufall. So entsteht bei jedem Kind eine andere Mischung.
 
 ## Karten
-- Diploid und haploid :: Doppelter Chromosomensatz (2n) und einfacher Satz (n)
-- Ergebnis der Mitose :: Zwei erbgleiche diploide Tochterzellen
-- Ergebnis der Meiose :: Vier genetisch verschiedene haploide Zellen
-- Was wird in der Meiose I getrennt? :: Die homologen Chromosomen
-- Was wird in der Meiose II getrennt? :: Die Schwesterchromatiden
-- Crossing-over :: Austausch von Abschnitten zwischen homologen Chromosomen in der Prophase I
-- Phasen der Mitose :: Prophase, Metaphase, Anaphase, Telophase
-- Ursache der Trisomie 21 :: Meist fehlerhafte Trennung der Chromosomen in der Meiose
+- Genetik :: Lehre von der Vererbung
+- Gen :: Abschnitt der DNA, oft der Bauplan für ein Protein
+- Allel :: Variante eines Gens
+- Chromosom :: Aufgewickelter Faden aus DNA und Proteinen im Zellkern
+- Chromosomen in einer Körperzelle des Menschen :: 46, also 23 Paare
+- Chromosomen in einer Keimzelle des Menschen :: 23
+- Diploid und haploid :: Doppelter und einfacher Chromosomensatz
+- Genom :: Die gesamte Erbinformation eines Lebewesens
 
-# Mendel und die Vererbung beim Menschen
+# Gregor Mendel und seine Erbsen
+id: gregor-mendel
+bereich: Genetik: Vererbung und Mendel
+stufe: 7-10
+kurz: Wer Gregor Mendel war, wie er mit Tausenden Erbsen forschte und warum man ihn erst nach seinem Tod verstand.
+suche: Genetik, Vererbung, Mendel, Gregor Mendel, Johann Mendel, Erbsen, Erbsenversuche, Vater der Genetik, Kreuzung, Bestäubung, Brünn, Mönch, Vererbungslehre, Wiederentdeckung 1900
+verwandt: bio/mendelsche-regeln, bio/kreuzungsschema, bio/gene-grundlagen, bio/bluetenpflanzen
+
+Ein Mönch zählt in einem Klostergarten jahrelang Erbsen. Was er dabei findet, ist die Grundlage der Genetik. Zu seinen Lebzeiten merkt das fast niemand.
+
+## Sein Leben
+
+| Jahr | Was geschah |
+|---|---|
+| 1822 | Johann Mendel wird in Heinzendorf geboren, heute Hynčice in Tschechien. Die Eltern sind Bauern. |
+| 1843 | Er geht ins Augustinerkloster in Brünn und bekommt den Namen Gregor. |
+| 1851 bis 1853 | Er studiert in Wien, unter anderem Physik, Mathematik und Pflanzenkunde. |
+| 1856 bis 1863 | Er macht seine Kreuzungsversuche mit Erbsen. |
+| 1865 | Er stellt die Ergebnisse in Brünn vor. 1866 erscheinen sie gedruckt: „Versuche über Pflanzen-Hybriden“. |
+| 1868 | Er wird Abt des Klosters und hat kaum noch Zeit zum Forschen. |
+| 1884 | Er stirbt in Brünn. |
+| 1900 | Hugo de Vries, Carl Correns und Erich von Tschermak stoßen unabhängig voneinander auf seine Arbeit. |
+
+## Warum gerade Erbsen?
+
+- Es gibt Sorten mit klar unterscheidbaren Merkmalen, etwa gelbe oder grüne Samen.
+- Sie wachsen schnell und bringen viele Samen.
+- Erbsen bestäuben sich normalerweise **selbst**. So bleiben Sorten reinerbig.
+- Man kann sie trotzdem gezielt kreuzen, weil die Blüte gut zugänglich ist.
+
+## So ging er vor
+
+1. **Reinerbige Sorten wählen.** Zwei Jahre lang prüfte er, ob die Nachkommen immer gleich aussahen.
+2. **Von Hand bestäuben.** Er entfernte die unreifen Staubblätter einer Blüte und trug Pollen einer anderen Sorte mit einem Pinsel oder einer Pinzette auf.
+3. **Schützen.** Ein Beutel hielt fremden Pollen ab.
+4. **Zählen.** Er säte die Samen aus und zählte die Nachkommen über mehrere Generationen.
+
+Die Eltern heißen **P** (Parentalgeneration), ihre Kinder **F1** (1. Filialgeneration), die Enkel **F2**.
+
+```svg Mendels Versuch mit der Samenfarbe: Grün verschwindet in der F1 und taucht in der F2 wieder auf.
+<svg viewBox="0 0 560 210"><text class="s-tb" x="30" y="45" text-anchor="middle">P</text><circle class="s-d" cx="230" cy="40" r="16"/><circle class="s-c" cx="330" cy="40" r="16"/><text class="s-t" x="280" y="46" text-anchor="middle">×</text><text class="s-t" x="365" y="45">gelb und grün</text><path class="s-thin" d="M280 60V84M274 78L280 84L286 78"/><text class="s-tb" x="30" y="115" text-anchor="middle">F1</text><circle class="s-d" cx="205" cy="110" r="16"/><circle class="s-d" cx="255" cy="110" r="16"/><circle class="s-d" cx="305" cy="110" r="16"/><circle class="s-d" cx="355" cy="110" r="16"/><text class="s-t" x="390" y="115">alle gelb</text><path class="s-thin" d="M280 134V158M274 152L280 158L286 152"/><text class="s-tm" x="296" y="152">untereinander</text><text class="s-tb" x="30" y="185" text-anchor="middle">F2</text><circle class="s-d" cx="205" cy="180" r="16"/><circle class="s-d" cx="255" cy="180" r="16"/><circle class="s-d" cx="305" cy="180" r="16"/><circle class="s-c" cx="355" cy="180" r="16"/><text class="s-t" x="390" y="185">3 gelb : 1 grün</text></svg>
+```
+
+## Was er fand
+
+Mendel untersuchte sieben Merkmale mit fast 30 000 Pflanzen. In der F1 war immer nur eine der beiden Formen zu sehen. In der F2 kam die verschwundene Form zurück, jedes Mal bei ungefähr einem Viertel.
+
+| Merkmal | F2 dominant | F2 rezessiv | Verhältnis |
+|---|---|---|---|
+| Samenform | 5474 rund | 1850 kantig | 2,96 : 1 |
+| Samenfarbe | 6022 gelb | 2001 grün | 3,01 : 1 |
+| Blütenfarbe | 705 violett | 224 weiß | 3,15 : 1 |
+| Sprosslänge | 787 lang | 277 kurz | 2,84 : 1 |
+
+Seine Erklärung: Jede Pflanze trägt für ein Merkmal **zwei Anlagen** und gibt nur **eine** davon weiter. Heute nennen wir diese Anlagen Allele. Von Chromosomen und DNA als Träger der Vererbung wusste er nichts.
+
+> Merke: Neu war nicht das Kreuzen, sondern das Zählen. Mendel wertete große Mengen mit Mathematik aus. Erst dadurch wurde das Verhältnis 3 : 1 sichtbar.
+
+## Warum ihn kaum jemand verstand
+
+Die meisten glaubten damals, dass sich die Anlagen der Eltern wie Farben mischen. Mathematik in der Biologie war ungewohnt, und die Zeitschrift lasen nur wenige. Erst 1900, 16 Jahre nach seinem Tod, wurde seine Arbeit bekannt.
+
+> Fehler: Mendel hat nicht die Gene oder die DNA „entdeckt“. Er hat Regeln gefunden, nach denen Merkmale vererbt werden. Das Wort „Gen“ entstand erst 1909.
+
+## Aufgaben
+? Nenne drei Gründe, warum Erbsen für Mendels Versuche gut geeignet waren.
+! Zum Beispiel: klar unterscheidbare Merkmale, viele Nachkommen in kurzer Zeit, Selbstbestäubung und damit reinerbige Sorten, gezieltes Kreuzen von Hand möglich.
+? Was bedeuten P, F1 und F2?
+! P ist die Elterngeneration, F1 sind ihre Nachkommen, F2 die Nachkommen der F1.
+? Warum entfernte Mendel die Staubblätter, bevor er eine Blüte bestäubte?
+! Damit sich die Blüte nicht selbst bestäubt. So wusste er sicher, von welcher Pflanze der Pollen stammte.
+? Mendel zählte bei der Hülsenfarbe 428 grüne und 152 gelbe Hülsen. Berechne das Verhältnis.
+! $428 : 152 \approx 2{,}82 : 1$, also ungefähr 3 : 1.
+? In der F1 sind alle Samen gelb. Woran erkennt man, dass die Anlage für Grün nicht verschwunden ist?
+! In der F2 treten wieder grüne Samen auf. Die Anlage muss also in den gelben F1-Pflanzen verdeckt vorhanden gewesen sein.
+? Hätte Mendel nur zwölf F2-Samen gezählt, wäre seine Regel vielleicht unentdeckt geblieben. Warum?
+! Bei wenigen Samen weicht das Ergebnis durch Zufall oft stark von 3 : 1 ab. Erst bei großen Zahlen nähert sich das Verhältnis dem erwarteten Wert.
+? Die Mischungslehre sagte: Anlagen vermengen sich wie Farben. Welches Ergebnis Mendels widerspricht ihr?
+! Reines Grün taucht in der F2 unverändert wieder auf. Hätten sich die Anlagen vermischt, ließen sie sich nicht mehr trennen, und es gäbe nur Zwischentöne.
+
+## Karten
+- Gregor Mendel :: Mönch in Brünn, fand mit Erbsenversuchen die Regeln der Vererbung
+- Lebensdaten Mendels :: 1822 bis 1884
+- Mendels Versuchspflanze :: Die Erbse
+- P, F1, F2 :: Eltern, erste und zweite Tochtergeneration
+- Verhältnis in der F2 bei dominant-rezessivem Erbgang :: 3 : 1
+- Was geschah 1900? :: Drei Forscher entdeckten Mendels Arbeit wieder
+- Mendels Erklärung :: Jede Pflanze hat zwei Anlagen für ein Merkmal und gibt eine weiter
+- Was war neu an Mendels Methode? :: Große Zahlen auszählen und mathematisch auswerten
+
+# Die drei Mendelschen Regeln
+id: mendelsche-regeln
+bereich: Genetik: Vererbung und Mendel
+stufe: 7-10
+kurz: Uniformität, Spaltung und Unabhängigkeit: jede Regel mit Beispiel, Schema und den typischen Zahlen.
+suche: Genetik, Vererbung, Gregor Mendel, mendelsche Regeln, Mendelsche Gesetze, Uniformitätsregel, Spaltungsregel, Unabhängigkeitsregel, Neukombination, 3 zu 1, 9 3 3 1, Erbsen, dominant, rezessiv
+verwandt: bio/gregor-mendel, bio/kreuzungsschema, bio/intermediaer-kodominant, bio/genkopplung
+
+Mendels Ergebnisse lassen sich in drei Regeln zusammenfassen. Mit ihnen kannst du vorhersagen, wie die Nachkommen einer Kreuzung aussehen.
+
+## Wörter, die du brauchst
+
+- **Phänotyp:** das Aussehen, zum Beispiel gelb. **Genotyp:** die Allele dahinter, zum Beispiel Gg.
+- **Reinerbig** (homozygot): GG oder gg. **Mischerbig** (heterozygot): Gg.
+- **Dominante** Allele schreibt man groß, **rezessive** klein.
+
+## 1. Uniformitätsregel
+
+> Merke: Kreuzt man zwei reinerbige Eltern, die sich in einem Merkmal unterscheiden, sehen alle Nachkommen der F1 in diesem Merkmal gleich aus.
+
+Gelbe Erbsen (GG) mal grüne Erbsen (gg): Jedes Kind bekommt ein G und ein g. Alle sind Gg und damit gelb. Uniform heißt einheitlich.
+
+## 2. Spaltungsregel
+
+> Merke: Kreuzt man die F1 untereinander, spalten sich die Merkmale in der F2 in einem festen Zahlenverhältnis auf.
+
+| | G | g |
+|---|---|---|
+| **G** | GG gelb | Gg gelb |
+| **g** | Gg gelb | gg grün |
+
+- Phänotypen: 3 gelb zu 1 grün
+- Genotypen: 1 GG zu 2 Gg zu 1 gg
+
+Beim intermediären Erbgang, bei dem Mischerbige dazwischenliegen, lautet das Verhältnis der Phänotypen 1 : 2 : 1.
+
+## 3. Unabhängigkeitsregel
+
+> Merke: Unterscheiden sich reinerbige Eltern in mehreren Merkmalen, werden diese unabhängig voneinander vererbt. In der F2 entstehen neue Kombinationen.
+
+Mendel kreuzte gelbe runde (GGRR) mit grünen kantigen Erbsen (ggrr). Die F1 war einheitlich gelb und rund (GgRr). In der F2 zählte er 556 Samen:
+
+| Phänotyp | gezählt | erwartet (9 : 3 : 3 : 1) |
+|---|---|---|
+| gelb, rund | 315 | 313 |
+| grün, rund | 108 | 104 |
+| gelb, kantig | 101 | 104 |
+| grün, kantig | 32 | 35 |
+
+Neu sind „grün und rund“ sowie „gelb und kantig“. Diese Kombinationen gab es bei den Eltern nicht. Darum heißt die Regel auch **Neukombinationsregel**.
+
+> Fehler: Die dritte Regel gilt nicht immer. Liegen zwei Gene nah beieinander auf demselben Chromosom, werden sie meist gemeinsam vererbt. Das nennt man Genkopplung.
+
+## Welche Regel passt?
+
+| Frage | Regel |
+|---|---|
+| Eltern reinerbig, wie sieht die F1 aus? | 1. Uniformität |
+| F1 untereinander, ein Merkmal? | 2. Spaltung |
+| Zwei oder mehr Merkmale zugleich? | 3. Unabhängigkeit |
+
+## Aufgaben
+? Wie heißen die drei Mendelschen Regeln in der richtigen Reihenfolge?
+! Uniformitätsregel, Spaltungsregel, Unabhängigkeitsregel (auch Neukombinationsregel).
+? Reinerbig violett (VV) wird mit weiß (vv) gekreuzt, Violett ist dominant. Wie sieht die F1 aus, und welche Regel gilt?
+! Alle sind Vv und blühen violett. Es gilt die Uniformitätsregel.
+? In einer F2 wachsen 400 Pflanzen, Violett ist dominant über Weiß. Wie viele weiße erwartest du ungefähr?
+! Ein Viertel, also etwa 100.
+? Wie viele der gelben F2-Erbsen (3 : 1) sind im Durchschnitt mischerbig?
+! Unter drei gelben ist eine GG, zwei sind Gg. Also zwei Drittel.
+? Zwei gelbe Erbsen werden gekreuzt, und es entstehen auch grüne. Welche Genotypen haben die Eltern?
+! Beide sind Gg. Ein grünes Kind (gg) braucht von jedem Elternteil ein g.
+? Welche Keimzellen bildet eine Pflanze mit dem Genotyp GgRr, wenn die Gene unabhängig vererbt werden?
+! GR, Gr, gR und gr, alle gleich häufig.
+? In einer F2 mit zwei Merkmalen gibt es 1600 Samen. Wie viele sind bei 9 : 3 : 3 : 1 in beiden Merkmalen rezessiv?
+! $\frac{1}{16} \cdot 1600 = 100$.
+? Zeige, dass in Mendels Zahlen (315, 108, 101, 32) auch jedes Merkmal für sich ungefähr 3 : 1 ergibt.
+! Gelb: $315 + 101 = 416$, grün: $108 + 32 = 140$, also etwa 2,97 : 1. Rund: $315 + 108 = 423$, kantig: $101 + 32 = 133$, also etwa 3,18 : 1.
+
+## Karten
+- 1. Mendelsche Regel :: Uniformität: Reinerbige Eltern haben in der F1 gleiche Nachkommen
+- 2. Mendelsche Regel :: Spaltung: In der F2 treten die Merkmale in festen Verhältnissen wieder auf
+- 3. Mendelsche Regel :: Unabhängigkeit: Verschiedene Merkmale werden frei kombiniert
+- Phänotypen der F2, dominant-rezessiv :: 3 : 1
+- Genotypen der F2 bei einem Merkmal :: 1 : 2 : 1
+- Phänotypen der F2 bei zwei Merkmalen :: 9 : 3 : 3 : 1
+- Wann gilt die 3. Regel nicht? :: Wenn die Gene gekoppelt sind, also nah auf demselben Chromosom liegen
+- Uniform :: Einheitlich, alle gleich
+
+# Kreuzungsschema Schritt für Schritt
+id: kreuzungsschema
+bereich: Genetik: Vererbung und Mendel
+stufe: 8-10
+kurz: Mit fünf festen Schritten stellst du jedes Kreuzungsschema auf und liest Wahrscheinlichkeiten ab.
+suche: Genetik, Vererbung, Mendel, Kreuzungsschema, Erbschema, Punnett-Quadrat, Kombinationsquadrat, Kreuzung, Rückkreuzung, Testkreuzung, monohybrid, dihybrid, Keimzellen, Genotyp, Phänotyp
+verwandt: bio/mendelsche-regeln, bio/gregor-mendel, bio/stammbaum-analyse, mathe/wahrscheinlichkeit
+
+Ein Kreuzungsschema zeigt alle Kombinationen, die bei einer Befruchtung entstehen können. Wer die Schritte immer gleich macht, verliert keine Punkte.
+
+## Die fünf Schritte
+
+1. **Allele festlegen.** Dominant groß, rezessiv klein, gleicher Buchstabe. Beispiel: B für schwarzes Fell, b für braunes.
+2. **Genotypen der Eltern** aufschreiben, zum Beispiel Bb und Bb.
+3. **Keimzellen** bilden. In jede kommt nur **ein** Allel: B oder b.
+4. **Tabelle ausfüllen.** Oben die Keimzellen des einen, links die des anderen Elternteils.
+5. **Auszählen**, erst die Genotypen, dann die Phänotypen.
+
+> Beispiel: Zwei schwarze, mischerbige Meerschweinchen (Bb × Bb).
+>
+> | | B | b |
+> |---|---|---|
+> | **B** | BB schwarz | Bb schwarz |
+> | **b** | Bb schwarz | bb braun |
+>
+> Genotypen 1 : 2 : 1, Phänotypen 3 schwarz : 1 braun. Jedes Junge ist mit 25 % braun.
+
+## Die Fälle, die immer wieder kommen
+
+| Eltern | Nachkommen | Phänotypen |
+|---|---|---|
+| AA × aa | alle Aa | alle dominant |
+| Aa × Aa | 1 AA : 2 Aa : 1 aa | 3 : 1 |
+| Aa × aa | 1 Aa : 1 aa | 1 : 1 |
+| AA × Aa | 1 AA : 1 Aa | alle dominant |
+
+## Rückkreuzung
+
+Ein schwarzes Meerschweinchen kann BB oder Bb sein, man sieht es ihm nicht an. Man kreuzt es mit einem braunen (bb):
+
+- Sind viele Junge da und **alle schwarz**, ist es sehr wahrscheinlich BB.
+- Ist auch nur **ein braunes** dabei, ist es sicher Bb.
+
+## Zwei Merkmale auf einmal
+
+Bei AaBb kommt von jedem Buchstaben einer in die Keimzelle: AB, Ab, aB, ab. Die Tabelle hat dann 4 mal 4 Felder.
+
+| | AB | Ab | aB | ab |
+|---|---|---|---|---|
+| **AB** | AABB | AABb | AaBB | AaBb |
+| **Ab** | AABb | AAbb | AaBb | Aabb |
+| **aB** | AaBB | AaBb | aaBB | aaBb |
+| **ab** | AaBb | Aabb | aaBb | aabb |
+
+Ausgezählt ergibt das 9 : 3 : 3 : 1.
+
+> Tipp: Schneller geht es mit Multiplizieren. Rezessiv in A hat $\frac14$, dominant in B hat $\frac34$. Beides zusammen: $\frac14 \cdot \frac34 = \frac{3}{16}$. Das klappt nur, wenn die Gene unabhängig vererbt werden.
+
+> Fehler: „AB“ und „Aa“ verwechseln. Eine Keimzelle enthält nie zwei Allele desselben Gens, also nie Aa.
+
+## Aufgaben
+? Welche Keimzellen bilden Eltern mit den Genotypen AA, Aa und aa?
+! AA bildet nur A, Aa bildet A und a je zur Hälfte, aa bildet nur a.
+? Kreuze Bb mit bb (B schwarz, b braun). Gib Geno- und Phänotypen an.
+! Zur Hälfte Bb (schwarz), zur Hälfte bb (braun), also 1 : 1.
+? Zwei schwarze Meerschweinchen bekommen ein braunes Junges. Welche Genotypen haben die Eltern?
+! Beide Bb. Das braune Junge bb hat von jedem Elternteil ein b bekommen.
+? Ein schwarzes Tier wird mit einem braunen gekreuzt, es gibt neun schwarze Junge. Ist das Tier sicher BB?
+! Nicht ganz sicher, aber sehr wahrscheinlich. Wäre es Bb, läge die Chance auf neun schwarze Junge nur bei $\left(\frac12\right)^9 \approx 0{,}2\,\%$.
+? Aa × Aa: Wie groß ist die Wahrscheinlichkeit, dass zwei Nachkommen nacheinander beide aa sind?
+! $\frac14 \cdot \frac14 = \frac1{16}$, also 6,25 %.
+? Welche Keimzellen bildet ein Lebewesen mit dem Genotyp AaBB?
+! Nur AB und aB, je zur Hälfte.
+? AaBb × aabb (Gene unabhängig): Welches Verhältnis der Phänotypen erwartest du?
+! Der erste Partner bildet AB, Ab, aB und ab gleich oft, der zweite nur ab. Die vier Phänotypen treten also im Verhältnis 1 : 1 : 1 : 1 auf.
+? AaBb × AaBb: Wie groß ist der Anteil der Nachkommen, die in A dominant und in B rezessiv aussehen?
+! $\frac34 \cdot \frac14 = \frac3{16}$.
+
+## Karten
+- Kreuzungsschema :: Tabelle mit allen möglichen Kombinationen der Keimzellen
+- Wie viele Allele eines Gens kommen in eine Keimzelle? :: Genau eines
+- Aa × Aa :: Phänotypen 3 : 1
+- Aa × aa :: Phänotypen 1 : 1
+- Rückkreuzung :: Kreuzung mit dem rezessiven Partner, um AA und Aa zu unterscheiden
+- Keimzellen von AaBb :: AB, Ab, aB, ab
+- Größe der Tabelle bei AaBb × AaBb :: 16 Felder
+
+# Intermediär, kodominant und mehrere Gene
+id: intermediaer-kodominant
+bereich: Genetik: Vererbung und Mendel
+stufe: 9-12
+kurz: Wenn 3 zu 1 nicht passt: rosa Blüten, Blutgruppen und Merkmale, an denen viele Gene beteiligt sind.
+suche: Genetik, Vererbung, Mendel, intermediär, unvollständige Dominanz, Kodominanz, Wunderblume, Blutgruppen, AB0, multiple Allele, Polygenie, Polyphänie, Pleiotropie, Epistasie, additive Polygenie
+verwandt: bio/mendelsche-regeln, bio/kreuzungsschema, bio/blutgruppen, bio/gene-und-umwelt
+
+Mendels Erbsen waren ein einfacher Fall. Oft gibt es Zwischenformen, mehr als zwei Allele oder mehrere Gene für ein Merkmal. Die Regeln der Weitergabe bleiben, nur das Aussehen ändert sich.
+
+## Intermediärer Erbgang
+
+Bei der Wunderblume ist keine Farbe dominant. Rot (RR) mal Weiß (WW) ergibt in der F1 lauter rosa Blüten (RW).
+
+| | R | W |
+|---|---|---|
+| **R** | RR rot | RW rosa |
+| **W** | RW rosa | WW weiß |
+
+Die F2 zeigt 1 rot : 2 rosa : 1 weiß. Phänotypen und Genotypen haben hier dasselbe Verhältnis. Man sieht jeder Pflanze ihren Genotyp an.
+
+## Kodominanz und mehrere Allele
+
+Bei **Kodominanz** erscheinen beide Merkmale vollständig nebeneinander. Das beste Beispiel sind die **Blutgruppen**. Es gibt drei Allele, jeder Mensch hat zwei davon. A und B sind kodominant, 0 ist rezessiv.
+
+| Genotyp | Blutgruppe |
+|---|---|
+| AA oder A0 | A |
+| BB oder B0 | B |
+| AB | AB |
+| 00 | 0 |
+
+Gibt es von einem Gen mehr als zwei Varianten, spricht man von **multipler Allelie**.
+
+> Merke: Intermediär heißt „dazwischen“ (rosa). Kodominant heißt „beides zugleich“ (Blutgruppe AB).
+
+## Viele Gene, ein Merkmal
+
+**Polygenie:** Mehrere Gene bestimmen ein Merkmal gemeinsam. Bei Hautfarbe und Körpergröße addieren sich viele kleine Beiträge. Es entstehen keine klaren Klassen, sondern fließende Übergänge.
+
+**Epistasie:** Ein Gen überdeckt die Wirkung eines anderen. Beim Labrador bestimmt ein Gen, ob dunkles Pigment schwarz (B) oder braun (b) ist. Ein zweites entscheidet, ob es überhaupt ins Fell kommt (E). Hunde mit ee sind gelb, egal was das erste Gen sagt. Aus BbEe × BbEe entstehen 9 schwarze : 3 braune : 4 gelbe.
+
+## Ein Gen, viele Merkmale
+
+**Polyphänie** (auch Pleiotropie): Ein Gen wirkt auf mehrere Merkmale. Beim Marfan-Syndrom ist ein Protein des Bindegewebes verändert. Betroffen sein können deshalb Skelett, Augen und die große Körperschlagader.
+
+> Fehler: Polygenie und Polyphänie werden oft vertauscht. Poly-**genie** heißt viele Gene, Poly-**phänie** heißt viele Phäne, also Merkmale.
+
+## Aufgaben
+? Zwei rosa Wunderblumen werden gekreuzt. Gib das Verhältnis der Farben an.
+! RW × RW ergibt 1 rot : 2 rosa : 1 weiß.
+? Welche Farben entstehen aus einer rosa und einer weißen Wunderblume?
+! RW × WW: zur Hälfte rosa, zur Hälfte weiß.
+? Warum kann man rosa Wunderblumen nicht als reinerbige Sorte aus Samen ziehen?
+! Rosa ist immer mischerbig (RW). Die Nachkommen spalten sich daher jedes Mal wieder auf.
+? Ein Elternteil hat Blutgruppe AB, der andere 0. Welche Blutgruppen können die Kinder haben?
+! Das Kind bekommt A oder B und dazu eine 0. Möglich sind A und B, je zu 50 %. AB und 0 sind nicht möglich.
+? Ein Kind hat Blutgruppe AB, die Mutter A. Welche Blutgruppen kommen für den Vater infrage?
+! Das B muss vom Vater kommen. Er hat also B oder AB.
+? Polygenie oder Polyphänie? a) Viele Gene beeinflussen die Körpergröße. b) Ein verändertes Gen wirkt auf Auge, Herz und Skelett.
+! a) Polygenie, b) Polyphänie.
+? Zwei schwarze Labradore haben ein gelbes und ein braunes Junges. Welche Genotypen haben die Eltern?
+! Beide BbEe. Das gelbe Junge braucht von beiden Eltern ein e, das braune von beiden ein b. Da die Eltern schwarz sind, haben sie außerdem je ein B und ein E.
+? Warum ergibt BbEe × BbEe das Verhältnis 9 : 3 : 4 und nicht 9 : 3 : 3 : 1?
+! Die Gruppen mit ee (3 mit B und 1 mit bb) sehen beide gelb aus. Sie zählen zusammen: $3 + 1 = 4$.
+
+## Karten
+- Intermediärer Erbgang :: Mischerbige liegen im Aussehen zwischen den Reinerbigen
+- F2 beim intermediären Erbgang :: 1 : 2 : 1
+- Kodominanz :: Beide Allele zeigen sich vollständig nebeneinander
+- Multiple Allelie :: Von einem Gen gibt es mehr als zwei Allele
+- Polygenie :: Viele Gene bestimmen ein Merkmal
+- Polyphänie :: Ein Gen beeinflusst mehrere Merkmale
+- Epistasie :: Ein Gen überdeckt die Wirkung eines anderen Gens
+- Genotypen der Blutgruppe A :: AA oder A0
+
+# Stammbäume auswerten
+id: stammbaum-analyse
+bereich: Genetik: Vererbung und Mendel
+stufe: 9-12
+kurz: Symbole lesen, den Erbgang beweisen, Genotypen eintragen und Risiken berechnen, mit Musterlösung.
+suche: Genetik, Vererbung, Mendel, Stammbaum, Stammbaumanalyse, Familienstammbaum, Erbgang bestimmen, autosomal, gonosomal, dominant, rezessiv, Konduktor, Erbkrankheit, Mukoviszidose, Risiko
+verwandt: bio/kreuzungsschema, bio/x-chromosomale-vererbung, bio/humangenetik, bio/mendel-vererbung
+
+Beim Menschen kann man keine Kreuzungsversuche machen. Stattdessen schaut man, wie ein Merkmal in einer Familie auftritt. Der Stammbaum ist dabei das Beweismittel.
+
+## Die Symbole
+
+- **Quadrat:** Mann. **Kreis:** Frau. **Ausgefüllt:** Merkmalsträger.
+- Waagerechte Linie: Paar. Senkrechte Linie nach unten: Kinder.
+- Römische Zahlen stehen oft für die Generation.
+
+```svg Drei Generationen. 4 und 7 sind betroffen, ihre Eltern sind gesund.
+<svg viewBox="0 0 560 250"><path class="s-line" d="M168 40H252M210 40V85M110 85H310M110 85V112M210 85V112M310 85V112"/><path class="s-line" d="M328 130H412M370 130V175M320 175H420M320 175V202M420 175V202"/><rect class="s-paper" x="132" y="22" width="36" height="36"/><rect class="s-line" x="132" y="22" width="36" height="36"/><text class="s-t" x="150" y="45" text-anchor="middle">1</text><circle class="s-paper" cx="270" cy="40" r="18"/><circle class="s-line" cx="270" cy="40" r="18"/><text class="s-t" x="270" y="45" text-anchor="middle">2</text><circle class="s-paper" cx="110" cy="130" r="18"/><circle class="s-line" cx="110" cy="130" r="18"/><text class="s-t" x="110" y="135" text-anchor="middle">3</text><rect class="s-b" x="192" y="112" width="36" height="36"/><rect class="s-line" x="192" y="112" width="36" height="36"/><text class="s-t" x="210" y="135" text-anchor="middle">4</text><circle class="s-paper" cx="310" cy="130" r="18"/><circle class="s-line" cx="310" cy="130" r="18"/><text class="s-t" x="310" y="135" text-anchor="middle">5</text><rect class="s-paper" x="412" y="112" width="36" height="36"/><rect class="s-line" x="412" y="112" width="36" height="36"/><text class="s-t" x="430" y="135" text-anchor="middle">6</text><circle class="s-b" cx="320" cy="220" r="18"/><circle class="s-line" cx="320" cy="220" r="18"/><text class="s-t" x="320" y="225" text-anchor="middle">7</text><rect class="s-paper" x="402" y="202" width="36" height="36"/><rect class="s-line" x="402" y="202" width="36" height="36"/><text class="s-t" x="420" y="225" text-anchor="middle">8</text><text class="s-tm" x="30" y="45" text-anchor="middle">I</text><text class="s-tm" x="30" y="135" text-anchor="middle">II</text><text class="s-tm" x="30" y="225" text-anchor="middle">III</text></svg>
+```
+
+## In vier Schritten zum Erbgang
+
+**1. Dominant oder rezessiv?** Suche Eltern, die gleich aussehen, mit einem Kind, das anders ist.
+
+- Zwei Gesunde haben ein betroffenes Kind: Das Merkmal ist **rezessiv**.
+- Zwei Betroffene haben ein gesundes Kind: Das Merkmal ist **dominant**.
+
+**2. Autosomal oder X-chromosomal?** Nimm X-chromosomal an und suche einen Widerspruch.
+
+- Rezessiv: Eine betroffene Tochter mit gesundem Vater schließt X-chromosomal aus.
+- Dominant: Ein betroffener Vater mit einer gesunden Tochter schließt X-chromosomal aus.
+
+**3. Genotypen eintragen.** Beginne bei den Rezessiven, sie sind sicher (aa). Ihre Eltern und Kinder tragen dann mindestens ein a.
+
+**4. Prüfen.** Passt jede Person zum Erbgang?
+
+> Beispiel: Im Bild sind 5 und 6 gesund, ihre Tochter 7 ist betroffen. Also ist das Merkmal rezessiv. Wäre es X-chromosomal, hätte 7 ein betroffenes X vom Vater und er wäre selbst betroffen. Er ist aber gesund. Der Erbgang ist **autosomal-rezessiv**. 1, 2, 5 und 6 sind Aa, 4 und 7 sind aa. 3 und 8 sind AA oder Aa.
+
+## Woran man Erbgänge erkennt
+
+| Erbgang | Typisches Bild |
+|---|---|
+| autosomal-dominant | Jede Generation betroffen, Betroffene haben einen betroffenen Elternteil |
+| autosomal-rezessiv | Überspringt Generationen, beide Geschlechter gleich oft |
+| X-chromosomal-rezessiv | Fast nur Männer betroffen, über gesunde Mütter weitergegeben |
+
+Diese Bilder sind Hinweise. Bewiesen ist ein Erbgang erst mit den Regeln aus Schritt 1 und 2.
+
+## Risiken berechnen
+
+Person 3 ist gesund, ihre Eltern sind Aa × Aa. Der Fall aa fällt weg. Von den drei übrigen sind zwei Aa. Sie ist also mit $\frac23$ Überträgerin.
+
+Bekommt sie ein Kind mit einem Mann, der sicher Aa ist, beträgt das Risiko $\frac23 \cdot \frac14 = \frac16$, also etwa 17 %.
+
+> Fehler: Bei gesunden Geschwistern mit $\frac12$ statt $\frac23$ rechnen. Dass jemand gesund ist, ist eine Information und schließt aa aus.
+
+## Aufgaben
+? Was bedeuten Quadrat, Kreis und ein ausgefülltes Symbol?
+! Mann, Frau, Merkmalsträger.
+? Zwei betroffene Eltern haben ein gesundes Kind. Dominant oder rezessiv? Begründe.
+! Dominant. Wäre das Merkmal rezessiv, wären beide Eltern aa und könnten nur aa-Kinder bekommen. Das Kind müsste betroffen sein.
+? Welche Genotypen haben die Eltern in der vorigen Aufgabe?
+! Beide Aa. Das gesunde Kind ist aa und hat von jedem ein a.
+? Ein betroffener Vater hat eine gesunde Tochter. Kann das Merkmal X-chromosomal-dominant sein?
+! Nein. Er gibt sein einziges X an jede Tochter weiter. Sie müsste betroffen sein.
+? Gesunde Eltern haben einen betroffenen Sohn und sonst keine Kinder. Kann man zwischen autosomal- und X-chromosomal-rezessiv entscheiden?
+! Nein. Beides passt: Autosomal wären beide Eltern Aa. X-chromosomal wäre die Mutter Konduktorin. Man braucht mehr Personen.
+? Person 8 im Bild ist gesund. Wie groß ist die Wahrscheinlichkeit, dass sie AA ist?
+! Die Eltern sind Aa × Aa. Ohne aa bleiben AA, Aa, Aa. Also $\frac13$.
+? Zwei gesunde Menschen haben jeweils ein Geschwister mit Mukoviszidose (aa), ihre Eltern sind gesund. Wie groß ist das Risiko für ihr Kind?
+! Beide sind mit $\frac23$ Aa. Risiko: $\frac23 \cdot \frac23 \cdot \frac14 = \frac19$, also etwa 11 %.
+? In einem Stammbaum ist ein seltenes Merkmal in vier Generationen ohne Lücke vorhanden, bei Männern und Frauen. Ein betroffener Vater hat auch gesunde Töchter. Welcher Erbgang ist am wahrscheinlichsten?
+! Autosomal-dominant. Jede Generation ist betroffen, und die gesunden Töchter schließen X-chromosomal-dominant aus.
+
+## Karten
+- Gesunde Eltern, betroffenes Kind :: Das Merkmal ist rezessiv
+- Betroffene Eltern, gesundes Kind :: Das Merkmal ist dominant
+- Betroffene Tochter, gesunder Vater, rezessiv :: Der Erbgang ist autosomal
+- Betroffener Vater, gesunde Tochter, dominant :: Der Erbgang ist autosomal
+- Womit beginnt man beim Eintragen der Genotypen? :: Mit den rezessiven Personen, denn sie sind sicher aa
+- Gesundes Kind von Aa × Aa: Risiko für Aa :: Zwei Drittel
+- Beispiel autosomal-rezessiv :: Mukoviszidose
+- Beispiel autosomal-dominant :: Chorea Huntington
+
+# Geschlecht und X-chromosomale Vererbung
+id: x-chromosomale-vererbung
+bereich: Genetik: Vererbung und Mendel
+stufe: 9-12
+kurz: Warum mehr Männer eine Rot-Grün-Schwäche haben und wie du Schemata mit X und Y aufstellst.
+suche: Genetik, Vererbung, Mendel, Geschlechtschromosomen, Gonosomen, XX, XY, gonosomal, X-chromosomal, Konduktorin, Rot-Grün-Schwäche, Farbenblindheit, Bluterkrankheit, Hämophilie, Duchenne, SRY
+verwandt: bio/stammbaum-analyse, bio/humangenetik, bio/auge-und-ohr, bio/kreuzungsschema
+
+Etwa 8 von 100 Männern sehen Farben anders als die meisten, vor allem Rot und Grün. Bei Frauen ist es weniger als eine von 100. Der Grund ist ein kleiner Unterschied bei den Chromosomen.
+
+## XX und XY
+
+22 der 23 Chromosomenpaare sind bei allen Menschen gleich aufgebaut, die **Autosomen**. Das 23. Paar sind die **Gonosomen** oder Geschlechtschromosomen: meist XX bei Frauen und XY bei Männern.
+
+- Jede Eizelle enthält ein X.
+- Samenzellen enthalten zur Hälfte ein X, zur Hälfte ein Y.
+- Die Samenzelle entscheidet also, ob XX oder XY entsteht. Die Chance ist etwa 50 zu 50.
+
+Auf dem Y liegt das Gen **SRY**. Es sorgt im Embryo dafür, dass sich Hoden entwickeln. Es gibt auch Menschen mit anderen Kombinationen, etwa XXY oder nur ein X, oder mit Körpermerkmalen, die sich nicht eindeutig einordnen lassen.
+
+## Gene auf dem X
+
+Das X trägt viele hundert Gene, das Y nur wenige. Für die meisten Gene auf dem X hat ein Mann deshalb nur **ein** Allel. Ist es verändert, fehlt das zweite zum Ausgleich.
+
+| Genotyp | Bedeutung |
+|---|---|
+| $X^A X^A$ | Frau, gesund |
+| $X^A X^a$ | Frau, gesund, gibt das Allel weiter: **Konduktorin** |
+| $X^a X^a$ | Frau, betroffen |
+| $X^A Y$ | Mann, gesund |
+| $X^a Y$ | Mann, betroffen |
+
+> Beispiel: Konduktorin mal gesunder Mann
+>
+> | | $X^A$ | $Y$ |
+> |---|---|---|
+> | $X^A$ | $X^A X^A$ | $X^A Y$ |
+> | $X^a$ | $X^A X^a$ | $X^a Y$ |
+>
+> Alle Töchter sind gesund, die Hälfte ist Konduktorin. Die Hälfte der Söhne ist betroffen.
+
+## Im Stammbaum
+
+```svg X-chromosomal-rezessiver Erbgang: Nur Person 4 ist betroffen.
+<svg viewBox="0 0 560 270"><path class="s-line" d="M168 40H252M210 40V88M110 88H290M110 88V122M290 88V122"/><path class="s-line" d="M308 140H392M350 140V188M300 188H400M300 188V222M400 188V222"/><rect class="s-paper" x="132" y="22" width="36" height="36"/><rect class="s-line" x="132" y="22" width="36" height="36"/><text class="s-t" x="150" y="45" text-anchor="middle">1</text><circle class="s-paper" cx="270" cy="40" r="18"/><circle class="s-line" cx="270" cy="40" r="18"/><text class="s-t" x="270" y="45" text-anchor="middle">2</text><circle class="s-paper" cx="110" cy="140" r="18"/><circle class="s-line" cx="110" cy="140" r="18"/><text class="s-t" x="110" y="145" text-anchor="middle">3</text><rect class="s-b" x="272" y="122" width="36" height="36"/><rect class="s-line" x="272" y="122" width="36" height="36"/><text class="s-t" x="290" y="145" text-anchor="middle">4</text><circle class="s-paper" cx="410" cy="140" r="18"/><circle class="s-line" cx="410" cy="140" r="18"/><text class="s-t" x="410" y="145" text-anchor="middle">5</text><circle class="s-paper" cx="300" cy="240" r="18"/><circle class="s-line" cx="300" cy="240" r="18"/><text class="s-t" x="300" y="245" text-anchor="middle">6</text><rect class="s-paper" x="382" y="222" width="36" height="36"/><rect class="s-line" x="382" y="222" width="36" height="36"/><text class="s-t" x="400" y="245" text-anchor="middle">7</text><text class="s-tm" x="296" y="45">Konduktorin</text><text class="s-tm" x="272" y="245" text-anchor="end">Konduktorin</text><text class="s-tm" x="428" y="245">gesund</text></svg>
+```
+
+Der betroffene Mann 4 gibt sein X an jede Tochter und sein Y an jeden Sohn. Tochter 6 ist darum sicher Konduktorin, Sohn 7 bekommt von ihm das Allel nicht.
+
+> Merke: Väter vererben ihr X nie an Söhne. Ein X-chromosomales Merkmal eines Sohnes kommt immer von der Mutter.
+
+## Beispiele
+
+- **Rot-Grün-Schwäche:** Farbsinneszellen für Rot oder Grün arbeiten anders oder fehlen.
+- **Bluterkrankheit (Hämophilie):** Ein Gerinnungsfaktor fehlt, Wunden bluten lange. Heute kann man ihn spritzen.
+- **Muskeldystrophie Duchenne:** Ein Protein der Muskeln fehlt, sie werden immer schwächer.
+
+## Aufgaben
+? Welche Keimzelle entscheidet über XX oder XY? Begründe.
+! Die Samenzelle, denn sie enthält X oder Y. Die Eizelle enthält immer ein X.
+? Schreibe die Genotypen auf: a) Mann mit Rot-Grün-Schwäche b) Konduktorin
+! a) $X^a Y$ b) $X^A X^a$
+? Ein Mann mit Rot-Grün-Schwäche und eine Frau mit $X^A X^A$ bekommen Kinder. Was gilt für sie?
+! Alle Söhne sind $X^A Y$ und nicht betroffen. Alle Töchter sind $X^A X^a$, also Konduktorinnen.
+? Kann ein Sohn die Bluterkrankheit von seinem Vater erben?
+! Nein. Vom Vater bekommt er das Y. Das Allel auf dem X stammt von der Mutter.
+? Unter welcher Bedingung kann eine Tochter eine Rot-Grün-Schwäche haben?
+! Sie braucht $X^a$ von beiden Eltern. Der Vater muss also betroffen sein, die Mutter Konduktorin oder selbst betroffen.
+? Eine Konduktorin und ein betroffener Mann erwarten ein Kind. Stelle alle Genotypen auf und gib den Anteil betroffener Kinder an.
+! $X^A X^a$, $X^a X^a$, $X^A Y$, $X^a Y$, je 25 %. Betroffen sind $X^a X^a$ und $X^a Y$, zusammen 50 %.
+? 8 % der X-Chromosomen tragen in einer Bevölkerung das Allel $X^a$. Wie viel Prozent der Männer und der Frauen sind rechnerisch betroffen?
+! Männer haben ein X: 8 %. Frauen brauchen zwei: $0{,}08 \cdot 0{,}08 = 0{,}0064$, also 0,64 %.
+? Eine Frau hat einen Bruder mit Hämophilie, ihre Eltern sind gesund. Wie groß ist das Risiko, dass ihr erster Sohn betroffen ist?
+! Ihre Mutter ist Konduktorin (hier ohne Neumutation gerechnet). Die Frau ist mit $\frac12$ ebenfalls Konduktorin. Ein Sohn bekäme das Allel dann mit $\frac12$. Zusammen $\frac14$, also 25 %.
+
+## Karten
+- Gonosomen :: Geschlechtschromosomen X und Y
+- Autosomen :: Die anderen 22 Chromosomenpaare
+- Konduktorin :: Gesunde Frau mit einem veränderten Allel auf einem X
+- Warum sind Männer häufiger betroffen? :: Sie haben nur ein X, ein zweites Allel zum Ausgleich fehlt
+- Was erbt ein Sohn vom Vater: X oder Y? :: Das Y
+- Betroffener Vater, gesunde Mutter ohne Allel: Töchter? :: Alle Konduktorinnen
+- Drei X-chromosomal-rezessive Beispiele :: Rot-Grün-Schwäche, Bluterkrankheit, Muskeldystrophie Duchenne
+- SRY :: Gen auf dem Y, das die Entwicklung der Hoden auslöst
+
+# Erbgänge im Überblick: Mendel bis Stammbaum
 id: mendel-vererbung
-bereich: Genetik
+bereich: Genetik: Vererbung und Mendel
 stufe: 9-12
 kurz: Kreuzungsschemata aufstellen, Wahrscheinlichkeiten berechnen und Stammbäume sicher auswerten.
-suche: mendelsche Regeln, dominant, rezessiv, Allel, Genotyp, Phänotyp, homozygot, heterozygot, Uniformitätsregel, Spaltungsregel, Stammbaumanalyse, autosomal, gonosomal, X-chromosomal, Bluter, Blutgruppen
-verwandt: bio/mitose-meiose, bio/dna-replikation, bio/evolution
+suche: Genetik, Vererbung, Gene, Gregor Mendel, Erbgänge, mendelsche Regeln, dominant, rezessiv, Allel, Genotyp, Phänotyp, homozygot, heterozygot, Uniformitätsregel, Spaltungsregel, Stammbaumanalyse, autosomal, gonosomal, X-chromosomal, Bluter, Blutgruppen
+verwandt: bio/mendelsche-regeln, bio/kreuzungsschema, bio/stammbaum-analyse, bio/mitose-meiose
 
 Gregor Mendel kreuzte im 19. Jahrhundert Tausende Erbsenpflanzen und zählte die Nachkommen. Aus den Zahlen leitete er Regeln ab, lange bevor jemand wusste, was ein Gen ist.
 
@@ -1931,11 +2449,11 @@ Männer haben nur ein X-Chromosom. Ein rezessives Allel darauf wirkt sich deshal
 
 # Chromosomen und Erbkrankheiten
 id: humangenetik
-bereich: Genetik
+bereich: Genetik: Vererbung und Mendel
 stufe: 9-12
 kurz: Karyogramme lesen, Trisomie 21 erklären, Erbgänge im Stammbaum erkennen und Gentests beurteilen.
-suche: Humangenetik, Karyogramm, Chromosomen, Trisomie 21, Down-Syndrom, Stammbaumanalyse, autosomal, gonosomal, Bluter, Rot-Grün-Schwäche, Mukoviszidose, Pränataldiagnostik, genetische Beratung
-verwandt: bio/mendel-vererbung, bio/mitose-meiose, bio/mutation-gentechnik, religion/ethische-urteilsbildung
+suche: Genetik, Vererbung, Gene, Humangenetik, Karyogramm, Chromosomen, Trisomie 21, Down-Syndrom, Stammbaumanalyse, autosomal, gonosomal, Bluter, Rot-Grün-Schwäche, Mukoviszidose, Pränataldiagnostik, genetische Beratung
+verwandt: bio/stammbaum-analyse, bio/x-chromosomale-vererbung, bio/mitose-meiose, bio/mutation-gentechnik, religion/ethische-urteilsbildung
 
 Ein Kind hat 47 statt 46 Chromosomen. Ein einziges mehr, und doch verändert es ein ganzes Leben.
 
@@ -1994,13 +2512,156 @@ Quadrat steht für Mann, Kreis für Frau, ausgefüllt für betroffen.
 - Konduktorin :: Gesunde Überträgerin eines X-chromosomal-rezessiven Merkmals
 - Gesunde Eltern, krankes Kind :: Das Merkmal wird rezessiv vererbt
 
+# Gene und Umwelt: Modifikation und Zwillinge
+id: gene-und-umwelt
+bereich: Genetik: Vererbung und Mendel
+stufe: 8-12
+kurz: Was angeboren ist, was die Umwelt formt und wie Zwillingsforschung beides auseinanderhält.
+suche: Genetik, Vererbung, Modifikation, Mutation, Umwelt, Reaktionsnorm, Zwillinge, Zwillingsforschung, eineiig, zweieiig, Erblichkeit, Heritabilität, Anlage und Umwelt, Variabilität
+verwandt: bio/gene-grundlagen, bio/epigenetik, bio/mutation-gentechnik, bio/verhalten
+
+Zwei Löwenzahnpflanzen mit gleichem Erbgut: Die eine wächst im Tal, die andere im Hochgebirge. Die eine wird groß, die andere bleibt klein. Gene legen nicht alles fest.
+
+## Modifikation
+
+Eine **Modifikation** ist eine Veränderung des Aussehens durch die Umwelt. Die Gene bleiben gleich, sie wird nicht vererbt.
+
+- **Fließend:** Es gibt alle Zwischenstufen. Beispiel: Blätter einer Buche sind in der Sonne kleiner und dicker als im Schatten, Haut wird durch Sonne verschieden braun.
+- **Umschlagend:** Es gibt nur zwei Formen. Beispiel: Die Chinesische Primel blüht unter etwa 30 °C rot, darüber weiß. Kommen Nachkommen der weiß blühenden Pflanze wieder ins Kühle, blühen sie rot.
+
+Ein bekanntes Tierbeispiel ist das Himalaja-Kaninchen. Das Enzym für dunkles Pigment arbeitet bei ihm nur an kühlen Körperstellen. Darum sind Ohren, Nase und Pfoten dunkel.
+
+> Merke: Vererbt wird nicht das fertige Merkmal, sondern die **Reaktionsnorm**. Das ist der Bereich, in dem sich ein Merkmal je nach Umwelt ausprägen kann.
+
+## Modifikation oder Mutation?
+
+| | Modifikation | Mutation |
+|---|---|---|
+| Was ändert sich? | nur das Aussehen | die DNA |
+| Ursache | Umwelt | Kopierfehler, Strahlung, Stoffe |
+| Vererbbar? | nein | ja, wenn sie in Keimzellen liegt |
+| Wie viele Tiere oder Pflanzen? | alle in dieser Umwelt | einzelne, zufällig |
+
+## Was Zwillinge verraten
+
+- **Eineiige Zwillinge** entstehen aus einer befruchteten Eizelle, die sich teilt. Ihr Erbgut ist fast gleich.
+- **Zweieiige Zwillinge** entstehen aus zwei Eizellen und zwei Samenzellen. Sie sind sich genetisch so ähnlich wie andere Geschwister, teilen also im Schnitt die Hälfte der variablen Allele.
+
+Sind eineiige Zwillinge sich in einem Merkmal viel ähnlicher als zweieiige, spricht das für einen starken Einfluss der Gene. Die Blutgruppe ist bei eineiigen gleich. Das Körpergewicht unterscheidet sich oft deutlich, da spielt die Umwelt stark mit.
+
+Bei der Körpergröße schätzt man die **Erblichkeit** auf rund 80 %.
+
+> Fehler: 80 % Erblichkeit heißt nicht, dass bei dir 80 % deiner Größe aus den Genen kommen. Der Wert beschreibt, wie viel der **Unterschiede in einer Gruppe** auf Gene zurückgehen. Er gilt nur für diese Gruppe und ihre Umwelt.
+
+## Aufgaben
+? Was ist eine Modifikation?
+! Eine Veränderung des Erscheinungsbilds durch die Umwelt, bei der die Gene gleich bleiben.
+? Modifikation oder Mutation? a) Sommerbräune b) Trisomie 21 c) kräftige Muskeln durch Training
+! a) Modifikation b) Mutation c) Modifikation
+? Ein Bodybuilder bekommt ein Kind. Erbt es die trainierten Muskeln?
+! Nein. Training verändert nicht die Gene in den Keimzellen. Vererbt werden nur Anlagen, etwa wie leicht Muskeln wachsen.
+? Eine Chinesische Primel blüht im heißen Gewächshaus weiß. Wie prüfst du, ob das eine Modifikation ist?
+! Man zieht sie oder ihre Nachkommen bei kühlerer Temperatur weiter. Blühen sie dort rot, war es eine Modifikation.
+? Warum kann ein Zwillingspaar aus Junge und Mädchen so gut wie nie eineiig sein?
+! Eineiige Zwillinge haben dasselbe Erbgut, also auch dieselben Geschlechtschromosomen. Ausnahmen durch verlorene Chromosomen sind extrem selten.
+? Man rasiert einem Himalaja-Kaninchen eine weiße Stelle am Rücken und kühlt sie, bis das Fell nachgewachsen ist. Was erwartest du?
+! Das Fell wächst dort dunkel nach, weil das Enzym bei niedriger Temperatur arbeitet. Die Gene haben sich nicht geändert.
+? Ein Merkmal stimmt bei eineiigen Zwillingen zu 90 % überein, bei zweieiigen zu 88 %. Was schließt du?
+! Der Einfluss der Gene auf die Unterschiede ist hier gering. Die hohe Übereinstimmung in beiden Gruppen spricht eher für die gemeinsame Umwelt.
+? Warum reicht es für die Forschung nicht, nur zusammen aufgewachsene eineiige Zwillinge anzusehen?
+! Sie teilen Gene und Umwelt. Man braucht einen Vergleich: zweieiige Zwillinge oder getrennt aufgewachsene eineiige.
+
+## Karten
+- Modifikation :: Veränderung durch die Umwelt, nicht vererbbar
+- Mutation :: Veränderung der DNA
+- Reaktionsnorm :: Vererbter Bereich, in dem sich ein Merkmal ausprägen kann
+- Fließende und umschlagende Modifikation :: Mit Zwischenstufen und nur mit zwei Formen
+- Eineiige Zwillinge :: Aus einer befruchteten Eizelle, fast gleiches Erbgut
+- Zweieiige Zwillinge :: Aus zwei Eizellen, so ähnlich wie andere Geschwister
+- Erblichkeit :: Anteil der Unterschiede in einer Gruppe, der auf Gene zurückgeht
+
+# Mitose und Meiose
+id: mitose-meiose
+bereich: Genetik: DNA und Gentechnik
+stufe: 9-12
+kurz: Du unterscheidest die beiden Zellteilungen, benennst die Phasen und erklärst, wie genetische Vielfalt entsteht.
+suche: Genetik, Vererbung, Zellteilung, Chromosom, Chromatid, diploid, haploid, Prophase, Metaphase, Anaphase, Telophase, Interphase, Crossing-over, Keimzellen, Trisomie 21, Zellzyklus, Karyogramm
+verwandt: bio/zelle, bio/dna-replikation, bio/mendel-vererbung
+
+Jeder Mensch beginnt als eine Zelle. Damit daraus ein Körper wird, braucht es Teilungen, die exakt kopieren. Damit Kinder sich von ihren Eltern unterscheiden, braucht es eine zweite Art, die halbiert und mischt.
+
+## Chromosomen
+
+Menschliche Körperzellen haben 46 Chromosomen, je 23 von Mutter und Vater. Sie sind **diploid** (2n). Zueinander gehörende Chromosomen heißen **homolog**: gleiche Gene, aber eventuell verschiedene Varianten. Ei- und Samenzellen sind **haploid** (n) mit 23 Chromosomen.
+
+Vor jeder Teilung wird die DNA verdoppelt. Ein Chromosom besteht danach aus zwei identischen **Schwesterchromatiden**, die am Centromer zusammenhängen.
+
+```svg Mitose ergibt zwei gleiche Zellen, Meiose vier verschiedene mit halbem Satz
+<svg viewBox="0 0 560 290"><text class="s-tb" x="130" y="22" text-anchor="middle">Mitose</text><text class="s-tb" x="415" y="22" text-anchor="middle">Meiose</text><circle class="s-a" cx="130" cy="65" r="28"/><text class="s-t" x="130" y="70" text-anchor="middle">2n</text><path class="s-line" d="M114 95L88 148M95.1 142.4L88 148L88.1 139"/><path class="s-line" d="M146 95L172 148M171.9 139L172 148L164.9 142.4"/><circle class="s-a" cx="80" cy="178" r="28"/><circle class="s-a" cx="180" cy="178" r="28"/><text class="s-t" x="80" y="183" text-anchor="middle">2n</text><text class="s-t" x="180" y="183" text-anchor="middle">2n</text><text class="s-t" x="130" y="238" text-anchor="middle">2 gleiche Zellen</text><circle class="s-a" cx="415" cy="65" r="28"/><text class="s-t" x="415" y="70" text-anchor="middle">2n</text><path class="s-line" d="M394 88L366 112M374.7 109.7L366 112L369.6 103.8"/><path class="s-line" d="M436 88L464 112M460.4 103.8L464 112L455.3 109.7"/><circle class="s-b" cx="350" cy="136" r="24"/><circle class="s-b" cx="480" cy="136" r="24"/><text class="s-t" x="350" y="141" text-anchor="middle">n</text><text class="s-t" x="480" y="141" text-anchor="middle">n</text><path class="s-line" d="M340 161L325 188M332.4 182.8L325 188L325.5 179"/><path class="s-line" d="M360 161L375 188M374.5 179L375 188L367.6 182.8"/><path class="s-line" d="M470 161L455 188M462.4 182.8L455 188L455.5 179"/><path class="s-line" d="M490 161L505 188M504.5 179L505 188L497.6 182.8"/><circle class="s-c" cx="318" cy="210" r="19"/><circle class="s-c" cx="382" cy="210" r="19"/><circle class="s-c" cx="448" cy="210" r="19"/><circle class="s-c" cx="512" cy="210" r="19"/><text class="s-t" x="318" y="215" text-anchor="middle">n</text><text class="s-t" x="382" y="215" text-anchor="middle">n</text><text class="s-t" x="448" y="215" text-anchor="middle">n</text><text class="s-t" x="512" y="215" text-anchor="middle">n</text><text class="s-t" x="415" y="254" text-anchor="middle">4 verschiedene Zellen</text><text class="s-tm" x="280" y="105" text-anchor="middle">Meiose I trennt Homologe</text><text class="s-tm" x="253" y="150" text-anchor="middle">Meiose II</text><text class="s-tm" x="253" y="167" text-anchor="middle">trennt</text><text class="s-tm" x="253" y="184" text-anchor="middle">Chromatiden</text></svg>
+```
+
+## Die Mitose
+
+Die meiste Zeit verbringt die Zelle in der **Interphase**: Sie wächst, arbeitet und verdoppelt in der S-Phase ihre DNA. Dann folgen:
+
+1. **Prophase:** Chromosomen verdichten sich, die Kernhülle löst sich auf, der Spindelapparat entsteht.
+2. **Metaphase:** Die Chromosomen ordnen sich in der Mitte an.
+3. **Anaphase:** Die Chromatiden werden getrennt und zu den Polen gezogen.
+4. **Telophase:** Neue Kernhüllen bilden sich, anschließend teilt sich das Plasma (Cytokinese).
+
+> Tipp: Merkwort **P-M-A-T**: Prophase, Metaphase (Mitte), Anaphase (auseinander), Telophase.
+
+## Die Meiose
+
+Sie läuft nur bei der Bildung der Keimzellen ab und umfasst zwei Teilungen nach *einer* Verdopplung.
+
+- **Meiose I (Reduktionsteilung):** Homologe Chromosomen lagern sich zu Paaren und werden getrennt. Der Chromosomensatz halbiert sich.
+- **Meiose II:** Die Chromatiden werden getrennt, ähnlich wie bei der Mitose.
+
+Für Vielfalt sorgen drei Mechanismen:
+
+- **Zufällige Verteilung** der Paare: beim Menschen $2^{23} \approx 8{,}4$ Millionen Kombinationen pro Keimzelle.
+- **Crossing-over:** Homologe Chromosomen tauschen in der Prophase I Abschnitte aus.
+- **Befruchtung:** Der Zufall bestimmt, welche Keimzellen sich treffen.
+
+| | Mitose | Meiose |
+|---|---|---|
+| Zweck | Wachstum, Erneuerung | Keimzellen |
+| Teilungen | 1 | 2 |
+| Tochterzellen | 2, diploid, erbgleich | 4, haploid, verschieden |
+| Homologe paaren sich | nein | ja |
+
+> Fehler: Nach der Meiose I sind die Zellen bereits haploid, obwohl jedes Chromosom noch aus zwei Chromatiden besteht. Gezählt werden Chromosomen, also Centromere, nicht Chromatiden.
+
+Trennt sich ein Paar nicht (**Non-Disjunction**), hat die Keimzelle ein Chromosom zu viel oder zu wenig. Ist Chromosom 21 nach der Befruchtung dreifach vorhanden, entsteht das Down-Syndrom (Trisomie 21).
+
+## Aufgaben
+? Eine Zelle hat 2n = 8 Chromosomen. Wie viele Chromosomen und Chromatiden hat sie a) in der Metaphase der Mitose, b) pro Zelle nach Meiose I, c) pro Zelle nach Meiose II?
+! a) 8 Chromosomen, 16 Chromatiden. b) 4 Chromosomen, 8 Chromatiden. c) 4 Chromosomen mit je einem Chromatid, also 4.
+? In einem Präparat siehst du Chromosomen in einer Reihe in der Zellmitte. Welche Phase ist das? Was folgt?
+! Metaphase. Danach trennt die Anaphase die Schwesterchromatiden und zieht sie zu den Polen.
+? Warum wäre es ein Problem, wenn Keimzellen durch Mitose entstünden?
+! Sie wären diploid. Nach der Befruchtung hätte das Kind 92 Chromosomen, und die Zahl würde sich in jeder Generation verdoppeln.
+? Das Krebsmittel Paclitaxel verhindert den Abbau der Spindelfasern. Warum trifft es vor allem Tumorzellen, und warum fallen auch Haare aus?
+! Ohne funktionierenden Spindelapparat bleibt die Mitose stecken, die Zelle stirbt. Tumorzellen teilen sich häufig und sind besonders betroffen. Zellen der Haarwurzeln teilen sich ebenfalls oft.
+
+## Karten
+- Diploid und haploid :: Doppelter Chromosomensatz (2n) und einfacher Satz (n)
+- Ergebnis der Mitose :: Zwei erbgleiche diploide Tochterzellen
+- Ergebnis der Meiose :: Vier genetisch verschiedene haploide Zellen
+- Was wird in der Meiose I getrennt? :: Die homologen Chromosomen
+- Was wird in der Meiose II getrennt? :: Die Schwesterchromatiden
+- Crossing-over :: Austausch von Abschnitten zwischen homologen Chromosomen in der Prophase I
+- Phasen der Mitose :: Prophase, Metaphase, Anaphase, Telophase
+- Ursache der Trisomie 21 :: Meist fehlerhafte Trennung der Chromosomen in der Meiose
+
 # DNA: Aufbau und Replikation
 id: dna-replikation
-bereich: Genetik
+bereich: Genetik: DNA und Gentechnik
 stufe: 10-12
 kurz: Doppelhelix, Basenpaarung und das semikonservative Kopieren der DNA mit allen beteiligten Enzymen.
-suche: DNS, Doppelhelix, Nukleotid, Adenin, Thymin, Guanin, Cytosin, Desoxyribose, Helicase, DNA-Polymerase, Ligase, Primer, Okazaki-Fragmente, Meselson Stahl, Chargaff, Watson Crick
-verwandt: bio/proteinbiosynthese, bio/mitose-meiose, bio/mutation-gentechnik
+suche: Genetik, Gene, Erbgut, DNS, Doppelhelix, Nukleotid, Adenin, Thymin, Guanin, Cytosin, Desoxyribose, Helicase, DNA-Polymerase, Ligase, Primer, Okazaki-Fragmente, Meselson Stahl, Chargaff, Watson Crick
+verwandt: bio/dna-entdeckung, bio/proteinbiosynthese, bio/mitose-meiose, bio/mutation-gentechnik
 
 In fast jeder deiner Zellen stecken rund zwei Meter DNA. Der Aufbau ist erstaunlich einfach und verrät sofort, wie das Molekül kopiert wird.
 
@@ -2060,13 +2721,94 @@ Die Polymerase liest Korrektur. Zusammen mit weiteren Reparatursystemen bleibt e
 - Okazaki-Fragmente :: Teilstücke des Folgestrangs, die die Ligase verknüpft
 - Unterschiede der RNA zur DNA :: Ribose statt Desoxyribose, Uracil statt Thymin, meist einzelsträngig
 
+# Wie man die DNA als Erbsubstanz fand
+id: dna-entdeckung
+bereich: Genetik: DNA und Gentechnik
+stufe: 10-12
+kurz: Griffith, Avery, Hershey und Chase: drei Versuche, die zeigten, dass Gene aus DNA bestehen.
+suche: Genetik, Vererbung, Griffith, Avery, Transformation, Hershey Chase, Bakteriophagen, Pneumokokken, Erbsubstanz, Miescher, Rosalind Franklin, Watson Crick, Geschichte der Genetik
+verwandt: bio/dna-replikation, bio/gregor-mendel, bio/mikroorganismen, bio/mutation-gentechnik
+
+Lange hielten die meisten Forschenden **Proteine** für die Erbsubstanz. Sie bestehen aus 20 verschiedenen Bausteinen, DNA nur aus vier. Das wirkte zu einfach für einen Bauplan des Lebens. Drei Versuche änderten das.
+
+## 1928: Griffith und die verwandelten Bakterien
+
+Frederick Griffith arbeitete mit zwei Stämmen von Pneumokokken. Der **S-Stamm** hat eine Schleimkapsel und tötet Mäuse. Der **R-Stamm** hat keine Kapsel und ist harmlos.
+
+| Gespritzt wurde | Maus |
+|---|---|
+| lebende S-Bakterien | stirbt |
+| lebende R-Bakterien | lebt |
+| durch Hitze abgetötete S-Bakterien | lebt |
+| abgetötete S- und lebende R-Bakterien | stirbt |
+
+In der toten Maus der letzten Gruppe fand er lebende S-Bakterien. Etwas aus den toten Zellen hatte die harmlosen verwandelt. Diesen Vorgang nennt man **Transformation**. Welcher Stoff es war, blieb offen.
+
+## 1944: Avery sucht den Stoff
+
+Oswald Avery, Colin MacLeod und Maclyn McCarty reinigten den wirksamen Stoff und zerstörten gezielt einzelne Stoffgruppen mit Enzymen.
+
+| Zerstört wurde | Transformation? |
+|---|---|
+| Protein | ja |
+| RNA | ja |
+| DNA | **nein** |
+
+Ohne DNA keine Verwandlung. Also trägt die DNA die Information.
+
+## 1952: Hershey und Chase
+
+Alfred Hershey und Martha Chase nutzten **Bakteriophagen**, das sind Viren, die Bakterien befallen. Sie bestehen fast nur aus DNA und Protein.
+
+- DNA enthält Phosphor, aber keinen Schwefel. Sie wurde mit $^{32}\text{P}$ radioaktiv markiert.
+- Proteine enthalten Schwefel, aber kaum Phosphor. Sie wurden mit $^{35}\text{S}$ markiert.
+
+Nach der Infektion trennte ein Mixer die leeren Hüllen von den Bakterien. Der Phosphor war überwiegend **in** den Bakterien, der Schwefel blieb überwiegend draußen. Die neuen Phagen entstanden also mit der Information aus der DNA.
+
+> Merke: Griffith zeigte, **dass** Erbinformation übertragen wird. Avery zeigte, dass sie in der **DNA** steckt. Hershey und Chase bestätigten es mit Viren.
+
+## Der Weg zur Doppelhelix
+
+- **1869:** Friedrich Miescher entdeckt in Zellkernen einen unbekannten Stoff, das „Nuklein“.
+- **Um 1950:** Erwin Chargaff findet: Es gibt immer gleich viel A wie T und gleich viel G wie C.
+- **1952:** Im Labor von Rosalind Franklin entsteht ein Röntgenbild, das auf eine Schraubenform deutet.
+- **1953:** James Watson und Francis Crick veröffentlichen das Modell der **Doppelhelix**.
+
+Watson und Crick kannten Franklins Daten, ohne dass sie davon wusste. Den Nobelpreis bekamen 1962 Watson, Crick und Maurice Wilkins. Franklin war 1958 gestorben.
+
+## Aufgaben
+? Was ist Transformation bei Bakterien?
+! Bakterien nehmen fremde DNA aus der Umgebung auf und zeigen danach neue Eigenschaften.
+? Welche von Griffiths vier Gruppen brachte das überraschende Ergebnis? Warum überrascht es?
+! Die Mischung aus abgetöteten S- und lebenden R-Bakterien. Jeder Teil allein ist harmlos, zusammen starb die Maus.
+? Wozu dienten in Griffiths Versuch die Gruppen mit nur einem Bestandteil?
+! Sie sind Kontrollen. Sie zeigen, dass weder abgetötete S- noch lebende R-Bakterien allein tödlich sind.
+? Avery zerstörte die Proteine, und die Transformation klappte trotzdem. Was folgt daraus?
+! Proteine sind nicht der Stoff, der die Information überträgt.
+? Warum markierten Hershey und Chase gerade mit Phosphor und Schwefel?
+! Phosphor kommt in der DNA vor, Schwefel in Proteinen. So lässt sich jeder der beiden Stoffe eindeutig verfolgen.
+? Welches Ergebnis hätten Hershey und Chase erwartet, wenn Proteine die Erbsubstanz wären?
+! Der radioaktive Schwefel wäre in den Bakterien gelandet, der Phosphor außen geblieben.
+? Eine DNA enthält 30 % Adenin. Berechne die Anteile der anderen Basen.
+! T = 30 %. Es bleiben 40 % für G und C, also je 20 %.
+
+## Karten
+- Griffith 1928 :: Harmlose Bakterien werden durch Stoffe aus toten Bakterien gefährlich
+- Avery 1944 :: DNA ist der Stoff, der Bakterien transformiert
+- Hershey und Chase 1952 :: Phagen schleusen DNA ein, die Proteinhülle bleibt draußen
+- Bakteriophage :: Virus, das Bakterien befällt
+- Markierung der DNA :: Radioaktiver Phosphor
+- Markierung der Proteine :: Radioaktiver Schwefel
+- Regel von Chargaff :: Anteil von A gleich T, Anteil von G gleich C
+- Watson und Crick 1953 :: Modell der Doppelhelix
+
 # Proteinbiosynthese
 id: proteinbiosynthese
-bereich: Genetik
+bereich: Genetik: DNA und Gentechnik
 stufe: 10-12
 kurz: Vom Gen zum Protein: Transkription, Spleißen und Translation, mit einem Beispiel zum Mitrechnen.
-suche: Transkription, Translation, mRNA, tRNA, Ribosom, Codon, Anticodon, genetischer Code, Codesonne, Spleißen, Exon, Intron, RNA-Polymerase, Genexpression, Lac-Operon
-verwandt: bio/dna-replikation, bio/mutation-gentechnik, bio/enzyme, bio/zelle
+suche: Genetik, Gene, Transkription, Translation, mRNA, tRNA, Ribosom, Codon, Anticodon, genetischer Code, Codesonne, Spleißen, Exon, Intron, RNA-Polymerase, Genexpression, Lac-Operon
+verwandt: bio/genregulation, bio/dna-replikation, bio/mutation-gentechnik, bio/enzyme, bio/zelle
 
 Die DNA bleibt im Zellkern, die Proteine entstehen außerhalb an den Ribosomen. Dazwischen vermittelt eine Abschrift, die mRNA. Dieser Weg heißt Proteinbiosynthese.
 
@@ -2128,13 +2870,249 @@ Nicht jedes Gen ist immer aktiv. Bakterien schalten etwa die Gene zum Abbau von 
 - Aufgabe der tRNA :: Bringt mit dem passenden Anticodon die richtige Aminosäure
 - Degenerierter Code :: Mehrere Codons stehen für dieselbe Aminosäure
 
+# Genregulation: das Lac-Operon
+id: genregulation
+bereich: Genetik: DNA und Gentechnik
+stufe: 11-13
+kurz: Wie Zellen Gene an- und abschalten, bei Bakterien mit dem Operon, bei uns mit Transkriptionsfaktoren.
+suche: Genetik, Gene, Genregulation, Operon, Lac-Operon, Trp-Operon, Jacob Monod, Repressor, Operator, Promotor, Substratinduktion, Endproduktrepression, Transkriptionsfaktoren, Enhancer, Silencer
+verwandt: bio/proteinbiosynthese, bio/epigenetik, bio/enzyme, bio/mikroorganismen
+
+Eine Nervenzelle und eine Leberzelle haben dasselbe Erbgut und sehen völlig verschieden aus. Der Unterschied: Es sind andere Gene **eingeschaltet**. Wie das Schalten geht, verstand man zuerst bei Bakterien.
+
+## Warum überhaupt regeln?
+
+Proteine herzustellen kostet Energie. Das Darmbakterium *E. coli* verwertet am liebsten Glucose. Enzyme für Milchzucker (Lactose) baut es nur, wenn Lactose da ist und Glucose fehlt.
+
+## Aufbau des Lac-Operons
+
+```svg Das Lac-Operon. Das Regulatorgen liegt daneben und gehört nicht zum Operon selbst.
+<svg viewBox="0 0 560 145"><path class="s-line" d="M10 70H550"/><rect class="s-d" x="20" y="52" width="95" height="36" rx="4"/><text class="s-t" x="67" y="75" text-anchor="middle">Regulator</text><rect class="s-a" x="150" y="52" width="85" height="36" rx="4"/><text class="s-t" x="192" y="75" text-anchor="middle">Promotor</text><rect class="s-b" x="235" y="52" width="80" height="36" rx="4"/><text class="s-t" x="275" y="75" text-anchor="middle">Operator</text><rect class="s-c" x="315" y="52" width="75" height="36" rx="4"/><text class="s-t" x="352" y="75" text-anchor="middle">lacZ</text><rect class="s-c" x="390" y="52" width="75" height="36" rx="4"/><text class="s-t" x="427" y="75" text-anchor="middle">lacY</text><rect class="s-c" x="465" y="52" width="75" height="36" rx="4"/><text class="s-t" x="502" y="75" text-anchor="middle">lacA</text><path class="s-thin" d="M150 104V112H540V104"/><text class="s-t" x="345" y="132" text-anchor="middle">Operon</text><text class="s-tm" x="192" y="38" text-anchor="middle">Start der Polymerase</text><text class="s-tm" x="300" y="16" text-anchor="middle">Repressor bindet am Operator</text><text class="s-tm" x="427" y="42" text-anchor="middle">Strukturgene</text></svg>
+```
+
+- **Regulatorgen:** Bauplan für den **Repressor**. Es ist ständig aktiv.
+- **Promotor:** Hier setzt die RNA-Polymerase an.
+- **Operator:** Der Schalter. Hier kann der Repressor binden.
+- **Strukturgene** lacZ, lacY, lacA: Baupläne der Enzyme. lacZ liefert die β-Galactosidase, die Lactose spaltet. lacY liefert die Permease, die Lactose in die Zelle holt.
+
+François Jacob und Jacques Monod stellten das Modell 1961 vor.
+
+## Substratinduktion
+
+| | ohne Lactose | mit Lactose |
+|---|---|---|
+| Repressor | aktiv, sitzt am Operator | verändert seine Form, löst sich |
+| RNA-Polymerase | blockiert | liest die Gene ab |
+| Enzyme | fast keine | werden gebildet |
+
+Genau genommen bindet nicht Lactose selbst, sondern ihre Umwandlungsform **Allolactose**. Sie heißt Induktor. Ist die Lactose verbraucht, wird der Repressor wieder aktiv.
+
+**Und die Glucose?** Fehlt sie, steigt in der Zelle der Stoff cAMP. Er bindet an das Protein CAP, und beide zusammen helfen der Polymerase beim Start. Nur ohne Glucose und mit Lactose läuft das Operon deshalb auf vollen Touren.
+
+## Endproduktrepression
+
+Beim **Trp-Operon** ist es umgekehrt. Es enthält die Baupläne für Enzyme, die die Aminosäure Tryptophan herstellen. Der Repressor ist allein inaktiv. Erst viel Tryptophan macht ihn aktiv, er schaltet ab.
+
+> Merke: Abbauwege werden durch das **Substrat** angeschaltet (Lac). Aufbauwege werden durch das **Endprodukt** abgeschaltet (Trp).
+
+## Regulation bei Eukaryoten
+
+Pflanzen, Tiere und Menschen haben in der Regel keine Operons. Sie regeln auf vielen Ebenen:
+
+- **Transkriptionsfaktoren** binden an DNA und fördern oder hemmen den Start.
+- **Enhancer** (Verstärker) und **Silencer** (Dämpfer) sind DNA-Abschnitte, die weit vom Gen entfernt liegen können.
+- **Alternatives Spleißen:** Aus einem Gen entstehen verschiedene mRNAs.
+- **RNA-Interferenz:** Kleine RNA-Stücke sorgen dafür, dass eine mRNA abgebaut oder nicht übersetzt wird.
+- **Epigenetik:** Die Verpackung der DNA entscheidet, ob ein Gen lesbar ist.
+
+> Fehler: Promotor und Operator verwechseln. Am **Promotor** startet die Polymerase, am **Operator** sitzt der Repressor.
+
+## Aufgaben
+? Warum haben Nerven- und Leberzellen verschiedene Aufgaben, obwohl ihr Erbgut gleich ist?
+! In ihnen sind verschiedene Gene aktiv, sie bilden also unterschiedliche Proteine.
+? Ordne zu: Promotor, Operator, Regulatorgen. a) Bindestelle des Repressors b) Bindestelle der RNA-Polymerase c) Bauplan des Repressors
+! a) Operator b) Promotor c) Regulatorgen
+? Beschreibe Schritt für Schritt, was geschieht, wenn Lactose in die Zelle gelangt (Glucose fehlt).
+! Allolactose bindet an den Repressor. Er ändert seine Form und löst sich vom Operator. Die RNA-Polymerase liest die Strukturgene ab. Die Enzyme entstehen und bauen Lactose ab.
+? Bei einer Mutante kann der Repressor nicht mehr an den Operator binden. Welche Folge hat das?
+! Das Operon lässt sich nicht mehr abschalten. Die Enzyme werden auch ohne Lactose gebildet, das verschwendet Energie.
+? Bei einer anderen Mutante kann der Repressor keine Allolactose binden. Was geschieht mit Lactose im Nährboden?
+! Der Repressor bleibt am Operator. Die Enzyme werden kaum gebildet, das Bakterium kann Lactose nicht verwerten.
+? Vergleiche Substratinduktion und Endproduktrepression in zwei Sätzen.
+! Bei der Substratinduktion macht das Substrat den Repressor unwirksam und schaltet Gene an. Bei der Endproduktrepression macht das Endprodukt den Repressor wirksam und schaltet Gene ab.
+? Im Nährboden sind Glucose und Lactose. Warum werden trotzdem nur wenige Lac-Enzyme gebildet?
+! Bei viel Glucose ist wenig cAMP da. CAP kann die Polymerase nicht unterstützen, die Transkription läuft nur schwach, obwohl der Repressor gelöst ist.
+? Zeichne den Verlauf: Bakterien wachsen erst auf Glucose, dann auf Lactose. Warum gibt es dazwischen eine Pause?
+! Die Kurve steigt, wird kurz flach und steigt wieder. In der Pause ist die Glucose verbraucht, und die Zellen bilden erst die Enzyme für Lactose.
+
+## Karten
+- Operon :: Einheit aus Promotor, Operator und gemeinsam geregelten Strukturgenen
+- Repressor :: Protein, das am Operator bindet und das Ablesen blockiert
+- Operator :: Bindestelle des Repressors
+- Promotor :: Startstelle der RNA-Polymerase
+- Substratinduktion :: Das Substrat schaltet die Gene für seinen Abbau an
+- Endproduktrepression :: Das Endprodukt schaltet die Gene für seine Herstellung ab
+- Induktor des Lac-Operons :: Allolactose
+- Transkriptionsfaktor :: Protein, das an DNA bindet und die Transkription fördert oder hemmt
+
+# Epigenetik
+id: epigenetik
+bereich: Genetik: DNA und Gentechnik
+stufe: 11-13
+kurz: Wie Methylgruppen und Histone Gene stilllegen, ohne die DNA-Sequenz zu ändern, und was davon bleibt.
+suche: Genetik, Gene, Vererbung, Epigenetik, DNA-Methylierung, Histone, Acetylierung, Chromatin, Euchromatin, Heterochromatin, X-Inaktivierung, Agouti-Maus, Bienenkönigin, Hungerwinter
+verwandt: bio/genregulation, bio/gene-und-umwelt, bio/dna-replikation, bio/proteinbiosynthese
+
+Königin und Arbeiterin eines Bienenvolks können aus gleichem Erbgut entstehen. Welche Larve Königin wird, hängt vom Futter ab. Die **Epigenetik** untersucht, wie Gene dauerhaft an- oder abgeschaltet werden, ohne dass sich die Reihenfolge der Basen ändert.
+
+## Verpackung entscheidet
+
+DNA ist um Proteine gewickelt, die **Histone**. Zusammen heißen sie **Chromatin**. Nur locker verpackte Abschnitte lassen sich gut ablesen.
+
+```svg Kreise: Histone. Rote Linie: DNA. Links dichtes Chromatin mit Methylgruppen, rechts lockeres.
+<svg viewBox="0 0 560 175"><text class="s-tb" x="130" y="24" text-anchor="middle">dicht: stillgelegt</text><text class="s-tb" x="410" y="24" text-anchor="middle">locker: lesbar</text><circle class="s-a" cx="70" cy="75" r="20"/><ellipse class="s-lb" cx="70" cy="75" rx="24" ry="9"/><circle class="s-a" cx="115" cy="75" r="20"/><ellipse class="s-lb" cx="115" cy="75" rx="24" ry="9"/><circle class="s-a" cx="160" cy="75" r="20"/><ellipse class="s-lb" cx="160" cy="75" rx="24" ry="9"/><circle class="s-a" cx="92" cy="112" r="20"/><ellipse class="s-lb" cx="92" cy="112" rx="24" ry="9"/><circle class="s-a" cx="137" cy="112" r="20"/><ellipse class="s-lb" cx="137" cy="112" rx="24" ry="9"/><text class="s-tm" x="210" y="70" text-anchor="middle">CH₃</text><text class="s-tm" x="210" y="120" text-anchor="middle">CH₃</text><path class="s-lb" d="M280 95H540"/><circle class="s-a" cx="320" cy="95" r="20"/><ellipse class="s-lb" cx="320" cy="95" rx="24" ry="9"/><circle class="s-a" cx="410" cy="95" r="20"/><ellipse class="s-lb" cx="410" cy="95" rx="24" ry="9"/><circle class="s-a" cx="500" cy="95" r="20"/><ellipse class="s-lb" cx="500" cy="95" rx="24" ry="9"/><text class="s-t" x="365" y="68" text-anchor="middle">Gen</text><text class="s-tm" x="410" y="145" text-anchor="middle">Polymerase kommt heran</text><text class="s-tm" x="115" y="160" text-anchor="middle">kein Platz für die Polymerase</text></svg>
+```
+
+## Die zwei wichtigsten Mechanismen
+
+| Mechanismus | Was passiert? | Häufige Folge |
+|---|---|---|
+| DNA-Methylierung | Methylgruppen ($\text{CH}_3$) hängen sich an Cytosin, meist vor einem Guanin | Gen wird stillgelegt |
+| Histon-Acetylierung | Acetylgruppen lockern die Bindung zwischen Histon und DNA | Gen wird lesbar |
+
+Enzyme setzen diese Markierungen und entfernen sie auch wieder. Bei der Zellteilung werden viele mitkopiert. Darum bleibt aus einer Leberzelle immer eine Leberzelle.
+
+> Merke: Genetik ist der Text, Epigenetik sind die Lesezeichen und Klebestreifen. Der Text bleibt, aber manche Seiten lassen sich nicht mehr öffnen.
+
+## Beispiele
+
+- **Dreifarbige Katzen:** In jeder Zelle weiblicher Säugetiere wird eines der beiden X zufällig stillgelegt. Trägt ein X das Allel für orange und eines das für schwarz, entstehen Flecken.
+- **Agouti-Mäuse:** Genetisch gleiche Mäuse sind gelb und dick oder braun und schlank. Es kommt darauf an, wie stark ein bestimmter DNA-Abschnitt methyliert ist. Das Futter der trächtigen Mutter beeinflusst es.
+- **Hungerwinter 1944/45 in den Niederlanden:** Menschen, deren Mütter zu Beginn der Schwangerschaft hungerten, hatten noch sechzig Jahre später am Gen IGF2 etwas weniger Methylgruppen als ihre Geschwister.
+
+## Wird das vererbt?
+
+Bei Pflanzen ist gut belegt, dass manche Markierungen über Generationen weitergegeben werden. Bei Säugetieren werden die meisten Markierungen in den Keimzellen und im frühen Embryo **gelöscht**. Einzelne bleiben erhalten. Ob Menschen Erfahrungen wie Hunger epigenetisch an Enkel weitergeben, ist umstritten.
+
+> Fehler: „Epigenetik beweist, dass Lamarck recht hatte.“ Nein. Die DNA-Sequenz ändert sich nicht, die meisten Markierungen sind umkehrbar, und eine gezielte Anpassung folgt daraus nicht.
+
+## Bedeutung für die Medizin
+
+In vielen Krebszellen sind Gene, die das Wachstum bremsen, durch Methylierung abgeschaltet. Einige Medikamente hemmen die Enzyme, die Methylgruppen anhängen. So können stillgelegte Gene wieder aktiv werden.
+
+## Aufgaben
+? Was ändert sich bei einer epigenetischen Veränderung, was nicht?
+! Es ändert sich, ob und wie stark ein Gen abgelesen wird. Die Basensequenz bleibt gleich.
+? Was bewirkt eine Methylierung im Promotorbereich eines Gens meistens?
+! Das Gen wird stillgelegt und kaum noch abgelesen.
+? Vergleiche Mutation und epigenetische Veränderung in zwei Punkten.
+! Eine Mutation ändert die Sequenz, die epigenetische Veränderung nicht. Mutationen sind meist dauerhaft, epigenetische Markierungen können Enzyme wieder entfernen.
+? Warum sind dreifarbige Katzen fast immer weiblich?
+! Das Gen für Orange liegt auf dem X. Für schwarze und orange Flecken braucht man zwei X mit verschiedenen Allelen. Kater haben normalerweise nur eines. Ausnahmen sind seltene Kater mit XXY.
+? Eineiige Zwillinge sind sich mit 5 Jahren epigenetisch ähnlicher als mit 50. Erkläre.
+! Im Lauf des Lebens wirken unterschiedliche Umwelteinflüsse und Zufall. So sammeln sich verschiedene Markierungen an, obwohl die DNA fast gleich bleibt.
+? Acetylgruppen neutralisieren positive Ladungen der Histone. Erkläre, warum das Gen dadurch besser lesbar wird.
+! DNA ist negativ geladen und wird von positiven Histonen angezogen. Fällt positive Ladung weg, wird die Bindung lockerer, und die RNA-Polymerase kommt besser an die DNA.
+? Ein Medikament hemmt DNA-Methyltransferasen. Warum kann das gegen Krebs helfen, und welche Nebenwirkung ist denkbar?
+! Bei Teilungen werden weniger Methylgruppen angehängt, stillgelegte Bremsgene können wieder aktiv werden. Es wirkt aber auf alle sich teilenden Zellen, also können auch dort falsche Gene aktiv werden.
+? Beurteile die Schlagzeile: „Trauma der Großeltern steckt in deinen Genen.“
+! Sie ist zu stark. Die Gene selbst ändern sich nicht. Beim Menschen ist eine epigenetische Weitergabe über Generationen nicht gesichert, denn Erziehung und Umwelt lassen sich schwer davon trennen.
+
+## Karten
+- Epigenetik :: Veränderte Aktivität von Genen ohne Änderung der Basensequenz
+- DNA-Methylierung :: Methylgruppen an Cytosin legen Gene meist still
+- Histon-Acetylierung :: Lockert das Chromatin, Gene werden lesbar
+- Euchromatin und Heterochromatin :: Locker und lesbar, dicht und stillgelegt
+- Chromatin :: DNA mit den Proteinen, um die sie gewickelt ist
+- X-Inaktivierung :: In weiblichen Säugetierzellen wird ein X stillgelegt
+- Was geschieht mit den meisten Markierungen in Keimzellen von Säugetieren? :: Sie werden gelöscht
+
+# Genkopplung und Genkarten
+id: genkopplung
+bereich: Genetik: DNA und Gentechnik
+stufe: 11-13
+kurz: Warum Morgans Fliegen Mendels dritte Regel brachen und wie man aus Austauschwerten eine Genkarte macht.
+suche: Genetik, Vererbung, Mendel, Kopplung, Kopplungsgruppe, Crossing-over, Austauschwert, Rekombination, Morgan, Drosophila, Taufliege, Genkarte, Centimorgan, Dreipunktanalyse, Chromosomentheorie
+verwandt: bio/mendelsche-regeln, bio/mitose-meiose, bio/kreuzungsschema, bio/evolution
+
+Der Mensch hat rund 20 000 Protein-Gene, aber nur 23 Chromosomenpaare. Viele Gene müssen sich also ein Chromosom teilen. Für sie gilt Mendels dritte Regel nur eingeschränkt.
+
+## Morgans Fliegen
+
+Thomas Hunt Morgan kreuzte ab etwa 1910 **Taufliegen** (*Drosophila melanogaster*). Sie haben nur vier Chromosomenpaare und alle zwei Wochen eine neue Generation.
+
+Er betrachtete zwei Merkmale: grauer Körper (G) ist dominant über schwarz (g), normale Flügel (N) über Stummelflügel (n). Mischerbige Weibchen (GgNn) paarte er mit schwarzen, stummelflügligen Männchen (ggnn).
+
+| Phänotyp | gezählt | erwartet ohne Kopplung |
+|---|---|---|
+| grau, normal | 965 | 575 |
+| schwarz, stummel | 944 | 575 |
+| grau, stummel | 206 | 575 |
+| schwarz, normal | 185 | 575 |
+
+Die Kombinationen der Großeltern sind viel zu häufig. Die beiden Gene liegen auf **demselben Chromosom** und wandern meist zusammen. Sie bilden eine **Kopplungsgruppe**.
+
+## Woher die Ausnahmen kommen
+
+In der Meiose tauschen homologe Chromosomen Stücke aus. Dieses **Crossing-over** trennt gekoppelte Allele.
+
+```svg Ein Crossing-over zwischen den beiden Genen ergibt neue Kombinationen.
+<svg viewBox="0 0 560 140"><text class="s-tb" x="105" y="20" text-anchor="middle">vorher</text><rect class="s-a" x="20" y="55" width="170" height="14" rx="7"/><text class="s-t" x="60" y="48" text-anchor="middle">G</text><text class="s-t" x="155" y="48" text-anchor="middle">N</text><rect class="s-b" x="20" y="110" width="170" height="14" rx="7"/><text class="s-t" x="60" y="103" text-anchor="middle">g</text><text class="s-t" x="155" y="103" text-anchor="middle">n</text><path class="s-thin" d="M210 88H240M233 83L240 88L233 93"/><text class="s-tb" x="345" y="20" text-anchor="middle">nach dem Austausch</text><rect class="s-a" x="260" y="55" width="100" height="14" rx="7"/><rect class="s-b" x="360" y="55" width="70" height="14" rx="7"/><text class="s-t" x="300" y="48" text-anchor="middle">G</text><text class="s-t" x="395" y="48" text-anchor="middle">n</text><rect class="s-b" x="260" y="110" width="100" height="14" rx="7"/><rect class="s-a" x="360" y="110" width="70" height="14" rx="7"/><text class="s-t" x="300" y="103" text-anchor="middle">g</text><text class="s-t" x="395" y="103" text-anchor="middle">N</text><text class="s-tm" x="450" y="67">grau, stummel</text><text class="s-tm" x="450" y="122">schwarz, normal</text></svg>
+```
+
+Der **Austauschwert** ist der Anteil der neu kombinierten Nachkommen:
+
+$$\frac{206 + 185}{2300} = \frac{391}{2300} = 17\,\%$$
+
+> Merke: Je weiter zwei Gene auseinanderliegen, desto öfter liegt ein Crossing-over dazwischen. Der Austauschwert ist ein Maß für den Abstand. 1 % entspricht 1 **Centimorgan** (cM).
+
+Mehr als 50 % sind nicht möglich. Bei 50 % verhalten sich die Gene wie auf verschiedenen Chromosomen.
+
+## Eine Genkarte erstellen
+
+Morgans Student Alfred Sturtevant zeichnete 1913 die erste Genkarte.
+
+> Beispiel: Zwischen den Genen A und B beträgt der Austauschwert 5 %, zwischen B und C 12 %, zwischen A und C 17 %. Der größte Wert gehört zu den äußeren Genen: A und C liegen außen, B dazwischen. $5 + 12 = 17$ passt.
+
+Bei großen Abständen ist der gemessene Wert kleiner als die Summe. Ein doppeltes Crossing-over stellt nämlich die alte Kombination wieder her und bleibt unbemerkt.
+
+> Fehler: Gekoppelt heißt nicht „immer zusammen“. Es heißt „häufiger zusammen, als der Zufall erwarten lässt“.
+
+## Aufgaben
+? Was ist eine Kopplungsgruppe?
+! Alle Gene, die auf demselben Chromosom liegen.
+? Wie viele Kopplungsgruppen hat die Taufliege mit vier Chromosomenpaaren?
+! Vier, eine je Chromosomenpaar.
+? GgNn × ggnn: Welches Verhältnis erwartest du, wenn die Gene auf verschiedenen Chromosomen liegen?
+! 1 : 1 : 1 : 1.
+? Unter 1000 Nachkommen einer Testkreuzung sind 40 mit neu kombinierten Merkmalen. Wie groß ist der Abstand der Gene?
+! $40 : 1000 = 4\,\%$, also etwa 4 cM.
+? Austauschwerte: D und E 8 %, E und F 3 %, D und F 11 %. Bestimme die Reihenfolge.
+! D und F liegen am weitesten auseinander, E liegt dazwischen: D, E, F mit Abständen 8 und 3.
+? Austauschwerte: K und L 10 %, L und M 4 %, K und M 6 %. Bestimme die Reihenfolge.
+! K und L sind außen, M liegt dazwischen: K, M, L mit Abständen 6 und 4.
+? Warum hatte Mendel mit seiner dritten Regel trotzdem Erfolg?
+! Die Merkmalspaare, die er gemeinsam auswertete, liegen auf verschiedenen Chromosomen oder so weit voneinander entfernt, dass sie sich unabhängig verhalten.
+? Warum kann der Austauschwert zweier Gene nicht größer als 50 % sein?
+! Bei jedem einzelnen Crossing-over sind nur zwei der vier Chromatiden beteiligt, die anderen beiden behalten die alte Kombination. Bei mehreren gleichen sich die Wirkungen im Mittel aus.
+
+## Karten
+- Genkopplung :: Gene auf demselben Chromosom werden häufiger gemeinsam vererbt
+- Kopplungsgruppe :: Alle Gene eines Chromosoms
+- Crossing-over :: Stückaustausch zwischen homologen Chromosomen in der Meiose
+- Austauschwert :: Anteil der neu kombinierten Nachkommen
+- 1 Centimorgan :: Abstand bei 1 % Austauschwert
+- Größter möglicher Austauschwert :: 50 %
+- Morgans Versuchstier :: Taufliege Drosophila melanogaster
+- Welche Gene liegen bei drei Austauschwerten außen? :: Die mit dem größten Wert
+
 # Mutationen und Gentechnik
 id: mutation-gentechnik
-bereich: Genetik
+bereich: Genetik: DNA und Gentechnik
 stufe: 10-13
 kurz: Welche Mutationen es gibt, wie PCR und CRISPR/Cas9 arbeiten und wie man gentechnische Eingriffe bewertet.
-suche: Punktmutation, Leserasterverschiebung, Missense, Nonsense, Mutagene, PCR, Gelelektrophorese, Restriktionsenzym, Plasmid, CRISPR, Genschere, genetischer Fingerabdruck, transgen, Sichelzellanämie, Insulin
-verwandt: bio/proteinbiosynthese, bio/dna-replikation, bio/evolution
+suche: Genetik, Gene, Vererbung, Punktmutation, Leserasterverschiebung, Missense, Nonsense, Mutagene, PCR, Gelelektrophorese, Restriktionsenzym, Plasmid, CRISPR, Genschere, genetischer Fingerabdruck, transgen, Sichelzellanämie, Insulin
+verwandt: bio/zuechtung-klonen, bio/proteinbiosynthese, bio/dna-replikation, bio/evolution
 
 Eine Mutation ist eine dauerhafte Veränderung der DNA. Sie kann eine Krankheit auslösen, völlig folgenlos bleiben oder die Grundlage neuer Eigenschaften sein. Die Gentechnik ändert DNA gezielt.
 
@@ -2203,6 +3181,83 @@ Ein gutes Urteil nennt beide Seiten, gewichtet sie und begründet die Entscheidu
 - Wohin wandert DNA im Gel? :: Zum Pluspol, kurze Stücke am weitesten
 - CRISPR/Cas9 :: Leit-RNA führt das Schneideenzym Cas9 an eine bestimmte DNA-Stelle
 - Welche Mutationen werden vererbt? :: Nur solche in Keimzellen
+
+# Züchtung und Klonen
+id: zuechtung-klonen
+bereich: Genetik: DNA und Gentechnik
+stufe: 9-12
+kurz: Vom Wolf zum Dackel, vom Steckling zum Schaf Dolly: wie Menschen Erbgut auswählen und kopieren.
+suche: Genetik, Vererbung, Züchtung, Auslesezüchtung, Kreuzungszüchtung, Hybridzüchtung, Heterosis, Inzucht, Klon, Klonen, Dolly, Stammzellen, Steckling, künstliche Besamung, therapeutisches Klonen
+verwandt: bio/mendelsche-regeln, bio/mutation-gentechnik, bio/evolution, religion/ethische-urteilsbildung
+
+Mais, Apfel, Dackel: Fast alles, was auf Feldern wächst oder im Stall steht, haben Menschen über Tausende Jahre verändert. Heute kann man Lebewesen sogar kopieren.
+
+## Klassische Züchtung
+
+| Methode | So geht es | Beispiel |
+|---|---|---|
+| Auslesezüchtung | Nur Lebewesen mit gewünschten Merkmalen dürfen sich vermehren | Weizen mit großen Körnern |
+| Kreuzungszüchtung | Zwei Sorten kreuzen und passende Nachkommen auswählen | ertragreich und zugleich widerstandsfähig |
+| Hybridzüchtung | Zwei reinerbige Linien kreuzen, die F1 verkaufen | Mais |
+
+Bei der Kreuzungszüchtung hilft die **dritte Mendelsche Regel**: Merkmale werden neu kombiniert. Die gewünschte Mischung taucht in der F2 auf und muss dann reinerbig gemacht werden.
+
+Bei Hybriden nutzt man die erste Regel. Die F1 ist einheitlich und oft besonders kräftig. Das nennt man **Heterosis-Effekt**. In der F2 spaltet sie sich wieder auf. Landwirte müssen das Saatgut deshalb meist jedes Jahr neu kaufen.
+
+> Fehler: Züchtung heißt nicht, dass sich Tiere „anpassen wollen“. Der Mensch wählt aus der vorhandenen Vielfalt aus. Neue Varianten entstehen durch Mutation und Rekombination.
+
+**Die Kehrseite:** Wer nur wenige Tiere zur Zucht nimmt, verliert genetische Vielfalt. Bei **Inzucht** treffen rezessive Krankheitsallele häufiger zusammen. Manche Hunderassen leiden unter ihrer Zuchtform, etwa Möpse unter Atemnot.
+
+## Klone
+
+Ein **Klon** ist ein genetisch (fast) gleiches Lebewesen. In der Natur ist das normal: Ableger der Erdbeere, Knollen der Kartoffel und eineiige Zwillinge sind Klone. Gärtner nutzen Stecklinge.
+
+## Wie Dolly entstand
+
+```svg Dolly hat das Erbgut im Zellkern von Schaf 1.
+<svg viewBox="0 0 560 185"><rect class="s-a" x="10" y="20" width="150" height="54" rx="8"/><text class="s-t" x="85" y="43" text-anchor="middle">Schaf 1</text><text class="s-tm" x="85" y="63" text-anchor="middle">Euterzelle mit Kern</text><rect class="s-d" x="10" y="110" width="150" height="54" rx="8"/><text class="s-t" x="85" y="133" text-anchor="middle">Schaf 2</text><text class="s-tm" x="85" y="153" text-anchor="middle">Eizelle ohne Kern</text><path class="s-thin" d="M160 47H185L205 82M160 137H185L205 102"/><rect class="s-c" x="205" y="65" width="120" height="54" rx="8"/><text class="s-t" x="265" y="88" text-anchor="middle">Verschmelzen</text><text class="s-tm" x="265" y="108" text-anchor="middle">Stromstoß</text><path class="s-thin" d="M325 92H350M343 87L350 92L343 97"/><rect class="s-paper" x="350" y="65" width="95" height="54" rx="8"/><text class="s-t" x="397" y="88" text-anchor="middle">Schaf 3</text><text class="s-tm" x="397" y="108" text-anchor="middle">trägt aus</text><path class="s-thin" d="M445 92H470M463 87L470 92L463 97"/><rect class="s-a" x="470" y="65" width="80" height="54" rx="8"/><text class="s-tb" x="510" y="97" text-anchor="middle">Dolly</text></svg>
+```
+
+1. Aus dem Euter eines weißen Schafs nahm man eine Körperzelle.
+2. Aus der Eizelle eines anderen Schafs entfernte man den Kern.
+3. Beide Zellen verschmolzen durch einen Stromstoß.
+4. Den Embryo trug ein drittes Schaf aus, die Leihmutter.
+
+Dolly kam 1996 in Schottland zur Welt. Sie war das erste Säugetier, das aus einer Körperzelle eines erwachsenen Tieres geklont wurde. Von 277 so hergestellten Eizellen führte nur eine zu einem lebenden Lamm. Dolly wurde 2003 wegen einer Lungenkrankheit eingeschläfert.
+
+## Klonen beim Menschen?
+
+- **Reproduktives Klonen** soll ein ganzes Lebewesen erzeugen. Beim Menschen ist es in Deutschland durch das Embryonenschutzgesetz verboten.
+- **Therapeutisches Klonen** soll nur Stammzellen für Behandlungen liefern. Dabei wird ein Embryo verbraucht, auch das ist in Deutschland verboten.
+- Eine Alternative sind **iPS-Zellen**: Körperzellen, die im Labor wieder in einen stammzellartigen Zustand gebracht werden, ohne Embryo.
+
+## Aufgaben
+? Nenne zwei Beispiele für natürliche Klone.
+! Zum Beispiel Ableger der Erdbeere, Kartoffelknollen, eineiige Zwillinge, Bakterien nach der Teilung.
+? Eine Sorte ist süß, aber anfällig, eine andere sauer, aber widerstandsfähig. Welche Züchtungsmethode wählst du?
+! Kreuzungszüchtung. Man kreuzt beide und wählt ab der F2 Pflanzen aus, die süß und widerstandsfähig sind.
+? Warum lohnt es sich bei Hybridmais kaum, eigene Körner wieder auszusäen?
+! Die nächste Generation ist die F2. Sie spaltet sich auf, ist uneinheitlich und bringt meist weniger Ertrag.
+? Von welchem der drei Schafe hat Dolly das Erbgut im Zellkern? Welche Farbe hatte sie also?
+! Vom Schaf, das die Euterzelle spendete. Sie war weiß wie dieses.
+? Berechne die Erfolgsquote beim Versuch mit Dolly.
+! $1 : 277 \approx 0{,}0036$, also etwa 0,4 %.
+? Warum ist Dolly genetisch nicht zu 100 % mit dem Kernspender gleich?
+! Die Mitochondrien haben eigene DNA. Sie stammen überwiegend aus der entkernten Eizelle eines anderen Schafs.
+? Warum steigt bei Inzucht das Risiko für Erbkrankheiten?
+! Verwandte tragen oft dieselben rezessiven Allele. Bei gemeinsamen Nachkommen treffen sie häufiger doppelt zusammen.
+? Nenne je ein Argument für und gegen das Klonen von Nutztieren und nimm Stellung.
+! Dafür: Besonders leistungsfähige oder seltene Tiere lassen sich erhalten. Dagegen: viele Fehlversuche, Leid der Tiere, weniger genetische Vielfalt. Ein gutes Urteil wägt beides ab und nennt den Wert, der für dich entscheidet, zum Beispiel Tierschutz.
+
+## Karten
+- Auslesezüchtung :: Nur Lebewesen mit gewünschten Merkmalen vermehren
+- Kreuzungszüchtung :: Merkmale zweier Sorten durch Kreuzen verbinden
+- Heterosis-Effekt :: Die F1 reinerbiger Linien ist oft besonders kräftig
+- Klon :: Genetisch (fast) gleiches Lebewesen
+- Dolly :: 1996 geborenes Schaf, erstes aus einer erwachsenen Körperzelle geklontes Säugetier
+- Reproduktives Klonen :: Erzeugt ein ganzes Lebewesen
+- iPS-Zellen :: Körperzellen, die zu stammzellartigen Zellen umprogrammiert wurden
+- Risiko der Inzucht :: Rezessive Krankheitsallele treffen häufiger doppelt zusammen
 
 # Evolution
 id: evolution

@@ -99,7 +99,7 @@ function fachSuche(f) {
   const out = el('div', { class: 'f-treffer', hidden: true }), wrap = el('div', { class: 'f-such' });
   const zeichnen = () => {
     const q = feld.value.trim(); wrap.parentElement?.classList.toggle('sucht', !!q); out.hidden = !q; if (!q) return out.replaceChildren();
-    const z = sucheIn(q, { fach: f }).slice(0, 12), e = enSuche(q, f).slice(0, 12);
+    const z = sucheWeit(q, { fach: f }).slice(0, 12), e = enSuche(q, f).slice(0, 12);
     out.replaceChildren(...[z.length > 0 && wHead('Themen'), z.length > 0 && el('div', { class: 'w-list' }, z.map((a) => wRow(a))), e.length > 0 && wHead('Quiz und Übungen'), e.length > 0 && el('div', { class: 'ui-group' }, e.map(enZeile)),
       !z.length && !e.length && el('div', { class: 'nc-leer' }, el('p', {}, `Zu „${q}“ gibt es in ${wName(f)} noch nichts.`), el('button', { class: 'btn', onclick: () => sucheAuf(q) }, 'In allen Fächern suchen'))].filter(Boolean));
   };

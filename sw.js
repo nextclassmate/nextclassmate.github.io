@@ -225,6 +225,8 @@ const SHELL = [
   './vendor/fonts/bericht-400.ttf',
   './vendor/fonts/bericht-700.ttf',
   './vendor/fonts/bodoni-moda.woff2',
+  './vendor/fonts/bodoni-tag-ext.woff2',
+  './vendor/fonts/bodoni-tag.woff2',
   './vendor/fonts/inter-ext.woff2',
   './vendor/fonts/inter.woff2',
   './vendor/fonts/schibsted-grotesk-ext.woff2',

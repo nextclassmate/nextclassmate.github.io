@@ -28,7 +28,16 @@ async function nbLaden() {
     const buf = await r.arrayBuffer(), f = new FontFace('NC Bericht', buf, { weight: w }); document.fonts.add(await f.load());
     return nbTtf(buf);
   }));
-  return (nbSchrift = { normal, fett });
+  return (nbSchrift = { normal, fett, logo: await nbLogoLaden() });
+}
+// Das M.O.L-DOC-Logo als Graustufen auf Weiß, so kommt es ohne Transparenz ins PDF
+const NB_LOGO = 'img/marke/moldoc-bericht.webp';
+async function nbLogoLaden() {
+  const bild = new Image(); bild.src = NB_LOGO; await bild.decode();
+  const c = document.createElement('canvas'), w = (c.width = bild.naturalWidth), h = (c.height = bild.naturalHeight), x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(bild, 0, 0);
+  const p = x.getImageData(0, 0, w, h).data, grau = new Uint8Array(w * h); for (let i = 0; i < grau.length; i++) grau[i] = p[i * 4 + 1];
+  return { w, h, grau };
 }
 // Zeichen, die es in der Schrift nicht gibt, ohne Akzent versuchen und sonst weglassen
 const nbText = (s, f) => [...String(s).normalize('NFC').replace(/\s/g, ' ')].map((c) => (f.cmap.has(c.codePointAt(0)) ? c : [...c.normalize('NFD')].filter((x) => f.cmap.has(x.codePointAt(0)) && !/\p{M}/u.test(x)).join(''))).join('').replace(/ {2,}/g, ' ').trim();
@@ -74,10 +83,10 @@ function nbSeiten({ zeit, name, einzeln, mitVerlauf }, F) {
   const datum = (d) => (d ? d.split('-').reverse().join('.') : '');
 
   neueSeite();
-  text(NB_R, y, 'NextClassmate', { gr: 11, fett: true, farbe: BLAU }); text(X2, y, `Erstellt am ${datum(todayIso())}`, { gr: 9.5, farbe: GRAU, rechts: true });
+  text(NB_R, y, 'NextClassmate', { gr: 11, fett: true, farbe: BLAU }); s.push({ t: 'logo', x: X2 - 88, y: NB_R - 4, b: 88, h: 88 * F.logo.h / F.logo.w });
   y += 44; text(NB_R, y, 'Noten-Bericht', { gr: 28, fett: true });
   const st = state.profile || {}, klasse = st.grade ? (gradeLevels(st.school).label === 'Klasse' ? `Klasse ${st.grade}` : gradeLevels(st.school).unit(st.grade)) : '';
-  y += 20; text(NB_R, y, [name, klasse, D.zeit.text].filter(Boolean).join('  ·  '), { gr: 11.5, farbe: GRAU, max: X2 - NB_R });
+  y += 20; text(NB_R, y, [name, klasse, D.zeit.text].filter(Boolean).join('  ·  '), { gr: 11.5, farbe: GRAU, max: X2 - NB_R - 120 }); text(X2, y, `Erstellt am ${datum(todayIso())}`, { gr: 9.5, farbe: GRAU, rechts: true });
   y += 24; linie(y, TINTE, 1);
 
   /* Schnitt und Verlauf */
@@ -135,6 +144,7 @@ function nbSeiten({ zeit, name, einzeln, mitVerlauf }, F) {
 function nbSvg(seite) {
   const z = (n) => +n.toFixed(2);
   return `<svg viewBox="0 0 ${NB_W} ${NB_H}" role="img" aria-label="Vorschau vom Bericht">${seite.map((o) => (o.t === 'text' ? `<text x="${z(o.x)}" y="${z(o.y)}" font-size="${o.gr}" font-weight="${o.fett ? 700 : 400}" fill="${o.farbe}">${escapeHtml(o.s)}</text>`
+    : o.t === 'logo' ? `<image href="${NB_LOGO}" x="${z(o.x)}" y="${z(o.y)}" width="${z(o.b)}" height="${z(o.h)}"/>`
     : o.t === 'kreis' ? `<circle cx="${z(o.x)}" cy="${z(o.y)}" r="${o.r}" fill="${o.farbe}"/>`
       : `<polyline points="${o.p.map((p) => p.map(z).join(' ')).join(' ')}" fill="none" stroke="${o.farbe}" stroke-width="${o.d}" stroke-linejoin="round" stroke-linecap="round"/>`)).join('')}</svg>`;
 }
@@ -160,16 +170,18 @@ async function nbPdf(seiten, F, titel) {
     const bloecke = []; for (let i = 0; i < paare.length; i += 100) { const b = paare.slice(i, i + 100); bloecke.push(`${b.length} beginbfchar\n${b.map(([g, c]) => `<${hex4(g)}><${hex4(c)}>`).join('\n')}\nendbfchar`); }
     await strom(uni, `/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo<</Registry(Adobe)/Ordering(UCS)/Supplement 0>>def\n/CMapName/Adobe-Identity-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000><ffff>\nendcodespacerange\n${bloecke.join('\n')}\nendcmap\nCMapName currentdict/CMap defineresource pop\nend\nend`);
   }
+  const logo = platz(); await strom(logo, F.logo.grau, `/Type/XObject/Subtype/Image/Width ${F.logo.w}/Height ${F.logo.h}/ColorSpace/DeviceGray/BitsPerComponent 8`);
   const blaetter = [];
   for (const seite of seiten) {
     const blatt = platz(), inhalt = platz(); blaetter.push(blatt);
     await strom(inhalt, `1 J 1 j\n${seite.map((o) => {
       const Y = (y) => z(NB_H - y);
       if (o.t === 'text') { const f = o.fett ? F.fett : F.normal; return `BT ${rgb(o.farbe)} rg /${o.fett ? 'B' : 'N'} ${o.gr} Tf ${z(o.x)} ${Y(o.y)} Td <${[...o.s].map((c) => hex4(f.cmap.get(c.codePointAt(0)))).join('')}> Tj ET`; }
+      if (o.t === 'logo') return `q ${z(o.b)} 0 0 ${z(o.h)} ${z(o.x)} ${Y(o.y + o.h)} cm /Logo Do Q`;
       if (o.t === 'kreis') { const k = o.r * 0.5523, { x, r } = o, y = NB_H - o.y; return `${rgb(o.farbe)} rg ${z(x + r)} ${z(y)} m ${[[x + r, y + k, x + k, y + r, x, y + r], [x - k, y + r, x - r, y + k, x - r, y], [x - r, y - k, x - k, y - r, x, y - r], [x + k, y - r, x + r, y - k, x + r, y]].map((c) => `${c.map(z).join(' ')} c`).join(' ')} f`; }
       return `${rgb(o.farbe)} RG ${o.d} w ${o.p.map(([x, y], i) => `${z(x)} ${Y(y)} ${i ? 'l' : 'm'}`).join(' ')} S`;
     }).join('\n')}`);
-    obj(blatt, `<</Type/Page/Parent ${baum} 0 R/MediaBox[0 0 ${NB_W} ${NB_H}]/Resources<</Font<</N ${schrift.normal} 0 R/B ${schrift.fett} 0 R>>>>/Contents ${inhalt} 0 R>>`);
+    obj(blatt, `<</Type/Page/Parent ${baum} 0 R/MediaBox[0 0 ${NB_W} ${NB_H}]/Resources<</Font<</N ${schrift.normal} 0 R/B ${schrift.fett} 0 R>>/XObject<</Logo ${logo} 0 R>>>>/Contents ${inhalt} 0 R>>`);
   }
   obj(baum, `<</Type/Pages/Count ${blaetter.length}/Kids[${blaetter.map((b) => `${b} 0 R`).join(' ')}]>>`);
   obj(info, `<</Title${u16(titel)}/Creator(NextClassmate)>>`);

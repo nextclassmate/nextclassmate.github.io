@@ -6,7 +6,9 @@
 const TH_KARTE = {
   bio: {
     zelle: 'atlas beschriften | zelle zellbio', 'diffusion-osmose': 'osmose | zellbio', fotosynthese: 'fotolab | foto stoffw', zellatmung: ' | stoffw', enzyme: 'enzyme | enzyme', verdauung: 'verdauung | ernaehrung', 'herz-kreislauf': 'herzschlag | atmung',
-    immunsystem: 'abwehr bakterien | immun mikro', nervenzelle: 'aktion reaktion | nerven neuro', 'mitose-meiose': 'zellteilung | genetik zellbio', 'mendel-vererbung': 'kreuzung | genetik', 'dna-replikation': 'dna | molgen genetik', proteinbiosynthese: 'dna | molgen', 'mutation-gentechnik': ' | molgen', evolution: 'auslese tierbau | evolution artbildung', oekosystem: 'raeuber kette | oeko wald',
+    immunsystem: 'abwehr bakterien | immun mikro', nervenzelle: 'aktion reaktion | nerven neuro', 'mitose-meiose': 'zellteilung | genetik zellbio', 'mendel-vererbung': 'kreuzung | genetik',
+    'gene-grundlagen': 'kreuzung | genetik', 'gregor-mendel': 'kreuzung | genetik', 'mendelsche-regeln': 'kreuzung | genetik', kreuzungsschema: 'kreuzung | genetik', 'intermediaer-kodominant': 'kreuzung | genetik', 'stammbaum-analyse': 'kreuzung | genetik', 'x-chromosomale-vererbung': 'kreuzung | genetik', humangenetik: 'kreuzung | genetik', 'gene-und-umwelt': ' | genetik',
+    'dna-entdeckung': 'dna | molgen', genregulation: 'dna | molgen', epigenetik: ' | molgen', genkopplung: 'zellteilung kreuzung | genetik', 'zuechtung-klonen': ' | genetik molgen', 'dna-replikation': 'dna | molgen genetik', proteinbiosynthese: 'dna | molgen', 'mutation-gentechnik': ' | molgen', evolution: 'auslese tierbau | evolution artbildung', oekosystem: 'raeuber kette | oeko wald',
   },
   chemie: {
     'stoffe-trennen': 'trennen stofflexikon | stoffe raten', 'atombau-periodensystem': 'atombau pse elementjagd | atom pse symbole', 'chemische-bindung': 'ionen | bindung', reaktionsgleichungen: 'gleichung | reaktion', redoxreaktionen: ' | redox', 'saeuren-basen-ph': 'phwert | saeure', 'titration-puffer': 'phwert | saeure', 'galvanische-zelle': 'batterie | redox', kohlenwasserstoffe: 'ketten | organik', 'funktionelle-gruppen': ' | organik',

@@ -136,6 +136,8 @@ function wFachseite(f) {
   const all = wk.index.filter((a) => a.f === f), hit = all.filter(W_STUFEN[wk.stufe][1]), g = wData().gelesen;
   const groups = [...new Set(all.map((a) => a.b))].map((b) => [b, hit.filter((a) => a.b === b)]).filter(([, l]) => l.length);
   const seen = all.filter((a) => g[`${a.f}/${a.i}`]).length;
+  // Bereiche, die bei dieser Klassenstufe ganz fehlen, werden unten genannt, damit niemand sie vermisst
+  const rest = all.length - hit.length, fehlt = [...new Set(all.map((a) => a.b))].filter((b) => !hit.some((a) => a.b === b));
   const count = Object.entries(W_STUFEN).filter(([, [, fn]]) => all.some(fn));
   const proben = enListe().filter((x) => x.f === f && x.t === 'werkzeug');
   return [
@@ -147,6 +149,7 @@ function wFachseite(f) {
       proben.length > 0 && el('button', { onclick: () => probierenAuf(null, 'werkzeug', f) }, uiIcon('shapes'), el('b', {}, 'Ausprobieren'), el('span', {}, wPl(proben.length, 'Übung', 'Übungen')))),
     count.length > 2 && el('div', { class: 'nc-chips', role: 'group', 'aria-label': 'Klassenstufe' }, count.map(([k, [n]]) => el('button', { class: wk.stufe === k ? 'active' : '', 'aria-pressed': String(wk.stufe === k), onclick: () => { wk.stufe = k; renderWissen(); } }, n))),
     ...(groups.length ? groups.flatMap(([b, l]) => [wHead(b), el('div', { class: 'w-list' }, l.map((a) => wRow(a)))]) : [el('div', { class: 'nc-leer' }, el('p', {}, all.length ? 'Für diese Stufe gibt es hier noch nichts.' : 'Hier entstehen gerade die ersten Lernzettel.'))]),
+    rest > 0 && el('div', { class: 'nc-leer w-rest' }, el('p', {}, `${wPl(rest, 'weiteres Thema', 'weitere Themen')} für andere Klassen${fehlt.length ? `, zum Beispiel ${fehlt.slice(0, 3).join(', ')}` : ''}.`), el('button', { class: 'btn', onclick: () => { wk.stufe = 'alle'; renderWissen(); } }, 'Alle Themen zeigen')),
   ].filter(Boolean);
 }
 
@@ -296,6 +299,8 @@ function sucheIn(q, { fach = null, oder = false } = {}) {
     return sum ? [sum + (wPasst(a) ? 2 : 0), a] : null;
   }).filter(Boolean).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
 }
+// Findet die Suche nichts mit allen Wörtern (oft wegen eines Tippfehlers), reicht ein passendes Wort
+const sucheWeit = (q, o = {}) => { const l = sucheIn(q, o); return l.length ? l : sucheIn(q, { ...o, oder: true }); };
 const dlgSuche = $('#dlg-suche'), suQ = $('#su-q'), suOut = $('#su-out');
 function sucheAuf(q = '') {
   if (dlgSuche.open || document.querySelector('dialog[open]')) return;
@@ -314,7 +319,7 @@ function sucheZeichnen() {
     suOut.replaceChildren(...(last.length ? [wHead('Zuletzt gelesen'), el('div', { class: 'w-list' }, last.map(link))] : []), wHead('Fächer'), el('div', { class: 'nc-chips' }, Object.entries(W_FAECHER).map(([f, n]) => el('button', { onclick: () => { zu(); wissenOpen(f); } }, n))));
     return;
   }
-  const n = sNorm(q), fa = Object.entries(W_FAECHER).filter(([, t]) => sNorm(t).startsWith(n)), orte = S_ORTE.filter(([t, , , s]) => sNorm(t).startsWith(n) || (n.length > 2 && s.split(' ').some((w) => w.startsWith(n)))), hits = sucheIn(q).slice(0, 14), proben = n.length > 2 ? enSuche(q).slice(0, 5) : [];
+  const n = sNorm(q), fa = Object.entries(W_FAECHER).filter(([, t]) => sNorm(t).startsWith(n)), orte = S_ORTE.filter(([t, , , s]) => sNorm(t).startsWith(n) || (n.length > 2 && s.split(' ').some((w) => w.startsWith(n)))), hits = sucheWeit(q).slice(0, 14), proben = n.length > 2 ? enSuche(q).slice(0, 5) : [];
   suOut.replaceChildren(...[
     fa.length > 0 && el('div', { class: 'nc-chips' }, fa.map(([f, t]) => el('button', { onclick: () => { zu(); wissenOpen(f); } }, t))),
     hits.length > 0 && themaKarte(hits[0], { fach: true, zu }),

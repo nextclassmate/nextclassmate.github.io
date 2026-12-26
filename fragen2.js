@@ -556,6 +556,15 @@ wzMore('bio', 'immun', BI.immun, [
   () => { const r = fq.pick([[5, 80], [4, 75], [10, 90], [2, 50]]); return q2N(`Ein Kranker steckt im Schnitt ${r[0]} Menschen an. Wie viel Prozent müssen immun sein, damit die Welle stoppt?`, r[1], '%', `1 − 1 : ${r[0]} = ${r[1]} %. Dann steckt jeder im Schnitt nur noch einen an.`); },
 ]);
 wzMore('bio', 'genetik', BI.genetik, [
+  ['In welcher Stadt machte Gregor Mendel seine Erbsenversuche?', 'in Brünn', ['in Wien', 'in Berlin', 'in London'], 'Er lebte dort im Augustinerkloster.'],
+  ['Warum eigneten sich Erbsen gut für Mendels Versuche?', 'Sie bestäuben sich selbst und haben klar unterscheidbare Merkmale', ['Sie haben besonders wenige Samen', 'Sie blühen das ganze Jahr', 'Sie haben keine Gene'], 'So blieben die Sorten reinerbig.'],
+  ['Was geschah im Jahr 1900 mit Mendels Arbeit?', 'Drei Forscher entdeckten sie wieder', ['Sie wurde verboten', 'Mendel bekam den Nobelpreis', 'Sie wurde zum ersten Mal gedruckt'], 'Mendel war da schon 16 Jahre tot.'],
+  q2P('Welche Mendelsche Regel ist das?', [['1. Regel', 'Uniformität'], ['2. Regel', 'Spaltung'], ['3. Regel', 'Unabhängigkeit']], 'Einheitlich, aufgespalten, frei kombiniert.'),
+  q2N('In einer F2 wachsen 200 Pflanzen, der Erbgang ist dominant-rezessiv. Wie viele zeigen im Schnitt das rezessive Merkmal?', 50, '', 'Ein Viertel von 200.'),
+  ['Welches Verhältnis der Farben erwartet man in der F2 der Wunderblume?', '1 rot : 2 rosa : 1 weiß', ['3 rot : 1 weiß', '1 rot : 1 weiß', '9 : 3 : 3 : 1'], 'Der Erbgang ist intermediär.'],
+  ['Zwei gesunde Eltern haben ein betroffenes Kind. Was folgt?', 'Das Merkmal ist rezessiv', ['Das Merkmal ist dominant', 'Das Kind hat eine Modifikation', 'Der Vater hat zwei X-Chromosomen'], 'Beide Eltern tragen das Allel verdeckt.'],
+  q2W('Ein Sohn kann ein X-chromosomales Merkmal von seinem Vater erben.', false, 'Vom Vater bekommt er das Y. Das X stammt von der Mutter.'),
+  q2S('Modifikation oder Mutation?', { Modifikation: ['Sommerbräune', 'Muskeln durch Training'], Mutation: ['Trisomie 21', 'Sichelzellanämie'] }, 'Bei einer Modifikation bleibt die DNA gleich.'),
   ['Beide Eltern haben Aa. Wie groß ist die Wahrscheinlichkeit für aa beim Kind?', '25 %', ['50 %', '75 %', '0 %'], 'AA, Aa, Aa, aa: eins von vier.'],
   ['Ein Elternteil hat Aa, der andere aa. Wie viele Kinder zeigen im Schnitt das rezessive Merkmal?', 'die Hälfte', ['ein Viertel', 'alle', 'keines'], 'Aa und aa entstehen gleich oft.'],
   ['Zwei Eltern mit Blutgruppe A bekommen ein Kind mit Blutgruppe 0. Geht das?', 'Ja, beide können verdeckt 0 vererben', ['Nein, das ist unmöglich', 'Ja, aber nur bei Zwillingen', 'Nur, wenn ein Großelternteil AB hat'], 'Beide haben dann A0.'],

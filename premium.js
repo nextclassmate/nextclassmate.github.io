@@ -30,7 +30,7 @@ function pmNoten() {
 }
 
 const PREMIUM = {
-  landschaft: { name: 'Heute als Landschaft', kurz: 'Ansicht', icon: 'map', bild: () => '<image href="img/marke/landschaft.webp" width="400" height="210" preserveAspectRatio="xMidYMid slice"/>', text: 'Eine zweite Ansicht für „Heute“: Jeder Test ist ein Berg. Je näher er kommt, desto größer steht er vor dir.' },
+  landschaft: { name: 'Heute als Landschaft', kurz: 'Ansicht', icon: 'map', bild: () => '<image href="img/marke/landschaft.webp" width="400" height="210" preserveAspectRatio="xMidYMid slice"/>', text: 'Eine zweite Ansicht für „Heute“: Deine Tests stehen als Berge vor dir. Du kannst auch Meer, Weltall oder eine Stadt bei Nacht nehmen.' },
   heft: { name: 'Karten aus deinem Heft', kurz: 'Karten', icon: 'scan-text', bild: pmHeft, text: 'Fotografier deine Heftseite oder nimm ein PDF. Die KI macht daraus Karteikarten und ein Quiz, auch aus Handschrift oder einer unordentlichen Liste.' },
   monat: { name: 'Dein Monatsrückblick', kurz: 'Monat', icon: 'chart-column', bild: pmMonat, text: 'Du siehst, wie viel du im Monat gelernt hast, an welchen Tagen und in welchen Fächern.' },
   szenen: { name: 'Neue Hintergründe', kurz: 'Szenen', icon: 'image', bild: pmSzenen, text: 'Neue bewegte Szenen für deinen Fokus-Timer, zum Beispiel Polarlichter über den Bergen.' },

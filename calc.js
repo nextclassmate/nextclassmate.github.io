@@ -27,13 +27,15 @@ function saveCalc() {
 function loadMath() {
   if (M) return Promise.resolve(M);
   if (!mathLoading) {
-    mathLoading = new Promise((res, rej) => {
+    const hole = () => new Promise((res, rej) => {
       const sc = document.createElement('script');
       sc.src = 'vendor/mathjs/math.min.js?v=15.3.0';
-      sc.onload = () => { M = window.math; res(M); };
-      sc.onerror = () => { mathLoading = null; rej(new Error('math')); };
+      sc.onload = () => { if (!window.math) { rej(new Error('math')); return; } M = window.math; res(M); };
+      sc.onerror = () => { sc.remove(); rej(new Error('math')); };
       document.head.append(sc);
     });
+    // Ein kurzer Aussetzer soll nicht gleich als Fehler erscheinen: einmal von allein nachladen
+    mathLoading = hole().catch(() => new Promise((ok) => { setTimeout(ok, 700); }).then(hole)).catch((e) => { mathLoading = null; throw e; });
   }
   return mathLoading;
 }
@@ -151,7 +153,9 @@ function renderCalc() {
   if (!box) return;
   if (!M) {
     box.replaceChildren(el('div', { class: 'card center muted' }, 'Rechner wird geladen …'));
-    loadMath().then(() => renderCalc()).catch(() => box.replaceChildren(el('div', { class: 'card' }, 'Der Rechner konnte nicht geladen werden. Bist du offline? Öffne ihn einmal mit Internet.')));
+    const hinweis = (fehler) => box.replaceChildren(netzHinweis({ was: 'Der Rechner', nochmal: renderCalc, fehler }));
+    // Laden und Zeichnen getrennt abfangen: Ein Fehler beim Zeichnen hat nichts mit dem Internet zu tun
+    loadMath().then(() => { try { renderCalc(); } catch (e) { hinweis(true); throw e; } }, () => hinweis(false));
     return;
   }
   const strip = $('.calc-modes', box)?.scrollLeft || 0;

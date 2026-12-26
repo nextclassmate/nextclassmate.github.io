@@ -53,7 +53,7 @@ function dayStatus(now) {
   const tag = held.map((l) => ({ n: subj(l), a: T(l)[0], b: T(l)[1] }));
   const cur = held.find((l) => { const [a, b] = T(l); return mins >= a && mins < b; });
   const next = held.find((l) => T(l)[0] > mins);
-  // Was danach kommt, für die Zeile unter dem Tagesbogen
+  // Was danach kommt, für die Zeile unter der Landschaft
   const kurz = (l) => l && { l, v: subj(l), room: room(l), start: T(l)[2] };
   const dann = kurz(cur ? next : held[held.indexOf(next) + 1]);
   if (cur) {
@@ -199,14 +199,12 @@ function tdNoten() {
     el('div', { class: 'tn-faecher' }, gruppen.map(([titel, liste], i) => [el('h3', {}, titel), el('ul', { class: `tn ${i ? 'ueben' : ''}` }, liste.map(zeile))]).flat()));
 }
 
-/* ---------- Der nächste Test als Zahl: noch so viele Tage ---------- */
+/* ---------- Die nächsten Tests und Termine ---------- */
 function tdBald() {
-  const l = state.events.filter((e) => e.date >= todayIso()).sort((a, b) => a.date.localeCompare(b.date)), e = l[0];
-  if (!e) return null;
-  const n = daysBetween(todayIso(), e.date), art = EVENT_TYPES[e.type] || 'Termin', mehr = l.length - 1;
-  return el('section', { class: 'card td-bald' },
-    el('button', { type: 'button', class: 'tb', onclick: () => viewTest(e) }, e.subject && el('b', { class: 'tb-fach' }, e.subject), el('span', { class: 'kz-t' }, n ? `${art} in` : art), el('b', { class: `kz-n ${n ? '' : 'wort'}` }, n || 'Heute'), n > 0 && el('b', {}, n === 1 ? 'Tag' : 'Tagen')),
-    mehr > 0 && el('button', { type: 'button', class: 'tb-mehr', onclick: () => showView('homework') }, mehr === 1 ? '1 weiterer Termin' : `${mehr} weitere Termine`));
+  const l = state.events.filter((e) => e.date >= todayIso()).sort((a, b) => a.date.localeCompare(b.date));
+  if (!l.length) return null;
+  return el('section', { class: 'card td-bald' }, el('div', { class: 'td-h' }, el('h2', {}, 'Tests und Termine'), el('button', { type: 'button', class: 'nc-more', onclick: () => showView('homework') }, 'Alle')),
+    el('ul', {}, l.slice(0, 3).map((e) => { const n = daysBetween(todayIso(), e.date); return el('li', { class: 'tu' }, el('button', { type: 'button', class: 'tu-t', onclick: () => viewTest(e) }, el('b', {}, [e.subject, EVENT_TYPES[e.type] || 'Termin'].filter(Boolean).join(': ')), el('span', {}, formatDate(e.date))), el('span', { class: 'tu-wann' }, n === 0 ? 'Heute' : n === 1 ? 'Morgen' : `in ${n} Tagen`)); })));
 }
 
 let tdGanz = false; // auch vergangene Stunden zeigen
@@ -225,8 +223,8 @@ function renderToday() {
     if (i >= vorbei || tdGanz) rows.push(lessonRow(l, d1, isToday, mins));
   });
   renderHero(now, tdAufgaben(packDay));
-  // Ohne Stundenplan steht der Weg zum Test ganz oben, sonst unter dem Tagesbogen
-  const weg = $('#today-schnell'); weg.replaceChildren(...(typeof schnellKarte === 'function' ? [schnellKarte()] : [])); if (hasPlan) $('#today-hero').after(weg); else $('#today-hero').before(weg);
+  // Ohne Stundenplan steht der Weg zum Test direkt unter dem Kopf, sonst unter den Aufgaben
+  const weg = $('#today-schnell'); weg.replaceChildren(...(typeof schnellKarte === 'function' ? [schnellKarte()] : [])); if (hasPlan) $('#today-tun').after(weg); else $('#today-hero').after(weg);
   $('#today-tun').replaceChildren(...(hasPlan || state.homework.length || state.events.length ? [tdTun(packDay)] : []));
   if (typeof nhKarte === 'function') $('#today-hilfe').replaceChildren(...[nhKarte()].filter(Boolean));
   if (typeof wk !== 'undefined' && !wk.index) wIndex().then(() => currentView === 'today' && renderToday()).catch(() => {});
@@ -237,8 +235,6 @@ function renderToday() {
   const noten = tdNoten(); $('#today-noten').replaceChildren(...(noten ? [noten] : []));
   const bald = tdBald(); $('#today-bald').replaceChildren(...(bald ? [bald] : []));
   $('#today-week').classList.remove('ruhig'); $('#today-week').replaceChildren(...(hasPlan || Object.keys(state.stats || {}).length ? [weekCard()] : []));
-  // Lernzeit und nächster Test stehen auf dem Handy nebeneinander
-  $('#view-today .td-grid').classList.toggle('paar', Boolean(bald && $('#today-week').firstChild));
 }
 
 /* ---------- Schulranzen: antippen, und es wandert in die Tasche ---------- */

@@ -204,7 +204,7 @@ async function renderSchnell(hoch = false) {
     try {
       await wIndex(); await abLaden();
       if (id) { const [f, i] = id.split('/'), a = (await wFile(f)).find((x) => x.id === i); if (a) await wNeeds(a); if (sn.id !== id) return; if (a) sn.a = a; else Object.assign(sn, { id: null, teil: 'wahl' }); }
-    } catch (e) { box.replaceChildren(el('div', { class: 'nc-leer' }, el('p', {}, 'Die Themen konnten nicht geladen werden. Prüfe deine Internetverbindung.'), el('button', { type: 'button', class: 'btn', onclick: () => renderSchnell() }, 'Noch einmal versuchen'))); return; }
+    } catch (e) { box.replaceChildren(netzHinweis({ was: 'Die Themen', mehrere: true, nochmal: () => renderSchnell() })); return; }
     if (currentView !== 'schnell') return;
   }
   if (sn.teil === 'lesen') sn.n = Math.min(sn.n, snAbschnitte(sn.a).length - 1);

@@ -3365,7 +3365,7 @@ function showTutorial(fromStart = true) {
 function endTutorial() {
   $('#tutorial').hidden = true;
   localStorage.setItem(TUTORIAL_KEY, '1');
-  kopfNeu = true; showView('today');
+  showView('today'); flB?.herein();
 }
 /* Beta-Hinweis: einmal zeigen */
 const BETA_KEY = 'schulplaner.beta';

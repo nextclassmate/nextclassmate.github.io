@@ -1,14 +1,12 @@
-/* NextClassmate – Heute (tag.js, heute.js): Kopf auf Nachtschwarz, darunter Kacheln wie auf „Tools“ */
+/* NextClassmate – Heute (tag.js, heute.js): Kopf und Listen auf Nachtschwarz */
 /* „Heute“ ist immer dunkel (applyTheme setzt .nacht); r1 bis r3 kommen aus der Erkennungsfarbe */
 :root.nacht[data-theme="dark"][data-accent] { --bg: #07080c; --card: #10131b; --glass: #0c0e14; --fill: #1c202b; --fill-2: #161a24; --line: #1d212c; --line-2: #333948; --text: #fff; --muted: #9ba3b4; --r1: color-mix(in srgb, var(--feld) 84%, #fff); --r2: #fff; --r3: var(--accent); }
 :root.nacht[data-theme="dark"][data-accent="tinte"] { --feld: #2747ff; --r1: #2747ff; --r3: #8fa4ff; }
 
 #view-today:not([hidden]) { animation: none; } #view-today .hw-check.on { background: var(--r1) !important; border-color: var(--r1) !important; color: #fff !important; }
 
-/* Kopf und Kacheln */
-#today-hero { margin-bottom: 26px; } .hk-kopf { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0 0 16px; } .hk-kopf h2 { margin: 0; font-size: 28px; font-weight: 780; line-height: 1.15; letter-spacing: -.035em; overflow-wrap: anywhere; } .hk-kopf p { margin: 3px 0 0; font-size: 14px; line-height: 1.4; color: var(--muted); } .hk-kopf .ls-schalter { flex: none; margin: 0; } .ls-land + .to-gross { margin-top: 16px; }
-.hk-breit { grid-column: 1 / -1; } .to-bild.breit { aspect-ratio: 360 / 176; } .to-bild .hk-zahl { font-size: 78px; font-weight: 800; letter-spacing: -.055em; text-anchor: start; font-variant-numeric: tabular-nums; } .to-bild .hk-wort { font-size: 21px; font-weight: 650; text-anchor: start; } .to-karte.hk-breit > b { font-size: 24px; font-weight: 720; letter-spacing: -.03em; } .to-karte.hk-breit > small { font-size: 16px; }
-@media (min-width: 900px) { .hk-breit { grid-column: span 2; grid-row: span 2; } .hk-breit { grid-template-rows: minmax(0, 1fr) auto auto; } .hk-breit .to-bild { height: 100%; aspect-ratio: auto; } .hk-breit svg { overflow: visible; } .hk-kopf { margin-bottom: 22px; } .hk-kopf h2 { font-size: 40px; } .hk-kopf p { font-size: 16px; } }
+/* Kopf */
+#today-hero { margin-bottom: 26px; } .hk-kopf { margin: 0 0 14px; } .hk-kopf h2 { margin: 0; font-size: 28px; font-weight: 780; line-height: 1.15; letter-spacing: -.035em; overflow-wrap: anywhere; } #today-ansicht { display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 14px; color: var(--muted); } #today-ansicht .ls-schalter { flex: none; margin: 0; }
 
 /* Kacheln */
 #view-today .td-grid .card { border: 0; border-radius: 18px; padding: 18px 20px; }
@@ -16,7 +14,7 @@
 @media (max-width: 899px) {
   body[data-view="today"] #view-title { font-size: 16px; font-weight: 600; letter-spacing: 0; }
   #view-today .td-grid { grid-template-columns: minmax(0, 1fr); gap: 0; } #view-today .td-grid :is(.td-a, .td-b) { display: contents; } .td-grid [id]:empty { display: none; }
-  #today-tun { order: 1; } #today-hilfe { order: 2; } #today-day { order: 3; } #today-holiday { order: 4; }
+  #today-tun { order: 1; } #today-hilfe { order: 2; } #today-day { order: 3; } #today-holiday { order: 4; } #today-ansicht { order: 5; }
   /* Aufgaben stehen auf dem Handy direkt auf der Fläche */
   #view-today .td-grid .td-tun { padding: 0; margin-bottom: 26px; background: none; }
 }

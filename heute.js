@@ -53,7 +53,7 @@ function dayStatus(now) {
   const tag = held.map((l) => ({ n: subj(l), a: T(l)[0], b: T(l)[1] }));
   const cur = held.find((l) => { const [a, b] = T(l); return mins >= a && mins < b; });
   const next = held.find((l) => T(l)[0] > mins);
-  // Was danach kommt, für die Zeile unter der Uhr
+  // Was danach kommt, für die Zeile unter der großen Zahl
   const kurz = (l) => l && { l, v: subj(l), room: room(l), start: T(l)[2] };
   const dann = kurz(cur ? next : held[held.indexOf(next) + 1]);
   if (cur) {
@@ -141,15 +141,6 @@ function tdPack(tag) {
   const inhalt = packCard(tag), pk = state.pack[date], items = packItems(date, subjects), n = items.filter((i) => pk.checked[i.key]).length, alle = n === items.length;
   return { alle, zeile: el('li', { class: `tu-tasche ${tdTasche ? 'offen' : ''}`, id: 'today-pack' }, el('div', { class: `tu ${alle ? 'fertig' : ''}` }, uiIcon('backpack', 'tu-ic'),
     el('button', { type: 'button', class: 'tu-t', 'aria-expanded': String(tdTasche), onclick: () => { tdTasche = !tdTasche; renderToday(); } }, el('b', {}, 'Tasche packen'), el('span', {}, alle ? 'Alles drin' : `${n} von ${items.length} eingepackt, für ${dayWhen(tag)}`)), uiIcon('chevron-down', 'ui-chev')), tdTasche && inhalt) };
-}
-
-// Gesamtschnitt nach jedem Tag, an dem eine Note dazukam, für die Kachel „Noten“
-function schnittVerlauf() {
-  const scale = gradeScale(), alle = state.grades.filter((g) => (g.scale || 'noten') === scale && g.date).sort((a, b) => a.date.localeCompare(b.date)), faecher = gradeSubjects();
-  return [...new Set(alle.map((g) => g.date))].map((d) => {
-    const bis = state.grades.filter((g) => !g.date || g.date <= d);
-    return { d, n: mean(faecher.map((f) => subjectAverage(f, bis).avg).filter((x) => x != null)) };
-  }).filter((x) => x.n != null);
 }
 
 let tdGanz = false; // auch vergangene Stunden zeigen

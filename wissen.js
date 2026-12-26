@@ -26,8 +26,10 @@ const wPl = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 const wk = { fach: null, id: null, index: null, fail: false, files: {}, stufe: null };
 const wData = () => { const w = state.wissen = state.wissen || {}; w.gelesen = w.gelesen || {}; w.merk = w.merk || []; w.zuletzt = w.zuletzt || []; return w; };
 let wIdxP = null;
+// Das Verzeichnis gilt erst als da, wenn alle Skripte geladen sind: Mit ihm zeichnen „Heute“ und „Lernen“ Karten, die in späteren Dateien stehen
+const wBereit = document.readyState === 'loading' ? new Promise((ok) => { document.addEventListener('DOMContentLoaded', () => ok(), { once: true }); }) : Promise.resolve();
 function wIndex() {
-  if (!wIdxP) wIdxP = fetch(`wissen/index.json?v=${WV}`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((x) => { wk.index = x; wk.fail = false; return x; }).catch((e) => { wIdxP = null; wk.fail = true; throw e; });
+  if (!wIdxP) wIdxP = fetch(`wissen/index.json?v=${WV}`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((x) => wBereit.then(() => x)).then((x) => { wk.index = x; wk.fail = false; return x; }).catch((e) => { wIdxP = null; wk.fail = true; throw e; });
   return wIdxP;
 }
 function wFile(fach) {

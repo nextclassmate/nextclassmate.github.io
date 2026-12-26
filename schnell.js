@@ -31,7 +31,7 @@ function schnellZurueck() { if (abZurueck()) return; if (sn.teil === 'wahl') sho
 function schnellKarte() {
   const o = snOffen(), thema = o && wFind(o.id), test = drTests().find((e) => daysBetween(todayIso(), e.date) <= 3), th = test && drThemen(test).filter(snPasst);
   const karte = (t, s, auf) => el('button', { type: 'button', class: 'sn-karte', onclick: auf }, el('span', {}, el('b', {}, t), el('small', {}, s)), uiIcon('arrow-right'));
-  const plan = abKarte(); if (plan) return karte(...plan);
+  const plan = typeof abKarte === 'function' && abKarte(); if (plan) return karte(...plan);
   if (thema) return karte('Weiterlernen', thema.t, schnellWeiter);
   if (test) return karte(`${test.subject}: ${EVENT_TYPES[test.type] || 'Test'} ${drWann(test.date).replace(/ /g, '\u00a0')}?`, th.length ? 'Dein Lernplan für heute ist fertig.' : 'Sag, was drankommt, und du bekommst deinen Lernplan.', () => abAusTest(test));
   return karte('Morgen Test?', 'Sag, was drankommt, und du bekommst deinen Lernplan.', () => schnellWahl());

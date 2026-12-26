@@ -283,7 +283,7 @@ function memoSetupView() {
   return el('div', { class: 'card memo-setup' }, el('h3', { class: 'mini' }, 'Thema'),
     el('div', { class: 'memo-opts' }, MEMO_THEMES.map((t) => chip(m.theme === t.id, t.name, () => { m.theme = t.id; }, t.pics || t.img ? 'Bilder' : 'Wissen'))),
     el('h3', { class: 'mini' }, 'Größe'), el('div', { class: 'memo-opts' }, MEMO_SIZES.map((z) => chip(m.size === z.n, z.name, () => { m.size = z.n; }, z.sub))),
-    el('h3', { class: 'mini' }, 'Mitspieler'), el('div', { class: 'memo-opts' }, chip(!m.vs, 'Allein', () => { m.vs = false; }, 'Wenig Züge, schnell sein'), chip(m.vs, 'Gegen Nico', () => { m.vs = true; }, sp.level === 'schwer' ? 'Nico merkt sich fast alles' : 'Nico vergisst manchmal')));
+    el('h3', { class: 'mini' }, 'Mitspieler'), el('div', { class: 'memo-opts' }, chip(!m.vs, 'Allein', () => { m.vs = false; }, 'Wenig Züge, schnell sein'), chip(m.vs && m.nico !== 'schlau', 'Nico leicht', () => { m.vs = true; m.nico = 'leicht'; }, 'Nico ist sehr vergesslich'), chip(m.vs && m.nico === 'schlau', 'Nico schlau', () => { m.vs = true; m.nico = 'schlau'; }, 'Nico passt gut auf')));
 }
 function memoNew() {
   const g = sp.game, m = sp.memo, th = MEMO_THEMES.find((t) => t.id === m.theme) || MEMO_THEMES[0], np = m.size / 2; let cards;
@@ -292,7 +292,13 @@ function memoNew() {
   else cards = fq.mix(th.mk ? th.mk() : th.pairs).slice(0, np).flatMap(([x, y], k) => [{ k, t: x }, { k, t: y, sec: true }]);
   Object.assign(g, { cards: fq.mix(cards).map((c) => ({ ...c, open: false, done: false })), pick: [], moves: 0, lock: false, combo: 0, bonus: 0, t0: 0, vs: m.vs, turn: 'me', mine: 0, flix: 0, mem: new Map(), theme: th, cols: m.size === 12 ? 3 : 4, neu: true });
 }
-const memoRemember = (g, i) => { if (g.vs && Math.random() < (sp.level === 'schwer' ? 0.9 : 0.45)) g.mem.set(i, g.cards[i].k); };
+// Wie gut Nico aufpasst: Anteil der Karten, die er sich merkt, und wie viele er höchstens gleichzeitig im Kopf hat.
+// Eigene Einstellung, unabhängig von „Schwer“ in den Action-Spielen.
+const MEMO_NICO = { leicht: { merkt: 0.22, platz: 3 }, schlau: { merkt: 0.5, platz: 6 } };
+const memoRemember = (g, i) => {
+  const n = MEMO_NICO[sp.memo.nico] || MEMO_NICO.leicht; if (!g.vs || Math.random() >= n.merkt) return;
+  g.mem.delete(i); g.mem.set(i, g.cards[i].k); while (g.mem.size > n.platz) g.mem.delete(g.mem.keys().next().value); // die älteste vergisst er
+};
 const memoTime = (g) => { const s = g.t0 ? Math.floor(((g.t1 || Date.now()) - g.t0) / 1000) : 0; return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 function memoFlip(i, who) {
   const g = sp.game, c = g.cards[i];

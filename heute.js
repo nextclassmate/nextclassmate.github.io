@@ -53,7 +53,7 @@ function dayStatus(now) {
   const tag = held.map((l) => ({ n: subj(l), a: T(l)[0], b: T(l)[1] }));
   const cur = held.find((l) => { const [a, b] = T(l); return mins >= a && mins < b; });
   const next = held.find((l) => T(l)[0] > mins);
-  // Was danach kommt, für die Zeile unter den Ringen
+  // Was danach kommt, für die Zeile unter dem Tagesbogen
   const kurz = (l) => l && { l, v: subj(l), room: room(l), start: T(l)[2] };
   const dann = kurz(cur ? next : held[held.indexOf(next) + 1]);
   if (cur) {
@@ -223,7 +223,7 @@ function renderToday() {
     if (i >= vorbei || tdGanz) rows.push(lessonRow(l, d1, isToday, mins));
   });
   renderHero(now, tdAufgaben(packDay));
-  // Ohne Stundenplan steht der Weg zum Test ganz oben, sonst unter den Ringen
+  // Ohne Stundenplan steht der Weg zum Test ganz oben, sonst unter dem Tagesbogen
   const weg = $('#today-schnell'); weg.replaceChildren(...(typeof schnellKarte === 'function' ? [schnellKarte()] : [])); if (hasPlan) $('#today-hero').after(weg); else $('#today-hero').before(weg);
   $('#today-tun').replaceChildren(...(hasPlan || state.homework.length || state.events.length ? [tdTun(packDay)] : []));
   if (typeof nhKarte === 'function') $('#today-hilfe').replaceChildren(...[nhKarte()].filter(Boolean));

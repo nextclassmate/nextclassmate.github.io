@@ -21,5 +21,7 @@ const KI_AB_NUTZERN = 100; // so viele Nutzer nennt die Ankündigung als Ziel
 const MIT_PREMIUM = true;
 // Auf true stellen, sobald es Premium gibt: Wer Bescheid haben wollte, sieht es dann einmal beim Öffnen der App
 const PREMIUM_DA = false;
-// Ob dieser Nutzer Premium hat. Solange man es nicht kaufen kann, hat es niemand
-const hatPremium = () => false;
+// Ob dieser Nutzer Premium hat. Zum Ausprobieren gibt es einen Code, hier steht nur seine Prüfsumme (SHA-256).
+// Das schützt nur vor neugierigem Antippen: Sobald man Premium kaufen kann, muss der Server prüfen, wer es hat
+const PREMIUM_PRUEFSUMME = '3765bcacc488ca5a7bd94e797b4ac157da3d03ff2f77512c7106fe6714ee1e5a';
+const hatPremium = () => state.settings.premiumCode === PREMIUM_PRUEFSUMME;

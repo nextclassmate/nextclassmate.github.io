@@ -76,6 +76,7 @@
   <link rel="stylesheet" href="landschaft.css?v=8.6">
   <link rel="stylesheet" href="lerntyp.css?v=8.6">
   <link rel="stylesheet" href="schnell.css?v=8.6">
+  <link rel="stylesheet" href="premium-lernen.css?v=8.6">
   <!-- Altersabfrage beim ersten Öffnen -->
   <div id="age-gate" class="age-gate" hidden>
     <div class="age-card">
@@ -474,6 +475,17 @@
     <!-- Wie lernst du? (lerntyp.js) -->
     <section id="view-lerntyp" class="view" data-title="Wie lernst du?" hidden>
       <div id="lerntyp-main"></div>
+    </section>
+
+    <!-- Premium: Lernplan, Lern-Rekorde und Spickzettel (lernplan.js, rekorde.js, spick.js) -->
+    <section id="view-lernplan" class="view" data-title="Lernplan" hidden>
+      <div id="lernplan-main"></div>
+    </section>
+    <section id="view-rekorde" class="view" data-title="Lern-Rekorde" hidden>
+      <div id="rekorde-main"></div>
+    </section>
+    <section id="view-spick" class="view" data-title="Spickzettel" hidden>
+      <div id="spick-main"></div>
     </section>
 
     <!-- Karteikarten -->
@@ -1168,6 +1180,9 @@
   <script src="profil.js?v=8.6"></script>
   <script src="lerntyp.js?v=8.6"></script>
   <script src="schnell.js?v=8.6"></script>
+  <script src="lernplan.js?v=8.6"></script>
+  <script src="rekorde.js?v=8.6"></script>
+  <script src="spick.js?v=8.6"></script>
   <script src="ki.js?v=8.6"></script>
   <script src="landschaft.js?v=8.6"></script>
   <script src="premium.js?v=8.6"></script>

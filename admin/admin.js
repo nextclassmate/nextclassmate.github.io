@@ -105,7 +105,7 @@ async function laden() {
 }
 
 /* ---------- Namen und Daten lesbar machen ---------- */
-const BEREICH = { today: 'Heute', wissen: 'Lernen', ueben: 'Üben', timetable: 'Stundenplan', homework: 'Plan', grades: 'Noten', font: 'Meine Schrift', rewards: 'Belohnungen', fokus: 'Fokus-Timer', probieren: 'Ausprobieren', ki: 'KI-Bot', schnell: 'Morgen Test?', lerntyp: 'Wie lernst du?', cards: 'Karteikarten', werkzeuge: 'Tools', klasse: 'Klasse', deutsch: 'Deutsch', englisch: 'Englisch', geschichte: 'Geschichte', religion: 'Religion', physik: 'Physik', informatik: 'Informatik', politik: 'Politik', franzoesisch: 'Französisch', spanisch: 'Spanisch', latein: 'Latein', kunst: 'Kunst', sport: 'Sport', tages: 'Tageschallenge', chemie: 'Chemie', bio: 'Biologie', spiele: 'Spiele', mathe: 'Mathe', geo: 'Geografie', music: 'Musik', calc: 'Rechner', settings: 'Einstellungen' };
+const BEREICH = { today: 'Heute', wissen: 'Lernen', ueben: 'Üben', timetable: 'Stundenplan', homework: 'Plan', grades: 'Noten', font: 'Meine Schrift', rewards: 'Belohnungen', fokus: 'Fokus-Timer', probieren: 'Ausprobieren', ki: 'KI-Bot', schnell: 'Morgen Test?', lernplan: 'Lernplan', rekorde: 'Lern-Rekorde', spick: 'Spickzettel', lerntyp: 'Wie lernst du?', cards: 'Karteikarten', werkzeuge: 'Tools', klasse: 'Klasse', deutsch: 'Deutsch', englisch: 'Englisch', geschichte: 'Geschichte', religion: 'Religion', physik: 'Physik', informatik: 'Informatik', politik: 'Politik', franzoesisch: 'Französisch', spanisch: 'Spanisch', latein: 'Latein', kunst: 'Kunst', sport: 'Sport', tages: 'Tageschallenge', chemie: 'Chemie', bio: 'Biologie', spiele: 'Spiele', mathe: 'Mathe', geo: 'Geografie', music: 'Musik', calc: 'Rechner', settings: 'Einstellungen' };
 const SPIEL = { 'arcade-snake': 'Schlange', 'arcade-fly': 'Nico fliegt', 'arcade-tower': 'Bücherturm', 'arcade-brick': 'Steine' };
 const grossAnfang = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const bereich = (s) => BEREICH[s] || grossAnfang(String(s || 'Unbekannt'));
@@ -214,7 +214,7 @@ async function zettelLaden() {
   try { for (const z of await (await fetch('../wissen/index.json')).json()) zettelNamen[`${z.f}/${z.i}`] = z.t; } catch (e) { zettelNamen = null; }
 }
 const zettel = (id) => { const [fach, kuerzel = ''] = String(id).split('/'); return `${zettelNamen?.[id] || grossAnfang(kuerzel.replace(/-/g, ' '))} (${bereich(fach)})`; };
-const PREMIUM_NAME = { landschaft: 'Heute als Landschaft', heft: 'Karten aus deinem Heft', monat: 'Monatsrückblick', szenen: 'Neue Hintergründe', noten: 'Mehr aus deinen Noten', scan: 'Scannen ohne Grenze', nachhilfe: 'Üben nach schlechter Note', widgets: 'Widgets' };
+const PREMIUM_NAME = { landschaft: 'Heute als Landschaft', heft: 'Karten aus deinem Heft', monat: 'Monatsrückblick', lernplan: 'Lernplan', rekorde: 'Lern-Rekorde', spick: 'Spickzettel', probe: 'Probearbeit', fehler: 'Fehler-Finder', szenen: 'Neue Hintergründe', noten: 'Mehr aus deinen Noten', scan: 'Scannen ohne Grenze', nachhilfe: 'Üben nach schlechter Note', widgets: 'Widgets' };
 const SQL_ALT = 'Für diese Zahl braucht der Server ein Update. Führ die neue admin-board.sql einmal in Supabase aus.';
 const wiederText = (w) => (w.alt ? `${Math.round(w.da / w.alt * 100)} %` : '–');
 

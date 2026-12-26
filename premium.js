@@ -16,7 +16,7 @@ function pmSzenen() {
     <path class="berg" d="M0 210V150L58 104L104 146L164 88L232 156L286 112L344 158L400 122V210Z"/><path class="berg vorn" d="M0 210V182L90 156L180 186L270 160L400 190V210Z"/>`;
 }
 function pmMonat() {
-  const m = [0, 2, 1, 3, 0, 0, 1, 2, 3, 1, 2, 0, 1, 0, 3, 2, 4, 2, 1, 0, 2, 1, 3, 2, 4, 3, 0, 1], f = ['Mathe', 'Englisch', 'Bio'], l = [92, 64, 38];
+  const m = [0, 2, 1, 3, 0, 0, 1, 2, 3, 1, 2, 0, 1, 0, 3, 2, 4, 2, 1, 0, 2, 1, 3, 2, 4, 3, 0, 1], f = ['Oktober', 'November', 'Dezember'], l = [92, 64, 38];
   return `<g class="punkte">${m.map((n, i) => `<circle class="${n ? '' : 'leer'}" style="--n:${i}" cx="${40 + (i % 7) * 26}" cy="${58 + Math.floor(i / 7) * 34}" r="${n ? 4 + n * 2 : 4}"/>`).join('')}</g>
     ${f.map((t, i) => `<g transform="translate(240 ${50 + i * 44})"><text x="0" y="0">${t}</text><rect class="bahn" y="8" width="128" height="9" rx="4.5"/><rect class="voll" style="--n:${i}" y="8" width="${l[i]}" height="9" rx="4.5"/></g>`).join('')}`;
 }
@@ -29,11 +29,36 @@ function pmNoten() {
   const l = [['a', 'M36 150C90 146 110 96 160 100S250 60 364 34'], ['b', 'M36 92C80 60 120 84 170 70S280 88 364 66'], ['c', 'M36 176C100 180 130 140 190 136S300 112 364 98']], e = { a: 34, b: 66, c: 98 };
   return `<path class="gitter" d="M36 34H364M36 80H364M36 126H364M36 172H364"/>${l.map(([k, d]) => `<path class="zug ${k}" pathLength="1" style="--lang:1.4s" d="${d}"/><circle class="${k}" cx="364" cy="${e[k]}" r="7"/>`).join('')}`;
 }
+function pmLernplan() {
+  const tage = [[30, 0], [45, 1], [25, 0], [40, 2], [0, 0], [45, 1], [20, 0]];
+  return `${tage.map(([h], i) => `<g transform="translate(${36 + i * 48} 0)"><rect class="bahn" y="62" width="34" height="96" rx="8"/><rect class="voll" style="--n:${i}" y="${158 - h * 2}" width="34" height="${h * 2}" rx="8"/><text x="17" y="184">${['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'][i]}</text></g>`).join('')}
+    <g class="fahne"><path d="M245 56V24H284L276 34L284 44H247"/></g>`;
+}
+function pmSpick() {
+  const zeilen = (x, y, l) => l.map((w, i) => `<rect class="${i % 4 ? 'z' : 't'}" x="${x}" y="${y + i * 13}" width="${w}" height="${i % 4 ? 5 : 7}" rx="2.5"/>`).join('');
+  return `<g transform="translate(118 14) rotate(-3 82 96)"><rect class="blatt" width="166" height="220" rx="5"/><text x="14" y="28">Fotosynthese</text>${zeilen(14, 42, [42, 62, 54, 60, 36, 58, 62, 40, 46, 60])}${zeilen(90, 42, [38, 60, 50, 62, 44, 56, 60, 48, 40, 58])}<rect class="marke" x="14" y="55" width="62" height="5"/></g>
+    <g class="schere" transform="translate(296 118) scale(3)">${UI_ICONS.scissors}</g>`;
+}
+function pmProbe() {
+  const auf = (y, t, p, n) => `<g class="karte" style="--n:${n}"><text x="34" y="${y}">${t}</text><text class="p" x="232" y="${y}">${p}</text><path d="M34 ${y + 12}H232"/></g>`;
+  return `<rect class="blatt" x="18" y="16" width="232" height="230" rx="5"/><text class="titel" x="34" y="48">Probearbeit Mathe</text>${auf(86, 'Aufgabe 1', '4 von 4', 0)}${auf(126, 'Aufgabe 2', '3 von 5', 1)}${auf(166, 'Aufgabe 3', '6 von 6', 2)}
+    <circle class="uhr" cx="324" cy="62" r="34"/><circle class="bogen" pathLength="100" stroke-dasharray="70 200" cx="324" cy="62" r="34" transform="rotate(-90 324 62)"/><text class="zeit" x="324" y="68">31:20</text>
+    <text class="note" x="324" y="172">2+</text><text class="geschaetzt" x="324" y="194">geschätzt</text>`;
+}
+function pmFehler() {
+  return `<rect class="blatt" x="62" y="14" width="276" height="182" rx="6"/><g class="blau">${kiHand('2x + 6 = 20', 92, 22, 0.2)}${kiHand('2x = 26', 92, 80, 1.4)}${kiHand('x = 13', 92, 138, 2.2)}</g>
+    <g class="rot"><path class="zug" pathLength="1" transform="translate(29 8)" style="--ab:3.2s;--lang:.6s" d="M196 86C174 78 146 84 141 101C136 121 160 128 180 125C203 122 211 104 199 91C192 84 178 82 166 84"/></g>
+    <path class="ecken" d="M40 40V20Q40 6 54 6H74M326 6H346Q360 6 360 20V40M360 170V190Q360 204 346 204H326M74 204H54Q40 204 40 190V170"/><path class="strahl" d="M52 105H348"/>`;
+}
 
 const PREMIUM = {
   landschaft: { name: 'Heute als Landschaft', kurz: 'Ansicht', icon: 'map', bild: () => '<image href="img/marke/landschaft.webp" width="400" height="210" preserveAspectRatio="xMidYMid slice"/>', text: 'Eine zweite Ansicht für „Heute“: Jeder Test ist ein Berg. Je näher er kommt, desto größer steht er vor dir.' },
   heft: { name: 'Karten aus deinem Heft', kurz: 'Karten', icon: 'scan-text', bild: pmHeft, text: 'Fotografier deine Heftseite oder nimm ein PDF. Die KI macht daraus Karteikarten und ein Quiz, auch aus Handschrift oder einer unordentlichen Liste.' },
-  monat: { name: 'Dein Monatsrückblick', kurz: 'Monat', icon: 'chart-column', bild: pmMonat, text: 'Du siehst, wie viel du im Monat gelernt hast, an welchen Tagen und in welchen Fächern.' },
+  lernplan: { name: 'Dein Lernplan', kurz: 'Lernplan', icon: 'calendar-check', bild: pmLernplan, text: 'Der Plan verteilt den Stoff aller Tests auf die Tage davor. Du sagst, wie viel Zeit du hast, und was du nicht schaffst, rückt weiter.' },
+  rekorde: { name: 'Lern-Rekorde', kurz: 'Rekorde', icon: 'flame', bild: pmMonat, text: 'Das ganze Schuljahr mit jedem Lerntag, deine längste Serie und ein Rückblick auf jeden Monat.' },
+  spick: { name: 'Spickzettel', kurz: 'Spicker', icon: 'scissors', bild: pmSpick, text: 'Das Wichtigste eines Lernzettels auf einer Seite, zum Üben und Ausdrucken. Auf Wunsch mit Lücken zum Ausfüllen.' },
+  probe: { name: 'Probearbeit', kurz: 'Probe', icon: 'clipboard-check', bild: pmProbe, text: 'Der KI-Bot stellt dir eine Arbeit zu deinen Themen, mit Zeit und Punkten. Danach siehst du deine geschätzte Note.' },
+  fehler: { name: 'Fehler-Finder', kurz: 'Fehler', icon: 'scan-line', bild: pmFehler, text: 'Fotografier deinen Rechenweg. Der KI-Bot zeigt dir die Zeile, in der es schiefgeht, und du verbesserst sie selbst.' },
   szenen: { name: 'Neue Hintergründe', kurz: 'Szenen', icon: 'image', bild: pmSzenen, text: 'Neue bewegte Szenen für deinen Fokus-Timer, zum Beispiel Polarlichter über den Bergen.' },
   noten: { name: 'Mehr aus deinen Noten', kurz: 'Noten', icon: 'chart-line', bild: pmNoten, text: 'Der Verlauf zeigt, wie sich jedes Fach entwickelt. Die Blasen zeigen auf einen Blick, wo du stark bist.' },
   scan: { name: 'Scannen, so oft du willst', icon: 'camera', bild: pmHeft, text: 'Fotografier so viele Vokabelseiten, wie du brauchst. Einmal im Monat bleibt gratis.' },
@@ -48,6 +73,22 @@ const pmZeile = (k, titel, text) => el('button', { type: 'button', class: 'ui-ro
 function pmSzenenKnopf() {
   const bild = el('span', { class: 'pm-bildchen', 'aria-hidden': 'true' }); bild.innerHTML = `<svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice">${pmSzenen()}</svg>`;
   return el('button', { type: 'button', class: 'pm-mehr', onclick: () => premiumAuf('szenen') }, bild, el('span', {}, 'Mehr'), pmZeichen(true));
+}
+
+// Seite einer Premium-Funktion für alle ohne Premium: oben, was es ist, darunter ein ausgegrautes Beispiel
+function pmDavor(k, inhalt) {
+  ncZaehl('premium', k);
+  return el('div', { class: 'pm-seite' }, el('section', { class: 'card pm-oben' }, el('p', { class: 'pm-bald' }, uiIcon('crown'), 'Premium kommt bald'), el('h2', {}, PREMIUM[k].name), el('p', {}, PREMIUM[k].text), pmBescheid()),
+    el('p', { class: 'pm-so' }, 'So sieht es aus:'), el('div', { class: 'pm-grau', inert: true }, inhalt));
+}
+// Gruppe auf „Üben“: Lernplan und Rekorde, dazu die zwei Vorschauen, die erst mit dem KI-Bot kommen
+function pmLernen() {
+  const zeile = (icon, titel, sub, auf, bald) => el('button', { type: 'button', class: 'ui-row', onclick: auf }, uiIcon(icon), el('span', { class: 'ui-row-t' }, el('b', {}, titel), el('small', {}, sub)), bald || !hatPremium() ? pmZeichen(true) : uiIcon('chevron-right', 'ui-chev'));
+  const heute = hatPremium() && lpHeute(), offen = heute ? heute.filter((x) => x.haken && !x.fertig).length : 0;
+  return el('div', { class: 'ui-group pm-lernen' }, zeile('calendar-check', 'Lernplan', offen ? `Heute ${offen === 1 ? 'eine Aufgabe' : `${offen} Aufgaben`}` : 'Alle Tests auf die Tage davor verteilt', () => showView('lernplan')),
+    zeile('flame', 'Lern-Rekorde', 'Dein Schuljahr mit jedem Lerntag', () => showView('rekorde')),
+    zeile('scissors', 'Spickzettel', 'Ein Thema auf einer Seite', () => { sz.id = null; try { sessionStorage.removeItem(SZ_KEY); } catch (e) { /* egal */ } showView('spick'); }),
+    MIT_KI && zeile('clipboard-check', 'Probearbeit', 'Kommt mit dem KI-Bot', () => premiumAuf('probe'), true), MIT_KI && zeile('scan-line', 'Fehler-Finder', 'Kommt mit dem KI-Bot', () => premiumAuf('fehler'), true));
 }
 
 // Der Wunsch steht nur in den eigenen Einstellungen. Es geht nichts raus, die App meldet sich selbst, wenn PREMIUM_DA auf true steht
@@ -86,5 +127,5 @@ if (MIT_PREMIUM) {
   $('#install-card').after(pmZeile('widgets', 'Widgets', 'Ringe und Tests auf dem Homescreen'));
   $('#view-settings .ui-label').before(el('div', { class: 'ui-group pm-gruppe' }, pmZeile('', 'Das kommt mit Premium', 'Schau dir an, was geplant ist')));
   if (PREMIUM_DA && state.settings.premiumBescheid) setTimeout(() => { delete state.settings.premiumBescheid; save(); toast('Premium ist da. Du findest es in den Einstellungen.'); }, 2500);
-  if (currentView === 'today') renderToday(); // „Heute“ wurde schon gezeichnet, bevor diese Datei da war
+  if (['today', 'ueben', 'wissen', 'lernplan', 'rekorde', 'spick'].includes(currentView)) render(); // wurde schon gezeichnet, bevor diese Datei da war
 }

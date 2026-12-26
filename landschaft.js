@@ -1,5 +1,5 @@
 /* NextClassmate – Heute als Landschaft (Premium): Tests und Aufgaben sind Berge, der Weg nach vorn ist die Zeit.
-   Oben rechts auf „Heute“ schaltet man zwischen Uhr und Landschaft um. Ohne Premium öffnet die Landschaft eine Vorschau:
+   Unten auf „Heute“ schaltet man zwischen Flüssigkeit und Landschaft um. Ohne Premium öffnet die Landschaft eine Vorschau:
    ein Flug über eine Beispielwoche. Mit Premium (hatPremium in config.js) stehen dort die eigenen Tests und Aufgaben.
    Gezeichnet wird mit WebGL 2, ohne Bibliothek. Das Gelände wird einmal berechnet, danach bewegt sich nur die Kamera. */
 'use strict';
@@ -231,13 +231,12 @@ function lsAuswahl(aktiv, tun) {
   return el('div', { class: 'ls-auswahl', role: 'group', 'aria-label': 'Landschaft' }, Object.entries(LS_WELTEN).map(([k, w]) => el('button', { type: 'button', class: `ls-${k}`, 'aria-pressed': String(k === aktiv), onclick: () => tun(k) }, el('span', {}, w.name))));
 }
 
-/* ---------- Umschalter oben rechts auf „Heute“ ---------- */
+/* ---------- Umschalter unten auf „Heute“ ---------- */
 const lsAn = () => MIT_PREMIUM && hatPremium() && state.settings.heuteBild === 'land';
 function lsWahl() {
-  const an = lsAn(), uhr = biBild(['b', ''], 'ls-uhr'), knopf = (aktiv, name, inhalt, tun) => el('button', { type: 'button', 'aria-pressed': String(aktiv), 'aria-label': name, title: name, onclick: tun }, inhalt);
-  uhr.innerHTML = `<svg viewBox="0 0 184 176">${hkUhr(610, 25)}</svg>`;
+  const an = lsAn(), welle = el('i', { class: 'ls-welle' }), knopf = (aktiv, name, inhalt, tun) => el('button', { type: 'button', 'aria-pressed': String(aktiv), 'aria-label': name, title: name, onclick: tun }, inhalt);
   const setz = (v) => { if (v) state.settings.heuteBild = v; else delete state.settings.heuteBild; save(); renderToday(); $('.ls-schalter [aria-pressed="true"]')?.focus({ preventScroll: true }); };
-  return el('div', { class: 'ls-schalter', role: 'group', 'aria-label': 'Ansicht' }, knopf(!an, 'Uhr', uhr, () => an && setz('')),
+  return el('div', { class: 'ls-schalter', role: 'group', 'aria-label': 'Ansicht' }, knopf(!an, 'Flüssig', welle, () => an && setz('')),
     knopf(an, hatPremium() ? 'Landschaft' : 'Landschaft, kommt mit Premium', [el('i', { class: `ls-bildchen ls-${lsArt()}` }), !hatPremium() && pmZeichen(true)].filter(Boolean), () => (hatPremium() ? !an && setz('land') : lsVorschau())));
 }
 

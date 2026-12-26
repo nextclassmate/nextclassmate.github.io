@@ -66,7 +66,7 @@
 .ck.aux { height: 46px; } .ck.ans { font-size: 15px; }
 .ck.op { background: color-mix(in srgb, var(--accent) 15%, var(--card)); color: color-mix(in srgb, var(--accent) 82%, var(--text)); font-size: 25px; }
 .ck.del { background: color-mix(in srgb, var(--red) 12%, var(--card)); color: var(--danger); font-size: 16px; font-weight: 650; } .cx-del { display: grid; font-size: 19px; }
-.ck.eq { background: var(--grad); color: #fff; font-size: 27px; box-shadow: 0 5px 14px color-mix(in srgb, var(--accent) 30%, transparent); }
+.ck.eq { background: var(--grad); color: var(--on-accent, #fff); font-size: 27px; box-shadow: 0 5px 14px color-mix(in srgb, var(--accent) 30%, transparent); }
 .ck.sh { font-weight: 650; color: color-mix(in srgb, var(--accent) 82%, var(--text)); } .ck.sh.on { background: var(--accent); color: #fff; } .ck.alt { color: color-mix(in srgb, var(--accent) 82%, var(--text)); }
 .cx-kfrac { display: grid; gap: 3px; } .cx-kfrac i { width: 11px; height: 9px; border: 1.6px solid; border-radius: 2.5px; } .cx-kfrac i:first-child { position: relative; margin-bottom: 4px; } .cx-kfrac i:first-child::after { content: ''; position: absolute; left: -5px; right: -5px; bottom: -6px; height: 1.6px; background: currentColor; }
 @media (hover: hover) { .ck:not(.eq, .sh.on):hover { filter: brightness(.97); } :root[data-theme="dark"] .ck:hover { filter: brightness(1.15); } .cx-tool:hover { color: var(--text); } }

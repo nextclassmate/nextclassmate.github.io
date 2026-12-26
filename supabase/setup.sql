@@ -1,5 +1,6 @@
 -- NextClassmate: Konten + Sync (einmal komplett im Supabase "SQL Editor" ausführen)
--- Man kann es auch mehrmals ausführen, es macht nichts kaputt.
+-- ACHTUNG: Danach immer sicherheit.sql und haertung.sql noch einmal ausführen. Diese Datei setzt sonst
+-- Funktionen auf den alten Stand ohne Sperren gegen Durchprobieren zurück.
 
 create extension if not exists pgcrypto with schema extensions;
 

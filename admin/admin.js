@@ -3,6 +3,7 @@
    Ob jemand sie sehen darf, entscheidet allein der Server.
    Texte von Nutzern kommen immer über textContent auf die Seite, nie als HTML. */
 'use strict';
+if (window.top !== window.self) { document.documentElement.hidden = true; throw new Error('Das Board läuft nicht in einem fremden Rahmen'); }
 
 const CFG = window.KLASSLY_CONFIG;
 const SITZUNG = 'schulplaner.admin'; // beginnt mit schulplaner., wird also von „Alle Daten löschen“ mit entfernt

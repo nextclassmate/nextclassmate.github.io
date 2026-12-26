@@ -9,6 +9,8 @@
        connect-src: eigene Seite + Supabase (Konten/Sync) + open-meteo (Wetter).
        WICHTIG: Ändert sich die Supabase-Adresse in config.js, hier die connect-src anpassen. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob: data:; connect-src 'self' https://nidludwxirhuhipxrvei.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <!-- Fremde Seiten erfahren nicht, welche Seite der App offen war -->
+  <meta name="referrer" content="same-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
   <title>NextClassmate: Lern-App für Schule, Hausaufgaben und Noten</title>
   <meta name="description" content="NextClassmate (Next Classmate) ist die kostenlose Lern-App für die Schule: Lernzettel zu 20 Fächern, Übungen, Karteikarten, Stundenplan und Noten. Ohne Werbung.">
@@ -89,8 +91,8 @@
       <img src="icons/blau-192.png" alt="" width="64" height="64">
       <h1>Willkommen bei NextClassmate</h1>
       <small class="nc-von">von M.O.L DOC</small>
-      <p class="age-lead">Morgen Test?<br>In 15 Minuten vorbereitet.</p>
-      <p>Eine Frage vorab: Wie alt bist du? Danach geht es direkt los, ohne Anmeldung.</p>
+      <p class="age-lead">Die kostenlose Lern-App für Tests, Hausaufgaben, Stundenplan und Noten.</p>
+      <p>Bist du schon 16? Du kannst in jedem Alter alles lernen. Ein Konto gibt es aber erst ab 16. Wir merken uns nur deine Antwort, nicht dein Geburtsdatum.</p>
       <button class="login-btn primary" id="age-ok"><span>Ich bin 16 oder älter</span></button>
       <button class="login-btn" id="age-under"><span>Ich bin unter 16</span></button>
       <p class="age-legal"><button type="button" class="nc-link" id="age-konto">Ich bin 16 oder älter und habe schon ein Konto</button></p>

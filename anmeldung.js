@@ -144,10 +144,10 @@ function anmeldung(ab = '') {
   const gewaehlt = (tun) => { clearTimeout(warte); s.vorher = letzterBall; wahlZeit = jetzt(); const z = typeof s.zeit === 'function' ? s.zeit() : s.zeit; if (z) warte = setTimeout(tun || vor, RUHIG ? 250 : z * 1000); wach(); };
 
   const SEITEN = {
-    start: () => [['NextClassmate', el('p', {}, 'Morgen Test?', el('br'), 'In 15 Minuten vorbereitet.')],
+    start: () => [['NextClassmate', el('p', {}, 'Die kostenlose Lern-App für Tests, Hausaufgaben, Stundenplan und Noten.')],
       [weiter('Los geht’s'), ALTER === 'under' ? '' : link(ALTER ? 'Ich habe schon ein Konto' : 'Ich bin 16 oder älter und habe schon ein Konto', () => { zu(() => { alterGesagt('ok', true); $('#login').scrollTop = 0; }); }),
         el('p', { class: 'an-recht' }, el('a', { href: 'rechtliches.html#impressum' }, 'Impressum'), ' · ', el('a', { href: 'rechtliches.html#datenschutz' }, 'Datenschutz'), ' · ', el('a', { href: 'rechtliches.html#nutzung' }, 'Nutzung'), ' · ', el('a', { href: 'umzug.html' }, 'Alte Daten holen'))]],
-    alter: () => [['Wie alt bist du?', el('p', {}, 'Davon hängt ab, wo deine Daten gespeichert werden.'), wahl([['under', 'Unter 16'], ['ok', '16 oder älter']], a.alter, '', (x) => { a.alter = x; gewaehlt(DIREKT ? () => zu(fertig) : vor); })], []],
+    alter: () => [['Bist du schon 16?', el('p', {}, 'Du kannst in jedem Alter alles lernen. Ein Konto gibt es aber erst ab 16. Wir merken uns nur deine Antwort, nicht dein Geburtsdatum.'), wahl([['under', 'Unter 16'], ['ok', '16 oder älter']], a.alter, '', (x) => { a.alter = x; gewaehlt(DIREKT ? () => zu(fertig) : vor); })], []],
     name: () => { const knopf = weiter('Weiter', { disabled: !a.name.trim() });
       return [['Wie heißt du?', el('p', {}, 'Vorname oder Spitzname, wie du magst.'), feld({ value: a.name, maxlength: 20, placeholder: 'Dein Name', autocomplete: 'given-name', autocapitalize: 'words', enterkeyhint: 'next', oninput: (e) => { a.name = e.target.value; knopf.disabled = !a.name.trim(); if ($('.an-fehler', box).textContent) fehler(); wach(); } }), meldung()], [knopf, link('Überspringen', () => { a.name = ''; vor(); })]]; },
     schule: () => [['Auf welche Schule gehst du?', wahl([['Gymnasium'], ['Realschule'], ['Gesamtschule'], ['Hauptschule'], ['Grundschule'], ['Berufsschule'], ['Uni / Hochschule', 'Uni'], ['Andere Schule', 'Andere']], a.schule, 'zwei', (x) => { if (x !== a.schule) a.klasse = 0; a.schule = x; gewaehlt(); })], [link('Überspringen', () => { a.schule = ''; a.klasse = 0; vor(); })]],

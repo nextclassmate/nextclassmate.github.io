@@ -219,19 +219,15 @@
     <!-- Heute -->
     <section id="view-today" class="view" data-title="Heute">
       <div id="today-hero"></div>
-      <div id="today-schnell"></div>
       <div class="td-grid">
         <div class="td-a">
           <div id="today-tun"></div>
           <div id="today-hilfe"></div>
-          <div id="today-day"></div>
         </div>
         <div class="td-b">
-          <div id="today-bald"></div>
-          <div id="today-week"></div>
+          <div id="today-day"></div>
           <div id="today-holiday"></div>
         </div>
-        <div id="today-noten"></div>
       </div>
     </section>
 
@@ -501,6 +497,7 @@
 
     <!-- Übersichten (profil.js) -->
     <section id="view-werkzeuge" class="view" data-title="Tools" hidden><div id="werkzeuge-main"></div></section>
+    <section id="view-musik" class="view" data-title="Musik" hidden><div id="musik-main"></div></section>
 
     <!-- Klasse -->
     <section id="view-klasse" class="view" data-title="Klasse" hidden>
@@ -861,7 +858,7 @@
   <dialog id="dlg-focus" class="focus-dlg">
     <div id="fk-bild" aria-hidden="true"></div><canvas id="fk-optik" aria-hidden="true"></canvas>
     <form method="dialog" class="fk-run">
-      <button type="button" class="nc-icon fk-wechsel" id="fk-r-optik" aria-label="Bild wechseln" title="Bild wechseln"><i data-ic="image"></i><span>Bild</span></button>
+      <button type="button" class="nc-icon fk-wechsel" id="fk-r-optik" aria-label="Hintergrund wechseln" title="Hintergrund wechseln"><i data-ic="image"></i></button>
       <header><span id="fk-r-phase">Fokus</span><b id="fk-r-task"></b></header>
       <div class="fk-ring">
         <svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="112"/><circle cx="120" cy="120" r="112" id="fk-r-bar" pathLength="1000"/></svg>
@@ -869,7 +866,7 @@
       </div>
       <div class="fk-dots" id="fk-r-dots" aria-hidden="true"></div>
       <div class="fk-btns"><button type="button" class="btn fk-main" id="fk-r-pause"></button><button type="button" class="btn" id="fk-r-stop">Beenden</button></div>
-      <div class="fk-ton"><h2 id="fk-ton-h">Geräusch</h2><div class="sound-row" id="focus-sounds" role="group" aria-labelledby="fk-ton-h"></div></div>
+      <div class="sound-row" id="focus-sounds" role="group" aria-label="Hintergrundgeräusch"></div>
     </form>
   </dialog>
 
@@ -1105,6 +1102,7 @@
   <script src="heute.js?v=10.5"></script>
   <script src="tag.js?v=10.5"></script>
   <script src="heft.js?v=10.5"></script>
+  <script src="bilder.js?v=10.5"></script>
   <script src="system.js?v=10.5"></script>
   <script src="woche.js?v=10.5"></script>
   <script src="fokus-optik.js?v=10.5"></script>

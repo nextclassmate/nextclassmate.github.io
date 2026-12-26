@@ -11,7 +11,7 @@
 .td-pfeil { display: none; }
 #view-today .w-list { border-top: 0; } #view-today .w-list .w-row:last-child, #view-today .tp:last-child { border-bottom: 0; padding-bottom: 0; }
 .w-row, .w-row-t { min-width: 0; } .w-row { grid-template-columns: minmax(0, 1fr); } @media (min-width: 641px) { .tl-vorbei { display: none; } }
-.tl-vorbei { list-style: none; padding: 0 0 4px; } .td-start { margin-bottom: 20px; }
+.tl-vorbei { list-style: none; padding: 0 0 4px; }
 
 /* ---------- Üben ---------- */
 .ue-dran { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 18px; margin: 0 0 16px; border: 0; border-radius: 12px; background: var(--accent); color: var(--on-accent); font: inherit; text-align: left; cursor: pointer; } .ue-dran b { font-size: 24px; font-weight: 750; } .ue-dran span { font-weight: 600; } .ue-dran .nc-more { margin-left: auto; color: inherit; }
@@ -172,7 +172,7 @@ dialog.focus-dlg[data-optik] { overflow: hidden; background: #02040c; } [data-op
 
 .td-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 8px; } .td-h h2 { margin: 0; font-size: 20px; } .td-h > span { font-size: 15px; color: var(--muted); } .td-h > span.voll { color: var(--ok); font-weight: 650; }
 .td-h .nc-more { border: 0; background: none; padding: 6px 0; margin: -6px 0; font: inherit; font-size: 15px; font-weight: 650; color: var(--accent); cursor: pointer; }
-.td-tun > ul, .td-bald > ul { list-style: none; margin: 0; padding: 0; } .td-tun .ui-bar { margin: 0 0 6px; } .td-tun .ui-bar i { transition: width .4s; }
+.td-tun > ul { list-style: none; margin: 0; padding: 0; } .td-tun .ui-bar { margin: 0 0 6px; } .td-tun .ui-bar i { transition: width .4s; }
 .tu { display: flex; align-items: center; gap: 12px; min-height: 62px; } .tu + .tu, .tu + .tu-tasche, .td-tun > ul > li + li { border-top: 1px solid var(--line); } .tu-tasche .tu { border: 0; }
 .tu-t { flex: 1; min-width: 0; align-self: stretch; display: grid; align-content: center; gap: 1px; padding: 9px 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; line-height: 1.3; cursor: pointer; }
 .tu-t b { font-size: 16.5px; font-weight: 600; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; } .tu-t span { font-size: 14px; color: var(--muted); } .tu-t span.late, .hw-sub .late { color: var(--danger); font-weight: 600; }

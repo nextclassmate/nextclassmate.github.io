@@ -1,4 +1,4 @@
-/* NextClassmate – KI-Bot: ruhige Vorschau als Liste. Antippen zeigt, was er können soll, manchmal mit einem festen Beispiel.
+/* NextClassmate – KI-Bot: Vorschau als Kacheln wie auf „Tools“. Antippen zeigt, was er können soll, manchmal mit einem festen Beispiel.
    Es gibt noch keinen Bot, kein Eingabefeld, und es wird nichts gespeichert oder verschickt.
    Schalter MIT_KI und Ziel KI_AB_NUTZERN in config.js, Aussehen in ki.css. */
 'use strict';
@@ -63,28 +63,37 @@ function kiTafelZelle() {
 
 /* ---------- Was er können soll: ein Punkt auf einmal ist offen, manche zeigen ein kurzes Beispiel ---------- */
 const KI_KANN = [
-  { icon: 'lightbulb', titel: 'Erklärt Schritt für Schritt', text: 'Du fragst so lange nach, bis du es verstanden hast.', bild: kiTafelHimmel, tafel: 't1 k1 k2', beispiel: [
+  { art: 'lernen', titel: 'Erklären', kurz: 'Schritt für Schritt', text: 'Du fragst so lange nach, bis du es verstanden hast.', bild: kiTafelHimmel, tafel: 't1 k1 k2', beispiel: [
     ['ich', 'Warum ist der Himmel blau?'], ['bot', 'Im Sonnenlicht stecken alle Farben. Rot hat lange Wellen, Blau hat kurze.'], ['bot', 'Die Luft lenkt die kurzen blauen Wellen in alle Richtungen ab. Deshalb kommt das Blau von überall.']] },
-  { icon: 'pencil', titel: 'Findet deinen Fehler', text: 'Er zeigt dir die Zeile, in der etwas nicht stimmt. Verbessern kannst du es selbst.', bild: kiTafelRechnung, tafel: 't0 k1', beispiel: [
+  { art: 'fehler', titel: 'Fehler finden', kurz: 'Zeigt dir die Zeile', text: 'Er zeigt dir die Zeile, in der etwas nicht stimmt. Verbessern kannst du es selbst.', bild: kiTafelRechnung, tafel: 't0 k1', beispiel: [
     ['ich', 'Warum stimmt das nicht?'], ['bot', 'Zeile 1 passt. Schau noch mal auf die 26. Was musst du rechts mit der 20 machen, wenn links die + 6 wegfällt?'], ['ich', 'Minus 6, also 14']] },
-  { icon: 'circle-help', titel: 'Fragt dich vor dem Test ab', text: 'Du sagst das Thema, er stellt die Fragen und gibt dir Tipps.', bild: kiTafelZelle, tafel: 't2 k1 k2 k3', beispiel: [
+  { art: 'quiz', titel: 'Abfragen', kurz: 'Vor dem nächsten Test', text: 'Du sagst das Thema, er stellt die Fragen und gibt dir Tipps.', bild: kiTafelZelle, tafel: 't2 k1 k2 k3', beispiel: [
     ['bot', 'Und was ist das hier?'], ['ich', 'Ein Chloroplast?'], ['bot', 'Noch nicht. Chloroplasten sind grün. Tipp: Dieses Teil versorgt die Zelle mit Energie.']] },
-  { icon: 'camera', titel: 'Liest Fotos von Aufgaben', text: 'Du fotografierst die Aufgabe, statt sie abzutippen.' },
-  { icon: 'shield-check', titel: 'Gibt erst Tipps, dann die Lösung', text: 'So kommst du selbst drauf. Aufsätze schreibt er nicht für dich.' },
-  { icon: 'calendar-days', titel: 'Kennt deinen Stundenplan', text: 'Er weiß, was du morgen hast und wann der nächste Test ist.' },
+  { art: 'foto', titel: 'Fotos lesen', kurz: 'Statt abzutippen', text: 'Du fotografierst die Aufgabe, statt sie abzutippen.' },
+  { art: 'stufen', titel: 'Tipps geben', kurz: 'Erst danach die Lösung', text: 'So kommst du selbst drauf. Aufsätze schreibt er nicht für dich.' },
+  { art: 'lernplan', titel: 'Mitplanen', kurz: 'Kennt deinen Stundenplan', text: 'Er weiß, was du morgen hast und wann der nächste Test ist.' },
 ];
-function kiPunkt(p) {
+function kiMehr(p) {
   const tafel = p.bild && el('div', { class: `ki-tafel ${p.tafel}` });
   if (tafel) tafel.innerHTML = `<svg viewBox="0 0 400 210" ${p.bild === kiTafelHimmel ? 'preserveAspectRatio="xMidYMid slice"' : ''} aria-hidden="true">${p.bild()}</svg>`;
-  return el('details', { class: 'set', name: 'ki' }, el('summary', { class: 'ui-row' }, uiTile(p.icon, 'var(--gray)'), el('span', { class: 'ui-row-t' }, el('b', {}, p.titel)), el('span', { class: 'ui-chev' }, uiIcon('chevron-right'))),
-    el('div', { class: 'set-body' }, el('p', {}, p.text), tafel && el('div', { class: 'ki-beispiel' }, tafel, el('div', { class: 'ki-verlauf' }, p.beispiel.map(([wer, t]) => el('p', { class: wer }, el('span', { class: 'sr-only' }, wer === 'ich' ? 'Schüler: ' : 'Bot: '), t))))));
+  return el('div', { class: 'ki-mehr', id: 'ki-mehr' }, el('p', {}, p.text), tafel && el('div', { class: 'ki-beispiel' }, tafel, el('div', { class: 'ki-verlauf' }, p.beispiel.map(([wer, t]) => el('p', { class: wer }, el('span', { class: 'sr-only' }, wer === 'ich' ? 'Schüler: ' : 'Bot: '), t)))));
+}
+// Die Erklärung klappt unter der Kachel über die ganze Breite auf, es ist immer nur eine offen
+function kiKacheln() {
+  const box = el('div', { class: 'to-gross drei' }), karten = KI_KANN.map((p) => { const k = biKachel(p.art, p.titel, p.kurz, () => auf(k, p)); k.setAttribute('aria-expanded', 'false'); return k; });
+  function auf(k, p) {
+    const war = k.getAttribute('aria-expanded') === 'true';
+    $('#ki-mehr', box)?.remove(); karten.forEach((x) => x.setAttribute('aria-expanded', 'false')); if (war) return;
+    k.setAttribute('aria-expanded', 'true'); k.after(kiMehr(p)); $('#ki-mehr', box).scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  box.append(...karten); return box;
 }
 function renderKi() {
-  if ($('#ki-main').firstChild) return; // Neuzeichnen lässt offene Punkte offen
+  if ($('#ki-main').firstChild) return; // Neuzeichnen lässt eine offene Kachel offen
   const zeile = (icon, titel, klein, auf, ende) => el('button', { type: 'button', class: 'ui-row', onclick: auf }, uiTile(icon, 'var(--gray)'), el('span', { class: 'ui-row-t' }, el('b', {}, titel), klein && el('small', {}, klein)), ende);
   $('#ki-main').replaceChildren(
     el('p', { class: 'ki-kopf' }, `Der KI-Bot startet, wenn ${KI_AB_NUTZERN.toLocaleString('de-DE')} Leute NextClassmate nutzen. Bis dahin siehst du hier, was er können soll.`),
-    el('div', { class: 'ui-group' }, KI_KANN.map(kiPunkt)),
+    kiKacheln(),
     el('div', { class: 'ui-group' }, zeile('share', 'Freunden zeigen', 'Dann geht es schneller los', () => shareApp(), el('span', { class: 'ui-chev' }, uiIcon('chevron-right'))),
       MIT_PREMIUM && zeile('crown', 'Das kommt mit Premium', '', () => premiumAuf(), pmZeichen(true))));
 }

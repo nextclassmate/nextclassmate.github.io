@@ -41,6 +41,7 @@ const SHELL = [
   './heute.js?v=10.5',
   './tag.js?v=10.5',
   './heft.js?v=10.5',
+  './bilder.js?v=10.5',
   './system.js?v=10.5',
   './woche.js?v=10.5',
   './fokus-optik.js?v=10.5',

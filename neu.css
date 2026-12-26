@@ -218,7 +218,6 @@ dialog.focus-dlg { background: #0e1118; } .focus-dlg .focus-ring::before { backd
 .freeze-slots svg { width: 18px; height: 18px; }
 
 /* ---------- Einfacher Einstieg, Hilfe, große Schrift ---------- */
-.td-start { margin: 4px 0 28px; } .td-start h2 { margin: 0 0 12px; }
 .st-row { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 76px; padding: 14px 16px; margin: 0 0 10px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--card); color: var(--text); text-align: left; font: inherit; cursor: pointer; }
 .st-row > svg:first-child { width: 26px; height: 26px; color: var(--accent); flex: none; } .st-row > svg:last-child { width: 18px; height: 18px; color: var(--muted); flex: none; }
 .st-row span { flex: 1; min-width: 0; } .st-row b { display: block; font-size: 17px; font-weight: 650; } .st-row small { display: block; font-size: 14.5px; color: var(--muted); margin-top: 2px; } .st-row:active { background: var(--fill); }

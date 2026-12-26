@@ -51,7 +51,11 @@ function enTipps(n) {
   const rest = [...auf.slice(1 + tag % (auf.length - 1)), ...auf.slice(1, 1 + tag % (auf.length - 1))];
   return [auf[0], ...rest.sort((a, b) => (m.includes(b.f) || !m.length) - (m.includes(a.f) || !m.length))].slice(0, n);
 }
-function enKarte(x) { return el('button', { type: 'button', class: 'en-karte', onclick: x.go }, uiIcon(x.icon), el('span', {}, el('b', {}, x.n), el('small', { class: 'en-f' }, wName(x.f)))); }
+// Übungen zeigen ihr Zeichen groß auf dem Grund ihres Fachs
+function enKarte(x) {
+  const grund = BILDER[biFach(x.f)][0], k = biKachel([grund, ''], x.n, wName(x.f), x.go), b = $('.to-bild', k);
+  b.replaceChildren(uiIcon(x.icon)); b.classList.add('zeichen'); return k;
+}
 function enZeile(x) { return el('button', { type: 'button', class: 'ui-row', onclick: x.go }, uiIcon(x.icon), el('span', { class: 'ui-row-t' }, el('b', {}, x.n), el('small', {}, x.s)), x.t === 'quiz' && el('span', { class: 'ui-val' }, x.g && x.g !== 'basics' ? `Klasse ${x.g}` : 'Quiz'), el('span', { class: 'ui-chev' }, uiIcon('chevron-right'))); }
 function enSuche(q, f) {
   const w = sNorm(q).split(/[^a-z0-9]+/).filter(Boolean);
@@ -80,13 +84,13 @@ function renderProbieren() {
     // Ohne Fach: ein paar Beliebte und dann die Fächer, statt einer endlosen Liste
     if (!enW.f) {
       const f = enSortiert([...new Set(l.map((x) => x.f))]), n = (k) => l.filter((x) => x.f === k).length;
-      out.replaceChildren(...(enW.t === 'quiz' ? [] : [wHead('Beliebt'), el('div', { class: 'en-gitter en-beliebt' }, enTipps(8).map(enKarte))]), wHead(enW.t === 'quiz' ? 'Welches Fach?' : 'Nach Fach'),
-        el('div', { class: 'w-tiles' }, f.map((k) => el('button', { type: 'button', class: 'w-tile', onclick: () => { enW.f = k; enW.von = false; renderProbieren(); window.scrollTo(0, 0); } }, wBild(k), el('b', {}, wName(k)), el('span', {}, enW.t === 'quiz' ? wPl(n(k), 'Quiz', 'Quiz') : wPl(n(k), 'Übung', 'Übungen'))))));
+      out.replaceChildren(...(enW.t === 'quiz' ? [] : [wHead('Beliebt'), el('div', { class: 'to-gross' }, enTipps(8).map(enKarte))]), wHead(enW.t === 'quiz' ? 'Welches Fach?' : 'Nach Fach'),
+        el('div', { class: 'bi-drei' }, f.map((k) => biKachel(biFach(k), wName(k), enW.t === 'quiz' ? wPl(n(k), 'Quiz', 'Quiz') : wPl(n(k), 'Übung', 'Übungen'), () => { enW.f = k; enW.von = false; renderProbieren(); window.scrollTo(0, 0); }))));
       return;
     }
     const g = parseInt(state.profile?.grade, 10);
     if (enW.t === 'quiz') l.sort((a, b) => Math.abs((+a.g || 5) - (g || 5)) - Math.abs((+b.g || 5) - (g || 5)));
-    out.replaceChildren(enW.t === 'quiz' ? el('div', { class: 'ui-group' }, l.map(enZeile)) : el('div', { class: 'en-gitter' }, l.map(enKarte)));
+    out.replaceChildren(enW.t === 'quiz' ? el('div', { class: 'ui-group' }, l.map(enZeile)) : el('div', { class: 'to-gross' }, l.map(enKarte)));
   };
   const feld = el('input', { type: 'search', value: enW.q, placeholder: enW.f ? `In ${wName(enW.f)} suchen` : 'Quiz oder Übung suchen', 'aria-label': 'Quiz oder Übung suchen', autocomplete: 'off', enterkeyhint: 'search', oninput: (e) => { enW.q = e.target.value; zeichnen(); } });
   box.replaceChildren(el('label', { class: 'f-suche' }, uiIcon('search'), feld),

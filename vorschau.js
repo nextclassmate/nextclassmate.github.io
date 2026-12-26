@@ -139,11 +139,12 @@ const spMyBest = (id) => (id === 'memo' ? sp.best.memo2 : sp.best[id]) || 0;
 const spNum = (n) => Number(n || 0).toLocaleString('de-DE');
 
 /* ---------- Übersicht ---------- */
-const SP_SYMBOL = { brick: 'blocks', fly: 'plane', tower: 'library', snake: 'apple', four: 'grid-3x3', ttt: 'hash', memo: 'layers' };
+// „Vier in einer Reihe“ hat dieselbe Zeichnung wie die Kachel auf „Tools“
+const spBild = (id, cls = '') => biBild(id === 'four' ? ['s', toSpiele()] : id, `${id === 'four' ? 'spiele' : ''} ${cls}`);
 function spCard(x) {
   const b = spHasBoard(x.id) ? spBoard(x.id) : null, top = (b?.wb?.top || []).slice(0, 3), mine = spMyBest(x.id), m = spBestMedal(x.id), open = () => { sp.setup = x.id; renderSpiele(); window.scrollTo(0, 0); };
-  return el('button', { class: 'pv-card', style: `--c:${x.c}`, onclick: open, 'aria-label': `${x.name}: ${x.sub}` },
-    uiIcon(SP_SYMBOL[x.id]),
+  return el('button', { class: 'to-karte pv-kachel', onclick: open, 'aria-label': `${x.name}: ${x.sub}` },
+    spBild(x.id),
     el('span', { class: 'pv-txt' }, el('b', {}, x.name, m >= 0 && el('span', { class: 'pv-medal', role: 'img', 'aria-label': `Medaille ${SP_MEDAL[m].name || ''}` }, uiIcon('medal'))),
       top.length ? el('span', { class: 'pv-top' }, top.map((p, i) => el('span', { class: p.me ? 'me' : '' }, el('i', {}, `${i + 1}`), el('span', { class: 'pv-name' }, p.name), el('em', {}, spNum(p.best)))))
         : el('small', {}, mine ? `Dein Rekord: ${spNum(mine)}` : sp.wins[x.id] ? `${sp.wins[x.id]}× gewonnen` : x.sub)), MIT_LOHN && el('span', { class: 'pv-cost', title: 'Kosten pro Runde' }, uiIcon('trophy'), String(spCost(x.id))));
@@ -155,9 +156,9 @@ function spHubView() {
     MIT_LOHN && n < 3 ? el('button', { class: 'btn small-btn', onclick: () => showView('mathe') }, 'Zu den Lernspielen') : null,
     el('button', { class: 'btn sp-snd', 'aria-label': sp.sound ? 'Töne ausschalten' : 'Töne einschalten', title: sp.sound ? 'Töne an' : 'Töne aus', onclick: () => { sp.sound = !sp.sound; spSave(); renderSpiele(); if (sp.sound) sfx('point'); } }, uiIcon(sp.sound ? 'volume-2' : 'volume-x')));
   const [tid, ziel] = spTag(), fertig = spTagFertig(), tn = SP_GAMES.find((x) => x.id === tid).name, serie = fertig ? sp.day.n : 0;
-  const tag = el('button', { class: `card sp-tag ${fertig ? 'fertig' : ''}`, onclick: () => { sp.setup = tid; renderSpiele(); window.scrollTo(0, 0); } }, uiIcon(SP_SYMBOL[tid]),
+  const tag = el('button', { class: `card sp-tag ${fertig ? 'fertig' : ''}`, onclick: () => { sp.setup = tid; renderSpiele(); window.scrollTo(0, 0); } }, spBild(tid, 'klein'),
     el('span', { class: 'sp-tag-t' }, el('small', {}, 'Tagesaufgabe'), el('b', {}, `${tn}: ${ziel}`), el('span', {}, fertig ? (serie > 1 ? `Geschafft, ${serie} Tage in Folge` : 'Geschafft. Morgen kommt die nächste') : MIT_LOHN ? `Bringt ${SP_TAG_LOHN} Trophäen` : 'Schaffst du das?')), uiIcon(fertig ? 'check' : 'chevron-right'));
-  const sect = (name, grp) => [el('p', { class: 'ui-label' }, name), el('div', { class: 'pv-grid' }, SP_GAMES.filter((x) => x.group === grp).map(spCard))];
+  const sect = (name, grp) => [el('p', { class: 'ui-label' }, name), el('div', { class: `to-gross ${grp === 'knobel' ? 'fuenf' : ''}` }, SP_GAMES.filter((x) => x.group === grp).map(spCard))];
   return [bal, tag, ...sect('Action', 'action'), ...sect('Knobeln', 'knobel'), el('p', { class: 'ui-label' }, 'Zum Runterkommen'), coolCard(), ...(typeof instaCard === 'function' ? [instaCard()].filter(Boolean) : []), el('div', { id: 'flix-shop' }, flixShopCard())];
 }
 

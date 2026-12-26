@@ -1,5 +1,5 @@
 /* NextClassmate – KI-Bot: Vorschau als Kacheln wie auf „Tools“. Antippen zeigt, was er können soll, manchmal mit einem festen Beispiel.
-   Es gibt noch keinen Bot, kein Eingabefeld, und es wird nichts gespeichert oder verschickt.
+   Das Gespräch selbst (ki-chat.js) lädt nur für Konten, die der Server freigeschaltet hat. Alle anderen sehen die Vorschau, und es wird nichts gespeichert.
    Schalter MIT_KI und Ziel KI_AB_NUTZERN in config.js, Aussehen in ki.css. */
 'use strict';
 
@@ -88,7 +88,23 @@ function kiKacheln() {
   }
   box.append(...karten); return box;
 }
-function renderKi() {
+// Frei oder nicht entscheidet der Server (ki_status in supabase/ki-bot.sql), einmal pro Konto und Start gefragt
+let kiKonto = null;
+async function kiPruefen() {
+  const ich = isAccount() ? getAuth().userId : null; if (ich === kiKonto) return;
+  if ($('#ki-main > .kc')) { $('#ki-main').replaceChildren(); kiVorschau(); } // abgemeldet oder anderes Konto
+  kiKonto = ich; if (!ich) return;
+  try {
+    const s = await sb('/rest/v1/rpc/ki_status', { method: 'POST', body: {}, token: await accessToken() }); if (!s?.frei) return;
+    if (typeof kiChat !== 'function') await new Promise((ok, no) => {
+      const v = $('script[src^="ki.js"]').getAttribute('src').split('?')[1] || '', js = el('script', { src: `ki-chat.js?${v}` }); js.onload = ok; js.onerror = no;
+      document.head.append(el('link', { rel: 'stylesheet', href: `ki-chat.css?${v}` }), js);
+    });
+    if (kiKonto === ich) kiChat(s);
+  } catch (e) { if (kiKonto === ich && e.status !== 404) kiKonto = null; } // ohne Netz beim nächsten Öffnen noch mal
+}
+function renderKi() { kiVorschau(); kiPruefen(); }
+function kiVorschau() {
   if ($('#ki-main').firstChild) return; // Neuzeichnen lässt eine offene Kachel offen
   const zeile = (icon, titel, klein, auf, ende) => el('button', { type: 'button', class: 'ui-row', onclick: auf }, uiTile(icon, 'var(--gray)'), el('span', { class: 'ui-row-t' }, el('b', {}, titel), klein && el('small', {}, klein)), ende);
   $('#ki-main').replaceChildren(

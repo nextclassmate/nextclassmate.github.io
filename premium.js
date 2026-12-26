@@ -80,12 +80,12 @@ function pmDavor(k, inhalt) {
 }
 // Gruppe auf „Üben“: Lernplan und Rekorde, dazu die zwei Vorschauen, die erst mit dem KI-Bot kommen
 function pmLernen() {
-  const zeile = (icon, titel, sub, auf, bald) => el('button', { type: 'button', class: 'ui-row', onclick: auf }, uiIcon(icon), el('span', { class: 'ui-row-t' }, el('b', {}, titel), el('small', {}, sub)), bald || !hatPremium() ? pmZeichen(true) : uiIcon('chevron-right', 'ui-chev'));
+  const zeile = (art, titel, sub, auf, bald) => biKachel(art, titel, sub, auf, '', bald || !hatPremium() ? pmZeichen(true) : null);
   const heute = hatPremium() && lpHeute(), offen = heute ? heute.filter((x) => x.haken && !x.fertig).length : 0;
-  return el('div', { class: 'ui-group pm-lernen' }, zeile('calendar-check', 'Lernplan', offen ? `Heute ${offen === 1 ? 'eine Aufgabe' : `${offen} Aufgaben`}` : 'Alle Tests auf die Tage davor verteilt', () => showView('lernplan')),
-    zeile('flame', 'Lern-Rekorde', 'Dein Schuljahr mit jedem Lerntag', () => showView('rekorde')),
-    zeile('scissors', 'Spickzettel', 'Ein Thema auf einer Seite', () => { sz.id = null; try { sessionStorage.removeItem(SZ_KEY); } catch (e) { /* egal */ } showView('spick'); }),
-    MIT_KI && zeile('clipboard-check', 'Probearbeit', 'Kommt mit dem KI-Bot', () => premiumAuf('probe'), true), MIT_KI && zeile('scan-line', 'Fehler-Finder', 'Kommt mit dem KI-Bot', () => premiumAuf('fehler'), true));
+  return el('div', { class: 'to-gross fuenf pm-lernen' }, zeile('lernplan', 'Lernplan', offen ? `Heute ${offen === 1 ? 'eine Aufgabe' : `${offen} Aufgaben`}` : 'Alle Tests auf die Tage davor verteilt', () => showView('lernplan')),
+    zeile('rekorde', 'Lern-Rekorde', 'Dein Schuljahr mit jedem Lerntag', () => showView('rekorde')),
+    zeile('spick', 'Spickzettel', 'Ein Thema auf einer Seite', () => { sz.id = null; try { sessionStorage.removeItem(SZ_KEY); } catch (e) { /* egal */ } showView('spick'); }),
+    MIT_KI && zeile('probe', 'Probearbeit', 'Kommt mit dem KI-Bot', () => premiumAuf('probe'), true), MIT_KI && zeile('fehler', 'Fehler-Finder', 'Kommt mit dem KI-Bot', () => premiumAuf('fehler'), true));
 }
 
 // Der Wunsch steht nur in den eigenen Einstellungen. Es geht nichts raus, die App meldet sich selbst, wenn PREMIUM_DA auf true steht.

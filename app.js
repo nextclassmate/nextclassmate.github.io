@@ -473,7 +473,7 @@ function lessonLabel(l) {
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 function applyTheme() {
   const t = state.settings.theme;
-  // „Heute“ ist immer dunkel, damit der Tagesbogen leuchtet; alle anderen Seiten folgen der Einstellung
+  // „Heute“ ist immer dunkel, damit die Bilder leuchten; alle anderen Seiten folgen der Einstellung
   const heute = currentView === 'today' && !document.body.classList.contains('logged-out');
   const dark = heute || t === 'dark' || (t === 'auto' && darkQuery.matches);
   document.documentElement.classList.toggle('nacht', heute);
@@ -491,11 +491,11 @@ let currentView = 'today';
 
 // Welcher Punkt in der Leiste zu welcher Seite gehört
 // Fünf Hauptbereiche: Heute, Lernen, Tools, Plan und Einstellungen. Jede Seite gehört zu genau einem davon
-const NAV_PLAN = ['homework', 'timetable', 'grades'], NAV_TOOLS = ['werkzeuge', 'calc', 'fokus', 'font', 'spiele'], NAV_MEHR = ['settings', 'klasse', 'rewards'];
+const NAV_PLAN = ['homework', 'timetable', 'grades'], NAV_TOOLS = ['werkzeuge', 'musik', 'calc', 'fokus', 'font', 'spiele'], NAV_MEHR = ['settings', 'klasse', 'rewards'];
 let musikTools = false; // Musikinstrumente aus „Tools“ geöffnet: Dann führt der Pfeil dorthin zurück und nicht ins Fach Musik
 const navGroup = (name) => ['today', 'ki'].includes(name) ? name : NAV_PLAN.includes(name) ? 'homework' : NAV_TOOLS.includes(name) || (name === 'music' && musikTools) ? 'werkzeuge' : NAV_MEHR.includes(name) ? 'settings' : 'wissen';
 // Unterseiten: wohin der Pfeil oben links zurückführt
-const NAV_ZURUECK = { settings: 'today', calc: 'werkzeuge', fokus: 'werkzeuge', font: 'werkzeuge', spiele: 'werkzeuge', klasse: 'settings', rewards: 'settings' };
+const NAV_ZURUECK = { settings: 'today', calc: 'werkzeuge', fokus: 'werkzeuge', font: 'werkzeuge', spiele: 'werkzeuge', musik: 'werkzeuge', klasse: 'settings', rewards: 'settings' };
 // Frühere und ausgeblendete Seiten: Alte Links führen an die passende Stelle
 const navZiel = (name) => name === 'events' ? 'homework' : name === 'profil' || (name === 'rewards' && !MIT_LOHN) ? 'settings' : (name === 'klasse' && !MIT_KLASSE) || (name === 'ki' && !MIT_KI) ? 'today' : name;
 const isPractice = (name) => ['tages', 'probieren', 'lerntyp', 'schnell', 'lernplan', 'rekorde', 'spick'].includes(name);
@@ -611,6 +611,7 @@ function render() {
   renderSubjectOptions();
   renderHolidays();
   if (currentView === 'today') renderToday();
+  if (currentView === 'musik') renderMusik();
   if (currentView === 'werkzeuge') renderWerkzeuge(); else if (typeof toNeu !== 'undefined') toNeu = true;
   if (currentView === 'wissen' && typeof renderWissen === 'function') renderWissen();
   if (currentView === 'ueben' && typeof renderUeben === 'function') renderUeben();

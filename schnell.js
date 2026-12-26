@@ -28,13 +28,17 @@ function schnellWeiter() { const o = snOffen(); if (o) schnellAuf(o.id, o); else
 function schnellZurueck() { if (abZurueck()) return; if (sn.teil === 'wahl') showView('today'); else schnellWahl(); }
 
 /* ---------- Einstieg auf „Heute“ ---------- */
-function schnellKarte() {
+// [Titel, Text, Ziel, kurze Fassung für die Kachel auf „Heute“]
+function schnellAngebot() {
   const o = snOffen(), thema = o && wFind(o.id), test = drTests().find((e) => daysBetween(todayIso(), e.date) <= 3), th = test && drThemen(test).filter(snPasst);
-  const karte = (t, s, auf) => el('button', { type: 'button', class: 'sn-karte', onclick: auf }, el('span', {}, el('b', {}, t), el('small', {}, s)), uiIcon('arrow-right'));
-  const plan = typeof abKarte === 'function' && abKarte(); if (plan) return karte(...plan);
-  if (thema) return karte('Weiterlernen', thema.t, schnellWeiter);
-  if (test) return karte(`${test.subject}: ${EVENT_TYPES[test.type] || 'Test'} ${drWann(test.date).replace(/ /g, '\u00a0')}?`, th.length ? 'Dein Lernplan für heute ist fertig.' : 'Sag, was drankommt, und du bekommst deinen Lernplan.', () => abAusTest(test));
-  return karte('Morgen Test?', 'Sag, was drankommt, und du bekommst deinen Lernplan.', () => schnellWahl());
+  const plan = typeof abKarte === 'function' && abKarte(); if (plan) return plan;
+  if (thema) return ['Weiterlernen', thema.t, schnellWeiter];
+  if (test) return [`${test.subject}: ${EVENT_TYPES[test.type] || 'Test'} ${drWann(test.date).replace(/ /g, '\u00a0')}?`, th.length ? 'Dein Lernplan für heute ist fertig.' : 'Sag, was drankommt, und du bekommst deinen Lernplan.', () => abAusTest(test), [`Lernplan ${test.subject}`, th.length ? 'Für heute fertig' : 'Sag, was drankommt']];
+  return ['Morgen Test?', 'Lernplan in einer Minute', () => schnellWahl()];
+}
+function schnellKarte() {
+  const [t, s, auf] = schnellAngebot();
+  return el('button', { type: 'button', class: 'sn-karte', onclick: auf }, el('span', {}, el('b', {}, t), el('small', {}, s)), uiIcon('arrow-right'));
 }
 
 /* ---------- 1. Thema finden ---------- */
@@ -77,7 +81,7 @@ function snWahl() {
       tests.length > 0 && el('h2', {}, 'Aus deinen Tests'), tests.length > 0 && el('div', { class: 'sn-liste' }, tests.map(([e, n]) => el('button', { type: 'button', class: 'sn-zeile', onclick: () => abAusTest(e) }, wBild(fachOf(e.subject)), el('span', { class: 'sn-t' }, el('b', {}, `${drName(e)} ${drWann(e.date)}`), el('small', {}, `${wPl(n, 'Thema', 'Themen')}, direkt zum Plan`)), uiIcon('chevron-right', 'ui-chev')))),
       el('h2', {}, sn.fach ? wName(sn.fach) : 'Oder wähle dein Fach'),
       sn.fach ? el('div', { class: 'nc-chips sn-chips' }, el('button', { type: 'button', onclick: () => { sn.fach = null; sn.alle = false; zeichnen(); } }, uiIcon('chevron-left'), 'Alle Fächer'))
-        : el('div', { class: 'nc-chips sn-chips' }, faecher.map((f) => el('button', { type: 'button', onclick: () => { sn.fach = f; sn.alle = false; zeichnen(); treffer.scrollIntoView({ block: 'nearest' }); } }, wName(f)))),
+        : el('div', { class: 'bi-drei' }, faecher.map((f) => biKachel(biFach(f), wName(f), '', () => { sn.fach = f; sn.alle = false; zeichnen(); treffer.scrollIntoView({ block: 'nearest' }); }))),
       sn.fach && ausTest.length > 0 && el('p', { class: 'sn-sub' }, 'Für deinen Test'), sn.fach && ausTest.length > 0 && el('div', { class: 'sn-liste' }, ausTest.map((a) => zeile(a, false))),
       sn.fach && el('p', { class: 'sn-sub', id: 'sn-klasse' }, 'Deine Klasse'),
       sn.fach && el('div', { class: 'sn-klassen', role: 'group', 'aria-labelledby': 'sn-klasse' }, [5, 6, 7, 8, 9, 10, 11, 12, 13].map((g) => el('button', { type: 'button', class: g === klasse ? 'active' : '', 'aria-pressed': String(g === klasse), 'aria-label': `Klasse ${g}`, onclick: () => setKlasse(g) }, g))),

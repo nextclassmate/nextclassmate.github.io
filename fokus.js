@@ -36,8 +36,8 @@ function renderFokus() {
       el('h2', {}, 'Wie viele Runden?'),
       el('div', { class: 'fk-vor', role: 'group', 'aria-label': 'Runden' }, [1, 2, 3, 4].map((n) => el('button', { type: 'button', class: fokusW.runden === n ? 'active' : '', onclick: () => set({ runden: n }) }, n))),
       fokusW.runden > 1 && el('p', { class: 'muted small' }, `Dazwischen sind je ${FOCUS_PAUSE} Minuten Pause.`),
-      el('h2', {}, 'Hintergrund'),
-      el('div', { class: 'fk-optiken', role: 'group', 'aria-label': 'Hintergrund' }, FO_ARTEN.map(([k, n]) => el('button', { type: 'button', class: fokusW.optik === k ? 'active' : '', 'aria-pressed': String(fokusW.optik === k), onclick: () => set({ optik: k }) }, el('img', { src: `img/fokus/${k}-klein.webp`, alt: '', width: 240, height: 300 }), el('span', {}, n))), MIT_PREMIUM && pmSzenenKnopf()),
+      el('h2', {}, 'Bild'),
+      el('div', { class: 'fk-optiken', role: 'group', 'aria-label': 'Bild' }, FO_ARTEN.map(([k, n]) => el('button', { type: 'button', class: fokusW.optik === k ? 'active' : '', 'aria-pressed': String(fokusW.optik === k), onclick: () => set({ optik: k }) }, el('img', { src: `img/fokus/${k}-klein.webp`, alt: '', width: 240, height: 300 }), el('span', {}, n))), MIT_PREMIUM && pmSzenenKnopf()),
       el('button', { type: 'button', class: 'btn primary fk-los', onclick: () => startFocus(fokusW.min, true) }, uiIcon('play'), 'Starten'), info),
     el('div', { class: 'fk-b' },
       el('h2', {}, 'Woran arbeitest du?'),
@@ -70,13 +70,13 @@ function showFocus() {
   $('#fk-r-stop').textContent = pause ? 'Pause überspringen' : 'Beenden';
   $('#fk-r-end').textContent = halt ? '' : `bis ${new Date(f.end).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr`;
   $('#fk-r-dots').replaceChildren(...(f.runden > 1 ? Array.from({ length: f.runden }, (_, i) => el('i', { class: i < f.runde - 1 || (pause && i < f.runde) ? 'voll' : i === f.runde - 1 ? 'jetzt' : '' })) : []));
-  dlg.dataset.optik = f.optik;
+  if (dlg.dataset.optik !== f.optik) { dlg.dataset.optik = f.optik; dlg.classList.add('ohne-gl'); }
+  foStart(dlg, f.optik, !halt, () => 1 - fokusRest(f) / total);
   fokusLicht(!halt); clearInterval(fokusTick);
   const tick = () => {
     const left = fokusRest(f), s = Math.ceil(left / 1000);
     $('#focus-time').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
     const vorbei = 1 - left / total; $('#fk-r-bar').style.strokeDashoffset = String(1000 * vorbei); dlg.style.setProperty('--vorbei', `${100 * vorbei}%`);
-    if (f.optik === 'finster') dlg.classList.toggle('ohne-gl', !foFinster($('#fk-optik'), $('.fk-ring', dlg), vorbei));
     if (left <= 0) { clearInterval(fokusTick); fokusWeiter(f); }
   };
   tick(); if (!halt && fokusRest(f) > 0) fokusTick = setInterval(tick, 250);
@@ -89,7 +89,7 @@ function fokusWeiter(f) {
   localStorage.removeItem(FOCUS_KEY); fokusZu(); earn(fokusCoins(f.min), `${f.min} Min. Fokus geschafft`, 'focus'); render(); fokusFertig(f);
 }
 function fokusNeu(f, o) { const n = { ...f, ...o }; delete n.halt; localStorage.setItem(FOCUS_KEY, JSON.stringify(n)); showFocus(); }
-function fokusZu() { clearInterval(fokusTick); fokusLicht(false); const d = $('#dlg-focus'); if (d.open) d.close(); }
+function fokusZu() { clearInterval(fokusTick); foStopp(); fokusLicht(false); const d = $('#dlg-focus'); if (d.open) d.close(); }
 function fokusFertig(f) {
   const h = f.hw && state.homework.find((x) => x.id === f.hw && !x.done), dlg = el('dialog', { class: 'fk-fertig' }), zu = () => dlg.close();
   dlg.append(el('div', { class: 'dlg' }, el('h2', {}, 'Geschafft'), el('p', {}, `Du hast ${fmtDuration(f.min * f.runden)} konzentriert gearbeitet${f.was && !h ? `: ${f.was}` : ''}.`),

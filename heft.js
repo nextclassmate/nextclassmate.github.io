@@ -27,7 +27,6 @@ function toggleHomework(id) {
 }
 
 /* ---------- Liste ---------- */
-const hwBild = (subject) => fachZeichen(subject, 'hw-bild');
 // Eine Aufgabe: links der Haken, dann Aufgabe und Fach. when: Datum mit anzeigen
 function homeworkItem(h, when = true) {
   const today = todayIso(), late = !h.done && h.due < today, vt = h.kind === 'vortrag';

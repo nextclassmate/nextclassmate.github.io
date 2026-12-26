@@ -13,4 +13,4 @@ Reines HTML, CSS und JavaScript, kein Build-Schritt. GitHub Pages veröffentlich
 - Lokal starten: `python3 -m http.server 8000`
 - Anmeldung beim ersten Öffnen: `anmeldung.js` (Seiten und Zeichnungen), Schimpfwort-Filter für Namen in `namen.js`.
 - Ferientermine stehen in `ferien-data.js` und reichen bis Sommer 2029. Neue Schuljahre von https://www.kmk.org/service/ferienregelung.html ergänzen.
-- Fokus-Timer: Die Sonnenfinsternis ist ein Shader in `fokus-optik.js` (ohne WebGL2 erscheint ein einfacher Ring), die Naturbilder liegen in `img/fokus`, hoch fürs Handy und `-breit` für den Computer.
+- Fokus-Timer: `fokus-optik.js` bewegt die Bilder mit WebGL2, ohne das stehen sie still und statt der Sonnenfinsternis erscheint ein Ring. Die Naturbilder liegen in `img/fokus`, hoch fürs Handy und `-breit` für den Computer, `-tiefe` ist die Entfernung für den Nebel. Neue Bilder brauchen neue Shader, denn Horizont und Kamera stehen dort fest.

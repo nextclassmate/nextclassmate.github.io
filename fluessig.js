@@ -21,16 +21,16 @@ void main(){ vec2 p = gl_FragCoord.xy * m, q = p / 210. + 40.; float T = t * .05
  vec3 hell = mix(farbe, vec3(1.), .13), tief = farbe * .34, k = mix(hell, farbe * .92, smoothstep(0., .42, v + (h-.5)*.5)); k = mix(k, tief, smoothstep(.40, 1.05, v + (h-.5)*.6));
  k = mix(k, mix(farbe, vec3(1.), .52), smoothstep(.52, .82, h) * (1. - v*.85) * .72); k += mix(farbe, vec3(1.), .35) * pow(b.x, 3.) * .3; k *= .90 + .26 * smoothstep(.3, .7, a.y); f = vec4(k, 1.); }`;
 const FL_BILD = `#version 300 es
-precision highp float; out vec4 f; uniform vec2 gr; uniform float dpr, peg, t, zahlDa; uniform vec3 farbe, grund; uniform float hoehe[${FL_SAEULEN}]; uniform vec4 kreis[${FL_KREISE}]; uniform vec3 tropf[${FL_TROPFEN}]; uniform vec3 strahl; uniform vec4 zahl; uniform sampler2D schlieren, schrift;
+precision highp float; out vec4 f; uniform vec2 gr; uniform float dpr, peg, t, zahlDa; uniform vec3 farbe, grund; uniform float hoehe[${FL_SAEULEN}]; uniform vec4 kreis[${FL_KREISE}]; uniform vec3 tropf[${FL_TROPFEN}]; uniform vec3 strahl; uniform vec4 zahl; uniform int nKreise, nTropf; uniform sampler2D schlieren, schrift;
 float ober(float x){ float s = clamp(x / gr.x, 0., 1.) * ${FL_SAEULEN - 1}.; int i = min(int(s), ${FL_SAEULEN - 2}); float u = s - float(i); float a = hoehe[max(i-1, 0)], b = hoehe[i], c = hoehe[i+1], d = hoehe[min(i+2, ${FL_SAEULEN - 1})]; return .5*(2.*b + (c-a)*u + (2.*a-5.*b+4.*c-d)*u*u + (3.*b-a-3.*c+d)*u*u*u); }
 float zus(float a, float b, float k){ float h = clamp(.5 + .5*(b-a)/k, 0., 1.); return mix(b, a, h) - k*h*(1.-h); }
 void main(){ vec2 p = vec2(gl_FragCoord.x, gr.y*dpr - gl_FragCoord.y) / dpr, q = p; float glas = 0., rand = 0., glanz = 0.;
- for (int i = 0; i < ${FL_KREISE}; i++) { vec4 k = kreis[i]; if (k.z <= 0.) continue; vec2 v = p - k.xy; float l = length(v); if (l > k.z + 1.) continue; float e = l / k.z, in1 = smoothstep(k.z + .7, k.z - .7, l) * k.w;
+ for (int i = 0; i < ${FL_KREISE}; i++) { if (i >= nKreise) break; vec4 k = kreis[i]; vec2 v = p - k.xy; if (dot(v, v) > (k.z + 1.) * (k.z + 1.)) continue; float l = length(v), e = l / k.z, in1 = smoothstep(k.z + .7, k.z - .7, l) * k.w;
   // Eine Blase bricht das Licht wie eine Linse: in der Mitte ruhig, am Rand stark
   q = mix(q, k.xy + v * (1.12 - .62 * pow(e, 5.)), in1); glas = max(glas, in1); rand = max(rand, in1 * (pow(e, 7.) * .5 + smoothstep(k.z - 2.4, k.z - 1.2, l) * .5)); vec2 g = (v - vec2(-.47, -.60) * k.z) / k.z; glanz = max(glanz, in1 * (smoothstep(.11, .02, length(g * vec2(1., 1.25))) * .85 + smoothstep(.62, .0, length(g)) * .13 + smoothstep(.35, .9, dot(v / k.z, vec2(.45, .75))) * .16)); }
  float y1 = ober(q.x), s = (y1 - q.y) * .85;
  if (strahl.z > 0.) { float a = strahl.y - q.y; float b = abs(q.x - strahl.x - sin(q.y*.016 - t*11.)*5. - sin(q.y*.041 - t*17.)*2.5) - strahl.z * (.8 + .2*sin(q.y*.023 - t*13.) + .5*smoothstep(y1 - 130., y1, q.y)); s = zus(s, max(b, -a), 34.); }
- for (int i = 0; i < ${FL_TROPFEN}; i++) { vec3 k = tropf[i]; if (k.z > 0.) s = zus(s, length(q - k.xy) - k.z, 16.); }
+ for (int i = 0; i < ${FL_TROPFEN}; i++) { if (i >= nTropf) break; vec3 k = tropf[i]; s = zus(s, length(q - k.xy) - k.z, 16.); }
  float innen = smoothstep(.7, -.7, s), y2 = peg - 14. + 15.*sin(q.x*.0145 + 3.4 + t*.55) + 4.*sin(q.x*.05 - t*.8) + (y1 - peg)*.35;
  vec3 luft = mix(grund, mix(grund, farbe, .10), clamp(p.y / 300., 0., 1.)); luft = mix(luft, mix(grund, farbe, .55), smoothstep(-.7, .7, q.y - y2) * .82 * step(0., gr.y + 60. - peg));
  vec3 k = texture(schlieren, q / gr).rgb; float d = max(0., -s);
@@ -53,13 +53,13 @@ function flGrafik(flaeche) {
       const w = Math.round(s.B * s.dpr), h = Math.round(s.H * s.dpr); if (flaeche.width !== w || flaeche.height !== h) { flaeche.width = w; flaeche.height = h; runde = 0; }
       // Die Schlieren bewegen sich langsam, jedes zweite Bild genügt
       if (runde++ % 2 === 0) {
-        const f = Math.min(1, 460 / s.B), nw = Math.round(s.B * f * 0.9), nh = Math.round(s.H * f * 0.9); gl.bindFramebuffer(gl.FRAMEBUFFER, puffer); gl.bindTexture(gl.TEXTURE_2D, klein);
+        const f = Math.min(1, 460 / s.B) * (s.B > 700 ? 0.9 : 0.6), nw = Math.round(s.B * f), nh = Math.round(s.H * f); gl.bindFramebuffer(gl.FRAMEBUFFER, puffer); gl.bindTexture(gl.TEXTURE_2D, klein);
         if (nw !== kw || nh !== kh) { kw = nw; kh = nh; gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, kw, kh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, klein, 0); }
         gl.viewport(0, 0, kw, kh); gl.useProgram(A.p); gl.uniform1f(A.u('m'), s.B / kw); gl.uniform2f(A.u('gr'), s.B, s.H); gl.uniform1f(A.u('peg'), s.peg); gl.uniform1f(A.u('t'), s.t); gl.uniform3fv(A.u('farbe'), s.farbe); gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); gl.useProgram(B.p); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, schrift); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, klein);
       gl.uniform1i(B.u('schlieren'), 0); gl.uniform1i(B.u('schrift'), 1); gl.uniform2f(B.u('gr'), s.B, s.H); gl.uniform1f(B.u('dpr'), s.dpr); gl.uniform1f(B.u('peg'), s.peg); gl.uniform1f(B.u('t'), s.t); gl.uniform1f(B.u('zahlDa'), s.zahlDa); gl.uniform3fv(B.u('farbe'), s.farbe); gl.uniform3fv(B.u('grund'), s.grund);
-      gl.uniform1fv(B.u('hoehe[0]'), s.hoehe); gl.uniform4fv(B.u('kreis[0]'), s.kreise); gl.uniform3fv(B.u('tropf[0]'), s.tropfen); gl.uniform3fv(B.u('strahl'), s.strahl); gl.uniform4fv(B.u('zahl'), s.zahl); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.uniform1fv(B.u('hoehe[0]'), s.hoehe); gl.uniform4fv(B.u('kreis[0]'), s.kreise); gl.uniform3fv(B.u('tropf[0]'), s.tropfen); gl.uniform3fv(B.u('strahl'), s.strahl); gl.uniform4fv(B.u('zahl'), s.zahl); gl.uniform1i(B.u('nKreise'), s.nKreise); gl.uniform1i(B.u('nTropf'), s.nTropf); gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
   };
 }
@@ -103,25 +103,34 @@ function flDinge(s, aufgaben, breit) {
 /* ---------- Bühne ---------- */
 let flB = null; // es gibt nur eine, sie bleibt beim Neuzeichnen von „Heute“ stehen
 function flBuehne() {
-  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches, flaeche = el('canvas', { 'aria-hidden': 'true' }), blasen = el('div', { class: 'fl-blasen' }), gross = el('b', { class: 'fl-gross' }), titel = el('strong'), text = el('span'), schrift = el('button', { type: 'button', class: 'fl-schrift', onclick: () => stand.auf() }, gross, titel, text);
-  const box = el('div', { class: 'fl' }, el('div', { class: 'fl-feld' }, flaeche), schrift, blasen); let g = null; try { g = flGrafik(flaeche); } catch (e) { console.warn(e.message); } box.classList.toggle('ohne', !g);
+  let ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches; const feld = el('div', { class: 'fl-feld' }), blasen = el('div', { class: 'fl-blasen' }), gross = el('b', { class: 'fl-gross' }), titel = el('strong'), text = el('span'), schrift = el('button', { type: 'button', class: 'fl-schrift', onclick: () => stand.auf() }, gross, titel, text);
+  const box = el('div', { class: 'fl' }, feld, schrift, blasen, el('i', { class: 'fl-mass' })); let g = null, versuche = 0;
   const y = new Float32Array(FL_SAEULEN), v = new Float32Array(FL_SAEULEN), hoehe = new Float32Array(FL_SAEULEN), kreise = new Float32Array(FL_KREISE * 4), tropfen = new Float32Array(FL_TROPFEN * 3), zahlBild = document.createElement('canvas');
-  let stand = null, B = 0, H = 0, S = 0, ab = 0, links = 0, peg = 0, ziel = 0, t = 0, letztes = 0, lauf = 0, wach = 0, sichtbar = true, offen = null, farbe = [0.15, 0.28, 1], grund = [0.027, 0.031, 0.047], zahl = [0, 0, 1, 1], ein = null, stand1 = '', scharf = 2, zaeh = 0;
+  let stand = null, B = 0, H = 0, S = 0, ab = 0, links = 0, peg = 0, ziel = 0, t = 0, letztes = 0, lauf = 0, wach = 0, sichtbar = true, offen = null, farbe = [0.15, 0.28, 1], grund = [0.027, 0.031, 0.047], zahl = [0, 0, 1, 1], ein = null, stand1 = '', scharf = 2, zaeh = 0, daAlt = 1;
   let kugeln = []; const perlen = Array.from({ length: 6 }, (_, i) => ({ r: 6 + (i * 37 % 11), x: 0, y: 0, tempo: 16 + i * 5, p: i * 1.7 })), regen = Array.from({ length: FL_TROPFEN }, () => ({ r: 0, x: 0, y: 0, vx: 0, vy: 0 }));
   const auflesen = (name) => { const p = el('i', { style: `color:${name}` }); box.append(p); const c = getComputedStyle(p).color, z = (c.match(/[\d.]+/g) || [39, 71, 255]).slice(0, 3).map(Number); p.remove(); return /^rgb/.test(c) ? z.map((x) => x / 255) : z; };
 
   function messen() {
     const r = box.getBoundingClientRect(), breite = document.documentElement.clientWidth; if (!r.width) return false;
-    const oben = r.top + scrollY, unten = $('.nc-tabs')?.offsetHeight || 0, h = Math.round(Math.max(520, Math.min(980, innerHeight - oben - unten))); box.style.height = `${h}px`; links = r.left;
+    const oben = r.top + scrollY, unten = $('.nc-tabs')?.offsetHeight || 0, h = Math.round(Math.max(520, Math.min(980, (box.lastChild.offsetHeight || innerHeight) - oben - unten))); box.style.height = `${h}px`; links = r.left;
     if (B === breite && H === h) return true;
     B = breite; H = h; S = Math.min(B * 0.66, H * 0.35, 330); ab = 16 + S * 0.73 + 26; box.style.setProperty('--fs', `${S}px`); box.style.setProperty('--ab', `${ab}px`); stand1 = ''; return true;
   }
   const pegel = () => flMix(16 + S * 0.80, 10, flKlemm(stand.voll));
   function schreiben() {
-    const dpr = Math.min(2, devicePixelRatio || 1), w = Math.min(B, 900), h = S * 0.98, c = zahlBild.getContext('2d'); zahlBild.width = w * dpr; zahlBild.height = h * dpr; c.scale(dpr, dpr); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
-    let s = S; const setz = () => { c.font = `850 ${s}px Inter, system-ui, sans-serif`; if ('letterSpacing' in c) c.letterSpacing = `${-0.07 * s}px`; }; setz(); const max = B - 44, m = c.measureText(stand.gross).width; if (m > max) { s *= max / m; setz(); }
-    c.fillText(stand.gross, w / 2 - ('letterSpacing' in c ? 0.035 * s : 0), S * 0.73 - (S - s) * 0.2 + 2); zahl = [(B - w) / 2, 14, w, h]; g?.schrift(zahlBild); gross.style.fontSize = `${s}px`;
+    const dpr = Math.min(2, devicePixelRatio || 1), w = Math.min(B, 900), h = S * 0.98, c = zahlBild.getContext('2d'); zahlBild.width = w * dpr; zahlBild.height = h * dpr; c.scale(dpr, dpr); c.fillStyle = '#fff'; c.textBaseline = 'alphabetic';
+    // Jeder Buchstabe einzeln, weil Safari auf der Leinwand keinen Buchstabenabstand kennt
+    let s = S; const z = [...stand.gross], setz = () => { c.font = `850 ${s}px Inter, system-ui, sans-serif`; let v = ''; const x = z.map((b, i) => { v += b; return c.measureText(v).width - c.measureText(b).width - 0.07 * s * i; }); return [x, x[x.length - 1] + c.measureText(z[z.length - 1]).width]; }; let [x, m] = setz(); const max = B - 44; if (m > max) { s *= max / m; [x, m] = setz(); }
+    c.textAlign = 'left'; z.forEach((b, i) => c.fillText(b, (w - m) / 2 + x[i], S * 0.73 - (S - s) * 0.2 + 2)); zahl = [(B - w) / 2, 14, w, h]; g?.schrift(zahlBild); gross.style.fontSize = `${s}px`;
   }
+
+  // Das Gerät darf die Grafik jederzeit wegnehmen, etwa im Hintergrund. Dann gibt es eine neue Leinwand, bis dahin steht das einfache Bild da
+  function leinwand() {
+    const flaeche = el('canvas', { 'aria-hidden': 'true' }); try { g = flGrafik(flaeche); } catch (e) { console.warn(e.message); g = null; } feld.replaceChildren(...(g ? [flaeche] : [])); box.classList.toggle('ohne', !g); if (g && zahlBild.width) g.schrift(zahlBild);
+    flaeche.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (!g || !flaeche.isConnected) return; g = null; feld.replaceChildren(); box.classList.add('ohne'); if (!document.hidden) setTimeout(nochmal, 500); });
+  }
+  function nochmal() { if (g || document.hidden || versuche++ > 8) return; leinwand(); wecken(); }
+  leinwand();
 
   /* ---------- Blasen ---------- */
   function inhalt(k) {
@@ -146,16 +155,16 @@ function flBuehne() {
   function auf(k) {
     if (offen === k) return; if (offen) zu(); offen = k; k.el.setAttribute('aria-expanded', 'true');
     const gr = Math.min(B * 0.4, 168), kasten = el('div', { class: 'fl-auf', role: 'dialog', 'aria-label': k.d.ganz[0], style: `width:${gr * 2}px;height:${gr * 2}px` }, el('b', { style: k.d.ganz[0].length > 40 ? 'font-size:19px' : '' }, k.d.ganz[0]), el('span', {}, k.d.ganz[1]), el('div', {}, k.d.tun.map(([n, tun, art], i) => el('button', { type: 'button', class: i ? '' : 'erst', onclick: () => { if (art === 'platzt') { const w = k; zu(); platzen(w); setTimeout(tun, ruhig ? 0 : 260); } else { zu(); tun(); } } }, n))));
-    k.gr = gr; k.kasten = kasten; box.classList.add('eine'); blasen.append(kasten); kasten.querySelector('button').focus({ preventScroll: true }); wecken(); if (ruhig) bild(performance.now());
+    k.gr = gr; k.kasten = kasten; box.classList.add('eine'); blasen.append(kasten); kasten.querySelector('button').focus({ preventScroll: true }); wecken();
   }
   function zu() { const k = offen; if (!k) return; offen = null; k.kasten?.remove(); k.kasten = null; k.el.setAttribute('aria-expanded', 'false'); box.classList.remove('eine'); wecken(); }
   function platzen(k) {
     k.weg = true; k.el.style.visibility = 'hidden'; perlen.forEach((q, i) => { const w = i / perlen.length * 6.28; q.x = k.x + Math.cos(w) * k.r * 0.7; q.y = k.y + Math.sin(w) * k.r * 0.7; q.r = 7 + (i * 5 % 9); q.vx = Math.cos(w) * 190; q.vy = Math.sin(w) * 150 - 60; });
-    kugeln.forEach((o) => { if (o === k) return; const dx = o.x - k.x, dy = o.y - k.y, l = Math.hypot(dx, dy) || 1; o.vx += dx / l * 240; o.vy += dy / l * 200; }); stoss(k.x, 90, 60); buzz?.(12);
+    kugeln.forEach((o) => { if (o === k) return; const dx = o.x - k.x, dy = o.y - k.y, l = Math.hypot(dx, dy) || 1; o.vx += dx / l * 240; o.vy += dy / l * 200; }); stoss(k.x, 90, 60); wecken(); buzz?.(12);
   }
   // Die Oberfläche bei x anstoßen
-  function stoss(x, kraft, breite) { for (let i = 0; i < FL_SAEULEN; i++) { const d = (i / (FL_SAEULEN - 1) * B - x) / breite; v[i] += kraft * Math.exp(-d * d); } wecken(); }
-  box.addEventListener('pointerdown', (e) => { if (e.target.closest('.fl-auf, .fl-blase')) return; if (offen) zu(); stoss(e.clientX, 260, 46); });
+  function stoss(x, kraft, breite) { for (let i = 0; i < FL_SAEULEN; i++) { const d = (i / (FL_SAEULEN - 1) * B - x) / breite; v[i] += kraft * Math.exp(-d * d); } }
+  box.addEventListener('pointerdown', (e) => { if (e.target.closest('.fl-auf, .fl-blase')) return; if (offen) zu(); stoss(e.clientX, 260, 46); wecken(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && offen) { const k = offen; zu(); k.el.focus({ preventScroll: true }); } });
 
   /* ---------- Bewegung ---------- */
@@ -188,23 +197,28 @@ function flBuehne() {
   function spritzen(x) { const q = regen.find((k) => !k.r); if (!q) return; Object.assign(q, { x, y: peg - 8, r: 4 + Math.random() * 7, vx: (Math.random() - 0.5) * 420, vy: -340 - Math.random() * 420 }); }
   function malen() {
     if (!stand) return; let n = 0; kreise.fill(0);
-    kugeln.forEach((k) => { if (k.a > 0.01 && n < FL_KREISE) kreise.set([k.x, k.y, k.r, k.a * (offen && k !== offen ? 0.45 : 1)], n++ * 4); k.el.style.transform = `translate(${(k.x - links - k.r0).toFixed(1)}px, ${(k.y - k.r0).toFixed(1)}px)`; k.el.style.width = k.el.style.height = `${k.r0 * 2}px`; k.el.style.opacity = k === offen ? 0 : k.weg ? 0 : flKlemm(k.a * flKlemm((k.r / k.r0 - 0.6) * 4) * (offen ? 0 : 1)); if (k.kasten) { k.kasten.style.transform = `translate(${(k.x - links - k.gr).toFixed(1)}px, ${(k.y - k.gr).toFixed(1)}px) scale(${(k.r / k.gr).toFixed(3)})`; k.kasten.style.opacity = flKlemm((k.r / k.gr - 0.6) * 3); } });
+    kugeln.forEach((k) => { if (k.a > 0.01 && n < FL_KREISE) kreise.set([k.x, k.y, k.r, k.a * (offen && k !== offen ? 0.45 : 1)], n++ * 4); k.el.style.transform = `translate(${(k.x - links - k.r0).toFixed(1)}px, ${(k.y - k.r0).toFixed(1)}px)`; if (k.br !== k.r0) { k.br = k.r0; k.el.style.width = k.el.style.height = `${k.r0 * 2}px`; } k.el.style.opacity = k === offen ? 0 : k.weg ? 0 : flKlemm(k.a * flKlemm((k.r / k.r0 - 0.6) * 4) * (offen ? 0 : 1)); if (k.kasten) { k.kasten.style.transform = `translate(${(k.x - links - k.gr).toFixed(1)}px, ${(k.y - k.gr).toFixed(1)}px) scale(${(k.r / k.gr).toFixed(3)})`; k.kasten.style.opacity = flKlemm((k.r / k.gr - 0.6) * 3); } });
     if (offen) { const i = kugeln.filter((k) => k.a > 0.01).indexOf(offen); if (i >= 0) { const l = n - 1, a = kreise.slice(i * 4, i * 4 + 4); kreise.copyWithin(i * 4, l * 4, l * 4 + 4); kreise.set(a, l * 4); } }
     if (!ein || ein.t > 1) perlen.forEach((q) => { if (q.y > peg + q.r && q.y < H - 10 && n < FL_KREISE) kreise.set([q.x, q.y, q.r, 0.9], n++ * 4); });
-    regen.forEach((q, i) => tropfen.set([q.x, q.y, q.r], i * 3)); const zd = ein ? flKlemm((ein.t - 0.75) / 0.5) : 1; schrift.style.setProperty('--da', ein ? flKlemm((ein.t - 1.15) / 0.5) : 1);
-    g?.mal({ B, H, dpr: Math.min(scharf, B > 900 ? 1.5 : 2, devicePixelRatio || 1), t, peg, farbe, grund, hoehe, kreise, tropfen, zahl, zahlDa: zd, strahl: ein ? ein.strahl : [0, 0, 0] });
+    let nT = 0; regen.forEach((q) => { if (q.r) tropfen.set([q.x, q.y, q.r], nT++ * 3); }); const zd = ein ? flKlemm((ein.t - 0.75) / 0.5) : 1; const da = ein ? flKlemm((ein.t - 1.15) / 0.5) : 1; if (da !== daAlt) { daAlt = da; schrift.style.setProperty('--da', da); }
+    g?.mal({ B, H, dpr: Math.min(scharf, B > 900 ? 1.5 : 2, devicePixelRatio || 1), t, peg, farbe, grund, hoehe, kreise, tropfen, nKreise: n, nTropf: nT, zahl, zahlDa: zd, strahl: ein ? ein.strahl : [0, 0, 0] });
   }
   function bild(jetzt) {
-    lauf = 0; if (!box.isConnected || !stand) return; const dt = flKlemm((jetzt - (letztes || jetzt)) / 1000, 0, 0.034);
+    lauf = 0; if (!box.isConnected || !stand) return; const dt = flKlemm((jetzt - (letztes || jetzt)) / 1000, 0, ein ? 0.05 : 0.12);
+    // Nach einer Minute ohne Berührung kommt alles sanft zur Ruhe, bis man wieder tippt oder scrollt
+    const matt = flKlemm((jetzt - wach - 60000) / 4000); if (matt === 1) { letztes = 0; return; }
     // Nach ein paar ruhigen Sekunden reichen halb so viele Bilder, das schont den Akku
     if (!ruhig && !ein && jetzt - wach > 5000 && letztes && jetzt - letztes < 30) { weiter(); return; }
     // Schafft das Handy die Bilder nicht, wird gröber gezeichnet statt geruckelt
-    if (letztes && jetzt - wach < 5000 && scharf > 1) { zaeh = jetzt - letztes > 25 ? zaeh + 1 : Math.max(0, zaeh - 0.5); if (zaeh > 12) { scharf = Math.max(1, scharf - 0.5); zaeh = 0; } }
-    letztes = jetzt; if (!ruhig) rechnen(dt || 0.016); malen(); weiter();
+    if (letztes && jetzt - wach < 5000) { zaeh = jetzt - letztes > (scharf > 1.25 ? 42 : 75) ? zaeh + 1 : Math.max(0, zaeh - 0.5); if (zaeh > 12) { zaeh = 0; if (scharf > 1.25) scharf = Math.max(1.25, scharf - 0.4); else if (!ein) { ruhig = true; wecken(); return; } } }
+    letztes = jetzt; const n = Math.max(1, Math.ceil(dt / 0.034)); for (let i = 0; i < n; i++) rechnen((dt / n || 0.016) * (1 - matt)); malen(); weiter();
   }
   function weiter() { if (!lauf && sichtbar && !document.hidden && !ruhig && !api.probe) lauf = requestAnimationFrame(bild); }
-  function wecken() { wach = performance.now(); weiter(); }
-  new IntersectionObserver((e) => { sichtbar = e[e.length - 1].isIntersecting; if (sichtbar) { letztes = 0; wecken(); } }).observe(box); document.addEventListener('visibilitychange', () => { letztes = 0; wecken(); }); addEventListener('resize', () => { if (stand && box.isConnected) api.zeig(stand, letzteListe); });
+  function wecken() { wach = performance.now(); if (ruhig) stellen(); else weiter(); }
+  // Ohne Bewegung: gleich den fertigen Zustand zeichnen
+  let stellt = false; function stellen(n = 150) { if (stellt || !stand || api.probe) return; stellt = true; requestAnimationFrame(() => { for (let i = 0; i < n; i++) rechnen(0.016); malen(); malen(); stellt = false; }); }
+  addEventListener('scroll', () => { if (performance.now() - wach > 4000) wecken(); }, { passive: true });
+  new IntersectionObserver((e) => { sichtbar = e[e.length - 1].isIntersecting; if (sichtbar) { letztes = 0; wecken(); } }).observe(box); document.addEventListener('visibilitychange', () => { letztes = 0; versuche = 0; if (!document.hidden) { nochmal(); wecken(); } }); let breit = innerWidth, hoch = innerHeight; addEventListener('resize', () => { if (innerWidth === breit && Math.abs(innerHeight - hoch) < 160) return; breit = innerWidth; hoch = innerHeight; if (stand && box.isConnected) api.zeig(stand, letzteListe); });
   let letzteListe = [];
   const api = {
     box, probe: false,
@@ -212,7 +226,7 @@ function flBuehne() {
       stand = neu; letzteListe = liste; if (gross.textContent !== neu.gross) gross.textContent = neu.gross; titel.textContent = neu.titel; text.textContent = neu.text; if (!messen()) return;
       const f = getComputedStyle(box); farbe = auflesen(f.getPropertyValue('--hell') ? 'var(--hell)' : '#2747ff'); grund = auflesen('var(--bg)'); const s = `${neu.gross}|${B}|${H}`; if (s !== stand1) { stand1 = s; schreiben(); }
       ziel = pegel(); if (!peg) peg = ziel; const l = JSON.stringify([liste.map((d) => [d.k, d.gross, d.b, d.t]), B, H]); if (l !== api.l) { api.l = l; setzen(liste); } else kugeln.forEach((k) => { k.d = liste.find((d) => d.k === k.d.k) || k.d; });
-      if (ruhig) { peg = ziel; kugeln.forEach((k, i) => { if (k.y > H) k.y = ab + 160 + (i % 3) * 90; }); for (let i = 0; i < 500; i++) rechnen(0.016); malen(); malen(); } else wecken();
+      if (ruhig) { peg = ziel; kugeln.forEach((k, i) => { if (k.y > H) k.y = ab + 160 + (i % 3) * 90; }); stellen(500); } else { wach = Math.max(wach, performance.now() - 50000); weiter(); }
     },
     // Beim Öffnen: ganz läuft die Farbe herein, kurz steigt sie nur
     herein() { if (ruhig || !B) return; peg = H + 40; ein = { t: 0, x: B * (B > 700 ? 0.6 : 0.66), b: Math.min(46, B * 0.085), strahl: [0, 0, 0] }; y.fill(0); v.fill(0); kugeln.forEach((k, i) => { k.a = 0; k.r = 4; k.y = H + 60 + i * 50; }); wecken(); },

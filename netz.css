@@ -1,0 +1,25 @@
+/* NextClassmate – Hinweis bei fehlendem Netz (netz.js): Nico ist der Punkt im WLAN-Zeichen, die Bögen suchen über ihm */
+.netz { display: grid; justify-items: center; gap: 18px; max-width: 460px; margin: 0 auto; padding: 12px 0 28px; text-align: center; }
+.netz h2 { margin: 0 0 6px; font-size: 26px; font-weight: 750; line-height: 1.15; letter-spacing: -.03em; } .netz p { margin: 0; color: var(--muted); text-wrap: balance; }
+.netz-knoepfe { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; } .netz-knoepfe[hidden] { display: none; }
+.netz-bild { position: relative; width: min(100%, 300px); aspect-ratio: 340 / 330; container-type: inline-size; }
+.netz-bild svg { position: absolute; inset: 0; width: 100%; height: 100%; } .netz-bild path { fill: none; stroke: var(--accent); stroke-width: 15; stroke-linecap: round; opacity: .16; }
+.netz-bild .nico { position: absolute; left: 50%; bottom: 0; height: 67%; transform: translateX(-50%); }
+.netz-bild i { position: absolute; left: 73%; top: 42%; color: var(--accent); font: 800 9cqw/1 var(--font, inherit); font-style: normal; }
+.netz-bild i:nth-of-type(2) { left: 79%; top: 35%; font-size: 11cqw; } .netz-bild i:nth-of-type(3) { left: 86%; top: 27%; font-size: 13cqw; }
+.netz[data-netz="fehler"] path, .netz[data-netz="da"] path { opacity: 1; } .netz[data-netz="fehler"] .netz-bild i { left: 76%; top: 33%; font-size: 17cqw; }
+@media (prefers-reduced-motion: no-preference) {
+  .netz[data-netz="offline"] path { animation: netzSucht 3.6s ease-in-out infinite; } .netz[data-netz="prueft"] path { animation: netzSucht 1.4s ease-in-out infinite; }
+  .netz path:nth-child(2) { animation-delay: .28s !important; } .netz path:nth-child(3) { animation-delay: .56s !important; }
+  .netz[data-netz="offline"] .nico img { transform-origin: 50% 100%; animation: netzAtmet 3.6s ease-in-out infinite; }
+  .netz[data-netz="offline"] .netz-bild i { animation: netzZ 3.6s ease-out infinite both; } .netz-bild i:nth-of-type(2) { animation-delay: .5s !important; } .netz-bild i:nth-of-type(3) { animation-delay: 1s !important; }
+  .netz[data-netz="fehler"] .nico img { transform-origin: 50% 100%; animation: netzNeigt 4s ease-in-out infinite; } .netz[data-netz="fehler"] .netz-bild i { animation: netzFrage 4s ease-in-out infinite; }
+  .netz[data-netz="da"] .nico img { transform-origin: 50% 100%; animation: netzHuepft .62s cubic-bezier(.3, .7, .4, 1) 2; } .netz[data-netz="da"] path { animation: netzAn .35s ease-out both; }
+}
+@keyframes netzSucht { 0%, 70%, 100% { opacity: .16; } 25%, 45% { opacity: 1; } }
+@keyframes netzAtmet { 50% { transform: scale(1.012, 1.028); } }
+@keyframes netzZ { 0% { opacity: 0; transform: translate(-30%, 50%) scale(.6); } 30%, 60% { opacity: 1; transform: none; } 90%, 100% { opacity: 0; transform: translate(25%, -45%); } }
+@keyframes netzNeigt { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.8deg); } }
+@keyframes netzFrage { 0%, 100% { transform: rotate(-8deg); } 50% { transform: translateY(-14%) rotate(8deg); } }
+@keyframes netzHuepft { 0%, 100% { transform: scale(1.03, .96); } 45% { transform: translateY(-9%) scale(.98, 1.03); } }
+@keyframes netzAn { from { opacity: .16; } to { opacity: 1; } }

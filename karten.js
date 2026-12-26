@@ -123,11 +123,11 @@ function ktOwn() {
       el('button', { type: 'button', class: 'btn primary', onclick: () => openDeck() }, 'Stapel anlegen'))];
   }
   return [
-    el('div', { class: 'card k-today' },
+    el('div', { class: 'card k-today' }, biBild('karten', 'k-bild'),
       el('div', { class: 'k-today-t' }, el('span', { class: 'ui-num' }, due), el('span', {}, due ? (due === 1 ? 'Karte ist heute dran' : 'Karten sind heute dran') : cards ? 'Für heute alles gelernt' : 'Noch keine Karten')),
       due ? el('button', { type: 'button', class: 'btn primary', onclick: () => startLearn(all, false) }, 'Jetzt lernen') : null),
     el('p', { class: 'ui-label' }, 'Deine Stapel'),
-    el('div', { class: 'ui-group' }, [...all].sort((a, b) => dueCards(b).length - dueCards(a).length).map((d) => deckRow(d, hwBild(d.subject))),
+    el('div', { class: 'ui-group' }, [...all].sort((a, b) => dueCards(b).length - dueCards(a).length).map((d) => deckRow(d, biBild(biFach(d.subject), 'klein'))),
       el('button', { type: 'button', class: 'ui-row k-add', onclick: () => openDeck() }, uiTile('plus', 'var(--gray)'), el('span', { class: 'ui-row-t' }, el('b', {}, 'Neuer Stapel'))), MIT_PREMIUM && pmZeile('heft', 'Karten aus Heftseite oder PDF')),
     el('details', { class: 'k-how' }, el('summary', {}, 'Wann kommt eine Karte wieder?'),
       el('p', {}, 'Weißt du eine Karte, kommt sie erst nach 1 Tag wieder, dann nach 3, 7, 14 und 30 Tagen. Weißt du sie nicht, übst du sie gleich noch einmal. So lernst du vor allem das, was noch nicht sitzt.')),
@@ -151,7 +151,7 @@ function ktVocab() {
     el('p', { class: 'ui-label' }, 'Themen'),
     el('div', { class: 'ui-group' }, packs.map((d) => deckRow(d, uiTile('book-open', L.color)))),
     el('p', { class: 'ui-label' }, `Deine eigenen ${L.name}-Vokabeln`),
-    el('div', { class: 'ui-group' }, own.map((d) => deckRow(d, hwBild(d.subject))),
+    el('div', { class: 'ui-group' }, own.map((d) => deckRow(d, biBild(biFach(d.subject), 'klein'))),
       el('button', { type: 'button', class: 'ui-row k-add', onclick: () => kNewLang(lang) }, uiTile('camera', 'var(--gray)'), el('span', { class: 'ui-row-t' }, el('b', {}, 'Vokabelseite abfotografieren'), el('small', {}, 'Oder selbst eintippen')))),
   ];
 }

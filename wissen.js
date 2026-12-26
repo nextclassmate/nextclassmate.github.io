@@ -78,7 +78,7 @@ function wRow(a, { fach = false, grund = '' } = {}) {
     el('span', { class: 'w-row-m' }, grund && el('span', { class: 'w-grund' }, grund), fach && el('span', {}, wName(a.f)), el('span', {}, wLevel(a)), r && el('span', { class: `w-state r${r.r}` }, W_RATE[r.r][0])));
 }
 const wHead = (t, extra) => el('div', { class: 'nc-h' }, el('h2', {}, t), extra);
-const wFail = () => el('div', { class: 'nc-leer' }, el('p', {}, 'Die Themen konnten nicht geladen werden. Prüfe deine Internetverbindung.'), el('button', { class: 'btn', onclick: () => render() }, 'Nochmal versuchen'));
+const wFail = () => netzHinweis({ was: 'Die Themen', mehrere: true, nochmal: () => render() });
 const wSkeleton = () => el('div', { class: 'w-skel', 'aria-hidden': 'true' }, Array.from({ length: 6 }, () => el('i')));
 
 /* ---------- Startseite ---------- */

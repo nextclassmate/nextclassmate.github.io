@@ -1,46 +1,55 @@
-/* Ruhige Hintergründe für den Fokus-Timer. Alles wird auf dem Gerät gezeichnet, ohne Bilder und ohne Netz. Lädt vor fokus.js. */
+/* Bilder für den Fokus-Timer. Die Sonnenfinsternis zeichnet die Grafikkarte passend zur Restzeit, Berge, Meer und Regen liegen fertig in img/fokus. Lädt vor fokus.js. */
 'use strict';
 
-const FO_ARTEN = [['schlicht', 'Schlicht'], ['nacht', 'Nacht'], ['meer', 'Meer'], ['wald', 'Wald'], ['regen', 'Regen']];
-// Immer dieselben Zufallszahlen, damit das Bild beim Neuzeichnen gleich bleibt
-const foZufall = (n) => { let s = n; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; };
-const foVerlauf = (c, h, farben) => { const g = c.createLinearGradient(0, 0, 0, h); farben.forEach(([p, f]) => g.addColorStop(p, f)); return g; };
-function foHuegel(c, w, h, y, a, phase, farbe) { c.fillStyle = farbe; c.beginPath(); c.moveTo(0, h); for (let x = 0; x <= w + 8; x += 8) c.lineTo(x, y + Math.sin(x / w * 5 + phase) * a + Math.sin(x / w * 11 + phase * 2) * a * 0.35); c.lineTo(w, h); c.fill(); }
-const FO_MALEN = {
-  nacht(c, w, h, t) {
-    c.fillStyle = foVerlauf(c, h, [[0, '#0b1130'], [0.6, '#1f2a55'], [1, '#3a4270']]); c.fillRect(0, 0, w, h);
-    const r = foZufall(7); for (let i = 0; i < 110; i++) { const x = r() * w, y = r() * h * 0.78, g = 0.5 + r() * 1.1, p = r() * 6; c.globalAlpha = 0.35 + 0.35 * Math.sin(t * 0.5 + p) + r() * 0.2; c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, g, 0, 7); c.fill(); }
-    c.globalAlpha = 1; const mx = w * 0.8, my = h * 0.13, mr = Math.min(w, h) * 0.055, g = c.createRadialGradient(mx, my, mr, mx, my, mr * 6); g.addColorStop(0, 'rgba(255,240,205,.28)'); g.addColorStop(1, 'rgba(255,240,205,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = '#f6ecd2'; c.beginPath(); c.arc(mx, my, mr, 0, 7); c.fill();
-    foHuegel(c, w, h, h * 0.86, h * 0.025, 0.6, '#1a2245'); foHuegel(c, w, h, h * 0.92, h * 0.02, 3, '#10162f');
-  },
-  meer(c, w, h, t) {
-    const y0 = h * 0.74; c.fillStyle = foVerlauf(c, y0, [[0, '#1a2348'], [0.55, '#4b4470'], [0.85, '#9c5f70'], [1, '#d38a6c']]); c.fillRect(0, 0, w, y0 + 2);
-    const sx = w * 0.5, sr = Math.min(w, h) * 0.09, g = c.createRadialGradient(sx, y0, sr * 0.5, sx, y0, sr * 5); g.addColorStop(0, 'rgba(255,205,150,.55)'); g.addColorStop(1, 'rgba(255,205,150,0)'); c.fillStyle = g; c.fillRect(0, 0, w, y0); c.fillStyle = '#ffd6a0'; c.beginPath(); c.arc(sx, y0, sr, Math.PI, 0); c.fill();
-    c.fillStyle = foVerlauf(c, h, [[0.74, '#6d5470'], [0.8, '#34406c'], [1, '#141d3d']]); c.fillRect(0, y0, w, h - y0);
-    const r = foZufall(3); for (let i = 0; i < 26; i++) { const p = i / 26, y = y0 + 4 + p * p * (h - y0), b = (sr * 0.9 + p * w * 0.16) * (0.5 + 0.5 * Math.abs(Math.sin(t * 0.35 + r() * 6))); c.globalAlpha = 0.5 * (1 - p); c.fillStyle = '#ffd6a0'; c.fillRect(sx - b + Math.sin(t * 0.4 + i) * 7, y, b * 2, 1.2 + p * 2.4); }
-    c.globalAlpha = 1; for (let i = 0; i < 3; i++) { c.globalAlpha = 0.4; foHuegel(c, w, h, h * (0.84 + i * 0.055), h * 0.008, t * (0.22 + i * 0.07) + i * 2, ['#2c3866', '#212c55', '#172044'][i]); } c.globalAlpha = 1;
-  },
-  wald(c, w, h, t) {
-    c.fillStyle = foVerlauf(c, h, [[0, '#2a4246'], [0.55, '#4c6b68'], [1, '#6d8a80']]); c.fillRect(0, 0, w, h);
-    const e = Math.min(w, h * 0.9) / 7; [['#45625f', 0.6, 0.75, 5], ['#304c48', 0.74, 1.05, 11], ['#1b322f', 0.9, 1.5, 23]].forEach(([f, y, s, z], i) => {
-      const r = foZufall(z); c.fillStyle = f; for (let x = -e; x < w + e; x += e * s * (0.38 + r() * 0.3)) { const hh = e * s * (1.5 + r() * 1.3), b = hh * 0.26, u = h * y + r() * e * 0.4; c.beginPath(); c.moveTo(x, u - hh); for (let k = 1; k <= 5; k++) { c.lineTo(x + b * k / 5, u - hh + hh * k / 5); c.lineTo(x + b * k / 5 * 0.55, u - hh + hh * k / 5); } for (let k = 5; k >= 1; k--) { c.lineTo(x - b * k / 5 * 0.55, u - hh + hh * k / 5); c.lineTo(x - b * k / 5, u - hh + hh * k / 5); } c.fill(); }
-      c.fillRect(0, h * y, w, h); // Boden
-      const ny = h * (y - 0.03), v = Math.sin(t * 0.06 + i * 2) * w * 0.18; for (let k = 0; k < 3; k++) { const x = w * (0.15 + k * 0.38) + v, R = w * 0.42, g = c.createRadialGradient(x, ny, 0, x, ny, R); g.addColorStop(0, 'rgba(205,224,216,.2)'); g.addColorStop(1, 'rgba(205,224,216,0)'); c.save(); c.translate(0, ny); c.scale(1, 0.3); c.translate(0, -ny); c.fillStyle = g; c.fillRect(0, ny - R, w, R * 2); c.restore(); }
-    });
-  },
-  regen(c, w, h, t) {
-    c.fillStyle = foVerlauf(c, h, [[0, '#151b2c'], [0.6, '#232c44'], [1, '#2f3246']]); c.fillRect(0, 0, w, h);
-    const r = foZufall(19), m = Math.min(w, h); for (let i = 0; i < 16; i++) { const x = r() * w, y = h * (0.5 + r() * 0.5), R = m * (0.03 + r() * 0.07), f = ['255,190,110', '240,140,100', '150,180,240', '255,225,170'][i % 4], g = c.createRadialGradient(x, y, R * 0.2, x, y, R); g.addColorStop(0, `rgba(${f},${0.2 + 0.05 * Math.sin(t * 0.4 + i)})`); g.addColorStop(0.85, `rgba(${f},.12)`); g.addColorStop(1, `rgba(${f},0)`); c.fillStyle = g; c.fillRect(x - R, y - R, R * 2, R * 2); }
-    c.strokeStyle = 'rgba(200,215,245,.2)'; c.lineWidth = 1; c.beginPath(); for (let i = 0; i < 60; i++) { const v = 0.32 + r() * 0.3, x = r() * w, y = ((r() + t * v) % 1.1) * h - 20, l = 9 + r() * 14; c.moveTo(x, y); c.lineTo(x - 1, y + l); } c.stroke();
-    for (let i = 0; i < 46; i++) { const x = r() * w, lauf = i % 6 === 0, y = lauf ? ((r() + t * 0.018) % 1) * h : r() * h, R = 1 + r() * 2.2; c.fillStyle = 'rgba(215,226,250,.3)'; c.beginPath(); c.ellipse(x, y, R, R * 1.25, 0, 0, 7); c.fill(); if (lauf) { c.fillStyle = 'rgba(215,226,250,.07)'; c.fillRect(x - R * 0.6, y - 70, R * 1.2, 70); } }
-  },
-};
-function foBild(cv, art, t = 12) { const q = Math.min(2, window.devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; if (cv.width !== Math.round(w * q)) cv.width = Math.round(w * q); if (cv.height !== Math.round(h * q)) cv.height = Math.round(h * q); const c = cv.getContext('2d'); c.setTransform(q, 0, 0, q, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, w, h); FO_MALEN[art]?.(c, w, h, t); }
-// Läuft langsam und nur mit 20 Bildern pro Sekunde, das schont den Akku
-let foUhr = 0, foZeit = 12;
-function foStart(cv, art, an) {
-  cancelAnimationFrame(foUhr); cv.hidden = !FO_MALEN[art]; if (cv.hidden) return; foBild(cv, art, foZeit);
-  if (!an || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let alt = performance.now(); const lauf = (n) => { foUhr = requestAnimationFrame(lauf); if (n - alt < 50) return; foZeit += Math.min(0.2, (n - alt) / 1000); alt = n; foBild(cv, art, foZeit); }; foUhr = requestAnimationFrame(lauf);
+const FO_ARTEN = [['finster', 'Finsternis'], ['berge', 'Berge'], ['meer', 'Meer'], ['regen', 'Regen']];
+// Auch für Auswahlen aus alten Versionen (schlicht, nacht, wald)
+const foArt = (k) => (FO_ARTEN.some(([a]) => a === k) ? k : k === 'wald' ? 'berge' : 'finster');
+
+/* R: Größe der Fläche, C und K: Mitte und Radius der dunklen Scheibe in halben Bildhöhen, P: Anteil der Zeit, der vorbei ist */
+const FO_SHADER = `#version 300 es
+precision highp float;
+uniform vec2 R, C; uniform float K, P; out vec4 o;
+float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+vec2 h2(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.103,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+1.),f.x),f.y);}
+const mat2 M=mat2(.8,-.6,.6,.8);
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*ns(p);p=M*p*2.03;a*=.5;}return s;}
+vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+vec3 stars(vec2 u,float dens){vec3 c=vec3(0);for(int k=0;k<3;k++){float s=60.+float(k)*50.;vec2 g=u*s,i=floor(g),f=fract(g);vec2 r=h2(i+float(k)*71.);if(h1(i+9.+float(k))<dens){float b=pow(h1(i+3.),6.);c+=(.12+2.*b)*smoothstep(.09+.07*b,0.,length(f-.2-.6*r))*mix(vec3(.65,.78,1),vec3(1),r.x);}}return c;}
+float fr(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*ns(p);p*=2.1;a*=.5;}return s;}
+vec3 scene(vec2 fc){vec2 u=(2.*fc-R)/R.y;vec2 q=u-C;float r=length(q),Rr=K;float a=atan(q.x,q.y);if(a<0.)a+=6.28318;float ph=P*6.28318;
+float d=r-Rr;vec2 dir=q/max(r,1e-4);
+float past=ph-a;float lit=smoothstep(-.10,.03,past);float hd=min(abs(past),6.28318-abs(past));lit=max(lit,exp(-hd*hd*18.));lit*=mix(smoothstep(0.,.55,a),1.,smoothstep(.93,.99,P));lit=max(lit,exp(-hd*hd*18.));
+float ray=fr(dir*4.+3.)*.6+fr(dir*22.)*.4;ray=pow(ray*1.6,2.2);
+vec3 c=stars(u+3.,.16)*.55*smoothstep(Rr,Rr+.25,r);c+=vec3(.0015,.004,.018)*(1.3-.5*r);
+float out1=max(d,0.);
+c+=vec3(.03,.10,.75)*(.05+.95*lit)*(.30*exp(-out1*7.)*(.35+.9*ray)+.35*exp(-out1*24.));c+=vec3(.6,.76,1.)*lit*(1.0*exp(-out1*85.)+2.6*exp(-out1*420.));
+vec2 sp=C+Rr*vec2(sin(ph),cos(ph));float sd=length(u-sp);
+float in1=smoothstep(.0012,-.0012,d);float z=sqrt(max(1.-r*r/(Rr*Rr),0.));vec3 n=vec3(q/Rr,z);vec2 m=n.xy/(1.+z);float tx=fbm(m*5.+2.)*.6+fbm(m*17.)*.4;
+vec3 pl=vec3(.003,.005,.014);vec3 l3=normalize(vec3(sin(ph),cos(ph),-.22));float g=max(dot(n,l3),0.);pl+=vec3(.10,.24,1.)*pow(g,3.)*1.0*tx*tx*2.2;pl+=vec3(.04,.12,.8)*lit*pow(1.-z,5.)*.9;c=mix(c,pl,in1);
+c+=vec3(.75,.86,1.)*(.0009/(sd*sd+.0004))*.75+vec3(.10,.25,1.)*.22*exp(-sd*5.5);vec2 k=u-sp;c+=vec3(.35,.55,1.)*.45*exp(-abs(k.y)*420.)*exp(-abs(k.x)*6.);return c;}
+void main(){vec2 fc=gl_FragCoord.xy;vec3 c=pow(aces(scene(fc)),vec3(1./2.2));o=vec4(c+(h1(fc)-.5)*.022,1);}`;
+
+let foGl = null; // null: noch nicht versucht, false: geht auf diesem Gerät nicht
+function foBereit(cv) {
+  if (foGl !== null) return foGl;
+  foGl = false;
+  const g = cv.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power' }); if (!g) return foGl;
+  const p = g.createProgram();
+  for (const [art, text] of [[g.VERTEX_SHADER, '#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}'], [g.FRAGMENT_SHADER, FO_SHADER]]) { const s = g.createShader(art); g.shaderSource(s, text); g.compileShader(s); g.attachShader(p, s); }
+  g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) return foGl;
+  g.useProgram(p); g.bindVertexArray(g.createVertexArray());
+  foGl = { g, ort: Object.fromEntries(['R', 'C', 'K', 'P'].map((n) => [n, g.getUniformLocation(p, n)])) };
+  cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); foGl = false; }); cv.addEventListener('webglcontextrestored', () => { foGl = null; });
+  return foGl;
 }
-const foStopp = () => cancelAnimationFrame(foUhr);
+// Zeichnet die Sonnenfinsternis so, dass die Scheibe genau hinter der Uhr liegt. Gibt false zurück, wenn das Gerät es nicht kann, dann zeigt fokus.js den Ring.
+function foFinster(cv, ring, anteil) {
+  const b = foBereit(cv); if (!b) return false;
+  const q = Math.min(2, window.devicePixelRatio || 1), f = cv.getBoundingClientRect(), r = ring.getBoundingClientRect(); if (!f.width || !r.width) return true;
+  const w = Math.round(f.width * q), h = Math.round(f.height * q); if (cv.width !== w) cv.width = w; if (cv.height !== h) cv.height = h;
+  const { g, ort } = b; g.viewport(0, 0, w, h); g.uniform2f(ort.R, w, h);
+  g.uniform2f(ort.C, (2 * (r.left + r.width / 2 - f.left) - f.width) / f.height, (f.height - 2 * (r.top + r.height / 2 - f.top)) / f.height);
+  g.uniform1f(ort.K, 0.92 * r.width / f.height); g.uniform1f(ort.P, Math.min(1, Math.max(0, anteil))); g.drawArrays(g.TRIANGLES, 0, 3);
+  return true;
+}

@@ -28,13 +28,17 @@ function schnellWeiter() { const o = snOffen(); if (o) schnellAuf(o.id, o); else
 function schnellZurueck() { if (abZurueck()) return; if (sn.teil === 'wahl') showView('today'); else schnellWahl(); }
 
 /* ---------- Einstieg auf „Heute“ ---------- */
-function schnellKarte() {
+// [Titel, Text, Ziel, kurze Fassung für die Kachel auf „Heute“]
+function schnellAngebot() {
   const o = snOffen(), thema = o && wFind(o.id), test = drTests().find((e) => daysBetween(todayIso(), e.date) <= 3), th = test && drThemen(test).filter(snPasst);
-  const karte = (t, s, auf) => el('button', { type: 'button', class: 'sn-karte', onclick: auf }, el('span', {}, el('b', {}, t), el('small', {}, s)), uiIcon('arrow-right'));
-  const plan = typeof abKarte === 'function' && abKarte(); if (plan) return karte(...plan);
-  if (thema) return karte('Weiterlernen', thema.t, schnellWeiter);
-  if (test) return karte(`${test.subject}: ${EVENT_TYPES[test.type] || 'Test'} ${drWann(test.date).replace(/ /g, '\u00a0')}?`, th.length ? 'Dein Lernplan für heute ist fertig.' : 'Sag, was drankommt, und du bekommst deinen Lernplan.', () => abAusTest(test));
-  return karte('Morgen Test?', 'Sag, was drankommt, und du bekommst deinen Lernplan.', () => schnellWahl());
+  const plan = typeof abKarte === 'function' && abKarte(); if (plan) return plan;
+  if (thema) return ['Weiterlernen', thema.t, schnellWeiter];
+  if (test) return [`${test.subject}: ${EVENT_TYPES[test.type] || 'Test'} ${drWann(test.date).replace(/ /g, '\u00a0')}?`, th.length ? 'Dein Lernplan für heute ist fertig.' : 'Sag, was drankommt, und du bekommst deinen Lernplan.', () => abAusTest(test), [`Lernplan ${test.subject}`, th.length ? 'Für heute fertig' : 'Sag, was drankommt']];
+  return ['Morgen Test?', 'Lernplan in einer Minute', () => schnellWahl()];
+}
+function schnellKarte() {
+  const [t, s, auf] = schnellAngebot();
+  return el('button', { type: 'button', class: 'sn-karte', onclick: auf }, el('span', {}, el('b', {}, t), el('small', {}, s)), uiIcon('arrow-right'));
 }
 
 /* ---------- 1. Thema finden ---------- */
@@ -204,7 +208,7 @@ async function renderSchnell(hoch = false) {
     try {
       await wIndex(); await abLaden();
       if (id) { const [f, i] = id.split('/'), a = (await wFile(f)).find((x) => x.id === i); if (a) await wNeeds(a); if (sn.id !== id) return; if (a) sn.a = a; else Object.assign(sn, { id: null, teil: 'wahl' }); }
-    } catch (e) { box.replaceChildren(el('div', { class: 'nc-leer' }, el('p', {}, 'Die Themen konnten nicht geladen werden. Prüfe deine Internetverbindung.'), el('button', { type: 'button', class: 'btn', onclick: () => renderSchnell() }, 'Noch einmal versuchen'))); return; }
+    } catch (e) { box.replaceChildren(netzHinweis({ was: 'Die Themen', mehrere: true, nochmal: () => renderSchnell() })); return; }
     if (currentView !== 'schnell') return;
   }
   if (sn.teil === 'lesen') sn.n = Math.min(sn.n, snAbschnitte(sn.a).length - 1);

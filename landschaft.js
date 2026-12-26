@@ -1,5 +1,5 @@
 /* NextClassmate – Heute als Landschaft (Premium): Tests und Aufgaben sind Berge, der Weg nach vorn ist die Zeit.
-   Oben links auf „Heute“ schaltet man zwischen Ringen und Landschaft um. Ohne Premium öffnet die Landschaft eine Vorschau:
+   Oben links auf „Heute“ schaltet man zwischen Tagesbogen und Landschaft um. Ohne Premium öffnet die Landschaft eine Vorschau:
    ein Flug über eine Beispielwoche. Mit Premium (hatPremium in config.js) stehen dort die eigenen Tests und Aufgaben.
    Gezeichnet wird mit WebGL 2, ohne Bibliothek. Das Gelände wird einmal berechnet, danach bewegt sich nur die Kamera. */
 'use strict';
@@ -114,6 +114,12 @@ function lsBuehne(box, liste, { flug = false, tippen, weit } = {}) {
   // Der höchste Gitterpunkt am Berg, dort steht das Schild
   const gipfel = berge.map((b) => { let best = [b.x, 0, b.z]; for (let j = 0; j <= NZ; j++) if (Math.abs(laengs(j) - b.z) < 0.4) for (let i = 0; i <= NX; i++) if (Math.abs(quer(i) - b.x) < 0.4 && an(i, j) > best[1]) best = [quer(i), an(i, j), laengs(j)]; return best; });
 
+  // Die Kamera folgt einer geglätteten Linie über dem Weg, nicht jedem Buckel im Gelände
+  const kurve = (() => {
+    const n = Math.ceil(LANG / 0.1), roh = Array.from({ length: n }, (_, i) => Math.max(...[-0.5, 0, 0.5].map((d) => hoehe(lsWeg(i * 0.1 - 1.5) * 0.8 + d, i * 0.1 - 3)))), hoch = roh.map((_, i) => Math.max(0.5, ...roh.slice(Math.max(0, i - 12), i + 13)));
+    const glatt = hoch.map((_, i) => { let s = 0, w = 0; for (let k = -30; k <= 30; k++) { const g = Math.exp(-k * k / 200); s += g * hoch[Math.min(n - 1, Math.max(0, i + k))]; w += g; } return s / w; });
+    return (z) => { const p = Math.min(n - 1.001, Math.max(0, (z + 3) / 0.1)), i = Math.floor(p), f = p - i; return glatt[i] + (glatt[i + 1] - glatt[i]) * f; };
+  })();
   const bau = (v, f, zwei = 'norm') => { const p = gl.createProgram(); [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].forEach(([art, s]) => { const x = gl.createShader(art); gl.shaderSource(x, s); gl.compileShader(x); gl.attachShader(p, x); }); gl.bindAttribLocation(p, 0, 'ort'); gl.bindAttribLocation(p, 1, zwei); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(`Landschaft: ${gl.getProgramInfoLog(p)}`); const cache = {}; return { p, u: (n) => (cache[n] ??= gl.getUniformLocation(p, n)) }; };
   const land = bau(LS_ECKEN, LS_FARBE), himmel = bau(LS_H_ECKEN, LS_HIMMEL), licht = bau(LS_L_ECKEN, LS_LICHT, 'art');
   const vLand = gl.createVertexArray(); gl.bindVertexArray(vLand); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, P, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, I, gl.STATIC_DRAW);
@@ -134,7 +140,7 @@ function lsBuehne(box, liste, { flug = false, tippen, weit } = {}) {
     const W = box.clientWidth, HH = box.clientHeight; if (!W || !HH) return;
     const dpr = Math.min(2, devicePixelRatio || 1), w = Math.round(W * dpr), h = Math.round(HH * dpr); if (flaeche.width !== w || flaeche.height !== h) { flaeche.width = w; flaeche.height = h; }
     const auf = ruhig ? 1 : 1 - (1 - Math.min(1, t / 1.8)) ** 3, hochkant = Math.min(1, Math.max(0, 1.25 - W / HH)), wackel = ruhig ? 0 : 1;
-    const kz = cam - 0.4 - hochkant * 1.5, kx = lsWeg(kz + 1.5) * 0.8 + wackel * Math.sin(t * 0.21) * 0.16, ky = Math.max(1.2 + hochkant * 0.4, hoehe(kx, kz) + 0.9) + wackel * Math.sin(t * 0.33) * 0.05;
+    const kz = cam - 0.4 - hochkant * 1.5, kx = lsWeg(kz + 1.5) * 0.8 + wackel * Math.sin(t * 0.21) * 0.16, ky = kurve(kz) + 0.75 + hochkant * 0.4 + wackel * Math.sin(t * 0.33) * 0.05;
     const gier = (lsWeg(kz + 5) - kx) / 9 + wackel * Math.sin(t * 0.17) * 0.05, nick = -0.03 - hochkant * 0.06, brenn = hochkant > 0.2 ? 1.5 + hochkant * 0.45 : 1.5;
     const linse = [brenn * HH / W * (W / HH > 2.1 ? W / HH / 2.1 : 1), brenn], dreh = [Math.sin(gier), Math.cos(gier), Math.sin(-nick), Math.cos(nick)];
     const alt = (t - welleAb) * 5.5;
@@ -175,11 +181,12 @@ function lsBuehne(box, liste, { flug = false, tippen, weit } = {}) {
     start ||= jetzt; const t = (jetzt - start) / 1000, dt = Math.min(0.05, (jetzt - (zuletzt || jetzt)) / 1000); zuletzt = jetzt;
     if (welleAb < -1e8 && t > 0.9 && !ruhig) welleAb = t;
     if (flug && !ruhig) {
-      // Hin langsam, zurück schneller: weiche Kehre an beiden Enden
-      const dauer = STRECKE * 1.25 + 4, s = Math.max(0, t - 2.2) % (dauer * 1.5), q = s < dauer ? s / dauer : 1 - (s - dauer) / (dauer * 0.5); cam = STRECKE * (0.5 - 0.5 * Math.cos(Math.PI * q));
+      // Immer nur nach vorn; am Ende blendet das Bild kurz ab und der Flug beginnt von vorn
+      const dauer = STRECKE * 1.25 + 4, runde = dauer + 3.2, s = Math.max(0, t - 2.2) % runde, q = Math.min(1, s / dauer); cam = STRECKE * (q * q * (3 - 2 * q));
+      box.style.opacity = Math.min(1, Math.max(0, (runde - 0.25 - s) / 0.7), t < 2.8 ? 1 : 0.05 + s / 0.7);
       if (t - welleAb > 6.5) welleAb = t;
       // Kurz nach dem Losfliegen sind die Aufgaben geschafft: Der Hügel versinkt und kommt erst bei der Rückkehr wieder
-      const fertig = s < dauer ? cam > 0.25 : cam > 0.6; if (erledigt >= 0 && fertig !== !!wegZiel) { wegZiel = fertig ? 1 : 0; tafeln[erledigt].classList.toggle('fertig', fertig); $('span', tafeln[erledigt]).textContent = fertig ? 'erledigt' : berge[erledigt].wann; wegAb = t; }
+      const fertig = cam > 0.25; if (erledigt >= 0 && fertig !== !!wegZiel) { wegZiel = fertig ? 1 : 0; tafeln[erledigt].classList.toggle('fertig', fertig); $('span', tafeln[erledigt]).textContent = fertig ? 'erledigt' : berge[erledigt].wann; wegAb = t; if (!fertig) weg = 0; }
       weg += (wegZiel - weg) * (t - wegAb > 1.1 || !wegZiel ? Math.min(1, dt * 1.6) : 0);
     } else cam = ruhig ? ziel : cam + (ziel - cam) * Math.min(1, dt * 7);
     malen(t);
@@ -199,9 +206,10 @@ function lsBuehne(box, liste, { flug = false, tippen, weit } = {}) {
 /* ---------- Umschalter oben links auf „Heute“ ---------- */
 const lsAn = () => MIT_PREMIUM && hatPremium() && state.settings.heuteBild === 'land';
 function lsWahl() {
-  const an = lsAn(), knopf = (aktiv, name, inhalt, tun) => el('button', { type: 'button', 'aria-pressed': String(aktiv), 'aria-label': name, title: name, onclick: tun }, inhalt);
+  const an = lsAn(), bogen = el('i', { class: 'ls-bogen' }), knopf = (aktiv, name, inhalt, tun) => el('button', { type: 'button', 'aria-pressed': String(aktiv), 'aria-label': name, title: name, onclick: tun }, inhalt);
+  bogen.innerHTML = `<svg viewBox="0 0 300 262">${bogenBahn(128, [[1, 1], [1, 1], [1, 1], [1, 0], [1, 0]], 12, 'r1')}</svg>`;
   const setz = (v) => { if (v) state.settings.heuteBild = v; else delete state.settings.heuteBild; save(); renderToday(); $('.ls-schalter [aria-pressed="true"]')?.focus({ preventScroll: true }); };
-  return el('div', { class: 'ls-schalter', role: 'group', 'aria-label': 'Ansicht' }, knopf(!an, 'Ringe', el('i', { class: 'ls-ringe' }), () => an && setz('')),
+  return el('div', { class: 'ls-schalter', role: 'group', 'aria-label': 'Ansicht' }, knopf(!an, 'Tagesbogen', bogen, () => an && setz('')),
     knopf(an, hatPremium() ? 'Landschaft' : 'Landschaft, kommt mit Premium', [el('i', { class: 'ls-bildchen' }), !hatPremium() && pmZeichen(true)].filter(Boolean), () => (hatPremium() ? !an && setz('land') : lsVorschau())));
 }
 

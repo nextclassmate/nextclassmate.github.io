@@ -473,7 +473,7 @@ function lessonLabel(l) {
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 function applyTheme() {
   const t = state.settings.theme;
-  // „Heute“ ist immer dunkel, damit die Ringe leuchten; alle anderen Seiten folgen der Einstellung
+  // „Heute“ ist immer dunkel, damit der Tagesbogen leuchtet; alle anderen Seiten folgen der Einstellung
   const heute = currentView === 'today' && !document.body.classList.contains('logged-out');
   const dark = heute || t === 'dark' || (t === 'auto' && darkQuery.matches);
   document.documentElement.classList.toggle('nacht', heute);
@@ -4213,7 +4213,7 @@ function ownedCharts() {
 }
 let chartPreview = null;
 // Diese Diagramme gehören zu Premium: Antippen zeigt ein ausgegrautes Beispiel. Die Noten selbst bleiben unberührt
-const chartPremium = (id) => MIT_PREMIUM && ['bubbles', 'timeline'].includes(id);
+const chartPremium = (id) => MIT_PREMIUM && !hatPremium() && ['bubbles', 'timeline'].includes(id);
 function chartBeispiel() {
   const reihe = { Mathe: [4, 3, 3, 2, 2], Deutsch: [2, 3, 2, 2, 1], Englisch: [3, 2, 1, 2, 1], Bio: [2, 1, 2, 1, 1], Geschichte: [5, 4, 4, 3, 3] };
   return Object.entries(reihe).map(([name, werte], n) => ({ name, avg: mean(werte), count: werte.length, grades: werte.map((v, i) => ({ value: String(v), scale: 'noten', kind: 'schriftlich', date: `2026-${['09-08', '09-29', '10-20', '11-17', '12-08'][i].replace(/\d$/, (z) => String((Number(z) + n) % 10))}` })) }));

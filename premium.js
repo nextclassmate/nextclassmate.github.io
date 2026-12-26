@@ -21,8 +21,7 @@ function pmMonat() {
     ${f.map((t, i) => `<g transform="translate(240 ${50 + i * 44})"><text x="0" y="0">${t}</text><rect class="bahn" y="8" width="128" height="9" rx="4.5"/><rect class="voll" style="--n:${i}" y="8" width="${l[i]}" height="9" rx="4.5"/></g>`).join('')}`;
 }
 function pmWidgets() {
-  const ring = (r, p, k) => `<circle class="bahn ${k}" cx="138" cy="106" r="${r}"/><circle class="bogen ${k}" pathLength="100" stroke-dasharray="${p} 200" cx="138" cy="106" r="${r}" transform="rotate(-90 138 106)"/>`;
-  return `<rect class="feld" x="76" y="44" width="124" height="124" rx="28"/>${ring(46, 72, 'a')}${ring(33, 55, 'b')}${ring(20, 40, 'c')}
+  return `<rect class="feld" x="76" y="44" width="124" height="124" rx="28"/><g class="bogen" transform="translate(88 58) scale(.333)">${bogenBahn(130, [[1, 1], [1, 1], [1, 0.6], [1, 0], [1, 0]], 5, 'a')}${bogenBahn(96, [[1, 1], [1, 1], [1, 0]], 6, 'b')}</g><text class="mitte" x="138" y="117">23</text>
     <rect class="feld blau" x="216" y="44" width="124" height="124" rx="28"/><text class="klein" x="234" y="74">Mathe</text><text class="gross" x="232" y="124">2</text><text class="klein" x="234" y="150">Tage bis zum Test</text>`;
 }
 function pmNoten() {
@@ -38,7 +37,7 @@ const PREMIUM = {
   noten: { name: 'Mehr aus deinen Noten', kurz: 'Noten', icon: 'chart-line', bild: pmNoten, text: 'Der Verlauf zeigt, wie sich jedes Fach entwickelt. Die Blasen zeigen auf einen Blick, wo du stark bist.' },
   scan: { name: 'Scannen, so oft du willst', icon: 'camera', bild: pmHeft, text: 'Fotografier so viele Vokabelseiten, wie du brauchst. Einmal im Monat bleibt gratis.' },
   nachhilfe: { name: 'Zusammen üben nach einer schlechten Note', icon: 'bot', bild: kiTafelRechnung, text: 'Du schickst dem KI-Bot das Thema, und ihr geht es Schritt für Schritt noch mal durch. Den Lernzettel dazu gibt es immer gratis.' },
-  widgets: { name: 'Widgets', kurz: 'Widgets', icon: 'smartphone', bild: pmWidgets, text: 'Deine Ringe und der nächste Test direkt auf dem Homescreen. Das geht erst mit der App aus dem App Store.' },
+  widgets: { name: 'Widgets', kurz: 'Widgets', icon: 'smartphone', bild: pmWidgets, text: 'Dein Tag und der nächste Test direkt auf dem Homescreen. Das geht erst mit der App aus dem App Store.' },
 };
 
 /* ---------- Zeichen und Fenster ---------- */
@@ -50,16 +49,38 @@ function pmSzenenKnopf() {
   return el('button', { type: 'button', class: 'pm-mehr', onclick: () => premiumAuf('szenen') }, bild, el('span', {}, 'Mehr'), pmZeichen(true));
 }
 
-// Der Wunsch steht nur in den eigenen Einstellungen. Es geht nichts raus, die App meldet sich selbst, wenn PREMIUM_DA auf true steht
+// Der Wunsch steht nur in den eigenen Einstellungen. Es geht nichts raus, die App meldet sich selbst, wenn PREMIUM_DA auf true steht.
+// Wer den Code zum Ausprobieren hat, gibt ihn hier ein. Danach gilt hatPremium() überall, bis man es wieder ausschaltet
 function pmBescheid() {
   const box = el('div', { class: 'pm-bescheid', 'aria-live': 'polite' });
-  const zeig = () => box.replaceChildren(...(state.settings.premiumBescheid
-    ? [el('p', { class: 'pm-ja' }, uiIcon('check'), 'Du siehst es hier in der App, sobald Premium da ist.'), el('button', { type: 'button', class: 'nc-link', onclick: () => setz(false) }, 'Doch nicht')]
-    : [el('p', { class: 'pm-klein' }, 'Noch gibt es nichts zu kaufen.'), el('button', { type: 'button', class: 'btn primary', onclick: () => setz(true) }, uiIcon('bell'), 'Sag mir Bescheid')]));
+  const link = (t, tun) => el('button', { type: 'button', class: 'nc-link', onclick: tun }, t);
+  const zeig = (code) => {
+    if (hatPremium()) box.replaceChildren(el('p', { class: 'pm-ja' }, uiIcon('check'), 'Premium ist zum Ausprobieren freigeschaltet.'), link('Wieder ausschalten', () => premiumSetzen(null)));
+    else if (code) box.replaceChildren(codeFeld());
+    else box.replaceChildren(...(state.settings.premiumBescheid
+      ? [el('p', { class: 'pm-ja' }, uiIcon('check'), 'Du siehst es hier in der App, sobald Premium da ist.'), link('Doch nicht', () => setz(false))]
+      : [el('p', { class: 'pm-klein' }, 'Noch gibt es nichts zu kaufen.'), el('button', { type: 'button', class: 'btn primary', onclick: () => setz(true) }, uiIcon('bell'), 'Sag mir Bescheid')]), link('Code eingeben', () => { zeig(true); $('input', box).focus(); }));
+  };
+  const codeFeld = () => {
+    const feld = el('input', { type: 'text', placeholder: 'Dein Code', 'aria-label': 'Code für Premium', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', maxlength: '40' }), hin = el('p', { class: 'pm-klein', role: 'status' });
+    return el('form', { class: 'pm-code', onsubmit: async (e) => {
+      e.preventDefault();
+      const summe = await sha256Hex(`nextclassmate:${feld.value.toUpperCase().replace(/[^A-Z0-9]/g, '')}`);
+      if (summe === PREMIUM_PRUEFSUMME) premiumSetzen(summe); else { hin.textContent = 'Der Code stimmt nicht. Schau noch mal genau hin.'; feld.select(); }
+    } }, el('div', {}, feld, el('button', { type: 'submit', class: 'btn primary' }, 'Einlösen')), hin);
+  };
   const setz = (an) => { if (an) state.settings.premiumBescheid = true; else delete state.settings.premiumBescheid; save(); zeig(); $('button', box).focus({ preventScroll: true }); };
   zeig();
   return box;
 }
+// Schaltet Premium an oder aus und zeichnet die offene Seite neu
+function premiumSetzen(summe) {
+  if (summe) state.settings.premiumCode = summe; else delete state.settings.premiumCode;
+  save(); $$('dialog.pm[open], dialog.ls[open]').forEach((d) => d.close());
+  premiumZeichen(); applyTheme(); showView(currentView);
+  toast(summe ? 'Premium ist an. Viel Spaß beim Ausprobieren!' : 'Premium ist wieder aus.');
+}
+const premiumZeichen = () => document.documentElement.classList.toggle('hat-premium', hatPremium());
 
 function premiumAuf(k = '', hinweis = '') {
   if (PREMIUM[k]) ncZaehl('premium', k); // ohne k wurde nur die Übersicht geöffnet, das sagt nichts über eine Funktion
@@ -79,11 +100,12 @@ function premiumAuf(k = '', hinweis = '') {
   document.body.append(dlg); dlg.showModal();
 }
 
+premiumZeichen();
 if (MIT_PREMIUM) {
   $('#imp-start .imp-list').append(pmZeile('heft', 'Heftseite oder PDF', 'Die KI macht Karten daraus'));
   // „Liste einfügen“ kommt mit KI wieder, bis dahin steht das Zeichen daran
   $('#imp-paste-btn .ui-chev').replaceWith(pmZeichen()); $('.imp-tip').hidden = true;
-  $('#install-card').after(pmZeile('widgets', 'Widgets', 'Ringe und Tests auf dem Homescreen'));
+  $('#install-card').after(pmZeile('widgets', 'Widgets', 'Dein Tag und Tests auf dem Homescreen'));
   $('#view-settings .ui-label').before(el('div', { class: 'ui-group pm-gruppe' }, pmZeile('', 'Das kommt mit Premium', 'Schau dir an, was geplant ist')));
   if (PREMIUM_DA && state.settings.premiumBescheid) setTimeout(() => { delete state.settings.premiumBescheid; save(); toast('Premium ist da. Du findest es in den Einstellungen.'); }, 2500);
   if (currentView === 'today') renderToday(); // „Heute“ wurde schon gezeichnet, bevor diese Datei da war

@@ -1,4 +1,4 @@
-/* NextClassmate – der Kopf von „Heute“: drei Ringe für Schultag, Aufgaben und Lernzeit, darunter die Werte und die nächste Stunde.
+/* NextClassmate – der Kopf von „Heute“: der Tagesbogen für Schultag, Aufgaben und Lernzeit, darunter die Werte und die nächste Stunde.
    Alle Angaben zum Tag kommen aus tagBild(). */
 'use strict';
 
@@ -17,9 +17,9 @@ function tagBild(now, offen) {
   const ende = tag.length ? tag[tag.length - 1].b : 0;
   return { s, tag, offen, ende, mins, bis: ende - Math.max(mins, tag[0]?.a || 0), rest: s.min != null ? restZeit(s.min) : null };
 }
-const LERNZIEL = 25; // Minuten am Tag für den inneren Ring, so lang wie eine Fokus-Runde
+const LERNZIEL = 25; // Minuten am Tag für die inneren Striche, so lang wie eine Fokus-Runde
 
-/* ---------- Drei Ringe: Schultag, Aufgaben, Lernzeit ---------- */
+/* ---------- Tagesbogen: Schultag, Aufgaben, Lernzeit ---------- */
 function ringWerte(t, aufgaben) {
   const { s, tag, ende, mins } = t, a = tag[0]?.a || 0, fertig = aufgaben.length - t.offen, min = (state.stats[todayIso()] || {}).focusMin || 0;
   const teil = tag.length ? Math.min(1, Math.max(0, (mins - a) / (ende - a))) : 0, tage = s.art === 'ferien' ? daysBetween(s.hol.start, s.hol.end) + 1 : 0;
@@ -35,11 +35,24 @@ function ringMitte({ s, offen, rest }) {
   if (s.art === 'leer') return [null, 'Hallo', state.profile?.name || ''];
   return offen ? [String(offen), offen === 1 ? 'Aufgabe' : 'Aufgaben', 'offen'] : [null, 'Alles', 'erledigt'];
 }
-function kopfRinge(t, werte) {
-  const [gross, zeile1, zeile2] = ringMitte(t), R = [137, 110, 83];
+/* Der Tagesbogen ist unten offen und besteht aus Stücken: außen eins pro Schulstunde, in der Mitte eins pro Aufgabe, innen ein Strich pro Lernminute.
+   Er ist bewusst eigenständig gestaltet. Geschlossene Ringe ineinander gehören zu Apples Fitness-App und dürfen laut deren Richtlinien nicht nachgebaut werden. */
+const BOGEN = 270;
+const bogenOrt = (r, g) => { const w = (g + 135) * Math.PI / 180; return `${(150 + r * Math.cos(w)).toFixed(2)} ${(150 + r * Math.sin(w)).toFixed(2)}`; };
+const bogenStueck = (r, a, b) => `M${bogenOrt(r, a)}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${bogenOrt(r, b)}`;
+// teile: [Länge, gefüllt 0 bis 1]; die Lücken sind auf jeder Bahn gleich breit
+function bogenBahn(r, teile, luecke, klasse) {
+  const summe = teile.reduce((s, x) => s + x[0], 0), frei = BOGEN - luecke * (teile.length - 1);
+  let g = 0;
+  return `<g class="${klasse}">${teile.map(([l, p], i) => { const a = g, b = g + frei * l / summe; g = b + luecke; const d = bogenStueck(r, a, b);
+    return `<path class="bahn" d="${d}"/>${p > 0 ? `<path class="an" style="--n:${(a / BOGEN).toFixed(2)}" d="${p < 1 ? bogenStueck(r, a, a + Math.max(1.5, (b - a) * p)) : d}"/>` : ''}`; }).join('')}</g>`;
+}
+function kopfRinge(t, werte, aufgaben) {
+  const [gross, zeile1, zeile2] = ringMitte(t), [tag, auf, lern] = werte;
   const ring = el('div', { class: 'hk-ring', role: 'img', 'aria-label': [gross, zeile1, zeile2].filter(Boolean).join(' ') });
-  ring.innerHTML = `<svg viewBox="0 0 300 300">${R.map((r, i) => { const p = werte[i].p, c = `cx="150" cy="150" r="${r}"`;
-    return `<g class="r${i + 1}"><circle class="bahn" ${c}/>${p > 0 ? `<circle class="an" ${c} pathLength="1000" style="--p:${Math.max(1, Math.round(p * 1000))};--n:${i}" transform="rotate(-90 150 150)"/>` : ''}</g>`; }).join('')}</svg>`;
+  const stunden = t.tag.length ? t.tag.map((x) => [x.b - x.a, x.p]) : [[1, tag.p]], n = Math.min(14, aufgaben.length), fertig = Math.round(auf.p * n);
+  const striche = Array.from({ length: LERNZIEL }, (_, i) => { const g = i * BOGEN / (LERNZIEL - 1), an = i < Math.round(lern.p * LERNZIEL); return `<path class="${an ? 'an' : 'bahn'}" ${an ? `style="--n:${(i / LERNZIEL).toFixed(2)}"` : ''} d="M${bogenOrt(92, g)}L${bogenOrt(101, g)}"/>`; }).join('');
+  ring.innerHTML = `<svg viewBox="0 0 300 262">${bogenBahn(136, stunden, 3, 'r1')}${bogenBahn(114, n ? Array.from({ length: n }, (_, i) => [1, i < fertig ? 1 : 0]) : [[1, 0]], 3.5, 'r2')}<g class="r3">${striche}</g></svg>`;
   ring.append(el('p', { class: t.s.art === 'leer' ? 'gruss' : '' }, gross ? el('b', { class: gross.length > 3 ? 'lang' : '' }, gross) : t.s.art !== 'leer' && uiIcon('check'), el('span', {}, zeile1), zeile2 && el('span', { class: zeile2.length > 13 ? 'klein' : '' }, zeile2)));
   return ring;
 }
@@ -57,7 +70,7 @@ function kopfDanach({ s, ende }) {
 /* ---------- Zeichnen ---------- */
 function kopfBauen(bild, aufgaben, neben) {
   const werte = ringWerte(bild, aufgaben);
-  return el('div', { class: 'hk' }, kopfRinge(bild, werte), kopfText(bild, werte, neben, 'hk-rechts'));
+  return el('div', { class: 'hk' }, kopfRinge(bild, werte, aufgaben), kopfText(bild, werte, neben, 'hk-rechts'));
 }
 // Mit Namen „Hallo Lina“, sonst passend zur Uhrzeit
 function hallo(mins) {
@@ -76,7 +89,7 @@ function renderHero(now, aufgaben) {
   const neben = [week && `${week}-Woche`, wx && `${wx.temp}°, ${wx.text}${wx.rain >= 60 ? ', Regenjacke mitnehmen' : ''}`].filter(Boolean).join(' · ');
   const bild = tagBild(now, aufgaben.filter((x) => !x.fertig).length), mitWahl = MIT_PREMIUM && typeof premiumAuf === 'function' && bild.s.art !== 'leer', k = mitWahl && lsAn() ? el('div', {}, lsKopf(bild, aufgaben), kopfText(bild, ringWerte(bild, aufgaben), neben, 'hk ls-rest')) : kopfBauen(bild, aufgaben, neben);
   if (kopfNeu && !document.body.classList.contains('logged-out')) { k.classList.add('los'); kopfNeu = false; }
-  // Oben links wählt man zwischen Ringen und Landschaft (landschaft.js)
+  // Oben links wählt man zwischen Tagesbogen und Landschaft (landschaft.js)
   $('#today-hero').replaceChildren(...[mitWahl && lsWahl(), k].filter(Boolean));
   tagLeiste();
 }

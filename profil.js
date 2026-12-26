@@ -17,26 +17,34 @@ function musikAuf(teil, instrument = null) {
 }
 function renderWerkzeuge() {
   const teil = (k) => () => rechnerAuf(k);
-  const instr = (k, name, auf) => el('button', { type: 'button', class: 'to-instr', onclick: auf }, m8Art(k), el('b', {}, name));
+  const los = (k) => { if (toNeu) k.classList.add('los'); return k; }; // beim ersten Zeigen bewegen sich die Bilder
   $('#werkzeuge-main').replaceChildren(
-    el('div', { class: 'to-gross' },
+    el('div', { class: 'to-gross fuenf' },
       toKachel('rechner', 'Rechner', 'Mit Rechenweg und Graphen', toRechner(), teil()),
       toKachel('schrift', 'Meine Schrift', 'Text in deiner Handschrift', toSchrift(), () => showView('font')),
       toKachel('fokus', 'Fokus-Timer', 'Lernen ohne Ablenkung', toFokus(fokusW.min), () => showView('fokus')),
-      toKachel('spiele', 'Spiele', 'Kurze Pause zwischendurch', toSpiele(), () => showView('spiele'))),
+      toKachel('spiele', 'Spiele', 'Kurze Pause zwischendurch', toSpiele(), () => showView('spiele')),
+      los(biKachel('musik', 'Musik', 'Instrumente, Metronom, Gehör und Noten', () => showView('musik')))),
+    el('h2', { class: 'ui-label' }, 'Mehr zum Rechnen'),
+    el('div', { class: 'to-gross fuenf' },
+      los(biKachel('prozent', 'Prozent und Zinsen', 'Auch Dreisatz und Rabatt', teil('proz'))),
+      los(biKachel('einheiten', 'Einheiten umrechnen', 'Länge, Fläche, Zeit und mehr', teil('umr'))),
+      los(biKachel('geometrie', 'Geometrie', 'Flächen, Volumen und Umfang', teil('form'))),
+      los(biKachel('zahlen', 'Zahlen untersuchen', 'Teiler, ggT, kgV und Primzahlen', teil('zahl'))),
+      los(biKachel('funktion', 'Funktion bestimmen', 'Steckbriefaufgaben mit Rechenweg', teil('stk')))));
+  toNeu = false;
+}
+// Alles zur Musik auf einer Seite: oben die großen Werkzeuge, darunter die Instrumente
+function renderMusik() {
+  const instr = (k, name, auf) => el('button', { type: 'button', class: 'to-instr', onclick: auf }, m8Art(k), el('b', {}, name));
+  $('#musik-main').replaceChildren(
+    el('div', { class: 'to-gross' },
+      biKachel('musik', 'Klavier', 'Direkt losspielen', () => musikAuf('spielen')),
+      biKachel('metronom', 'Metronom', 'Hält dein Tempo beim Üben', () => musikAuf('werkzeuge')),
+      biKachel('gehoer', 'Noten und Gehör üben', 'Noten lesen, Töne erkennen', () => musikAuf('ueben')),
+      biKachel('notenblatt', 'Noten schreiben', 'Eigene Melodien aufschreiben und anhören', () => musikAuf('schreiben'))),
+
     el('h2', { class: 'ui-label' }, 'Musikinstrumente'),
     el('div', { class: 'to-musik' }, instr('klavier', 'Klavier', () => musikAuf('spielen')), Object.entries(MI3_DEFS).map(([k, d]) => instr(k, d.name, () => musikAuf('instrumente', k))),
-      instr('drums', 'Schlagzeug', () => { musikAuf('spielen'); setTimeout(() => $('#music-main .mus-drums')?.scrollIntoView(), 60); })),
-    el('div', { class: 'pr-spalten' },
-      el('div', {}, ...lnGruppe('Mehr zum Rechnen', [
-        lnZeile('percent', 'Prozent und Zinsen', 'Auch Dreisatz und Rabatt', teil('proz')),
-        lnZeile('ruler', 'Einheiten umrechnen', 'Länge, Fläche, Zeit und mehr', teil('umr')),
-        lnZeile('triangle-right', 'Geometrie', 'Flächen, Volumen und Umfang', teil('form')),
-        lnZeile('hash', 'Zahlen untersuchen', 'Teiler, ggT, kgV und Primzahlen', teil('zahl')),
-        lnZeile('target', 'Funktion bestimmen', 'Steckbriefaufgaben mit Rechenweg', teil('stk'))])),
-      el('div', {}, ...lnGruppe('Mehr zur Musik', [
-        lnZeile('timer', 'Metronom', 'Hält dein Tempo beim Üben', () => musikAuf('werkzeuge')),
-        lnZeile('ear', 'Noten und Gehör üben', 'Noten lesen, Töne erkennen', () => musikAuf('ueben')),
-        lnZeile('music', 'Noten schreiben', 'Eigene Melodien aufschreiben und anhören', () => musikAuf('schreiben'))]))));
-  toNeu = false;
+      instr('drums', 'Schlagzeug', () => { musikAuf('spielen'); setTimeout(() => $('#music-main .mus-drums')?.scrollIntoView(), 60); })));
 }

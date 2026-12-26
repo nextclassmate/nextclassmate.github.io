@@ -77,7 +77,7 @@ function snWahl() {
       tests.length > 0 && el('h2', {}, 'Aus deinen Tests'), tests.length > 0 && el('div', { class: 'sn-liste' }, tests.map(([e, n]) => el('button', { type: 'button', class: 'sn-zeile', onclick: () => abAusTest(e) }, wBild(fachOf(e.subject)), el('span', { class: 'sn-t' }, el('b', {}, `${drName(e)} ${drWann(e.date)}`), el('small', {}, `${wPl(n, 'Thema', 'Themen')}, direkt zum Plan`)), uiIcon('chevron-right', 'ui-chev')))),
       el('h2', {}, sn.fach ? wName(sn.fach) : 'Oder wähle dein Fach'),
       sn.fach ? el('div', { class: 'nc-chips sn-chips' }, el('button', { type: 'button', onclick: () => { sn.fach = null; sn.alle = false; zeichnen(); } }, uiIcon('chevron-left'), 'Alle Fächer'))
-        : el('div', { class: 'nc-chips sn-chips' }, faecher.map((f) => el('button', { type: 'button', onclick: () => { sn.fach = f; sn.alle = false; zeichnen(); treffer.scrollIntoView({ block: 'nearest' }); } }, wName(f)))),
+        : el('div', { class: 'bi-drei' }, faecher.map((f) => biKachel(biFach(f), wName(f), '', () => { sn.fach = f; sn.alle = false; zeichnen(); treffer.scrollIntoView({ block: 'nearest' }); }))),
       sn.fach && ausTest.length > 0 && el('p', { class: 'sn-sub' }, 'Für deinen Test'), sn.fach && ausTest.length > 0 && el('div', { class: 'sn-liste' }, ausTest.map((a) => zeile(a, false))),
       sn.fach && el('p', { class: 'sn-sub', id: 'sn-klasse' }, 'Deine Klasse'),
       sn.fach && el('div', { class: 'sn-klassen', role: 'group', 'aria-labelledby': 'sn-klasse' }, [5, 6, 7, 8, 9, 10, 11, 12, 13].map((g) => el('button', { type: 'button', class: g === klasse ? 'active' : '', 'aria-pressed': String(g === klasse), 'aria-label': `Klasse ${g}`, onclick: () => setKlasse(g) }, g))),

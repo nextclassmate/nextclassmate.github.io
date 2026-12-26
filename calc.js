@@ -562,12 +562,12 @@ function renderGraph() {
     el('div', { class: 'fx-rows' }, rows),
     calcInsertBar(['x', '²', '³', '^', '√(', 'sin(', 'cos(', '(', ')', '/', 'π', 'e^'], () => { const all = [...rows].map((l) => $('input', l)); return all.find((i) => i === calcField) || all.find((i) => !i.value) || all[0]; }),
     el('div', { class: 'graph-pars', id: 'graph-pars' }),
-    el('div', { class: 'graph-wrap' }, canvas, el('div', { class: 'graph-tip', id: 'graph-tip', hidden: true })),
+    el('div', { class: 'graph-wrap' }, canvas, el('div', { class: 'graph-tip', id: 'graph-tip', hidden: true }), el('button', { class: 'graph-back', id: 'graph-back', hidden: true, onclick: toGraph }, uiIcon('chart-line'), 'Zurück zum Graphen')),
     el('div', { class: 'row gap wrap graph-tools' },
       el('div', { class: 'graph-zoom' },
-        el('button', { 'aria-label': 'Vergrößern', onclick: () => zoomGraph(1.5) }, uiIcon('plus')),
-        el('button', { 'aria-label': 'Verkleinern', onclick: () => zoomGraph(1 / 1.5) }, uiIcon('minus')),
-        el('button', { 'aria-label': 'Ausschnitt zurücksetzen', onclick: () => { calc.view = { cx: 0, cy: 0, scale: 40 }; drawGraph(); renderGraphInfo(); } }, uiIcon('house'))),
+        el('button', { 'aria-label': 'Vergrößern', onclick: () => glideGraph(1.3) }, uiIcon('plus')),
+        el('button', { 'aria-label': 'Verkleinern', onclick: () => glideGraph(1 / 1.3) }, uiIcon('minus'))),
+      el('button', { class: 'btn small-btn', onclick: toGraph }, uiIcon('house'), ' Zum Graphen'),
       el('button', { class: `btn small-btn ${calc.x.gDiff ? 'primary' : ''}`, 'aria-pressed': calc.x.gDiff ? 'true' : 'false', onclick: () => { calc.x.gDiff = !calc.x.gDiff; saveCalc(); renderCalc(); } }, 'Ableitung f′'),
       el('button', { class: 'btn small-btn', title: 'Gilt für sin, cos und tan im Graphen', onclick: () => { calc.x = calc.x || {}; calc.x.gAngle = gAngle() === 'deg' ? 'rad' : 'deg'; calc.view.cx = 0; saveCalc(); renderCalc(); } }, gAngle() === 'deg' ? 'Winkel: Grad (°)' : 'Winkel: Bogenmaß (π)')),
     el('p', { class: 'muted small' }, 'Tippe auf eine Kurve für genaue Werte. Mit einem Finger verschieben, mit zwei Fingern zoomen. Schreibst du a, b oder c in eine Funktion, bekommst du dafür Schieberegler.'));
@@ -705,27 +705,100 @@ function zoomGraph(f, px, py) {
     v.scale = Math.min(Math.max(v.scale * f, 0.5), 5000);
     v.cx = ux - (px - w / 2) / (v.scale * k); v.cy = uy + (py - h / 2) / v.scale;
   } else v.scale = Math.min(Math.max(v.scale * f, 0.5), 5000);
-  drawGraph(); renderGraphInfo();
+  graphHover = null; graphSoon();
 }
+// Höchstens einmal pro Bild zeichnen, Nullstellen und Tabelle erst nach der Bewegung neu berechnen
+let graphFrame = 0, graphInfoT = 0;
+function graphSoon() {
+  if (!graphFrame) graphFrame = requestAnimationFrame(() => { graphFrame = 0; if ($('#graph-canvas')) drawGraph(); });
+  clearTimeout(graphInfoT); graphInfoT = setTimeout(renderGraphInfo, 180);
+}
+// Zoom über die Knöpfe: weich in die Mitte statt in einem Sprung
+let graphGlide = 0;
+function glideGraph(f) {
+  cancelAnimationFrame(graphGlide);
+  const t0 = performance.now(), ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180;
+  let done = 0;
+  const go = (t) => {
+    if (!$('#graph-canvas')) return;
+    const p = ms ? Math.min(Math.max((t - t0) / ms, 0), 1) : 1, now = 1 - (1 - p) ** 3;
+    zoomGraph(f ** (now - done)); done = now;
+    if (p < 1) graphGlide = requestAnimationFrame(go);
+  };
+  graphGlide = requestAnimationFrame(go);
+}
+// Faktor aus der Stärke der Bewegung: ein Mausrad-Klick etwa 10 %, das Trackpad ganz fein
+function wheelZoom(e) {
+  const px = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 100 : 1), max = e.ctrlKey ? 20 : 100;
+  return Math.exp(-Math.min(Math.max(px, -max), max) * (e.ctrlKey ? 0.008 : 0.001));
+}
+// Ausschnitt, in dem die Kurven gut zu sehen sind: Nullstellen, Hoch- und Tiefpunkte nahe der Mitte
+function graphFit() {
+  const { w, h } = graphSize(), k = gxk(), home = { cx: 0, cy: 0, scale: 40 }, pts = [];
+  const near = (l) => l.sort((a, b) => Math.abs(a[0]) - Math.abs(b[0])).slice(0, 3);
+  for (const g of graphFns()) {
+    if (!g || !g.fn) continue;
+    let own = [];
+    for (const far of [6, 20, 100]) { const b = far / k; own = [...near(findRoots(g.fn, -b, b, 2000).map((x) => [x, 0])), ...near(findExtrema(g.fn, -b, b, 2000).map((p) => [p.x, p.y]))]; if (own.length) break; }
+    if (!own.length) { const x = [0, 1, -1, 2, -2, 5, -5, 10, -10, 50, -50].map((t) => t / k).find((t) => Number.isFinite(g.fn(t))); if (x !== undefined) own.push([x, g.fn(x)]); }
+    pts.push(...own);
+  }
+  if (!pts.length || pts.every(([x, y]) => Math.abs(x * k) * 40 < w * 0.45 && Math.abs(y) * 40 < h * 0.45)) return home;
+  const X = pts.map((p) => p[0]), Y = pts.map((p) => p[1]), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y);
+  return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, scale: Math.min(Math.max(Math.min(w * 0.7 / ((x1 - x0) * k || 1e-9), h * 0.7 / (y1 - y0 || 1e-9), 40), 0.5), 5000) };
+}
+// Weich zurück zu den Kurven, egal wo man gerade ist
+function toGraph() {
+  cancelAnimationFrame(graphGlide);
+  const a = { ...calc.view }, b = graphFit(), t0 = performance.now(), ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320;
+  const go = (t) => {
+    if (!$('#graph-canvas')) return;
+    const p = ms ? Math.min(Math.max((t - t0) / ms, 0), 1) : 1, q = 1 - (1 - p) ** 3;
+    calc.view = p < 1 ? { cx: a.cx + (b.cx - a.cx) * q, cy: a.cy + (b.cy - a.cy) * q, scale: a.scale * (b.scale / a.scale) ** q } : b;
+    graphHover = null; graphSoon();
+    if (p < 1) graphGlide = requestAnimationFrame(go);
+  };
+  graphGlide = requestAnimationFrame(go);
+}
+// Keine Kurve im Bild oder viel zu nah oder zu weit weg: Knopf auf dem Graphen zeigen
+function graphLost() {
+  const fns = graphFns().filter((g) => g && g.fn);
+  if (!fns.length) return false;
+  const v = calc.view, { w, h } = graphSize(), k = gxk(), top = v.cy + h / 2 / v.scale, bot = v.cy - h / 2 / v.scale;
+  const seen = fns.some((g) => { let old = NaN; for (let px = 0; px <= w; px += 2) { const y = g.fn(v.cx + (px - w / 2) / (v.scale * k)); if (y >= bot && y <= top) return true; if (Math.min(old, y) < bot && Math.max(old, y) > top) return true; old = y; } return false; });
+  const z = v.scale / graphFit().scale;
+  return !seen || z > 8 || z < 1 / 8;
+}
+let pageScrolled = -1e9;
+window.addEventListener('scroll', () => { pageScrolled = performance.now(); }, { passive: true });
 function setupGraphEvents(c) {
   const pts = new Map();
-  let last = null, pinch = null, moved = false;
-  c.addEventListener('pointerdown', (e) => { c.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.offsetX, e.offsetY]); last = [e.offsetX, e.offsetY]; moved = false; if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+  let last = null, pinch = null, mid = null, moved = false, gesture = 1;
+  c.addEventListener('pointerdown', (e) => { c.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.offsetX, e.offsetY]); last = [e.offsetX, e.offsetY]; moved = false; if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; } });
   c.addEventListener('pointermove', (e) => {
     if (!pts.has(e.pointerId)) { hoverAt(e.offsetX, e.offsetY); return; }
     pts.set(e.pointerId, [e.offsetX, e.offsetY]);
     if (pts.size === 2) {
       const [a, b] = [...pts.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
-      if (pinch) zoomGraph(d / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = d; moved = true; return;
+      const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      if (pinch > 0 && d > 0) { calc.view.cx -= (m[0] - mid[0]) / (calc.view.scale * gxk()); calc.view.cy += (m[1] - mid[1]) / calc.view.scale; zoomGraph(d / pinch, m[0], m[1]); }
+      pinch = d; mid = m; moved = true; return;
     }
     const dx = e.offsetX - last[0], dy = e.offsetY - last[1];
     if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
     if (moved) { calc.view.cx -= dx / (calc.view.scale * gxk()); calc.view.cy += dy / calc.view.scale; last = [e.offsetX, e.offsetY]; graphHover = null; drawGraph(); }
   });
-  const up = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!moved) hoverAt(e.offsetX, e.offsetY); else renderGraphInfo(); };
+  const up = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (pts.size) { last = [...pts.values()][0]; return; } if (!moved) hoverAt(e.offsetX, e.offsetY); else renderGraphInfo(); };
   c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
   c.addEventListener('pointerleave', () => { if (!pts.size) { graphHover = null; drawGraph(); } });
-  c.addEventListener('wheel', (e) => { e.preventDefault(); zoomGraph(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.offsetX, e.offsetY); }, { passive: false });
+  c.addEventListener('wheel', (e) => {
+    if (!e.ctrlKey && performance.now() - pageScrolled < 200) return;   // die Seite rollt gerade, nicht dazwischenfunken
+    e.preventDefault(); if (e.deltaY) zoomGraph(wheelZoom(e), e.offsetX, e.offsetY);
+  }, { passive: false });
+  // Safari am Mac meldet das Auseinanderziehen auf dem Trackpad so
+  c.addEventListener('gesturestart', (e) => { e.preventDefault(); gesture = 1; });
+  c.addEventListener('gesturechange', (e) => { e.preventDefault(); if (pts.size || !(e.scale > 0)) return; const r = c.getBoundingClientRect(); zoomGraph(e.scale / gesture, e.clientX - r.left, e.clientY - r.top); gesture = e.scale; });
+  c.addEventListener('gestureend', (e) => e.preventDefault());
 }
 function hoverAt(px, py) {
   const { w, h } = graphSize(); const v = calc.view;
@@ -744,6 +817,7 @@ function hoverAt(px, py) {
 function renderGraphInfo() {
   const box = $('#graph-info');
   if (!box) return;
+  const back = $('#graph-back'); if (back) back.hidden = !graphLost();
   const fns = graphFns();
   const v = calc.view, { w } = graphSize();
   const a = v.cx - w / 2 / (v.scale * gxk()), b = v.cx + w / 2 / (v.scale * gxk());

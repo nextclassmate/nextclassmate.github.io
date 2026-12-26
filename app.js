@@ -1622,6 +1622,7 @@ $('#login-profile').school.addEventListener('change', (e) => fillGradeSelect($('
 $('#login-profile').addEventListener('submit', (e) => {
   e.preventDefault();
   const f = e.target;
+  if (!nameErlaubt(f.name.value)) { toast(NAME_GESPERRT); f.name.select(); return; }
   state.profile = { name: f.name.value.trim(), school: f.school.value, grade: Number(f.grade.value), land: f.land.value };
   save();
   enterApp();
@@ -1683,6 +1684,7 @@ async function signIn(username, pw, { newRecovery = false } = {}) {
   }
 }
 async function signUp(username, pw) {
+  if (!nameErlaubt(username)) return loginError(NAME_GESPERRT);
   try {
     const free = await sb('/rest/v1/rpc/username_available', { method: 'POST', body: { name: username } });
     if (free === false) return loginError('Diesen Benutzernamen gibt es schon. Nimm bitte einen anderen.');
@@ -1696,12 +1698,17 @@ async function signUp(username, pw) {
   } catch (e) { loginError(authErrorText(e, 'signup')); }
 }
 // Neuen Wiederherstellungscode erzeugen, nur den Hash speichern, Code einmal anzeigen
-async function showRecovery() {
+async function neuerNotfallCode() {
   const code = makeRecoveryCode();
   try {
     const a = getAuth();
     await sb(`/rest/v1/profiles?id=eq.${a.userId}`, { method: 'PATCH', token: await accessToken(), body: { recovery_hash: await sha256Hex(code.replace(/-/g, '')) }, headers: { Prefer: 'return=minimal' } });
-  } catch (e) { toast('Notfall-Code konnte nicht gespeichert werden'); afterLogin(); return; }
+    return code;
+  } catch (e) { toast('Notfall-Code konnte nicht gespeichert werden'); return ''; }
+}
+async function showRecovery() {
+  const code = await neuerNotfallCode();
+  if (!code) { afterLogin(); return; }
   document.body.classList.add('logged-out'); applyTheme();
   $('#login').hidden = false;
   $('#recovery-code').textContent = code;
@@ -1973,6 +1980,7 @@ async function changeUsername(raw, msg) {
   const fail = (t) => { msg.textContent = t; msg.classList.add('err'); };
   if (!USERNAME_RE.test(nm)) return fail('Der Name braucht 3 bis 20 Zeichen: Buchstaben, Zahlen, _ . -');
   if (nm === a.username) return fail('Das ist schon dein Benutzername.');
+  if (!nameErlaubt(nm)) return fail(NAME_GESPERRT);
   try {
     const res = await sb('/rest/v1/rpc/change_username', { method: 'POST', token: await accessToken(), body: { new_name: nm } });
     if (res === 'taken') return fail('Dieser Name ist leider schon vergeben.');
@@ -2026,7 +2034,10 @@ function fillGradeSelect(select, school, current, emptyText) {
 }
 
 /* ---------- Profil und App-Farbe ---------- */
-$('#p-name').addEventListener('change', (e) => { state.profile = { ...state.profile, name: e.target.value.trim() }; save(); });
+$('#p-name').addEventListener('change', (e) => {
+  if (!nameErlaubt(e.target.value)) { toast(NAME_GESPERRT); e.target.value = state.profile?.name || ''; return; }
+  state.profile = { ...state.profile, name: e.target.value.trim() }; save();
+});
 $('#p-school').addEventListener('change', (e) => { state.profile = { ...state.profile, school: e.target.value }; save(); renderSettings(); });
 $('#p-grade').addEventListener('change', (e) => { state.profile = { ...state.profile, grade: Number(e.target.value) || null }; save(); });
 $('#p-land').addEventListener('change', (e) => setLand(e.target.value));

@@ -1547,6 +1547,11 @@ function loginPanel(id) {
   ['#login-account', '#login-reset', '#login-recovery', '#login-profile'].forEach((p) => { $(p).hidden = p !== id; });
   $('.login-legal').hidden = id === '#login-profile' || id === '#login-recovery';
 }
+// Ein neues Konto entsteht in der gezeichneten Anmeldung (anmeldung.js). Wer die App schon ohne Konto nutzt, wird nicht noch einmal ausgefragt
+function neuesKonto() {
+  if (typeof anmeldung !== 'function' || !accountsOn()) { showLogin(); setLoginMode('signup'); return; }
+  anmeldung(getAuth() ? 'konto' : 'start');
+}
 function setLoginMode(mode) {
   loginMode = mode; $('#login-account').classList.remove('zu');
   const f = $('#login-account');
@@ -1566,7 +1571,7 @@ function setLoginMode(mode) {
   $('#login-account').dataset.mode = mode;
   loginError('');
 }
-$('#login-switch').addEventListener('click', () => setLoginMode(loginMode === 'signup' ? 'login' : 'signup'));
+$('#login-switch').addEventListener('click', () => (loginMode === 'signup' ? setLoginMode('login') : neuesKonto()));
 function loginErrorAction(msg, label, fn) {
   loginError(msg);
   const p = $('#login-account .login-error');
@@ -1628,7 +1633,7 @@ $('#login-profile').addEventListener('submit', (e) => {
   save();
   enterApp();
 });
-$$('.login-seg button').forEach((b) => b.addEventListener('click', () => setLoginMode(b.dataset.mode)));
+$$('.login-seg button').forEach((b) => b.addEventListener('click', () => (b.dataset.mode === 'signup' ? neuesKonto() : setLoginMode('login'))));
 $('#login-local').addEventListener('click', () => {
   setAuth({ mode: 'local', at: new Date().toISOString() });
   afterLogin();
@@ -1931,7 +1936,7 @@ function refreshAccountCard() {
       ? 'Verknüpfe ein Konto, dann sind deine Daten auf Handy, Tablet und Computer gleich, und nichts geht verloren, wenn du das Gerät wechselst.'
       : 'Deine Daten sind nur auf diesem Gerät gespeichert. Konten kommen bald.';
     box.replaceChildren(...[
-      accountsOn() && btn('Konto verknüpfen', () => { showLogin(); setLoginMode('signup'); }, 'btn primary'),
+      accountsOn() && btn('Konto verknüpfen', neuesKonto, 'btn primary'),
       accountsOn() && btn('Mit bestehendem Konto anmelden', () => { showLogin(); setLoginMode('login'); }),
       btn('Abmelden', () => { setAuth(null); ClassStore.online = false; ClassStore.loaded = false; state.klasse.cls = null; state.klasse.posts = []; state.klasse.members = []; save(); showLogin(); toast('Abgemeldet. Deine Daten bleiben auf diesem Gerät.'); }),
     ].filter(Boolean));
@@ -3803,7 +3808,7 @@ function renderKlasse() {
       el('div', {}, el('h2', {}, 'Zusammen schafft man mehr'),
         el('ul', {}, vorteil('message-circle', 'Klassenchat', 'Fragen stellen und Fotos von der Tafel teilen'), vorteil('notebook-pen', 'Hausaufgaben teilen', 'Einer trägt sie ein, alle haben sie'), vorteil('calendar-check', 'Tests und Ausfälle', 'Niemand verpasst mehr etwas')),
         el('div', { class: 'kl-btns' },
-          el('button', { class: 'btn primary', onclick: () => { showLogin(); setLoginMode('signup'); } }, 'Konto erstellen'),
+          el('button', { class: 'btn primary', onclick: neuesKonto }, 'Konto erstellen'),
           el('button', { class: 'btn', onclick: () => { showLogin(); setLoginMode('login'); } }, 'Ich habe schon ein Konto')),
         el('p', { class: 'muted small' }, 'Damit deine Mitschüler wissen, wer etwas schreibt. Nur Benutzername und Passwort, keine E-Mail.'))));
     return;

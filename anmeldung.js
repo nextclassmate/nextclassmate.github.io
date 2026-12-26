@@ -3,12 +3,15 @@
    Alle Angaben außer dem Alter sind freiwillig und bleiben auf dem Gerät. Ein Konto gibt es ab 16, Jüngere sind nach „Passt“ fertig.
    Fehlt diese Datei, erscheint die einfache Altersfrage aus index.html. Aussehen in anmeldung.css, Karte in anmeldung-karte.js, Namensfilter in namen.js. */
 'use strict';
-(function anmeldung() {
-  if (localStorage.getItem(AGE_KEY)) return;
+// ab: Seite, mit der es losgeht, wenn jemand auf „Neu hier“ oder „Konto erstellen“ tippt. Ohne Angabe: der erste Besuch
+function anmeldung(ab = '') {
+  // Wer das Alter schon gesagt hat, wird nicht noch einmal gefragt. Wer hier schon ein Konto hatte, landet zuerst beim Anmelden
+  const ALTER = localStorage.getItem(AGE_KEY);
+  if (document.querySelector('.anm:not(.zu)') || (!ab && ALTER && (getAuth() || localStorage.getItem('schulplaner.hadAccount')))) return;
   const B = '#327fbe', Y = '#ffd23f', K = '#07080c', W = '#fff', G = '#111214', PI = Math.PI;
   const RUHIG = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Wer über einen Link auf ein bestimmtes Thema kommt, will dorthin: Dann bleibt es bei der Altersfrage
-  const DIREKT = startHash.length > 1 && startHash !== '#today';
+  const DIREKT = !ab && !ALTER && startHash.length > 1 && startHash !== '#today';
 
   /* ---------- Rechenhilfen ---------- */
   const klemm = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), von = (t, a, b) => klemm((t - a) / (b - a)), misch = (a, b, p) => a + (b - a) * p;
@@ -22,7 +25,7 @@
   const wurf = (a, b, p, hoch = 50) => [misch(a[0], b[0], p), misch(a[1], b[1], p) - Math.sin(p * PI) * hoch, misch(a[2], b[2], p)];
 
   /* ---------- Angaben ---------- */
-  const a = { alter: '', name: '', schule: '', klasse: 0, land: '', fach: '', datum: '', min: 0, user: '', pw: '', code: '' };
+  const a = { alter: ALTER || '', name: '', schule: '', klasse: 0, land: '', fach: '', datum: '', min: 0, user: '', pw: '', code: '' };
   const heute = todayIso(), tageBis = (d) => Math.round((new Date(`${d}T12:00`) - new Date(`${heute}T12:00`)) / 864e5), tage = (n) => `${n} ${n === 1 ? 'Tag' : 'Tage'}`;
   function ferien() {
     if (!a.land || a.schule === 'Uni / Hochschule') return null;
@@ -142,7 +145,7 @@
 
   const SEITEN = {
     start: () => [['NextClassmate', el('p', {}, 'Morgen Test?', el('br'), 'In 15 Minuten vorbereitet.')],
-      [weiter('Los geht’s'), link('Ich bin 16 oder älter und habe schon ein Konto', () => { zu(() => alterGesagt('ok', true)); }),
+      [weiter('Los geht’s'), ALTER === 'under' ? '' : link(ALTER ? 'Ich habe schon ein Konto' : 'Ich bin 16 oder älter und habe schon ein Konto', () => { zu(() => { alterGesagt('ok', true); $('#login').scrollTop = 0; }); }),
         el('p', { class: 'an-recht' }, el('a', { href: 'rechtliches.html#impressum' }, 'Impressum'), ' · ', el('a', { href: 'rechtliches.html#datenschutz' }, 'Datenschutz'), ' · ', el('a', { href: 'rechtliches.html#nutzung' }, 'Nutzung'), ' · ', el('a', { href: 'umzug.html' }, 'Alte Daten holen'))]],
     alter: () => [['Wie alt bist du?', el('p', {}, 'Davon hängt ab, wo deine Daten gespeichert werden.'), wahl([['under', 'Unter 16'], ['ok', '16 oder älter']], a.alter, '', (x) => { a.alter = x; gewaehlt(DIREKT ? () => zu(fertig) : vor); })], []],
     name: () => { const knopf = weiter('Weiter', { disabled: !a.name.trim() });
@@ -176,8 +179,8 @@
 
   /* ---------- Ablauf ---------- */
   const FOLGE = ['start', 'alter', 'name', 'schule', 'klasse', 'land', 'fach', 'datum', 'fokus', 'fertig', 'konto', 'user', 'pw', 'code'];
-  const FRAGEN = FOLGE.filter((k) => !S[k].voll);
-  const dabei = (k) => !(k === 'klasse' && !a.schule) && !(k === 'land' && a.schule === 'Uni / Hochschule') && !(k === 'datum' && (!a.fach || a.fach === 'Kein Test'));
+  const FRAGEN = FOLGE.filter((k) => !S[k].voll && !(k === 'alter' && ALTER));
+  const dabei = (k) => !(k === 'alter' && ALTER) && !(k === 'klasse' && !a.schule) && !(k === 'land' && a.schule === 'Uni / Hochschule') && !(k === 'datum' && (!a.fach || a.fach === 'Kein Test'));
   let seite = 'start', s = S.start, anfang = 0, wahlZeit = -1, alt = null, wechsel = 0, letzterBall = [0, 0, 20], letzterOrt = null, raf = 0, sperre = false, gespeichert = false;
   const jetzt = () => performance.now() / 1000;
   const nachbar = (r) => { let i = FOLGE.indexOf(seite) + r; while (FOLGE[i] && !dabei(FOLGE[i])) i += r; return FOLGE[i]; };
@@ -219,7 +222,7 @@
     $('#recovery-code').textContent = a.code; vor(); // „Als Bild“ und „Kopieren“ benutzen die Knöpfe der alten Seite
   }
   function speichern() {
-    if (!gespeichert) { localStorage.setItem(AGE_KEY, a.alter); ohneKonto(); gespeichert = true; }
+    if (!gespeichert) { localStorage.setItem(AGE_KEY, a.alter); if (!getAuth()) ohneKonto(); gespeichert = true; }
     if (DIREKT) return;
     const p = { ...state.profile }; if (a.name) p.name = a.name; if (a.schule) p.school = a.schule; if (a.klasse) p.grade = a.klasse; if (a.land) p.land = a.land; state.profile = p;
     if (a.datum && a.fach) { ensureSubject(a.fach); state.events.push({ id: uid(), type: 'test', title: '', subject: a.fach, date: a.datum, note: '' }); }
@@ -288,7 +291,8 @@
   const wach = () => { if (RUHIG) requestAnimationFrame(male); else if (!raf) raf = requestAnimationFrame(male); };
   if (RUHIG) { addEventListener('resize', wach); }
 
-  $('#age-gate').hidden = true; geh('start'); document.body.append(box); wach();
+  document.body.classList.add('age-check'); $('#age-gate').hidden = true; geh(ab || 'start'); document.body.append(box); wach();
   $('meta[name="theme-color"]')?.setAttribute('content', K);
   document.fonts?.load('100px "Patrick Hand"', 'Mia').then(wach, () => {});
-})();
+}
+anmeldung();

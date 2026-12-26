@@ -479,6 +479,7 @@ function applyTheme() {
   document.documentElement.classList.toggle('nacht', heute);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   document.documentElement.dataset.accent = state.settings.accent || 'tinte';
+  farbenSetzen(heute ? 'nacht' : dark ? 'dunkel' : 'hell');
   document.documentElement.classList.toggle('gross', !!state.settings.gross);
   tagLeiste();
 }
@@ -790,8 +791,9 @@ function renderSettings() {
   $('#p-grade-label').textContent = fillGradeSelect($('#p-grade'), state.profile?.school, state.profile?.grade, '–').label;
   $('#p-land').value = state.profile?.land || '';
   $('#p-city').value = state.profile?.weatherPlace?.name || '';
-  $$('#accent-picker button').forEach((b) => {
-    b.classList.toggle('active', b.dataset.accent === (state.settings.accent || 'tinte'));
+  farbenKnopf();
+  $$('#accent-picker [data-accent]').forEach((b) => {
+    b.classList.toggle('active', !farbeEigen() && b.dataset.accent === (state.settings.accent || 'tinte'));
     const locked = !hatFarbe(b.dataset.accent);
     b.hidden = !accentZeigen(b.dataset.accent);
     b.classList.toggle('locked', locked);
@@ -2028,10 +2030,11 @@ $('#p-name').addEventListener('change', (e) => { state.profile = { ...state.prof
 $('#p-school').addEventListener('change', (e) => { state.profile = { ...state.profile, school: e.target.value }; save(); renderSettings(); });
 $('#p-grade').addEventListener('change', (e) => { state.profile = { ...state.profile, grade: Number(e.target.value) || null }; save(); });
 $('#p-land').addEventListener('change', (e) => setLand(e.target.value));
-$$('#accent-picker button').forEach((b) => b.addEventListener('click', () => {
+$('#farbe-eigen').addEventListener('click', () => farbenAuf());
+$$('#accent-picker [data-accent]').forEach((b) => b.addEventListener('click', () => {
   const a = b.dataset.accent;
   if (!hatFarbe(a)) { buyAccent(a); return; }
-  state.settings.accent = a;
+  state.settings.accent = a; delete state.settings.eigen;
   save(); applyTheme(); renderSettings();
 }));
 

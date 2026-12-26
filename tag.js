@@ -96,5 +96,5 @@ function renderHero(now, aufgaben) {
 // Die Browserleiste hat die Farbe der Seite darunter
 function tagLeiste() {
   const dunkel = document.documentElement.dataset.theme === 'dark';
-  $('meta[name="theme-color"]').setAttribute('content', document.documentElement.classList.contains('nacht') ? '#07080c' : dunkel ? '#111214' : '#f5f6f7');
+  $('meta[name="theme-color"]').setAttribute('content', document.documentElement.style.getPropertyValue('--bg') || (document.documentElement.classList.contains('nacht') ? '#07080c' : dunkel ? '#111214' : '#f5f6f7'));
 }

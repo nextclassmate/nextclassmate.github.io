@@ -2118,6 +2118,7 @@ function renderGrades() {
         el('p', { class: 'ring-zahl' }, `${allGrades.length} ${allGrades.length === 1 ? 'Note' : 'Noten'} in ${withAvg.length} von ${subjects.length} Fächern`))),
   ].filter(Boolean));
   $('#grades-hero').hidden = !allGrades.length;
+  if (typeof npZeigen === 'function') npZeigen(); // Was wäre wenn, Ziel und Bericht (noten-plus.js)
   if (!subjects.length) {
     $('#grades-list').replaceChildren(gradeStart());
     return;
@@ -2184,6 +2185,7 @@ function renderGradeDialog() {
   $('#gw-m').textContent = `${100 - w} %`;
   $('#g-weight-reset').hidden = state.gradeSettings.perSubject?.[gradeSubject] == null;
   setupCalc();
+  if (typeof npImFach === 'function') npImFach(gradeSubject);
 }
 function addGrade(v) {
   const f = $('form', dlgGrades);

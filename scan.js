@@ -763,7 +763,7 @@ const dlgImport = $('#dlg-import');
 let importDeck = null, importScan = false;
 // Ein Scan im Monat ist gratis. Gezählt wird erst, wenn die gelesenen Karten gespeichert sind
 const SCAN_FREI = 'schulplaner.scanfrei';
-const scanBenutzt = () => MIT_PREMIUM && localStorage.getItem(SCAN_FREI) === todayIso().slice(0, 7);
+const scanBenutzt = () => MIT_PREMIUM && !hatPremium() && localStorage.getItem(SCAN_FREI) === todayIso().slice(0, 7);
 function importStep(step) {
   $('#imp-start').hidden = step !== 'start';
   $('#imp-paste').hidden = step !== 'paste';
@@ -789,7 +789,7 @@ function openImport(deck) {
   $('#imp-back-h').textContent = deck.back || 'Rückseite';
   $('#imp-cols').hidden = true; $('#imp-more-photo').hidden = true;
   importScan = false;
-  if (MIT_PREMIUM) $('#imp-photo-btn small').textContent = scanBenutzt() ? 'Für diesen Monat benutzt' : 'Gedruckte Liste oder Buchseite, 1 Mal im Monat gratis';
+  if (MIT_PREMIUM) $('#imp-photo-btn small').textContent = hatPremium() ? 'Gedruckte Liste oder Buchseite' : scanBenutzt() ? 'Für diesen Monat benutzt' : 'Gedruckte Liste oder Buchseite, 1 Mal im Monat gratis';
   importStep('start');
   dlgImport.showModal();
 }

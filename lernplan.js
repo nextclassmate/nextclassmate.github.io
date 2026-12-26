@@ -81,7 +81,7 @@ function lpHaken(a) {
 }
 // Antippen führt gleich zum passenden Lernzettel oder zu seinen Aufgaben
 function lpAuf(a) {
-  if (a.art === 'wdh' && fachOf(a.e.subject)) schnellWahl(fachOf(a.e.subject));
+  if (a.art === 'wdh' && fachOf(a.e.subject)) abAusTest(a.e); // dafür ist „Morgen Test?“ da
   else if (a.z) themaAuf(a.z, a.art === 'ueben' ? (a.z.n ? 'aufgaben' : a.z.c > 3 ? 'quiz' : 'lernen') : 'lernen');
   else viewTest(a.e);
 }

@@ -113,7 +113,7 @@ function renderLerntyp() {
 function ltKarte() {
   const x = ltLaden();
   return el('a', { class: 'w-lernen', href: '#lerntyp', onclick: (e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); showView('lerntyp'); } },
-    biBild('lerntyp', 'klein'),
+    el('span', { class: 'fz', style: '--c:var(--accent)', 'aria-hidden': 'true' }, uiIcon('compass')),
     el('span', {}, el('b', {}, x ? `Du bist ein ${LT_TYPEN[x.typ].n}` : 'Wie lernst du?'), el('small', {}, x ? 'Ergebnis und Tipps ansehen' : 'Finde in zwei Minuten deinen Typ heraus')), uiIcon('chevron-right', 'ui-chev'));
 }
 S_ORTE.push(['Wie lernst du?', 'compass', 'lerntyp', 'lerntyp lerntypen test typ visuell auditiv lerner gewohnheiten']);

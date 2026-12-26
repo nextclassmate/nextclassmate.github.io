@@ -111,6 +111,15 @@ ul{list-style:none}
 .k td+td,.k th+th{text-align:right;font-variant-numeric:tabular-nums}
 .hinweis{color:#e2ded6;font-size:14px;max-width:75ch;margin-top:14px}
 
+.schritte{padding-left:22px;margin:12px 0 0;display:grid;gap:14px;max-width:68ch}
+.schritte a{color:#a9c6ff}
+.knopf{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:10px;padding:0 18px;border-radius:14px;background:#fff;color:#1d1c1a;font-weight:700}
+.knopf:disabled{opacity:.6}
+.knopf.still{background:#ffffff1c;color:var(--hell)}
+.k [role=status]:not(:empty){margin-top:14px}
+
+.k+div{margin-top:14px}
+
 /* Dock */
 .dock{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:12px;padding:8px;border-radius:99px;background:#3b3936f2;border:1px solid #ffffff24;box-shadow:0 14px 44px #0007;max-width:calc(100vw - 16px)}
 .dock nav{display:flex;gap:9px}
@@ -134,7 +143,8 @@ ul{list-style:none}
   .kopf-rechts{display:contents}
   .zeitraum{order:3;width:100%}.zeitraum button{flex:1;padding:0 4px;min-height:42px}
   .kacheln,.zwei{grid-template-columns:1fr}.k{min-height:240px}
-  .dock{gap:0;width:max-content}.dock nav{gap:10px}
+  .dock{gap:0;width:max-content}.dock nav{gap:6px}.dock button{width:44px;height:44px}
   .live{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:360px){.dock nav{gap:5px}.dock button{width:36px;height:36px}}

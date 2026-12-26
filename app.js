@@ -2115,6 +2115,7 @@ function renderGrades() {
         el('p', { class: 'ring-zahl' }, `${allGrades.length} ${allGrades.length === 1 ? 'Note' : 'Noten'} in ${withAvg.length} von ${subjects.length} Fächern`))),
   ].filter(Boolean));
   $('#grades-hero').hidden = !allGrades.length;
+  if (typeof npZeigen === 'function') npZeigen(); // Was wäre wenn, Ziel und Bericht (noten-plus.js)
   if (!subjects.length) {
     $('#grades-list').replaceChildren(gradeStart());
     return;
@@ -2181,6 +2182,7 @@ function renderGradeDialog() {
   $('#gw-m').textContent = `${100 - w} %`;
   $('#g-weight-reset').hidden = state.gradeSettings.perSubject?.[gradeSubject] == null;
   setupCalc();
+  if (typeof npImFach === 'function') npImFach(gradeSubject);
 }
 function addGrade(v) {
   const f = $('form', dlgGrades);
@@ -4213,7 +4215,7 @@ function ownedCharts() {
 }
 let chartPreview = null;
 // Diese Diagramme gehören zu Premium: Antippen zeigt ein ausgegrautes Beispiel. Die Noten selbst bleiben unberührt
-const chartPremium = (id) => MIT_PREMIUM && ['bubbles', 'timeline'].includes(id);
+const chartPremium = (id) => MIT_PREMIUM && !hatPremium() && ['bubbles', 'timeline'].includes(id);
 function chartBeispiel() {
   const reihe = { Mathe: [4, 3, 3, 2, 2], Deutsch: [2, 3, 2, 2, 1], Englisch: [3, 2, 1, 2, 1], Bio: [2, 1, 2, 1, 1], Geschichte: [5, 4, 4, 3, 3] };
   return Object.entries(reihe).map(([name, werte], n) => ({ name, avg: mean(werte), count: werte.length, grades: werte.map((v, i) => ({ value: String(v), scale: 'noten', kind: 'schriftlich', date: `2026-${['09-08', '09-29', '10-20', '11-17', '12-08'][i].replace(/\d$/, (z) => String((Number(z) + n) % 10))}` })) }));

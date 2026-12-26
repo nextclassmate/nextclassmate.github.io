@@ -497,7 +497,7 @@ const navGroup = (name) => ['today', 'ki'].includes(name) ? name : NAV_PLAN.incl
 const NAV_ZURUECK = { settings: 'today', calc: 'werkzeuge', fokus: 'werkzeuge', font: 'werkzeuge', spiele: 'werkzeuge', klasse: 'settings', rewards: 'settings' };
 // Frühere und ausgeblendete Seiten: Alte Links führen an die passende Stelle
 const navZiel = (name) => name === 'events' ? 'homework' : name === 'profil' || (name === 'rewards' && !MIT_LOHN) ? 'settings' : (name === 'klasse' && !MIT_KLASSE) || (name === 'ki' && !MIT_KI) ? 'today' : name;
-const isPractice = (name) => ['tages', 'probieren', 'lerntyp', 'schnell'].includes(name);
+const isPractice = (name) => ['tages', 'probieren', 'lerntyp', 'schnell', 'lernplan', 'rekorde', 'spick'].includes(name);
 let navReady = false; // erst nach dem Start wandern Seitenwechsel in den Verlauf, damit „Zurück“ funktioniert
 const viewHash = (name) => `#${name === 'schnell' && typeof schnellHash === 'function' ? schnellHash() : name === 'wissen' && typeof wissenHash === 'function' ? wissenHash() : name === 'probieren' && typeof probierenHash === 'function' ? probierenHash() : name}`;
 function showView(name) {
@@ -625,6 +625,9 @@ function render() {
   if (currentView === 'ki' && typeof renderKi === 'function') renderKi();
   if (currentView === 'schnell' && typeof renderSchnell === 'function') schnellZeigen();
   if (currentView === 'lerntyp' && typeof renderLerntyp === 'function') renderLerntyp();
+  if (currentView === 'lernplan' && typeof renderLernplan === 'function') renderLernplan();
+  if (currentView === 'rekorde' && typeof renderRekorde === 'function') renderRekorde();
+  if (currentView === 'spick' && typeof renderSpick === 'function') renderSpick();
   if (currentView === 'klasse') renderKlasse();
   if (currentView === 'calc' && typeof renderCalc === 'function') renderCalc();
   if (currentView === 'music' && typeof renderMusic === 'function') renderMusic();
@@ -3270,8 +3273,8 @@ function track(kind, n = 1) {
   const d = todayIso();
   const day = state.stats[d] || (state.stats[d] = {});
   day[kind] = (day[kind] || 0) + n;
-  // nur die letzten 60 Tage behalten
-  const limit = iso(addDays(new Date(), -60));
+  // Etwas mehr als ein Jahr behalten, damit die Lern-Rekorde das ganze Schuljahr zeigen können
+  const limit = iso(addDays(new Date(), -400));
   Object.keys(state.stats).forEach((k) => { if (k < limit) delete state.stats[k]; });
 }
 const LEARN_KINDS = ['cards', 'quiz', 'plan', 'focus'];

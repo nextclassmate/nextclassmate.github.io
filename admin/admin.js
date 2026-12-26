@@ -363,7 +363,7 @@ let widgetSkript = '', widgetText = '';
 async function widgetNeu(knopf) {
   knopf.disabled = true; widgetText = '';
   try {
-    const vorlage = await fetch('widget.js?v=1').then((r) => { if (!r.ok) throw new ServerFehler(r.status); return r.text(); });
+    const vorlage = await fetch('widget.js?v=2').then((r) => { if (!r.ok) throw new ServerFehler(r.status); return r.text(); });
     const schluessel = await server('/rest/v1/rpc/admin_widget_schluessel', { an: true }, await zugang());
     widgetSkript = vorlage.replace('%SERVER%', CFG.supabaseUrl).replace('%OEFFENTLICH%', CFG.supabaseAnonKey).replace('%SCHLUESSEL%', schluessel);
     daten.widget = new Date().toISOString();

@@ -72,25 +72,29 @@ function mittel(wo, d, breite) {
   bild.imageSize = new Size(b, 84);
   text(r, `Stand ${uhr(d.stand)}`, 10, '#ffffff').textOpacity = 0.8;
 }
-function kachel(wo, breite, farbe, schrift, titel, wert, unter) {
-  const k = wo.addStack(); k.layoutVertically(); k.size = new Size(breite, 82); k.backgroundColor = new Color(farbe); k.cornerRadius = 16; k.setPadding(10, 12, 10, 12);
+// Ist der Homebildschirm auf „Transparent“ oder „Getönt“ gestellt, nimmt iOS den Hintergrund vom Widget weg und malt
+// alles andere weiß, nur die Deckkraft bleibt. Kacheln dürfen deshalb nur ganz schwach gefüllt sein, sonst
+// verschwindet die Schrift darin. Farbe steckt im Hintergrund und in den Zahlen.
+const GLAS = new Color('#ffffff', 0.13);
+function kachel(wo, breite, farbe, titel, wert, unter) {
+  const k = wo.addStack(); k.layoutVertically(); k.size = new Size(breite, 82); k.backgroundColor = GLAS; k.cornerRadius = 16; k.setPadding(10, 12, 10, 12);
   const zeile = (...a) => { const z = k.addStack(); text(z, ...a); z.addSpacer(); };
-  zeile(titel, 12, schrift, true); zeile(wert, 25, schrift, true); zeile(unter, 11, schrift);
+  zeile(titel, 12, '#ffffff', true); zeile(wert, 25, farbe, true); zeile(unter, 11, '#ffffff');
 }
 function gross(w, d) {
   const B = 306;
-  w.backgroundGradient = verlauf('#57534d', '#33312e'); w.setPadding(16, 16, 16, 16);
-  const o = w.addStack(); o.layoutVertically(); o.size = new Size(B, 146); o.backgroundGradient = verlauf('#8b1a72', '#64124f'); o.cornerRadius = 18; o.setPadding(12, 14, 12, 14);
+  w.backgroundGradient = verlauf('#8b1a72', '#3a0d3f'); w.setPadding(16, 16, 16, 16);
+  const o = w.addStack(); o.layoutVertically(); o.size = new Size(B, 146); o.backgroundColor = GLAS; o.cornerRadius = 18; o.setPadding(12, 14, 12, 14);
   mittel(o, d, B - 28);
   w.addSpacer(8);
   const reihe = () => { const r = w.addStack(); r.spacing = 8; return r; }, b = (B - 8) / 2;
   let r = reihe();
-  kachel(r, b, '#94b8ff', '#0e1c42', 'Kommen wieder', prozent(d.wieder), 'nach einer Woche');
-  kachel(r, b, '#1d4837', '#f0fbf4', 'Premium', d.premium, 'wollen Bescheid');
+  kachel(r, b, '#bcd2ff', 'Kommen wieder', prozent(d.wieder), 'nach einer Woche');
+  kachel(r, b, '#a5efc4', 'Premium', d.premium, 'wollen Bescheid');
   w.addSpacer(8);
   r = reihe();
-  kachel(r, b, '#f7a73e', '#381a02', 'Feedback', d.feedback, 'in 7 Tagen');
-  kachel(r, b, '#221c2b', '#ffffff', 'Fehler', d.fehler, 'in 7 Tagen');
+  kachel(r, b, '#ffd08a', 'Feedback', d.feedback, 'in 7 Tagen');
+  kachel(r, b, '#ffb9c4', 'Fehler', d.fehler, 'in 7 Tagen');
 }
 function sperrbildschirm(w, d, art) {
   w.addAccessoryWidgetBackground = art === 'accessoryCircular';

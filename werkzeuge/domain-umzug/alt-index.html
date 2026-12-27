@@ -79,6 +79,8 @@
   <section id="fertig" hidden>
     <p>Deine Daten sind an der neuen Adresse. Du kannst diesen Tab schließen.</p>
     <a class="btn" id="weiter" href="https://{{DOMAIN}}/">NextClassmate öffnen</a>
+    <p class="muted" id="kopie">In diesem Browser liegt noch eine Kopie deiner Daten unter der alten Adresse. Sieh erst in der neuen App nach, ob alles da ist. Dann kannst du die Kopie löschen.</p>
+    <button class="btn second" id="loeschen">Alte Kopie löschen</button>
   </section>
 
   <details id="hand">
@@ -155,6 +157,12 @@ function umzugZeigen() {
       $('browser').hidden = $('hand').hidden = true;
       $('fertig').hidden = false;
     }
+  });
+
+  $('loeschen').addEventListener('click', () => {
+    Object.keys(localStorage).filter((k) => k.startsWith('schulplaner.')).forEach((k) => localStorage.removeItem(k));
+    $('loeschen').hidden = true;
+    $('kopie').textContent = 'Die alte Kopie ist gelöscht.';
   });
 
   async function umzugscode() {

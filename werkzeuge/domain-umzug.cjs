@@ -36,12 +36,12 @@ for (const f of alle(app).filter(text)) aendere(f, (t) => {
   return mail ? t.replaceAll('moldoc.kontakt@icloud.com', mail) : t;
 });
 aendere(path.join(app, 'app.js'), (t) => eins(t, "location.hostname === 'leopoldbeuer-code.github.io'", "location.hostname.endsWith('.github.io')", 'app.js'));
-aendere(path.join(app, 'umzug.html'), (t) => {
-  t = eins(t, 'href="https://leopoldbeuer-code.github.io/Schul-/"', `href="https://${ALT}/?umzug=1"`, 'umzug.html');
-  t = eins(t, "const ALT = 'https://leopoldbeuer-code.github.io';", `const ALT = ['https://${ALT}', 'https://leopoldbeuer-code.github.io'];`, 'umzug.html');
-  t = eins(t, 'e.origin !== ALT', '!ALT.includes(e.origin)', 'umzug.html');
-  t = eins(t, "von.postMessage({ typ: 'nc-umzug-fertig' }, ALT)", "von.postMessage({ typ: 'nc-umzug-fertig' }, e.origin)", 'umzug.html');
-  return eins(t, "von.postMessage({ typ: 'nc-umzug-bereit' }, ALT)", "ALT.forEach((a) => von.postMessage({ typ: 'nc-umzug-bereit' }, a))", 'umzug.html');
+aendere(path.join(app, 'umzug.html'), (t) => eins(t, 'href="https://leopoldbeuer-code.github.io/Schul-/"', `href="https://${ALT}/?umzug=1"`, 'umzug.html'));
+aendere(path.join(app, 'umzug.js'), (t) => {
+  t = eins(t, "const ALT = 'https://leopoldbeuer-code.github.io';", `const ALT = ['https://${ALT}', 'https://leopoldbeuer-code.github.io'];`, 'umzug.js');
+  t = eins(t, 'e.origin !== ALT', '!ALT.includes(e.origin)', 'umzug.js');
+  t = eins(t, "von.postMessage({ typ: 'nc-umzug-fertig' }, ALT)", "von.postMessage({ typ: 'nc-umzug-fertig' }, e.origin)", 'umzug.js');
+  return eins(t, "von.postMessage({ typ: 'nc-umzug-bereit' }, ALT)", "ALT.forEach((a) => von.postMessage({ typ: 'nc-umzug-bereit' }, a))", 'umzug.js');
 });
 aendere(path.join(app, 'rechtliches.html'), (t) => eins(t, 'NextClassmate ist von leopoldbeuer-code.github.io/Schul-/ nach', `NextClassmate ist von ${ALT} (und davor leopoldbeuer-code.github.io/Schul-/) nach`, 'rechtliches.html')
   .replace('Die alte Adresse leitet hierher weiter.', 'Die alten Adressen leiten hierher weiter.'));
@@ -86,4 +86,4 @@ if (schul) {
 }
 
 const rest = alle(app).filter(text).flatMap((f) => fs.readFileSync(f, 'utf8').split('\n').flatMap((z, i) => (z.includes(ALT) ? [`${path.relative(app, f)}:${i + 1}`] : [])));
-console.log(`Fertig: ${aus}\nAlte Adresse steht in der App noch hier (gewollt nur umzug.html und rechtliches.html): ${rest.join(', ')}`);
+console.log(`Fertig: ${aus}\nAlte Adresse steht in der App noch hier (gewollt nur umzug.html, umzug.js und rechtliches.html): ${rest.join(', ')}`);

@@ -98,7 +98,7 @@ function thQuiz(box, a, { mehr = [], fertig }) {
       if (!thBelohnt.has(key) && ok >= liste.length / 2) { thBelohnt.add(key); earn(5, 'Quiz geschafft', null); }
       box.replaceChildren(...[el('div', { class: 'th-quiz' }, ergebnisRing(ok, liste.length), el('h2', {}, `${ok} von ${liste.length} richtig`),
         el('p', {}, ok === liste.length ? 'Alles gewusst. Wiederhole das Thema in ein paar Tagen noch einmal.' : falsch.length === 1 ? 'Eine Frage lohnt sich noch einmal.' : `${falsch.length} Fragen lohnen sich noch einmal.`),
-        el('div', { class: 'nc-btns' }, falsch.length > 0 && el('button', { class: 'btn primary', onclick: () => { const s = new Set(falsch.map((y) => y.q)); los(thFragen(a).filter((y) => s.has(y.q))); } }, 'Fehler wiederholen'), el('button', { class: 'btn', onclick: () => los(thFragen(a)) }, 'Neue Runde'))),
+        el('div', { class: 'nc-btns' }, falsch.length > 0 && el('button', { class: 'btn primary', onclick: () => { const s = new Set(falsch.map((y) => y.q)); los(thFragen(a).filter((y) => s.has(y.q))); } }, 'Fehler wiederholen'), el('button', { class: 'btn', onclick: () => los(thFragen(a)) }, 'Neue Runde')), nicoFazit(ok, liste.length)),
       fertig(), mehr.length > 0 && wHead('Mehr Quizze dazu'), mehr.length > 0 && el('div', { class: 'ui-group' }, mehr.map(enZeile))].filter(Boolean));
       return;
     }
@@ -107,10 +107,11 @@ function thQuiz(box, a, { mehr = [], fertig }) {
       const gut = t === f.x; if (gut) ok++; else falsch.push(f);
       antworten.forEach((b, i) => { b.disabled = true; if (f.w[i] === f.x) b.classList.add('richtig'); }); if (!gut) e.currentTarget.classList.add('falsch');
       weiter.replaceChildren(el('b', {}, gut ? 'Richtig' : 'Leider falsch, die richtige Antwort ist grün.'), el('button', { class: 'btn primary', onclick: () => { n++; zeichnen(); } }, n + 1 < liste.length ? 'Weiter' : 'Ergebnis'));
+      nicoAntwort(box, gut);
       weiter.lastChild.focus({ preventScroll: true }); weiter.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     } }, wInline(t)));
     box.replaceChildren(el('div', { class: 'th-quiz' }, el('p', { class: 'w-meta' }, `Frage ${n + 1} von ${liste.length}`), el('div', { class: 'ui-bar' }, el('i', { style: `width:${100 * n / liste.length}%` })),
-      el('h2', {}, wInline(f.q)), el('div', { class: 'th-antworten' }, antworten), weiter),
+      el('h2', {}, wInline(f.q)), el('div', { class: 'th-antworten' }, antworten), weiter, nicoDabei(!n)),
     ...(mehr.length ? [wHead('Mehr Quizze dazu'), el('div', { class: 'ui-group' }, mehr.map(enZeile))] : []));
   };
   zeichnen();

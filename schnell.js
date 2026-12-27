@@ -124,7 +124,7 @@ function snLesen() {
   return [sn.ab ? abKopf((sn.n + 1) / t.length * 0.5) : snSchritte((sn.n + 1) / t.length), el('p', { class: 'sn-meta' }, el('span', {}, !sn.ab ? sn.a.titel : t.length > 1 ? `Abschnitt ${sn.n + 1} von ${t.length}` : 'Kurzfassung'), el('span', {}, `Noch etwa ${snRest()} Min.`)), body,
     el('div', { class: 'sn-fuss' }, sn.n > 0 && el('button', { type: 'button', class: 'btn', 'aria-label': 'Voriger Abschnitt', onclick: () => geh(-1) }, uiIcon('chevron-left')),
       el('button', { type: 'button', class: 'btn primary', onclick: () => geh(1) }, sn.n + 1 < t.length ? 'Weiter' : 'Jetzt üben')),
-    sn.n + 1 < t.length && el('button', { type: 'button', class: 'nc-link sn-skip', onclick: () => geh(t.length - sn.n) }, 'Kenne ich schon, direkt üben')];
+    sn.n + 1 < t.length && el('button', { type: 'button', class: 'nc-link sn-skip', onclick: () => geh(t.length - sn.n) }, 'Kenne ich schon, direkt üben'), nicoKommentar('liest', sn.n ? '' : 'Ich lese mit.', { weg: !sn.n })];
 }
 
 /* ---------- 3. Üben: Fragen und Aufgaben, Falsches kommt am Ende noch einmal ---------- */
@@ -140,25 +140,26 @@ function snAntwort(x, gut) {
 }
 function snUeben() {
   if (!sn.liste) { sn.liste = sn.ab ? abListe(sn.ab) : snListe(); sn.erg = []; sn.n = 0; }
-  const x = sn.liste[sn.n], weiter = el('div', { class: 'th-weiter', 'aria-live': 'polite' });
-  const naechste = () => { sn.n++; if (sn.n >= sn.liste.length) snFertig(); renderSchnell(true); };
+  const x = sn.liste[sn.n], nico = nicoDabei(!sn.n, sn.zuletzt), weiter = el('div', { class: 'th-weiter', 'aria-live': 'polite' });
+  const naechste = (gut = null) => { sn.n++; sn.zuletzt = gut; if (sn.n >= sn.liste.length) snFertig(); renderSchnell(true); };
   const check = sn.ab?.art === 'check', kopf = [sn.ab ? abKopf(sn.ab.art === 'lernen' ? 0.5 + sn.n / sn.liste.length / 2 : sn.n / sn.liste.length) : snSchritte(sn.n / sn.liste.length), el('p', { class: 'sn-meta' }, el('span', {}, x.nochmal ? 'Noch einmal' : `${x.art === 'quiz' ? 'Frage' : 'Aufgabe'} ${sn.n + 1} von ${sn.liste.length}`), el('span', {}, `Noch etwa ${snRest()} Min.`))];
   if (x.art === 'quiz') {
     const antwort = (t, knopf) => {
       const gut = t === x.x; snAntwort(x, gut); $('.ab-weissnicht', box)?.remove();
       antworten.forEach((b, i) => { b.disabled = true; if (x.w[i] === x.x) b.classList.add('richtig'); }); if (!gut) knopf?.classList.add('falsch');
-      weiter.replaceChildren(el('b', {}, gut ? 'Richtig' : x.nochmal ? 'Die richtige Antwort ist grün.' : check ? 'Gut zu wissen. Das üben wir gleich.' : 'Leider falsch. Die Frage kommt gleich noch einmal.'), el('button', { type: 'button', class: 'btn primary', onclick: naechste }, sn.n + 1 < sn.liste.length ? 'Weiter' : 'Ergebnis'));
+      weiter.replaceChildren(el('b', {}, gut ? 'Richtig' : x.nochmal ? 'Die richtige Antwort ist grün.' : check ? 'Gut zu wissen. Das üben wir gleich.' : 'Leider falsch. Die Frage kommt gleich noch einmal.'), el('button', { type: 'button', class: 'btn primary', onclick: () => naechste() }, sn.n + 1 < sn.liste.length ? 'Weiter' : 'Ergebnis'));
+      nicoAntwort(box, gut);
       weiter.lastChild.focus({ preventScroll: true }); weiter.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     };
     const antworten = x.w.map((t) => el('button', { type: 'button', class: 'th-antwort', onclick: (e) => antwort(t, e.currentTarget) }, wInline(t)));
-    const box = el('div', { class: 'th-quiz' }, !/\?\s*$/.test(x.q) && el('p', { class: 'sn-was' }, 'Was gehört dazu?'), el('h2', {}, wInline(x.q)), el('div', { class: 'th-antworten' }, antworten), check && el('button', { type: 'button', class: 'nc-link ab-weissnicht', onclick: () => antwort(null) }, 'Weiß ich nicht'), weiter);
+    const box = el('div', { class: 'th-quiz' }, !/\?\s*$/.test(x.q) && el('p', { class: 'sn-was' }, 'Was gehört dazu?'), el('h2', {}, wInline(x.q)), el('div', { class: 'th-antworten' }, antworten), check && el('button', { type: 'button', class: 'nc-link ab-weissnicht', onclick: () => antwort(null) }, 'Weiß ich nicht'), weiter, nico);
     return [...kopf, box];
   }
   const q = el('div', { class: 'w-q' }), s = el('div', { class: 'w-a', hidden: true }), act = el('div', { class: 'sn-fuss' });
   q.append(...wHtml(x.q)); s.append(...wHtml(x.a));
-  const sag = (gut) => { snAntwort(x, gut); naechste(); };
+  const sag = (gut) => { snAntwort(x, gut); naechste(gut); };
   act.append(el('button', { type: 'button', class: 'btn primary', onclick: () => { s.hidden = false; act.replaceChildren(el('button', { type: 'button', class: 'btn', onclick: () => sag(false) }, 'Noch nicht'), el('button', { type: 'button', class: 'btn primary', onclick: () => sag(true) }, 'Hatte ich richtig')); act.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }, 'Lösung zeigen'));
-  return [...kopf, el('div', { class: 'sn-aufgabe' }, el('p', { class: 'muted' }, 'Löse sie erst selbst, im Kopf oder auf Papier.'), q, s, act)];
+  return [...kopf, el('div', { class: 'sn-aufgabe' }, el('p', { class: 'muted' }, 'Löse sie erst selbst, im Kopf oder auf Papier.'), q, s, act, nico)];
 }
 
 /* ---------- 4. Ergebnis: Was sitzt, was noch nicht? ---------- */
@@ -184,7 +185,7 @@ function snErgebnis() {
     el('button', { type: 'button', onclick: () => { ensureSubject(fach); openEvent(null, { subject: fach, note: a.titel }); } }, 'Anderer Tag')));
   const d = wData().gelesen[sn.id]?.d;
   return [snSchritte(1), el('div', { class: 'sn-erg' }, ergebnisRing(sitzt.length, von), el('div', {}, el('h1', {}, !offen.length ? 'Das sitzt.' : sitzt.length >= von * 0.7 ? 'Fast alles sitzt.' : sitzt.length ? 'Ein Teil sitzt schon.' : 'Das braucht noch eine Runde.'),
-    el('p', {}, `${a.titel}: ${sitzt.length} von ${von} auf Anhieb richtig${sn.min > 0 ? `, in ${sn.min} ${sn.min === 1 ? 'Minute' : 'Minuten'}` : ''}.`))),
+    el('p', {}, `${a.titel}: ${sitzt.length} von ${von} auf Anhieb richtig${sn.min > 0 ? `, in ${sn.min} ${sn.min === 1 ? 'Minute' : 'Minuten'}` : ''}.`))), nicoFazit(sitzt.length, von),
   el('div', { class: 'sn-fuss' }, offen.length > 0 ? el('button', { type: 'button', class: 'btn primary', onclick: () => { const nur = new Set(offen.map((e) => e.x.id)); Object.assign(sn, { teil: 'ueben', liste: snListe(nur), erg: [], n: 0, sek: 0, luecken: true }); snMerken(); renderSchnell(true); } }, 'Lücken üben') : el('button', { type: 'button', class: 'btn primary', onclick: () => showView('today') }, 'Fertig'),
     n ? el('button', { type: 'button', class: 'btn', onclick: () => schnellAuf(`${n.f}/${n.i}`) }, 'Nächstes Thema') : el('button', { type: 'button', class: 'btn', onclick: () => schnellWahl(a.fach) }, 'Anderes Thema')),
   offen.length > 0 && el('section', { class: 'sn-stand offen' }, el('h2', {}, `Noch nicht sicher: ${offen.length}`), el('ul', {}, offen.map(zeile))),

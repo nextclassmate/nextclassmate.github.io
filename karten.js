@@ -325,7 +325,7 @@ function kFlip(it) {
     else { wrap.style.transform = ''; wrap.dataset.go = ''; }
   };
   wrap.addEventListener('pointerup', up); wrap.addEventListener('pointercancel', up);
-  stage.replaceChildren(wrap, tap, ans, learn.undo ? el('button', { type: 'button', class: 'k-undo', onclick: kUndo }, uiIcon('rotate-ccw'), 'Letzte Karte zurück') : '');
+  stage.replaceChildren(wrap, tap, ans, learn.undo ? el('button', { type: 'button', class: 'k-undo', onclick: kUndo }, uiIcon('rotate-ccw'), 'Letzte Karte zurück') : '', nicoDabei(!learn.done && !learn.wrong.size, learn.zuletzt) || '');
   if (meet && !f.rev) kSay(f.q, f.lang);
 }
 // Lernstand einer Karte ändern. Nur fällige Karten rücken weiter, sonst würde Üben die Abstände verfälschen.
@@ -337,6 +337,7 @@ function kGrade(c, knew) {
 function answer(knew) {
   const it = learn.queue[0], c = it.card;
   learn.undo = { queue: [...learn.queue], card: c, was: { box: c.box, due: c.due, seen: c.seen }, tries: it.tries, done: learn.done, right: learn.right, wrong: new Map(learn.wrong) };
+  if (learn.mode === 'karten') learn.zuletzt = knew;
   learn.queue.shift(); kGrade(c, knew); buzz?.(knew ? 8 : [12, 30, 12]);
   if (typeof sfx === 'function') sfx(knew ? 'pop' : 'tap');
   if (knew) { learn.done++; if (!it.tries) learn.right++; }
@@ -346,7 +347,7 @@ function answer(knew) {
 function kUndo() {
   const u = learn.undo; if (!u) return;
   Object.assign(u.card, u.was); kStore(u.card); u.queue[0].tries = u.tries;
-  Object.assign(learn, { queue: u.queue, done: u.done, right: u.right, wrong: u.wrong, undo: null }); save(); renderLearn();
+  Object.assign(learn, { queue: u.queue, done: u.done, right: u.right, wrong: u.wrong, undo: null, zuletzt: null }); nsSerie = 0; save(); renderLearn();
 }
 // Mehrere Bedeutungen, Artikel, Klammern und kleine Tippfehler gelten
 function kTyped(given, right) {
@@ -370,11 +371,12 @@ function kAsk(it) {
     fb.textContent = ok ? (note || (kind === 'hoeren' ? `Richtig: ${it.card.a}` : 'Richtig!')) : `Richtig: ${it.card.q} = ${it.card.a}`;
     if (ok && !it.tries && !kLevel(it.card)) fqPop(node, 'Neu gelernt');
     if (kind !== 'hoeren' && (f.rev || !ok)) kSay(foreign, f.lang);
+    nicoAntwort(stage, ok);
     const next = () => { if (learn === cur && learn.queue[0] === it) { answer(ok); learn && (learn.undo = null); } };
     if (ok) setTimeout(next, note || kind === 'hoeren' ? 1500 : 750);
     else { const b = el('button', { type: 'button', class: 'btn primary qa-next', onclick: next }, 'Weiter'); fb.after(b); }
   });
-  stage.replaceChildren(el('div', { class: 'k-q' }, el('span', { class: 'side' }, label), head != null ? el('div', { class: `word ${head.length > 40 ? 'long' : ''}` }, head) : el('button', { type: 'button', class: 'k-listen', 'aria-label': 'Nochmal anhören', onclick: () => kSay(foreign, f.lang) }, uiIcon('headphones')), head != null && !f.rev ? sayBtn(head, f.lang) : null), body, fb);
+  stage.replaceChildren(el('div', { class: 'k-q' }, el('span', { class: 'side' }, label), head != null ? el('div', { class: `word ${head.length > 40 ? 'long' : ''}` }, head) : el('button', { type: 'button', class: 'k-listen', 'aria-label': 'Nochmal anhören', onclick: () => kSay(foreign, f.lang) }, uiIcon('headphones')), head != null && !f.rev ? sayBtn(head, f.lang) : null), body, fb, nicoDabei(!learn.done && !learn.wrong.size) || '');
   if (kind === 'hoeren') setTimeout(() => kSay(foreign, f.lang), 250);
 }
 function kPairs() {
@@ -400,6 +402,7 @@ function finishLearn() {
   $('#learn-stage').replaceChildren(el('div', { class: 'learn-done' }, ring,
     el('h2', {}, pct >= 90 ? 'Das sitzt!' : pct >= 60 ? 'Gut geübt!' : 'Dranbleiben lohnt sich'),
     el('p', { class: 'muted' }, l.mode === 'paare' ? `${l.right} von ${l.total} Runden fast ohne Fehler` : `${l.right} von ${l.total} gleich beim ersten Mal gewusst`),
+    nicoFazit(l.right, l.total),
     wrong.length ? el('div', { class: 'k-miss' }, el('p', { class: 'ui-label' }, 'Schau dir diese noch mal an'), el('div', { class: 'ui-group' }, wrong.slice(0, 8).map(({ card }) => el('div', { class: 'ui-row k-card' }, el('span', { class: 'k-card-t' }, el('b', {}, card.q), el('span', {}, card.a)))))) : null,
     el('div', { class: 'k-end' },
       wrong.length ? el('button', { type: 'button', class: 'btn primary', onclick: () => kStart(wrong, l.mode === 'karten' ? 'karten' : 'schreiben', l.title, l.again, l.left) }, `${kPlural(wrong.length, 'Fehler', 'Fehler')} üben`)

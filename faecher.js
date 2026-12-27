@@ -214,7 +214,7 @@ function renderFach(subj) {
       r.streak = 0; if (r.style === 'leben') r.lives--;
       buzz?.([20, 40, 20]); if (typeof sfx === 'function') sfx('nope'); (r.missed = r.missed || []).push(q);
     }
-    r.n++; r.score += pts;
+    r.n++; r.score += pts; nicoAntwort(card, ok);
     const extra = [note, q.info].filter(Boolean).join(' ');
     fb.className = `geo-fb ${ok ? 'ok' : 'bad'}`;
     if (ok) { fb.textContent = `Richtig! +${pts} Punkte ${extra}`; setTimeout(next, r.style === 'blitz' ? 550 : note ? 2200 : 1100); return; }
@@ -226,7 +226,8 @@ function renderFach(subj) {
   });
   const banner = el('div', { class: 'geo-banner fq-banner', style: `--c:${S.color}` }, el('span', { class: 'geo-bn' }, String(Math.min(r.n + 1, r.total))),
     el('div', {}, (q.pre || q.type) && el('p', { class: 'fq-pre' }, [q.pre, fqHowto(q)].filter(Boolean).join(' · ')), el('p', { class: `geo-qt ${q.en ? 'fq-en' : ''}` }, ...(q.mark ? fqMark(q.text) : [q.text]))));
-  const card = el('div', { class: 'card geo-q fq-q' }, body, fb, m.tip && el('details', { class: 'fq-tip' }, el('summary', {}, '💡 Tipp'), el('p', { class: 'small' }, m.tip)));
+  const card = el('div', { class: 'card geo-q fq-q' }, body, fb, m.tip && el('details', { class: 'fq-tip' }, el('summary', {}, '💡 Tipp'), el('p', { class: 'small' }, m.tip)),
+    r.style !== 'blitz' && nicoDabei(!r.n)); // im Blitz läuft die Uhr, da stört er nur
   r.body = { q, node: card };
   box.replaceChildren(head, banner, card);
 }
@@ -313,6 +314,7 @@ function fqResult(subj, m) {
       el('p', {}, `${r.right} von ${r.total} richtig`, res.record ? el('b', { class: 'geo-rec' }, ' · Neuer Rekord!') : ''),
       r.perfectRound ? el('p', { class: 'fq-perfect' }, '💯 Alles richtig! +30 Bonus') : null,
       (r.best || 0) >= 3 ? el('p', { class: 'muted small' }, `🔥 Längste Serie: ${r.best} richtig hintereinander`) : null,
+      nicoFazit(r.right, r.total),
       !MIT_LOHN ? null : res.trophies ? el('p', { class: 'fq-troph' }, `+${res.trophies} 🏆 für die Spiele-Ecke`) : el('p', { class: 'muted small' }, 'Ab 5 richtigen Antworten gibt es 🏆 für die Spiele-Ecke.'),
       el('div', { class: 'row gap wrap geo-res-btns' },
         (r.missed || []).length ? el('button', { class: 'btn primary', onclick: () => {

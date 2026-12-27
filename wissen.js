@@ -170,7 +170,7 @@ async function wArtikel(box, key) {
   const mark = el('button', { class: 'nc-icon', 'aria-pressed': String(w.merk.includes(id)), 'aria-label': 'Merken', title: 'Merken', onclick: () => { const on = w.merk.includes(id); w.merk = on ? w.merk.filter((x) => x !== id) : [id, ...w.merk]; save(); mark.setAttribute('aria-pressed', String(!on)); toast(on ? 'Nicht mehr gemerkt' : 'Gemerkt. Du findest es unter Lernen.'); } }, uiIcon('bookmark'));
   const rate = el('div', { class: 'w-rate' });
   const drawRate = () => { const r = wData().gelesen[id]; rate.replaceChildren(el('h2', {}, 'Wie sicher bist du jetzt?'), el('p', {}, r ? `Wiederholung am ${formatDate(r.d)}. Es steht dann auf „Heute“.` : 'Danach richtet sich, wann du es wiederholst.'),
-    el('div', { class: 'w-rate-b' }, W_RATE.map(([n], i) => el('button', { class: `btn ${r?.r === i ? 'primary' : ''}`, 'aria-pressed': String(r?.r === i), onclick: () => { wRate(id, i); drawRate(); } }, n)))); };
+    el('div', { class: 'w-rate-b' }, W_RATE.map(([n], i) => el('button', { class: `btn ${r?.r === i ? 'primary' : ''}`, 'aria-pressed': String(r?.r === i), onclick: () => { wRate(id, i); drawRate(); } }, n))), nicoLernzettel(r?.r) || ''); };
   drawRate();
   // Ein Thema, alles an einem Ort: jeder Schritt ist ein eigener Bereich
   const zu = thZu(a.fach, a.id), feld = (k) => el('section', { class: 'th-feld', id: `th-${k}`, role: 'tabpanel' });
@@ -239,20 +239,20 @@ async function mixStart() {
     const by = {}; shuffle(pool).forEach((p) => (by[p.a.id] = by[p.a.id] || []).push(p)); // reihum aus verschiedenen Themen
     const q = shuffle(Object.values(by)), out = []; while (out.length < 8 && q.some((l) => l.length)) for (const l of q) { if (l.length && out.length < 8) out.push(l.shift()); }
     for (const p of out) await wNeeds(p.a);
-    wMix.list = out; wMix.n = 0; wMix.ok = 0;
+    wMix.list = out; wMix.n = 0; wMix.ok = 0; wMix.zuletzt = null;
   } catch (e) { wMix.list = null; toast('Aufgaben konnten nicht geladen werden'); }
   if (currentView === 'ueben') { renderUeben(); window.scrollTo(0, 0); }
 }
 function mixCard() {
   if (wMix.list === 'laden') return [wSkeleton()];
   const p = wMix.list[wMix.n], end = () => { wMix.list = null; renderUeben(); window.scrollTo(0, 0); };
-  if (!p) return [el('div', { class: 'mix' }, wMix.list.length > 0 && ergebnisRing(wMix.ok, wMix.list.length), el('h2', {}, wMix.list.length ? `${wMix.ok} von ${wMix.list.length} richtig` : 'Keine Aufgaben für diese Auswahl'), el('p', {}, 'Gemischte Aufgaben fühlen sich schwerer an als ein Thema am Stück. Genau dadurch lernst du zu erkennen, welcher Weg passt.'),
+  if (!p) return [el('div', { class: 'mix' }, wMix.list.length > 0 && ergebnisRing(wMix.ok, wMix.list.length), el('h2', {}, wMix.list.length ? `${wMix.ok} von ${wMix.list.length} richtig` : 'Keine Aufgaben für diese Auswahl'), el('p', {}, 'Gemischte Aufgaben fühlen sich schwerer an als ein Thema am Stück. Genau dadurch lernst du zu erkennen, welcher Weg passt.'), nicoFazit(wMix.ok, wMix.list.length),
     el('div', { class: 'nc-btns' }, el('button', { class: 'btn primary', onclick: mixStart }, 'Neue Runde'), el('button', { class: 'btn', onclick: end }, 'Fertig')))];
   const q = el('div', { class: 'w-q' }), s = el('div', { class: 'w-a', hidden: true }), act = el('div', { class: 'nc-btns' }); q.append(...wHtml(p.x.q)); s.append(...wHtml(p.x.a));
-  const go = (ok) => { if (ok) wMix.ok++; else { const k = `${p.a.fach}/${p.a.id}`; if (!wData().gelesen[k] || wData().gelesen[k].r === 2) wRate(k, 0); } wMix.n++; if (wMix.n >= wMix.list.length) { track('quiz', wMix.list.length); save(); earn(5, 'Aufgaben geübt', null); } renderUeben(); window.scrollTo(0, 0); };
+  const go = (ok) => { wMix.zuletzt = ok; if (ok) wMix.ok++; else { const k = `${p.a.fach}/${p.a.id}`; if (!wData().gelesen[k] || wData().gelesen[k].r === 2) wRate(k, 0); } wMix.n++; if (wMix.n >= wMix.list.length) { track('quiz', wMix.list.length); save(); earn(5, 'Aufgaben geübt', null); } renderUeben(); window.scrollTo(0, 0); };
   act.append(el('button', { class: 'btn primary', onclick: () => { s.hidden = false; act.replaceChildren(el('button', { class: 'btn primary', onclick: () => go(true) }, 'Hatte ich richtig'), el('button', { class: 'btn', onclick: () => go(false) }, 'Noch nicht')); } }, 'Lösung zeigen'));
   return [el('div', { class: 'mix' }, el('div', { class: 'mix-top' }, el('span', {}, `Aufgabe ${wMix.n + 1} von ${wMix.list.length}`), el('button', { class: 'nc-link', onclick: end }, 'Beenden')), el('div', { class: 'ui-bar' }, el('i', { style: `width:${100 * wMix.n / wMix.list.length}%` })),
-    q, s, act, el('p', { class: 'w-meta' }, 'Aus: ', el('a', { href: `#wissen/${p.a.fach}/${p.a.id}` }, p.a.titel)))];
+    q, s, act, el('p', { class: 'w-meta' }, 'Aus: ', el('a', { href: `#wissen/${p.a.fach}/${p.a.id}` }, p.a.titel)), nicoDabei(!wMix.n, wMix.zuletzt))];
 }
 
 /* ---------- Üben ---------- */

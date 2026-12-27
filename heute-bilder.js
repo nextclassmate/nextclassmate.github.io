@@ -3,7 +3,8 @@
 'use strict';
 
 const TB_ARTEN = ['bild', 'regal', 'haus', 'zahl', 'nico'];
-const tbArt = () => (TB_ARTEN.includes(state.settings.heuteBild) ? state.settings.heuteBild : '');
+// Nico ist die Voreinstellung. Wer den Satz ausgesucht hat, hat 'satz' gespeichert.
+const tbArt = () => { const a = state.settings.heuteBild; return a === 'satz' ? '' : TB_ARTEN.includes(a) ? a : 'nico'; };
 const tbSchmal = () => matchMedia('(max-width: 560px)').matches;
 // Schriftgröße, mit der ein Text in die Breite passt
 const tbPasst = (text, breite, gross) => Math.min(gross, breite / (Math.max(1, String(text).length) * 0.58));
@@ -91,11 +92,13 @@ function tbZahl(d) {
 }
 
 /* ---------- 5: Nico zeigt auf die Stunde, die gerade läuft ---------- */
+// Auf Navy wäre der normale Pullover nicht zu sehen, deshalb ist er hier heller. Eine selbst gewählte Farbe bleibt.
+const tbPulli = () => { const p = nicoPulli(); return p.id === 'p-blau' ? { ...p, f: 'brightness(1.25) saturate(1.05)' } : p; };
 function tbNico(d) {
   const pose = d.art === 'pause' ? 'fokus' : d.an >= 0 ? 'zeigt' : d.art === 'aus' ? 'jubelt' : 'schlaeft';
   // Die Liste rückt weiter, damit die laufende Stunde immer auf Höhe der Hand steht
   const liste = d.an >= 0 && el('ol', { class: 'tb-tafel', style: `--an:${d.an}`, 'aria-hidden': 'true' }, d.tag.map((x, i) => el('li', { class: i === d.an ? 'an' : x.war ? 'war' : '', style: `--n:${i}` }, el('time', {}, fmtMinutes(x.a)), el('span', {}, x.n))));
-  return ['g', tbKopf({ ...d, z3: '' }), el('div', { class: `tb-buehne ${liste ? '' : 'allein'}` }, nicoBild(pose, { cls: 'tb-nico', gross: true }), liste)];
+  return ['b', tbKopf({ ...d, z3: '' }), el('div', { class: `tb-buehne ${liste ? '' : 'allein'}` }, nicoBild(pose, { cls: 'tb-nico', gross: true, pulli: tbPulli() }), liste)];
 }
 
 const TB_BAU = { bild: tbBild, regal: tbRegal, haus: tbHaus, zahl: tbZahl, nico: tbNico };
@@ -113,13 +116,13 @@ function twKnopf(klein) {
 function twAuf() {
   const t = (n, a, b, war, jetzt, p) => ({ n, a, b, war, jetzt, p }), probe = tbDaten({ s: { art: 'stunde', v: 'Englisch', d: 'bis 09:35 Uhr · Raum 102', dann: { v: 'Mathe' } }, offen: 2, rest: ['23', 'Minuten'], tag: [t('Deutsch', 480, 525, true, false, 1), t('Englisch', 530, 575, false, true, 0.5), t('Mathe', 595, 640), t('Kunst', 645, 690), t('Bio', 710, 755)] });
   const land = MIT_PREMIUM && typeof lsAn === 'function', jetzt = land && lsAn() ? 'land' : tbArt(), dlg = el('dialog', { class: 'tw', 'aria-labelledby': 'tw-titel' });
-  const nimm = (v) => { if (v) state.settings.heuteBild = v; else delete state.settings.heuteBild; save(); kopfNeu = true; dlg.close(); if (currentView === 'today') { renderToday(); scrollTo(0, 0); } else showView('today'); };
+  const nimm = (v) => { state.settings.heuteBild = v || 'satz'; save(); kopfNeu = true; dlg.close(); if (currentView === 'today') { renderToday(); scrollTo(0, 0); } else showView('today'); };
   const karte = (v, name, text, bild, tun) => el('button', { type: 'button', class: 'tw-karte', 'aria-pressed': String(v === jetzt), onclick: tun || (() => nimm(v)) }, bild, el('span', {}, el('b', {}, name), v === 'land' && !hatPremium() && pmZeichen(true)), el('small', {}, text));
   const mini = (art) => { const [g, ...x] = TB_BAU[art](probe), szene = x.flatMap((e) => (e && e.matches?.('.tb-oben') ? [...e.children] : [e])).find((e) => e && e.matches?.('.tb-szene')); return el('span', { class: `tw-bild tb tb-${g} tw-${art}`, 'aria-hidden': 'true' }, szene, (art === 'regal' || art === 'haus') && el('i', { class: 'tb-brett' })); };
   dlg.append(el('header', {}, el('h2', { id: 'tw-titel' }, 'Wie soll „Heute“ aussehen?'), el('button', { type: 'button', class: 'nc-icon', 'aria-label': 'Schließen', onclick: () => dlg.close() }, uiIcon('x'))),
-    el('div', { class: 'tw-liste' }, karte('', 'Satz', 'Dein Tag in einem Satz', el('span', { class: 'tw-bild tw-satz', 'aria-hidden': 'true' }, el('span', {}, el('s', {}, 'Bio'), ', ', el('b', {}, 'Mathe'), ' und Kunst.'))),
+    el('div', { class: 'tw-liste' }, karte('nico', 'Nico', 'Er zeigt auf deine Stunde', el('span', { class: 'tw-bild tw-nico', 'aria-hidden': 'true' }, nicoBild('zeigt', { pulli: tbPulli() }))),
+      karte('', 'Satz', 'Dein Tag in einem Satz', el('span', { class: 'tw-bild tw-satz', 'aria-hidden': 'true' }, el('span', {}, el('s', {}, 'Bio'), ', ', el('b', {}, 'Mathe'), ' und Kunst.'))),
       karte('bild', 'Großes Bild', 'Jedes Fach hat seine Zeichnung', mini('bild')), karte('regal', 'Bücherregal', 'Jede Stunde ist ein Buch', mini('regal')), karte('haus', 'Schulhaus', 'Jede Stunde ist ein Fenster', mini('haus')), karte('zahl', 'Riesige Zahl', 'Die Minuten laufen leer', mini('zahl')),
-      karte('nico', 'Nico', 'Er zeigt auf deine Stunde', el('span', { class: 'tw-bild tw-nico', 'aria-hidden': 'true' }, nicoBild('zeigt'))),
       land && karte('land', 'Berge', 'Jeder Test ist ein Berg', el('span', { class: 'tw-bild tw-land', 'aria-hidden': 'true' }), hatPremium() ? null : () => { dlg.close(); lsVorschau(); })));
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); dlg.addEventListener('close', () => dlg.remove());
   document.body.append(dlg); dlg.showModal();

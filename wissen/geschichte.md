@@ -2089,6 +2089,80 @@ Die **Treuhandanstalt** privatisierte die Staatsbetriebe. Viele wurden geschloss
 - Zwei-plus-Vier-Vertrag :: 12. September 1990, volle Souveränität für das vereinte Deutschland
 - 3. Oktober 1990 :: Beitritt der DDR zur Bundesrepublik, Tag der Deutschen Einheit
 
+# Alltag in der DDR
+id: ddr-alltag
+bereich: Nach 1945
+stufe: 9-13
+kurz: Schule, Pionierlager, Konsum und Stasi: Wie Menschen in der DDR lebten und warum viele gehen wollten.
+suche: Geschichte, DDR, Alltag, Stasi, FDJ, Junge Pioniere, SED, Mangelwirtschaft, Intershop, Trabant, Jugendweihe, Ausreise, Mauer, Diktatur, Ostalgie
+verwandt: geschichte/deutsche-teilung-einheit, geschichte/kalter-krieg, geschichte/nachkriegszeit, geschichte/quellen-untersuchen
+
+Zwischen Geburtstagen, Schule und Sommerurlaub war das Leben in der DDR oft ganz normal. Und doch konnte ein falscher Satz den Studienplatz kosten. Beides gehört zum Bild.
+
+## Der Staat bestimmt mit
+
+Die DDR (1949 bis 1990) war eine **Diktatur der SED**. Freie Wahlen gab es bis März 1990 nicht. Zeitungen, Gerichte und Betriebe unterstanden der Partei.
+
+## Schule und Jugend
+
+- Zehn Jahre **Polytechnische Oberschule** für alle, mit Unterrichtstagen im Betrieb
+- **Junge Pioniere**, danach **FDJ** (Freie Deutsche Jugend): offiziell freiwillig, wer nicht mitmachte, hatte oft Nachteile
+- **Jugendweihe** statt oder neben der Konfirmation
+- **Russisch** als erste Fremdsprache, ab 1978 **Wehrunterricht** in den Klassen 9 und 10
+- Abitur nur für einen kleinen Teil. Neben Noten zählten Haltung und Herkunft.
+
+## Arbeit, Familie, Einkauf
+
+| Bereich | Sicherheit | Kehrseite |
+|---|---|---|
+| Arbeit | keine offene Arbeitslosigkeit | wenig Wahl, oft fehlte Material |
+| Frauen | meist berufstätig, viele Krippenplätze | Haushalt blieb häufig zusätzlich an ihnen hängen |
+| Preise | Brot, Miete, Busfahrt sehr billig | Bananen, Kaffee, Technik knapp oder teuer |
+| Auto | Trabant und Wartburg | oft mehr als zehn Jahre Wartezeit |
+
+Man half sich mit Tauschen und Beziehungen. In **Intershops** gab es Westwaren gegen Westgeld.
+
+## Überwachung
+
+Das **Ministerium für Staatssicherheit (Stasi)** hatte 1989 rund 91 000 hauptamtliche und rund 180 000 **inoffizielle Mitarbeitende**. Sie öffneten Post, hörten Wohnungen ab und berichteten über Freunde und Kolleginnen. Bei der **Zersetzung** wurden Menschen heimlich verunsichert, ihr Ruf und ihre Beziehungen zerstört.
+
+> Quelle: Zahlen vom Bundesarchiv, [Was war die Stasi?](https://www.bundesarchiv.de/themen-entdecken/online-entdecken/staatssicherheit/was-war-die-stasi/)
+
+Seit Ende 1991 dürfen Betroffene ihre Akten einsehen. Sie liegen heute im Bundesarchiv.
+
+## Gehen oder bleiben?
+
+Bis zum Mauerbau 1961 verließen etwa drei Millionen Menschen das Land. Danach riskierten Flüchtende ihr Leben. Andere stellten einen **Ausreiseantrag** und verloren dafür oft ihre Stelle. Viele zogen sich ins Private zurück, in Datsche, Familie und Freundeskreis. Kirchen boten Gruppen Raum, die sich für Frieden, Umwelt und Rechte einsetzten.
+
+> Fehler: „Es war alles schlecht“ oder „Es war doch schön“. Erinnerungen an ein gutes Familienleben sind echt. Sie ändern nichts daran, dass der Staat Grundrechte verweigerte.
+
+> Tipp: Frag Menschen, die dort gelebt haben. Notiere Alter, Wohnort und Beruf und vergleiche mehrere Berichte. Ein Zeitzeuge erzählt seine Sicht, nicht die ganze Geschichte.
+
+## Aufgaben
+? Wofür stehen SED, FDJ und Stasi?
+! Sozialistische Einheitspartei Deutschlands, Freie Deutsche Jugend, Staatssicherheit.
+? Was war ein Intershop?
+! Ein Laden, in dem man mit westlicher Währung Westwaren kaufen konnte.
+? Warum traten fast alle Jugendlichen in die FDJ ein, obwohl es freiwillig war?
+! Wer fehlte, musste mit Nachteilen rechnen, etwa beim Abitur oder Studium. Dazu kamen Gruppendruck und Freizeitangebote.
+? Nenne je zwei Seiten des Alltags, die Menschen als Vorteil und als Nachteil erlebten.
+! Vorteile: sicherer Arbeitsplatz, billige Mieten, Kinderbetreuung. Nachteile: keine Reisefreiheit, Überwachung, Mangel an Waren.
+? Erkläre den Begriff „Zersetzung“.
+! Die Stasi verunsicherte Menschen heimlich, etwa durch Gerüchte, berufliche Misserfolge oder gestörte Beziehungen, um Widerstand ohne sichtbare Verhaftung zu brechen.
+? Beurteile die Aussage: „In der DDR waren Frauen gleichberechtigt.“
+! Teilweise richtig: Die meisten verdienten eigenes Geld und hatten Kinderbetreuung. Aber sie erledigten den größeren Teil der Hausarbeit, verdienten im Schnitt weniger und waren in der Parteispitze kaum vertreten.
+? Warum ist eine Stasi-Akte als Quelle mit Vorsicht zu lesen?
+! Sie zeigt die Sicht der Stasi. Spitzel übertrieben oder schrieben, was erwartet wurde, und manches fehlt oder wurde vernichtet.
+
+## Karten
+- SED :: Staatspartei der DDR
+- FDJ :: Jugendorganisation der DDR
+- Stasi :: Geheimpolizei und Nachrichtendienst der DDR
+- Inoffizielle Mitarbeitende (IM) :: Menschen, die heimlich für die Stasi berichteten
+- Intershop :: Laden für Westwaren gegen Westgeld
+- Jugendweihe :: Feier zum Eintritt ins Erwachsenenleben
+- Zersetzung :: Heimliches Zerstören von Ruf und Beziehungen
+
 # Deutschland 1945 bis 1949
 id: nachkriegszeit
 bereich: Nach 1945

@@ -20,11 +20,12 @@ const dayWhen = (d) => dayName(d).replace(/^(Heute|Morgen)$/, (x) => x.toLowerCa
 
 /* ---------- Symbol je Fach ---------- */
 const SUBJECT_ICONS = [
+  [/hausw|ernähr|koch/, 'chef-hat'], [/pädag|erziehungswi/, 'users'],
   [/mathe|algebra|geometrie|rechnen/, 'sigma'], [/deutsch|literatur/, 'book-open'], [/engl|franz|span|ital|russ|chin|sprach/, 'languages'], [/latein|griech/, 'landmark'],
   [/bio/, 'leaf'], [/chem/, 'flask-conical'], [/phys/, 'atom'], [/info|computer|medien/, 'laptop'], [/astro/, 'telescope'],
   [/gesch/, 'scroll-text'], [/geo|erdk/, 'globe'], [/polit|sozial|sowi|gemeinsch|wirtschaft|recht/, 'scale'], [/reli|ethik|philo|werte/, 'hand-heart'],
   [/kunst|zeichn|gestalt/, 'palette'], [/musik|chor|orchester/, 'music'], [/sport/, 'dumbbell'], [/schwimm/, 'waves'], [/theater|darstell/, 'drama'],
-  [/technik|werk/, 'wrench'], [/hausw|koch/, 'chef-hat'], [/sach/, 'compass'], [/klassen|tutor|ag\b/, 'users'],
+  [/technik|werk/, 'wrench'], [/sach/, 'compass'], [/klassen|tutor|ag\b/, 'users'],
 ];
 function subjectIcon(name) {
   const s = (name || '').toLowerCase();

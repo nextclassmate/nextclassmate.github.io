@@ -5,13 +5,14 @@
 // Thema: 'Werkzeuge | Fach-Quizze'. „@Name“ ist ein Reiter der Fachseite, „fach:name“ gehört zu einem anderen Fach.
 const TH_KARTE = {
   bio: {
+    mikroskopieren: 'atlas | zelle zellbio', 'gehirn-und-reflexe': 'aktion reaktion | nerven neuro', gewaesser: 'raeuber kette | oeko',
     zelle: 'atlas beschriften | zelle zellbio', 'diffusion-osmose': 'osmose | zellbio', fotosynthese: 'fotolab | foto stoffw', zellatmung: ' | stoffw', enzyme: 'enzyme | enzyme', verdauung: 'verdauung | ernaehrung', 'herz-kreislauf': 'herzschlag | atmung',
     immunsystem: 'abwehr bakterien | immun mikro', nervenzelle: 'aktion reaktion | nerven neuro', 'mitose-meiose': 'zellteilung | genetik zellbio', 'mendel-vererbung': 'kreuzung | genetik',
     'gene-grundlagen': 'kreuzung | genetik', 'gregor-mendel': 'kreuzung | genetik', 'mendelsche-regeln': 'kreuzung | genetik', kreuzungsschema: 'kreuzung | genetik', 'intermediaer-kodominant': 'kreuzung | genetik', 'stammbaum-analyse': 'kreuzung | genetik', 'x-chromosomale-vererbung': 'kreuzung | genetik', humangenetik: 'kreuzung | genetik', 'gene-und-umwelt': ' | genetik',
     'dna-entdeckung': 'dna | molgen', genregulation: 'dna | molgen', epigenetik: ' | molgen', genkopplung: 'zellteilung kreuzung | genetik', 'zuechtung-klonen': ' | genetik molgen', 'dna-replikation': 'dna | molgen genetik', proteinbiosynthese: 'dna | molgen', 'mutation-gentechnik': ' | molgen', evolution: 'auslese tierbau | evolution artbildung', oekosystem: 'raeuber kette | oeko wald',
   },
   chemie: {
-    'stoffe-trennen': 'trennen stofflexikon | stoffe raten', 'atombau-periodensystem': 'atombau pse elementjagd | atom pse symbole', 'chemische-bindung': 'ionen | bindung', reaktionsgleichungen: 'gleichung | reaktion', redoxreaktionen: ' | redox', 'saeuren-basen-ph': 'phwert | saeure', 'titration-puffer': 'phwert | saeure', 'galvanische-zelle': 'batterie | redox', kohlenwasserstoffe: 'ketten | organik', 'funktionelle-gruppen': ' | organik',
+    'stoffe-trennen': 'trennen stofflexikon | stoffe raten', 'atombau-periodensystem': 'atombau pse elementjagd | atom pse symbole', 'chemische-bindung': 'ionen | bindung', reaktionsgleichungen: 'gleichung | reaktion', redoxreaktionen: ' | redox', 'saeuren-basen-ph': 'phwert | saeure', 'titration-puffer': 'phwert | saeure', 'galvanische-zelle': 'batterie | redox', kohlenwasserstoffe: 'ketten | organik', 'funktionelle-gruppen': ' | organik', 'alkohole-carbonsaeuren': ' | organik',
   },
   deutsch: {
     'wortarten-und-satzglieder': '@Grammatik | wortart satzglied faelle', rechtschreibung: '@Rechtschreibung | rs gross dass g-dehn', kommasetzung: ' | komma g-komma infkomma', 'indirekte-rede-und-konjunktiv': ' | konj1 konj2 g-konj', inhaltsangabe: '@Lesen | g-aufsatz textsorte', eroerterung: '@Erörterung | arg', sachtextanalyse: ' | stil stil2 textsorte', gedichtanalyse: '@Gedichte | metrum stil', 'metrum-und-reim': '@Gedichte | metrum', stilmittel: ' | stil stil2',
@@ -32,19 +33,24 @@ const TH_KARTE = {
   geo: { 'karte-massstab-gradnetz': '@Karten @Nadel | ', bevoelkerung: '@Vergleich | ' },
   geschichte: {
     'quellen-untersuchen': ' | quellen', 'athenische-demokratie': ' | griechen', 'roemische-republik': '@Bürgermeister | rom', 'mittelalter-gesellschaft': '@Erkunden | mittelalter', 'reformation-dreissigjaehriger-krieg': ' | reform', 'absolutismus-aufklaerung': ' | absol', 'franzoesische-revolution': ' | revol revvergl', 'revolution-1848': ' | kaiserreich', industrialisierung: ' | industrie', 'reichsgruendung-kaiserreich': ' | kaiserreich', imperialismus: ' | imperial',
-    'erster-weltkrieg': ' | wk1', 'weimarer-republik': ' | weimar', 'ns-diktatur': ' | ns', 'zweiter-weltkrieg': ' | wk2', holocaust: ' | ', 'kalter-krieg': ' | kalt welt', 'deutsche-teilung-einheit': ' | teilung',
+    'erster-weltkrieg': ' | wk1', 'weimarer-republik': ' | weimar', 'ns-diktatur': ' | ns', 'zweiter-weltkrieg': ' | wk2', holocaust: ' | ', 'kalter-krieg': ' | kalt welt', 'deutsche-teilung-einheit': ' | teilung', 'ddr-alltag': ' | teilung',
   },
   informatik: {
     algorithmen: 'roboter | algo1', 'python-grundlagen': 'codelesen | prog', binaersystem: 'binaer pixel | daten', 'logik-und-schaltungen': 'gatter | logik', 'suchen-und-sortieren': 'sortieren suche | theorie', rekursion: 'hanoi | ', 'netzwerke-und-internet': 'paket | netz internet', verschluesselung: 'caesar passwort | krypto', 'endliche-automaten': ' | theorie',
   },
   kunst: { farbenlehre: '@Farbkreis @Farbmischer | farbe wirkung', bildanalyse: ' | analyse', kunstepochen: '@Stile | modern', 'impressionismus-expressionismus': '@Stile | kuenstler', 'kubismus-dada-surrealismus': '@Stile | modern', 'architektur-baustile': ' | architektur' },
   music: { 'notenwerte-und-takt': '@Noten | ', 'tonleitern-und-intervalle': '@Noten @Spielen | ', 'akkorde-und-kadenz': '@Spielen | ' },
+  astronomie: {
+    mond: ' | physik:astro', 'keplersche-gesetze': 'physik:planeten | physik:astro', 'sterne-leben': ' | physik:astro', raumfahrt: 'physik:schub | physik:astro', teleskope: 'physik:linse | physik:astro',
+  },
   mathe: {
+    'funktionen-verschieben': 'plotter | quad',
     bruchrechnung: 'kuchen bruch | bruchteil brueche', prozentrechnung: 'prozentfeld dreisatz | prozent dreisatz', 'terme-und-binomische-formeln': 'termfeld binomfeld | terme binom', 'potenzen-wurzeln-logarithmen': 'wurzelfeld zehner | potenz wurzel log', 'lineare-gleichungssysteme': 'zweigeraden waage | lgs gleich', 'lineare-funktionen': 'plotter zweigeraden | linear', 'quadratische-funktionen': 'nullstellen plotter | quad', 'exponentielles-wachstum': 'wachstum falten | expo',
     sinusfunktion: 'trig | trig', 'ganzrationale-funktionen': 'plotter | kurven', 'satz-des-pythagoras': 'pyth | pyth', 'kreis-und-koerper': 'kreisflaeche koerper3d quader | zylinder koerper', trigonometrie: 'trig | trig', ableitung: 'tangente | ableit', ableitungsregeln: ' | ableit', kurvendiskussion: 'nullstellen tangente | extrem kurven', extremwertaufgaben: 'schachtel | extrem', 'e-funktion-und-ln': 'wachstum | log expo',
     integralrechnung: 'riemann | integral', vektoren: 'vektorfeld | vektor', 'geraden-im-raum': ' | vektor', ebenen: ' | vektor', 'abstaende-und-winkel': ' | vektor', wahrscheinlichkeit: 'urne tore zufall | wahrsch', binomialverteilung: 'galton | wahrsch', hypothesentests: ' | wahrsch',
   },
   physik: {
+    'optische-geraete': 'linse | optik1',
     'gleichfoermige-bewegung': 'rennen | bewegung', 'beschleunigte-bewegung': 'wurf | bewegung', 'newtonsche-gesetze': 'schub | newton mech1', 'dichte-druck-auftrieb': ' | mech1 stoffe', 'energie-arbeit-leistung': 'achterbahn wippe | energie', 'kreisbewegung-gravitation': 'planeten | astro', 'stromkreis-widerstand': 'stromkreis | ohm strom1', 'waerme-und-temperatur': 'mischen teilchen | waerme', 'lichtbrechung-linsen': 'brechung linse | optik1', 'schwingungen-wellen': 'wellen pendel ton | schwing akustik',
     'magnetfeld-lorentzkraft': 'magnetfeld | magnet induktion', induktion: 'induktion | induktion', radioaktivitaet: 'zerfall | atom', 'photoeffekt-quanten': 'fotoeffekt | quanten',
   },

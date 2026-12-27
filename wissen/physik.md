@@ -1319,6 +1319,84 @@ Luftteilchen **streuen** blaues Licht viel stärker als rotes. Deshalb kommt Bla
 - Ultraviolett :: Unsichtbares Licht jenseits von Violett
 - Warum ist der Himmel blau? :: Luft streut blaues Licht stärker als rotes
 
+# Auge, Lupe, Mikroskop, Fernrohr
+id: optische-geraete
+bereich: Optik
+stufe: 7-11
+kurz: Wie Linsen Bilder machen: Brille bei Kurz- und Weitsichtigkeit, Lupe, Kamera, Mikroskop und Fernrohr.
+suche: Physik, Optik, optische Geräte, Lupe, Mikroskop, Fernrohr, Kamera, Brille, Kurzsichtigkeit, Weitsichtigkeit, Dioptrie, Sehwinkel, Brennweite, Sammellinse
+verwandt: physik/lichtbrechung-linsen, bio/auge-und-ohr, bio/mikroskopieren, astronomie/teleskope
+
+Brille, Handykamera und Sternwarte arbeiten mit demselben Bauteil: der Linse. Der Trick ist immer, das Bild auf der Netzhaut scharf oder größer zu machen.
+
+## Das Auge
+
+Hornhaut und Linse wirken zusammen wie eine **Sammellinse**. Auf der Netzhaut entsteht ein **umgekehrtes, verkleinertes, reelles** Bild. Das Gehirn deutet es richtig.
+
+Beim Scharfstellen ändert das Auge die Wölbung der Linse (**Akkommodation**). Eine Kamera verschiebt dagegen meist Linsen.
+
+| Fehlsichtigkeit | Bild liegt | Hilfe |
+|---|---|---|
+| **kurzsichtig**, Fernes unscharf | vor der Netzhaut | Zerstreuungslinse (Minus) |
+| **weitsichtig**, Nahes unscharf | hinter der Netzhaut | Sammellinse (Plus) |
+
+## Dioptrien
+
+Der **Brechwert** ist der Kehrwert der Brennweite in Metern:
+
+$$ D = \frac1f \qquad 1\,\text{dpt} = \frac{1}{\text m} $$
+
+> Beispiel: Eine Brille mit $-2$ dpt hat die Brennweite $f=\frac{1}{-2\,\text{dpt}}=-0{,}5$ m. Das Minus steht für eine Zerstreuungslinse.
+
+> Fehler: Die Brennweite in Zentimetern einsetzen. Rechne zuerst in Meter um: $25$ cm $=0{,}25$ m ergibt 4 dpt.
+
+## Der Sehwinkel
+
+Wie groß dir etwas vorkommt, hängt vom **Sehwinkel** ab. Gehst du näher heran, wird er größer. Näher als etwa 25 cm, die **deutliche Sehweite**, wird es für viele Augen anstrengend. Hier helfen Geräte.
+
+## Die Lupe
+
+Sie ist eine Sammellinse. Der Gegenstand liegt **innerhalb der Brennweite**. Man sieht ein aufrechtes, vergrößertes, **virtuelles** Bild.
+
+$$ V = \frac{25\,\text{cm}}{f} $$
+
+## Mikroskop und Fernrohr
+
+| | Mikroskop | Fernrohr |
+|---|---|---|
+| Gegenstand | klein und nah | groß und fern |
+| Objektiv | kurze Brennweite | lange Brennweite |
+| Zwischenbild | vergrößert | verkleinert |
+| Okular | wirkt als Lupe | wirkt als Lupe |
+| Vergrößerung | Objektiv mal Okular | $\frac{f_{\text{Objektiv}}}{f_{\text{Okular}}}$ |
+
+> Merke: In beiden Geräten macht das **Objektiv** ein reelles Zwischenbild, das du durch das **Okular** wie mit einer Lupe betrachtest.
+
+## Aufgaben
+? Welche Brille braucht ein kurzsichtiger Mensch?
+! Eine mit Zerstreuungslinsen, also mit Minuswerten.
+? Eine Lupe hat 5 cm Brennweite. Wie stark vergrößert sie?
+! $25:5=5$, also 5-fach.
+? Berechne den Brechwert einer Sammellinse mit $f=20$ cm.
+! $D=\frac{1}{0{,}2\,\text m}=5$ dpt.
+? Ein Fernrohr hat $f_{\text{Objektiv}}=900$ mm und $f_{\text{Okular}}=18$ mm. Wie groß ist die Vergrößerung?
+! $900:18=50$, also 50-fach.
+? Warum kann man mit einer Lupe ein Bild nicht auf einen Schirm werfen, solange man sie als Lupe benutzt?
+! Das Bild ist virtuell. Die Strahlen kommen nur scheinbar aus einem Punkt und treffen sich nicht wirklich.
+? Oma hält die Zeitung weit weg, um sie zu lesen. Was ist passiert, und was hilft?
+! Ihre Augenlinse ist mit dem Alter weniger elastisch und kann sich nicht mehr stark genug wölben (Alterssichtigkeit). Eine Lesebrille mit Sammellinsen hilft.
+? Du willst mit dem Fernrohr stärker vergrößern. Brauchst du ein Okular mit längerer oder kürzerer Brennweite?
+! Mit kürzerer, denn man teilt durch $f_{\text{Okular}}$.
+
+## Karten
+- Bild auf der Netzhaut :: Umgekehrt, verkleinert, reell
+- Kurzsichtig :: Bild liegt vor der Netzhaut, Hilfe: Zerstreuungslinse
+- Weitsichtig :: Bild liegt hinter der Netzhaut, Hilfe: Sammellinse
+- Brechwert :: D = 1/f in Dioptrien, f in Metern
+- Vergrößerung der Lupe :: 25 cm geteilt durch f
+- Bild der Lupe :: Aufrecht, vergrößert, virtuell
+- Vergrößerung beim Fernrohr :: f Objektiv durch f Okular
+
 # Schall und Töne
 id: schall
 bereich: Schwingungen und Wellen

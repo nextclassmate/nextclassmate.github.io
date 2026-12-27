@@ -8,14 +8,17 @@ const W_INTRO = {
   lernen: 'Wie Gedächtnis funktioniert und welche Methoden in Studien wirklich helfen.',
   mathe: 'Von Brüchen bis Integralrechnung und Stochastik.', deutsch: 'Grammatik, Analyse, Erörterung und Epochen.', englisch: 'Zeitformen, Textanalyse und Writing bis zum Abitur.',
   franzoesisch: 'Grammatik, Verben und Textarbeit.', spanisch: 'Grammatik, Verben und Textarbeit.', latein: 'Formenlehre, Satzbau und Übersetzen.',
+  italienisch: 'Erste Sätze, Verben und Landeskunde.', russisch: 'Kyrillisch lesen, Fälle, Verben und Landeskunde.',
   bio: 'Tiere, Pflanzen, Mensch, Genetik und Evolution.', chemie: 'Atombau, Bindungen, Reaktionen und Organik.', physik: 'Mechanik, Strom, Wellen und Quanten.', informatik: 'Algorithmen, Daten, Netze und Programmieren.',
+  astronomie: 'Sternenhimmel, Mond, Planetenbahnen, Sterne und Urknall.', technik: 'Werkstoffe, Zeichnen, Getriebe, Antriebe und Energie.',
   geschichte: 'Von der Steinzeit bis zur Wiedervereinigung.', geo: 'Klima, Wirtschaft, Stadt und Naturgefahren.', politik: 'Demokratie, Recht, EU und internationale Politik.', wirtschaft: 'Märkte, Verträge, Steuern und das erste Gehalt.',
   philosophie: 'Erkenntnis, Ethik, Freiheit und Staat.', religion: 'Weltreligionen und ethische Fragen.', psychologie: 'Wahrnehmung, Gedächtnis, Verhalten und Persönlichkeit.',
-  kunst: 'Epochen, Bildanalyse, Farbe und Perspektive.', music: 'Harmonielehre, Formen und Epochen.', sport: 'Training, Sportarten, Regeln und Gesundheit.',
+  paedagogik: 'Erziehung, Entwicklung, Spiel und Kinderrechte.', ernaehrung: 'Nährstoffe, Kochen, Hygiene und Einkaufen.',
+  kunst: 'Epochen, Bildanalyse, Farbe und Perspektive.', music: 'Harmonielehre, Formen und Epochen.', theater: 'Spielen, Rollen entwickeln, Szenen bauen und Theatertheorie.', sport: 'Training, Sportarten, Regeln und Gesundheit.',
 };
 // Fachname aus dem Stundenplan → Fach in der Sammlung
-const W_MAP = [[/mathe|algebra|geometrie/, 'mathe'], [/deutsch|literatur/, 'deutsch'], [/engl/, 'englisch'], [/franz/, 'franzoesisch'], [/span/, 'spanisch'], [/latein/, 'latein'], [/bio/, 'bio'], [/chem/, 'chemie'], [/phys/, 'physik'], [/info/, 'informatik'],
-  [/gesch/, 'geschichte'], [/geo|erdk/, 'geo'], [/wirtschaft|bwl|vwl|recht|rechnungs/, 'wirtschaft'], [/polit|sozial|sowi|gemeinsch|gesellschaft/, 'politik'], [/philo/, 'philosophie'], [/reli|ethik|werte/, 'religion'], [/psych|pädag|paedag/, 'psychologie'], [/kunst/, 'kunst'], [/musik/, 'music'], [/sport/, 'sport']];
+const W_MAP = [[/mathe|algebra|geometrie/, 'mathe'], [/deutsch|literatur/, 'deutsch'], [/engl/, 'englisch'], [/franz/, 'franzoesisch'], [/span/, 'spanisch'], [/latein/, 'latein'], [/\bital/, 'italienisch'], [/russ/, 'russisch'], [/\bastro/, 'astronomie'], [/hauswirt|ernähr|ernaehr|kochen/, 'ernaehrung'], [/pädag|paedag|erziehungswi/, 'paedagogik'], [/bio/, 'bio'], [/chem/, 'chemie'], [/phys/, 'physik'], [/info/, 'informatik'],
+  [/gesch/, 'geschichte'], [/geo|erdk/, 'geo'], [/wirtschaft|bwl|vwl|recht|rechnungs/, 'wirtschaft'], [/polit|sozial|sowi|gemeinsch|gesellschaft/, 'politik'], [/philo/, 'philosophie'], [/reli|ethik|werte/, 'religion'], [/psych/, 'psychologie'], [/kunst/, 'kunst'], [/musik/, 'music'], [/sport/, 'sport'], [/theater|darstell/, 'theater'], [/technik|werken|arbeitsl|\bwat\b|\bnwt\b/, 'technik']];
 const fachOf = (name) => (W_MAP.find(([re]) => re.test(String(name || '').toLowerCase())) || [])[1] || null;
 const wName = (id) => W_FAECHER[id] || id;
 const wBild = (id, cls = '') => fachZeichen(wName(id), cls);
@@ -112,7 +115,7 @@ function wStart() {
 }
 
 // Alle Fächer auf einen Blick, nach Bereichen sortiert
-const W_BEREICHE = [['Mathe und Naturwissenschaften', ['mathe', 'bio', 'chemie', 'physik', 'informatik']], ['Sprachen', ['deutsch', 'englisch', 'franzoesisch', 'spanisch', 'latein']], ['Gesellschaft', ['geschichte', 'geo', 'politik', 'wirtschaft', 'philosophie', 'religion', 'psychologie']], ['Kunst, Musik und Sport', ['kunst', 'music', 'sport']], ['Für jedes Fach', ['lernen']]];
+const W_BEREICHE = [['Mathe und Naturwissenschaften', ['mathe', 'bio', 'chemie', 'physik', 'informatik', 'astronomie', 'technik']], ['Sprachen', ['deutsch', 'englisch', 'franzoesisch', 'spanisch', 'latein', 'italienisch', 'russisch']], ['Gesellschaft', ['geschichte', 'geo', 'politik', 'wirtschaft', 'philosophie', 'religion', 'psychologie', 'paedagogik', 'ernaehrung']], ['Kunst, Musik und Sport', ['kunst', 'music', 'theater', 'sport']], ['Für jedes Fach', ['lernen']]];
 function wAlle() {
   const mine = Object.keys(state.subjects || {}).map(fachOf), gelesen = Object.keys(wData().gelesen);
   return [el('p', { class: 'wa-info' }, 'Jedes Fach hat Erklärungen, Übungen, Quiz und Karteikarten. Such dir eins aus.'), ...W_BEREICHE.flatMap(([titel, l]) => [wHead(titel), el('div', { class: 'wa' }, l.map((f) => {

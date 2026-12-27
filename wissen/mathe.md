@@ -1464,6 +1464,87 @@ Weil die Funktion periodisch ist, gibt es meist mehrere Lösungen. Der Taschenre
 - Zweite Lösung von $\sin x = y$ :: $x_2 = \pi - x_1$
 - Zusammenhang von Kosinus und Sinus :: $\cos x = \sin\left(x + \frac{\pi}{2}\right)$
 
+# Funktionen verschieben und strecken
+id: funktionen-verschieben
+bereich: Funktionen
+stufe: 9-12
+kurz: Was a, b, c und d in a·f(b(x − c)) + d mit einem Graphen machen, mit Bildern und typischen Vorzeichenfallen.
+suche: Mathe, Transformation, Verschiebung, Streckung, Stauchung, Spiegelung, Parameter, Graph verschieben, Funktionsschar, Symmetrie, gerade, ungerade
+verwandt: mathe/quadratische-funktionen, mathe/sinusfunktion, mathe/potenzfunktionen, mathe/ganzrationale-funktionen
+
+Kennst du einen Graphen, kennst du unendlich viele. Vier Zahlen genügen, um ihn zu verschieben, zu strecken und zu spiegeln.
+
+## Die allgemeine Form
+
+$$ g(x) = a \cdot f\big(b\,(x - c)\big) + d $$
+
+| Zahl | Wirkung |
+|---|---|
+| $d$ | verschiebt nach oben ($d>0$) oder unten ($d<0$) |
+| $c$ | verschiebt nach rechts ($c>0$) oder links ($c<0$) |
+| $a$ | streckt in y-Richtung mit dem Faktor $\lvert a\rvert$, bei $a<0$ zusätzlich Spiegelung an der x-Achse |
+| $b$ | streckt in x-Richtung mit dem Faktor $\frac{1}{\lvert b\rvert}$, bei $b<0$ zusätzlich Spiegelung an der y-Achse |
+
+> Merke: Was **außen** steht, wirkt auf $y$ und so, wie man es erwartet. Was **innen** bei $x$ steht, wirkt **umgekehrt**.
+
+## Ein Beispiel im Bild
+
+```graph Die Normalparabel, um 3 nach rechts und um 1 nach unten verschoben. Ihr Scheitel ist S(3|−1).
+x: -3..6
+y: -3..7
+f: x^2 | f(x) = x²
+f: (x-3)^2 - 1 | g(x) = (x − 3)² − 1
+p: 3, -1 | S
+```
+
+> Fehler: $(x+2)^2$ verschiebt nach **links**, nicht nach rechts. Frag dich: Für welches $x$ wird die Klammer null? Für $x=-2$. Dort liegt der Scheitel.
+
+## Strecken und spiegeln
+
+- $2f(x)$: Jeder y-Wert verdoppelt sich. Die Nullstellen bleiben.
+- $f(2x)$: Der Graph wird in x-Richtung auf die Hälfte gestaucht.
+- $-f(x)$: Spiegelung an der x-Achse
+- $f(-x)$: Spiegelung an der y-Achse
+
+## Die richtige Reihenfolge
+
+Für die y-Richtung gilt: **erst strecken oder spiegeln, dann verschieben**.
+
+> Beispiel: Der Punkt $(1\,|\,3)$ liegt auf $f$. Wo liegt er bei $g(x) = -2f(x-4)+5$? Neues $x$: $1+4=5$. Neues $y$: $-2\cdot 3+5=-1$. Also $(5\,|\,-1)$.
+
+## Symmetrie prüfen
+
+- $f(-x) = f(x)$: achsensymmetrisch zur y-Achse, zum Beispiel $x^2$, $\cos x$
+- $f(-x) = -f(x)$: punktsymmetrisch zum Ursprung, zum Beispiel $x^3$, $\sin x$
+
+## Aufgaben
+? Beschreibe, wie $g(x) = x^2 + 4$ aus der Normalparabel entsteht.
+! Verschiebung um 4 nach oben.
+? Beschreibe $g(x) = (x+5)^2$.
+! Verschiebung um 5 nach links.
+? Gib den Term an: $f(x)=\sqrt x$ wird um 2 nach rechts und um 3 nach unten verschoben.
+! $g(x)=\sqrt{x-2}-3$
+? Der Punkt $(2\,|\,-1)$ liegt auf $f$. Welcher Punkt liegt auf $g(x)=3f(x)+1$?
+! $(2\,|\,-2)$, denn $3\cdot(-1)+1=-2$.
+? $f$ hat die Nullstellen $-2$ und $6$. Welche hat $f(2x)$?
+! $-1$ und $3$, denn die x-Werte werden halbiert.
+? Prüfe auf Symmetrie: a) $x^4-3x^2$ b) $x^3+x$ c) $x^2+x$
+! a) achsensymmetrisch zur y-Achse b) punktsymmetrisch zum Ursprung c) keines von beiden
+? $f(x)=x^2$ wird erst an der x-Achse gespiegelt und dann um 3 nach oben verschoben. Was ändert sich, wenn man die Reihenfolge tauscht?
+! Zuerst: $-x^2+3$. Vertauscht: $-(x^2+3)=-x^2-3$. Der Graph liegt dann 6 tiefer.
+? Schreibe $f(2x+6)$ so um, dass du die Verschiebung ablesen kannst.
+! $f\big(2(x+3)\big)$: in x-Richtung auf die Hälfte gestaucht und um 3 nach links verschoben, nicht um 6.
+
+## Karten
+- f(x) + d :: Verschiebung um d nach oben
+- f(x − c) :: Verschiebung um c nach rechts
+- −f(x) :: Spiegelung an der x-Achse
+- f(−x) :: Spiegelung an der y-Achse
+- 2·f(x) :: Streckung in y-Richtung mit Faktor 2
+- f(2x) :: Stauchung in x-Richtung auf die Hälfte
+- f(−x) = f(x) :: Achsensymmetrie zur y-Achse
+- f(−x) = −f(x) :: Punktsymmetrie zum Ursprung
+
 # Ganzrationale Funktionen
 id: ganzrationale-funktionen
 bereich: Funktionen
@@ -1938,6 +2019,82 @@ Liegt $C$ auf einem Halbkreis über der Strecke $AB$ (und nicht auf $A$ oder $B$
 - Stufenwinkel an Parallelen :: Gleich groß
 - Vier Kongruenzsätze :: SSS, SWS, WSW, SsW
 - Satz des Thales :: Der Winkel im Halbkreis ist ein rechter Winkel
+
+# Dreiecke konstruieren und Kongruenz
+id: dreiecke-konstruieren
+bereich: Geometrie
+stufe: 6-9
+kurz: SSS, SWS, WSW und SsW mit Zirkel und Geodreieck, dazu Umkreis, Inkreis, Schwerpunkt und Höhen.
+suche: Mathe, Dreieck konstruieren, Kongruenzsätze, SSS, SWS, WSW, SSW, Zirkel, Mittelsenkrechte, Winkelhalbierende, Umkreis, Inkreis, Schwerpunkt, Höhe, Planskizze
+verwandt: mathe/winkel-und-dreiecke, mathe/symmetrie-abbildungen, mathe/strahlensaetze, mathe/satz-des-pythagoras
+
+Drei passende Angaben genügen, und dein Dreieck sieht genauso aus wie das aller anderen. Welche drei, sagen die Kongruenzsätze.
+
+## Die Kongruenzsätze
+
+**Kongruent** heißt deckungsgleich: gleiche Form und gleiche Größe.
+
+| Satz | Gegeben |
+|---|---|
+| **SSS** | alle drei Seiten |
+| **SWS** | zwei Seiten und der Winkel **dazwischen** |
+| **WSW** | eine Seite und die beiden anliegenden Winkel |
+| **SsW** | zwei Seiten und der Winkel, der der **längeren** gegenüberliegt |
+
+> Fehler: Drei Winkel reichen nicht. Damit ist nur die Form festgelegt, nicht die Größe. Solche Dreiecke heißen **ähnlich**.
+
+## So konstruierst du (SSS)
+
+> Beispiel: $a=5$ cm, $b=4$ cm, $c=6$ cm
+> 1. Planskizze zeichnen, Gegebenes farbig markieren
+> 2. Seite $c=\overline{AB}$ mit 6 cm zeichnen
+> 3. Kreis um $A$ mit Radius $b=4$ cm
+> 4. Kreis um $B$ mit Radius $a=5$ cm
+> 5. Der Schnittpunkt ist $C$. Verbinden.
+
+```svg SSS-Konstruktion: Zwei Kreisbögen um A und B schneiden sich in C.
+<svg viewBox="0 0 560 230"><path class="s-a" d="M160 190H400L250 58Z"/><path class="s-line" d="M160 190H400L250 58Z"/><path class="s-dash" d="M207 37A160 160 0 0 1 297 107"/><path class="s-dash" d="M208 135A200 200 0 0 1 306 14"/><text class="s-tb" x="140" y="200">A</text><text class="s-tb" x="412" y="200">B</text><text class="s-tb" x="245" y="36" text-anchor="middle">C</text><text class="s-t" x="280" y="214" text-anchor="middle">c = 6 cm</text><text class="s-t" x="180" y="118" text-anchor="end">b = 4 cm</text><text class="s-t" x="345" y="118">a = 5 cm</text></svg>
+```
+
+Bezeichnungen: Die Seite $a$ liegt der Ecke $A$ gegenüber, der Winkel $\alpha$ liegt bei $A$. Beschriftet wird gegen den Uhrzeigersinn.
+
+> Merke: **Dreiecksungleichung:** Zwei Seiten sind zusammen immer länger als die dritte. Mit 2 cm, 3 cm und 6 cm geht kein Dreieck.
+
+## Besondere Linien
+
+| Linie | Schnittpunkt aller drei |
+|---|---|
+| **Mittelsenkrechten** der Seiten | Mittelpunkt des **Umkreises** |
+| **Winkelhalbierende** | Mittelpunkt des **Inkreises** |
+| **Seitenhalbierende** | **Schwerpunkt**, teilt jede im Verhältnis 2 : 1 |
+| **Höhen** | Höhenschnittpunkt |
+
+Jeder Punkt der Mittelsenkrechten ist von beiden Endpunkten gleich weit entfernt. Jeder Punkt der Winkelhalbierenden ist von beiden Schenkeln gleich weit entfernt.
+
+## Aufgaben
+? Welcher Kongruenzsatz? a) $a$, $b$, $\gamma$ b) $c$, $\alpha$, $\beta$ c) $a$, $b$, $c$
+! a) SWS b) WSW c) SSS
+? Gibt es ein Dreieck mit 4 cm, 5 cm und 10 cm?
+! Nein, $4+5=9$ ist kleiner als 10.
+? Beschreibe die Konstruktion: $b=5$ cm, $c=7$ cm, $\alpha=40^\circ$.
+! $\overline{AB}=7$ cm zeichnen, in $A$ den Winkel 40° antragen, auf dem Schenkel 5 cm abmessen, das ist $C$. Mit $B$ verbinden (SWS).
+? Gegeben sind $c=6$ cm, $\alpha=50^\circ$ und $\gamma=70^\circ$. Kannst du WSW benutzen?
+! Ja, denn $\beta=180^\circ-50^\circ-70^\circ=60^\circ$.
+? Drei Dörfer wollen einen Brunnen, der von allen gleich weit entfernt ist. Wie findest du den Ort?
+! Er ist der Umkreismittelpunkt, also der Schnittpunkt der Mittelsenkrechten.
+? Eine Seitenhalbierende ist 9 cm lang. Wie weit ist der Schwerpunkt von der Ecke entfernt?
+! $\frac23\cdot 9=6$ cm.
+? Bei welchem Dreieck liegt der Umkreismittelpunkt genau auf einer Seite?
+! Beim rechtwinkligen. Er ist die Mitte der Hypotenuse (Satz des Thales).
+
+## Karten
+- Kongruent :: Deckungsgleich, gleiche Form und Größe
+- SWS :: Zwei Seiten und der eingeschlossene Winkel
+- WSW :: Eine Seite und beide anliegenden Winkel
+- Dreiecksungleichung :: Zwei Seiten sind zusammen länger als die dritte
+- Umkreismittelpunkt :: Schnittpunkt der Mittelsenkrechten
+- Inkreismittelpunkt :: Schnittpunkt der Winkelhalbierenden
+- Schwerpunkt :: Schnittpunkt der Seitenhalbierenden, Verhältnis 2 : 1
 
 # Satz des Pythagoras
 id: satz-des-pythagoras

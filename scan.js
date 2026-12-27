@@ -505,7 +505,7 @@ const SCAN_SUBJECTS = {
   'Politik/Wirtschaft': 'politikwirtschaft powi pw wipo', Wirtschaft: 'wirtschaft wirt wi wbs awt', Sozialkunde: 'sozialkunde sowi soz sk sozialwissenschaften', Religion: 'religion reli rel re kr er ev kath evrel kathrel krel erel rk',
   Ethik: 'ethik eth et', Philosophie: 'philosophie phil pl', Kunst: 'kunst kun ku k bk', Musik: 'musik mus mu', Sport: 'sport spo sp spm spw', Informatik: 'informatik info inf if itg',
   Technik: 'technik tec te', NWT: 'nwt', Naturwissenschaften: 'naturwissenschaften nawi nw nt', Gesellschaftslehre: 'gesellschaftslehre gl gewi', Klassenrat: 'klassenrat klassenleiterstunde klr kls',
-  Werken: 'werken werk wk', Hauswirtschaft: 'hauswirtschaft hawi', Arbeitslehre: 'arbeitslehre al wat', Förderunterricht: 'förderunterricht förder foerder fö', Lernzeit: 'lernzeit lz', AG: 'ag', Schwimmen: 'schwimmen schw',
+  Werken: 'werken werk wk', Hauswirtschaft: 'hauswirtschaft hawi', Theater: 'theater darstellendesspiel darstellenundgestalten dug ds', Astronomie: 'astronomie astro', Pädagogik: 'pädagogik päd erziehungswissenschaft ew', Arbeitslehre: 'arbeitslehre al wat', Förderunterricht: 'förderunterricht förder foerder fö', Lernzeit: 'lernzeit lz', AG: 'ag', Schwimmen: 'schwimmen schw',
 };
 function scanSubject(raw) {
   const t = raw.replace(/[^\p{L}/]/gu, '').replace(/\//g, ''), n = t.toLowerCase();

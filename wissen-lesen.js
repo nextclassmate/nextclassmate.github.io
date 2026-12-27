@@ -3,11 +3,11 @@
 'use strict';
 (function (root) {
   const FAECHER = {
-    mathe: 'Mathe', deutsch: 'Deutsch', englisch: 'Englisch', franzoesisch: 'Französisch', spanisch: 'Spanisch', latein: 'Latein',
-    bio: 'Biologie', chemie: 'Chemie', physik: 'Physik', informatik: 'Informatik',
+    mathe: 'Mathe', deutsch: 'Deutsch', englisch: 'Englisch', franzoesisch: 'Französisch', spanisch: 'Spanisch', latein: 'Latein', italienisch: 'Italienisch', russisch: 'Russisch',
+    bio: 'Biologie', chemie: 'Chemie', physik: 'Physik', informatik: 'Informatik', astronomie: 'Astronomie', technik: 'Technik & Werken',
     geschichte: 'Geschichte', geo: 'Geografie', politik: 'Politik', wirtschaft: 'Wirtschaft & Recht',
-    philosophie: 'Philosophie', religion: 'Religion & Ethik', psychologie: 'Psychologie',
-    kunst: 'Kunst', music: 'Musik', sport: 'Sport', lernen: 'Lernen lernen',
+    philosophie: 'Philosophie', religion: 'Religion & Ethik', psychologie: 'Psychologie', paedagogik: 'Pädagogik', ernaehrung: 'Ernährung & Hauswirtschaft',
+    kunst: 'Kunst', music: 'Musik', theater: 'Theater', sport: 'Sport', lernen: 'Lernen lernen',
   };
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 

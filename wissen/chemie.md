@@ -1860,6 +1860,91 @@ Kleine Ester riechen fruchtig und dienen als Aromastoffe und Lösungsmittel.
 - Verseifung :: Spaltung eines Esters mit Lauge zu Alkohol und Salz der Säure
 - Warum löst sich Ethanol in Wasser? :: Die polare OH-Gruppe bildet Wasserstoffbrücken mit Wasser
 
+# Alkohole, Carbonsäuren und Ester
+id: alkohole-carbonsaeuren
+bereich: Organische Chemie
+stufe: 9-13
+kurz: Von Ethanol über Essigsäure bis zum Fruchtaroma: Aufbau, Eigenschaften, Oxidation und Veresterung.
+suche: Chemie, Alkohol, Ethanol, Alkanole, Hydroxygruppe, Aldehyd, Keton, Carbonsäure, Essigsäure, Ester, Veresterung, Gärung, Methanol, primär sekundär tertiär
+verwandt: chemie/funktionelle-gruppen, chemie/kohlenwasserstoffe, chemie/chemisches-gleichgewicht, bio/sucht
+
+Lässt man Wein offen stehen, wird er zu Essig. Dabei wird aus einem Alkohol eine Säure. Verbindet man beide, riecht es plötzlich nach Kleber oder nach Obst.
+
+## Alkohole: die Hydroxygruppe
+
+Alkohole tragen eine **Hydroxygruppe** $\ce{-OH}$. Der Name endet auf **-ol**: Methanol, Ethanol, Propan-1-ol.
+
+| | Formel | Siedetemperatur |
+|---|---|---|
+| Ethan | $\ce{C2H6}$ | −89 °C |
+| Ethanol | $\ce{C2H5OH}$ | 78 °C |
+
+Der große Unterschied kommt von **Wasserstoffbrücken** zwischen den OH-Gruppen.
+
+**Löslichkeit:** Kurze Alkohole mischen sich mit Wasser. Je länger die unpolare Kette wird, desto schlechter geht das.
+
+> Merke: **Methanol** ist sehr giftig. Schon kleine Mengen können blind machen oder töten. Es riecht ähnlich wie Ethanol. Auch Ethanol ist ein Zellgift.
+
+**Alkoholische Gärung:** Hefe wandelt Traubenzucker ohne Sauerstoff um.
+
+$$ \ce{C6H12O6 -> 2 C2H5OH + 2 CO2} $$
+
+## Primär, sekundär, tertiär
+
+Entscheidend ist, an wie viele C-Atome das C-Atom mit der OH-Gruppe gebunden ist: an höchstens eines (primär), zwei (sekundär) oder drei (tertiär).
+
+| Alkohol | Oxidation führt zu |
+|---|---|
+| primär | **Aldehyd**, dann **Carbonsäure** |
+| sekundär | **Keton** |
+| tertiär | unter milden Bedingungen keine Reaktion |
+
+> Beispiel: Ethanol wird zu Ethanal (Aldehyd) und dann zu Ethansäure (Essigsäure). In der Leber läuft derselbe Weg. Das Ethanal ist giftig und trägt zum Kater bei.
+
+## Carbonsäuren
+
+Sie tragen die **Carboxygruppe** $\ce{-COOH}$. In Wasser geben sie ein Proton ab, es sind schwache Säuren:
+
+$$ \ce{CH3COOH + H2O <=> CH3COO- + H3O+} $$
+
+Beispiele: Methansäure (Ameisensäure), Ethansäure (Essigsäure), Butansäure (riecht nach ranziger Butter).
+
+## Ester
+
+Säure und Alkohol reagieren zu **Ester** und Wasser. Man braucht etwas konzentrierte Schwefelsäure als Katalysator.
+
+$$ \ce{CH3COOH + C2H5OH <=> CH3COOC2H5 + H2O} $$
+
+Das ist eine **Kondensation** und ein Gleichgewicht. Die Rückreaktion mit Wasser heißt **Hydrolyse**. Viele kurze Ester riechen fruchtig, Fette sind Ester aus Glycerin und Fettsäuren.
+
+> Fehler: Beim Ausgleichen das Wasser vergessen. Bei jeder Esterbindung entsteht ein Molekül $\ce{H2O}$.
+
+## Aufgaben
+? Welche funktionelle Gruppe haben Alkohole, welche Carbonsäuren?
+! Hydroxygruppe $\ce{-OH}$ und Carboxygruppe $\ce{-COOH}$.
+? Warum siedet Ethanol viel höher als Ethan?
+! Zwischen den OH-Gruppen bilden sich Wasserstoffbrücken. Zwischen Ethanmolekülen wirken nur schwache Van-der-Waals-Kräfte.
+? Primär, sekundär oder tertiär? a) Propan-1-ol b) Propan-2-ol c) 2-Methylpropan-2-ol
+! a) primär b) sekundär c) tertiär
+? Was entsteht bei der Oxidation von Propan-2-ol?
+! Propanon (Aceton), ein Keton.
+? Welcher Ester entsteht aus Methansäure und Ethanol? Gib die Gleichung an.
+! Methansäureethylester: $\ce{HCOOH + C2H5OH <=> HCOOC2H5 + H2O}$
+? Wie viel Ethanol entsteht höchstens aus 180 g Traubenzucker ($M=180$ und $46\,\frac{\text g}{\text{mol}}$)?
+! 1 mol Zucker gibt 2 mol Ethanol: $2\cdot 46=92$ g.
+? Wie kannst du die Ausbeute an Ester erhöhen?
+! Einen Ausgangsstoff im Überschuss einsetzen oder Ester oder Wasser aus dem Gemisch entfernen (Prinzip von Le Chatelier). Der Katalysator beschleunigt nur, er verschiebt das Gleichgewicht nicht.
+
+## Karten
+- Hydroxygruppe :: −OH, Kennzeichen der Alkohole
+- Carboxygruppe :: −COOH, Kennzeichen der Carbonsäuren
+- Primärer Alkohol oxidiert zu :: Aldehyd, dann Carbonsäure
+- Sekundärer Alkohol oxidiert zu :: Keton
+- Veresterung :: Säure und Alkohol werden zu Ester und Wasser
+- Hydrolyse eines Esters :: Spaltung durch Wasser
+- Ethansäure :: Essigsäure, CH₃COOH
+- Alkoholische Gärung :: Zucker wird zu Ethanol und Kohlenstoffdioxid
+
 # Seifen und Tenside
 id: seifen-tenside
 bereich: Organische Chemie

@@ -70,7 +70,7 @@ function ncOnboarding() {
   if (!sheet || !form || document.getElementById('nc-onb')) return;
   const tryBtn = el('button', { class: 'login-btn primary nc-try', type: 'button', onclick: () => { ncTrack('login', 'try_first'); document.getElementById('login-local')?.click(); } }, 'Ohne Anmeldung loslegen');
   sheet.insertBefore(el('div', { id: 'nc-onb', class: 'nc-onb' },
-    el('p', { class: 'nc-claim' }, 'Lernzettel zu 20 Fächern, Aufgaben mit Lösungsweg und dein Stundenplan. Kostenlos und ohne Werbung.'),
+    el('p', { class: 'nc-claim' }, 'Lernzettel zu 27 Fächern, Aufgaben mit Lösungsweg und dein Stundenplan. Kostenlos und ohne Werbung.'),
     tryBtn, el('p', { class: 'nc-or' }, 'Oder mit Konto, dann ist alles auf jedem Gerät da:')), form);
   ncTrack('onboard', 'slide_1');
 }

@@ -433,6 +433,88 @@ Nach der **Endosymbiontentheorie** stammen Mitochondrien und Chloroplasten von B
 - Endosymbiontentheorie :: Mitochondrien und Chloroplasten stammen von aufgenommenen Bakterien ab
 - Gesamtvergrößerung beim Mikroskop :: Okular mal Objektiv
 
+# Mikroskopieren
+id: mikroskopieren
+bereich: Zellbiologie
+stufe: 5-10
+kurz: Das Mikroskop Schritt für Schritt: Teile, Vergrößerung berechnen, Zwiebelhaut präparieren und richtig zeichnen.
+suche: Biologie, Mikroskop, Lichtmikroskop, Objektiv, Okular, Vergrößerung, Präparat, Zwiebelhaut, Deckglas, Objektträger, Zeichnung, Wasserpest, Mundschleimhaut
+verwandt: bio/zelle, bio/mikroorganismen, physik/optische-geraete, bio/diffusion-osmose
+
+Eine Zelle der Zwiebelhaut ist etwa ein Zehntel Millimeter breit. Mit dem Lichtmikroskop kannst du sie samt Zellkern sehen.
+
+## Die Teile
+
+| Teil | Aufgabe |
+|---|---|
+| Okular | Linse am Auge, vergrößert meist 10-fach |
+| Objektive am Revolver | Linsen am Objekt, zum Beispiel 4-, 10- und 40-fach |
+| Objekttisch mit Klammern | hält den Objektträger |
+| Grobtrieb und Feintrieb | stellen scharf |
+| Kondensor und Blende | bündeln das Licht, regeln Helligkeit und Kontrast |
+| Lampe | beleuchtet von unten |
+
+> Merke: Gesamtvergrößerung = Vergrößerung des Okulars **mal** Vergrößerung des Objektivs.
+
+> Beispiel: Okular 10-fach, Objektiv 40-fach: $10 \cdot 40 = 400$. Du siehst alles 400-fach vergrößert.
+
+## So stellst du scharf
+
+1. Licht an, **kleinstes Objektiv** einstellen
+2. Objektträger auflegen, Objekt über das Loch
+3. Von der **Seite** zusehen und den Tisch mit dem Grobtrieb nah ans Objektiv drehen
+4. Durch das Okular sehen und den Tisch langsam **wegdrehen**, bis das Bild scharf wird
+5. Mit dem Feintrieb nachstellen, Blende anpassen
+6. Erst dann das nächste Objektiv nehmen, nur noch mit dem **Feintrieb** scharf stellen
+
+> Fehler: Beim Hineinschauen den Tisch nach oben drehen. Dabei zerbricht schnell das Deckglas, und das Objektiv zerkratzt.
+
+## Ein Präparat herstellen: Zwiebelhaut
+
+1. Einen Tropfen Wasser auf den Objektträger geben.
+2. Von einer Zwiebelschuppe innen ein kleines Stück der dünnen Haut abziehen.
+3. Glatt in den Wassertropfen legen.
+4. Das Deckglas schräg ansetzen und langsam absenken, so gibt es kaum Luftblasen.
+5. Zum Färben an einen Rand etwas Farbstoff geben, etwa Methylenblau, und ihn mit Filterpapier am anderen Rand durchziehen.
+
+Luftblasen erkennst du an ihrem **runden, dicken, schwarzen Rand**.
+
+## Die Zeichnung
+
+- Bleistift, weißes Papier, mindestens eine halbe Seite groß
+- Klare Linien, nicht schraffieren
+- Nur zeichnen, was du wirklich siehst, wenige Zellen genügen
+- Beschriften, dazu Name des Objekts, Vergrößerung, Färbung und Datum
+
+## Wo die Grenze liegt
+
+Das Lichtmikroskop kann nur Punkte trennen, die mindestens etwa 0,2 Mikrometer auseinander liegen. Für Ribosomen oder Viren braucht man meist ein **Elektronenmikroskop**.
+
+## Aufgaben
+? Okular 10-fach, Objektiv 10-fach. Wie groß ist die Vergrößerung?
+! 100-fach.
+? Warum beginnt man mit dem kleinsten Objektiv?
+! Man sieht einen größeren Ausschnitt, findet das Objekt leichter und stößt nicht so schnell an das Präparat.
+? Du siehst 600-fach vergrößert, das Okular hat 15-fach. Welches Objektiv ist eingestellt?
+! $600 : 15 = 40$, das 40-fache.
+? Im Bild ist ein Kreis mit dickem schwarzem Rand. Was ist es?
+! Eine Luftblase.
+? Eine Zelle ist 0,1 mm breit. Wie breit erscheint sie bei 400-facher Vergrößerung?
+! $0{,}1 \cdot 400 = 40$ mm, also 4 cm.
+? Eine Zelle ist in deiner Zeichnung 6 cm lang, in Wirklichkeit 0,2 mm. Wie stark hast du vergrößert gezeichnet?
+! $60 : 0{,}2 = 300$, also 300-fach.
+? Warum siehst du in der Zwiebelhaut keine grünen Chloroplasten?
+! Die Zwiebel wächst im Boden ohne Licht und macht keine Fotosynthese. In Blättern der Wasserpest sieht man sie gut.
+
+## Karten
+- Gesamtvergrößerung :: Okular mal Objektiv
+- Okular :: Linse, durch die du schaust
+- Objektiv :: Linse nahe am Objekt
+- Feintrieb :: Stellt das Bild genau scharf
+- Luftblase im Bild :: Kreis mit dickem schwarzem Rand
+- Methylenblau :: Farbstoff, der Zellkerne gut sichtbar macht
+- Grenze des Lichtmikroskops :: Rund 0,2 Mikrometer
+
 # Bakterien, Pilze und Biotechnologie
 id: mikroorganismen
 bereich: Zellbiologie
@@ -1763,6 +1845,86 @@ Das Signal muss über einen Spalt zur nächsten Zelle:
 - Saltatorische Erregungsleitung :: Erregung springt von Schnürring zu Schnürring, dadurch sehr schnell
 - Welches Ion löst die Transmitterausschüttung aus? :: $\ce{Ca^2+}$
 - EPSP und IPSP :: Erregendes und hemmendes Potenzial an der Empfängerzelle
+
+# Gehirn und Reflexe
+id: gehirn-und-reflexe
+bereich: Neurobiologie
+stufe: 7-12
+kurz: Welche Teile des Gehirns was tun und warum deine Hand schneller von der Herdplatte weg ist, als du denken kannst.
+suche: Biologie, Gehirn, Großhirn, Kleinhirn, Hirnstamm, Rückenmark, Reflex, Reflexbogen, Kniesehnenreflex, Nervensystem, Sympathikus, Parasympathikus
+verwandt: bio/nervenzelle, bio/auge-und-ohr, psychologie/gedaechtnis
+
+Du fasst eine heiße Platte an und ziehst die Hand zurück. Den Schmerz spürst du erst danach. Dein Rückenmark war schneller als dein Gehirn.
+
+## Der Aufbau des Nervensystems
+
+- **Zentrales Nervensystem (ZNS):** Gehirn und Rückenmark
+- **Peripheres Nervensystem:** alle Nerven im übrigen Körper
+
+**Sensorische** Nerven leiten Meldungen zum ZNS, **motorische** leiten Befehle zu den Muskeln.
+
+## Die Teile des Gehirns
+
+| Teil | Aufgabe |
+|---|---|
+| Großhirn | Denken, Sprache, Wahrnehmen, bewusste Bewegung, Erinnern |
+| Kleinhirn | Gleichgewicht, Feinabstimmung von Bewegungen |
+| Zwischenhirn | filtert Sinnesmeldungen (Thalamus), steuert Temperatur, Hunger und Hormone (Hypothalamus) |
+| Hirnstamm | Atmung, Herzschlag, Schlucken und andere lebenswichtige Reflexe |
+
+Die linke Hälfte des Großhirns steuert vor allem die **rechte** Körperseite und umgekehrt.
+
+> Fehler: „Wir nutzen nur 10 % unseres Gehirns.“ Das stimmt nicht. Alle Bereiche werden gebraucht, nur nicht alle gleichzeitig gleich stark.
+
+## Der Reflexbogen
+
+```svg Beim Reflex läuft die Meldung nur über das Rückenmark.
+<svg viewBox="0 0 560 180"><rect class="s-paper" x="10" y="20" width="110" height="46" rx="8"/><rect class="s-b" x="225" y="65" width="110" height="46" rx="8"/><rect class="s-paper" x="10" y="115" width="110" height="46" rx="8"/><path class="s-la" d="M120 43H280V63M273 56L280 64L287 56"/><path class="s-lb" d="M280 111V138H122M130 131L122 138L130 145"/><path class="s-dash" d="M335 88H430"/><rect class="s-paper" x="430" y="65" width="110" height="46" rx="8"/><text class="s-t" x="65" y="48" text-anchor="middle">Haut</text><text class="s-t" x="65" y="143" text-anchor="middle">Muskel</text><text class="s-t" x="280" y="93" text-anchor="middle">Rückenmark</text><text class="s-t" x="485" y="93" text-anchor="middle">Gehirn</text><text class="s-tm" x="200" y="34" text-anchor="middle">sensorisch</text><text class="s-tm" x="200" y="160" text-anchor="middle">motorisch</text><text class="s-tm" x="485" y="135" text-anchor="middle">erfährt es später</text></svg>
+```
+
+1. **Reiz:** Hitze
+2. **Rezeptor** in der Haut wandelt ihn in elektrische Signale um
+3. **Sensorischer Nerv** leitet zum Rückenmark
+4. **Umschaltung** im Rückenmark
+5. **Motorischer Nerv** leitet zum Muskel
+6. **Reaktion:** Der Beugemuskel zieht sich zusammen
+
+> Merke: Ein **Reflex** ist eine schnelle, unwillkürliche Reaktion, die auf denselben Reiz immer gleich abläuft. Er schützt den Körper.
+
+Beim **Kniesehnenreflex** liegen Rezeptor und Muskel im selben Organ, dem Oberschenkelmuskel. Das heißt **Eigenreflex**. Beim Zurückziehen der Hand sind es verschiedene Organe, ein **Fremdreflex**.
+
+## Das vegetative Nervensystem
+
+Es arbeitet, ohne dass du daran denkst:
+
+- **Sympathikus:** aktiviert. Puls und Atmung werden schneller, die Verdauung wird gebremst.
+- **Parasympathikus:** beruhigt. Der Puls sinkt, die Verdauung läuft.
+
+## Aufgaben
+? Welcher Gehirnteil hält beim Radfahren das Gleichgewicht?
+! Vor allem das Kleinhirn.
+? Nenne die Stationen des Reflexbogens in der richtigen Reihenfolge.
+! Reiz, Rezeptor, sensorischer Nerv, Rückenmark, motorischer Nerv, Muskel mit Reaktion.
+? Reflex oder bewusste Handlung? a) Lidschluss bei einem Luftzug b) Ball fangen c) Husten beim Verschlucken
+! a) Reflex b) bewusste Handlung c) Reflex
+? Warum spürst du den Schmerz erst nach dem Zurückziehen?
+! Die Umschaltung im Rückenmark ist ein kurzer Weg. Zum Gehirn und dort zur Verarbeitung braucht das Signal länger.
+? Du fährst mit 50 km/h (13,9 m/s), deine Reaktionszeit ist 1 s. Wie weit fährst du, bevor du bremst?
+! $13{,}9 \cdot 1 = 13{,}9$ m. Bremsen ist kein Reflex, das Gehirn muss erst entscheiden.
+? Nach einem Schlaganfall kann ein Mensch den linken Arm nicht bewegen. Welche Gehirnhälfte ist wahrscheinlich betroffen?
+! Die rechte, denn die Bahnen kreuzen zur anderen Körperseite.
+? Vor einer Prüfung klopft dein Herz und du hast keinen Hunger. Erkläre das.
+! Der Sympathikus ist aktiv. Er bereitet auf Leistung vor: schneller Puls, gebremste Verdauung.
+
+## Karten
+- ZNS :: Gehirn und Rückenmark
+- Aufgabe des Kleinhirns :: Gleichgewicht und Feinabstimmung der Bewegung
+- Aufgabe des Hirnstamms :: Atmung, Herzschlag, lebenswichtige Reflexe
+- Reflex :: Schnelle, unwillkürliche, immer gleiche Reaktion
+- Eigenreflex :: Rezeptor und Muskel im selben Organ, etwa Kniesehnenreflex
+- Sympathikus :: Aktiviert den Körper
+- Parasympathikus :: Beruhigt und fördert die Verdauung
+- Sensorisch und motorisch :: Zum ZNS hin und zum Muskel hin
 
 # Genetik Grundlagen: Gene, Chromosomen, DNA
 id: gene-grundlagen
@@ -3567,6 +3729,81 @@ Gelangt zu viel Dünger in einen See (**Eutrophierung**), vermehren sich Algen s
 - Dritte Lotka-Volterra-Regel :: Nach gleicher Verminderung erholt sich die Beute schneller
 - Eutrophierung :: Überdüngung eines Gewässers mit Algenblüte und Sauerstoffmangel
 - Energie und Stoffe im Vergleich :: Energie fließt einmal durch, Stoffe kreisen
+
+# Lebensraum See und Bach
+id: gewaesser
+bereich: Ökologie
+stufe: 7-12
+kurz: Zonen eines Sees, Schichtung im Jahreslauf, Nahrungskette und warum ein See durch Dünger umkippen kann.
+suche: Biologie, See, Gewässer, Teich, Bach, Fluss, Plankton, Eutrophierung, Sprungschicht, Zonierung, Gewässergüte, Sauerstoff, Algenblüte, Ökosystem
+verwandt: bio/oekosystem, chemie/wasser, bio/wald-und-boden, bio/fotosynthese
+
+Ein See wirkt im Sommer oben warm und lebendig, in der Tiefe ist er kalt und dunkel. Beides hängt zusammen.
+
+## Die Zonen am Ufer
+
+Von außen nach innen: **Bruchwald** (Erlen, Weiden), **Röhricht** (Schilf, Rohrkolben), **Schwimmblattpflanzen** (Seerosen), **Tauchblattpflanzen** (Wasserpest, Tausendblatt), dann **freies Wasser** mit Plankton.
+
+Ab einer bestimmten Tiefe reicht das Licht nicht mehr für Fotosynthese. Darüber liegt die **Nährschicht**, darunter die **Zehrschicht**, wo abgebaut wird.
+
+## Wer frisst wen?
+
+Pflanzliches Plankton (Algen) → Wasserflöhe → Rotauge → Hecht. **Bakterien und Pilze** zersetzen tote Lebewesen und setzen Mineralstoffe frei. Dabei verbrauchen sie Sauerstoff.
+
+## Der See im Jahreslauf
+
+Wasser ist bei **4 °C** am dichtesten und sinkt dann nach unten.
+
+| Jahreszeit | Was passiert |
+|---|---|
+| Sommer | warmes Wasser liegt oben, kaltes unten, dazwischen die **Sprungschicht**, kaum Austausch |
+| Herbst | Oberfläche kühlt ab, Wind mischt alles: **Vollzirkulation** |
+| Winter | Eis oben, unten 4 °C, Fische überleben am Grund |
+| Frühling | erneute Vollzirkulation |
+
+Nur bei der Durchmischung kommt frischer Sauerstoff in die Tiefe und Mineralstoffe kommen nach oben.
+
+## Wenn ein See umkippt
+
+**Eutrophierung** heißt: zu viele Mineralstoffe, vor allem **Phosphat**, etwa durch Dünger und Abwasser.
+
+1. Algen vermehren sich massenhaft.
+2. Das Wasser wird trüb, Pflanzen in der Tiefe sterben.
+3. Tote Algen sinken ab, Bakterien zersetzen sie und verbrauchen den Sauerstoff.
+4. Ohne Sauerstoff sterben Fische. Es entstehen Faulgase wie Schwefelwasserstoff und Methan.
+
+> Fehler: „Dünger vergiftet die Fische.“ Meist sterben sie an **Sauerstoffmangel**, nicht am Dünger selbst.
+
+**Gegenmaßnahmen:** Kläranlagen, die Phosphat entfernen, ungedüngte Uferstreifen, Schilf schützen, Tiefenwasser belüften.
+
+## Der Bach ist anders
+
+Fließendes Wasser ist kühl und sauerstoffreich. Tiere halten sich fest oder sind flach gebaut. An den Kleintieren erkennt man die **Gewässergüte**: Steinfliegenlarven leben nur in sehr sauberem Wasser, Rote Zuckmückenlarven und Schlammröhrenwürmer halten viel Verschmutzung aus.
+
+## Aufgaben
+? Ordne vom Ufer zur Mitte: Seerosen, Schilf, Wasserpest.
+! Schilf, Seerosen, Wasserpest.
+? Warum friert ein tiefer See nicht bis zum Grund zu?
+! Wasser mit 4 °C ist am dichtesten und liegt unten. Eis ist leichter, schwimmt oben und schützt vor weiterer Abkühlung.
+? Warum ist im Sommer in der Tiefe wenig Sauerstoff?
+! Es ist zu dunkel für Fotosynthese, Bakterien verbrauchen Sauerstoff, und die Sprungschicht verhindert Nachschub von oben.
+? Bringe in die richtige Reihenfolge: Sauerstoffmangel, Algenblüte, Düngereintrag, Abbau durch Bakterien, Fischsterben.
+! Düngereintrag, Algenblüte, Abbau durch Bakterien, Sauerstoffmangel, Fischsterben.
+? Im Bach findest du viele Steinfliegenlarven. Was sagt das?
+! Das Wasser ist sehr sauber und sauerstoffreich.
+? Bei einer Messung um 6 Uhr ist weniger Sauerstoff im Teich als um 16 Uhr. Erkläre das.
+! Nachts gibt es keine Fotosynthese, aber alle Lebewesen atmen weiter. Tagsüber geben Pflanzen und Algen Sauerstoff ab.
+? Eine Gemeinde will Karpfen aussetzen, damit das Algenproblem verschwindet. Beurteile die Idee.
+! Eher schlecht. Karpfen wühlen den Boden auf und setzen Phosphat frei. Außerdem fressen sie Kleintiere, zu denen auch Algenfresser gehören. Besser ist, den Eintrag von Phosphat zu senken.
+
+## Karten
+- Eutrophierung :: Anreicherung mit zu vielen Mineralstoffen
+- Dichteste Temperatur von Wasser :: 4 °C
+- Sprungschicht :: Trennt im Sommer warmes und kaltes Wasser
+- Vollzirkulation :: Durchmischung im Frühling und Herbst
+- Nährschicht und Zehrschicht :: Oben wird aufgebaut, unten abgebaut
+- Warum sterben Fische beim Umkippen? :: Sauerstoffmangel
+- Zeiger für sauberes Wasser :: Steinfliegenlarven
 
 # Populationen und ihre Entwicklung
 id: populationen

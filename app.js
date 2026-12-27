@@ -3770,7 +3770,7 @@ function shareApp() {
   const me = isAccount() && getAuth()?.username;
   const url = me && MIT_LOHN ? `${APP_URL}?ref=${encodeURIComponent(me.toLowerCase())}` : APP_URL;
   shareText('NextClassmate',
-    'NextClassmate: Lernzettel zu 20 Fächern, Aufgaben mit Lösungsweg, Karteikarten und dein Stundenplan an einem Ort. Kostenlos und ohne Werbung.'
+    'NextClassmate: Lernzettel zu 27 Fächern, Aufgaben mit Lösungsweg, Karteikarten und dein Stundenplan an einem Ort. Kostenlos und ohne Werbung.'
       + (me && MIT_LOHN ? ' Wenn du über diesen Link ein Konto erstellst, bekommst du 50 Münzen geschenkt' : '')
       + (MIT_LOHN ? ' Und mit dem Code LEOPOLD bekommst du noch 200 Münzen extra (Einstellungen, Gutschein-Code).' : '') + ' Hier geht es los:',
     url, 'Text und Link kopiert ✓');

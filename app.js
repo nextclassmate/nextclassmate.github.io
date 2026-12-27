@@ -498,12 +498,12 @@ let currentView = 'today';
 // Fünf Hauptbereiche: Heute, Lernen, Tools, Plan und Einstellungen. Jede Seite gehört zu genau einem davon
 const NAV_PLAN = ['homework', 'timetable', 'grades'], NAV_TOOLS = ['werkzeuge', 'musik', 'calc', 'fokus', 'font', 'spiele'], NAV_MEHR = ['settings', 'klasse', 'rewards'];
 let musikTools = false; // Musikinstrumente aus „Tools“ geöffnet: Dann führt der Pfeil dorthin zurück und nicht ins Fach Musik
-const navGroup = (name) => ['today', 'ki'].includes(name) ? name : NAV_PLAN.includes(name) ? 'homework' : NAV_TOOLS.includes(name) || (name === 'music' && musikTools) ? 'werkzeuge' : NAV_MEHR.includes(name) ? 'settings' : 'wissen';
+const navGroup = (name) => ['today', 'ki', 'lernplan'].includes(name) ? name : NAV_PLAN.includes(name) ? 'homework' : NAV_TOOLS.includes(name) || (name === 'music' && musikTools) ? 'werkzeuge' : NAV_MEHR.includes(name) ? 'settings' : 'wissen';
 // Unterseiten: wohin der Pfeil oben links zurückführt
 const NAV_ZURUECK = { settings: 'today', calc: 'werkzeuge', fokus: 'werkzeuge', font: 'werkzeuge', spiele: 'werkzeuge', musik: 'werkzeuge', klasse: 'settings', rewards: 'settings' };
 // Frühere und ausgeblendete Seiten: Alte Links führen an die passende Stelle
 const navZiel = (name) => name === 'events' ? 'homework' : name === 'profil' || (name === 'rewards' && !MIT_LOHN) ? 'settings' : (name === 'klasse' && !MIT_KLASSE) || (name === 'ki' && !MIT_KI) ? 'today' : name;
-const isPractice = (name) => ['tages', 'probieren', 'lerntyp', 'schnell', 'lernplan', 'rekorde', 'spick'].includes(name);
+const isPractice = (name) => ['tages', 'probieren', 'lerntyp', 'schnell', 'rekorde', 'spick'].includes(name);
 let navReady = false; // erst nach dem Start wandern Seitenwechsel in den Verlauf, damit „Zurück“ funktioniert
 const viewHash = (name) => `#${name === 'schnell' && typeof schnellHash === 'function' ? schnellHash() : name === 'wissen' && typeof wissenHash === 'function' ? wissenHash() : name === 'probieren' && typeof probierenHash === 'function' ? probierenHash() : name}`;
 function showView(name) {
@@ -864,6 +864,7 @@ $('#reset-all').addEventListener('click', () => {
   const keep = [STORAGE_KEY, AUTH_KEY, SYNC_KEY, AGE_KEY, 'schulplaner.noStats', 'schulplaner.statsV2'];
   Object.keys(localStorage).filter((k) => k.startsWith('schulplaner.') && !keep.includes(k)).forEach((k) => localStorage.removeItem(k));
   sessionStorage.clear();
+  if (typeof lpErinnernWeg === 'function') lpErinnernWeg();
   toast('Alle Daten gelöscht');
   setTimeout(() => location.reload(), 700); // frisch starten, damit nichts aus dem Arbeitsspeicher zurückkommt
 });
@@ -1263,12 +1264,14 @@ function addToCalendar(item) {
     `SUMMARY:${icsEsc(item.title)}`, item.desc ? `DESCRIPTION:${icsEsc(item.desc)}` : null,
     'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsEsc(item.title)}`, 'TRIGGER:-PT6H', 'END:VALARM', // Vortag 18 Uhr
     'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
-  const name = `${item.title.replace(/[^\wäöüÄÖÜß -]+/g, '').trim().slice(0, 40) || 'Termin'}.ics`;
+  icsAuf(ics, `${item.title.replace(/[^\wäöüÄÖÜß -]+/g, '').trim().slice(0, 40) || 'Termin'}.ics`, 'Kalender-Datei geladen. Öffne sie, um den Termin einzutragen.');
+}
+function icsAuf(ics, name, hinweis) {
   const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (ios) { location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics); return; }
   const a = el('a', { href: URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })), download: name });
   document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-  toast('Kalender-Datei geladen. Öffne sie, um den Termin einzutragen.');
+  toast(hinweis);
 }
 function googleCalendarUrl(item) {
   const q = new URLSearchParams({ action: 'TEMPLATE', text: item.title, dates: `${icsDay(item.date)}/${icsDay(nextDayIso(item.date))}`, details: item.desc || '' });
@@ -1938,7 +1941,7 @@ function refreshAccountCard() {
           state = defaultState(); save();
           const bleibt = [AGE_KEY, 'schulplaner.hadAccount', 'schulplaner.noStats', 'schulplaner.statsV2'];
           Object.keys(localStorage).filter((k) => k.startsWith('schulplaner.') && !bleibt.includes(k)).forEach((k) => localStorage.removeItem(k));
-          sessionStorage.clear(); location.reload(); return;
+          sessionStorage.clear(); if (typeof lpErinnernWeg === 'function') await lpErinnernWeg(); location.reload(); return;
         }
         showLogin(a.username);
       }),

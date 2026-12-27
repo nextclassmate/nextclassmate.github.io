@@ -25,3 +25,7 @@ const PREMIUM_DA = false;
 // Das schützt nur vor neugierigem Antippen: Sobald man Premium kaufen kann, muss der Server prüfen, wer es hat
 const PREMIUM_PRUEFSUMME = '3765bcacc488ca5a7bd94e797b4ac157da3d03ff2f77512c7106fe6714ee1e5a';
 const hatPremium = () => state.settings.premiumCode === PREMIUM_PRUEFSUMME;
+
+// Tägliche Erinnerung an den Lernplan als Push-Nachricht (lernplan-push.js). Erst auf true stellen, wenn supabase/lernplan-push.sql
+// ausgeführt und die Funktion supabase/functions/lernplan-push eingerichtet ist. Bis dahin gibt es die Erinnerungen über den Kalender
+const MIT_LERNPUSH = false;

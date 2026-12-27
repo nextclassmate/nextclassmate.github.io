@@ -181,7 +181,7 @@ dialog { border-radius: 12px; border: 1px solid var(--line); background: var(--c
 @media (max-width: 374px) { #grades-hero .ring, #grades-hero .ring svg { width: 116px; height: 116px; } #grades-hero .ring-text b { font-size: 30px; } }
 
 /* ---------- KI-Bot: Knopf in der Mitte und Ankündigung ---------- */
-.nc-tabs.mit-ki { grid-template-columns: repeat(5, minmax(0, 1fr)); } .nc-tabs [data-ki] { position: relative; justify-content: flex-end; padding-bottom: 8px; } .ki-knopf { position: absolute; left: 50%; bottom: 27px; display: grid; place-items: center; width: 48px; height: 48px; margin-left: -24px; border-radius: 50%; background: var(--feld); color: #fff; box-shadow: 0 0 0 4px var(--card); } .ki-knopf svg { width: 24px; height: 24px; } .nc-tabs [data-ki]:active .ki-knopf { background: color-mix(in srgb, var(--feld) 80%, #000); }
+.nc-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); } .nc-tabs.mit-ki { grid-template-columns: repeat(6, minmax(0, 1fr)); } .nc-tabs [data-ki] { position: relative; justify-content: flex-end; padding-bottom: 8px; } .ki-knopf { position: absolute; left: 50%; bottom: 27px; display: grid; place-items: center; width: 48px; height: 48px; margin-left: -24px; border-radius: 50%; background: var(--feld); color: #fff; box-shadow: 0 0 0 4px var(--card); } .ki-knopf svg { width: 24px; height: 24px; } .nc-tabs [data-ki]:active .ki-knopf { background: color-mix(in srgb, var(--feld) 80%, #000); }
 .nc-top:has(#top-back:not([hidden])) #settings-btn { display: none; }
 .gross #grades-hero .ring, .gross #grades-hero .ring svg { width: 116px; height: 116px; } .gross #grades-hero .ring-text b { font-size: 30px; }
 /* Flache Zeichnungen (bilder.js) auf allen Übersichten */

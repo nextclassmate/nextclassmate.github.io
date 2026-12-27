@@ -65,6 +65,7 @@ flowchart LR
 | Supabase Auth | Passwörter prüfen, Token ausstellen | Dienst von Supabase |
 | Postgres | Konten, App-Daten, Bestenliste, Ereignisse | `supabase/*.sql` |
 | Edge Function `admin-push` | Push-Nachrichten an den Betreiber | Deno, alle 5 Minuten von der Datenbank angestoßen |
+| Edge Function `lernplan-push` | Erinnerung an den Lernplan, leere Push-Nachricht ohne Inhalt | Deno, stündlich von der Datenbank angestoßen, nur ab 16 |
 | Edge Function `melde-mail` | E-Mail bei gemeldeten Klassenbeiträgen | Deno und Resend, gehört zur ausgeblendeten Klasse |
 | Admin-Board | Nutzung, Feedback und Fehler ansehen | `admin/`, nur für ein festgelegtes Konto |
 | Alte Adresse | Weiterleitung und ältere installierte Apps | eigenes Repository mit eigenem Service Worker |

@@ -25,11 +25,6 @@ function pmNoten() {
   const l = [['a', 'M36 150C90 146 110 96 160 100S250 60 364 34'], ['b', 'M36 92C80 60 120 84 170 70S280 88 364 66'], ['c', 'M36 176C100 180 130 140 190 136S300 112 364 98']], e = { a: 34, b: 66, c: 98 };
   return `<path class="gitter" d="M36 34H364M36 80H364M36 126H364M36 172H364"/>${l.map(([k, d]) => `<path class="zug ${k}" pathLength="1" style="--lang:1.4s" d="${d}"/><circle class="${k}" cx="364" cy="${e[k]}" r="7"/>`).join('')}`;
 }
-function pmLernplan() {
-  const tage = [[30, 0], [45, 1], [25, 0], [40, 2], [0, 0], [45, 1], [20, 0]];
-  return `${tage.map(([h], i) => `<g transform="translate(${36 + i * 48} 0)"><rect class="bahn" y="62" width="34" height="96" rx="8"/><rect class="voll" style="--n:${i}" y="${158 - h * 2}" width="34" height="${h * 2}" rx="8"/><text x="17" y="184">${['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'][i]}</text></g>`).join('')}
-    <g class="fahne"><path d="M245 56V24H284L276 34L284 44H247"/></g>`;
-}
 function pmSpick() {
   const zeilen = (x, y, l) => l.map((w, i) => `<rect class="${i % 4 ? 'z' : 't'}" x="${x}" y="${y + i * 13}" width="${w}" height="${i % 4 ? 5 : 7}" rx="2.5"/>`).join('');
   return `<g transform="translate(118 14) rotate(-3 82 96)"><rect class="blatt" width="166" height="220" rx="5"/><text x="14" y="28">Fotosynthese</text>${zeilen(14, 42, [42, 62, 54, 60, 36, 58, 62, 40, 46, 60])}${zeilen(90, 42, [38, 60, 50, 62, 44, 56, 60, 48, 40, 58])}<rect class="marke" x="14" y="55" width="62" height="5"/></g>
@@ -51,7 +46,6 @@ const PREMIUM = {
   landschaft: { name: 'Heute als Landschaft', kurz: 'Ansicht', icon: 'map', bild: () => '<image href="img/marke/landschaft.webp" width="400" height="210" preserveAspectRatio="xMidYMid slice"/>', text: 'Eine zweite Ansicht für „Heute“: Deine Tests stehen als Berge vor dir, und du ziehst dich Tag für Tag nach vorn.' },
   farben: { name: 'Deine eigene Farbe', kurz: 'Farben', icon: 'palette', bild: pmFarben, text: 'Die ganze App in Schwarz, Grün, Violett oder deiner eigenen Mischung. Schau es dir in den Einstellungen unter „App-Farbe“ an.' },
   heft: { name: 'Karten aus deinem Heft', kurz: 'Karten', icon: 'scan-text', bild: pmHeft, text: 'Fotografier deine Heftseite oder nimm ein PDF. Die KI macht daraus Karteikarten und ein Quiz, auch aus Handschrift oder einer unordentlichen Liste.' },
-  lernplan: { name: 'Dein Lernplan', kurz: 'Lernplan', icon: 'calendar-check', bild: pmLernplan, text: 'Der Plan verteilt den Stoff aller Tests auf die Tage davor. Du sagst, wie viel Zeit du hast, und was du nicht schaffst, rückt weiter.' },
   rekorde: { name: 'Lern-Rekorde', kurz: 'Rekorde', icon: 'flame', bild: pmMonat, text: 'Das ganze Schuljahr mit jedem Lerntag, deine längste Serie und ein Rückblick auf jeden Monat.' },
   spick: { name: 'Spickzettel', kurz: 'Spicker', icon: 'scissors', bild: pmSpick, text: 'Das Wichtigste eines Lernzettels auf einer Seite, zum Üben und Ausdrucken. Auf Wunsch mit Lücken zum Ausfüllen.' },
   probe: { name: 'Probearbeit', kurz: 'Probe', icon: 'clipboard-check', bild: pmProbe, text: 'Der KI-Bot stellt dir eine Arbeit zu deinen Themen, mit Zeit und Punkten. Danach siehst du deine geschätzte Note.' },
@@ -78,10 +72,10 @@ function pmDavor(k, inhalt) {
   return el('div', { class: 'pm-seite' }, el('section', { class: 'card pm-oben' }, el('p', { class: 'pm-bald' }, uiIcon('crown'), 'Premium kommt bald'), el('h2', {}, PREMIUM[k].name), el('p', {}, PREMIUM[k].text), pmBescheid()),
     el('p', { class: 'pm-so' }, 'So sieht es aus:'), el('div', { class: 'pm-grau', inert: true }, inhalt));
 }
-// Gruppe auf „Üben“: Lernplan und Rekorde, dazu die zwei Vorschauen, die erst mit dem KI-Bot kommen
+// Gruppe auf „Üben“: Lernplan (gratis), Rekorde und Spickzettel, dazu die zwei Vorschauen, die erst mit dem KI-Bot kommen
 function pmLernen() {
-  const zeile = (art, titel, sub, auf, bald) => biKachel(art, titel, sub, auf, '', bald || !hatPremium() ? pmZeichen(true) : null);
-  const heute = hatPremium() && lpHeute(), offen = heute ? heute.filter((x) => x.haken && !x.fertig).length : 0;
+  const zeile = (art, titel, sub, auf, bald) => biKachel(art, titel, sub, auf, '', bald || (art !== 'lernplan' && !hatPremium()) ? pmZeichen(true) : null);
+  const heute = lpHeute(), offen = heute ? heute.filter((x) => x.haken && !x.fertig).length : 0;
   return el('div', { class: 'to-gross fuenf pm-lernen' }, zeile('lernplan', 'Lernplan', offen ? `Heute ${offen === 1 ? 'eine Aufgabe' : `${offen} Aufgaben`}` : 'Alle Tests auf die Tage davor verteilt', () => showView('lernplan')),
     zeile('rekorde', 'Lern-Rekorde', 'Dein Schuljahr mit jedem Lerntag', () => showView('rekorde')),
     zeile('spick', 'Spickzettel', 'Ein Thema auf einer Seite', () => { sz.id = null; try { sessionStorage.removeItem(SZ_KEY); } catch (e) { /* egal */ } showView('spick'); }),

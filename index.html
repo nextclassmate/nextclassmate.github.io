@@ -66,42 +66,43 @@
     @keyframes ncVonOben { from { transform: translate(6vh, -30vh); opacity: 0; } }
     @media (prefers-reduced-motion: reduce) { .nc-boot *, .nc-boot i::before { animation: none !important; } .nc-boot.done { opacity: 0; transition: opacity .25s !important; } .nc-boot.done > * { transform: none; } }
   </style>
-  <script src="boot.js?v=12.15"></script>
+  <script src="boot.js?v=12.16"></script>
 </head>
 <body>
   <noscript><h1>NextClassmate, die Lern-App für die Schule</h1><p>NextClassmate (Next Classmate) ist die kostenlose Lern-App für die Schule: Lernzettel zu 27 Fächern, Übungen, Karteikarten, Stundenplan und Noten. Ohne Werbung. Die App braucht JavaScript. Alles über sie steht auf der <a href="info/">Infoseite zu NextClassmate</a>.</p></noscript>
   <div id="nc-boot" class="nc-boot" aria-label="NextClassmate lädt" role="status"><div class="nc-boot-l"></div><div class="nc-boot-r"></div><div class="nc-boot-k"><i></i></div><div class="nc-boot-n" aria-hidden="true"><svg viewBox="0 0 512 512"><mask id="nc-boot-m" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><path fill="#fff" stroke="none" d="M0 0h512v512H0z"/><path transform="translate(245.41 366.38) scale(0.1492 -0.1492)" d="M815 -20Q592 -20 430.5 80.0Q269 180 182.0 354.0Q95 528 95 750Q95 973 182.0 1146.5Q269 1320 430.5 1420.0Q592 1520 815 1520Q908 1520 987.5 1488.5Q1067 1457 1130 1400L1290 1500H1324V1059H1283Q1246 1183 1181.5 1275.5Q1117 1368 1029.5 1419.0Q942 1470 835 1470Q724 1470 648.5 1409.5Q573 1349 528.5 1246.5Q484 1144 464.5 1015.5Q445 887 445 750Q445 614 464.5 485.5Q484 357 528.5 254.0Q573 151 648.5 90.5Q724 30 835 30Q934 30 1009.5 61.5Q1085 93 1141.5 149.0Q1198 205 1238.0 280.0Q1278 355 1304 441H1345V0H1309L1161 106Q1096 47 1009.0 13.5Q922 -20 815 -20Z" fill="#000" stroke="#000" stroke-width="187.7"/></mask><g mask="url(#nc-boot-m)"><path transform="translate(59.26 366.38) scale(0.1492 -0.1492)" stroke-width="26.8" stroke-linejoin="round" d="M291 1500V39H523V0H45V39H250V1461H45V1500ZM1520 1500V1461H1310V-20H1255L263 1500H633L1269 512V1461H1044V1500Z"/></g></svg><b>Next</b></div><div class="nc-boot-c" aria-hidden="true"><svg viewBox="0 0 512 512"><path transform="translate(245.41 366.38) scale(0.1492 -0.1492)" stroke-width="26.8" stroke-linejoin="round" d="M815 -20Q592 -20 430.5 80.0Q269 180 182.0 354.0Q95 528 95 750Q95 973 182.0 1146.5Q269 1320 430.5 1420.0Q592 1520 815 1520Q908 1520 987.5 1488.5Q1067 1457 1130 1400L1290 1500H1324V1059H1283Q1246 1183 1181.5 1275.5Q1117 1368 1029.5 1419.0Q942 1470 835 1470Q724 1470 648.5 1409.5Q573 1349 528.5 1246.5Q484 1144 464.5 1015.5Q445 887 445 750Q445 614 464.5 485.5Q484 357 528.5 254.0Q573 151 648.5 90.5Q724 30 835 30Q934 30 1009.5 61.5Q1085 93 1141.5 149.0Q1198 205 1238.0 280.0Q1278 355 1304 441H1345V0H1309L1161 106Q1096 47 1009.0 13.5Q922 -20 815 -20Z"/></svg><b>Classmate</b><span class="nc-boot-md"></span></div></div>
   <!-- Die Gestaltung kommt erst nach dem Ladebildschirm, sonst bliebe die Seite so lange weiß -->
-  <link rel="stylesheet" href="styles.css?v=12.15">
-  <link rel="stylesheet" href="schrift.css?v=12.15">
-  <link rel="stylesheet" href="look.css?v=12.15">
-  <link rel="stylesheet" href="sprachen.css?v=12.15">
-  <link rel="stylesheet" href="plan.css?v=12.15">
-  <link rel="stylesheet" href="faecher8.css?v=12.15">
-  <link rel="stylesheet" href="labor.css?v=12.15">
-  <link rel="stylesheet" href="lernen.css?v=12.15">
-  <link rel="stylesheet" href="spiele.css?v=12.15">
-  <link rel="stylesheet" href="heute.css?v=12.15">
-  <link rel="stylesheet" href="rechner.css?v=12.15">
-  <link rel="stylesheet" href="neu.css?v=12.15">
-  <link rel="stylesheet" href="wissen.css?v=12.15">
-  <link rel="stylesheet" href="ansicht.css?v=12.15">
-  <link rel="stylesheet" href="chat.css?v=12.15">
-  <link rel="stylesheet" href="system.css?v=12.15">
-  <link rel="stylesheet" href="tag.css?v=12.15">
-  <link rel="stylesheet" href="heute-bilder.css?v=12.15">
-  <link rel="stylesheet" href="ki.css?v=12.15">
-  <link rel="stylesheet" href="premium.css?v=12.15">
-  <link rel="stylesheet" href="noten-plus.css?v=12.15">
-  <link rel="stylesheet" href="landschaft.css?v=12.15">
-  <link rel="stylesheet" href="farben.css?v=12.15">
-  <link rel="stylesheet" href="lerntyp.css?v=12.15">
-  <link rel="stylesheet" href="schnell.css?v=12.15">
-  <link rel="stylesheet" href="abend.css?v=12.15">
-  <link rel="stylesheet" href="premium-lernen.css?v=12.15">
-  <link rel="stylesheet" href="netz.css?v=12.15">
-  <link rel="stylesheet" href="tablet.css?v=12.15">
-  <link rel="stylesheet" href="anmeldung.css?v=12.15">
+  <link rel="stylesheet" href="styles.css?v=12.16">
+  <link rel="stylesheet" href="schrift.css?v=12.16">
+  <link rel="stylesheet" href="look.css?v=12.16">
+  <link rel="stylesheet" href="sprachen.css?v=12.16">
+  <link rel="stylesheet" href="plan.css?v=12.16">
+  <link rel="stylesheet" href="faecher8.css?v=12.16">
+  <link rel="stylesheet" href="labor.css?v=12.16">
+  <link rel="stylesheet" href="lernen.css?v=12.16">
+  <link rel="stylesheet" href="spiele.css?v=12.16">
+  <link rel="stylesheet" href="heute.css?v=12.16">
+  <link rel="stylesheet" href="rechner.css?v=12.16">
+  <link rel="stylesheet" href="neu.css?v=12.16">
+  <link rel="stylesheet" href="wissen.css?v=12.16">
+  <link rel="stylesheet" href="ansicht.css?v=12.16">
+  <link rel="stylesheet" href="chat.css?v=12.16">
+  <link rel="stylesheet" href="system.css?v=12.16">
+  <link rel="stylesheet" href="tag.css?v=12.16">
+  <link rel="stylesheet" href="heute-bilder.css?v=12.16">
+  <link rel="stylesheet" href="ki.css?v=12.16">
+  <link rel="stylesheet" href="premium.css?v=12.16">
+  <link rel="stylesheet" href="noten-plus.css?v=12.16">
+  <link rel="stylesheet" href="landschaft.css?v=12.16">
+  <link rel="stylesheet" href="farben.css?v=12.16">
+  <link rel="stylesheet" href="lerntyp.css?v=12.16">
+  <link rel="stylesheet" href="schnell.css?v=12.16">
+  <link rel="stylesheet" href="abend.css?v=12.16">
+  <link rel="stylesheet" href="premium-lernen.css?v=12.16">
+  <link rel="stylesheet" href="lernplan.css?v=12.16">
+  <link rel="stylesheet" href="netz.css?v=12.16">
+  <link rel="stylesheet" href="tablet.css?v=12.16">
+  <link rel="stylesheet" href="anmeldung.css?v=12.16">
   <!-- Altersabfrage beim ersten Öffnen. Normalerweise übernimmt anmeldung.js, das hier ist der Ersatz, falls die Datei fehlt -->
   <div id="age-gate" class="age-gate" hidden>
     <div class="age-card">
@@ -504,7 +505,7 @@
       <div id="lerntyp-main"></div>
     </section>
 
-    <!-- Premium: Lernplan, Lern-Rekorde und Spickzettel (lernplan.js, rekorde.js, spick.js) -->
+    <!-- Lernplan für alle (lernplan.js), Premium: Lern-Rekorde und Spickzettel (rekorde.js, spick.js) -->
     <section id="view-lernplan" class="view" data-title="Lernplan" hidden>
       <div id="lernplan-main"></div>
     </section>
@@ -691,7 +692,7 @@
       </div>
       <div class="set-foot">
         <img src="icons/blau-klein-96.png" alt="" width="44" height="44">
-        <p class="muted small center">NextClassmate · Version 12.15 <span class="beta-badge">Beta</span></p>
+        <p class="muted small center">NextClassmate · Version 12.16 <span class="beta-badge">Beta</span></p>
         <p class="muted small center">Ein Projekt von <a href="leopold-beuer/">Leopold Beuer, M.O.L DOC</a></p>
         <small class="nc-von">von M.O.L DOC</small>
       </div>
@@ -703,6 +704,7 @@
   <nav class="nc-tabs" aria-label="Hauptbereiche">
     <button data-view="today" class="active"><i data-ic="house"></i><span>Heute</span></button>
     <button data-view="wissen"><i data-ic="library"></i><span>Lernen</span></button>
+    <button data-view="lernplan"><i data-ic="calendar-check"></i><span>Lernplan</span></button>
     <button data-ki data-view="ki"><span class="ki-knopf"><i data-ic="bot"></i></span><span>KI-Bot</span></button>
     <button data-view="homework"><i data-ic="calendar-days"></i><span>Plan</span></button>
     <button data-view="werkzeuge"><i data-ic="layout-grid"></i><span>Tools</span></button>
@@ -1126,113 +1128,116 @@
 
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=12.15"></script>
-  <script src="icons.js?v=12.15"></script>
-  <script src="namen.js?v=12.15"></script>
-  <script src="nico.js?v=12.15"></script>
-  <script src="netz.js?v=12.15"></script>
-  <script src="ferien-data.js?v=12.15"></script>
-  <script src="heute.js?v=12.15"></script>
-  <script src="tag.js?v=12.15"></script>
-  <script src="heft.js?v=12.15"></script>
-  <script src="bilder.js?v=12.15"></script>
-  <script src="heute-bilder.js?v=12.15"></script>
-  <script src="system.js?v=12.15"></script>
-  <script src="woche.js?v=12.15"></script>
-  <script src="fokus-optik.js?v=12.15"></script>
-  <script src="fokus.js?v=12.15"></script>
-  <script src="chat.js?v=12.15"></script>
-  <script src="farben.js?v=12.15"></script>
-  <script src="app.js?v=12.15"></script>
-  <script src="wissen-lesen.js?v=12.15"></script>
-  <script src="wissen.js?v=12.15"></script>
-  <script src="scan.js?v=12.15"></script>
-  <script src="plan.js?v=12.15"></script>
-  <script src="schrift.js?v=12.15"></script>
-  <script src="schrift-goodnotes.js?v=12.15"></script>
-  <script src="rechner.js?v=12.15"></script>
-  <script src="calc.js?v=12.15"></script>
-  <script src="calc2.js?v=12.15"></script>
-  <script src="rechner2.js?v=12.15"></script>
-  <script src="rechner3.js?v=12.15"></script>
-  <script src="music.js?v=12.15"></script>
-  <script src="music2.js?v=12.15"></script>
-  <script src="music3.js?v=12.15"></script>
-  <script src="mathsprint.js?v=12.15"></script>
-  <script src="geo-data.js?v=12.15"></script>
-  <script src="quizarten.js?v=12.15"></script>
-  <script src="faecher.js?v=12.15"></script>
-  <script src="lernspiele.js?v=12.15"></script>
-  <script src="faecher2.js?v=12.15"></script>
-  <script src="englisch2.js?v=12.15"></script>
-  <script src="chemie.js?v=12.15"></script>
-  <script src="chemie2.js?v=12.15"></script>
-  <script src="bio2.js?v=12.15"></script>
-  <script src="bio3.js?v=12.15"></script>
-  <script src="mathe3.js?v=12.15"></script>
-  <script src="mathe4.js?v=12.15"></script>
-  <script src="deutsch3.js?v=12.15"></script>
-  <script src="faecher3.js?v=12.15"></script>
-  <script src="physik.js?v=12.15"></script>
-  <script src="faecher4.js?v=12.15"></script>
-  <script src="faecher5.js?v=12.15"></script>
-  <script src="faecher6.js?v=12.15"></script>
-  <script src="faecher7.js?v=12.15"></script>
-  <script src="sprachen.js?v=12.15"></script>
-  <script src="latein2.js?v=12.15"></script>
-  <script src="englisch3.js?v=12.15"></script>
-  <script src="deutsch4.js?v=12.15"></script>
-  <script src="franzoesisch2.js?v=12.15"></script>
-  <script src="spanisch2.js?v=12.15"></script>
-  <script src="insta.js?v=12.15"></script>
-  <script src="werkzeug.js?v=12.15"></script>
-  <script src="mathe5.js?v=12.15"></script>
-  <script src="mathe6.js?v=12.15"></script>
-  <script src="physik2.js?v=12.15"></script>
-  <script src="info2.js?v=12.15"></script>
-  <script src="chemie3.js?v=12.15"></script>
-  <script src="bio4.js?v=12.15"></script>
-  <script src="spiele.js?v=12.15"></script>
-  <script src="arcade.js?v=12.15"></script>
-  <script src="schlange.js?v=12.15"></script>
-  <script src="brett.js?v=12.15"></script>
-  <script src="cooldown.js?v=12.15"></script>
-  <script src="vorschau.js?v=12.15"></script>
-  <script src="geo-world.js?v=12.15"></script>
-  <script src="geo.js?v=12.15"></script>
-  <script src="geo2.js?v=12.15"></script>
-  <script src="bausteine8.js?v=12.15"></script>
-  <script src="geo3.js?v=12.15"></script>
-  <script src="geschichte8.js?v=12.15"></script>
-  <script src="religion8.js?v=12.15"></script>
-  <script src="politik8.js?v=12.15"></script>
-  <script src="kunst8.js?v=12.15"></script>
-  <script src="musik8.js?v=12.15"></script>
-  <script src="fragen2.js?v=12.15"></script>
-  <script src="mascot.js?v=12.15"></script>
-  <script src="karten.js?v=12.15"></script>
-  <script src="tages.js?v=12.15"></script>
-  <script src="anmeldung-karte.js?v=12.15"></script>
-  <script src="anmeldung.js?v=12.15"></script>
-  <script src="retention.js?v=12.15"></script>
-  <script src="entdecken.js?v=12.15"></script>
-  <script src="themen.js?v=12.15"></script>
-  <script src="dran.js?v=12.15"></script>
-  <script src="hilfe.js?v=12.15"></script>
-  <script src="kacheln.js?v=12.15"></script>
-  <script src="profil.js?v=12.15"></script>
-  <script src="lerntyp.js?v=12.15"></script>
-  <script src="schnell.js?v=12.15"></script>
-  <script src="abend.js?v=12.15"></script>
-  <script src="lernplan.js?v=12.15"></script>
-  <script src="rekorde.js?v=12.15"></script>
-  <script src="spick.js?v=12.15"></script>
-  <script src="ki.js?v=12.15"></script>
-  <script src="landschaft-welten.js?v=12.15"></script>
-  <script src="landschaft.js?v=12.15"></script>
-  <script src="premium.js?v=12.15"></script>
-  <script src="nachhilfe.js?v=12.15"></script>
-  <script src="noten-plus.js?v=12.15"></script>
-  <script src="noten-bericht.js?v=12.15"></script>
+  <script src="config.js?v=12.16"></script>
+  <script src="icons.js?v=12.16"></script>
+  <script src="namen.js?v=12.16"></script>
+  <script src="nico.js?v=12.16"></script>
+  <script src="netz.js?v=12.16"></script>
+  <script src="ferien-data.js?v=12.16"></script>
+  <script src="heute.js?v=12.16"></script>
+  <script src="tag.js?v=12.16"></script>
+  <script src="heft.js?v=12.16"></script>
+  <script src="bilder.js?v=12.16"></script>
+  <script src="heute-bilder.js?v=12.16"></script>
+  <script src="system.js?v=12.16"></script>
+  <script src="woche.js?v=12.16"></script>
+  <script src="fokus-optik.js?v=12.16"></script>
+  <script src="fokus.js?v=12.16"></script>
+  <script src="chat.js?v=12.16"></script>
+  <script src="farben.js?v=12.16"></script>
+  <script src="app.js?v=12.16"></script>
+  <script src="wissen-lesen.js?v=12.16"></script>
+  <script src="wissen.js?v=12.16"></script>
+  <script src="scan.js?v=12.16"></script>
+  <script src="plan.js?v=12.16"></script>
+  <script src="schrift.js?v=12.16"></script>
+  <script src="schrift-goodnotes.js?v=12.16"></script>
+  <script src="rechner.js?v=12.16"></script>
+  <script src="calc.js?v=12.16"></script>
+  <script src="calc2.js?v=12.16"></script>
+  <script src="rechner2.js?v=12.16"></script>
+  <script src="rechner3.js?v=12.16"></script>
+  <script src="music.js?v=12.16"></script>
+  <script src="music2.js?v=12.16"></script>
+  <script src="music3.js?v=12.16"></script>
+  <script src="mathsprint.js?v=12.16"></script>
+  <script src="geo-data.js?v=12.16"></script>
+  <script src="quizarten.js?v=12.16"></script>
+  <script src="faecher.js?v=12.16"></script>
+  <script src="lernspiele.js?v=12.16"></script>
+  <script src="faecher2.js?v=12.16"></script>
+  <script src="englisch2.js?v=12.16"></script>
+  <script src="chemie.js?v=12.16"></script>
+  <script src="chemie2.js?v=12.16"></script>
+  <script src="bio2.js?v=12.16"></script>
+  <script src="bio3.js?v=12.16"></script>
+  <script src="mathe3.js?v=12.16"></script>
+  <script src="mathe4.js?v=12.16"></script>
+  <script src="deutsch3.js?v=12.16"></script>
+  <script src="faecher3.js?v=12.16"></script>
+  <script src="physik.js?v=12.16"></script>
+  <script src="faecher4.js?v=12.16"></script>
+  <script src="faecher5.js?v=12.16"></script>
+  <script src="faecher6.js?v=12.16"></script>
+  <script src="faecher7.js?v=12.16"></script>
+  <script src="sprachen.js?v=12.16"></script>
+  <script src="latein2.js?v=12.16"></script>
+  <script src="englisch3.js?v=12.16"></script>
+  <script src="deutsch4.js?v=12.16"></script>
+  <script src="franzoesisch2.js?v=12.16"></script>
+  <script src="spanisch2.js?v=12.16"></script>
+  <script src="insta.js?v=12.16"></script>
+  <script src="werkzeug.js?v=12.16"></script>
+  <script src="mathe5.js?v=12.16"></script>
+  <script src="mathe6.js?v=12.16"></script>
+  <script src="physik2.js?v=12.16"></script>
+  <script src="info2.js?v=12.16"></script>
+  <script src="chemie3.js?v=12.16"></script>
+  <script src="bio4.js?v=12.16"></script>
+  <script src="spiele.js?v=12.16"></script>
+  <script src="arcade.js?v=12.16"></script>
+  <script src="schlange.js?v=12.16"></script>
+  <script src="brett.js?v=12.16"></script>
+  <script src="cooldown.js?v=12.16"></script>
+  <script src="vorschau.js?v=12.16"></script>
+  <script src="geo-world.js?v=12.16"></script>
+  <script src="geo.js?v=12.16"></script>
+  <script src="geo2.js?v=12.16"></script>
+  <script src="bausteine8.js?v=12.16"></script>
+  <script src="geo3.js?v=12.16"></script>
+  <script src="geschichte8.js?v=12.16"></script>
+  <script src="religion8.js?v=12.16"></script>
+  <script src="politik8.js?v=12.16"></script>
+  <script src="kunst8.js?v=12.16"></script>
+  <script src="musik8.js?v=12.16"></script>
+  <script src="fragen2.js?v=12.16"></script>
+  <script src="mascot.js?v=12.16"></script>
+  <script src="karten.js?v=12.16"></script>
+  <script src="tages.js?v=12.16"></script>
+  <script src="anmeldung-karte.js?v=12.16"></script>
+  <script src="anmeldung.js?v=12.16"></script>
+  <script src="retention.js?v=12.16"></script>
+  <script src="entdecken.js?v=12.16"></script>
+  <script src="themen.js?v=12.16"></script>
+  <script src="dran.js?v=12.16"></script>
+  <script src="hilfe.js?v=12.16"></script>
+  <script src="kacheln.js?v=12.16"></script>
+  <script src="profil.js?v=12.16"></script>
+  <script src="lerntyp.js?v=12.16"></script>
+  <script src="schnell.js?v=12.16"></script>
+  <script src="abend.js?v=12.16"></script>
+  <script src="lernplan.js?v=12.16"></script>
+  <script src="lernplan-seite.js?v=12.16"></script>
+  <script src="lernplan-neu.js?v=12.16"></script>
+  <script src="lernplan-push.js?v=12.16"></script>
+  <script src="rekorde.js?v=12.16"></script>
+  <script src="spick.js?v=12.16"></script>
+  <script src="ki.js?v=12.16"></script>
+  <script src="landschaft-welten.js?v=12.16"></script>
+  <script src="landschaft.js?v=12.16"></script>
+  <script src="premium.js?v=12.16"></script>
+  <script src="nachhilfe.js?v=12.16"></script>
+  <script src="noten-plus.js?v=12.16"></script>
+  <script src="noten-bericht.js?v=12.16"></script>
 </body>
 </html>

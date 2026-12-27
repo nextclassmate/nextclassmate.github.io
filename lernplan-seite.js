@@ -26,13 +26,18 @@ function lpWeg(e, p) {
       l.length && t >= p.heute ? el('button', { type: 'button', 'aria-label': sagt, onclick: () => { if (!$(`#lp-${t}`)) { lpMehr = true; renderLernplan(); } $(`#lp-${t}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }, innen) : el('span', { role: 'img', 'aria-label': sagt }, innen));
   }));
 }
+// Der große Knopf: ein Tipp, und die Runde für heute läuft
+function lpLos(p) {
+  const l = (p.tage[p.heute] || []).filter((a) => !a.fertig).sort((a, b) => a.e.date.localeCompare(b.e.date)), a = l.find((x) => x.id === lprPause?.id) || l[0]; if (!a) return null;
+  return el('button', { type: 'button', class: 'lp-los', onclick: () => lprAuf(a) }, el('i', { 'aria-hidden': 'true' }, uiIcon('play')), el('span', {}, el('b', {}, a.id === lprPause?.id ? 'Weiterlernen' : 'Heute lernen'), el('small', {}, `${lpSumme(l)} Minuten: ${a.art === 'wdh' ? 'alles wiederholen' : a.t}${l.length > 1 ? ` und ${l.length - 1} mehr` : ''}`)));
+}
 function lpKopf(e, p) {
   const l = p.aufgaben.filter((a) => a.e === e), n = l.filter((a) => a.fertig).length, tage = daysBetween(p.heute, e.date);
   return el('header', { class: 'lp-kopf' },
     el('div', { class: 'lp-zahl' }, p.tests.length > 1 && el('div', { class: 'lp-wahl', role: 'group', 'aria-label': 'Deine Tests' }, p.tests.map((x) => el('button', { type: 'button', 'aria-pressed': String(x === e), onclick: () => { lpWahl = x.id; renderLernplan(); } }, p.tests.some((y) => y !== x && lpName(y) === lpName(x)) ? `${lpName(x)}, ${parseIso(x.date).getDate()}.${parseIso(x.date).getMonth() + 1}.` : lpName(x)))),
       el('h2', {}, el('b', {}, tage), el('span', {}, tage === 1 ? 'Tag bis' : 'Tage bis', el('br'), lpName(e))),
       el('p', {}, `${lpWas(e)} am ${parseIso(e.date).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}`),
-      el('div', { class: 'lp-stand' }, el('span', { 'aria-hidden': 'true' }, el('i', { style: `width:${l.length ? 100 * n / l.length : 0}%` })), el('b', {}, n === l.length && l.length ? 'Alles geschafft' : `${n} von ${l.length} geschafft`))),
+      el('div', { class: 'lp-stand' }, el('span', { 'aria-hidden': 'true' }, el('i', { style: `width:${l.length ? 100 * n / l.length : 0}%` })), el('b', {}, n === l.length && l.length ? 'Alles geschafft' : `${n} von ${l.length} geschafft`)), lpLos(p)),
     lpWeg(e, p));
 }
 
@@ -46,7 +51,7 @@ const lpHakenKnopf = (a, p) => el('button', { type: 'button', class: `hw-check $
 function lpKarte(a, p) {
   return el('li', { class: `lp-karte ${a.art} ${a.fertig ? 'fertig' : ''}` }, lpHakenKnopf(a, p),
     el('div', {}, el('b', {}, a.t), el('span', {}, p.tests.length > 1 && fachName(lpName(a.e)), `${lpArt(a)}, ${a.min} Min.`)),
-    !a.fertig && el('button', { type: 'button', class: 'btn', 'aria-label': `${a.t} starten`, onclick: () => lpAuf(a) }, 'Starten'), !a.fertig && lpSchieb(a, p));
+    !a.fertig && el('button', { type: 'button', class: 'btn', 'aria-label': `${a.t} starten`, onclick: () => lprAuf(a) }, lprPause?.id === a.id ? 'Weiter' : 'Starten'), !a.fertig && lpSchieb(a, p));
 }
 function lpSchieb(a, p) {
   const bis = Array.from({ length: Math.min(LP_WEIT, daysBetween(p.heute, a.e.date)) }, (_, i) => iso(addDays(parseIso(p.heute), i))); if (bis.length < 2) return null;
@@ -65,7 +70,7 @@ function lpTag(t, p) {
   return el('section', { class: `lp-tag ${test.length ? 'mit-test' : ''}`, id: `lp-${t}` },
     el('header', {}, el('h3', {}, lpTagName(t, p.heute)), el('span', {}, lpDatum(t)), summe > 0 && el('b', {}, `${summe} Min.`)),
     test.map((e) => el('button', { type: 'button', class: 'lp-test', onclick: () => viewTest(e) }, uiIcon('flag'), el('b', {}, [e.subject, lpWas(e)].filter(Boolean).join(': ')))),
-    l.length > 0 && el('ul', {}, l.map((a) => el('li', { class: `tu ${a.fertig ? 'fertig' : ''}` }, lpHakenKnopf(a, p), el('button', { type: 'button', class: 'tu-t', onclick: () => lpAuf(a) }, el('b', {}, a.t), el('span', {}, p.tests.length > 1 && fachName(lpName(a.e)), `${lpArt(a)}, ${a.min} Min.`)), !a.fertig && lpSchieb(a, p)))));
+    l.length > 0 && el('ul', {}, l.map((a) => el('li', { class: `tu ${a.fertig ? 'fertig' : ''}` }, lpHakenKnopf(a, p), el('button', { type: 'button', class: 'tu-t', onclick: () => lprAuf(a) }, el('b', {}, a.t), el('span', {}, p.tests.length > 1 && fachName(lpName(a.e)), `${lpArt(a)}, ${a.min} Min.`)), !a.fertig && lpSchieb(a, p)))));
 }
 
 /* ---------- Themen des Tests ---------- */
@@ -74,8 +79,9 @@ function lpThemen(e, p) {
   if (!e.lerntage?.length) return el('section', { class: 'lp-karten' }, el('h2', {}, 'Mach einen richtigen Plan daraus'), el('p', {}, themen.length ? 'Sag, an wie vielen Tagen du lernen willst, dann passt er zu dir.' : 'Sag, was drankommt und an wie vielen Tagen du lernen willst.'), el('button', { type: 'button', class: 'btn primary', onclick: () => lpNeuAuf(e) }, 'Plan einstellen'));
   return el('section', { class: 'lp-karten' }, el('h2', {}, 'Deine Themen'), el('ul', {}, themen.map((t) => {
     const s = l.filter((a) => a.t === t && a.art !== 'wdh'), n = s.filter((a) => a.fertig).length, z = s.find((a) => a.z);
-    return el('li', {}, el('button', { type: 'button', disabled: !z, onclick: () => z && lpAuf(z) }, el('b', {}, t), el('span', { class: 'lp-punkte', role: 'img', 'aria-label': `${n} von ${s.length} geschafft` }, s.map((a) => el('i', { class: a.fertig ? 'da' : '' })))));
-  })), el('p', { class: 'lp-klein' }, 'Ein Punkt für das Lernen, dann einer für jedes Üben.'));
+    const k = e.stand?.[t] ?? (n ? 1 : null);
+    return el('li', {}, el('button', { type: 'button', disabled: !z, onclick: () => z && themaAuf(z.z) }, el('span', { class: 'lp-tn' }, el('b', {}, t), el('small', {}, k == null ? 'Noch nicht angefangen' : ['Wackelt noch', 'Fast sicher', 'Sitzt'][k])), el('span', { class: 'lp-punkte', role: 'img', 'aria-label': `${n} von ${s.length} geschafft` }, s.map((a) => el('i', { class: a.fertig ? 'da' : '' })))));
+  })));
 }
 
 function lpInhalt(p) {

@@ -10,7 +10,7 @@ Reines HTML, CSS und JavaScript, kein Build-Schritt. GitHub Pages veröffentlich
 - Gestaltung: `neu.css` und `wissen.css` werden zuletzt geladen und gelten für alles.
 - `umzug.html` holt gespeicherte Daten von der früheren Adresse. Die Datei muss bleiben, solange dort noch jemand umzieht.
 - Admin-Board: `admin/` zeigt Nutzungszahlen, nur für das Konto aus `supabase/admin-board.sql`. Nach Änderungen dort die Nummer `?v=` in `admin/index.html` erhöhen, `version.cjs` fasst sie nicht an. `admin/widget.js` ist die Vorlage für das iPhone-Widget (App Scriptable), das Board setzt den Schlüssel ein. Push-Nachrichten schickt die Edge Function `supabase/functions/admin-push` (bei ihr muss „Verify JWT“ aus sein), angestoßen von pg_cron und pg_net.
-- Lernplan: `lernplan.js` (verteilen und abhaken), `lernplan-neu.js` (animierte Eingabe), `lernplan-seite.js` (Übersicht), `lernplan.css`, `lernplan-push.js` (Kalender und Push). Push braucht `supabase/lernplan-push.sql` und die Edge Function `supabase/functions/lernplan-push` („Verify JWT“ aus), danach `MIT_LERNPUSH` in `config.js` auf `true`.
+- Lernplan: `lernplan.js` (verteilen und abhaken), `lernplan-neu.js` (animierte Eingabe), `lernplan-seite.js` (Übersicht), `lernplan-runde.js` (geführte Lernrunde), `lernplan.css`, `lernplan-push.js` (Kalender und Push). Push braucht `supabase/lernplan-push.sql` und die Edge Function `supabase/functions/lernplan-push` („Verify JWT“ aus), danach `MIT_LERNPUSH` in `config.js` auf `true`.
 - Dokumentation: [`docs/`](docs/README.md) mit der Systemarchitektur und Grafiken. Nach größeren Umbauten anpassen.
 - Lokal starten: `python3 -m http.server 8000`
 - Anmeldung beim ersten Öffnen: `anmeldung.js` (Seiten und Zeichnungen), Schimpfwort-Filter für Namen in `namen.js`.

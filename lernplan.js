@@ -23,7 +23,13 @@ function lpDaten() {
 /* ---------- Was zu tun ist ---------- */
 const lpTests = () => state.events.filter((e) => DR_TESTS.includes(e.type) && e.date > todayIso() && daysBetween(todayIso(), e.date) <= LP_WEIT).sort((a, b) => a.date.localeCompare(b.date));
 // Lernzettel, der zu einer Themenzeile des Tests passt
-const lpZettel = (e, thema) => (fachOf(e.subject) && drThemen({ ...e, note: thema })[0]) || null;
+// Nur, wenn alle wichtigen Wörter im Titel stehen: Lieber kein Lernzettel als der falsche, denn die Runde führt direkt hinein
+function lpZettel(e, thema) {
+  const f = fachOf(e.subject); if (!f || !wk.index) return null;
+  const gleich = wk.index.find((a) => a.f === f && a.t === thema); if (gleich) return gleich;
+  const worte = sNorm(thema).split(/[^\p{L}]+/u).filter((w) => w.length > 3 && !/^(unit|seite|buch|kapitel|thema|vokabeln|aufgaben?|arbeitsblatt|unser[e]?|ueber|über)$/.test(w)).map((w) => (w.length > 5 ? w.replace(/(en|er|n|e|s)$/, '') : w.replace(/n$/, '')));
+  return (worte.length && [...sucheIn(thema, { fach: f }), ...sucheIn(worte.join(' '), { fach: f })].find((a) => worte.every((w) => ` ${sNorm(a.t)}`.includes(w)))) || null;
+}
 const lpFuenf = (n) => Math.max(5, Math.round(n / 5) * 5);
 function lpAufgaben(e) {
   const themen = [...new Set(topicsOf(e))], liste = themen.length ? themen : ['Stoff durchgehen'], out = [], runden = Math.min(8, Math.max(1, Number(e.runden) || 1));
@@ -31,7 +37,7 @@ function lpAufgaben(e) {
     const z = themen.length ? lpZettel(e, t) : null, sicher = z && !e.plan && wData().gelesen[`${z.f}/${z.i}`]?.r === 2, stand = LP_FAKTOR[e.stand?.[t]] ? e.stand[t] : 1;
     out.push({ id: `${e.id}|${t}|l`, e, z, t, art: 'lernen', min: lpFuenf((z ? Math.min(30, 10 + Math.round(z.w * 0.4) * 5) : 20) * LP_FAKTOR[stand]), sicher });
     // Was schwerfällt, kommt einmal öfter dran, was sitzt, einmal weniger
-    const mal = themen.length ? [runden + 1, runden, Math.max(1, runden - 1)][stand] : runden;
+    const mal = themen.length ? [runden + 1, runden, Math.max(1, runden - 1)][stand] + (e.mehr?.[t] || 0) : runden;
     for (let k = 1; k <= mal; k++) out.push({ id: `${e.id}|${t}|u${k > 1 ? k : ''}`, vor: `${e.id}|${t}|${k > 2 ? `u${k - 1}` : k > 1 ? 'u' : 'l'}`, runde: k, von: mal, e, z, t, art: 'ueben', min: 15 });
   });
   // Bei nur einem Thema ist das Üben am letzten Tag schon die Wiederholung
@@ -99,20 +105,13 @@ function lpHaken(a) {
   else { d.fertig[a.id] = heute; track('plan'); buzz(8); if (a.e.lohn !== heute) { a.e.lohn = heute; earn(5, 'Für den Test gelernt', 'plan'); } }
   save(); render();
 }
-// Antippen führt gleich zum passenden Lernzettel oder zu seinen Aufgaben
-function lpAuf(a) {
-  if (a.art === 'wdh' && fachOf(a.e.subject)) abAusTest(a.e); // dafür ist „Morgen Test?“ da
-  else if (a.z) themaAuf(a.z, a.art === 'ueben' ? (a.z.n ? 'aufgaben' : a.z.c > 3 ? 'quiz' : 'lernen') : 'lernen');
-  else viewTest(a.e);
-}
-
 /* ---------- Aufgaben auf „Heute“ ---------- */
 // Dort stehen die Aufgaben aus dem Plan. Ohne Test oder solange die Themen noch laden: null, dann springt der einfache Plan aus app.js ein
 function lpHeute() {
   if (!(wk.index || wk.fail)) return null;
   if (!lpTests().length) { lpErinnernAbgleich({ heute: todayIso(), tage: {} }); return null; } // der letzte Test ist gelöscht: nicht weiter erinnern
   const p = lpPlan(), ohne = p.tests.find((e) => !topicsOf(e).length && fachOf(e.subject));
-  const l = (p.tage[p.heute] || []).map((a) => ({ fertig: a.fertig, fach: a.e.subject, t: `${lpArt(a)}: ${a.t}`, s: `${a.min} Min., ${lpWas(a.e)} ${drWann(a.e.date)}`, auf: () => lpAuf(a), haken: () => lpHaken(a) }));
+  const l = (p.tage[p.heute] || []).map((a) => ({ fertig: a.fertig, fach: a.e.subject, t: `${lpArt(a)}: ${a.t}`, s: `${a.min} Min., ${lpWas(a.e)} ${drWann(a.e.date)}`, auf: () => lprAuf(a), haken: () => lpHaken(a) }));
   if (ohne) l.push({ icon: 'calendar-check', fach: ohne.subject, t: 'Themen für den Test auswählen', s: `${lpWas(ohne)} ${drWann(ohne.date)}`, auf: () => { showView('lernplan'); lpNeuAuf(ohne); } });
   return l;
 }

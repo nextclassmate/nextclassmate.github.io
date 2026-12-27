@@ -209,6 +209,7 @@ if (localStorage.getItem('schulplaner.firstOpen')) {
   const b = document.getElementById('nc-boot'); if (!b) return;
   // Sobald alles bereit ist, geht es los. Nur ein kurzes Aufblitzen wird vermieden
   const wait = Math.max(0, 450 - (Date.now() - (window.ncBootT0 || Date.now())));
-  setTimeout(() => { clearInterval(window.ncBootTips); b.classList.add('done'); setTimeout(() => b.remove(), 300); }, wait);
+  // Die Flächen gleiten auseinander. Die App darunter lässt sich dabei schon bedienen
+  setTimeout(() => { b.classList.add('done'); setTimeout(() => b.remove(), 650); }, wait);
 })();
 if (!document.getElementById('login')?.hidden) ncOnboarding();

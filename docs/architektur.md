@@ -1,6 +1,6 @@
 # Systemarchitektur NextClassmate
 
-Stand 26. Dezember 2026 · Version 11.6, aus dem Quellcode gelesen
+Stand 27. Dezember 2026 · Version 12.2, aus dem Quellcode gelesen
 
 NextClassmate ist eine statische Web-App ohne eigenen Anwendungsserver. Rechenarbeit und Daten liegen auf dem Gerät. Supabase übernimmt Anmeldung, Postgres-Datenbank und Zugriffsschutz für alle, die ein Konto haben.
 
@@ -57,7 +57,7 @@ flowchart LR
 | --- | --- | --- |
 | Oberfläche | Seiten für Heute, Lernen, Plan und Tools | HTML und CSS, `index.html`, `heute.js`, `plan.js` |
 | Kern | Zustand, Navigation, Notenberechnung, Speichern | JavaScript ohne Framework, `app.js` |
-| Lernmodule | 486 Lernzettel, Übungen, Quiz, Karteikarten | Markdown in `wissen/`, `wissen.js`, je Fach eigene Dateien |
+| Lernmodule | 543 Lernzettel, Übungen, Quiz, Karteikarten | Markdown in `wissen/`, `wissen.js`, je Fach eigene Dateien |
 | Texterkennung | Stundenplan und Vokabeln aus Fotos lesen | Tesseract als WebAssembly auf dem Gerät, `scan.js` |
 | Formeln und Rechnen | Formeln setzen, Ausdrücke und Graphen berechnen | KaTeX und math.js, beide lokal in `vendor/` |
 | Konto und Abgleich | Anmeldung, Token, Synchronisierung | `fetch` ohne Supabase-Bibliothek, `app.js`, `anmeldung.js` |
@@ -135,11 +135,16 @@ HttpOnly-Cookies wären gegen das Auslesen stärker. Sie bräuchten einen eigene
 1. Beim Anlegen des Kontos erzeugt die App einen Notfall-Code mit 16 Zeichen und zeigt ihn an.
 2. Auf dem Server liegt nur sein SHA-256-Hash.
 3. Eine Datenbankfunktion prüft den Code und setzt das neue Passwort. Der Code ist danach verbraucht.
-4. Laut SQL sind höchstens 5 falsche Codes pro Benutzername und Stunde möglich.
+4. Alle bestehenden Sitzungen des Kontos werden beendet.
+5. Pro Benutzername sind höchstens 5 falsche Codes in der Stunde möglich.
+
+### Abmelden
+
+Abmelden beendet die Sitzung auf dem Server. Auf Wunsch löscht die App dabei auch die Daten auf dem Gerät. In fremden Rahmen starten App und Admin-Board nicht, das schützt vor untergeschobenen Klicks.
 
 ## Datenhaltung
 
-Das Gerät ist der erste Speicherort. Mit Konto liegt eine Kopie als ein JSON-Dokument in der Tabelle `planner`, laut SQL höchstens 5 MB pro Konto.
+Das Gerät ist der erste Speicherort. Mit Konto liegt eine Kopie als ein JSON-Dokument in der Tabelle `planner`, höchstens 5 MB pro Konto.
 
 ```mermaid
 sequenceDiagram

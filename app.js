@@ -85,6 +85,11 @@ function newDesign(s) {
   if ((s.designV || 0) >= 4) return s;
   return { ...s, designV: 4, accent: !s.accent || s.accent === 'lila' ? 'tinte' : s.accent, pattern: 'keins' };
 }
+// Farben landen in SVG-Text. Aus Sicherungen und vom Server deshalb nur echte Farbwerte annehmen
+function sichereFarben(subjects) {
+  Object.values(subjects).forEach((s, i) => { if (s && typeof s === 'object' && !/^#[0-9a-f]{3,8}$/i.test(s.color)) s.color = PALETTE[i % PALETTE.length]; });
+  return subjects;
+}
 function normalize(data) {
   const base = defaultState();
   if (!data || typeof data !== 'object') throw new Error('Ungültige Daten');
@@ -93,7 +98,7 @@ function normalize(data) {
     version: 1,
     settings: newDesign({ ...base.settings, designV: 0, accent: undefined, ...(data.settings || {}), colorsV: 3 }),
     periods: Array.isArray(data.periods) && data.periods.length ? data.periods : base.periods,
-    subjects: data.subjects && typeof data.subjects === 'object' ? (oldColors ? harmonizeSubjects(data.subjects) : data.subjects) : {},
+    subjects: data.subjects && typeof data.subjects === 'object' ? sichereFarben(oldColors ? harmonizeSubjects(data.subjects) : data.subjects) : {},
     timetable: data.timetable && typeof data.timetable === 'object' ? data.timetable : {},
     homework: Array.isArray(data.homework) ? data.homework : [],
     events: Array.isArray(data.events) ? data.events : [],
@@ -1924,7 +1929,17 @@ function refreshAccountCard() {
       btn('Neuen Notfall-Code erstellen', async () => { if (confirm('Neuen Notfall-Code erstellen? Der alte Code gilt danach nicht mehr.')) await showRecovery(); }),
       btn('Abmelden', async () => {
         if (getSync().dirty) await pushNow(true);
+        const gesichert = !getSync().dirty && !getSync().error;
+        // Die Anmeldung auch auf dem Server beenden, sonst gilt ihr Schlüssel weiter
+        try { await sb('/auth/v1/logout?scope=local', { method: 'POST', token: await accessToken(), body: {} }); } catch (e) { /* offline: Hier ist trotzdem abgemeldet */ }
         setAuth(null); setSync({ dirty: false, serverAt: null, lastSync: null });
+        // Auf geteilten Geräten sollen Noten und Termine nicht für den Nächsten liegen bleiben
+        if (gesichert && confirm('Deine Daten auch von diesem Gerät löschen? Empfohlen, wenn andere es mitbenutzen. In deinem Konto bleibt alles gespeichert. Nur Spielstände und Lernrekorde dieses Geräts gehen verloren.')) {
+          state = defaultState(); save();
+          const bleibt = [AGE_KEY, 'schulplaner.hadAccount', 'schulplaner.noStats', 'schulplaner.statsV2'];
+          Object.keys(localStorage).filter((k) => k.startsWith('schulplaner.') && !bleibt.includes(k)).forEach((k) => localStorage.removeItem(k));
+          sessionStorage.clear(); location.reload(); return;
+        }
         showLogin(a.username);
       }),
       btn('Konto löschen', deleteAccount, 'btn danger'));

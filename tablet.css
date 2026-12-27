@@ -1,0 +1,50 @@
+/* NextClassmate – iPad: der ganze Platz wird genutzt, hochkant, quer und im geteilten Bildschirm */
+
+/* Schalter in „Meine Schrift“ */
+.ms-switch input[type="checkbox"]:not(.switch) { width: 51px !important; height: 31px !important; }
+
+@media (min-width: 641px) {
+  /* Suchfelder, Karten und Listen reichen bis zum rechten Rand */
+  .f-suche, .w-search, #view-wissen .sn-karte, #cards-main, #schnell-main, .mix, #lerntyp-main, .lt-intro, .lt-top, #lerntyp-main > .ui-bar, .lt-antworten, .pm-oben, #ki-main > :not(.to-gross), .to-gross.drei, .set-wrap, #view-settings > *, #view-tages :is(.tc-home, .tc-pick) { max-width: none; }
+  .lt-intro p, .pm-oben p { max-width: 68ch; }
+  .segmented button, .wz-seg button { white-space: nowrap; }
+}
+
+/* Hochkant und geteilter Bildschirm */
+@media (min-width: 641px) and (max-width: 899px) {
+  #calc-main:not([data-mode="calc"]) > :not(.calc-modes) { max-width: none; }
+}
+
+/* Quer */
+@media (min-width: 900px) {
+  .set-wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; align-items: start; }
+  .set-teil { min-width: 0; }
+  .set-teil > .ui-label:first-child { margin-top: 0; }
+  #cards-main > .ui-group:has(> .ui-row:nth-child(4)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+  .lt-antworten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #font-letters:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 16px 24px; align-items: start; }
+  #font-letters > .capture { grid-row: 1 / 3; }
+  #font-letters > .card { width: 100%; max-width: none; margin: 0; }
+}
+
+/* Quer mit wenig Höhe: Bilder und Tasten enden über der Leiste unten */
+@media (min-width: 900px) and (max-height: 900px) {
+  .wz-svg, .wz-stage canvas { max-height: max(260px, calc(100vh - 330px)); }
+  .wz-stage.plain .wz-svg { max-height: max(260px, calc(100vh - 410px)); }
+  .mz-view { max-width: calc((100vh - 340px) * 1.76); margin-inline: auto; }
+  .b3-chart-box { max-width: calc((100vh - 400px) * 2.43); margin-inline: auto; }
+  .cap-canvas { width: min(100%, 440px, calc(100vh - 410px)); min-width: 280px; }
+  .cx-expr { height: 60px; }
+  .cx-res { min-height: 44px; }
+  .ck { height: 46px; }
+}
+
+/* Schmale Fenster und kleine Handys: nichts ragt heraus */
+@media (max-width: 640px) {
+  .row.wrap > :is(h2, h3).grow { min-width: min-content; }
+}
+@media (max-width: 380px) {
+  .tt-cell .short { font-size: 10px; letter-spacing: -.04em; }
+  .k8-game b { font-size: 14px; overflow-wrap: anywhere; hyphens: auto; }
+  .rk dd { font-size: 17px; }
+}

@@ -57,9 +57,9 @@ function lsHoehe(x, z, berge) {
 
 /* ---------- Bühne: eine Fläche mit Kamera und Schildern ---------- */
 const LS_ECKEN = `#version 300 es
-in vec3 ort; in vec3 norm; uniform vec3 kam; uniform vec4 dreh; uniform vec2 linse; uniform float auf; uniform vec4 senke; uniform float meer; uniform float zeit;
+in vec3 ort; in vec3 norm; uniform vec3 kam; uniform vec4 dreh; uniform vec2 linse; uniform float auf; uniform vec4 senke;
 out vec3 o; out vec3 n; out float stoff;
-void main(){ o=ort; stoff=norm.y; vec2 s=ort.xz-senke.xy; o.y=(ort.y+meer)*auf*(1.-senke.w*exp(-dot(s,s)/(senke.z*senke.z)))-meer; n=normalize(vec3(norm.x*max(auf,.01),norm.y,norm.z*max(auf,.01))); if(meer>0.&&stoff>.25&&stoff<.4) o.y+=.018*sin(zeit*1.3+o.z*4.); vec3 p=vec3(o.x,meer>0.?max(o.y,0.):o.y,o.z)-kam;
+void main(){ o=ort; stoff=norm.y; vec2 s=ort.xz-senke.xy; o.y=ort.y*auf*(1.-senke.w*exp(-dot(s,s)/(senke.z*senke.z))); n=normalize(vec3(norm.x*max(auf,.01),norm.y,norm.z*max(auf,.01))); vec3 p=o-kam;
  p=vec3(p.x*dreh.y-p.z*dreh.x,p.y,p.x*dreh.x+p.z*dreh.y); p=vec3(p.x,p.y*dreh.w-p.z*dreh.z,p.y*dreh.z+p.z*dreh.w);
  gl_Position=vec4(p.x*linse.x,p.y*linse.y,p.z*1.002-.1,p.z); }`;
 const LS_H_ECKEN = `#version 300 es
@@ -71,20 +71,19 @@ void main(){ a=art; vec3 p=ort-kam; p=vec3(p.x*dreh.y-p.z*dreh.x,p.y,p.x*dreh.x+
  nah=smoothstep(1.,4.,p.z); gl_Position=vec4(p.x*linse.x,p.y*linse.y,p.z*1.002-.1,p.z); gl_PointSize=clamp(art.w*dpr*linse.y*30./max(.4,p.z),1.,26.*dpr); }`;
 const LS_LICHT = `#version 300 es
 precision highp float; in vec4 a; in float nah; out vec4 f; uniform vec3 blau; uniform bool punkt;
-void main(){ vec3 c=mix(mix(blau,vec3(.8,.9,1.),.65),vec3(1.,.82,.25),min(a.z,1.)); if(a.z>1.5) c=vec3(1.,.16,.12); float k;
+void main(){ vec3 c=mix(mix(blau,vec3(.8,.9,1.),.65),vec3(1.,.82,.25),min(a.z,1.)); float k;
  if(punkt){ float d=length(gl_PointCoord-.5)*2.; k=(1.-smoothstep(.22,.34,d))+.35*exp(-d*d*5.)*(1.-d); } else { float q=a.w>0.?abs(a.x):abs(a.x)/max(a.y,.001); k=((1.-smoothstep(.1,.2,q))+.35*exp(-q*q*7.)*(1.-q))*(1.-a.y)*(1.-a.y); }
  f=vec4(c*max(0.,k)*(punkt?a.y:.8*nah),0.); }`;
 
-function lsBuehne(box, liste, { art = 'berge', flug = false, tippen, weit } = {}) {
-  const welt = LS_WELTEN[art] || LS_WELTEN.berge;
+function lsBuehne(box, liste, { flug = false, tippen, weit } = {}) {
+  const welt = LS_BERGE;
   const flaeche = el('canvas', { 'aria-hidden': 'true' }), schilder = el('div', { class: 'ls-schilder' }), gl = flaeche.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'low-power' });
-  box.classList.add(`ls-w-${art}`); box.append(flaeche, schilder);
+  box.append(flaeche, schilder);
   // Im Hochformat stehen die Berge näher am Weg, sonst liegen sie außerhalb des Bildes
   const eng = Math.min(1, Math.max(0.45, 0.28 + box.clientWidth / box.clientHeight * 0.45)), berge = liste.map((b) => ({ ...b, x: b.x * eng, breit: b.breit * (0.55 + 0.45 * eng) }));
   if (!gl) { box.classList.add('ohne'); return { ende() {}, geh() {}, zuTag() {}, los() {}, puls() {} }; }
   const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches, letzter = Math.max(LS_START, ...berge.map((b) => b.z)), LANG = letzter + 25, NX = 150, NZ = Math.round(LANG / 0.1), BR = 11;
-  let P = new Float32Array(0), I = new Uint32Array(0), hoehe = () => 0, gipfel, planeten = null;
-  if (welt.hoehe) {
+  let P = new Float32Array(0), I = new Uint32Array(0), hoehe = () => 0, gipfel;
   // Höhen auf einem Gitter, zur Mitte hin enger
   const quer = (i) => { const t = i / NX * 2 - 1; return BR * (0.55 * t + 0.45 * t ** 3); }, laengs = (j) => j / NZ * LANG - 3;
   const H = new Float32Array((NX + 1) * (NZ + 1)); P = new Float32Array(H.length * 6); I = new Uint32Array(NX * NZ * 6);
@@ -95,40 +94,32 @@ function lsBuehne(box, liste, { art = 'berge', flug = false, tippen, weit } = {}
     P.set([quer(i), an(i, j), laengs(j), -(an(ir, j) - an(il, j)) / (quer(ir) - quer(il)), 1, -(an(i, j + 1) - an(i, j - 1)) / (2 * LANG / NZ)], k); k += 6;
     if (i < NX && j < NZ) { const a = j * (NX + 1) + i; I.set([a, a + 1, a + NX + 1, a + 1, a + NX + 2, a + NX + 1], m); m += 6; }
   }
-  hoehe = (x, z) => (welt.meer ? Math.max(0, welt.hoehe(x, z, berge)) : welt.hoehe(x, z, berge));
+  hoehe = (x, z) => welt.hoehe(x, z, berge);
   // Der höchste Gitterpunkt am Berg, dort steht das Schild
   gipfel = berge.map((b) => { let best = [b.x, 0, b.z]; for (let j = 0; j <= NZ; j++) if (Math.abs(laengs(j) - b.z) < 0.4) for (let i = 0; i <= NX; i++) if (Math.abs(quer(i) - b.x) < 0.4 && an(i, j) > best[1]) best = [quer(i), an(i, j), laengs(j)]; return best; });
   if (welt.dinge) {
-    // Bäume, Hütten, Leuchttürme und Boote kommen ins selbe Netz
+    // Bäume und Hütten kommen ins selbe Netz
     const auf = (x, z) => { const t = x / BR; let u = t; for (let k = 0; k < 6; k++) u -= (0.55 * u + 0.45 * u ** 3 - t) / (0.55 + 1.35 * u * u); const i = Math.min(NX - 0.01, Math.max(0, (u + 1) / 2 * NX)), j = Math.min(NZ - 0.01, Math.max(0, (z + 3) / LANG * NZ)), a = Math.floor(i), c = Math.floor(j), f = i - a, g = j - c; return (an(a, c) * (1 - f) + an(a + 1, c) * f) * (1 - g) + (an(a, c + 1) * (1 - f) + an(a + 1, c + 1) * f) * g; };
     const D = welt.dinge(auf, berge, gipfel, LANG), P2 = new Float32Array(P.length + D.P.length), I2 = new Uint32Array(I.length + D.I.length), ab = P.length / 6; P2.set(P); P2.set(D.P, P.length); I2.set(I); I2.set(D.I.map((k) => k + ab), I.length); P = P2; I = I2;
   }
-  } else if (welt.netz) ({ P, I, hoehe, gipfel } = welt.netz(berge, LANG));
-  else {
-    // Weltall: Planeten in verschiedenen Höhen, der nächste Test ist golden
-    planeten = berge.map((b, i) => ({ m: [b.x * 1.35, 1.1 + Math.sin(i * 2.4 + 0.7) * 0.5, b.z], r: b.hoch * (b.klein ? 0.34 : 0.43) * (0.62 + 0.38 * eng), farbe: b.naechster ? [1, 0.76, 0.24] : b.klein ? [0.72, 0.76, 0.86] : LS_PLANETEN[i % LS_PLANETEN.length], ring: !b.klein && i % 2 }));
-    gipfel = planeten.map((p) => [p.m[0], p.m[1] + p.r, p.m[2]]);
-  }
 
   // Die Kamera folgt einer geglätteten Linie über dem Weg, nicht jedem Buckel im Gelände
-  const kurve = welt.augen ? () => welt.augen - 0.75 : (() => {
+  const kurve = (() => {
     const n = Math.ceil(LANG / 0.1), roh = Array.from({ length: n }, (_, i) => Math.max(...[-0.5, 0, 0.5].map((d) => hoehe(lsWeg(i * 0.1 - 1.5) * 0.8 + d, i * 0.1 - 3)))), hoch = roh.map((_, i) => Math.max(0.5, ...roh.slice(Math.max(0, i - 12), i + 13)));
     const glatt = hoch.map((_, i) => { let s = 0, w = 0; for (let k = -30; k <= 30; k++) { const g = Math.exp(-k * k / 200); s += g * hoch[Math.min(n - 1, Math.max(0, i + k))]; w += g; } return s / w; });
     return (z) => { const p = Math.min(n - 1.001, Math.max(0, (z + 3) / 0.1)), i = Math.floor(p), f = p - i; return glatt[i] + (glatt[i + 1] - glatt[i]) * f; };
   })();
   const bau = (v, f, zwei = 'norm') => { const p = gl.createProgram(); [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].forEach(([art, s]) => { const x = gl.createShader(art); gl.shaderSource(x, s); gl.compileShader(x); gl.attachShader(p, x); }); gl.bindAttribLocation(p, 0, 'ort'); gl.bindAttribLocation(p, 1, zwei); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(`Landschaft: ${gl.getProgramInfoLog(p)}`); const cache = {}; return { p, u: (n) => (cache[n] ??= gl.getUniformLocation(p, n)) }; };
-  const land = welt.boden && bau(LS_ECKEN, welt.boden), himmel = bau(LS_H_ECKEN, welt.himmel), licht = bau(LS_L_ECKEN, LS_LICHT, 'art');
+  const land = bau(LS_ECKEN, welt.boden), himmel = bau(LS_H_ECKEN, welt.himmel), licht = bau(LS_L_ECKEN, LS_LICHT, 'art');
   const vLand = gl.createVertexArray(); gl.bindVertexArray(vLand); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, P, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, I, gl.STATIC_DRAW);
   const vHimmel = gl.createVertexArray(); gl.bindVertexArray(vHimmel); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   // Strahlen: x quer, y Höhe im Strahl, z gelb, w halbe Breite; Funken: x = 2, y Helligkeit, w Größe
   const strahl = (b, i, ab, t) => {
-    if (b.klein || welt.licht === 'keins') return [];
+    if (b.klein) return [];
     const [x, y, z] = gipfel[i];
-    // Leuchtturm: zwei Lichtkegel drehen sich um die Spitze
-    if (welt.licht === 'leuchtturm') return [0, Math.PI].flatMap((halb) => { const w = t * 0.7 + i * 1.9 + halb, e = (q, h) => [x + Math.cos(w) * 5 * h, y - 0.02 + h * q * 0.42, z + Math.sin(w) * 5 * h, q, h, b.naechster ? 1 : 0, 0]; return [e(0, 0), e(-1, 1), e(1, 1)].flat(); });
     const e = (q, h) => [x, y + ab + h * 5, z, q, h, b.naechster ? 1 : 0, 0.09]; return [e(-1, 0), e(1, 0), e(-1, 1), e(1, 0), e(1, 1), e(-1, 1)].flat();
   };
-  const auto = art === 'stadt', FUNKEN = 150, funken = new Float32Array(FUNKEN * 7), vLicht = gl.createVertexArray(), pLicht = gl.createBuffer(); gl.bindVertexArray(vLicht); gl.bindBuffer(gl.ARRAY_BUFFER, pLicht); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 28, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 28, 12);
+  const FUNKEN = 150, funken = new Float32Array(FUNKEN * 7), vLicht = gl.createVertexArray(), pLicht = gl.createBuffer(); gl.bindVertexArray(vLicht); gl.bindBuffer(gl.ARRAY_BUFFER, pLicht); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 28, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 28, 12);
   gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
 
   const probe = el('i', { style: 'color: var(--r1, #4d68ff)' }); box.append(probe);
@@ -138,7 +129,7 @@ function lsBuehne(box, liste, { art = 'berge', flug = false, tippen, weit } = {}
   // Wo die Kamera steht, wenn ein Tag dran ist: kurz davor, damit sein Berg im Bild ist
   const beiTag = (n) => Math.max(0, n * LS_TAG - 1.7), tagBei = (c) => (c < 0.2 ? 0 : Math.round((c + 1.7) / LS_TAG)), STRECKE = beiTag(Math.max(0, ...berge.map((b) => b.n))), naechster = berge.findIndex((b) => b.naechster);
   const erledigt = flug ? berge.findIndex((b) => b.klein) : -1;
-  let schaerfe = art === 'all' ? 1.5 : 2, langsam = 0, letztes = 0, weg = 0, wegZiel = 0, wegAb = 0, bild = 0, start = 0, zuletzt = 0, cam = 0, ziel = 0, welleAb = -1e9, sichtbar = true, aus = false, tag = null;
+  let schaerfe = 2, langsam = 0, letztes = 0, weg = 0, wegZiel = 0, wegAb = 0, bild = 0, start = 0, zuletzt = 0, cam = 0, ziel = 0, welleAb = -1e9, sichtbar = true, aus = false, tag = null;
   function malen(t) {
     const W = box.clientWidth, HH = box.clientHeight; if (!W || !HH) return;
     const dpr = Math.min(schaerfe, devicePixelRatio || 1), w = Math.round(W * dpr), h = Math.round(HH * dpr); if (flaeche.width !== w || flaeche.height !== h) { flaeche.width = w; flaeche.height = h; }
@@ -150,24 +141,17 @@ function lsBuehne(box, liste, { art = 'berge', flug = false, tippen, weit } = {}
     const linse = [brenn * HH / W * (W / HH > 2.1 ? W / HH / 2.1 : 1), brenn], dreh = [Math.sin(gier), Math.cos(gier), Math.sin(-nick), Math.cos(nick)];
     const alt = (t - welleAb) * 5.5;
     gl.viewport(0, 0, w, h); gl.clear(gl.DEPTH_BUFFER_BIT);
-    if (land) {
-    gl.useProgram(land.p); gl.uniform1f(land.u('zeit'), ruhig ? 3 : t); gl.uniform1f(land.u('meer'), welt.meer || 0); gl.uniform3f(land.u('kam'), kx, ky, kz); gl.uniform4fv(land.u('dreh'), [dreh[0], dreh[1], -dreh[2], dreh[3]]); gl.uniform2fv(land.u('linse'), linse); gl.uniform1f(land.u('auf'), auf); gl.uniform3fv(land.u('blau'), blau); gl.uniform1f(land.u('welle'), alt > 0 && alt < 22 ? alt : -99);
-    const ge = gipfel[erledigt]; gl.uniform4f(land.u('senke'), ge ? ge[0] : 0, ge ? ge[2] : 0, welt.senke || 0.8, weg * (welt.senke ? 1 : 0.94));
+    gl.useProgram(land.p); gl.uniform1f(land.u('zeit'), ruhig ? 3 : t); gl.uniform3f(land.u('kam'), kx, ky, kz); gl.uniform4fv(land.u('dreh'), [dreh[0], dreh[1], -dreh[2], dreh[3]]); gl.uniform2fv(land.u('linse'), linse); gl.uniform1f(land.u('auf'), auf); gl.uniform3fv(land.u('blau'), blau); gl.uniform1f(land.u('welle'), alt > 0 && alt < 22 ? alt : -99);
+    const ge = gipfel[erledigt]; gl.uniform4f(land.u('senke'), ge ? ge[0] : 0, ge ? ge[2] : 0, 0.8, weg * 0.94);
     const g0 = gipfel[naechster]; gl.uniform4f(land.u('ziel'), g0 ? g0[0] : 0, g0 ? g0[2] : 0, 1.6, g0 ? 1 : 0);
     gl.bindVertexArray(vLand); gl.drawElements(gl.TRIANGLES, I.length, gl.UNSIGNED_INT, 0);
-    }
-    gl.useProgram(himmel.p); gl.uniform4fv(himmel.u('dreh'), [dreh[0], dreh[1], -dreh[2], dreh[3]]); gl.uniform2fv(himmel.u('linse'), linse); gl.uniform1f(himmel.u('zeit'), ruhig ? 3 : t); gl.uniform2fv(himmel.u('mondort'), flug ? [W < 700 ? 0.17 : 0.08, 0.385] : W < 700 ? [0.33, 0.33] : [0.42, 0.33]); gl.uniform3fv(himmel.u('blau'), blau); gl.uniform3f(himmel.u('kam'), kx, ky, kz);
-    if (planeten) {
-      // Von hinten nach vorn, damit nahe Planeten die fernen verdecken
-      const l = planeten.map((p, i) => ({ ...p, r: p.r * auf * (i === erledigt ? 1 - weg : 1) })).sort((a, b) => b.m[2] - a.m[2]).slice(-10);
-      gl.uniform1i(himmel.u('anzahl'), l.length); gl.uniform1f(himmel.u('hoch'), h * linse[1] / 2); gl.uniform4fv(himmel.u('pl'), l.flatMap((p) => [...p.m, p.r])); gl.uniform4fv(himmel.u('pf'), l.flatMap((p) => [...p.farbe, p.ring ? 1 : 0]));
-    }
+    gl.useProgram(himmel.p); gl.uniform4fv(himmel.u('dreh'), [dreh[0], dreh[1], -dreh[2], dreh[3]]); gl.uniform2fv(himmel.u('linse'), linse); gl.uniform1f(himmel.u('zeit'), ruhig ? 3 : t); gl.uniform3fv(himmel.u('blau'), blau); gl.uniform3f(himmel.u('kam'), kx, ky, kz);
     gl.bindVertexArray(vHimmel); gl.drawArrays(gl.TRIANGLES, 0, 3);
     // Lichter: über allem, aber hinter den Bergen verdeckt
     for (let i = 0; i < FUNKEN; i++) {
-      const r1 = lsZufall(i, 1), r2 = lsZufall(i, 2), aufWeg = i % 3 > 0, L = 16, spur = auto && i % 2 ? -1 : 1, z = kz + 0.8 + (((r1 * L + (ruhig ? 0 : t) * (auto && aufWeg ? spur * (1.5 + r2 * 0.4) : aufWeg ? 1.1 + r2 * 0.9 : 0.12) - kz) % L) + L) % L;
-      const x = aufWeg ? lsWeg(z) + (auto ? spur * 0.15 : (r2 - 0.5) * 0.34) : (r2 - 0.5) * 9, y = hoehe(x, z) * auf + (planeten ? 0.35 : 0) + (aufWeg ? 0.05 : 0.25 + lsZufall(i, 3) * 2 + Math.sin(t * 0.5 + i) * 0.1), rand = Math.min(1, (z - kz - 0.8) / 1.5, (kz + 0.8 + L - z) / 5);
-      funken.set([x, y, z, 2, rand * auf * (aufWeg ? 0.95 : auto ? 0 : 0.4 + 0.3 * Math.sin(t * 2 + i * 3)), auto ? (spur > 0 ? 2 : 0) : aufWeg && i % 7 === 0 ? 1 : 0, auto ? 0.8 : aufWeg ? 1.35 : 0.7], i * 7);
+      const r1 = lsZufall(i, 1), r2 = lsZufall(i, 2), aufWeg = i % 3 > 0, L = 16, z = kz + 0.8 + (((r1 * L + (ruhig ? 0 : t) * (aufWeg ? 1.1 + r2 * 0.9 : 0.12) - kz) % L) + L) % L;
+      const x = aufWeg ? lsWeg(z) + (r2 - 0.5) * 0.34 : (r2 - 0.5) * 9, y = hoehe(x, z) * auf + (aufWeg ? 0.05 : 0.25 + lsZufall(i, 3) * 2 + Math.sin(t * 0.5 + i) * 0.1), rand = Math.min(1, (z - kz - 0.8) / 1.5, (kz + 0.8 + L - z) / 5);
+      funken.set([x, y, z, 2, rand * auf * (aufWeg ? 0.95 : 0.4 + 0.3 * Math.sin(t * 2 + i * 3)), aufWeg && i % 7 === 0 ? 1 : 0, aufWeg ? 1.35 : 0.7], i * 7);
     }
     gl.useProgram(licht.p); gl.uniform3f(licht.u('kam'), kx, ky, kz); gl.uniform4fv(licht.u('dreh'), [dreh[0], dreh[1], -dreh[2], dreh[3]]); gl.uniform2fv(licht.u('linse'), linse); gl.uniform3fv(licht.u('blau'), blau); gl.uniform1f(licht.u('dpr'), dpr);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); gl.bindVertexArray(vLicht); gl.bindBuffer(gl.ARRAY_BUFFER, pLicht);
@@ -225,23 +209,17 @@ function lsBuehne(box, liste, { art = 'berge', flug = false, tippen, weit } = {}
   };
 }
 
-/* ---------- Welche Landschaft? ---------- */
-const lsArt = () => (hatPremium() && LS_WELTEN[state.settings.landschaft] ? state.settings.landschaft : 'berge');
-function lsAuswahl(aktiv, tun) {
-  return el('div', { class: 'ls-auswahl', role: 'group', 'aria-label': 'Landschaft' }, Object.entries(LS_WELTEN).map(([k, w]) => el('button', { type: 'button', class: `ls-${k}`, 'aria-pressed': String(k === aktiv), onclick: () => tun(k) }, el('span', {}, w.name))));
-}
-
 /* ---------- Umschalter im Kopf von „Heute“ ---------- */
 const lsAn = () => MIT_PREMIUM && hatPremium() && state.settings.heuteBild === 'land';
 function lsWahl() {
   const an = lsAn(), knopf = (aktiv, name, inhalt, tun) => el('button', { type: 'button', 'aria-pressed': String(aktiv), 'aria-label': name, title: name, onclick: tun }, inhalt);
   const setz = (v) => { if (v) state.settings.heuteBild = v; else delete state.settings.heuteBild; save(); renderToday(); $('.ls-schalter [aria-pressed="true"]')?.focus({ preventScroll: true }); };
   return el('div', { class: 'ls-schalter', role: 'group', 'aria-label': 'Ansicht' }, knopf(!an, 'Dein Tag als Satz', el('i', { class: 'ls-satz' }, 'Aa'), () => an && setz('')),
-    knopf(an, hatPremium() ? 'Landschaft' : 'Landschaft, kommt mit Premium', [el('i', { class: `ls-bildchen ls-${lsArt()}` }), !hatPremium() && pmZeichen(true)].filter(Boolean), () => (hatPremium() ? !an && setz('land') : lsVorschau())));
+    knopf(an, hatPremium() ? 'Landschaft' : 'Landschaft, kommt mit Premium', [el('i', { class: 'ls-bildchen' }), !hatPremium() && pmZeichen(true)].filter(Boolean), () => (hatPremium() ? !an && setz('land') : lsVorschau())));
 }
 
 /* ---------- Mit Premium: der Kopf von „Heute“ als Landschaft ---------- */
-let lsJetzt = null, lsStand = '', lsOffen = false;
+let lsJetzt = null, lsStand = '';
 // Leiste mit den Tagen: antippen fliegt hin, Punkte zeigen, wo etwas ansteht
 function lsTage(berge, tun) {
   const heute = todayIso(), letzter = Math.max(0, ...berge.map((b) => b.n)), n = Math.max(7, letzter + 1), box = el('div', { class: 'ls-tage', role: 'group', 'aria-label': 'Tage' });
@@ -255,12 +233,12 @@ function lsTage(berge, tun) {
   return { box, zeig };
 }
 function lsKopf(t, aufgaben) {
-  const berge = lsBerge(), art = lsArt(), [gross, zeile1, zeile2] = ringMitte(t), stand = JSON.stringify([art, berge.map((b) => [b.name, b.n, b.hoch])]);
+  const berge = lsBerge(), [gross, zeile1, zeile2] = ringMitte(t), stand = JSON.stringify(berge.map((b) => [b.name, b.n, b.hoch]));
   // Dieselben Berge bleiben stehen, nur die Zahlen darüber sind neu
   if (!lsJetzt || lsStand !== stand) {
     lsJetzt?.buehne?.ende();
     const box = el('div', { class: 'ls-feld' }), leiste = lsTage(berge, (n) => lsJetzt.buehne?.zuTag(n)); lsJetzt = { box, leiste, buehne: null }; lsStand = stand;
-    lsJetzt.start = () => { lsJetzt.buehne = lsBuehne(box, berge, { art, tippen: (b) => { if (!gezogen) b.auf(); }, weit: leiste.zeig }); };
+    lsJetzt.start = () => { lsJetzt.buehne = lsBuehne(box, berge, { tippen: (b) => { if (!gezogen) b.auf(); }, weit: leiste.zeig }); };
     let zug = null, gezogen = false;
     box.addEventListener('pointerdown', (e) => { zug = { x: e.clientX, y: e.clientY, v: 0, t: e.timeStamp, weit: 0 }; gezogen = false; });
     box.addEventListener('pointermove', (e) => { if (!zug) return; const d = Math.abs(e.clientX - zug.x) > Math.abs(e.clientY - zug.y) || e.pointerType === 'mouse' ? (zug.x - e.clientX) + (e.pointerType === 'mouse' ? e.clientY - zug.y : 0) : 0; const dt = Math.max(1, e.timeStamp - zug.t); zug = { x: e.clientX, y: e.clientY, v: zug.v * 0.6 + d / dt * 0.4, t: e.timeStamp, weit: zug.weit + Math.abs(d) }; if (zug.weit > 6) gezogen = true; if (d) lsJetzt.buehne?.geh(d / 45); });
@@ -269,29 +247,18 @@ function lsKopf(t, aufgaben) {
   const kopf = el('div', { class: 'ls-land' }, lsJetzt.box, el('div', { class: 'ls-text' }, gross && el('b', {}, gross), el('span', {}, [zeile1, zeile2].filter(Boolean).join(' '))),
     lsJetzt.leiste.box,
     !berge.length && el('button', { type: 'button', class: 'ls-leer', onclick: () => openEvent() }, uiIcon('plus'), 'Ersten Test eintragen'));
-  // Die vier Bilder liegen hinter einem Knopf, damit die Landschaft frei bleibt
-  const wahl = lsAuswahl(art, (k) => { lsOffen = false; if (k === art) { zeig(); knopf.focus(); return; } state.settings.landschaft = k; save(); renderToday(); $('.ls-wechsel')?.focus({ preventScroll: true }); });
-  const knopf = el('button', { type: 'button', class: 'ls-wechsel', 'aria-label': 'Landschaft wechseln', title: 'Landschaft wechseln', onclick: () => { lsOffen = !lsOffen; zeig(); } });
-  const zeig = () => { wahl.hidden = !lsOffen; knopf.setAttribute('aria-expanded', String(lsOffen)); knopf.replaceChildren(uiIcon(lsOffen ? 'x' : 'image')); };
-  zeig(); kopf.append(knopf, wahl);
   requestAnimationFrame(() => { if (!lsJetzt.buehne) lsJetzt.start(); });
   return kopf;
 }
 
 /* ---------- Ohne Premium: Flug über eine Beispielwoche ---------- */
 function lsVorschau() {
-  let box = el('div', { class: 'ls-feld' }), b = null;
-  const satz = el('p', {}), wahl = el('div', {}), tag = el('b', { class: 'ls-tag' }, 'Heute'), dlg = el('dialog', { class: 'ls', 'aria-labelledby': 'ls-titel' });
+  const box = el('div', { class: 'ls-feld' });
+  const tag = el('b', { class: 'ls-tag' }, 'Heute'), dlg = el('dialog', { class: 'ls', 'aria-labelledby': 'ls-titel' });
   dlg.append(box, el('button', { type: 'button', class: 'nc-icon ls-zu', 'aria-label': 'Schließen', onclick: () => dlg.close() }, uiIcon('x')),
     el('div', { class: 'ls-oben', 'aria-hidden': 'true' }, tag, el('span', {}, 'Beispiel')),
-    el('div', { class: 'ls-unten' }, el('div', {}, el('p', { class: 'pm-bald' }, uiIcon('crown'), 'Premium kommt bald'), el('h2', { id: 'ls-titel' }, 'Dein Tag als Landschaft'), satz), pmBescheid(), wahl));
-  dlg.addEventListener('close', () => { b?.ende(); dlg.remove(); });
+    el('div', { class: 'ls-unten' }, el('div', {}, el('p', { class: 'pm-bald' }, uiIcon('crown'), 'Premium kommt bald'), el('h2', { id: 'ls-titel' }, 'Dein Tag als Landschaft'), el('p', {}, 'Jeder Test ist ein Berg. Je näher der Termin, desto größer.')), pmBescheid()));
   document.body.append(dlg); dlg.showModal();
-  const zeig = (art) => {
-    b?.ende(); const neu = el('div', { class: 'ls-feld' }); box.replaceWith(neu); box = neu;
-    b = lsBuehne(box, lsBeispiel(), { art, flug: true, weit: (n) => { tag.textContent = n === 0 ? 'Heute' : n === 1 ? 'Morgen' : `In ${n} Tagen`; } });
-    box.addEventListener('click', () => b.puls());
-    satz.textContent = `${LS_WELTEN[art].satz} Je näher der Termin, desto größer.`; wahl.replaceChildren(lsAuswahl(art, (k) => { if (k !== art) { zeig(k); $(`.ls-${k}`, wahl).focus({ preventScroll: true }); } }));
-  };
-  zeig('berge');
+  const b = lsBuehne(box, lsBeispiel(), { flug: true, weit: (n) => { tag.textContent = n === 0 ? 'Heute' : n === 1 ? 'Morgen' : `In ${n} Tagen`; } });
+  box.addEventListener('click', () => b.puls()); dlg.addEventListener('close', () => { b.ende(); dlg.remove(); });
 }

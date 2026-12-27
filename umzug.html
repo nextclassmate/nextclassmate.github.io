@@ -2,58 +2,11 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="robots" content="noindex">
-  <title>Umzug · NextClassmate</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/blau-favicon-48.png?v=navy" type="image/png">
-  <link rel="apple-touch-icon" href="icons/blau-apple-180.png?v=navy">
-  <style>
-    @font-face { font-family: 'Schibsted Grotesk'; src: url(vendor/fonts/schibsted-grotesk.woff2) format('woff2'); font-weight: 400 900; font-display: swap; }
-    :root { color-scheme: light dark; --bg: #fff; --card: #fff; --text: #15171c; --muted: #5a606c; --line: #c9cdd4; --accent: #1f3fae; --err: #b3261e; }
-    @media (prefers-color-scheme: dark) { :root { --bg: #121417; --card: #121417; --text: #eceef1; --muted: #a0a6b1; --line: #434954; --accent: #3e5fd6; --err: #ffb4ab; } }
-    * { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: var(--bg); color: var(--text); font: 17px/1.5 'Schibsted Grotesk', system-ui, -apple-system, sans-serif; }
-    main { width: 100%; max-width: 460px; background: var(--card);  }
-    img { display: block; border-radius: 16px; }
-    h1 { font-size: 25px; line-height: 1.2; margin: 18px 0 10px; }
-    p { margin: 0 0 14px; }
-    ol { margin: 0 0 16px; padding-left: 22px; } li { margin-bottom: 8px; }
-    .btn { display: block; width: 100%; min-height: 50px; padding: 12px 16px; margin: 0 0 12px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font: inherit; font-weight: 650; text-align: center; text-decoration: none; cursor: pointer; }
-    .btn.second { background: transparent; color: var(--text); border: 1px solid var(--line); }
-    .btn:disabled { opacity: .6; cursor: default; }
-    .btn:focus-visible, summary:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    .muted { color: var(--muted); font-size: 15px; } .err { color: var(--err); }
-    a { color: inherit; } summary { cursor: pointer; padding: 10px 0; } details p { margin-top: 6px; }
-    textarea { width: 100%; height: 110px; padding: 12px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); font: 16px/1.4 ui-monospace, monospace; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NextClassmate ist umgezogen</title>
+  <link rel="canonical" href="https://nextclassmate.de/umzug.html">
+  <script>location.replace('https://nextclassmate.de/umzug.html' + location.search + location.hash);</script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://nextclassmate.de/umzug.html"></noscript>
 </head>
-<body>
-<main>
-  <img src="icons/blau-192.png" alt="" width="64" height="64">
-  <h1 id="titel">Daten von der alten Adresse holen</h1>
-  <p id="status" role="status" hidden></p>
-
-  <section id="ersetzen" hidden>
-    <p>Hier sind schon Daten gespeichert. Willst du sie durch die Daten von der alten Adresse ersetzen?</p>
-    <button class="btn" id="ja">Ja, ersetzen</button>
-    <button class="btn second" id="nein">Nein, hier nichts ändern</button>
-  </section>
-
-  <section id="holen" hidden>
-    <p id="holen-link">Hast du NextClassmate bisher in diesem Browser benutzt? Dann öffne die alte Adresse und tippe dort auf „Mit meinen Daten umziehen“.</p>
-    <a class="btn" id="alt" href="https://leopoldbeuer-code.github.io/Schul-/">Alte Adresse öffnen</a>
-    <label for="code"><b>Oder Umzugscode einfügen</b></label>
-    <p class="muted">Den Code bekommst du in der alten App mit „Daten kopieren“.</p>
-    <textarea id="code" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
-    <button class="btn second" id="einfuegen">Daten übernehmen</button>
-  </section>
-
-  <a class="btn" id="weiter" href="./" hidden>NextClassmate öffnen</a>
-  <p class="muted"><a href="./">Zur App</a> · <a href="rechtliches.html#impressum">Impressum</a> · <a href="rechtliches.html#datenschutz">Datenschutz</a></p>
-</main>
-<script src="umzug.js?v=1"></script>
-</body>
+<body><p>NextClassmate ist umgezogen: <a href="https://nextclassmate.de/umzug.html">Zur neuen Adresse</a></p></body>
 </html>

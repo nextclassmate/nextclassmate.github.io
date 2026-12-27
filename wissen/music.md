@@ -249,6 +249,79 @@ verwandt: music/instrumente-orchester, music/songaufbau, music/musikepochen
 - Tutti :: Alle spielen
 - Ostinato :: Sich ständig wiederholende Figur
 
+# Notenschrift und Dynamik
+id: notenschrift-dynamik
+bereich: Grundlagen
+stufe: 5-8
+kurz: Noten im Violin- und Bassschlüssel lesen und wissen, was p, f, crescendo und Allegro bedeuten.
+suche: Musik, Noten lesen, Notenschlüssel, Violinschlüssel, Bassschlüssel, Vorzeichen, Dynamik, piano, forte, crescendo, Tempo, Allegro, Artikulation, legato, staccato
+verwandt: music/notenwerte-und-takt, music/tonleitern-und-intervalle, music/musik-beschreiben
+
+Noten sagen dir drei Dinge: welcher Ton, wie lang und wie er gespielt wird. Hier geht es um das Erste und das Letzte.
+
+## Fünf Linien, vier Zwischenräume
+
+Je höher die Note im System steht, desto höher klingt sie. Der **Schlüssel** legt fest, welcher Ton wo liegt.
+
+| Schlüssel | Linien von unten | Zwischenräume von unten |
+|---|---|---|
+| Violinschlüssel | e, g, h, d, f | f, a, c, e |
+| Bassschlüssel | G, H, d, f, a | A, c, e, g |
+
+> Tipp: Violinschlüssel, Linien: **E**s **g**eht **h**urtig **d**urch **F**leiß. Der Violinschlüssel heißt auch G-Schlüssel, weil sich seine Schnecke um die g-Linie dreht. Die zwei Punkte des Bassschlüssels rahmen die f-Linie ein.
+
+Reicht das System nicht, gibt es **Hilfslinien**. Das c in der Mitte zwischen beiden Schlüsseln heißt c' (eingestrichenes c).
+
+## Vorzeichen
+
+- **Kreuz** ♯ erhöht um einen Halbton, Endung **-is**: f wird fis
+- **B** ♭ erniedrigt um einen Halbton, meist **-es**: g wird ges. Ausnahmen: h wird b, e wird es, a wird as
+- **Auflösungszeichen** ♮ hebt das Vorzeichen auf
+
+Direkt vor der Note gilt ein Vorzeichen bis zum Taktende. Am Zeilenanfang gilt es für das ganze Stück und alle Oktaven.
+
+## Dynamik: wie laut?
+
+| Zeichen | Wort | Bedeutung |
+|---|---|---|
+| pp, p | pianissimo, piano | sehr leise, leise |
+| mp, mf | mezzopiano, mezzoforte | halbleise, halblaut |
+| f, ff | forte, fortissimo | laut, sehr laut |
+| cresc. | crescendo | lauter werden |
+| decresc. | decrescendo | leiser werden |
+| sfz | sforzato | plötzlich betont |
+
+## Tempo und Artikulation
+
+**Largo** breit, **Adagio** langsam, **Andante** gehend, **Allegro** schnell und heiter, **Presto** sehr schnell. Mit dem Metronom misst man in Schlägen pro Minute (bpm).
+
+**Legato** heißt gebunden, **staccato** kurz und getrennt. Der Staccatopunkt steht über oder unter der Note.
+
+> Fehler: Punkt ist nicht gleich Punkt. **Neben** der Note verlängert er sie um die Hälfte, **über oder unter** ihr bedeutet er staccato.
+
+## Aufgaben
+? Welche Note liegt im Violinschlüssel auf der zweiten Linie von unten?
+! g
+? Was wird aus a mit einem ♭ davor, was aus c mit einem ♯?
+! as und cis
+? Ordne von leise nach laut: f, pp, mf, p, ff
+! pp, p, mf, f, ff
+? Im ersten Takt steht ♯ vor dem f. Zwei Schläge später kommt noch ein f ohne Zeichen. Welcher Ton ist es?
+! fis, denn das Vorzeichen gilt bis zum Taktende.
+? Was bedeutet *Andante, p, legato*?
+! In gehendem Tempo, leise und gebunden spielen.
+? Ein Lied hat 120 Schläge pro Minute und besteht aus 32 Takten im 4/4-Takt. Wie lange dauert es?
+! $32 \cdot 4 = 128$ Schläge, $128 : 120 \approx 1{,}07$ Minuten, also rund 64 Sekunden.
+
+## Karten
+- Linien im Violinschlüssel :: e, g, h, d, f
+- Kreuz :: Einen Halbton höher, Endung -is
+- mf :: mezzoforte, halblaut
+- crescendo :: Lauter werden
+- staccato :: Kurz und getrennt
+- Allegro :: Schnell, heiter
+- Auflösungszeichen :: Hebt ein Vorzeichen auf
+
 # Tonleitern und Intervalle
 id: tonleitern-und-intervalle
 bereich: Harmonielehre
@@ -888,6 +961,134 @@ Alles kommt wieder, aber mit einem entscheidenden Unterschied: Das zweite Thema 
 - Coda :: Schlussteil nach der Reprise
 - Unterschied Sonate und Sonatenhauptsatzform :: Mehrsätziges Werk und Bauplan eines einzelnen Satzes
 
+# Thema mit Variationen und Rondo
+id: variation-rondo
+bereich: Formen
+stufe: 6-10
+kurz: Wie Musik ein Thema verändert oder immer wieder zurückholt, mit Bauplänen und Hörtipps zu Mozart und Beethoven.
+suche: Musik, Variation, Thema, Rondo, Refrain, Couplet, Liedform, ABA, Ah vous dirai-je Maman, Für Elise, Ostinato, Passacaglia, Form
+verwandt: music/sonatenhauptsatzform, music/fuge, music/songaufbau
+
+Jede Musik steht vor derselben Frage: wiederholen oder etwas Neues bringen? Zwei Formen lösen das besonders deutlich.
+
+## Buchstaben für Teile
+
+Gleiche Teile bekommen den gleichen Buchstaben, veränderte einen Strich: A, A', B.
+
+- **Zweiteilige Liedform:** A B
+- **Dreiteilige Liedform:** A B A, etwa in vielen Menuetten
+- **Rondo:** A B A C A, oft mit abschließender Coda
+
+## Das Rondo
+
+Der wiederkehrende Teil A heißt **Refrain** (Ritornell), die Teile dazwischen **Couplets**. Der Refrain ist meist eingängig, die Couplets bringen andere Tonarten und Stimmungen.
+
+> Beispiel: Beethovens *Für Elise* hat den Bau **A B A C A**. Das bekannte Anfangsmotiv kehrt nach jedem neuen Teil zurück.
+
+## Thema mit Variationen
+
+Ein **Thema** wird vorgestellt und dann mehrmals verändert. Etwas bleibt immer gleich, meist Harmonie, Länge oder Melodiegerüst.
+
+| Was sich ändert | Wie es klingt |
+|---|---|
+| Melodie | Töne werden umspielt und verziert |
+| Rhythmus | kürzere Notenwerte, anderer Takt |
+| Harmonie, Tongeschlecht | Dur wird Moll |
+| Begleitung | Akkorde werden zu Läufen |
+| Tempo, Lage, Instrument | langsamer, höher, andere Klangfarbe |
+
+Mozarts Variationen über *Ah, vous dirai-je, Maman* benutzen die Melodie, die du als *Morgen kommt der Weihnachtsmann* kennst. Wiederholt sich eine kurze Basslinie ständig, während sich darüber alles ändert, nennt man das **Ostinato**. Darauf beruht die **Passacaglia**. Im Jazz improvisiert man ähnlich über die Akkorde eines Themas.
+
+> Tipp: Summ beim Hören das Thema leise mit. So merkst du, was noch da ist und was sich geändert hat.
+
+> Fehler: Rondo und Strophenlied verwechseln. Im Popsong kehrt zwar auch der Refrain zurück, die Strophen haben aber dieselbe Musik. Im Rondo bringt jedes Couplet neue Musik.
+
+## Aufgaben
+? Wie heißt der wiederkehrende Teil im Rondo?
+! Refrain oder Ritornell.
+? Welche Form hat A B A C A?
+! Rondo
+? Nenne drei Möglichkeiten, ein Thema zu variieren.
+! Zum Beispiel Rhythmus ändern, Melodie verzieren, von Dur nach Moll wechseln.
+? Eine Variation steht in Moll und ist langsam, die Akkordfolge erkennt man noch. Was blieb gleich, was änderte sich?
+! Gleich blieb im Kern der harmonische Ablauf, geändert wurden Tongeschlecht und Tempo.
+? Ein Popsong hat den Ablauf Strophe, Refrain, Strophe, Refrain, Bridge, Refrain. Schreibe ihn mit Buchstaben und vergleiche mit dem Rondo.
+! A B A B C B. Der Refrain kehrt wie im Rondo zurück, aber auch die Strophenmusik A kommt wieder.
+? Erfinde zwei Variationen zu *Alle meine Entchen*.
+! Zum Beispiel: im 3/4-Takt als Walzer. Oder in Moll mit gehaltenen, traurigen Tönen.
+
+## Karten
+- Rondo :: Refrain wechselt mit neuen Teilen: A B A C A
+- Couplet :: Zwischenteil im Rondo
+- Variation :: Veränderte Wiederholung eines Themas
+- Dreiteilige Liedform :: A B A
+- Ostinato :: Ständig wiederholte kurze Tonfolge
+- Für Elise :: Rondoform von Beethoven
+
+# Tänze: vom Menuett bis zum Tango
+id: taenze
+bereich: Formen
+stufe: 5-10
+kurz: Taktart, Tempo und Herkunft wichtiger Tänze, dazu die barocke Suite und Tipps zum Heraushören.
+suche: Musik, Tanz, Walzer, Menuett, Polka, Tango, Samba, Suite, Allemande, Sarabande, Gigue, Ballett, Schwanensee, Volkstanz, Breakdance
+verwandt: music/notenwerte-und-takt, music/barock-musik, music/musik-der-welt
+
+Fast jede Musik begann als Musik zum Bewegen. Am Takt erkennst du oft schon, welcher Tanz es ist.
+
+## Tänze erkennen
+
+| Tanz | Takt | Herkunft | Charakter |
+|---|---|---|---|
+| Menuett | 3/4 | Hof in Frankreich, 17. Jahrhundert | gemessen, höfisch |
+| Walzer | 3/4 | Österreich und Süddeutschland | drehend, Betonung auf der Eins |
+| Polka | 2/4 | Böhmen, 19. Jahrhundert | schnell, hüpfend |
+| Mazurka | 3/4 | Polen | Akzent oft auf Zwei oder Drei |
+| Tango | 2/4 oder 4/8 | Buenos Aires und Montevideo | scharf, leidenschaftlich |
+| Samba | 2/4 | Brasilien, afrikanische Wurzeln | schnell, viele Synkopen |
+
+> Tipp: Klatsche mit und zähle. Passt **1 2 3** mit starker Eins, ist es ein Dreiertakt. Passt **1 2**, ein Zweiertakt.
+
+## Die barocke Suite
+
+Eine **Suite** ist eine Folge von Tänzen in derselben Tonart. Ihr Kern:
+
+1. **Allemande** (Deutschland), ruhig, gerader Takt
+2. **Courante** (Frankreich), lebhaft, Dreiertakt
+3. **Sarabande** (Spanien), langsam, feierlich, Dreiertakt
+4. **Gigue** (England, Irland), schnell, oft 6/8
+
+Getanzt wurde dazu kaum noch, es war **stilisierte** Tanzmusik zum Zuhören, etwa in Bachs Cellosuiten.
+
+## Vom Skandal zum Kulturerbe
+
+Der Walzer galt um 1800 als anstößig, weil sich Paare eng umfassten. Später machte Johann Strauss (Sohn) ihn mit *An der schönen blauen Donau* weltberühmt. Der Tango entstand in armen Hafenvierteln. Heute zählt er zum immateriellen Kulturerbe der UNESCO.
+
+**Ballett** erzählt eine Geschichte ganz ohne Worte. Tschaikowski schrieb dafür *Schwanensee* und *Der Nussknacker*. **Breaking** entstand in den 1970er-Jahren in der Bronx und war 2024 in Paris olympisch.
+
+> Fehler: Jeden Dreiertakt für einen Walzer halten. Auch Menuett, Mazurka und Sarabande haben drei Schläge. Tempo und Betonung entscheiden.
+
+## Aufgaben
+? Welche Taktart hat ein Walzer?
+! 3/4-Takt
+? Ordne nach dem Tempo: Gigue, Sarabande, Allemande.
+! Sarabande (langsam), Allemande (ruhig), Gigue (schnell)
+? Du hörst ein schnelles Stück im 2/4-Takt aus Böhmen. Welcher Tanz ist es wahrscheinlich?
+! Eine Polka.
+? Wie unterscheidest du Menuett und Walzer beim Hören?
+! Das Menuett ist gemessener, alle drei Schläge sind deutlich. Der Walzer ist fließender, mit starker Eins im Bass und leichteren Akkorden auf Zwei und Drei.
+? Was heißt „stilisierter Tanz“?
+! Musik, die Takt und Charakter eines Tanzes nutzt, aber zum Zuhören gedacht ist.
+? Warum waren neue Tänze oft umstritten? Nenne ein Beispiel von früher und eines von heute.
+! Sie brachen Regeln über Nähe, Körper oder Herkunft. Früher der Walzer wegen der engen Haltung, heute zum Beispiel Twerking.
+
+## Karten
+- Walzer :: 3/4-Takt mit starker Eins
+- Polka :: Schneller Tanz im 2/4-Takt aus Böhmen
+- Suite :: Folge von Tänzen in einer Tonart
+- Kern der barocken Suite :: Allemande, Courante, Sarabande, Gigue
+- Tango :: Tanz aus Buenos Aires und Montevideo
+- Schwanensee :: Ballett von Tschaikowski
+
 # Mozart, Beethoven, Schumann
 id: komponisten
 bereich: Musikgeschichte
@@ -1114,6 +1315,190 @@ Extremisten nutzen Musik gezielt, um Jugendliche zu erreichen, etwa Rechtsrock. 
 - Moorsoldaten :: Lied von Häftlingen eines frühen Konzentrationslagers
 - Strange Fruit :: Billie Holiday gegen Lynchmorde, 1939
 - Erste Frage bei der Analyse :: Wer, wann, für wen, zu welchem Anlass?
+
+# Musik im Barock: Bach, Händel, Vivaldi
+id: barock-musik
+bereich: Musikgeschichte
+stufe: 7-12
+kurz: Generalbass, Affekte, Konzert und Oratorium: Woran du Barockmusik von etwa 1600 bis 1750 erkennst.
+suche: Musik, Barock, Bach, Händel, Vivaldi, Generalbass, Basso continuo, Affektenlehre, Concerto grosso, Kantate, Oratorium, Vier Jahreszeiten, Messias, Cembalo
+verwandt: music/fuge, music/musikepochen, music/taenze, deutsch/barock-literatur
+
+Ein Cembalo zirpt, der Bass läuft unermüdlich, darüber jubeln Trompeten. So klingt die Zeit von etwa **1600 bis 1750**.
+
+## Fünf Merkmale
+
+- **Generalbass** (Basso continuo): Eine Bassstimme mit Ziffern. Cembalo oder Orgel ergänzen dazu Akkorde, Cello oder Fagott verstärken den Bass.
+- **Affekte:** Ein Satz drückt meist ein Gefühl aus, etwa Freude oder Trauer. Dafür gab es feste Mittel.
+- **Terrassendynamik:** Laut und leise wechseln oft stufenweise, etwa wenn alle oder nur wenige spielen.
+- **Durchlaufende Bewegung** in gleichmäßigen Notenwerten
+- **Verzierungen** wie Triller
+
+> Beispiel: Eine schrittweise in Halbtönen fallende Basslinie steht für Klage. In Purcells *Dido and Aeneas* liegt sie unter der berühmten Schlussarie.
+
+## Die wichtigen Gattungen
+
+| Gattung | Was es ist | Beispiel |
+|---|---|---|
+| Oper | gesungenes Theater, Beginn um 1600 in Florenz | Monteverdi, *L'Orfeo* |
+| Oratorium | geistliche Handlung, ohne Bühnenspiel | Händel, *Messias* |
+| Kantate, Passion | Kirchenmusik mit Chören, Arien, Chorälen | Bach, *Matthäus-Passion* |
+| Solokonzert | Solo gegen Orchester, meist schnell, langsam, schnell | Vivaldi, *Die vier Jahreszeiten* |
+| Concerto grosso | kleine Gruppe gegen volles Orchester | Bach, *Brandenburgische Konzerte* (zum Teil) |
+
+Bei Arien ist die **Da-capo-Form** A B A typisch. Im **Rezitativ** wird dagegen fast gesprochen, damit die Handlung vorankommt.
+
+## Drei Musiker
+
+- **Antonio Vivaldi** (1678 bis 1741) unterrichtete in Venedig an einem Heim für Mädchen, das ein berühmtes Orchester hatte.
+- **Johann Sebastian Bach** (1685 bis 1750) war zuletzt Thomaskantor in Leipzig.
+- **Georg Friedrich Händel** (1685 bis 1759), geboren in Halle, wurde in London zum Star.
+
+> Fehler: Händel und Bach für Freunde halten. Sie wurden im selben Jahr geboren, sind sich aber nie begegnet.
+
+## Aufgaben
+? Von wann bis wann dauerte der musikalische Barock ungefähr?
+! Von etwa 1600 bis 1750.
+? Welche Instrumente spielen typischerweise den Generalbass?
+! Cembalo, Orgel oder Laute für die Akkorde, dazu Cello, Gambe oder Fagott für den Bass.
+? Worin unterscheiden sich Rezitativ und Arie?
+! Das Rezitativ ist sprechnah und treibt die Handlung voran. Die Arie ist melodisch und zeigt ein Gefühl.
+? Du hörst eine Geige, die mit einem Streichorchester abwechselt, schnell, langsam, schnell. Welche Gattung?
+! Ein Solokonzert.
+? Vergleiche Oper und Oratorium.
+! Beide haben Rezitative, Arien, Chöre und Orchester. Das Oratorium wird ohne Kostüme und Bühnenspiel aufgeführt und hat meist ein geistliches Thema.
+? Warum endet die Epoche für viele gerade 1750?
+! In diesem Jahr starb Bach. Der Stil änderte sich aber schon vorher allmählich, das Datum ist eine Merkhilfe.
+
+## Karten
+- Generalbass :: Bezifferte Bassstimme, zu der Akkorde ergänzt werden
+- Affekt :: Gefühl, das die Musik darstellen soll
+- Oratorium :: Geistliches Werk ohne Bühnenspiel
+- Händels Messias :: Oratorium mit dem Halleluja-Chor
+- Die vier Jahreszeiten :: Violinkonzerte von Vivaldi
+- Da-capo-Arie :: Form A B A
+- Bachs Lebensdaten :: 1685 bis 1750
+
+# Neue Musik im 20. Jahrhundert
+id: moderne-musik
+bereich: Musikgeschichte
+stufe: 9-13
+kurz: Impressionismus, Zwölftontechnik, Klangexperimente und Minimal Music mit Namen, Werken und Bauplan.
+suche: Musik, Neue Musik, Schönberg, Zwölftontechnik, Atonalität, Debussy, Impressionismus, Strawinsky, Sacre du printemps, John Cage, 4'33, Minimal Music, Steve Reich, Stockhausen
+verwandt: music/musikepochen, music/musik-und-politik, kunst/impressionismus-expressionismus, music/akkorde-und-kadenz
+
+1913 lachte, pfiff und stritt das Publikum in Paris bei Strawinskys Ballett *Le sacre du printemps*. Die Musik war dabei, ihre alten Regeln zu verlassen.
+
+## Wege aus der alten Ordnung
+
+| Richtung | Idee | Beispiel |
+|---|---|---|
+| Impressionismus | Klangfarbe wichtiger als Ziel, Ganztonleiter | Debussy, *La mer* |
+| Expressionismus | extremer Ausdruck, **atonal**, kein Grundton | Schönberg, *Pierrot lunaire* |
+| Zwölftontechnik, ab 1920er | alle zwölf Töne gleichberechtigt | Schönberg, *Suite op. 25* |
+| Neoklassizismus | alte Formen, neue Klänge | Strawinsky, *Pulcinella* |
+| Elektronische Musik, ab 1950 | Klänge aus Generatoren und Tonband | Stockhausen, *Gesang der Jünglinge* |
+| Aleatorik | Zufall entscheidet mit | John Cage |
+| Minimal Music, ab 1960er | kurze Muster, langsame Veränderung | Steve Reich, *Clapping Music* |
+
+## So funktioniert die Zwölftontechnik
+
+Eine **Reihe** enthält alle zwölf Töne, jeden genau einmal. Sie wird in vier Formen benutzt:
+
+1. **Grundreihe**
+2. **Krebs:** rückwärts
+3. **Umkehrung:** Aufwärtsschritte werden zu Abwärtsschritten
+4. **Krebsumkehrung:** die Umkehrung rückwärts
+
+Jede Form kann auf zwölf Tonstufen beginnen, das ergibt $4 \cdot 12 = 48$ Möglichkeiten.
+
+> Merke: Atonal heißt ohne Grundton. Zwölftonmusik ist atonal, aber nicht jede atonale Musik ist Zwölftonmusik.
+
+## Ist Stille Musik?
+
+In *4'33''* (1952) von John Cage spielt niemand einen Ton. Zu hören ist, was im Raum passiert: Husten, Regen, Rascheln. Cage fragt damit, wo Musik anfängt.
+
+> Fehler: „Das kann doch jeder.“ Hör zuerst nach dem Plan: Welche Regel steckt dahinter, welche Frage wird gestellt? Danach darf es dir trotzdem nicht gefallen.
+
+## Aufgaben
+? Was bedeutet atonal?
+! Die Musik hat keinen Grundton und keine Tonart als Zentrum.
+? Wie oft kommt jeder Ton in einer Zwölftonreihe vor?
+! Genau einmal.
+? Bilde den Krebs der Tonfolge c, es, h, a.
+! a, h, es, c
+? Bilde die Umkehrung von c, d, f (zwei Halbtöne hoch, drei Halbtöne hoch).
+! c, b, g (zwei Halbtöne abwärts, drei Halbtöne abwärts)
+? Ordne zu: a) kurze Muster verschieben sich langsam b) Schwebende Klänge mit Ganztonleiter
+! a) Minimal Music b) Impressionismus
+? Ist *4'33''* Musik? Begründe deine Meinung.
+! Dafür: Es gibt einen Rahmen, Zeit, Aufführende und bewusstes Hören. Dagegen: Es gibt keine gestalteten Töne. Wichtig ist, dass du sagst, was du unter Musik verstehst.
+
+## Karten
+- Atonalität :: Musik ohne Grundton
+- Zwölftontechnik :: Reihe aus allen zwölf Tönen, entwickelt von Schönberg
+- Krebs :: Die Reihe rückwärts
+- Impressionismus in der Musik :: Klangfarben, Debussy
+- Minimal Music :: Kurze Muster, langsame Veränderung
+- 4'33'' :: Stück von John Cage, in dem kein Ton gespielt wird
+- Aleatorik :: Der Zufall bestimmt mit
+
+# Musik der Welt
+id: musik-der-welt
+bereich: Musikgeschichte
+stufe: 7-12
+kurz: Raga, Maqam, Gamelan und Trommelensembles: andere Tonsysteme verstehen und respektvoll beschreiben.
+suche: Musik, Weltmusik, Raga, Sitar, Maqam, Gamelan, Pentatonik, Djembe, Polyrhythmik, afrikanische Musik, indische Musik, türkische Musik, Saz, kulturelle Aneignung
+verwandt: music/tonleitern-und-intervalle, music/taenze, music/jazz, geo/afrika
+
+Zwölf gleich große Halbtöne, Dur und Moll: Für viele Menschen auf der Welt ist das nur eine von vielen Möglichkeiten.
+
+## Vier Beispiele
+
+**Nordindien: Raga und Tala.** Ein **Raga** ist mehr als eine Tonleiter: Er legt Töne, typische Wendungen und Stimmung fest, oft auch die Tageszeit. Ein **Tala** ist ein Zyklus aus Schlägen, häufig 16. Typisch sind Sitar und Tabla, dazu ein Dauerton (**Bordun**).
+
+**Arabische und türkische Musik: Maqam (Makam).** Es gibt Tonstufen, die **zwischen** unseren Halbtönen liegen. Instrumente sind Oud, Ney und Saz (Bağlama). Rhythmen mit 5, 7 oder 9 Schlägen sind normal.
+
+**Westafrika: Trommelensembles.** Mehrere Muster laufen gleichzeitig, zum Beispiel drei gegen zwei. Das heißt **Polyrhythmik**. Djembe-Spiel ist oft mit Tanz und Festen verbunden. Ein Vorsänger und die Gruppe antworten einander (**Call and Response**).
+
+**Java und Bali: Gamelan.** Ein Orchester aus Gongs und Metallinstrumenten. Jedes Ensemble hat seine eigene Stimmung.
+
+> Merke: **Pentatonik** heißt fünf Töne pro Oktave, zum Beispiel c, d, e, g, a. Sie kommt in China, Schottland, Westafrika und im Blues vor.
+
+## Über fremde Musik sprechen
+
+- Beschreibe, was du hörst: Instrumente, Tonvorrat, Rhythmus, Stimme.
+- Frag nach dem Anlass: Gottesdienst, Hochzeit, Konzert?
+- Sage nicht „die afrikanische Musik“. In Afrika gibt es über 50 Staaten und unzählige Stile.
+
+> Fehler: Etwas „schief“ nennen, weil es nicht zu unserer Stimmung passt. Es folgt einem anderen System.
+
+## Mischen erlaubt?
+
+Musik war immer Austausch: Jazz entstand aus afrikanischen und europäischen Einflüssen. Schwierig wird es, wenn Stars Klänge übernehmen und viel verdienen, die Urheber aber weder genannt noch bezahlt werden.
+
+## Aufgaben
+? Was ist ein Raga?
+! Ein Melodiemodell der indischen Musik mit festem Tonvorrat, typischen Wendungen und einer Stimmung.
+? Bilde die Dur-Pentatonik auf g.
+! g, a, h, d, e
+? Klopfe links zwei und rechts drei gleichmäßige Schläge in derselben Zeit. Wie heißt das Prinzip?
+! Polyrhythmik (drei gegen zwei).
+? Warum kann man manche Maqam-Töne auf dem Klavier nicht spielen?
+! Sie liegen zwischen zwei benachbarten Tasten. Das Klavier hat nur zwölf feste Töne je Oktave.
+? Verbessere den Satz: „Afrikanische Musik besteht aus Trommeln.“
+! Zum Beispiel: „In vielen westafrikanischen Ensembles spielen Trommeln eine große Rolle. Es gibt aber auch Harfenlauten wie die Kora, Balafone, Chöre und Popmusik.“
+? Eine Produzentin sampelt ein altes Volkslied aus Mali. Was sollte sie tun?
+! Herkunft und Musizierende herausfinden, um Erlaubnis bitten, sie nennen und am Gewinn beteiligen.
+
+## Karten
+- Raga :: Melodiemodell der indischen Musik
+- Maqam :: Tonsystem der arabischen Musik, auch mit Zwischentönen
+- Gamelan :: Orchester aus Gongs und Metallinstrumenten in Indonesien
+- Polyrhythmik :: Verschiedene Rhythmen gleichzeitig
+- Pentatonik :: Fünf Töne pro Oktave
+- Bordun :: Liegender Dauerton
+- Call and Response :: Wechsel von Vorsänger und Gruppe
 
 # Songs untersuchen
 id: songaufbau

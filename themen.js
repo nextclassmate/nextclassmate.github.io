@@ -12,14 +12,14 @@ const TH_KARTE = {
     'dna-entdeckung': 'dna | molgen', genregulation: 'dna | molgen', epigenetik: ' | molgen', genkopplung: 'zellteilung kreuzung | genetik', 'zuechtung-klonen': ' | genetik molgen', 'dna-replikation': 'dna | molgen genetik', proteinbiosynthese: 'dna | molgen', 'mutation-gentechnik': ' | molgen', evolution: 'auslese tierbau | evolution artbildung', oekosystem: 'raeuber kette | oeko wald',
   },
   chemie: {
-    'stoffe-trennen': 'trennen stofflexikon | stoffe raten', 'atombau-periodensystem': 'atombau pse elementjagd | atom pse symbole', 'chemische-bindung': 'ionen | bindung', reaktionsgleichungen: 'gleichung | reaktion', redoxreaktionen: ' | redox', 'saeuren-basen-ph': 'phwert | saeure', 'titration-puffer': 'phwert | saeure', 'galvanische-zelle': 'batterie | redox', kohlenwasserstoffe: 'ketten | organik', 'funktionelle-gruppen': ' | organik', 'alkohole-carbonsaeuren': ' | organik',
+    'stoffe-trennen': 'trennen stofflexikon | stoffe raten', 'atombau-periodensystem': 'atombau pse elementjagd | atom pse symbole', 'chemische-bindung': 'ionen | bindung', reaktionsgleichungen: 'gleichung | reaktion', redoxreaktionen: ' | redox', 'saeuren-basen-ph': 'phwert | saeure', 'titration-puffer': 'phwert | saeure', 'galvanische-zelle': 'batterie | redox', kohlenwasserstoffe: 'ketten | organik', 'funktionelle-gruppen': ' | organik', 'alkohole-carbonsaeuren': ' | organik', aromaten: ' | organik', fette: ' | organik', farbstoffe: ' | organik', nachweisreaktionen: 'stofflexikon | stoffe',
   },
   deutsch: {
     'wortarten-und-satzglieder': '@Grammatik | wortart satzglied faelle', rechtschreibung: '@Rechtschreibung | rs gross dass g-dehn', kommasetzung: ' | komma g-komma infkomma', 'indirekte-rede-und-konjunktiv': ' | konj1 konj2 g-konj', inhaltsangabe: '@Lesen | g-aufsatz textsorte', eroerterung: '@Erörterung | arg', sachtextanalyse: ' | stil stil2 textsorte', gedichtanalyse: '@Gedichte | metrum stil', 'metrum-und-reim': '@Gedichte | metrum', stilmittel: ' | stil stil2',
-    'erzaehltexte-analysieren': '@Lesen | erzaehl', literaturepochen: ' | epoche epoche2 autor', 'aufklaerung-bis-klassik': ' | epoche epoche2', romantik: ' | epoche2 autor', expressionismus: ' | epoche2 autor', faust: ' | autor', kommunikationsmodelle: ' | kommu',
+    'erzaehltexte-analysieren': '@Lesen | erzaehl', literaturepochen: ' | epoche epoche2 autor', 'aufklaerung-bis-klassik': ' | epoche epoche2', romantik: ' | epoche2 autor', expressionismus: ' | epoche2 autor', faust: ' | autor', 'roman-novelle': ' | erzaehl autor', kafka: ' | autor epoche2', protokoll: ' | textsorte konj1', 'film-graphic-novel': ' | erzaehl', 'materialgestuetztes-schreiben': ' | arg textsorte', kommunikationsmodelle: ' | kommu',
   },
   englisch: {
-    'simple-present-present-progressive': '@Zeitformen | prog s3 signal', 'simple-past-present-perfect': '@Zeitformen | past perf irr', 'if-saetze': ' | if', 'passive-voice': ' | passive', 'reported-speech': ' | report', 'gerund-infinitive': ' | gerund', 'relativsaetze-partizipien': ' | rel part', 'textanalyse-englisch': '@Lesen | style', 'stilmittel-englisch': ' | style', 'comment-essay': ' | link',
+    'simple-present-present-progressive': '@Zeitformen | prog s3 signal', 'simple-past-present-perfect': '@Zeitformen | past perf irr', 'if-saetze': ' | if', 'passive-voice': ' | passive', 'reported-speech': ' | report', 'gerund-infinitive': ' | gerund', 'relativsaetze-partizipien': ' | rel part', 'textanalyse-englisch': '@Lesen | style', 'stilmittel-englisch': ' | style', 'comment-essay': ' | link', review: ' | link', 'short-stories': ' | style',
   },
   franzoesisch: {
     'present-verben': '@Verben | konj verben', 'passe-compose': ' | zeiten unreg', 'imparfait-passe-compose': ' | g-imp zeiten', 'artikel-verneinung': '@Grammatik | g-art g-neg g-part', objektpronomen: ' | g-pron', subjonctif: ' | g-subj', 'deutsch-franzoesische-beziehungen': ' | land kultur',
@@ -28,10 +28,12 @@ const TH_KARTE = {
     'ser-estar-hay': '@Grammatik | g-seresta', 'presente-verben': '@Verben | konj verben', 'indefinido-formen': ' | zeiten unreg', 'indefinido-imperfecto': ' | zeiten', 'objektpronomen-gustar': ' | g-gustar g-pron', 'por-para': ' | g-porpara', subjuntivo: ' | g-subj', 'spanien-buergerkrieg-transicion': ' | land kultur',
   },
   latein: {
+    praepositionen: ' | g-kasus', 'fragen-befehle': ' | g-konj',
     'deklinationen-kasus': '@Formen | g-kasus dekl', 'konjugationen-zeiten': '@Formen | konj formen', aci: ' | g-aci', 'participium-coniunctum': ' | g-ppp', 'ablativus-absolutus': ' | g-ablabs', 'konjunktiv-nebensaetze': ' | g-konj', 'uebersetzen-methode': '@Sätze | formen', 'caesar-de-bello-gallico': ' | voc-bellum g-republik',
   },
   geo: { 'karte-massstab-gradnetz': '@Karten @Nadel | ', bevoelkerung: '@Vergleich | ' },
   geschichte: {
+    'griechenland-alltag': ' | griechen', voelkerwanderung: ' | rom', 'kloster-ritter': '@Erkunden | mittelalter', 'hanse-fugger': ' | mittelalter', 'widerstand-ns': ' | ns', 'welt-nach-1990': ' | welt', 'bundesrepublik-68': ' | teilung',
     'quellen-untersuchen': ' | quellen', 'athenische-demokratie': ' | griechen', 'roemische-republik': '@Bürgermeister | rom', 'mittelalter-gesellschaft': '@Erkunden | mittelalter', 'reformation-dreissigjaehriger-krieg': ' | reform', 'absolutismus-aufklaerung': ' | absol', 'franzoesische-revolution': ' | revol revvergl', 'revolution-1848': ' | kaiserreich', industrialisierung: ' | industrie', 'reichsgruendung-kaiserreich': ' | kaiserreich', imperialismus: ' | imperial',
     'erster-weltkrieg': ' | wk1', 'weimarer-republik': ' | weimar', 'ns-diktatur': ' | ns', 'zweiter-weltkrieg': ' | wk2', holocaust: ' | ', 'kalter-krieg': ' | kalt welt', 'deutsche-teilung-einheit': ' | teilung', 'ddr-alltag': ' | teilung',
   },
@@ -39,7 +41,7 @@ const TH_KARTE = {
     algorithmen: 'roboter | algo1', 'python-grundlagen': 'codelesen | prog', binaersystem: 'binaer pixel | daten', 'logik-und-schaltungen': 'gatter | logik', 'suchen-und-sortieren': 'sortieren suche | theorie', rekursion: 'hanoi | ', 'netzwerke-und-internet': 'paket | netz internet', verschluesselung: 'caesar passwort | krypto', 'endliche-automaten': ' | theorie',
   },
   kunst: { farbenlehre: '@Farbkreis @Farbmischer | farbe wirkung', bildanalyse: ' | analyse', kunstepochen: '@Stile | modern', 'impressionismus-expressionismus': '@Stile | kuenstler', 'kubismus-dada-surrealismus': '@Stile | modern', 'architektur-baustile': ' | architektur' },
-  music: { 'notenwerte-und-takt': '@Noten | ', 'tonleitern-und-intervalle': '@Noten @Spielen | ', 'akkorde-und-kadenz': '@Spielen | ' },
+  music: { 'notenschrift-dynamik': '@Noten | ', 'notenwerte-und-takt': '@Noten | ', 'tonleitern-und-intervalle': '@Noten @Spielen | ', 'akkorde-und-kadenz': '@Spielen | ' },
   astronomie: {
     mond: ' | physik:astro', 'keplersche-gesetze': 'physik:planeten | physik:astro', 'sterne-leben': ' | physik:astro', raumfahrt: 'physik:schub | physik:astro', teleskope: 'physik:linse | physik:astro',
   },
@@ -50,6 +52,7 @@ const TH_KARTE = {
     integralrechnung: 'riemann | integral', vektoren: 'vektorfeld | vektor', 'geraden-im-raum': ' | vektor', ebenen: ' | vektor', 'abstaende-und-winkel': ' | vektor', wahrscheinlichkeit: 'urne tore zufall | wahrsch', binomialverteilung: 'galton | wahrsch', hypothesentests: ' | wahrsch',
   },
   physik: {
+    fliegen: ' | newton mech1', 'gase-waermekraftmaschinen': 'teilchen | waerme', strahlenschutz: 'zerfall | atom', interferenz: 'wellen | optik1 schwing', halbleiter: 'stromkreis | strom1', relativitaet: ' | quanten',
     'optische-geraete': 'linse | optik1',
     'gleichfoermige-bewegung': 'rennen | bewegung', 'beschleunigte-bewegung': 'wurf | bewegung', 'newtonsche-gesetze': 'schub | newton mech1', 'dichte-druck-auftrieb': ' | mech1 stoffe', 'energie-arbeit-leistung': 'achterbahn wippe | energie', 'kreisbewegung-gravitation': 'planeten | astro', 'stromkreis-widerstand': 'stromkreis | ohm strom1', 'waerme-und-temperatur': 'mischen teilchen | waerme', 'lichtbrechung-linsen': 'brechung linse | optik1', 'schwingungen-wellen': 'wellen pendel ton | schwing akustik',
     'magnetfeld-lorentzkraft': 'magnetfeld | magnet induktion', induktion: 'induktion | induktion', radioaktivitaet: 'zerfall | atom', 'photoeffekt-quanten': 'fotoeffekt | quanten',

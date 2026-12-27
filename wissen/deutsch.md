@@ -1226,6 +1226,137 @@ Viele Ältere hatten den Tag als *Niederlage* erlebt. Erst mit diesem Wissen erk
 - Weizsäcker 1985 :: 8. Mai als Tag der Befreiung
 - Rhetorische Frage :: Frage, die keine Antwort erwartet und Zustimmung lenkt
 
+# Ein Protokoll schreiben
+id: protokoll
+bereich: Schreiben
+stufe: 6-11
+kurz: Verlaufs-, Ergebnis- und Versuchsprotokoll: Aufbau, Zeitform, Beispiel und typische Fehler.
+suche: Deutsch, Protokoll, Verlaufsprotokoll, Ergebnisprotokoll, Stundenprotokoll, Versuchsprotokoll, Protokollkopf, Mitschrift, sachlich schreiben
+verwandt: deutsch/bericht-und-beschreibung, deutsch/indirekte-rede-und-konjunktiv, lernen/mitschreiben
+
+Wer nicht da war, soll nach dem Lesen Bescheid wissen. Das ist der ganze Sinn eines Protokolls.
+
+## Drei Arten
+
+| Art | Inhalt | Wann |
+|---|---|---|
+| **Ergebnisprotokoll** | nur Ergebnisse und Beschlüsse | Klassenrat, Sitzung |
+| **Verlaufsprotokoll** | auch der Gang des Gesprächs | Unterrichtsstunde |
+| **Versuchsprotokoll** | Frage, Aufbau, Durchführung, Beobachtung, Deutung | Naturwissenschaften |
+
+## Der Aufbau
+
+1. **Kopf:** Thema, Datum, Zeit, Ort, Anwesende, Abwesende, Leitung, protokollierende Person
+2. **Tagesordnung** (TOP 1, TOP 2 …)
+3. **Hauptteil,** nach Punkten geordnet
+4. **Schluss:** Ende, Datum, Unterschrift
+
+> Beispiel:
+> **TOP 2: Wandertag**
+> Lina schlägt eine Kanutour vor, Emre den Kletterwald. Frau Sommer weist darauf hin, dass die Tour höchstens 25 Euro kosten dürfe.
+> **Beschluss:** Kletterwald, 17 Stimmen dafür, 8 dagegen, 2 Enthaltungen.
+> **Aufgabe:** Emre fragt bis Freitag nach dem Preis.
+
+## Die Sprache
+
+- **Präsens**, sachlich, vollständige Sätze
+- Äußerungen in **indirekter Rede**
+- keine eigene Meinung, kein „ich“
+- Namen nur, wenn wichtig ist, wer etwas gesagt hat
+
+> Tipp: Notiere während des Gesprächs Stichworte mit Uhrzeit und markiere Beschlüsse mit einem Pfeil. Schreibe das Protokoll am selben Tag.
+
+> Fehler: Im Versuchsprotokoll Beobachtung und Deutung vermischen. „Das Kalkwasser wird trüb“ ist eine Beobachtung. „Es ist Kohlenstoffdioxid entstanden“ ist die Deutung.
+
+## Aufgaben
+? Welche Angaben gehören in den Protokollkopf?
+! Thema, Datum, Zeit, Ort, Anwesende und Abwesende, Leitung, protokollierende Person.
+? Welche Zeitform steht im Protokoll?
+! Präsens
+? Der Klassenrat will nur wissen, was beschlossen wurde. Welche Art passt?
+! Ergebnisprotokoll
+? Schreibe sachlich: „Tom hat wieder ewig rumgelabert, dass er keinen Bock auf Museum hat.“
+! „Tom spricht sich gegen den Museumsbesuch aus.“
+? Setze in indirekte Rede: Frau Sommer: „Ihr müsst das Geld bis Montag mitbringen.“
+! Frau Sommer sagt, die Klasse müsse das Geld bis Montag mitbringen.
+? Beobachtung oder Deutung? a) Die Kerze erlischt. b) Der Sauerstoff reicht nicht mehr aus. c) Das Glas beschlägt.
+! a) Beobachtung b) Deutung c) Beobachtung
+
+## Karten
+- Ergebnisprotokoll :: Hält nur Ergebnisse und Beschlüsse fest
+- Verlaufsprotokoll :: Hält auch den Gang des Gesprächs fest
+- Zeitform im Protokoll :: Präsens
+- TOP :: Tagesordnungspunkt
+- Äußerungen im Protokoll :: In indirekter Rede
+- Versuchsprotokoll :: Frage, Aufbau, Durchführung, Beobachtung, Deutung
+
+# Materialgestützt schreiben
+id: materialgestuetztes-schreiben
+bereich: Schreiben
+stufe: 10-13
+kurz: Aus mehreren Materialien einen eigenen Text machen: Auswerten, Leitfrage, Gliederung, Quellen einbauen.
+suche: Deutsch, materialgestütztes Schreiben, Abitur, Kommentar, Essay, informierender Text, Adressat, Leserbrief, Quellen, Materialien auswerten, Schreibplan
+verwandt: deutsch/eroerterung, deutsch/journalistische-texte, deutsch/sachtextanalyse, englisch/comment-essay
+
+Du bekommst fünf Texte, eine Grafik und den Auftrag: Schreib einen Kommentar für die Schülerzeitung. Die Materialien sind dein Vorrat, nicht deine Aufgabe.
+
+## Zuerst die Aufgabe klären
+
+- **Ziel:** informieren oder argumentieren?
+- **Textsorte:** Kommentar, Essay, Rede, Lexikonartikel?
+- **Leserschaft:** Was wissen sie, wie spricht man sie an?
+- **Anlass und Umfang**
+
+## In sechs Schritten
+
+1. Aufgabe markieren, eigenes Vorwissen sammeln
+2. Materialien lesen, je zwei Sätze Kerninhalt notieren
+3. **Tabelle** anlegen: Teilthemen als Zeilen, Materialien als Spalten
+4. **Leitgedanken** formulieren: Worauf läuft mein Text hinaus?
+5. Gliedern nach **Gedanken**, nicht nach Material 1, 2, 3
+6. Schreiben, überarbeiten
+
+| Teilthema | M1 Interview | M2 Statistik | Eigenes |
+|---|---|---|---|
+| Nutzen | hilft beim Üben | – | Vokabel-App |
+| Risiken | Ablenkung | 40 % genervt | Gruppenchat |
+
+## Quellen einbauen
+
+- In journalistischen Texten **im Satz** nennen: „Wie die Psychologin Mara Lenz im Interview erklärt, …“
+- Zahlen einordnen: „vier von zehn Befragten“
+- Widersprüche zwischen Materialien nutzen, nicht verschweigen
+- Kurze Zitate, viel in eigenen Worten
+
+> Merke: Dein Text muss auch für Menschen verständlich sein, die die Materialien **nicht kennen**. „Wie in M3 steht“ gehört nicht hinein, außer die Aufgabe verlangt es.
+
+> Fehler: Material für Material zusammenfassen. Das ergibt eine Reihe von Inhaltsangaben und keinen eigenen Text.
+
+## Der Einstieg
+
+Eine Szene, eine überraschende Zahl, eine Frage, ein Zitat. Der Schluss greift den Einstieg wieder auf oder fordert zu etwas auf.
+
+## Aufgaben
+? Welche vier Dinge klärst du vor dem Lesen der Materialien?
+! Ziel, Textsorte, Leserschaft, Anlass und Umfang.
+? Wonach gliederst du den Hauptteil?
+! Nach eigenen Gedanken oder Teilthemen, nicht nach der Reihenfolge der Materialien.
+? Verbessere für eine Schülerzeitung: „In M4 steht, dass 62 % der Jugendlichen zu wenig schlafen.“
+! Zum Beispiel: „Fast zwei von drei Jugendlichen schlafen laut einer aktuellen Umfrage zu wenig.“ Wer die Umfrage gemacht hat, gehört auch dazu.
+? M1 sagt, Hausaufgaben helfen, M3 sagt, sie bringen wenig. Wie nutzt du das?
+! Den Widerspruch zeigen und klären: Wer wurde untersucht, welches Alter, welche Art von Aufgaben? Daraus eine eigene, abgestufte Meinung bilden.
+? Schreibe einen Einstieg zum Thema „Handyverbot in der Pause“ mit einer Szene.
+! Zum Beispiel: „Große Pause, dreißig Köpfe, dreißig Displays. Niemand streitet, niemand lacht. Praktisch, oder?“
+? Du hast 45 von 240 Minuten für Lesen und Planen eingeteilt. Zu wenig? Begründe.
+! Eher knapp. Bei mehreren Materialien sind etwa 70 bis 90 Minuten sinnvoll, weil eine gute Gliederung das Schreiben beschleunigt.
+
+## Karten
+- Materialgestütztes Schreiben :: Eigener Text mithilfe mehrerer Materialien
+- Leitgedanke :: Hauptaussage, auf die der Text hinausläuft
+- Gliederung :: Nach Gedanken, nicht nach Materialien
+- Quellen im Kommentar :: Im Satz nennen, statt M1 zu schreiben
+- Adressat :: Die Menschen, für die du schreibst
+
 # Die Ballade
 id: ballade
 bereich: Lyrik
@@ -1889,6 +2020,142 @@ Typisch sind wenige, namenlose Figuren, unbestimmter Ort und unbestimmte Zeit, k
 - Moderne Parabel :: Verweigert oft eine eindeutige Lehre
 - Herr Keuner :: Denkerfigur in Kurztexten von Brecht
 
+# Roman und Novelle
+id: roman-novelle
+bereich: Epik
+stufe: 8-13
+kurz: Die zwei großen Erzählformen unterscheiden, Leitmotiv und Dingsymbol finden und eine Lektüre gut vorbereiten.
+suche: Deutsch, Roman, Novelle, unerhörte Begebenheit, Leitmotiv, Dingsymbol, Rahmenhandlung, Schimmelreiter, Bildungsroman, Briefroman, Lektüre, Falkentheorie
+verwandt: deutsch/kurzgeschichte, deutsch/erzaehltexte-analysieren, deutsch/realismus-naturalismus, deutsch/charakterisierung
+
+Ein Roman ist nicht einfach eine lange Novelle. Er baut eine Welt, die Novelle erzählt ein Ereignis.
+
+## Der Unterschied
+
+| | Roman | Novelle |
+|---|---|---|
+| Umfang | groß | mittel |
+| Handlung | mehrere Stränge, Nebenfiguren | ein zentraler Konflikt, straff |
+| Zeit | oft Jahre | meist kürzer |
+| Ziel | Entwicklung, Gesellschaft | ein besonderes Ereignis |
+| Beispiel | *Tschick*, *Effi Briest* | *Der Schimmelreiter*, *Kleider machen Leute* |
+
+## Merkmale der Novelle
+
+- **Unerhörte Begebenheit:** Goethe nannte die Novelle „eine sich ereignete unerhörte Begebenheit“. Unerhört heißt: neu und ungewöhnlich, aber möglich.
+- **Wendepunkt**, oft klar erkennbar
+- **Dingsymbol:** ein Gegenstand, der immer wieder auftaucht und Bedeutung trägt, etwa der Schimmel bei Storm
+- **Rahmenhandlung:** Jemand erzählt die eigentliche Geschichte.
+
+Theodor Storm sah sie als „Schwester des Dramas“, weil sie auf einen Konflikt zuläuft.
+
+## Romanarten
+
+- **Bildungs- und Entwicklungsroman:** Jemand wird erwachsen (*Wilhelm Meister*)
+- **Briefroman:** *Die Leiden des jungen Werthers*
+- **Gesellschaftsroman:** *Effi Briest*
+- **Jugend-, Kriminal-, historischer, Fantasy- und Science-Fiction-Roman**
+
+> Tipp: Lege beim Lesen eine Tabelle an: Kapitel, Ort und Zeit, was passiert, wichtige Stelle mit Seitenzahl. Das spart vor der Klausur Stunden.
+
+## Motive verfolgen
+
+Ein **Leitmotiv** kehrt im Text wieder, etwa das Wasser in *Der Schimmelreiter* oder das „weite Feld“ in *Effi Briest*. Notiere jede Stelle und frage, was sich verändert hat.
+
+> Fehler: Autor und Erzähler gleichsetzen. Schreibe „der Erzähler schildert“, nicht „Fontane findet“.
+
+## Aufgaben
+? Was meint „unerhörte Begebenheit“?
+! Ein neues, ungewöhnliches, aber mögliches Ereignis im Mittelpunkt der Novelle.
+? Roman oder Novelle? a) Drei Generationen einer Familie, viele Nebenfiguren b) Ein armer Schneider wird wegen seines Mantels für einen Grafen gehalten
+! a) Roman b) Novelle (Keller, *Kleider machen Leute*)
+? Was ist ein Dingsymbol? Gib ein Beispiel.
+! Ein Gegenstand, der wiederkehrt und eine tiefere Bedeutung hat, etwa der Mantel des Schneiders für Schein und Ansehen.
+? Welche Wirkung hat eine Rahmenhandlung?
+! Sie schafft Abstand, macht das Erzählte glaubwürdiger oder zweifelhafter und zeigt, dass Geschichten weitergegeben werden.
+? Verbessere: „In dem Buch sagt Storm, dass Hauke stolz ist.“
+! Zum Beispiel: „Der Erzähler stellt Hauke als stolz dar, indem er …“
+? Untersuche bei einem Buch deiner Wahl ein Motiv: Wo kommt es am Anfang, wo am Ende vor?
+! Ein guter Weg: beide Stellen zitieren, beschreiben, was sich geändert hat, und daraus auf die Entwicklung der Figur schließen.
+
+## Karten
+- Novelle :: Mittellange Erzählung um eine unerhörte Begebenheit
+- Dingsymbol :: Gegenstand mit tieferer Bedeutung
+- Leitmotiv :: Wiederkehrendes Element mit Bedeutung
+- Rahmenhandlung :: Erzählung, in die eine zweite eingebettet ist
+- Bildungsroman :: Erzählt, wie ein Mensch sich entwickelt
+- Autor des Schimmelreiters :: Theodor Storm
+
+# Film und Graphic Novel untersuchen
+id: film-graphic-novel
+bereich: Epik
+stufe: 7-12
+kurz: Einstellungsgrößen, Perspektive, Montage und Panels: So beschreibst du, wie Bilder erzählen.
+suche: Deutsch, Filmanalyse, Einstellungsgröße, Kameraperspektive, Totale, Nahaufnahme, Schnitt, Montage, Graphic Novel, Comic, Panel, Literaturverfilmung, Maus
+verwandt: deutsch/erzaehltexte-analysieren, music/filmmusik, kunst/bildanalyse, deutsch/roman-novelle
+
+Ein Buch sagt „Sie hatte Angst“. Ein Film muss es zeigen. Dafür hat er eigene Mittel.
+
+## Die Kamera
+
+| Einstellung | Zeigt | Wirkung |
+|---|---|---|
+| Totale | ganzen Ort | Überblick, Verlorenheit |
+| Halbtotale | Figuren in ihrer Umgebung | Handlung |
+| Halbnah | bis zur Hüfte | Gespräch |
+| Nah | Kopf und Schultern | Gefühle |
+| Groß, Detail | Gesicht, Auge, Gegenstand | Spannung, Nähe |
+
+**Perspektive:** Von oben (**Vogelperspektive**) wirkt eine Figur klein. Von unten (**Froschperspektive**) wirkt sie mächtig. Auf Augenhöhe bleibt es neutral.
+
+## Schnitt und Ton
+
+- **Schuss und Gegenschuss:** Gespräch im Wechsel der Gesichter
+- **Parallelmontage:** Zwei Orte im Wechsel erzeugen Spannung.
+- **Rückblende** und **Zeitraffer**
+- **Ton im Bild** (jemand spricht) oder **aus dem Off** (Erzählstimme)
+- **Musik** verstärkt eine Stimmung oder widerspricht ihr.
+
+## Die Graphic Novel
+
+Eine längere Erzählung in Comicform. Art Spiegelmans *Maus* über den Holocaust bekam 1992 einen Pulitzer-Sonderpreis.
+
+- **Panel:** das einzelne Bild. Große Panels dehnen die Zeit, viele kleine beschleunigen.
+- **Gutter:** der Raum zwischen den Panels. Was dazwischen passiert, denkst du dir selbst.
+- **Sprech- und Denkblasen, Lautmalerei**
+- **Farbe und Strich:** weich, kantig, schwarz-weiß
+
+## Buch und Verfilmung vergleichen
+
+Frag nicht nur „Was fehlt?“, sondern „**Warum** wurde geändert, und **was bewirkt** es?“ Ein Film hat etwa zwei Stunden, ein Roman 300 Seiten.
+
+> Fehler: „Der Film ist schlecht, weil er nicht wie das Buch ist.“ Er ist ein eigenes Werk und darf anders erzählen.
+
+> Merke: Satzmuster: **Mittel, Beleg, Wirkung.** „Die Froschperspektive (Minute 12) lässt den Direktor bedrohlich wirken.“
+
+## Aufgaben
+? Welche Einstellung zeigt nur ein Auge?
+! Detailaufnahme
+? Welche Perspektive macht eine Figur klein und hilflos?
+! Die Vogelperspektive, also von oben.
+? Eine Szene zeigt abwechselnd den Einbrecher und die heimkehrende Familie. Wie heißt das, wie wirkt es?
+! Parallelmontage. Sie erzeugt Spannung, weil wir mehr wissen als die Figuren.
+? Eine Comicseite hat nur ein einziges großes Panel ohne Text. Welche Wirkung ist möglich?
+! Stille, Staunen oder Schock. Die Zeit scheint stehen zu bleiben.
+? Im Roman erfährt man Gedanken direkt. Nenne drei Wege, sie im Film zu zeigen.
+! Stimme aus dem Off, Großaufnahme des Gesichts, Traum- oder Erinnerungsbilder, auch Musik.
+? Plane drei Einstellungen für: „Ein Schüler findet einen fremden Brief in seiner Tasche.“
+! Zum Beispiel: Halbtotale im lauten Flur, Detail der Hand mit dem Umschlag, Großaufnahme des Gesichts, der Lärm verstummt.
+
+## Karten
+- Totale :: Zeigt den ganzen Schauplatz
+- Froschperspektive :: Von unten, Figur wirkt mächtig
+- Parallelmontage :: Wechsel zwischen gleichzeitigen Handlungen
+- Panel :: Einzelbild im Comic
+- Gutter :: Zwischenraum zwischen den Panels
+- Aus dem Off :: Stimme, deren Sprecher nicht zu sehen ist
+- Schuss und Gegenschuss :: Wechsel zwischen zwei Sprechenden
+
 # Dramen und Szenen analysieren
 id: dramenanalyse
 bereich: Dramatik
@@ -2464,6 +2731,76 @@ In der Schweiz schreiben **Max Frisch** (*Homo faber*, *Andorra*) und **Friedric
 - Die Blechtrommel :: Roman von Günter Grass, 1959
 - Exilliteratur :: Texte von Autoren, die vor dem NS flohen
 
+# Franz Kafka lesen
+id: kafka
+bereich: Literaturgeschichte
+stufe: 10-13
+kurz: Leben, typische Themen und Erzählweise, dazu Die Verwandlung, Der Process und Vor dem Gesetz.
+suche: Deutsch, Kafka, Die Verwandlung, Gregor Samsa, Der Process, Der Prozess, Josef K., Vor dem Gesetz, kafkaesk, Brief an den Vater, Das Urteil, Moderne, Deutungshypothese
+verwandt: deutsch/parabel, deutsch/erzaehltexte-analysieren, deutsch/expressionismus, philosophie/willensfreiheit
+
+Ein Mann wacht auf und ist ein Ungeziefer. Seine erste Sorge: Er kommt zu spät zur Arbeit. Willkommen bei Kafka.
+
+## Der Mensch
+
+- **1883** geboren in Prag, deutschsprachige jüdische Familie
+- Jurist bei einer Arbeiter-Unfall-Versicherung, schreibt nachts
+- schwieriges Verhältnis zum Vater, dreimal verlobt, nie verheiratet
+- **1924** Tod an Tuberkulose
+- Er bat seinen Freund **Max Brod**, die ungedruckten Texte zu verbrennen. Brod veröffentlichte sie.
+
+## Drei wichtige Texte
+
+**Die Verwandlung (1915).** Gregor Samsa ernährt die Familie. Als Ungeziefer wird er nutzlos, erst versorgt, dann gemieden. Er stirbt, die Familie atmet auf.
+
+**Der Process (erschienen 1925).** Josef K. wird verhaftet, ohne den Grund zu erfahren. Er sucht das Gericht und verstrickt sich immer tiefer.
+
+**Vor dem Gesetz (1915).** Ein Mann vom Land wartet sein Leben lang vor einem Tor, das nur für ihn bestimmt war. Der Türhüter lässt ihn nicht ein. Die Parabel ist auch Teil von *Der Process*.
+
+## Woran man Kafka erkennt
+
+| Merkmal | Wirkung |
+|---|---|
+| Unmögliches, nüchtern erzählt | verstörend, traumartig |
+| personales Erzählen | man weiß nur, was die Figur weiß |
+| undurchschaubare Macht (Gericht, Schloss, Vater) | Ohnmacht |
+| Schuld ohne erkennbaren Grund | Verunsicherung |
+| offener Sinn | viele Deutungen möglich |
+
+**Kafkaesk** nennt man heute Lagen, die bedrohlich, absurd und undurchschaubar sind, etwa im Umgang mit Behörden.
+
+## Wie man deutet
+
+- **Biografisch:** der übermächtige Vater
+- **Psychologisch:** Angst, Schuldgefühl
+- **Gesellschaftlich:** Der Mensch zählt nur, solange er arbeitet.
+- **Religiös oder existenziell:** Suche nach Sinn und Gesetz
+
+> Fehler: Eine Deutung als die einzig richtige hinstellen. Schreibe: „Eine mögliche Lesart ist …, dafür spricht, dass …“ Belege sie am Text.
+
+## Aufgaben
+? Was ist Gregor Samsa von Beruf, und warum ist das wichtig?
+! Er ist Reisender (Handelsvertreter) und zahlt die Schulden der Eltern ab. Sein Wert für die Familie hängt an seiner Arbeit.
+? Was bedeutet *kafkaesk*?
+! Auf rätselhafte Weise bedrohlich, absurd und undurchschaubar.
+? Der erste Satz des *Process* lautet: „Jemand mußte Josef K. verleumdet haben, denn ohne daß er etwas Böses getan hätte, wurde er eines Morgens verhaftet.“ Was fällt auf?
+! Eine Vermutung („mußte“), der Konjunktiv „hätte“ lässt Zweifel an der Unschuld, das Ungeheure kommt ganz beiläufig.
+? Deute den Schluss der *Verwandlung*, als die Familie nach Gregors Tod einen Ausflug macht.
+! Die Familie blüht auf, die Schwester streckt ihren Körper. Das zeigt, wie austauschbar Gregor war, und setzt seinem Tod Leben und Kälte entgegen.
+? Warum geht der Mann vom Land nicht einfach durch das Tor? Nenne zwei Deutungen.
+! Er fürchtet die Autorität und gehorcht. Oder: Er wartet auf Erlaubnis, wo er selbst entscheiden müsste.
+? Schreibe eine Deutungshypothese zur *Verwandlung*.
+! Zum Beispiel: Kafkas Erzählung zeigt, wie ein Mensch seine Zugehörigkeit verliert, sobald er keinen Nutzen mehr bringt.
+
+## Karten
+- Kafkas Lebensdaten :: 1883 bis 1924
+- Gregor Samsa :: Hauptfigur der Verwandlung
+- Josef K. :: Hauptfigur in Der Process
+- Max Brod :: Freund, der Kafkas Werke veröffentlichte
+- kafkaesk :: Rätselhaft bedrohlich und absurd
+- Vor dem Gesetz :: Parabel vom Mann und dem Türhüter
+- Erzählweise bei Kafka :: Meist personal, nüchtern
+
 # Goethe: Faust I
 id: faust
 bereich: Dramatik
@@ -2686,3 +3023,65 @@ Als **Ethnolekt** oder **Multiethnolekt** gilt Sprache aus mehrsprachigen Wohnvi
 - Idiolekt :: Sprache einer einzelnen Person
 - Bedeutungsverschlechterung :: Ein Wort wird abwertend, z. B. *Weib*
 - Code-Switching :: Wechsel zwischen Sprachen oder Varietäten je nach Situation
+
+# Dialekt, Jugendsprache, Fachsprache
+id: dialekt-jugendsprache
+bereich: Sprache
+stufe: 7-11
+kurz: Warum du mit Oma anders sprichst als im Chat, was Dialekte sind und wann welche Sprache passt.
+suche: Deutsch, Dialekt, Mundart, Jugendsprache, Soziolekt, Fachsprache, Hochdeutsch, Standardsprache, Umgangssprache, Bairisch, Plattdeutsch, Jugendwort, Mehrsprachigkeit, Code-Switching
+verwandt: deutsch/sprachwandel, deutsch/kommunikationsmodelle, latein/latein-heute
+
+Brötchen, Semmel, Weckle, Schrippe: Vier Wörter, ein Frühstück. Deutsch ist nicht eine Sprache, sondern viele Varianten davon.
+
+## Die Varianten
+
+| Variante | Wer oder wo | Beispiel |
+|---|---|---|
+| **Standardsprache** | Schule, Nachrichten | „Das ist nicht möglich.“ |
+| **Umgangssprache** | Alltag | „Das geht nicht.“ |
+| **Dialekt** | Region | „Des geht ned.“ |
+| **Soziolekt** | Gruppe, etwa Jugendliche | „Keine Chance, Digga.“ |
+| **Fachsprache** | Beruf, Hobby | „Abseits“, „Diagnose“ |
+
+## Dialekte
+
+Dialekte haben eigene Laute, Wörter und Grammatik. Sie sind **keine falschen** Formen des Hochdeutschen, sondern meist älter als die Standardsprache.
+
+- **Niederdeutsch** (Plattdeutsch) im Norden: *maken, Water, ik*
+- **Mitteldeutsch:** etwa Hessisch, Sächsisch, Rheinisch
+- **Oberdeutsch** im Süden: etwa Bairisch, Alemannisch
+
+Die Grenze zwischen *maken* und *machen* heißt **Benrather Linie**. Niederdeutsch hat die zweite Lautverschiebung nicht mitgemacht, darum ähnelt es dem Englischen: *water, make*.
+
+## Jugendsprache
+
+Sie schafft Zugehörigkeit und Abstand zu Erwachsenen. Typisch sind Übertreibungen, Entlehnungen aus anderen Sprachen, Kürzungen und neue Bedeutungen. Sie ändert sich schnell. Was in der Zeitung als Jugendwort steht, ist auf dem Schulhof oft schon vorbei.
+
+> Merke: Es gibt keine bessere oder schlechtere Sprache an sich. Entscheidend ist, ob sie zu **Situation, Gegenüber und Zweck** passt.
+
+Viele Menschen wechseln mitten im Gespräch zwischen Sprachen oder Varianten: **Code-Switching**. Das ist kein Zeichen von Schwäche, man muss dafür beide beherrschen.
+
+> Fehler: Von der Aussprache auf die Klugheit schließen. Solche Vorurteile treffen Menschen mit Dialekt oder Akzent oft bei Bewerbungen.
+
+## Aufgaben
+? Was ist ein Soziolekt?
+! Die Sprache einer bestimmten Gruppe, etwa von Jugendlichen.
+? Ordne zu: a) „Ik weet dat nich.“ b) „Der Patient hat eine Fraktur.“ c) „Ich kann heute nicht teilnehmen.“
+! a) Dialekt (Niederdeutsch) b) Fachsprache c) Standardsprache
+? Schreibe um für eine Mail an die Schulleitung: „Yo, Klo ist schon wieder am Arsch, macht mal hinne.“
+! Zum Beispiel: „Sehr geehrte Frau Weber, die Toilette im ersten Stock ist erneut defekt. Könnten Sie bitte eine Reparatur veranlassen?“
+? Warum ähneln sich Niederdeutsch *Water* und Englisch *water*?
+! Beide haben die zweite Lautverschiebung nicht mitgemacht, bei der aus t ein s wurde.
+? Warum wirkt es oft peinlich, wenn Werbung Jugendsprache benutzt?
+! Jugendsprache drückt Zugehörigkeit aus. Wer nicht zur Gruppe gehört, wirkt unecht, und die Wörter sind oft schon veraltet.
+? Soll Dialekt in der Schule erlaubt sein? Nenne je ein Argument und ein Fazit.
+! Dafür: Er gehört zur Identität und fördert Sprachgefühl. Dagegen: Alle müssen einander verstehen, und Prüfungen verlangen Standardsprache. Fazit: im Gespräch ja, in Texten Standardsprache.
+
+## Karten
+- Dialekt :: Sprachform einer Region
+- Soziolekt :: Sprachform einer Gruppe
+- Standardsprache :: Überregionale, geregelte Form
+- Code-Switching :: Wechsel zwischen Sprachen oder Varianten
+- Benrather Linie :: Grenze zwischen maken und machen
+- Niederdeutsch :: Plattdeutsch, ohne zweite Lautverschiebung

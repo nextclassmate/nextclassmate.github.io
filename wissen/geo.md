@@ -520,6 +520,72 @@ Die Alpen erwärmen sich etwa doppelt so stark wie der Durchschnitt der Erde. Gl
 - Moräne :: Schutt, den ein Gletscher abgelagert hat
 - Alpenstaaten :: Frankreich, Monaco, Italien, Schweiz, Liechtenstein, Österreich, Deutschland, Slowenien
 
+# Stadt und Land in Deutschland
+id: stadt-land
+bereich: Deutschland und Europa
+stufe: 5-9
+kurz: Wie sich Leben, Wege und Angebote unterscheiden, was Pendler und Speckgürtel sind und wie Dörfer lebendig bleiben.
+suche: Geografie, Erdkunde, Stadt und Land, ländlicher Raum, Verdichtungsraum, Umland, Speckgürtel, Pendler, Suburbanisierung, Landflucht, Infrastruktur, Raumordnung, Dorf
+verwandt: geo/stadtentwicklung, geo/deutschland-ueberblick, geo/landwirtschaft, geo/bevoelkerung
+
+Der Bus kommt alle fünf Minuten oder dreimal am Tag. Wo du wohnst, bestimmt deinen Alltag stärker, als man denkt.
+
+## Drei Räume
+
+| | Verdichtungsraum | Umland | Ländlicher Raum |
+|---|---|---|---|
+| Bebauung | dicht, hoch | Einfamilienhäuser | Dörfer, viel Fläche |
+| Arbeit | viele Büros, Dienstleistung | Gewerbegebiete | Landwirtschaft, Handwerk, oft auch starke Mittelständler |
+| Verkehr | Bus und Bahn dicht | Auto und S-Bahn | meist Auto |
+| Wohnen | teuer | teuer, mit Garten | günstiger |
+
+> Fehler: „Auf dem Land leben alle von der Landwirtschaft.“ Nur wenige Menschen arbeiten noch dort. Viele Weltmarktführer sitzen in kleinen Orten.
+
+## Stadt und Umland hängen zusammen
+
+Die Stadt bietet Arbeit, Kliniken, Theater und Hochschulen. Das Umland bietet Wohnraum, Erholung, Lebensmittel und Trinkwasser. Dazwischen fahren jeden Tag Millionen **Pendler**.
+
+**Suburbanisierung** heißt: Menschen und Betriebe ziehen ins Umland. So entsteht der **Speckgürtel**. Nachteile sind mehr Verkehr und versiegelte Böden.
+
+## Zentrale Orte
+
+- **Grundzentrum:** Supermarkt, Hausarzt, Grundschule
+- **Mittelzentrum:** Krankenhaus, Gymnasium, Kino
+- **Oberzentrum:** Universität, Spezialklinik, Oper
+
+Der Staat plant damit, wo welche Angebote sein sollen. Laut Raumordnungsgesetz sollen im ganzen Land **gleichwertige Lebensverhältnisse** herrschen. Gleichwertig heißt nicht gleich.
+
+## Wenn Dörfer schrumpfen
+
+Junge ziehen weg, die Schule schließt, der Laden gibt auf, noch mehr gehen: eine **Abwärtsspirale**. Gegenmittel:
+
+- schnelles Internet und Arbeiten von zu Hause
+- Rufbusse, Mitfahrbänke
+- Dorfläden, die den Bewohnern gemeinsam gehören
+- Ärztehäuser für mehrere Orte
+
+## Aufgaben
+? Nenne zwei Dinge, die die Stadt dem Umland bietet, und zwei umgekehrt.
+! Stadt: Arbeitsplätze, Krankenhäuser. Umland: Wohnraum, Erholung, Lebensmittel.
+? Welche Stufe? a) Universität b) Grundschule c) Gymnasium
+! a) Oberzentrum b) Grundzentrum c) Mittelzentrum
+? Was ist ein Speckgürtel?
+! Das wohlhabende, dicht besiedelte Umland einer großen Stadt.
+? Zeichne die Abwärtsspirale eines Dorfes in vier Schritten.
+! Junge ziehen weg, weniger Kinder und Kunden, Schule und Laden schließen, der Ort wird unattraktiver, noch mehr ziehen weg.
+? Familie Demir zieht ins Umland. Nenne je zwei Vor- und Nachteile.
+! Vorteile: Garten, ruhiger, oft mehr Platz. Nachteile: langer Weg zur Arbeit, Kosten für Autos, weniger Angebote in der Nähe.
+? Ein Dorf mit 300 Einwohnern will eine Buslinie im Halbstundentakt. Beurteile und schlage etwas Besseres vor.
+! Der Bus wäre meist leer, teuer und schlecht für die Umwelt. Ein Rufbus oder ein Anschluss an eine Hauptlinie mit Radweg passt besser.
+
+## Karten
+- Verdichtungsraum :: Dicht besiedeltes Gebiet mit vielen Arbeitsplätzen
+- Pendler :: Fahren regelmäßig zwischen Wohnort und Arbeitsort
+- Suburbanisierung :: Umzug von Menschen und Betrieben ins Umland
+- Oberzentrum :: Stadt mit Angeboten für die ganze Region, etwa Universität
+- Gleichwertige Lebensverhältnisse :: Ziel der Raumordnung in Deutschland
+- Daseinsvorsorge :: Grundversorgung mit Wasser, Schule, Gesundheit, Verkehr
+
 # Tag, Nacht und Jahreszeiten
 id: jahreszeiten
 bereich: Physische Geografie
@@ -1026,6 +1092,76 @@ Heute gibt man Flüssen wieder Raum: Deiche werden zurückverlegt, Rückhalterä
 - Kerbtal :: V-förmiges Tal im Oberlauf durch starke Tiefenerosion
 - Delta :: Mündung mit Ablagerungen in ein Meer mit schwachen Gezeiten
 - Polder :: Fläche, die bei Hochwasser gezielt geflutet wird
+
+# Gesteine und ihr Kreislauf
+id: gesteine
+bereich: Physische Geografie
+stufe: 5-9
+kurz: Granit, Sandstein, Marmor: drei Gesteinsgruppen erkennen und den Weg vom Magma bis zum Sandkorn verfolgen.
+suche: Geografie, Erdkunde, Gestein, Mineral, Granit, Basalt, Sandstein, Kalkstein, Marmor, Schiefer, Magma, Sediment, Metamorphose, Kreislauf der Gesteine, Fossilien
+verwandt: geo/plattentektonik, geo/fluss-verwitterung, geo/boden, chemie/kalkkreislauf
+
+Der Stein in deiner Hand kann ein ehemaliger Meeresboden sein. Oder das Innere eines Vulkans.
+
+## Mineral oder Gestein?
+
+Ein **Mineral** ist ein einheitlicher Stoff, etwa Quarz. Ein **Gestein** besteht meist aus mehreren Mineralen.
+
+> Tipp: Granit merkt man sich so: **Feldspat, Quarz und Glimmer, die drei vergess ich nimmer.**
+
+## Die drei Gruppen
+
+| Gruppe | Entstehung | Beispiele | Erkennen |
+|---|---|---|---|
+| **Magmatisch** | aus erstarrter Schmelze | Granit, Basalt | Kristalle, keine Schichten |
+| **Sediment** | abgelagert und verfestigt | Sandstein, Kalkstein | Schichten, oft Fossilien |
+| **Metamorph** | durch Druck und Hitze umgewandelt | Marmor, Gneis, Schiefer | Bänder oder dünne Platten |
+
+- **Granit** kühlt tief in der Erde **langsam** ab. Die Kristalle werden groß.
+- **Basalt** erstarrt an der Oberfläche **schnell**. Man sieht kaum Kristalle.
+- Aus **Kalkstein** wird **Marmor**, aus Granit kann Gneis werden.
+
+## Der Kreislauf
+
+1. **Verwitterung** zerlegt Gestein in Teile.
+2. Wasser, Wind und Eis **transportieren** sie.
+3. In ruhigem Wasser **lagern** sie sich ab.
+4. Neue Schichten drücken darauf, es wird **fest**.
+5. In der Tiefe wird es durch Druck und Hitze **umgewandelt** oder **schmilzt**.
+6. Magma steigt auf und erstarrt. Gebirge heben sich, alles beginnt neu.
+
+Das dauert Millionen Jahre. Nicht jeder Stein geht jeden Schritt.
+
+> Merke: Bei ungestörten Schichten liegt die **älteste unten**. So liest man Erdgeschichte.
+
+## Wozu man sie braucht
+
+Kalk für Zement, Sandstein für Häuser, Schiefer für Dächer, Basalt für Schotter, Sand für Beton und Glas. Der Kölner Dom besteht zu großen Teilen aus Trachyt und Sandstein.
+
+> Fehler: Lava und Magma verwechseln. **Magma** ist im Erdinneren, **Lava** tritt an der Oberfläche aus.
+
+## Aufgaben
+? Aus welchen drei Mineralen besteht Granit vor allem?
+! Feldspat, Quarz, Glimmer
+? Zu welcher Gruppe gehört Sandstein?
+! Zu den Sedimentgesteinen.
+? Du findest einen Stein mit einer Muschel darin. Welche Gruppe, und wo lag er früher?
+! Sedimentgestein. Er entstand wahrscheinlich am Grund eines Meeres.
+? Warum hat Granit große Kristalle, Basalt nicht?
+! Granit kühlt in der Tiefe sehr langsam ab, die Kristalle haben Zeit zum Wachsen. Basalt erstarrt schnell.
+? Wie testest du, ob ein heller Stein Kalkstein ist?
+! Mit etwas Essig: Kalk schäumt leicht, weil Kohlenstoffdioxid entsteht. Im Unterricht nimmt man verdünnte Salzsäure und trägt eine Schutzbrille.
+? Beschreibe den Weg eines Quarzkorns vom Granitberg bis in einen Sandstein.
+! Granit verwittert, der harte Quarz bleibt übrig, ein Fluss trägt ihn ins Meer, dort lagert er sich ab und wird unter neuen Schichten mit anderen Körnern verkittet.
+
+## Karten
+- Magmatisches Gestein :: Aus erstarrter Schmelze, etwa Granit und Basalt
+- Sedimentgestein :: Aus Ablagerungen, etwa Sandstein und Kalkstein
+- Metamorphes Gestein :: Durch Druck und Hitze umgewandelt, etwa Marmor
+- Granit :: Feldspat, Quarz und Glimmer
+- Magma und Lava :: Im Erdinneren und an der Oberfläche
+- Aus Kalkstein wird :: Marmor
+- Älteste Schicht :: Liegt bei ungestörter Lagerung unten
 
 # Wüsten und Desertifikation
 id: desertifikation
@@ -1759,6 +1895,209 @@ Seit 2015 gelten die 17 **Ziele für nachhaltige Entwicklung (SDGs)** der Verein
 - SDGs :: 17 Ziele für nachhaltige Entwicklung der Vereinten Nationen bis 2030
 - Extreme Armut nach der Weltbank :: Weniger als 3 Dollar Kaufkraft am Tag
 
+# Indien: Vielfalt und Aufbruch
+id: indien
+bereich: Humangeografie
+stufe: 8-12
+kurz: Monsun, Megastädte, IT-Branche und Kastenwesen: das bevölkerungsreichste Land der Erde verstehen.
+suche: Geografie, Erdkunde, Indien, Monsun, Bengaluru, Mumbai, Kastensystem, Slum, Dharavi, Grüne Revolution, IT, Schwellenland, Ganges, Himalaya, Hindi
+verwandt: geo/china, geo/bevoelkerung, geo/atmosphaerische-zirkulation, religion/hinduismus-und-buddhismus
+
+Indien hat 2023 China überholt. Mit über 1,4 Milliarden Menschen ist es das bevölkerungsreichste Land der Erde.
+
+## Der Raum
+
+- **Himalaya** im Norden: Hier schiebt sich die indische Platte unter die eurasische.
+- **Ganges-Ebene:** fruchtbar, sehr dicht besiedelt
+- **Hochland von Dekkan** im Süden
+- **Wüste Thar** an der Grenze zu Pakistan
+
+## Der Monsun
+
+| | Sommermonsun | Wintermonsun |
+|---|---|---|
+| Zeit | etwa Juni bis September | etwa Dezember bis Februar |
+| Richtung | vom Meer zum Land (Südwest) | vom Land zum Meer (Nordost) |
+| Wetter | starker Regen | meist trocken |
+
+Im Sommer heizt sich das Land stärker auf als das Meer. Warme Luft steigt auf, feuchte Meeresluft strömt nach. Kommt der Regen zu spät, drohen Dürre und Missernten, kommt zu viel, Überschwemmungen.
+
+## Wirtschaft: zwei Geschwindigkeiten
+
+In **Bengaluru** (Bangalore) arbeiten Hunderttausende in der IT. Gründe: viele gut ausgebildete Menschen, Englisch, niedrigere Löhne und die Zeitverschiebung. Zugleich lebt fast die Hälfte der Beschäftigten von der **Landwirtschaft**, viele von sehr kleinen Höfen.
+
+Die **Grüne Revolution** ab den 1960er-Jahren brachte neue Sorten, Dünger und Bewässerung. Die Ernten stiegen stark. Der Preis: sinkendes Grundwasser, ausgelaugte Böden, verschuldete Bauern.
+
+## Gesellschaft
+
+- **Sprachen:** Die Verfassung nennt 22, dazu dient Englisch als Verkehrssprache.
+- **Religionen:** rund 80 % Hindus, etwa 14 % Muslime, dazu Christen, Sikhs, Buddhisten, Jains
+- **Kasten:** Die Benachteiligung wegen der Kaste ist seit 1950 verboten. Im Alltag wirkt sie nach, besonders bei Dalits und auf dem Land.
+- **Städte:** In **Mumbai** liegen Luxustürme neben dem dicht bewohnten Viertel **Dharavi**, in dem auch Tausende kleine Betriebe arbeiten.
+
+> Fehler: Slums nur als Elend beschreiben. Es fehlt an Wasser, Toiletten und Sicherheit. Zugleich sind es Orte mit Arbeit, Schulen und Gemeinschaft.
+
+## Aufgaben
+? In welchen Monaten bringt der Sommermonsun Regen?
+! Ungefähr von Juni bis September.
+? Erkläre die Entstehung des Sommermonsuns in drei Sätzen.
+! Das Land wird im Sommer heißer als das Meer. Die Luft steigt auf, über dem Land entsteht ein Tief. Feuchte Luft vom Meer strömt nach und regnet ab.
+? Nenne drei Standortvorteile von Bengaluru für IT-Firmen.
+! Gut ausgebildete Fachkräfte, Englisch, niedrigere Kosten, auch die Zeitverschiebung.
+? Nenne eine gute und eine schlechte Folge der Grünen Revolution.
+! Gut: viel höhere Ernten, weniger Hunger. Schlecht: sinkender Grundwasserspiegel und Abhängigkeit von teurem Saatgut und Dünger.
+? In einer indischen Firma ist es 9 Uhr, in Deutschland im Winter 4:30 Uhr. Warum ist das für eine Firma in München nützlich?
+! Aufgaben vom Abend sind am nächsten Morgen oft schon erledigt, weil in Indien früher gearbeitet wird.
+? Vergleiche Indien und China in zwei Punkten.
+! Bevölkerung: Indien wächst und ist jung, China schrumpft und altert. Politik: Indien wählt seine Regierung, China wird von einer Partei regiert.
+
+## Karten
+- Bevölkerungsreichstes Land der Erde :: Indien, seit 2023
+- Sommermonsun :: Feuchter Wind vom Meer, Regen von Juni bis September
+- Bengaluru :: Zentrum der indischen IT
+- Grüne Revolution :: Höhere Ernten durch neue Sorten, Dünger, Bewässerung
+- Dharavi :: Dicht bewohntes Viertel in Mumbai
+- Hauptstadt Indiens :: Neu-Delhi
+
+# Mittel- und Südamerika
+id: lateinamerika
+bereich: Humangeografie
+stufe: 7-11
+kurz: Anden, Amazonas, Atacama und Megastädte: Naturräume, koloniales Erbe und große Unterschiede.
+suche: Geografie, Erdkunde, Südamerika, Mittelamerika, Lateinamerika, Anden, Amazonas, Atacama, Brasilien, Favela, Lithium, Soja, Mexiko-Stadt, Höhenstufen, Panamakanal
+verwandt: geo/tropischer-regenwald, geo/alpen, geschichte/entdeckungen, spanisch/spanisch-in-der-welt
+
+Hier gibt es das längste Gebirge der Kontinente, den wasserreichsten Fluss und eine Wüste, in der es an manchen Orten jahrelang nicht regnet.
+
+## Große Naturräume
+
+| Raum | Besonderheit |
+|---|---|
+| **Anden** | über 7000 km lang, Aconcagua 6961 m, Erdbeben und Vulkane |
+| **Amazonasbecken** | größter Regenwald der Erde |
+| **Atacama** (Chile) | eine der trockensten Wüsten |
+| **Pampa** (Argentinien, Uruguay) | Grasland, Rinder, Weizen |
+| **Patagonien** | windig, Gletscher |
+
+Die Atacama ist so trocken, weil der kalte **Humboldtstrom** vor der Küste kaum Regen entstehen lässt und die Anden feuchte Luft aus dem Osten abhalten.
+
+## Höhenstufen in den tropischen Anden
+
+- **Tierra caliente** (bis etwa 1000 m): Bananen, Kakao
+- **Tierra templada** (bis 2000 m): Kaffee, Mais
+- **Tierra fria** (bis 3500 m): Kartoffeln, Weizen
+- **Tierra helada** (darüber): Lamas, Weide
+
+Die Werte sind ungefähr und unterscheiden sich je nach Breitenlage.
+
+## Sprache und Geschichte
+
+In **Brasilien** spricht man Portugiesisch, in den meisten anderen Ländern Spanisch. Das geht auf den **Vertrag von Tordesillas** (1494) und die Kolonialzeit zurück. Daneben leben indigene Sprachen wie Quechua und Guaraní.
+
+Aus der Kolonialzeit stammt auch der **Großgrundbesitz**: Wenige besitzen sehr viel Land. Die Unterschiede zwischen Arm und Reich gehören bis heute zu den größten der Welt.
+
+## Städte
+
+Rund vier von fünf Menschen leben in Städten. **São Paulo** und **Mexiko-Stadt** haben im Großraum über 20 Millionen Einwohner. Wer keinen Platz findet, baut selbst: **Favelas** in Brasilien, *villas* in Argentinien.
+
+## Rohstoffe: Segen oder Fluch?
+
+Kupfer aus Chile, Soja aus Brasilien, **Lithium** aus dem Dreieck Chile, Argentinien, Bolivien. Das bringt Geld, macht aber abhängig vom Weltmarktpreis und kostet Wasser und Wald.
+
+> Fehler: Südamerika und Lateinamerika gleichsetzen. Zu Lateinamerika zählen auch Mexiko, Mittelamerika und Teile der Karibik. **Mexiko** liegt in Nordamerika.
+
+## Aufgaben
+? Welche Sprache spricht man in Brasilien?
+! Portugiesisch
+? Welche Höhenstufe? a) Kaffee b) Bananen c) Lamas
+! a) Tierra templada b) Tierra caliente c) Tierra helada
+? Nenne zwei Gründe, warum die Atacama so trocken ist.
+! Der kalte Humboldtstrom und die Lage im Regenschatten der Anden. Dazu absinkende Luft im Hochdruckgürtel.
+? Warum gibt es in den Anden Erdbeben?
+! Vor der Westküste taucht die Nazca-Platte unter die südamerikanische Platte.
+? Ein Land verdient die Hälfte seiner Exporteinnahmen mit Kupfer. Der Preis fällt um 40 %. Um wie viel sinken die Exporteinnahmen insgesamt?
+! Um $0{,}5 \cdot 40\,\% = 20\,\%$. Das zeigt, wie riskant die Abhängigkeit ist.
+? Lithium für E-Autos: Stelle Nutzen und Schaden gegenüber.
+! Nutzen: weniger Abgase im Verkehr, Einnahmen für die Länder. Schaden: hoher Verbrauch von Salzwasser und Grundwasser in sehr trockenen Gebieten, Konflikte mit indigenen Gemeinden.
+
+## Karten
+- Höchster Berg Südamerikas :: Aconcagua, 6961 m
+- Humboldtstrom :: Kalte Meeresströmung vor der Westküste
+- Tierra caliente :: Heiße, unterste Höhenstufe
+- Favela :: Selbst gebaute Siedlung in Brasilien
+- Lithiumdreieck :: Chile, Argentinien, Bolivien
+- Sprache Brasiliens :: Portugiesisch
+- Hauptstadt Brasiliens :: Brasília
+
+# Naher Osten: Wasser, Öl und Konflikte
+id: naher-osten
+bereich: Humangeografie
+stufe: 9-13
+kurz: Warum Wasser knapp ist, was Öl verändert hat und wie der Konflikt um Israel und Palästina entstand.
+suche: Geografie, Erdkunde, Naher Osten, Vorderasien, Erdöl, OPEC, Wasserknappheit, Jordan, Euphrat, Tigris, Israel, Palästina, Dubai, Entsalzung, Orient, Nahostkonflikt
+verwandt: geo/ressourcen, geo/desertifikation, geschichte/entkolonialisierung, politik/internationale-sicherheit
+
+Drei Weltreligionen haben hier heilige Orte, unter dem Sand liegt Öl, und Wasser kann wertvoller sein als beides.
+
+## Der Raum
+
+Zum Nahen Osten zählt man meist die Länder von Ägypten und der Türkei bis zum Iran und zur Arabischen Halbinsel. Der Begriff stammt aus europäischer Sicht, neutraler ist **Vorderasien** oder Westasien mit Ägypten.
+
+Das Klima ist überwiegend **trocken**. Fruchtbar ist vor allem der **Fruchtbare Halbmond** von Israel und Palästina über Syrien bis zum Irak.
+
+## Wasser
+
+- **Euphrat und Tigris** entspringen in der Türkei. Deren Staudämme bestimmen, wie viel in Syrien und im Irak ankommt.
+- Der **Jordan** wird so stark genutzt, dass das **Tote Meer** schrumpft.
+- **Fossiles Grundwasser** auf der Arabischen Halbinsel erneuert sich kaum.
+- **Entsalzung** liefert in Golfstaaten einen Großteil des Trinkwassers, kostet aber viel Energie und erzeugt Salzlauge.
+
+> Merke: **Oberlieger** können Wasser zurückhalten, **Unterlieger** sind abhängig.
+
+## Öl und Gas
+
+In der Region liegt etwa die Hälfte der bekannten Ölreserven. Die Golfstaaten wurden damit in wenigen Jahrzehnten reich. **Dubai** setzt inzwischen vor allem auf Handel, Flugverkehr und Tourismus. Die **OPEC** spricht Fördermengen ab. Viele Arbeiten erledigen Menschen aus Südasien, oft mit wenigen Rechten.
+
+## Israel und Palästina
+
+| Jahr | Ereignis |
+|---|---|
+| bis 1948 | britisches Mandat, jüdische Einwanderung, Spannungen |
+| 1947 | UN-Teilungsplan: ein jüdischer und ein arabischer Staat |
+| 1948 | Gründung Israels, Krieg mit arabischen Staaten, Flucht und Vertreibung von rund 700 000 Palästinensern (*Nakba*) |
+| 1967 | Sechstagekrieg: Israel besetzt unter anderem Westjordanland, Gazastreifen und Ostjerusalem |
+| 1993 | Oslo-Abkommen: gegenseitige Anerkennung, palästinensische Selbstverwaltung |
+| 2023 | Terrorangriff der Hamas auf Israel am 7. Oktober mit rund 1200 Toten, danach Krieg in Gaza mit Zehntausenden Toten |
+
+**Streitpunkte:** Grenzen, Siedlungen im Westjordanland, Jerusalem, Rückkehr der Geflüchteten, Sicherheit.
+
+> Tipp: Die Lage ändert sich schnell. Prüfe das Datum jeder Quelle und lies Berichte von mehr als einer Seite.
+
+> Fehler: Regierungen, Terrorgruppen und Menschen gleichsetzen. Kritik an der Politik eines Staates ist erlaubt. Hass gegen Juden, Muslime, Israelis oder Palästinenser ist es nicht.
+
+## Aufgaben
+? Welche zwei Flüsse fließen aus der Türkei in den Irak?
+! Euphrat und Tigris
+? Oberlieger oder Unterlieger am Euphrat: die Türkei, der Irak?
+! Die Türkei ist Oberlieger, der Irak Unterlieger.
+? Nenne einen Vorteil und einen Nachteil der Meerwasserentsalzung.
+! Vorteil: sicheres Trinkwasser trotz Trockenheit. Nachteil: hoher Energiebedarf und Salzlauge, die das Meer belastet.
+? Warum will Dubai weniger abhängig vom Öl sein?
+! Das Öl ist begrenzt, die Preise schwanken, und viele Länder wollen weniger davon verbrauchen.
+? Nenne drei zentrale Streitpunkte zwischen Israel und den Palästinensern.
+! Zum Beispiel Grenzen und Staatlichkeit, Siedlungen, Status von Jerusalem, Rückkehr der Geflüchteten, Sicherheit.
+? Zwei Karten zeigen denselben Ort mit verschiedenen Namen und Grenzen. Wie gehst du damit um?
+! Herausgeber und Datum prüfen, beide Fassungen vergleichen und sagen, welche Sicht sie zeigen. Auch Karten vertreten eine Haltung.
+
+## Karten
+- Fruchtbarer Halbmond :: Gebiet von Israel und Palästina über Syrien bis zum Irak
+- Oberlieger :: Land am oberen Flusslauf, kann Wasser zurückhalten
+- OPEC :: Organisation erdölexportierender Länder
+- 1948 :: Gründung des Staates Israel
+- Nakba :: Flucht und Vertreibung der Palästinenser 1948
+- Oslo-Abkommen :: 1993, gegenseitige Anerkennung
+- Warum schrumpft das Tote Meer? :: Dem Jordan wird zu viel Wasser entnommen
+
 # Landwirtschaft: woher unser Essen kommt
 id: landwirtschaft
 bereich: Wirtschaftsgeografie
@@ -2105,6 +2444,79 @@ Keine freien Wahlen, Zensur und Überwachung, Unterdrückung der Uiguren in Xinj
 - Joint Venture :: Gemeinschaftsfirma inländischer und ausländischer Partner
 - Belt and Road Initiative :: Chinas weltweites Infrastrukturprogramm seit 2013
 - Ein-Kind-Politik :: Etwa 1980 bis 2015
+
+# Welthandel und Lieferketten
+id: welthandel
+bereich: Wirtschaftsgeografie
+stufe: 8-12
+kurz: Der Weg einer Jeans um die Welt, warum Container alles änderten, wer verdient und was Regeln bewirken sollen.
+suche: Geografie, Erdkunde, Welthandel, Lieferkette, Container, Jeans, Freihandel, Zölle, Protektionismus, WTO, Fairtrade, Suezkanal, Lieferkettengesetz, Export, Terms of Trade
+verwandt: geo/globalisierung, geo/china, politik/entwicklungspolitik, wirtschaft/angebot-und-nachfrage
+
+Baumwolle aus Indien, Garn aus der Türkei, Farbe aus Deutschland, genäht in Bangladesch, verkauft in Köln: Eine Jeans kann mehr gereist sein als du.
+
+## Warum so weit?
+
+- **Lohnkosten** unterscheiden sich stark.
+- **Container** machen den Transport sehr billig. Ein großes Schiff trägt über 20 000 Standardcontainer (TEU).
+- **Spezialisierung:** Jedes Land stellt her, was es vergleichsweise günstig kann.
+- **Digitale Netze** steuern alles auf die Stunde genau.
+
+## Nadelöhre der Welt
+
+Mehr als vier Fünftel des Welthandels gehen, nach Menge gerechnet, über das Meer. Dabei gibt es Engstellen:
+
+| Engstelle | Verbindet |
+|---|---|
+| Suezkanal | Mittelmeer und Rotes Meer |
+| Panamakanal | Atlantik und Pazifik |
+| Straße von Malakka | Indischer Ozean und Südchinesisches Meer |
+| Straße von Hormus | Persischer Golf und offenes Meer |
+
+2021 blockierte das Schiff *Ever Given* sechs Tage lang den Suezkanal. Hunderte Schiffe warteten, Teile fehlten in Fabriken weit entfernt.
+
+## Freihandel oder Schutz?
+
+| | Freihandel | Protektionismus |
+|---|---|---|
+| Mittel | Abbau von Zöllen, Verträge | Zölle, Quoten, Subventionen |
+| Dafür | billigere Waren, mehr Auswahl | schützt eigene Betriebe und Sicherheit |
+| Dagegen | schwächere Betriebe verlieren | teurer, Gegenzölle drohen |
+
+Die **WTO** (Welthandelsorganisation) in Genf überwacht die Handelsregeln und soll Streit schlichten.
+
+## Wer verdient?
+
+Vom Preis eines T-Shirts bekommt die Näherin meist nur wenige Cent. Der größte Teil bleibt bei Handel, Marke und Steuern. 2013 starben beim Einsturz der Fabrik **Rana Plaza** in Bangladesch über 1100 Menschen.
+
+Danach entstanden strengere Regeln. In Deutschland gilt seit 2023 das **Lieferkettensorgfaltspflichtengesetz**: Große Unternehmen müssen Risiken für Menschenrechte prüfen. Eine EU-Richtlinie soll später folgen. Beide wurden politisch wieder gelockert oder verschoben, prüfe den aktuellen Stand.
+
+> Quelle: IHK Osnabrück, [Stand der EU-Regeln](https://www.ihk.de/osnabrueck/produktmarken/nachhaltigkeit/neuester-stand-eu-omnibus-csrd-csddd-eudr--6826560), März 2026
+
+> Fehler: „Kauf nichts aus Bangladesch, dann geht es den Menschen besser.“ Viele Familien leben von dieser Arbeit. Hilfreicher sind bessere Löhne, sichere Fabriken und Gewerkschaften.
+
+## Aufgaben
+? Welche zwei Meere verbindet der Suezkanal?
+! Mittelmeer und Rotes Meer.
+? Was ist ein Zoll?
+! Eine Abgabe auf Waren, die über eine Grenze gebracht werden.
+? Ein Schiff trägt 20 000 Container mit je 10 000 T-Shirts und die Fahrt kostet 4 Millionen Euro. Wie viel Transport entfällt auf ein T-Shirt?
+! $4\,000\,000 : 200\,000\,000 = 0{,}02$ Euro, also 2 Cent.
+? Nenne zwei Folgen, wenn der Suezkanal gesperrt ist.
+! Schiffe müssen um Afrika fahren, das dauert länger und kostet mehr. Waren und Bauteile kommen zu spät.
+? Ein Land erhebt 50 % Zoll auf Stahl. Wer gewinnt, wer verliert?
+! Gewinner: die eigenen Stahlwerke, der Staat. Verlierer: Firmen, die Stahl verarbeiten, Kundschaft durch höhere Preise, ausländische Werke. Gegenzölle sind möglich.
+? Eine Kette wirbt: „T-Shirt 4,99 Euro, fair produziert.“ Welche Fragen stellst du?
+! Welches Siegel, wer prüft es? Gilt es für die ganze Kette oder nur einen Schritt? Welche Löhne werden gezahlt, und wo wurde genäht?
+
+## Karten
+- Lieferkette :: Alle Schritte vom Rohstoff bis zum Verkauf
+- WTO :: Welthandelsorganisation in Genf
+- Protektionismus :: Schutz der eigenen Wirtschaft, etwa durch Zölle
+- TEU :: Maß für einen Standardcontainer
+- Suezkanal :: Verbindet Mittelmeer und Rotes Meer
+- Rana Plaza :: Einsturz einer Textilfabrik in Bangladesch 2013
+- Straße von Hormus :: Engstelle am Persischen Golf
 
 # Der tropische Regenwald
 id: tropischer-regenwald

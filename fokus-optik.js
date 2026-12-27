@@ -5,6 +5,17 @@ const FO_ARTEN = [['finster', 'Finsternis'], ['berge', 'Berge'], ['meer', 'Meer'
 // Auch für Auswahlen aus alten Versionen (schlicht, nacht, wald)
 const foArt = (k) => (FO_ARTEN.some(([a]) => a === k) ? k : k === 'wald' ? 'berge' : 'finster');
 
+/* h1 und h2 in FO_KOPF sind „Hash without Sine“ von David Hoskins (https://www.shadertoy.com/view/4djSRW), Namen gekürzt. Dafür gilt:
+
+   Copyright (c) 2014 David Hoskins.
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+   Die Farbkurve aces nutzt die fünf Zahlen aus der Näherung von Krzysztof Narkowicz (https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/, frei unter CC0). */
 /* Für alle: R Größe der Fläche, T Zeit in Sekunden. Finsternis: C und K Mitte und Radius der dunklen Scheibe in halben Bildhöhen, P Anteil der Zeit, der vorbei ist.
    Naturbilder: B das Bild, Z die Entfernungen dazu (nur Berge), S der sichtbare Anteil des Bildes, A sein Seitenverhältnis */
 const FO_KOPF = `#version 300 es
@@ -13,7 +24,8 @@ uniform vec2 R, C, S; uniform float K, P, T, A; uniform sampler2D B, Z; out vec4
 float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 vec2 h2(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.103,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+1.),f.x),f.y);}
-vec3 nd(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*f*(f*(f*6.-15.)+10.),d=30.*f*f*(f*(f-2.)+1.);float a=h1(i),b=h1(i+vec2(1,0)),c=h1(i+vec2(0,1)),e=h1(i+1.);return vec3(a+(b-a)*u.x+(c-a)*u.y+(a-b-c+e)*u.x*u.y,d*(vec2(b-a,c-a)+(a-b-c+e)*u.yx));}
+// Steigung von ns in x und y, aus der Ableitung der Überblendkurve: (6t^5-15t^4+10t^3)' = 30t^2(1-t)^2
+vec2 steig(vec2 p){vec2 i=floor(p),t=p-i,g=t*t*t*(t*(t*6.-15.)+10.),k=30.*t*t*(1.-t)*(1.-t);float lu=h1(i),ru=h1(i+vec2(1,0)),lo=h1(i+vec2(0,1)),ro=h1(i+1.);return k*vec2(mix(ru-lu,ro-lo,g.y),mix(lo-lu,ro-ru,g.x));}
 const mat2 M=mat2(.8,-.6,.6,.8);
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*ns(p);p=M*p*2.03;a*=.5;}return s;}
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
@@ -43,7 +55,7 @@ vec3 p=vec3(0,2.55,-2.)+r*t;float n=fbm(p.xz*.55+vec2(T*.085,T*.03))*.65+fbm(p.x
 c=mix(c,vec3(.30,.44,.80),d*.72*(1.-luft));o=vec4(c+(h1(gl_FragCoord.xy)-.5)*.012,1);}`,
   // Das Wasser läuft auf einen zu: zwei versetzte Durchgänge blenden ineinander, dazu wiegen sich die Wellen
   meer: `vec3 see(vec2 u,float ph){float g=-.30-u.y;float d=1./g;vec2 w=vec2(u.x*d,d);w.y+=ph*.5;float g2=1./w.y;vec2 v=vec2(w.x*g2,-.30-g2);
-vec2 f=vec2(w.x*2.2,w.y*5.);vec2 n=nd(f*.55+vec2(T*.10,T*.62)).yz*.6+nd(M*f*1.1+vec2(-T*.2,T*.9)).yz*.4;v+=vec2(n.x*.10,n.y*.13)*min(g,.6)*.16;v.y=min(v.y,-.302);return texture(B,(v/vec2(A,1.)+1.)*.5).rgb;}
+vec2 f=vec2(w.x*2.2,w.y*5.);vec2 n=steig(f*.55+vec2(T*.10,T*.62))*.6+steig(M*f*1.1+vec2(-T*.2,T*.9))*.4;v+=vec2(n.x*.10,n.y*.13)*min(g,.6)*.16;v.y=min(v.y,-.302);return texture(B,(v/vec2(A,1.)+1.)*.5).rgb;}
 void main(){vec2 q=ort();vec2 u=(q*2.-1.)*vec2(A,1.);vec3 c;if(u.y<-.303){float a=fract(T*.16),b=fract(T*.16+.5);c=mix(see(u,a-.5),see(u,b-.5),abs(a*2.-1.));float d=1./(-.30-u.y);float l=dot(c,vec3(.33));float gl=ns(vec2(u.x*d*7.,d*8.)+vec2(T*.5,T*1.7));c*=1.+smoothstep(.16,.5,l)*(gl-.5)*1.3*smoothstep(0.,.1,-.30-u.y);}
 else{c=texture(B,q).rgb;c=mix(c,funkeln(q,c),smoothstep(-.1,.2,u.y)*smoothstep(.10,.16,length(u-vec2(-.28,.724))));float w=fbm(vec2(u.x*1.3-T*.022,u.y*5.+T*.004));float m=smoothstep(.42,.8,w)*smoothstep(-.28,-.1,u.y);c=mix(c,c*.55+vec3(.02,.035,.09),m*.75);}
 o=vec4(c+(h1(gl_FragCoord.xy)-.5)*.012,1);}`,

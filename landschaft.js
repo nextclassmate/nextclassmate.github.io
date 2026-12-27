@@ -209,14 +209,7 @@ function lsBuehne(box, liste, { flug = false, tippen, weit } = {}) {
   };
 }
 
-/* ---------- Umschalter im Kopf von „Heute“ ---------- */
 const lsAn = () => MIT_PREMIUM && hatPremium() && state.settings.heuteBild === 'land';
-function lsWahl() {
-  const an = lsAn(), knopf = (aktiv, name, inhalt, tun) => el('button', { type: 'button', 'aria-pressed': String(aktiv), 'aria-label': name, title: name, onclick: tun }, inhalt);
-  const setz = (v) => { if (v) state.settings.heuteBild = v; else delete state.settings.heuteBild; save(); renderToday(); $('.ls-schalter [aria-pressed="true"]')?.focus({ preventScroll: true }); };
-  return el('div', { class: 'ls-schalter', role: 'group', 'aria-label': 'Ansicht' }, knopf(!an, 'Dein Tag als Satz', el('i', { class: 'ls-satz' }, 'Aa'), () => an && setz('')),
-    knopf(an, hatPremium() ? 'Landschaft' : 'Landschaft, kommt mit Premium', [el('i', { class: 'ls-bildchen' }), !hatPremium() && pmZeichen(true)].filter(Boolean), () => (hatPremium() ? !an && setz('land') : lsVorschau())));
-}
 
 /* ---------- Mit Premium: der Kopf von „Heute“ als Landschaft ---------- */
 let lsJetzt = null, lsStand = '';

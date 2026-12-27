@@ -4,7 +4,9 @@
 --
 -- Was passiert: Jede Nacht um 3 Uhr löscht der Server automatisch
 --   • Meldungen (class_reports), die älter als 90 Tage sind,
---   • Ausfälle und Vertretungen (class_changes), die älter als 30 Tage sind.
+--   • Ausfälle und Vertretungen (class_changes), die älter als 30 Tage sind,
+--   • Absturzberichte, Statistik und Feedback (app_events), die älter als 12 Monate sind,
+--   • Zähler gegen Missbrauch (security_hits) nach 1 Tag, für Namensänderungen nach 30 Tagen.
 -- So steht es in der Datenschutzerklärung (Punkt 8).
 
 create extension if not exists pg_cron;
@@ -13,6 +15,8 @@ create or replace function public._datenschutz_aufraeumen()
 returns void language sql security definer set search_path = '' as $$
   delete from public.class_reports where created_at < now() - interval '90 days';
   delete from public.class_changes where at < now() - interval '30 days';
+  delete from public.app_events where at < now() - interval '12 months';
+  delete from public.security_hits where at < now() - interval '30 days' or (at < now() - interval '1 day' and key not like 'rename:%');
 $$;
 revoke all on function public._datenschutz_aufraeumen() from public, anon, authenticated;
 

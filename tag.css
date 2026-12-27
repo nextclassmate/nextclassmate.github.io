@@ -11,7 +11,6 @@
 /* Kopf */
 .hs { position: relative; isolation: isolate; overflow: hidden; background: var(--feld); color: #fff; padding: 0 20px 20px; } .hs p { margin: 0; } .hs-neben { font-size: 14px; opacity: .88; } .hs :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .hs .hs-knopf { display: inline-block; min-height: 44px; margin-top: 16px; padding: 0 16px; border: 0; border-radius: 8px; background: #fff; color: #17191c; font: 600 15px var(--font); cursor: pointer; }
-.hs .ls-schalter { margin: 18px 0 0; background: rgb(0 0 0 / .22); } .hs .ls-schalter [aria-pressed="true"] { background: none; } .ls-satz { font: 500 22px/1 'Bodoni Tag', Georgia, serif; color: #fff; }
 /* Der Satz */
 .hs-satz { --g: 45px; --platz: calc(100vw - 40px); padding-top: 14px; font: 500 45px/1.2 'Bodoni Tag', Didot, 'Bodoni 72', Georgia, serif; font-size: min(var(--g), calc(var(--platz) / var(--w) / .54)); letter-spacing: -.015em; overflow-wrap: break-word; hyphens: manual; text-wrap: pretty; } .hs-satz.eng { --g: 38px; } .hs-satz.eng2 { --g: 31px; }
 .gross .hs-satz { --platz: calc(100vw / 1.16 - 40px); } .hs-fest { white-space: nowrap; }

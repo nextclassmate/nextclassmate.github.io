@@ -3,6 +3,7 @@
 --
 -- Was passiert: Die Klasse ist seit Version 7.0 ausgeblendet. Ab dem 27.01.2027 löscht der Server jede Nacht um 4 Uhr
 -- alles, was in Klassen liegt: Klassen, Mitglieder, Beiträge, Antworten, „Hilfreich“, Ausfälle, Meldungen, Spielstände.
+-- Dazu die früheren Einladungen (referrals), die nur für die ausgeblendeten Münzen-Belohnungen da waren.
 -- Vor dem Datum passiert nichts. So ist es in der App und in der Datenschutzerklärung angekündigt.
 --
 -- WICHTIG: Bevor die Klasse wieder eingeschaltet wird (MIT_KLASSE in config.js), diesen Auftrag entfernen:
@@ -22,6 +23,7 @@ begin
   delete from public.class_posts;
   delete from public.class_members;
   delete from public.classes;
+  delete from public.referrals;
 end $$;
 revoke all on function public._klasse_loeschen() from public, anon, authenticated;
 

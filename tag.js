@@ -1,4 +1,4 @@
-/* NextClassmate – der Kopf von „Heute“: der Tag als Satz, der sich selbst durchstreicht. Mit Premium steht dort auf Wunsch die Landschaft (landschaft.js).
+/* NextClassmate – der Kopf von „Heute“: der Tag als Satz, der sich selbst durchstreicht. Auf Wunsch steht dort ein Bild (heute-bilder.js) oder mit Premium die Landschaft (landschaft.js).
    Alle Angaben zum Tag kommen aus tagBild(). */
 'use strict';
 
@@ -90,14 +90,16 @@ function renderHero(now, aufgaben) {
   const week = weekOf(now), wx = weatherNow(); loadWeather();
   $('#view-title').textContent = now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
   const neben = [week && `${week}-Woche`, wx && `${wx.temp}°, ${wx.text}${wx.rain >= 60 ? ', Regenjacke mitnehmen' : ''}`].filter(Boolean).join(' · ');
-  const bild = tagBild(now, aufgaben.filter((x) => !x.fertig).length), land = typeof lsAn === 'function' && lsAn() && bild.s.art !== 'leer', wahl = MIT_PREMIUM && typeof lsWahl === 'function' && bild.s.art !== 'leer' && lsWahl();
-  const k = land ? el('div', {}, wahl, lsKopf(bild, aufgaben), kopfText(bild, ringWerte(bild, aufgaben), neben, 'hk ls-rest')) : el('div', { class: 'hs' }, neben && el('p', { class: 'hs-neben' }, neben), kopfSatz(bild), wahl);
+  const bild = tagBild(now, aufgaben.filter((x) => !x.fertig).length), plan = bild.s.art !== 'leer', land = typeof lsAn === 'function' && lsAn() && plan, art = plan && tbArt();
+  // Die Zeichnungen kennen die Fächer erst, wenn alle Skripte geladen sind
+  if (art && !land && typeof W_FAECHER === 'undefined') { document.addEventListener('DOMContentLoaded', renderToday, { once: true }); return; }
+  const k = land ? el('div', {}, twKnopf(), lsKopf(bild, aufgaben), kopfText(bild, ringWerte(bild, aufgaben), neben, 'hk ls-rest')) : art ? tbHeute(bild, art, neben) : el('div', { class: 'hs' }, neben && el('p', { class: 'hs-neben' }, neben), kopfSatz(bild), plan && twKnopf());
   if (kopfNeu && !document.body.classList.contains('logged-out')) { k.classList.add('los'); kopfNeu = false; }
-  $('#today-hero').replaceChildren(k);
+  $('#today-hero').replaceChildren(k); if (art && !land) tbZeigAktiv();
   if (document.documentElement.classList.contains('nacht') !== land) applyTheme(); else tagLeiste();
 }
 // Die Browserleiste nimmt auf „Heute“ die Farbe des Kopfs an, sonst die der Seite darunter
 function tagLeiste() {
-  const w = document.documentElement, f = (n) => getComputedStyle(w).getPropertyValue(n).trim(), satz = currentView === 'today' && !document.body.classList.contains('logged-out') && !w.classList.contains('nacht') && matchMedia('(max-width: 899px)').matches;
-  $('meta[name="theme-color"]').setAttribute('content', (satz && f('--feld')) || f('--bg') || '#f5f6f7');
+  const w = document.documentElement, f = (n) => getComputedStyle(w).getPropertyValue(n).trim(), satz = currentView === 'today' && !document.body.classList.contains('logged-out') && !w.classList.contains('nacht') && matchMedia('(max-width: 899px)').matches, kopf = satz && $('#today-hero .tb');
+  $('meta[name="theme-color"]').setAttribute('content', (kopf && getComputedStyle(kopf).backgroundColor) || (satz && f('--feld')) || f('--bg') || '#f5f6f7');
 }

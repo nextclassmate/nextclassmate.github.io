@@ -3402,6 +3402,7 @@ $('#tut-next').addEventListener('click', () => {
 });
 $('#tut-skip').addEventListener('click', endTutorial);
 $('#tutorial-again').addEventListener('click', () => showTutorial(true));
+$('#heute-wahl').addEventListener('click', () => twAuf());
 
 
 /* ---------- Packliste für morgen ---------- */
@@ -4433,7 +4434,7 @@ async function loadWeather(force = false) {
     if (!r.ok) throw new Error(r.status);
     const d = await r.json();
     localStorage.setItem(WEATHER_KEY, JSON.stringify({ key, at: Date.now(), place: place.name, data: d }));
-    if (currentView === 'today') renderHero(new Date());
+    if (currentView === 'today') renderToday();
   } catch (e) { /* ohne Wetter weiter */ }
   weatherLoading = false;
 }
@@ -4477,6 +4478,7 @@ const REF_REWARD = 100, REF_WELCOME = 50;
 })();
 async function claimReferral() {
   const ref = localStorage.getItem(REF_KEY);
+  if (ref && !MIT_LOHN) { localStorage.removeItem(REF_KEY); return; } // ohne Belohnungen kein Zweck: nichts an den Server
   if (!ref || !isAccount()) return;
   try {
     const ok = await ClassStore.rpc('claim_referral', { ref });

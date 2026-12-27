@@ -452,7 +452,9 @@ Er gründete **1840** in Blankenburg in Thüringen den ersten **Kindergarten**. 
 
 ## Und digitale Spiele?
 
-Sie können Reaktion, Planung und Zusammenarbeit fördern. Bei kleinen Kindern ersetzen sie aber nicht das Greifen, Klettern und Reden. Fachleute raten, Kinder **unter drei Jahren** möglichst ganz von Bildschirmen fernzuhalten. > Quelle: Leitlinie [Prävention dysregulierten Bildschirmmediengebrauchs](https://register.awmf.org/assets/guidelines/027-075l_S2k_Praevention-dysregulierten-Bildschirmmediengebrauchs-Kinder-Jugendliche_2023-09-verlaengert.pdf)
+Sie können Reaktion, Planung und Zusammenarbeit fördern. Bei kleinen Kindern ersetzen sie aber nicht das Greifen, Klettern und Reden. Fachleute raten, Kinder **unter drei Jahren** möglichst ganz von Bildschirmen fernzuhalten.
+
+> Quelle: Leitlinie [Prävention dysregulierten Bildschirmmediengebrauchs](https://register.awmf.org/assets/guidelines/027-075l_S2k_Praevention-dysregulierten-Bildschirmmediengebrauchs-Kinder-Jugendliche_2023-09-verlaengert.pdf)
 
 Später zählt, was gespielt wird, wie lange und mit wem.
 

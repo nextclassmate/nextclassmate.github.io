@@ -92,6 +92,8 @@ Die Deutsche Gesellschaft für Ernährung (DGE) gibt Empfehlungen für gesunde E
 | Fleisch und Wurst | höchstens 300 g pro Woche |
 | Salz | höchstens 6 g am Tag |
 
+> Quelle: [Gesunde Ernährung](https://gesund.bund.de/gesunde-ernaehrung), Bundesministerium für Gesundheit
+
 Mehr als drei Viertel der Lebensmittel sollen pflanzlich sein. Das nützt der Gesundheit und der Umwelt.
 
 ## Der einfache Teller
@@ -165,6 +167,8 @@ Wärme, Feuchtigkeit, Nährstoffe und Zeit. Besonders wohl fühlen sie sich zwis
 | −18 °C | Gefrierfach: Vermehrung stoppt, Keime überleben aber oft |
 | mindestens 60 °C | Essen warm halten |
 | mindestens 70 °C für 2 Minuten, auch innen | die meisten Krankheitserreger sterben ab |
+
+> Quelle: [Schutz vor Lebensmittelinfektionen](https://www.bfr.bund.de/cm/350/verbrauchertipps_schutz_vor_lebensmittelinfektionen_im_privathaushalt.pdf), Bundesinstitut für Risikobewertung
 
 ## Regeln, die wirken
 
@@ -401,6 +405,8 @@ Keime brauchen Wasser, Wärme und passende Bedingungen. Jedes Verfahren nimmt ih
 5. Teilen, etwa über Foodsharing
 
 > Fehler: „Das MHD ist gestern abgelaufen, das muss weg.“ Viele Joghurts sind ungeöffnet noch deutlich länger gut.
+
+> Quelle: [Lebensmittelabfälle 2024](https://www.umweltbundesamt.de/presse/pressemitteilungen/lebensmittelabfaelle-haushalte-warfen-2024-deutlich), Umweltbundesamt
 
 Mit jedem weggeworfenen Lebensmittel sind auch Wasser, Fläche, Energie und Arbeit verloren.
 

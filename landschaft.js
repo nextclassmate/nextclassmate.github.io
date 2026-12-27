@@ -122,7 +122,7 @@ function lsBuehne(box, liste, { flug = false, tippen, weit } = {}) {
   const FUNKEN = 150, funken = new Float32Array(FUNKEN * 7), vLicht = gl.createVertexArray(), pLicht = gl.createBuffer(); gl.bindVertexArray(vLicht); gl.bindBuffer(gl.ARRAY_BUFFER, pLicht); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 28, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 28, 12);
   gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
 
-  const probe = el('i', { style: 'color: var(--r1, #4d68ff)' }); box.append(probe);
+  const probe = el('i', { style: 'color: var(--r1, #4a67d8)' }); box.append(probe);
   const rgb = (getComputedStyle(probe).color.match(/[\d.]+/g) || [77, 104, 255]).slice(0, 3).map(Number), teiler = /^rgb/.test(getComputedStyle(probe).color) ? 255 : 1, blau = rgb.map((x) => x / teiler); probe.remove();
   const tafeln = berge.map((b) => { const k = el(tippen ? 'button' : 'div', { ...(tippen && { type: 'button', onclick: () => tippen(b) }), class: `ls-tafel ${b.klein ? 'klein' : ''} ${b.naechster ? 'naechster' : ''}` }, el('b', {}, b.name), el('span', {}, b.wann)); schilder.append(k); return k; });
 

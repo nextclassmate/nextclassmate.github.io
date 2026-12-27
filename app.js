@@ -2361,7 +2361,7 @@ const ACCENT_WAHL = ['tinte', 'gruen', 'lila', 'rot'], PATTERN_WAHL = ['keins', 
 const hatFarbe = (a) => !MIT_LOHN || state.rewards.ownedAccents.includes(a);
 const accentZeigen = (a) => ACCENT_WAHL.includes(a) || state.rewards.ownedAccents.includes(a) || state.settings.accent === a;
 const patternZeigen = (k) => PATTERN_WAHL.includes(k) || state.settings.pattern === k || (PATTERNS[k].price > 0 && ownedPatterns().includes(k));
-const ACCENT_NAMES = { tinte: 'Königsblau', lila: 'Lila', blau: 'Blau', gruen: 'Grün', gelb: 'Gelb', pink: 'Pink', rot: 'Rot' };
+const ACCENT_NAMES = { tinte: 'Navy', lila: 'Lila', blau: 'Blau', gruen: 'Grün', gelb: 'Gelb', pink: 'Pink', rot: 'Rot' };
 
 function normalizeRewards(r = {}, settings = {}) {
   const owned = new Set(['tinte', 'lila', ...(r.ownedAccents || [])]);

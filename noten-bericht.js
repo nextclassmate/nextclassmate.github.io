@@ -63,7 +63,7 @@ function nbDaten(art) {
 }
 function nbSeiten({ zeit, name, einzeln, mitVerlauf }, F) {
   const D = nbDaten(zeit), punkte = D.scale === 'punkte', seiten = [];
-  const TINTE = '#17191c', GRAU = '#5d636b', LINIE = '#d9dce1', BLAU = '#1b3fdb', X2 = NB_W - NB_R;
+  const TINTE = '#17191c', GRAU = '#5d636b', LINIE = '#d9dce1', BLAU = '#14286e', X2 = NB_W - NB_R;
   let s, y;
   const text = (x, yy, t, { gr = 10, fett = false, farbe = TINTE, rechts = false, max = 0 } = {}) => {
     const f = fett ? F.fett : F.normal; let v = nbText(t, f);

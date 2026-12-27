@@ -4,7 +4,7 @@
 'use strict';
 const NICO_GROESSE = { kopf: [358, 300], hallo: [351, 520], zeigt: [428, 520], jubelt: [416, 520], daumen: [287, 520], liest: [287, 520], denkt: [292, 520], fokus: [294, 520], schlaeft: [286, 520] };
 const NICO_PULLI = [
-  { id: 'p-blau', name: 'Blau', price: 0, f: '', c: '#2743b8' },
+  { id: 'p-blau', name: 'Navy', price: 0, f: 'brightness(.62)', c: '#14286e' },
   { id: 'p-gruen', name: 'Grün', price: 60, f: 'hue-rotate(-88deg) saturate(.75) brightness(1.15)', c: '#1c7a4a' },
   { id: 'p-rot', name: 'Rot', price: 60, f: 'hue-rotate(128deg) saturate(1.1) brightness(1.1)', c: '#b8322b' },
   { id: 'p-lila', name: 'Lila', price: 60, f: 'hue-rotate(38deg) brightness(1.05)', c: '#6d35b5' },

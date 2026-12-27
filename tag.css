@@ -4,7 +4,7 @@
 /* r1 bis r3 sind die Farben der Diagramme. Mit der Landschaft ist „Heute“ immer dunkel (applyTheme setzt .nacht). */
 :root { --r1: var(--feld); --r2: var(--text); --r3: var(--accent); }
 :root.nacht[data-theme="dark"][data-accent] { --bg: #07080c; --card: #10131b; --glass: #0c0e14; --fill: #1c202b; --fill-2: #161a24; --line: #1d212c; --line-2: #333948; --text: #fff; --muted: #9ba3b4; --r1: color-mix(in srgb, var(--feld) 84%, #fff); --r2: #fff; --r3: var(--accent); }
-:root.nacht[data-theme="dark"][data-accent="tinte"] { --feld: #2747ff; --r1: #2747ff; --r3: #8fa4ff; }
+:root.nacht[data-theme="dark"][data-accent="tinte"] { --feld: #1b3fdb; --r1: #4d68ff; --r3: #8fa4ff; }
 
 #view-today:not([hidden]) { animation: none; } #view-today .hw-check.on { background: var(--r1) !important; border-color: var(--r1) !important; color: #fff !important; }
 

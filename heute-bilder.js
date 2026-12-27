@@ -1,15 +1,15 @@
-/* NextClassmate – „Heute“ zum Aussuchen: großes Bild, Bücherregal, Schulhaus und riesige Zahl. Der Satz steht in tag.js, die Berge in landschaft.js.
-   Alle vier bekommen dieselben Angaben aus tagBild() und zeichnen flach wie die Kacheln (bilder.js, Klassen f… und l…). */
+/* NextClassmate – „Heute“ zum Aussuchen: großes Bild, Bücherregal, Schulhaus, riesige Zahl und Nico. Der Satz steht in tag.js, die Berge in landschaft.js.
+   Alle bekommen dieselben Angaben aus tagBild() und zeichnen flach wie die Kacheln (bilder.js, Klassen f… und l…). */
 'use strict';
 
-const TB_ARTEN = ['bild', 'regal', 'haus', 'zahl'];
+const TB_ARTEN = ['bild', 'regal', 'haus', 'zahl', 'nico'];
 const tbArt = () => (TB_ARTEN.includes(state.settings.heuteBild) ? state.settings.heuteBild : '');
 const tbSchmal = () => matchMedia('(max-width: 560px)').matches;
 // Schriftgröße, mit der ein Text in die Breite passt
 const tbPasst = (text, breite, gross) => Math.min(gross, breite / (Math.max(1, String(text).length) * 0.58));
 const tbText = (x, y, s, t, cls, mehr = '') => `<text x="${x}" y="${y}" class="${cls}" style="font-size:${s.toFixed(1)}px" ${mehr}>${escapeHtml(String(t))}</text>`;
 
-/* ---------- Was alle vier zeigen ---------- */
+/* ---------- Was alle zeigen ---------- */
 function tbDaten({ s, tag, offen, rest }) {
   const unterwegs = ['stunde', 'pause', 'gleich'].includes(s.art), dran = tag.findIndex((x) => x.jetzt), an = !unterwegs ? -1 : dran >= 0 ? dran : tag.findIndex((x) => !x.war);
   const d = { art: s.art, tag, an, l: s.art === 'stunde' ? s.l : null, z3: '', p: 1 }, noch = rest && `Noch ${rest.join(' ')}`, [bis, ...wo] = String(s.d || '').split(/\s· /);
@@ -90,7 +90,15 @@ function tbZahl(d) {
   return ['s', el('div', { class: 'tb-oben' }, tbSvg('tb-zahl', b, H, zahl), tbSvg('tb-zahl tb-hoch', b + 146, H, zahl.replaceAll(id, `${id}h`) + dreh), quer), d.tag.length > 0 && reihe];
 }
 
-const TB_BAU = { bild: tbBild, regal: tbRegal, haus: tbHaus, zahl: tbZahl };
+/* ---------- 5: Nico zeigt auf die Stunde, die gerade läuft ---------- */
+function tbNico(d) {
+  const pose = d.art === 'pause' ? 'fokus' : d.an >= 0 ? 'zeigt' : d.art === 'aus' ? 'jubelt' : 'schlaeft';
+  // Die Liste rückt weiter, damit die laufende Stunde immer auf Höhe der Hand steht
+  const liste = d.an >= 0 && el('ol', { class: 'tb-tafel', style: `--an:${d.an}`, 'aria-hidden': 'true' }, d.tag.map((x, i) => el('li', { class: i === d.an ? 'an' : x.war ? 'war' : '', style: `--n:${i}` }, el('time', {}, fmtMinutes(x.a)), el('span', {}, x.n))));
+  return ['g', tbKopf({ ...d, z3: '' }), el('div', { class: `tb-buehne ${liste ? '' : 'allein'}` }, nicoBild(pose, { cls: 'tb-nico', gross: true }), liste)];
+}
+
+const TB_BAU = { bild: tbBild, regal: tbRegal, haus: tbHaus, zahl: tbZahl, nico: tbNico };
 function tbHeute(bild, art, neben) {
   const d = tbDaten(bild), [grund, ...teile] = TB_BAU[art](d);
   return el('div', { class: `hs tb tb-a-${art} tb-${grund}` }, neben && el('p', { class: 'hs-neben' }, neben), twKnopf(true), teile, tbVorlesen(d));
@@ -111,6 +119,7 @@ function twAuf() {
   dlg.append(el('header', {}, el('h2', { id: 'tw-titel' }, 'Wie soll „Heute“ aussehen?'), el('button', { type: 'button', class: 'nc-icon', 'aria-label': 'Schließen', onclick: () => dlg.close() }, uiIcon('x'))),
     el('div', { class: 'tw-liste' }, karte('', 'Satz', 'Dein Tag in einem Satz', el('span', { class: 'tw-bild tw-satz', 'aria-hidden': 'true' }, el('span', {}, el('s', {}, 'Bio'), ', ', el('b', {}, 'Mathe'), ' und Kunst.'))),
       karte('bild', 'Großes Bild', 'Jedes Fach hat seine Zeichnung', mini('bild')), karte('regal', 'Bücherregal', 'Jede Stunde ist ein Buch', mini('regal')), karte('haus', 'Schulhaus', 'Jede Stunde ist ein Fenster', mini('haus')), karte('zahl', 'Riesige Zahl', 'Die Minuten laufen leer', mini('zahl')),
+      karte('nico', 'Nico', 'Er zeigt auf deine Stunde', el('span', { class: 'tw-bild tw-nico', 'aria-hidden': 'true' }, nicoBild('zeigt'))),
       land && karte('land', 'Berge', 'Jeder Test ist ein Berg', el('span', { class: 'tw-bild tw-land', 'aria-hidden': 'true' }), hatPremium() ? null : () => { dlg.close(); lsVorschau(); })));
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); dlg.addEventListener('close', () => dlg.remove());
   document.body.append(dlg); dlg.showModal();

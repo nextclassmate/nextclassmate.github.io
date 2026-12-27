@@ -1,4 +1,5 @@
 /* NextClassmate – Nico, der Dachs: ein Bild je Haltung (img/nico) und sein Pullover in Wunschfarbe.
+   Vier Haltungen gibt es für „Heute“ (heute-bilder.js) auch größer in img/nico/gross.
    Der Pullover liegt als eigenes Bild darüber, deshalb reicht ein Farbfilter und Fell und Augen bleiben, wie sie sind. */
 'use strict';
 const NICO_GROESSE = { kopf: [358, 300], hallo: [351, 520], zeigt: [428, 520], jubelt: [416, 520], daumen: [287, 520], liest: [287, 520], denkt: [292, 520], fokus: [294, 520], schlaeft: [286, 520] };
@@ -12,8 +13,8 @@ const NICO_PULLI = [
 ];
 const nicoPulli = () => NICO_PULLI.find((x) => x.id === (typeof state !== 'undefined' && state?.rewards?.flixWear?.pulli)) || NICO_PULLI[0];
 const nicoSrc = (pose, pulli) => `img/nico/${pose}${pulli ? '-p' : ''}.webp`;
-function nicoBild(pose, { cls = '', alt = '', pulli = nicoPulli() } = {}) {
-  const [w, h] = NICO_GROESSE[pose], bild = (p) => el('img', { src: nicoSrc(pose, p), alt: p ? '' : alt, width: w, height: h, decoding: 'async', draggable: 'false' });
+function nicoBild(pose, { cls = '', alt = '', pulli = nicoPulli(), gross = false } = {}) {
+  const [w, h] = NICO_GROESSE[pose], bild = (p) => el('img', { src: gross ? nicoSrc(pose, p).replace('nico/', 'nico/gross/') : nicoSrc(pose, p), alt: p ? '' : alt, width: w, height: h, decoding: 'async', draggable: 'false' });
   const box = el('span', { class: `nico ${cls}`, 'data-pose': pose }, bild(false));
   if (pulli.f && pose !== 'kopf') { const p = bild(true); p.className = 'nico-p'; p.style.filter = pulli.f; box.append(p); }
   return box;

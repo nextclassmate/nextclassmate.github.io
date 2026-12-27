@@ -738,6 +738,79 @@ Zwei Bedingungen: Es gibt **polare Bindungen**, *und* die Ladungsschwerpunkte fa
 - Oktettregel :: Atome erreichen durch Bindungen acht Außenelektronen
 - Bedingung für einen Dipol :: Polare Bindungen, deren Wirkung sich nicht aufhebt
 
+# Kalk: vom Gebirge bis zum Wasserkocher
+id: kalkkreislauf
+bereich: Stoffe und Teilchen
+stufe: 7-11
+kurz: Tropfsteine, hartes Wasser und Mörtel haben dieselbe Chemie: technischer und natürlicher Kalkkreislauf.
+suche: Chemie, Kalk, Kalkkreislauf, Calciumcarbonat, Branntkalk, Löschkalk, Mörtel, Tropfstein, Wasserhärte, Kesselstein, Hydrogencarbonat, Marmor, Zement
+verwandt: chemie/salze, chemie/wasser, chemie/saeuren-basen-ph, geo/fluss-verwitterung
+
+Marmor, Eierschale, Muschel und der Belag im Wasserkocher sind chemisch fast dasselbe: **Calciumcarbonat** $\ce{CaCO3}$.
+
+## Der technische Kreislauf
+
+1. **Brennen** bei etwa 900 bis 1000 °C: $\ce{CaCO3 -> CaO + CO2}$. Es entsteht **Branntkalk**.
+2. **Löschen** mit Wasser: $\ce{CaO + H2O -> Ca(OH)2}$. Es entsteht **Löschkalk**, dabei wird es sehr heiß.
+3. **Abbinden:** Kalkmörtel aus Löschkalk, Sand und Wasser nimmt Kohlenstoffdioxid aus der Luft auf: $\ce{Ca(OH)2 + CO2 -> CaCO3 + H2O}$
+
+Am Ende ist wieder Kalk da, jetzt aber hält er Steine zusammen.
+
+> Fehler: Mörtel wird nicht einfach durch Trocknen fest. Er braucht Kohlenstoffdioxid. Im luftdichten Beutel härtet Kalkmörtel nicht aus.
+
+Lösch- und Branntkalk sind **ätzend**, besonders gefährlich für die Augen.
+
+## Der natürliche Kreislauf
+
+Regenwasser nimmt Kohlenstoffdioxid auf und löst Kalk als **Calciumhydrogencarbonat**:
+
+$$ \ce{CaCO3 + CO2 + H2O <=> Ca(HCO3)2} $$
+
+In einer Höhle entweicht $\ce{CO2}$ aus dem Wasser. Die Reaktion läuft rückwärts, Kalk scheidet sich ab: **Tropfsteine**. Von der Decke hängen **Stalaktiten**, vom Boden wachsen **Stalagmiten**.
+
+## Hartes Wasser
+
+Wasser mit vielen Calcium- und Magnesium-Ionen heißt **hart**.
+
+| | Hartes Wasser | Weiches Wasser |
+|---|---|---|
+| Woher | Kalkgestein | Granit, Sandstein, Regen |
+| Beim Erhitzen | **Kesselstein** | kaum Belag |
+| Mit Seife | Kalkseife, wenig Schaum | viel Schaum |
+
+Beim Kochen entweicht $\ce{CO2}$, deshalb fällt Kalk aus. Mit Essig oder Citronensäure löst man ihn wieder:
+
+$$ \ce{CaCO3 + 2 H+ -> Ca^2+ + H2O + CO2} $$
+
+> Tipp: Citronensäure kalt anwenden. Heiß kann sie mit Calcium schwer lösliches Calciumcitrat bilden.
+
+## Kalk und Klima
+
+Beim Brennen von Kalk für **Zement** wird $\ce{CO2}$ aus dem Stein selbst frei, zusätzlich zum Brennstoff. Deshalb verursacht die Zementherstellung einen beträchtlichen Teil der weltweiten Emissionen.
+
+## Aufgaben
+? Welche Formel hat Kalk?
+! $\ce{CaCO3}$, Calciumcarbonat
+? Ordne zu: Brennen, Löschen, Abbinden. a) $\ce{CO2}$ wird aufgenommen b) $\ce{CO2}$ wird frei c) Wasser wird aufgenommen
+! a) Abbinden b) Brennen c) Löschen
+? Warum schäumt Kalk mit Essig?
+! Die Säure reagiert mit dem Carbonat, es entsteht gasförmiges Kohlenstoffdioxid.
+? Erkläre, wie ein Tropfstein wächst.
+! Kalkhaltiges Wasser tropft in der Höhle, $\ce{CO2}$ entweicht, das Gleichgewicht verschiebt sich zum Kalk, der sich ablagert.
+? Wie viel Kohlenstoffdioxid entsteht beim Brennen von 100 kg reinem Kalk ($M = 100$ und $44\,\frac{\text g}{\text{mol}}$)?
+! 1000 mol Kalk geben 1000 mol $\ce{CO2}$, das sind 44 kg.
+? Eine Marmorstatue zerfällt an einer Straße schneller als im Museum. Warum?
+! Saurer Regen und Luftschadstoffe reagieren mit dem Calciumcarbonat und lösen es auf.
+
+## Karten
+- Calciumcarbonat :: Kalk, CaCO₃
+- Branntkalk :: Calciumoxid, CaO
+- Löschkalk :: Calciumhydroxid, Ca(OH)₂
+- Abbinden :: Löschkalk wird mit CO₂ aus der Luft wieder zu Kalk
+- Hartes Wasser :: Enthält viele Calcium- und Magnesium-Ionen
+- Stalaktit :: Tropfstein, der von der Decke hängt
+- Kesselstein :: Kalkbelag durch Erhitzen von hartem Wasser
+
 # Feuer, Verbrennung und Löschen
 id: verbrennung
 bereich: Chemische Reaktionen
@@ -1050,6 +1123,83 @@ Im Hochofen wird Eisenoxid durch Kohlenstoffmonoxid reduziert: $\ce{Fe2O3 + 3CO 
 - Oxidationszahl von Sauerstoff :: Meist −II, in Peroxiden −I
 - Oxidationszahl von Mn in MnO₄⁻ :: +VII
 - Womit gleicht man die Ladung in saurer Lösung aus? :: Mit $\ce{H+}$, danach die Atome mit $\ce{H2O}$
+
+# Stoffe nachweisen
+id: nachweisreaktionen
+bereich: Chemische Reaktionen
+stufe: 7-11
+kurz: Sauerstoff, Wasserstoff, Kohlenstoffdioxid, Ionen, Stärke und Zucker sicher erkennen, mit allen Farben.
+suche: Chemie, Nachweis, Glimmspanprobe, Knallgasprobe, Kalkwasser, Flammenfärbung, Silbernitrat, Bariumchlorid, Iodprobe, Fehling, Bromwasser, Analyse
+verwandt: chemie/luft-und-gase, chemie/salze, chemie/naturstoffe, chemie/saeuren-basen-ph
+
+Welches Gas ist im Reagenzglas? Welches Salz liegt in der Schale? Ein Nachweis ist eine Reaktion, die nur bei einem bestimmten Stoff etwas Typisches zeigt.
+
+## Gase
+
+| Gas | Probe | Beobachtung |
+|---|---|---|
+| Sauerstoff | Glimmspanprobe | glühender Span flammt auf |
+| Wasserstoff | Knallgasprobe | Ploppen oder Pfeifen an der Flamme |
+| Kohlenstoffdioxid | in Kalkwasser leiten | milchige Trübung |
+| Ammoniak | feuchtes Indikatorpapier | wird blau |
+
+$$ \ce{Ca(OH)2 + CO2 -> CaCO3 v + H2O} $$
+
+## Ionen in Salzen
+
+| Ion | Reagenz | Ergebnis |
+|---|---|---|
+| Chlorid $\ce{Cl-}$ | Silbernitrat, angesäuert mit Salpetersäure | weißer Niederschlag |
+| Bromid $\ce{Br-}$ | Silbernitrat | gelblich weißer Niederschlag |
+| Iodid $\ce{I-}$ | Silbernitrat | gelber Niederschlag |
+| Sulfat $\ce{SO4^2-}$ | Bariumchlorid, angesäuert mit Salzsäure | weißer Niederschlag |
+| Carbonat $\ce{CO3^2-}$ | Salzsäure | schäumt, Gas trübt Kalkwasser |
+
+$$ \ce{Ag+ + Cl- -> AgCl v} $$
+
+**Flammenfärbung:** Lithium rot, Natrium gelb, Kalium violett, Calcium orangerot, Barium grün, Kupfer grün bis blaugrün.
+
+> Tipp: Schon Spuren von Natrium überdecken alles gelb. Durch ein blaues Cobaltglas siehst du das Violett von Kalium.
+
+## Organische Stoffe
+
+- **Stärke:** Iodlösung wird tief blauviolett
+- **Glucose:** Fehling-Probe, beim Erwärmen ziegelroter Niederschlag
+- **C=C-Doppelbindung:** Bromwasser entfärbt sich
+- **Eiweiß:** Biuret-Probe, violett
+- **Wasser:** weißes Kupfersulfat wird blau
+
+## Sauber arbeiten
+
+Führe eine **Blindprobe** (ohne den Stoff) und eine **Vergleichsprobe** (sicher mit dem Stoff) durch. Nur so weißt du, ob das Reagenz funktioniert und die Farbe wirklich vom Stoff kommt.
+
+> Fehler: Aus „Kerze geht aus“ auf Kohlenstoffdioxid schließen. In Stickstoff erlischt sie auch. Erst die Trübung von Kalkwasser zeigt $\ce{CO2}$.
+
+Diese Versuche gehören in den Unterricht, nicht nach Hause. Trage immer eine Schutzbrille. Silbernitrat macht Flecken auf der Haut, Bariumsalze sind giftig.
+
+## Aufgaben
+? Wie weist man Sauerstoff nach?
+! Mit der Glimmspanprobe. Ein glühender Holzspan flammt auf.
+? Mineralwasser wird erwärmt, das Gas trübt Kalkwasser. Welches Gas ist es?
+! Kohlenstoffdioxid
+? Kartoffel, Traubenzucker, Mehl, Apfel: Wo wird Iodlösung dunkel?
+! Bei Kartoffel und Mehl sicher. Bei unreifen Äpfeln leicht, bei Traubenzucker nicht.
+? Eine Salzlösung gibt mit Silbernitrat einen gelben Niederschlag, die Flamme ist violett. Welches Salz ist es?
+! Kaliumiodid $\ce{KI}$
+? Warum säuert man beim Chloridnachweis mit Salpetersäure an und nicht mit Salzsäure?
+! Salzsäure enthält selbst Chlorid und würde immer einen Niederschlag geben. Die Säure soll störende Carbonate entfernen.
+? Schreibe die Ionengleichung für den Sulfatnachweis auf.
+! $\ce{Ba^2+ + SO4^2- -> BaSO4 v}$
+
+## Karten
+- Glimmspanprobe :: Nachweis für Sauerstoff
+- Knallgasprobe :: Nachweis für Wasserstoff
+- Kalkwasser wird trüb :: Kohlenstoffdioxid
+- Iodlösung wird blauviolett :: Stärke
+- Fehling, ziegelrot :: Reduzierende Zucker wie Glucose
+- Weißer Niederschlag mit Silbernitrat :: Chlorid
+- Flamme gelb :: Natrium
+- Blindprobe :: Versuch ohne den gesuchten Stoff zum Vergleich
 
 # Säuren, Basen und pH-Wert
 id: saeuren-basen-ph
@@ -1389,6 +1539,71 @@ Ein Katalysator eröffnet einen anderen Reaktionsweg mit niedrigerer Aktivierung
 - Katalysator :: Senkt die Aktivierungsenergie und liegt am Ende unverändert vor
 - Was ändert ein Katalysator nicht? :: Reaktionsenthalpie und Lage des Gleichgewichts
 - Warum reagiert Pulver schneller? :: Größere Oberfläche, mehr Stöße pro Zeit
+
+# Ammoniak und Dünger
+id: ammoniak-duenger
+bereich: Gleichgewicht und Geschwindigkeit
+stufe: 9-13
+kurz: Das Haber-Bosch-Verfahren, seine Bedingungen als Kompromiss und warum Dünger Segen und Problem ist.
+suche: Chemie, Haber-Bosch-Verfahren, Ammoniak, Ammoniaksynthese, Dünger, Mineraldünger, Nitrat, Stickstoff, Le Chatelier, Katalysator, Fritz Haber, Giftgas, NPK
+verwandt: chemie/chemisches-gleichgewicht, chemie/reaktionsgeschwindigkeit, bio/gewaesser, geo/landwirtschaft
+
+Die Luft besteht zu 78 % aus Stickstoff. Pflanzen brauchen ihn dringend und können ihn doch nicht direkt nutzen. Dieses Problem löste die Chemie vor gut hundert Jahren, mit guten und schlimmen Folgen.
+
+## Die Reaktion
+
+$$ \ce{N2 + 3 H2 <=> 2 NH3} \qquad \Delta H = -92\,\text{kJ/mol} $$
+
+Die Dreifachbindung im Stickstoff ist sehr fest. Deshalb reagiert er ohne Hilfe kaum.
+
+## Ein Kompromiss
+
+| Bedingung | Für viel Ammoniak | Für eine schnelle Reaktion | In der Technik |
+|---|---|---|---|
+| Temperatur | niedrig (exotherm) | hoch | etwa 400 bis 500 °C |
+| Druck | hoch (4 Teilchen werden 2) | hoch | etwa 150 bis 300 bar |
+| Katalysator | kein Einfluss auf die Lage | wichtig | Eisen mit Zusätzen |
+
+Pro Durchgang reagiert nur ein kleiner Teil. Ammoniak wird durch Abkühlen flüssig und entfernt, der Rest läuft im **Kreislauf** zurück.
+
+> Merke: Der Katalysator verschiebt das Gleichgewicht **nicht**. Er sorgt nur dafür, dass es schneller erreicht wird.
+
+## Vom Ammoniak zum Dünger
+
+Aus Ammoniak wird über das **Ostwald-Verfahren** Salpetersäure, daraus Ammoniumnitrat. Volldünger heißen **NPK**: Stickstoff, Phosphor, Kalium.
+
+**Gesetz vom Minimum:** Das Wachstum richtet sich nach dem Stoff, der am knappsten ist. Mehr von allem anderen hilft nicht.
+
+## Segen und Problem
+
+- **Ernährung:** Ein großer Teil der Menschheit isst Nahrung, die ohne künstlichen Stickstoffdünger nicht gewachsen wäre.
+- **Wasser:** Nicht genutztes **Nitrat** gelangt ins Grundwasser und in Seen.
+- **Klima:** Wasserstoff kommt bisher meist aus Erdgas, dabei entsteht $\ce{CO2}$. Aus gedüngten Böden entweicht Lachgas.
+- **Krieg:** Mit Ammoniak stellte Deutschland im Ersten Weltkrieg auch Sprengstoff her. Fritz Haber leitete außerdem den Einsatz von Giftgas. 1919 erhielt er den Nobelpreis für 1918.
+
+> Fehler: „Viel hilft viel.“ Überdüngte Pflanzen werden anfälliger, und der Überschuss belastet Wasser und Klima.
+
+## Aufgaben
+? Stelle die Gleichung der Ammoniaksynthese auf.
+! $\ce{N2 + 3 H2 <=> 2 NH3}$
+? Warum fördert hoher Druck die Bildung von Ammoniak?
+! Links stehen vier, rechts zwei Gasteilchen. Das System weicht dem Druck aus, indem es zur Seite mit weniger Teilchen geht.
+? Warum arbeitet man nicht bei 100 °C, obwohl die Ausbeute im Gleichgewicht höher wäre?
+! Die Reaktion wäre viel zu langsam.
+? Wie viel Ammoniak entsteht höchstens aus 28 g Stickstoff ($M(\ce{NH3}) = 17\,\frac{\text g}{\text{mol}}$)?
+! 28 g sind 1 mol $\ce{N2}$, daraus werden 2 mol, also 34 g.
+? Einem Feld fehlt Kalium. Der Landwirt gibt mehr Stickstoff. Was passiert?
+! Nach dem Gesetz vom Minimum wächst die Pflanze kaum besser, der Stickstoff wird teilweise ausgewaschen.
+? Beurteile Fritz Haber in fünf Sätzen.
+! Mögliche Punkte: Seine Synthese ermöglicht Dünger und damit Nahrung für Milliarden. Zugleich half sie bei der Sprengstoffherstellung. Er trieb den Giftgaskrieg aktiv voran. Als Mensch jüdischer Herkunft musste er 1933 seine Stelle aufgeben. Forschende tragen Verantwortung für die Verwendung, die sie selbst fördern.
+
+## Karten
+- Haber-Bosch-Verfahren :: Ammoniak aus Stickstoff und Wasserstoff
+- Katalysator der Ammoniaksynthese :: Eisen
+- NPK :: Stickstoff, Phosphor, Kalium
+- Gesetz vom Minimum :: Der knappste Nährstoff begrenzt das Wachstum
+- Ostwald-Verfahren :: Salpetersäure aus Ammoniak
+- Warum hoher Druck? :: Aus vier Gasteilchen werden zwei
 
 # Energetik: Enthalpie, Entropie, Gibbs-Energie
 id: energetik-enthalpie
@@ -2101,3 +2316,212 @@ Bausteine sind rund 20 **Aminosäuren**. Jede hat eine Aminogruppe $\ce{-NH2}$, 
 - Nachweis von Stärke :: Iodlösung färbt sich blauschwarz
 - Nachweis von Protein :: Biuretprobe, violett
 - Chirales C-Atom :: Trägt vier verschiedene Reste
+
+# Aromaten: das Benzol und seine Verwandten
+id: aromaten
+bereich: Organische Chemie
+stufe: 11-13
+kurz: Warum Benzol so stabil ist, was Mesomerie bedeutet und wie die elektrophile Substitution abläuft.
+suche: Chemie, Aromaten, Benzol, Benzen, Mesomerie, Kekulé, delokalisiert, Hückel, elektrophile Substitution, Toluol, Phenol, Anilin, Nitrierung
+verwandt: chemie/kohlenwasserstoffe, chemie/farbstoffe, chemie/funktionelle-gruppen, chemie/kunststoffe
+
+Benzol hat die Formel $\ce{C6H6}$. Auf dem Papier sieht es nach drei Doppelbindungen aus. Trotzdem entfärbt es Bromwasser nicht. Warum?
+
+## Ein besonderer Ring
+
+Alle sechs C-Atome liegen in einer Ebene, alle C-C-Bindungen sind **gleich lang** (139 pm). Das liegt zwischen Einfachbindung (154 pm) und Doppelbindung (134 pm).
+
+Sechs Elektronen gehören keinem festen Paar, sie sind über den Ring verteilt: **delokalisiert**. Keine Zeichnung mit festen Doppelbindungen beschreibt das richtig. Man zeichnet zwei **Grenzformeln** mit dem Pfeil ↔ oder einen Kreis im Sechseck. Das heißt **Mesomerie**.
+
+> Fehler: Das Molekül springt **nicht** zwischen den Grenzformeln hin und her. Der wahre Zustand liegt immer dazwischen.
+
+**Mesomerieenergie:** Bei der Hydrierung von Benzol werden 208 kJ/mol frei. Für drei einzelne Doppelbindungen würde man $3 \cdot 120 = 360$ kJ/mol erwarten. Benzol ist also rund 150 kJ/mol stabiler.
+
+## Wann ist etwas aromatisch?
+
+- ringförmig und eben
+- durchgehend konjugiert
+- **Hückel-Regel:** $4n + 2$ delokalisierte Elektronen, also 2, 6, 10 …
+
+## Die elektrophile Substitution
+
+Eine Addition würde das stabile System zerstören. Darum wird lieber ein H-Atom **ersetzt**.
+
+$$ \ce{C6H6 + Br2 ->[FeBr3] C6H5Br + HBr} $$
+
+1. Der Katalysator polarisiert $\ce{Br2}$, es entsteht ein starkes **Elektrophil**.
+2. Es greift den Ring an, ein positiv geladenes Zwischenprodukt entsteht.
+3. Ein Proton wird abgespalten, der Ring ist wieder aromatisch.
+
+> Merke: **KKK**: Kälte, Katalysator, Kern. **SSS**: Sonne, Siedehitze, Seitenkette. So reagiert Toluol mit Brom am Ring oder an der Methylgruppe.
+
+## Bekannte Aromaten
+
+| Name | Gruppe am Ring | Bedeutung |
+|---|---|---|
+| Toluol | $\ce{-CH3}$ | Lösemittel |
+| Phenol | $\ce{-OH}$ | Kunststoffe, schwach sauer |
+| Anilin | $\ce{-NH2}$ | Farbstoffe |
+| Styrol | $\ce{-CH=CH2}$ | Polystyrol |
+
+Benzol ist **krebserregend**. In der Schule wird damit nicht gearbeitet, im Benzin ist der Anteil begrenzt.
+
+## Aufgaben
+? Welche Summenformel hat Benzol?
+! $\ce{C6H6}$
+? Welche Beobachtung spricht gegen drei feste Doppelbindungen?
+! Alle C-C-Bindungen sind gleich lang, und Benzol entfärbt Bromwasser nicht.
+? Berechne die Mesomerieenergie, wenn Cyclohexen bei der Hydrierung 120 kJ/mol und Benzol 208 kJ/mol abgibt.
+! $3 \cdot 120 - 208 = 152$ kJ/mol
+? Prüfe mit der Hückel-Regel: Cyclobutadien hat 4 delokalisierte Elektronen. Aromatisch?
+! Nein. $4n + 2 = 4$ hat keine ganzzahlige Lösung.
+? Toluol und Brom bei Sonnenlicht und Hitze: Wo wird substituiert?
+! An der Seitenkette, also der Methylgruppe (SSS).
+? Warum ist Phenol saurer als Ethanol?
+! Nach Abgabe des Protons verteilt sich die negative Ladung des Phenolat-Ions durch Mesomerie auf den Ring und wird stabilisiert.
+
+## Karten
+- Benzol :: C₆H₆, ebener Ring mit delokalisierten Elektronen
+- Mesomerie :: Der wahre Zustand liegt zwischen den Grenzformeln
+- Hückel-Regel :: 4n + 2 delokalisierte Elektronen
+- Typische Reaktion der Aromaten :: Elektrophile Substitution
+- KKK :: Kälte, Katalysator, Kern
+- SSS :: Sonne, Siedehitze, Seitenkette
+- Phenol :: Benzolring mit OH-Gruppe
+
+# Fette und Öle
+id: fette
+bereich: Organische Chemie
+stufe: 9-12
+kurz: Aufbau aus Glycerin und Fettsäuren, warum Öl flüssig ist und was Omega-3, Verseifung und Iodzahl bedeuten.
+suche: Chemie, Fette, Öle, Triglycerid, Glycerin, Fettsäuren, gesättigt, ungesättigt, Omega-3, Fetthärtung, Transfette, Verseifung, Iodzahl, Margarine, Biodiesel
+verwandt: chemie/seifen-tenside, chemie/alkohole-carbonsaeuren, chemie/naturstoffe, ernaehrung/naehrstoffe
+
+Butter ist im Kühlschrank fest, Olivenöl kaum. Beide sind Fette. Der Unterschied steckt in einer kleinen Biegung im Molekül.
+
+## Aufbau
+
+Ein Fett ist ein **Ester** aus dem dreiwertigen Alkohol **Glycerin** und drei **Fettsäuren**. Darum heißt es auch **Triglycerid**. Bei der Bildung werden drei Wassermoleküle frei.
+
+| Fettsäure | Formel | C=C | Vorkommen |
+|---|---|---|---|
+| Palmitinsäure | $\ce{C15H31COOH}$ | 0 | Palmöl, Butter |
+| Stearinsäure | $\ce{C17H35COOH}$ | 0 | Kakaobutter, Talg |
+| Ölsäure | $\ce{C17H33COOH}$ | 1 | Olivenöl |
+| Linolsäure | $\ce{C17H31COOH}$ | 2 | Sonnenblumenöl |
+| Linolensäure | $\ce{C17H29COOH}$ | 3 | Leinöl |
+
+## Fest oder flüssig?
+
+**Gesättigte** Fettsäuren sind gerade Ketten. Sie liegen dicht aneinander, die Van-der-Waals-Kräfte wirken gut, die Schmelztemperatur ist hoch. **Ungesättigte** haben durch die (Z)-Doppelbindung einen **Knick**. Sie passen schlechter zusammen, das Fett bleibt flüssig.
+
+> Merke: Je mehr Doppelbindungen, desto niedriger die Schmelztemperatur.
+
+## Reaktionen
+
+- **Fetthärtung:** Wasserstoff wird an die Doppelbindungen addiert, aus Öl wird streichfähiges Fett. Bei unvollständiger Härtung entstehen **Transfettsäuren**, die ungünstig für Herz und Gefäße sind.
+- **Verseifung:** Mit Natronlauge entstehen Glycerin und Seife.
+- **Umesterung:** Mit Methanol entsteht **Biodiesel**.
+- **Ranzig werden:** Sauerstoff greift Doppelbindungen an, Fettsäuren werden abgespalten.
+
+Die **Iodzahl** gibt an, wie viel Gramm Iod 100 g Fett binden. Sie ist umso größer, je mehr Doppelbindungen da sind.
+
+> Fehler: Brennendes Fett mit Wasser löschen. Das Wasser sinkt, verdampft schlagartig und schleudert brennendes Fett hoch. Richtig: Deckel drauf, Herd aus.
+
+## Aufgaben
+? Aus welchen Bausteinen besteht ein Fett?
+! Aus Glycerin und drei Fettsäuren.
+? Gesättigt oder ungesättigt? a) $\ce{C15H31COOH}$ b) $\ce{C17H31COOH}$
+! a) gesättigt b) ungesättigt. Gesättigte haben die Form $\ce{C_nH_{2n+1}COOH}$.
+? Warum ist Leinöl bei 0 °C noch flüssig?
+! Es enthält viele mehrfach ungesättigte Fettsäuren. Die geknickten Ketten lagern sich schlecht aneinander.
+? Fett löst sich in Benzin, aber nicht in Wasser. Erkläre.
+! Die langen Kohlenwasserstoffketten sind unpolar. Ähnliches löst sich in Ähnlichem, Wasser ist polar.
+? Fett A hat die Iodzahl 85, Fett B 180. Welches ist wohl Olivenöl, welches Leinöl?
+! A Olivenöl, B Leinöl. B hat mehr Doppelbindungen.
+? Wie viele Moleküle Natriumhydroxid braucht man, um ein Molekül Fett zu verseifen?
+! Drei, eines für jede Esterbindung.
+
+## Karten
+- Triglycerid :: Ester aus Glycerin und drei Fettsäuren
+- Ungesättigte Fettsäure :: Enthält mindestens eine C=C-Doppelbindung
+- Warum sind Öle flüssig? :: Geknickte Ketten, schwächere Anziehung
+- Fetthärtung :: Addition von Wasserstoff an Doppelbindungen
+- Verseifung :: Fett und Lauge werden zu Seife und Glycerin
+- Iodzahl :: Maß für die Zahl der Doppelbindungen
+- Fettbrand löschen :: Mit Deckel ersticken, nie mit Wasser
+
+# Farbstoffe: warum Stoffe farbig sind
+id: farbstoffe
+bereich: Organische Chemie
+stufe: 11-13
+kurz: Lichtabsorption, Chromophor und Komplementärfarbe, dazu Azofarbstoffe, Indigo und wie Farbe auf Stoff hält.
+suche: Chemie, Farbstoffe, Chromophor, Absorption, Komplementärfarbe, Azofarbstoff, Indigo, Küpenfärbung, auxochrom, konjugiert, Jeans, Indikator, Azokupplung
+verwandt: chemie/aromaten, physik/farben-spektrum, chemie/redoxreaktionen, kunst/farbenlehre
+
+Eine Jeans ist blau, weil sie etwas verschluckt: nämlich das orange Licht.
+
+## Farbe durch Weglassen
+
+Weißes Licht enthält alle Farben von etwa 400 bis 750 nm. Absorbiert ein Stoff einen Teil, sehen wir die **Komplementärfarbe** des absorbierten Lichts.
+
+| Absorbiert (nm, ungefähr) | Absorbierte Farbe | Wir sehen |
+|---|---|---|
+| 400 bis 440 | violett | gelbgrün |
+| 440 bis 490 | blau | gelb bis orange |
+| 490 bis 560 | grün | rot bis purpur |
+| 580 bis 620 | orange | blau |
+
+> Merke: Je kleiner der Energieabstand zwischen den Elektronenzuständen, desto **langwelliger** ist das absorbierte Licht: $E = \frac{h \cdot c}{\lambda}$.
+
+## Was ein Farbstoffmolekül braucht
+
+- **Chromophor:** ein großes System **konjugierter** Doppelbindungen. Je ausgedehnter, desto langwelliger die Absorption.
+- **Auxochrome** wie $\ce{-NH2}$ oder $\ce{-OH}$: schieben Elektronen ins System (+M-Effekt).
+- **Antiauxochrome** wie $\ce{-NO2}$: ziehen Elektronen ab (−M-Effekt).
+
+Zusammen verschieben sie die Absorption zu größeren Wellenlängen (**bathochrom**).
+
+> Beispiel: β-Carotin hat elf konjugierte Doppelbindungen, absorbiert blaues Licht und macht Möhren orange.
+
+## Azofarbstoffe
+
+Sie enthalten die Gruppe $\ce{-N=N-}$ und sind die größte Gruppe künstlicher Farbstoffe. Herstellung in zwei Schritten:
+
+1. **Diazotierung** eines aromatischen Amins mit Nitrit und Säure bei etwa 0 bis 5 °C
+2. **Azokupplung** mit einem zweiten Aromaten
+
+Manche Azofarbstoffe können krebserregende Amine abspalten. Solche sind in der EU für Kleidung verboten. Der Indikator Methylorange ist auch ein Azofarbstoff.
+
+## Wie Farbe auf Stoff hält
+
+| Verfahren | Bindung an die Faser |
+|---|---|
+| Direktfärbung | Wasserstoffbrücken, Van-der-Waals-Kräfte |
+| Reaktivfärbung | feste Atombindung, sehr waschecht |
+| **Küpenfärbung** (Indigo) | Farbstoff wird unlöslich in der Faser eingeschlossen |
+
+Indigo löst sich nicht in Wasser. Durch **Reduktion** entsteht das lösliche, gelbliche Leukoindigo. An der Luft wird es zu Blau **oxidiert**.
+
+## Aufgaben
+? Ein Stoff absorbiert grünes Licht. Welche Farbe siehst du?
+! Rot bis purpur.
+? Was ist ein Chromophor?
+! Der Teil des Moleküls mit konjugierten Doppelbindungen, der sichtbares Licht absorbiert.
+? Warum ist Benzol farblos, Azobenzol aber orange?
+! Das konjugierte System von Azobenzol ist viel größer. Es absorbiert sichtbares statt nur ultraviolettes Licht.
+? Warum verblassen Jeans an Knien und Nähten?
+! Indigo sitzt als unlöslicher Stoff in den äußeren Schichten der Faser und ist nicht fest gebunden. Durch Reibung geht er ab.
+? Ein Molekül absorbiert bei 450 nm. Eine Aminogruppe wird eingeführt, danach bei 500 nm. Wie heißt der Effekt, wie ändert sich die Farbe?
+! Bathochromer Effekt, von gelb bis orange zu rot.
+? Berechne die Energie eines Photons mit 600 nm ($h = 6{,}63 \cdot 10^{-34}$ Js, $c = 3{,}0 \cdot 10^8\,\frac{\text m}{\text s}$).
+! $E = \frac{6{,}63 \cdot 10^{-34} \cdot 3{,}0 \cdot 10^8}{6{,}0 \cdot 10^{-7}} \approx 3{,}3 \cdot 10^{-19}$ J
+
+## Karten
+- Komplementärfarbe :: Farbe, die nach der Absorption übrig bleibt
+- Chromophor :: Farbgebendes System konjugierter Doppelbindungen
+- Azogruppe :: −N=N−
+- Bathochromer Effekt :: Verschiebung zu größeren Wellenlängen
+- Küpenfärbung :: Reduzieren, aufziehen, an der Luft oxidieren
+- Farbstoff der Jeans :: Indigo
+- Azokupplung :: Diazoniumsalz reagiert mit einem Aromaten

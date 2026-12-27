@@ -1212,6 +1212,70 @@ Präpositionen rücken im normalen Englisch ans Ende: *the people I work **with*
 - Nachdem er gegessen hatte, ging er. (Partizip) :: *Having eaten, he left.*
 - Dangling participle :: Partizip, das sich nicht auf das Subjekt des Hauptsatzes bezieht. Ein Fehler.
 
+# Präpositionen: in, on, at und Co.
+id: prepositions
+bereich: Grammatik
+stufe: 5-9
+kurz: Zeit und Ort richtig ausdrücken, by und until unterscheiden und feste Verbindungen lernen.
+suche: Englisch, prepositions, Präpositionen, in on at, by until, since for, during, preposition of time, preposition of place, depend on, good at, interested in
+verwandt: englisch/phrasal-verbs, englisch/word-order, englisch/simple-past-present-perfect
+
+Am Montag, am Morgen, am Bahnhof: Im Deutschen dreimal *am*, im Englischen *on Monday, in the morning, at the station*. Hier hilft ein Bild.
+
+## Vom Großen zum Kleinen
+
+| | Zeit | Ort |
+|---|---|---|
+| **in** (groß, drinnen) | *in 2026, in May, in summer, in the morning* | *in Germany, in the room* |
+| **on** (Tag, Fläche) | *on Monday, on 3 May* | *on the wall, on the bus* |
+| **at** (Punkt) | *at six, at night, at Christmas* | *at the door, at the station, at school* |
+
+> Merke: *in the morning, in the evening*, aber **at night**. Und *on Monday morning*, weil der Tag gewinnt.
+
+**Ohne Präposition:** vor *last, next, this, every*: *next week*, nicht *in the next week*.
+
+## Verwechslungsgefahr
+
+| Paar | Unterschied | Beispiel |
+|---|---|---|
+| by / until | bis spätestens / die ganze Zeit bis | *Finish it by Friday. I'll wait until Friday.* |
+| for / since | Dauer / Startpunkt | *for two years / since 2024* |
+| during / while | + Nomen / + Satz | *during the film / while we were watching* |
+| between / among | zwei / mehrere | *between you and me / among friends* |
+| in / into | wo / wohin | *in the pool / jump into the pool* |
+
+## Feste Verbindungen
+
+good **at**, interested **in**, afraid **of**, proud **of**, famous **for**, different **from**, married **to**, depend **on**, wait **for**, listen **to**, look forward **to**, think **of** oder **about**
+
+> Tipp: Lerne sie wie Vokabeln mit einem Satz über dich: *I'm good at drawing.*
+
+> Fehler: *by the bus* gibt es nicht. Es heißt *by bus, by car, by train*, aber *on foot*.
+
+## Aufgaben
+? Setze ein: *in, on* oder *at*: a) … Sunday b) … half past two c) … July d) … night
+! a) on b) at c) in d) at
+? *by* oder *until*? *You must hand in your essay … Monday.*
+! *by*, denn es geht um den spätesten Zeitpunkt.
+? Verbessere: *I'm interested on music and good in football.*
+! I'm interested **in** music and good **at** football.
+? *during* oder *while*? *He fell asleep … the lesson. He fell asleep … the teacher was talking.*
+! *during the lesson; while the teacher was talking*
+? Übersetze: Ich warte seit zwanzig Minuten auf den Bus.
+! *I have been waiting for the bus for twenty minutes.*
+? Übersetze: Das hängt vom Wetter ab.
+! *It depends on the weather.*
+
+## Karten
+- am Montag :: on Monday
+- in der Nacht :: at night
+- bis spätestens Freitag :: by Friday
+- gut in etwas :: good at
+- zu Fuß :: on foot
+- Angst haben vor :: afraid of
+- verheiratet mit :: married to
+- abhängen von :: depend on
+
 # Emails und Briefe schreiben
 id: emails-letters
 bereich: Schreiben
@@ -1618,6 +1682,72 @@ Kennst du den Namen nicht, beginnst du mit *Dear Sir or Madam* und schließt mit
 - Yours faithfully oder Yours sincerely? :: *faithfully* ohne Namen, *sincerely* mit Namen in der Anrede
 - Drei Wege, ein fehlendes Wort zu umschreiben :: Oberbegriff mit Relativsatz, Gegenteil, Beispiele
 
+# Writing a review
+id: review
+bereich: Schreiben
+stufe: 7-11
+kurz: Film, Buch oder Serie auf Englisch bewerten: Aufbau, starke Adjektive und ein Beispiel ohne Spoiler.
+suche: Englisch, review, film review, book review, Rezension, Filmkritik, spoiler, plot summary, recommend, adjectives, opinion, cast, series
+verwandt: englisch/comment-essay, englisch/adjectives-adverbs, deutsch/film-graphic-novel, theater/auffuehrung-bewerten
+
+*It was good* tells your reader nothing. A review answers one question: is it worth my time?
+
+## Structure
+
+1. **Hook:** a question, a quote, a strong image
+2. **Facts:** title, director or author, year, genre, main actors
+3. **Plot:** two to four sentences in the **simple present**, no spoilers
+4. **Opinion:** two or three points with reasons, for example acting, story, music, message
+5. **Recommendation:** for whom? Maybe stars
+
+## Better words than *good* and *bad*
+
+| Positive | Negative |
+|---|---|
+| gripping (fesselnd) | predictable (vorhersehbar) |
+| moving (bewegend) | far-fetched (weit hergeholt) |
+| hilarious (sehr lustig) | shallow (oberflächlich) |
+| convincing (überzeugend) | overrated (überbewertet) |
+| thought-provoking | confusing |
+
+> Fehler: **boring** oder **bored**? Der Film ist *boring*, du bist *bored*. Genauso *exciting / excited*, *disappointing / disappointed*.
+
+> Merke: Mit starken Adjektiven steht nicht *very*, sondern *absolutely* oder *really*: *absolutely hilarious*.
+
+## Useful phrases
+
+- *The film is set in … / is about … / is based on a novel by …*
+- *The main character is played by …*
+- *What I liked most was … / What bothered me was …*
+- *Although the beginning is slow, …*
+- *I would recommend it to anyone who …*
+
+> Beispiel: *What would you do with one extra hour every night? In the science-fiction drama "Hour 25", sixteen-year-old Mia finds a clock that gives her exactly that. At first she enjoys her secret, but soon time starts to disappear somewhere else. The acting is convincing, especially in the quiet scenes, and the music is haunting. Only the ending feels rushed. I would recommend it to anyone who likes clever stories more than explosions.* (Film erfunden)
+
+## Aufgaben
+? In which tense do you summarise the plot?
+! In the simple present.
+? Choose: *I was (boring / bored) because the story was (predictable / predicted).*
+! *bored, predictable*
+? Replace the weak words: *The film was good and the actor was good too.*
+! For example: *The film was gripping, and the lead actor gave a convincing performance.*
+? Which sentence is a spoiler? a) *Mia finds a strange clock.* b) *In the end her brother turns out to be the thief.*
+! b)
+? Write a recommendation with a limit: You liked it, but it is not for small children.
+! For example: *I would recommend it to anyone over twelve, but some scenes are too scary for younger children.*
+? Write a hook for a review of your favourite book.
+! For example: *Have you ever read until four in the morning on a school night? With this book, you will.*
+
+## Karten
+- gripping :: fesselnd
+- predictable :: vorhersehbar
+- far-fetched :: weit hergeholt
+- to be set in :: spielen in (Ort, Zeit)
+- to be based on :: beruhen auf
+- plot :: Handlung
+- bored und boring :: gelangweilt und langweilig
+- cast :: Besetzung
+
 # Shakespeare und das Sonett
 id: shakespeare-sonett
 bereich: Literatur
@@ -1698,6 +1828,78 @@ Der Sprecher stellt einen Vergleich vor und verwirft ihn sofort: Der Sommer ist 
 - First Folio :: Sammelausgabe von 1623 mit 36 Stücken
 - word scenery :: Ort, Zeit und Stimmung werden durch Sprache statt Kulisse geschaffen
 - thou, thee, thy :: du, dich/dir, dein
+
+# Short stories in English
+id: short-stories
+bereich: Literatur
+stufe: 9-13
+kurz: Merkmale, Erzählperspektive und Aufbau einer Analyse auf Englisch, mit Beispielen von Poe bis Chopin.
+suche: Englisch, short story, Kurzgeschichte, narrator, point of view, plot, setting, open ending, turning point, unreliable narrator, Poe, Hemingway, Kate Chopin, characterization
+verwandt: englisch/textanalyse-englisch, englisch/stilmittel-englisch, deutsch/kurzgeschichte, deutsch/erzaehltexte-analysieren
+
+Edgar Allan Poe said a short story should be read in one sitting. Every sentence has to work towards one effect.
+
+## Typical features
+
+- **few characters**, one main conflict
+- **in medias res:** starts in the middle of the action
+- limited **time and place** (*setting*)
+- a **turning point** or an **epiphany**, a sudden insight
+- often an **open** or **surprise ending**
+
+## Who is telling the story?
+
+| Narrator | What we know | Effect |
+|---|---|---|
+| first-person | only *I* | close, subjective |
+| third-person limited | thoughts of one character | sympathy, gaps |
+| third-person omniscient | everything | overview, distance |
+| **unreliable narrator** | we start to doubt | tension, active reader |
+
+> Beispiel: *The Tell-Tale Heart* (Poe, 1843) begins with a murderer who insists that he is not mad. The more he explains, the less we believe him.
+
+**Show, don't tell:** Hemingway leaves out feelings and only shows what people say and do. This is called the **iceberg theory**, most of the meaning lies below the surface.
+
+## Direct or indirect characterization
+
+- **Direct:** *He was a mean old man.*
+- **Indirect:** *He counted the coins twice before he gave the boy one.*
+
+## Writing the analysis
+
+1. **Introduction:** *The short story "…" by …, published in …, deals with …*
+2. **Main part:** thesis, quote with line, effect
+3. **Conclusion:** sum up and come back to the thesis
+
+> Beispiel: *The narrator repeats the word "nervous" (l. 1), which shows how tense he is and makes the reader doubt his statement.*
+
+> Fehler: Im Aufsatz über Literatur *past tense* verwenden. Schreib im **simple present**: *The narrator describes*, nicht *described*.
+
+**Useful verbs:** *suggest, imply, emphasize, reveal, create an atmosphere of, contrast with, evoke*
+
+## Aufgaben
+? Name three features of a short story.
+! For example few characters, a beginning in medias res, and an open ending.
+? *I knew what she was thinking, or at least I thought I did.* Which narrator?
+! A first-person narrator, limited and possibly unreliable.
+? Direct or indirect? *She smiled at the dog, not at her son.*
+! Indirect. We conclude that she feels distant from her son.
+? Turn into indirect characterization: *Tom was nervous.*
+! *Tom's fingers drummed on the table, and he looked at the clock for the third time.*
+? In Kate Chopin's *The Story of an Hour* (1894) a woman hears that her husband has died and whispers "free, free, free!" What does it reveal?
+! *It reveals that marriage has limited her life. The repetition shows a feeling she hardly dares to admit, and criticizes the role of women at that time.*
+? Write one analysis sentence about an open ending.
+! *The open ending forces the reader to decide whether Anna will return, and thus underlines the theme of uncertainty.*
+
+## Karten
+- in medias res :: Beginning in the middle of the action
+- unreliable narrator :: Narrator the reader cannot fully trust
+- omniscient :: Allwissend
+- setting :: Time and place of a story
+- epiphany :: Sudden insight
+- turning point :: Wendepunkt
+- Tense in a literary analysis :: Simple present
+- to reveal :: offenbaren, zeigen
 
 # The United Kingdom
 id: united-kingdom
@@ -2054,3 +2256,201 @@ Heute streitet man über Denkmäler, geraubte Museumsstücke und Entschädigunge
 - Commonwealth realm :: Mitgliedstaat, in dem der britische Monarch Staatsoberhaupt ist (15 Staaten)
 - the white man's burden :: Titel eines Kipling-Gedichts von 1899, Schlagwort zur Rechtfertigung des Kolonialismus
 - London Declaration :: 1949, Beginn des modernen Commonwealth, auch Republiken dürfen Mitglied sein
+
+# Scotland, Wales and Ireland
+id: scotland-ireland
+bereich: Landeskunde
+stufe: 7-11
+kurz: Highlands, Hadrian's Wall, Famine und Good Friday Agreement: drei Nachbarn Englands mit eigener Geschichte.
+suche: Englisch, Scotland, Schottland, Ireland, Irland, Wales, Northern Ireland, Nordirland, Highlands, Gaelic, Welsh, Great Famine, Troubles, Good Friday Agreement, St Patrick's Day, clans
+verwandt: englisch/united-kingdom, englisch/british-empire-commonwealth, geo/europa-ueberblick
+
+Never call a Scot English. The countries around England have their own languages, football teams and stories.
+
+## Who belongs to what?
+
+| Country | Capital | Part of the UK? |
+|---|---|---|
+| Scotland | Edinburgh | yes |
+| Wales | Cardiff | yes |
+| Northern Ireland | Belfast | yes |
+| Republic of Ireland | Dublin | **no**, independent, in the EU, uses the euro |
+
+> Fehler: *Ireland* zum Vereinigten Königreich zählen. Nur der Norden der Insel gehört dazu.
+
+## Scotland
+
+- **Highlands** im Norden, **Lowlands** im Süden. *Ben Nevis* ist mit 1345 m der höchste Berg im UK.
+- Große Familienverbände hießen **clans**. Ihr Muster war der *tartan*.
+- **1707** vereinigten sich England und Schottland zu *Great Britain*.
+- Im **Referendum 2014** stimmten 55 % gegen die Unabhängigkeit.
+- Seit 1999 gibt es wieder ein eigenes Parlament (*devolution*).
+
+## Wales
+
+**Welsh** (*Cymraeg*) steht auf jedem Straßenschild und wird in den Schulen unterrichtet. Der rote Drache ziert die Flagge. Kein Land hat gemessen an der Fläche so viele Burgen, sagt man in Wales gern.
+
+## Ireland
+
+- **Great Famine (1845 bis 1852):** Eine Kartoffelkrankheit vernichtete die Ernten. Etwa eine Million Menschen starb, eine weitere wanderte aus, viele in die USA.
+- **1922** wird der größte Teil Irlands selbstständig, der Norden bleibt britisch.
+- **The Troubles** (Ende der 1960er bis 1998): Gewalt zwischen *unionists* (für das UK, meist protestantisch) und *nationalists* (für ein vereintes Irland, meist katholisch). Über 3500 Menschen starben.
+- **Good Friday Agreement, 1998:** Friedensvertrag. Beide Seiten teilen sich die Regierung.
+
+Nach dem Brexit sollte keine harte Grenze auf der Insel entstehen. Deshalb gelten für Waren in Nordirland Sonderregeln.
+
+> Tipp: Wortschatz: *independence, to vote for or against, border, famine, to emigrate, peace agreement, heritage*
+
+## Aufgaben
+? What is the capital of Scotland?
+! Edinburgh, not Glasgow.
+? True or false? *You can pay with pounds in Dublin.*
+! False. The Republic of Ireland uses the euro.
+? Why did many Irish people emigrate in the 1840s?
+! Because of the Great Famine. A potato disease destroyed the harvest and people were starving.
+? Explain the Good Friday Agreement in one or two sentences.
+! It is the peace agreement of 1998 which ended most of the violence in Northern Ireland. Unionists and nationalists agreed to share power.
+? Mediate for a British friend: „In Schottland gibt es ein eigenes Parlament, aber die Außenpolitik macht London.“
+! *Scotland has its own parliament, but foreign policy is decided in London.*
+? Should Scotland become independent? Give one argument for each side.
+! *For: Scottish voters could decide everything themselves and might rejoin the EU. Against: England is its biggest trading partner, and a new border could damage the economy.*
+
+## Karten
+- Capital of Wales :: Cardiff
+- Ben Nevis :: Highest mountain in the UK
+- Great Famine :: 1845 to 1852, about one million deaths in Ireland
+- The Troubles :: Conflict in Northern Ireland until 1998
+- Good Friday Agreement :: Peace agreement of 1998
+- devolution :: Transfer of power to regional parliaments
+- famine :: Hungersnot
+
+# Australia and New Zealand
+id: australia-new-zealand
+bereich: Landeskunde
+stufe: 7-11
+kurz: Outback, First Nations, Stolen Generations und Māori: Leben am anderen Ende der Welt.
+suche: Englisch, Australia, Australien, New Zealand, Neuseeland, Aboriginal, Torres Strait Islander, Maori, Outback, Stolen Generations, Sydney, Canberra, Uluru, down under, Waitangi
+verwandt: englisch/british-empire-commonwealth, englisch/global-english, geo/klimazonen-vegetation
+
+It is Christmas, 35 degrees, and Santa is on a surfboard. Welcome *down under*.
+
+## Fast facts
+
+| | Australia | New Zealand |
+|---|---|---|
+| Capital | Canberra | Wellington |
+| Biggest city | Sydney | Auckland |
+| Nature | outback, Great Barrier Reef | volcanoes, fjords, glaciers |
+| First inhabitants | Aboriginal and Torres Strait Islander peoples | Māori |
+
+> Fehler: Die Hauptstadt ist weder Sydney noch Melbourne. **Canberra** wurde als Kompromiss zwischen beiden geplant.
+
+Die meisten Menschen in Australien leben an der Küste. Das trockene Landesinnere heißt **outback**. Dort lernen manche Kinder über die *School of the Air*, früher per Funk, heute online. Der *Royal Flying Doctor Service* kommt mit dem Flugzeug.
+
+## Australia's First Nations
+
+- They have lived there for **over 50,000 years** and spoke more than 250 languages.
+- **1788:** Britain founded a prison colony in what is now Sydney. Many First Nations people lost their land and lives through violence and diseases.
+- **Stolen Generations:** Until around 1970 the state took many Aboriginal children away from their families.
+- **2008:** Prime Minister Kevin Rudd said sorry in parliament.
+- **2023:** In a referendum about 60 % voted against a permanent Indigenous advisory body, the *Voice*.
+
+**Uluru** ist den Anangu heilig. Seit 2019 darf man nicht mehr hinaufklettern.
+
+## New Zealand
+
+**Treaty of Waitangi (1840):** Ein Vertrag zwischen Māori und der britischen Krone. Die englische und die Māori-Fassung sagen Verschiedenes, darüber wird bis heute gestritten. *Te reo Māori* ist Amtssprache. Den **haka** kennst du vom Rugby. Neuseeland führte **1893** als erster Staat das Frauenwahlrecht auf nationaler Ebene ein.
+
+> Tipp: *Aussie English*: *arvo* = afternoon, *barbie* = barbecue, *mate* = friend, *G'day* = hello. Ein *kiwi* ist ein Vogel, eine Frucht oder ein Mensch aus Neuseeland.
+
+## Aufgaben
+? What is the capital of Australia?
+! Canberra
+? Who are the Māori?
+! They are the Indigenous people of New Zealand.
+? Explain the term *Stolen Generations*.
+! Aboriginal and Torres Strait Islander children who were taken from their families by the state, so that they would grow up like white Australians.
+? Why is it summer in Sydney when it is winter in Berlin?
+! Because Australia is in the southern hemisphere. In December this half of the earth is tilted towards the sun.
+? A friend wants to climb Uluru. What do you say?
+! *You can't, it has been closed to climbers since 2019. It is a sacred place for the Anangu people. You can walk around it with a guide instead.*
+? Many Australians want to change the date of Australia Day, 26 January. Why?
+! *It marks the arrival of the British in 1788. For many First Nations people that day stands for the loss of land and lives, so they call it Invasion Day.*
+
+## Karten
+- Capital of Australia :: Canberra
+- outback :: Dry, remote inland of Australia
+- 1788 :: Beginning of the British colony in Australia
+- Stolen Generations :: Aboriginal children taken from their families
+- Treaty of Waitangi :: 1840, between Māori and the British Crown
+- 1893 :: Women can vote in New Zealand
+- Uluru :: Sacred rock of the Anangu
+
+# English around the world
+id: global-english
+bereich: Landeskunde
+stufe: 9-13
+kurz: Warum Englisch Weltsprache wurde, wer es spricht und ob das anderen Sprachen schadet, mit Klausurwortschatz.
+suche: Englisch, global English, lingua franca, world language, Weltsprache, Englishes, Hinglish, Singlish, non-native speakers, language death, Kachru, colonialism
+verwandt: englisch/british-empire-commonwealth, deutsch/dialekt-jugendsprache, geo/globalisierung, englisch/comment-essay
+
+A pilot from Brazil lands in Tokyo and talks to the tower in English. Nobody in this conversation is a native speaker. That is normal today.
+
+## How did it happen?
+
+1. **British Empire:** English was spread by trade, colonies and force.
+2. **Rise of the USA** in the 20th century: economy, films, music
+3. **Science, aviation, internet:** People needed one common language.
+
+> Merke: Eine **lingua franca** ist eine gemeinsame Sprache von Menschen mit verschiedenen Muttersprachen.
+
+English is spoken by roughly 1.5 billion people. Only about **a quarter** of them are native speakers.
+
+## Three circles
+
+Der Sprachwissenschaftler **Braj Kachru** beschrieb drei Kreise:
+
+| Circle | Role of English | Examples |
+|---|---|---|
+| Inner | first language for most people | UK, USA, Australia |
+| Outer | second language, often official, former colonies | India, Nigeria, Singapore |
+| Expanding | foreign language | Germany, China, Brazil |
+
+In the outer circle people have created their own **Englishes**. Indian English says *prepone* for moving a meeting forward. Singlish puts *lah* at the end of a sentence.
+
+## Chance or danger?
+
+| Advantages | Disadvantages |
+|---|---|
+| communication across borders | native speakers have an unfair advantage |
+| access to knowledge and jobs | smaller languages may die out |
+| link between groups inside one country | reminder of colonial rule |
+
+> Beispiel: The Kenyan writer **Ngũgĩ wa Thiong'o** stopped writing novels in English and chose Gikuyu, because he saw language as a tool of colonial power. **Chinua Achebe** from Nigeria used English on purpose, but shaped it with African voices.
+
+> Tipp: Useful phrases: *to spread, widespread, to be fluent in, mother tongue, official language, to be threatened with extinction, cultural identity*
+
+> Fehler: *English is spoken from many people.* Im Passiv heißt es *by many people*.
+
+## Aufgaben
+? What is a lingua franca?
+! A common language used by people who have different mother tongues.
+? Put into the right circle: Canada, Ghana, Poland
+! Inner, outer, expanding. In Canada there is also French.
+? Name three reasons why English became a global language.
+! The British Empire, the economic and cultural power of the USA, and international science, aviation and the internet.
+? *prepone* is not in every dictionary. Is it a mistake?
+! No. It is a normal word in Indian English and follows a clear pattern, as the opposite of *postpone*.
+? Mediate: „Viele kleine Sprachen verschwinden, weil Eltern mit ihren Kindern lieber eine große Sprache sprechen.“
+! *Many small languages are disappearing because parents prefer to speak a more widely used language with their children.*
+? Comment on: *Translation apps will make learning English unnecessary.*
+! *Possible line: Apps help with menus and short messages. However, jokes, friendship and negotiations depend on tone and trust. Learning a language also changes the way you see the world.*
+
+## Karten
+- lingua franca :: Common language of people with different mother tongues
+- mother tongue :: Muttersprache
+- Kachru's three circles :: Inner, outer, expanding
+- to prepone :: Vorverlegen (Indian English)
+- widespread :: weit verbreitet
+- Share of native speakers of English :: About a quarter
+- Ngũgĩ wa Thiong'o :: Kenyan author who chose to write in Gikuyu

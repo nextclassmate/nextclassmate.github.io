@@ -850,6 +850,73 @@ Der Aufprallwinkel gegen den Boden ergibt sich aus $\tan\alpha = \frac{v_y}{v_x}
 - Gesamtgeschwindigkeit :: $v = \sqrt{v_x^2 + v_y^2}$
 - Wovon hängt die Fallzeit ab? :: Nur von der Höhe und von g
 
+# Wie Flugzeuge und Vögel fliegen
+id: fliegen
+bereich: Mechanik
+stufe: 7-11
+kurz: Auftrieb richtig erklärt: Luft nach unten ablenken, vier Kräfte im Gleichgewicht und was Technik von Vögeln lernt.
+suche: Physik, Fliegen, Auftrieb, Flugzeug, Tragfläche, Strömung, Bernoulli, Luftwiderstand, Schub, Vogelflug, Bionik, cw-Wert, Heißluftballon, Winglets
+verwandt: physik/newtonsche-gesetze, physik/dichte-druck-auftrieb, physik/kraft-hooke, bio/wirbeltiere
+
+Ein Airbus A380 wiegt beim Start bis zu 575 Tonnen. Ihn trägt nichts als Luft.
+
+## Vier Kräfte
+
+| Kraft | Richtung | Woher |
+|---|---|---|
+| Gewichtskraft | nach unten | Masse |
+| **Auftrieb** | nach oben | Flügel in strömender Luft |
+| **Schub** | nach vorne | Triebwerk, Flügelschlag |
+| Luftwiderstand | nach hinten | Reibung und Wirbel |
+
+Fliegt man gleichmäßig geradeaus, heben sich die Kräfte **paarweise auf**.
+
+## Woher der Auftrieb kommt
+
+Der Flügel lenkt Luft **nach unten** ab. Nach dem dritten newtonschen Gesetz drückt die Luft ihn nach oben. Dasselbe zeigt sich im Druck: Über dem Flügel ist er kleiner als darunter.
+
+Der **Anstellwinkel** ist die Schräge zur Strömung. Mehr Winkel gibt mehr Auftrieb, bis die Strömung oben abreißt. Dann bricht der Auftrieb ein.
+
+> Fehler: „Die Luft oben hat einen längeren Weg und muss deshalb schneller sein, um hinten gleichzeitig anzukommen.“ Das stimmt nicht. Die obere Luft kommt sogar früher an. Papierflieger fliegen auch mit flachen Flügeln.
+
+> Merke: Doppelte Geschwindigkeit bringt **vierfachen** Auftrieb, aber auch vierfachen Luftwiderstand.
+
+## Leichter als Luft
+
+Ein **Heißluftballon** braucht keine Geschwindigkeit. Warme Luft ist weniger dicht, der Ballon schwimmt in der kalten Luft wie Holz im Wasser. Das ist statischer Auftrieb.
+
+## Von Vögeln lernen: Bionik
+
+- **Winglets:** Hochgebogene Flügelspitzen verringern Wirbel, ähnlich wie die gespreizten Handschwingen eines Adlers.
+- **Leichtbau:** Viele Vogelknochen sind hohl und innen verstrebt.
+- **Stromlinie:** Der Bug eines japanischen Schnellzugs wurde dem Schnabel des Eisvogels nachgebaut.
+- **Haihaut:** Feine Rillen senken den Widerstand.
+
+Otto Lilienthal beobachtete Störche und flog ab 1891 mit Gleitern. Die Brüder Wright gelangen 1903 gesteuerte Motorflüge.
+
+## Aufgaben
+? Welche vier Kräfte wirken auf ein Flugzeug?
+! Gewichtskraft, Auftrieb, Schub, Luftwiderstand.
+? Ein Flugzeug mit 60 000 kg fliegt waagerecht mit konstanter Geschwindigkeit. Wie groß ist der Auftrieb?
+! So groß wie die Gewichtskraft: $60\,000 \cdot 9{,}81 \approx 590\,000$ N.
+? Halte ein Blatt Papier an die Unterlippe und puste darüber. Was passiert?
+! Es hebt sich. Der Luftstrom folgt der Krümmung des Papiers, der Druck darüber ist kleiner als darunter.
+? Warum starten Flugzeuge gegen den Wind?
+! Für den Auftrieb zählt die Geschwindigkeit gegenüber der Luft. Mit Gegenwind ist sie bei gleicher Bodengeschwindigkeit höher, die Startstrecke wird kürzer.
+? Ein Rad fährt statt 20 km/h 30 km/h. Auf das Wievielfache steigt der Luftwiderstand?
+! $1{,}5^2 = 2{,}25$-fach.
+? Warum fliegen Zugvögel oft in V-Form?
+! Sie nutzen die aufsteigende Luft am Rand der Wirbel des Vogels vor ihnen und sparen Kraft. Sie wechseln sich vorne ab.
+
+## Karten
+- Dynamischer Auftrieb :: Kraft durch Umlenken der Luft nach unten
+- Anstellwinkel :: Schräge des Flügels zur Strömung
+- Strömungsabriss :: Zu großer Winkel, der Auftrieb bricht ein
+- Doppelte Geschwindigkeit :: Vierfacher Luftwiderstand
+- Bionik :: Technik nach dem Vorbild der Natur
+- Winglets :: Verringern Wirbel an den Flügelspitzen
+- Heißluftballon :: Steigt, weil warme Luft weniger dicht ist
+
 # Magnete und Magnetfeld
 id: magnetismus
 bereich: Elektrizitätslehre
@@ -1088,6 +1155,78 @@ Eine Thermoskanne bremst alle drei: Vakuum gegen Leitung und Konvektion, eine Sp
 - Absoluter Nullpunkt :: 0 K = −273,15 °C
 - Warum bleibt die Temperatur beim Schmelzen gleich? :: Die Energie löst die Bindungen zwischen den Teilchen
 - Drei Arten des Wärmetransports :: Wärmeleitung, Konvektion, Wärmestrahlung
+
+# Gase und Wärmekraftmaschinen
+id: gase-waermekraftmaschinen
+bereich: Wärmelehre
+stufe: 9-12
+kurz: Druck, Volumen und Temperatur berechnen und verstehen, warum kein Motor alle Wärme nutzen kann.
+suche: Physik, Gasgesetz, Boyle-Mariotte, Gay-Lussac, ideales Gas, Kelvin, Ottomotor, Viertaktmotor, Dampfmaschine, Kühlschrank, Wärmepumpe, Wirkungsgrad, Hauptsatz, Carnot
+verwandt: physik/waerme-und-temperatur, physik/dichte-druck-auftrieb, physik/energie-arbeit-leistung, geschichte/industrialisierung
+
+Eine geschlossene Sprühdose in der Sonne kann platzen. Dasselbe Prinzip treibt Autos und Kraftwerke an.
+
+## Die Gasgesetze
+
+Temperaturen immer in **Kelvin**: $T = \vartheta + 273$.
+
+| Bleibt gleich | Gesetz | In Worten |
+|---|---|---|
+| Temperatur | $p_1 V_1 = p_2 V_2$ | halbes Volumen, doppelter Druck |
+| Druck | $\frac{V_1}{T_1} = \frac{V_2}{T_2}$ | wärmer, mehr Volumen |
+| Volumen | $\frac{p_1}{T_1} = \frac{p_2}{T_2}$ | wärmer, mehr Druck |
+
+Zusammen: $\frac{p_1 V_1}{T_1} = \frac{p_2 V_2}{T_2}$
+
+> Beispiel: Ein Autoreifen hat bei 20 °C einen Druck von 3,2 bar (absolut). Bei 60 °C: $p_2 = 3{,}2 \cdot \frac{333}{293} \approx 3{,}6$ bar.
+
+> Fehler: Mit Celsius rechnen. Von 20 °C auf 40 °C verdoppelt sich der Druck **nicht**, denn 293 K werden nur zu 313 K.
+
+## Der Viertaktmotor
+
+1. **Ansaugen:** Luft und Kraftstoff strömen ein
+2. **Verdichten:** Der Kolben presst das Gemisch zusammen
+3. **Arbeiten:** Zündung, heißes Gas drückt den Kolben nach unten
+4. **Ausstoßen:** Abgase entweichen
+
+Nur im dritten Takt wird Arbeit abgegeben. Beim Dieselmotor gibt es keine Zündkerze, die stark verdichtete Luft ist heiß genug.
+
+## Die zwei Hauptsätze
+
+> Merke:
+> 1. **Energie** geht nicht verloren, sie wird nur umgewandelt.
+> 2. Wärme fließt von selbst nur von **heiß nach kalt**. Keine Maschine kann Wärme vollständig in Arbeit umwandeln.
+
+Der höchste mögliche Wirkungsgrad ist
+
+$$ \eta_{\max} = 1 - \frac{T_{\text{kalt}}}{T_{\text{heiß}}} $$
+
+## Rückwärts: Kühlschrank und Wärmepumpe
+
+Mit elektrischer Energie wird Wärme von kalt nach warm gepumpt. Eine Wärmepumpe liefert oft drei- bis viermal so viel Wärme, wie sie Strom braucht, weil der Rest aus Luft oder Boden kommt.
+
+## Aufgaben
+? Rechne 27 °C in Kelvin um.
+! 300 K
+? In einer Spritze sind 20 ml Luft bei 1 bar. Du drückst sie auf 5 ml zusammen. Wie groß ist der Druck?
+! $\frac{1 \cdot 20}{5} = 4$ bar (bei gleicher Temperatur)
+? Ein Ballon hat bei 300 K ein Volumen von 3 l. Wie groß ist es bei 250 K?
+! $3 \cdot \frac{250}{300} = 2{,}5$ l
+? In welchem Takt gibt der Motor Arbeit ab?
+! Im dritten, dem Arbeitstakt.
+? Ein Kraftwerk arbeitet zwischen 800 K und 300 K. Wie groß ist der Wirkungsgrad höchstens?
+! $1 - \frac{300}{800} = 0{,}625$, also 62,5 %.
+? Kannst du die Küche kühlen, indem du die Kühlschranktür offen lässt?
+! Nein. Die Wärme wird hinten wieder in die Küche abgegeben, dazu kommt die elektrische Energie. Der Raum wird wärmer.
+
+## Karten
+- 0 °C in Kelvin :: 273 K (genau 273,15 K)
+- Gesetz von Boyle und Mariotte :: p mal V bleibt gleich bei gleicher Temperatur
+- Vier Takte :: Ansaugen, verdichten, arbeiten, ausstoßen
+- 1. Hauptsatz :: Energie bleibt erhalten
+- 2. Hauptsatz :: Wärme fließt von selbst nur von heiß nach kalt
+- Höchster Wirkungsgrad :: 1 minus T kalt durch T heiß
+- Wärmepumpe :: Pumpt Wärme von kalt nach warm
 
 # Licht, Schatten und Spiegel
 id: licht-schatten-spiegel
@@ -1558,6 +1697,70 @@ $$ a_k = \frac{k \cdot \lambda \cdot e}{d} $$
 - Schall in Luft: welche Wellenart? :: Longitudinalwelle
 - Was bleibt beim Wechsel des Mediums gleich? :: Die Frequenz
 
+# Interferenz: Doppelspalt und Gitter
+id: interferenz
+bereich: Schwingungen und Wellen
+stufe: 10-13
+kurz: Wie Wellen sich verstärken und auslöschen, Formeln für Doppelspalt und Gitter und der Weg zur Wellenlänge.
+suche: Physik, Interferenz, Beugung, Doppelspalt, Gitter, Gangunterschied, Wellenlänge, Maximum, Minimum, Young, Huygens, kohärent, Einzelspalt, Laser
+verwandt: physik/schwingungen-wellen, physik/farben-spektrum, physik/photoeffekt-quanten, mathe/trigonometrie
+
+Licht plus Licht kann Dunkelheit ergeben. 1802 zeigte Thomas Young das und machte damit klar: Licht verhält sich wie eine Welle.
+
+## Verstärken und auslöschen
+
+Treffen zwei Wellen zusammen, addieren sich ihre Auslenkungen.
+
+- **Konstruktiv:** Berg auf Berg, wenn der Gangunterschied $\Delta s = 0, \lambda, 2\lambda, \dots$ ist
+- **Destruktiv:** Berg auf Tal, wenn $\Delta s = \frac{\lambda}{2}, \frac{3\lambda}{2}, \dots$ ist
+
+**Kohärent** müssen die Wellen sein: gleiche Frequenz und feste Phasenbeziehung. Ein Laser erfüllt das gut.
+
+Am Spalt breitet sich Licht auch in den Schattenraum aus: **Beugung**. Nach **Huygens** geht von jedem Punkt der Wellenfront eine neue Kreiswelle aus.
+
+## Doppelspalt und Gitter
+
+```svg Zwei Strahlen unter dem Winkel α: Der untere hat den Gangunterschied Δs mehr zurückzulegen.
+<svg viewBox="0 0 560 230"><path class="s-line" d="M120 20V68M120 80V148M120 160V210"/><path class="s-la" d="M120 74L420 -1M120 154L540 49"/><path class="s-dash" d="M120 74L139 149"/><path class="s-lb" d="M120 154L139 149"/><path class="s-thin" d="M95 74H70M95 154H70M80 74V154"/><text class="s-t" x="62" y="118" text-anchor="end">d</text><text class="s-tb" x="142" y="172">Δs</text><text class="s-t" x="146" y="118">α</text><text class="s-t" x="330" y="150">zum Schirm im Abstand a</text></svg>
+```
+
+Mit Spaltabstand $d$ gilt für die **Maxima**:
+
+$$ d \cdot \sin\alpha_n = n \cdot \lambda \qquad n = 0, 1, 2, \dots $$
+
+Abstand auf dem Schirm: $\tan\alpha_n = \frac{x_n}{a}$. Für kleine Winkel ist $\lambda \approx \frac{x_n \cdot d}{n \cdot a}$.
+
+> Beispiel: $d = 0{,}2$ mm, $a = 4$ m, erstes Maximum bei $x_1 = 1{,}26$ cm: $\lambda = \frac{0{,}0126 \cdot 0{,}0002}{4} = 6{,}3 \cdot 10^{-7}$ m $= 630$ nm, rotes Licht.
+
+Ein **Gitter** hat sehr viele Spalte. Die Maxima liegen an denselben Stellen, sind aber viel **schärfer und heller**. Bei 500 Linien je mm ist $d = \frac{1}{500}$ mm.
+
+> Fehler: Die Näherung bei großen Winkeln benutzen. Beim Gitter immer erst $\alpha$ mit dem Tangens berechnen, dann den Sinus.
+
+Weißes Licht wird zu Farbbändern zerlegt. Rot wird stärker abgelenkt als Blau, weil seine Wellenlänge größer ist. In der Mitte bleibt es weiß.
+
+## Aufgaben
+? Bei welchem Gangunterschied löschen sich zwei gleich starke Wellen aus?
+! Bei einer halben Wellenlänge oder einem ungeraden Vielfachen davon.
+? Wie ändert sich das Muster, wenn der Spaltabstand kleiner wird?
+! Die Maxima rücken weiter auseinander.
+? Ein Gitter hat 400 Linien pro mm. Berechne $d$.
+! $d = \frac{1\,\text{mm}}{400} = 2{,}5\,\mu\text m$
+? Licht mit 500 nm fällt auf dieses Gitter. Unter welchem Winkel liegt das erste Maximum?
+! $\sin\alpha = \frac{500 \cdot 10^{-9}}{2{,}5 \cdot 10^{-6}} = 0{,}2$, also $\alpha \approx 11{,}5^\circ$
+? Wie viele Ordnungen sind dabei höchstens zu sehen?
+! $\sin\alpha \le 1$, also $n \le \frac{d}{\lambda} = 5$. Theoretisch bis zur 5. Ordnung, die läge genau bei 90° und ist nicht sichtbar, also vier auf jeder Seite.
+? Warum siehst du bei zwei Taschenlampen kein Interferenzmuster?
+! Ihr Licht ist nicht kohärent. Die Phasen ändern sich ständig, das Muster mittelt sich weg.
+
+## Karten
+- Bedingung für Maxima :: Gangunterschied ist ein ganzes Vielfaches der Wellenlänge
+- Bedingung für Minima :: Gangunterschied ist ein ungerades Vielfaches der halben Wellenlänge
+- Kohärent :: Gleiche Frequenz, feste Phasenbeziehung
+- Beugung :: Welle breitet sich hinter einem Hindernis in den Schattenraum aus
+- Gitterformel :: d · sin α = n · λ
+- Vorteil des Gitters :: Schärfere und hellere Maxima
+- Huygenssches Prinzip :: Jeder Punkt der Wellenfront sendet eine Elementarwelle aus
+
 # Elektrische Leistung und Stromkosten
 id: elektrische-leistung
 bereich: Elektrizitätslehre
@@ -1939,6 +2142,75 @@ Beim Stromtransport setzt man die Spannung hoch, etwa auf 380 kV. Bei gleicher L
 - Warum Hochspannung beim Stromtransport? :: Kleinerer Strom, dadurch viel weniger Verluste ($P_V = R I^2$)
 - Scheitelwert bei 230 V Netzspannung :: $230\ \text{V} \cdot \sqrt2 \approx 325$ V
 
+# Halbleiter: Diode, LED und Solarzelle
+id: halbleiter
+bereich: Elektrizitätslehre
+stufe: 8-12
+kurz: Wie Silizium leitet, was Dotieren bedeutet und warum eine Diode Strom nur in eine Richtung lässt.
+suche: Physik, Halbleiter, Silizium, Dotierung, Diode, LED, Solarzelle, Transistor, pn-Übergang, n-leitend, p-leitend, Durchlassrichtung, Sperrrichtung, Chip
+verwandt: physik/stromkreis-widerstand, physik/photoeffekt-quanten, physik/elektrische-leistung, chemie/chemische-bindung
+
+In einem Handychip stecken Milliarden winziger Schalter. Ihr Material ist weder guter Leiter noch Isolator: ein **Halbleiter**, meist Silizium.
+
+## Wie Silizium leitet
+
+Silizium hat vier Außenelektronen, alle stecken in Bindungen. Bei tiefer Temperatur leitet es kaum. Wärme oder Licht lösen Elektronen heraus. Zurück bleiben **Löcher**, die sich wie positive Ladungen bewegen.
+
+> Merke: Beim Erwärmen leitet ein **Halbleiter besser**, ein **Metall schlechter**.
+
+## Dotieren
+
+Man baut gezielt wenige fremde Atome ein.
+
+| | n-Dotierung | p-Dotierung |
+|---|---|---|
+| Fremdatom | 5 Außenelektronen, etwa Phosphor | 3 Außenelektronen, etwa Bor |
+| Bewegliche Ladung | zusätzliche Elektronen | Löcher |
+
+> Fehler: Ein n-Halbleiter ist **nicht** negativ geladen. Jedes Fremdatom bringt auch passend viele Protonen mit, insgesamt ist der Stoff neutral.
+
+## Der pn-Übergang
+
+Wo p und n sich berühren, füllen Elektronen die Löcher. Es entsteht eine **Sperrschicht** ohne bewegliche Ladungen.
+
+```svg Die Diode: Links liegt Plus am p-Gebiet, Strom fließt. Rechts umgekehrt, sie sperrt.
+<svg viewBox="0 0 560 170"><rect class="s-b" x="50" y="40" width="85" height="60"/><rect class="s-a" x="135" y="40" width="85" height="60"/><path class="s-line" d="M15 70H50M220 70H255"/><text class="s-tb" x="92" y="76" text-anchor="middle">p</text><text class="s-tb" x="178" y="76" text-anchor="middle">n</text><text class="s-tb" x="25" y="58" text-anchor="middle">+</text><text class="s-tb" x="245" y="58" text-anchor="middle">−</text><text class="s-t" x="135" y="135" text-anchor="middle">Durchlassrichtung</text><rect class="s-b" x="340" y="40" width="65" height="60"/><rect class="s-paper" x="405" y="40" width="40" height="60"/><rect class="s-a" x="445" y="40" width="65" height="60"/><path class="s-line" d="M305 70H340M510 70H545"/><text class="s-tb" x="372" y="76" text-anchor="middle">p</text><text class="s-tb" x="478" y="76" text-anchor="middle">n</text><text class="s-tb" x="315" y="58" text-anchor="middle">−</text><text class="s-tb" x="535" y="58" text-anchor="middle">+</text><text class="s-t" x="425" y="135" text-anchor="middle">Sperrrichtung</text><text class="s-tm" x="425" y="28" text-anchor="middle">breite Sperrschicht</text></svg>
+```
+
+- **Durchlassrichtung:** Plus an p, Minus an n. Ab etwa **0,7 V** (Silizium) fließt Strom.
+- **Sperrrichtung:** Die Sperrschicht wird breiter, es fließt fast nichts.
+
+## Bauteile
+
+- **LED:** Elektronen fallen in Löcher und geben Licht ab. Die Farbe hängt vom Material ab. Sie braucht einen **Vorwiderstand**.
+- **Solarzelle:** umgekehrt. Licht trennt Elektronen und Löcher, eine Spannung entsteht.
+- **Transistor:** Ein kleiner Strom oder eine Spannung steuert einen großen Strom. So wird er zum Schalter für 0 und 1.
+
+> Beispiel: LED mit 2 V und 20 mA an 9 V. Am Widerstand liegen 7 V: $R = \frac{7\,\text V}{0{,}02\,\text A} = 350\,\Omega$.
+
+## Aufgaben
+? Was macht eine Diode?
+! Sie lässt Strom nur in eine Richtung fließen.
+? Wie ändert sich der Widerstand von Silizium beim Erwärmen?
+! Er wird kleiner, weil mehr bewegliche Ladungen entstehen.
+? n oder p? Silizium mit Aluminium (3 Außenelektronen)
+! p-dotiert
+? Eine LED braucht 3 V und 15 mA und soll an 12 V. Welcher Vorwiderstand?
+! $R = \frac{12\,\text V - 3\,\text V}{0{,}015\,\text A} = 600\,\Omega$
+? Eine Solaranlage bekommt 1000 W Licht je Quadratmeter, hat 10 m² und 20 % Wirkungsgrad. Welche Leistung liefert sie?
+! $1000 \cdot 10 \cdot 0{,}2 = 2000$ W
+? Warum wird aus Wechselspannung mit einer Diode keine ganz gleichmäßige Spannung?
+! Sie schneidet nur die negativen Halbwellen ab. Übrig bleiben Pulse, die man mit einem Kondensator glätten muss.
+
+## Karten
+- Halbleiter :: Stoff, dessen Leitfähigkeit mit Wärme oder Licht steigt
+- Dotieren :: Gezieltes Einbauen von Fremdatomen
+- n-Halbleiter :: Zusätzliche bewegliche Elektronen
+- p-Halbleiter :: Bewegliche Löcher
+- Schwellenspannung einer Siliziumdiode :: Rund 0,7 V
+- Durchlassrichtung :: Plus am p-Gebiet, Minus am n-Gebiet
+- Transistor :: Elektronischer Schalter und Verstärker
+
 # Radioaktivität und Kernphysik
 id: radioaktivitaet
 bereich: Atom- und Kernphysik
@@ -2094,6 +2366,83 @@ Bei der Fusion verschmelzen leichte Kerne, etwa die Wasserstoffsorten Deuterium 
 - Kernfusion :: Leichte Kerne verschmelzen, Beispiel Sonne
 - Ende der Kernkraft in Deutschland :: 15. April 2023
 
+# Strahlung und Strahlenschutz
+id: strahlenschutz
+bereich: Atom- und Kernphysik
+stufe: 9-12
+kurz: Dosis in Sievert verstehen, die 5-A-Regel anwenden und Röntgen, Radon und Handy richtig einordnen.
+suche: Physik, Strahlenschutz, Sievert, Becquerel, Gray, Dosis, ionisierende Strahlung, Röntgen, Radon, 5-A-Regel, Abstand, Abschirmung, Aktivität, Dosimeter, Handystrahlung
+verwandt: physik/radioaktivitaet, physik/kernenergie, bio/mutation-gentechnik, physik/farben-spektrum
+
+Strahlung sieht, riecht und spürt man nicht. Umso wichtiger ist es, Gefahr und Alltag auseinanderzuhalten.
+
+## Drei Größen
+
+| Größe | Einheit | Sagt |
+|---|---|---|
+| Aktivität | Becquerel (Bq) | Zerfälle pro Sekunde |
+| Energiedosis | Gray (Gy) | aufgenommene Energie je kg |
+| Äquivalentdosis | Sievert (Sv) | biologische Wirkung |
+
+$$ H = q \cdot D $$
+
+Der Faktor $q$ ist 1 für Beta- und Gammastrahlung und **20** für Alphastrahlung.
+
+## Was ist viel?
+
+| Quelle | Dosis ungefähr |
+|---|---|
+| Röntgen der Zähne | unter 0,01 mSv |
+| Flug Frankfurt nach New York und zurück | 0,1 mSv |
+| natürliche Strahlung in Deutschland | 2,1 mSv im Jahr |
+| CT des Bauches | mehrere mSv |
+| Grenzwert im Beruf | 20 mSv im Jahr |
+| akute Strahlenschäden | ab etwa 500 mSv in kurzer Zeit |
+
+> Quelle: [Bundesamt für Strahlenschutz](https://odlinfo.bfs.de/ODL/EN/topics/definition/radiation-dose/radiation-dose.html), natürliche Strahlung, Flug und Schwelle für akute Schäden
+
+Den größten Anteil an der natürlichen Strahlung hat **Radon**, ein Gas aus dem Boden. Es sammelt sich in Kellern. Lüften hilft.
+
+## Was sie im Körper macht
+
+**Ionisierende** Strahlung schlägt Elektronen aus Atomen. Dabei kann DNA beschädigt werden. Hohe Dosen töten Zellen sofort. Kleine Dosen erhöhen die Wahrscheinlichkeit, später an Krebs zu erkranken.
+
+- **Von außen** ist Alphastrahlung harmlos, schon Papier oder Haut hält sie auf.
+- **Eingeatmet oder verschluckt** ist sie am gefährlichsten.
+
+> Merke: Die **5 A**: **A**bstand halten, **A**ufenthaltsdauer kurz, **A**bschirmung, **A**ktivität klein, **A**ufnahme in den Körper vermeiden.
+
+Bei einer kleinen Quelle gilt: doppelter Abstand, **ein Viertel** der Strahlung.
+
+> Fehler: Handy und WLAN mit Röntgen gleichsetzen. Funkwellen haben viel zu wenig Energie, um Atome zu ionisieren. Sie können Gewebe leicht erwärmen, dafür gelten eigene Grenzwerte.
+
+## Nutzen
+
+Röntgen und CT, Krebsbehandlung, Altersbestimmung, Materialprüfung. In der Medizin gilt: so viel wie nötig, so wenig wie möglich. Der Nutzen muss größer sein als das Risiko.
+
+## Aufgaben
+? Nenne die 5-A-Regel.
+! Abstand, Aufenthaltsdauer, Abschirmung, Aktivität, Aufnahme vermeiden.
+? Welche Einheit gibt die biologische Wirkung an?
+! Sievert
+? In 1 m Abstand misst du 80 Impulse pro Sekunde. Wie viele in 2 m und in 4 m?
+! 20 und 5.
+? Gewebe nimmt 0,5 mGy Alphastrahlung auf. Wie groß ist die Äquivalentdosis?
+! $20 \cdot 0{,}5 = 10$ mSv
+? Warum verlässt das Personal beim Röntgen den Raum, du aber nicht?
+! Du wirst selten geröntgt und hast einen Nutzen davon. Für das Personal würden sich viele kleine Dosen ohne Nutzen summieren.
+? Eine Probe hat 6000 Bq. Wie viele Zerfälle sind das in einer Minute (Aktivität gleichbleibend)?
+! $6000 \cdot 60 = 360\,000$
+
+## Karten
+- Becquerel :: Ein Zerfall pro Sekunde
+- Sievert :: Einheit der biologisch bewerteten Dosis
+- Bewertungsfaktor für Alphastrahlung :: 20
+- 5 A :: Abstand, Aufenthaltsdauer, Abschirmung, Aktivität, Aufnahme
+- Radon :: Radioaktives Gas aus dem Boden
+- Doppelter Abstand :: Ein Viertel der Strahlung
+- Natürliche Strahlung in Deutschland :: Rund 2,1 mSv im Jahr
+
 # Photoeffekt und Quanten
 id: photoeffekt-quanten
 bereich: Quantenphysik
@@ -2180,3 +2529,74 @@ Springt ein Elektron auf ein tieferes Niveau, sendet das Atom ein Photon genau m
 - Energieniveaus im Wasserstoff :: $E_n = -\frac{13{,}6\ \text{eV}}{n^2}$
 - Unschärferelation :: $\Delta x \cdot \Delta p \ge \frac{h}{4\pi}$
 - Steigung der Geraden im $E_{\text{kin}}$-f-Diagramm :: Das plancksche Wirkungsquantum $h$, für alle Metalle gleich
+
+# Spezielle Relativitätstheorie
+id: relativitaet
+bereich: Quantenphysik
+stufe: 10-13
+kurz: Zwei Annahmen, verblüffende Folgen: Zeitdilatation, Längenkontraktion und E = mc² mit Rechnungen.
+suche: Physik, Relativitätstheorie, Einstein, Lichtgeschwindigkeit, Zeitdilatation, Längenkontraktion, Lorentzfaktor, E=mc², Myonen, Zwillingsparadoxon, GPS, Inertialsystem
+verwandt: physik/newtonsche-gesetze, physik/kernenergie, astronomie/raumfahrt, philosophie/wissenschaft-und-wahrheit
+
+1905 stellte Albert Einstein eine einfache Frage zu Ende: Was, wenn die Lichtgeschwindigkeit wirklich für alle gleich ist? Die Antwort verändert Raum und Zeit.
+
+## Zwei Postulate
+
+1. In allen **Inertialsystemen**, also nicht beschleunigten Bezugssystemen, gelten dieselben Naturgesetze.
+2. Die **Lichtgeschwindigkeit** im Vakuum, $c \approx 300\,000\,\frac{\text{km}}{\text s}$, ist für alle gleich, egal wie schnell sich Lampe oder Beobachter bewegen.
+
+## Die Folgen
+
+Der **Lorentzfaktor** sagt, wie stark die Effekte sind:
+
+$$ \gamma = \frac{1}{\sqrt{1 - \frac{v^2}{c^2}}} $$
+
+| v | γ |
+|---|---|
+| Flugzeug, 900 km/h | 1,0000000000003 |
+| 0,6 c | 1,25 |
+| 0,8 c | 1,67 |
+| 0,99 c | 7,1 |
+
+- **Zeitdilatation:** Eine bewegte Uhr geht langsamer: $\Delta t = \gamma \cdot \Delta t_0$
+- **Längenkontraktion:** Bewegte Körper sind in Bewegungsrichtung verkürzt: $l = \frac{l_0}{\gamma}$
+- **Gleichzeitigkeit** ist relativ. Was für dich zugleich passiert, kann für andere nacheinander geschehen.
+
+> Fehler: „Ich merke im Raumschiff, dass meine Uhr langsam geht.“ Nein. Für dich läuft alles normal. Nur von außen gesehen geht deine Uhr langsamer.
+
+## Belege
+
+- **Myonen** entstehen in etwa 10 km Höhe und zerfallen im Mittel nach 2,2 Mikrosekunden. Ohne Relativität kämen sie nur rund 660 m weit. Am Boden misst man trotzdem viele.
+- **Atomuhren** in Flugzeugen gingen nach der Reise messbar anders.
+- **GPS** muss Effekte der speziellen und der allgemeinen Relativitätstheorie ausgleichen. Sonst wüchse der Fehler um viele Kilometer am Tag.
+
+## Masse ist Energie
+
+$$ E = m \cdot c^2 $$
+
+> Beispiel: 1 g Masse entspricht $0{,}001 \cdot (3 \cdot 10^8)^2 = 9 \cdot 10^{13}$ J. Bei der Kernspaltung wird nur ein kleiner Teil der Masse zu Energie.
+
+Nichts mit Masse erreicht $c$. Die nötige Energie würde unendlich groß.
+
+## Aufgaben
+? Nenne Einsteins zwei Postulate.
+! In allen Inertialsystemen gelten dieselben Naturgesetze. Die Lichtgeschwindigkeit im Vakuum ist für alle gleich.
+? Ein Raumschiff fliegt mit 0,5 c und schaltet vorne die Scheinwerfer ein. Wie schnell ist das Licht für dich auf der Erde?
+! Genau $c$, nicht 1,5 c.
+? Berechne $\gamma$ für $v = 0{,}6\,c$.
+! $\frac{1}{\sqrt{1 - 0{,}36}} = \frac{1}{0{,}8} = 1{,}25$
+? An Bord vergehen bei 0,8 c drei Jahre. Wie viele auf der Erde?
+! $\gamma = \frac{1}{0{,}6} \approx 1{,}67$, also 5 Jahre.
+? Ein 100 m langes Raumschiff fliegt mit 0,6 c vorbei. Wie lang misst du es?
+! $100 : 1{,}25 = 80$ m
+? Zwilling A reist schnell zu einem Stern und zurück, B bleibt. Wer ist danach jünger, und warum ist das nicht umkehrbar?
+! A ist jünger. A muss umkehren, also beschleunigen, und wechselt das Inertialsystem. B nicht. Die Lage ist darum nicht symmetrisch.
+
+## Karten
+- Lichtgeschwindigkeit :: Rund 300 000 km pro Sekunde
+- Lorentzfaktor bei 0,8 c :: 5/3, rund 1,67
+- Zeitdilatation :: Bewegte Uhren gehen langsamer
+- Längenkontraktion :: Bewegte Körper sind in Bewegungsrichtung kürzer
+- E = mc² :: Masse und Energie sind ineinander umwandelbar
+- Inertialsystem :: Nicht beschleunigtes Bezugssystem
+- Myonen am Boden :: Beleg für die Zeitdilatation

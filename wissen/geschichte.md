@@ -390,6 +390,138 @@ Seit dem 3. Jahrhundert häuften sich Krisen: schnell wechselnde Kaiser, teure H
 - 380 :: Christentum wird verbindliche Religion im Reich
 - 476 :: Absetzung des letzten weströmischen Kaisers
 
+# Griechenland: Götter, Sparta, Olympia
+id: griechenland-alltag
+bereich: Antike
+stufe: 5-7
+kurz: Leben in den Stadtstaaten, Götter, Olympische Spiele und warum Kinder in Sparta anders aufwuchsen als in Athen.
+suche: Geschichte, Griechenland, Antike, Polis, Sparta, Athen, Olympische Spiele, Zeus, griechische Götter, Kolonisation, Alexander der Große, Hellenismus, Orakel von Delphi
+verwandt: geschichte/athenische-demokratie, theater/theatergeschichte, latein/roemische-goetter
+
+Es gab kein Land Griechenland. Es gab Hunderte kleine Staaten, die oft gegeneinander kämpften und trotzdem dieselben Götter und Spiele hatten.
+
+## Die Polis
+
+Gebirge und Meer trennten die Siedlungen. So entstanden **Poleis** (Einzahl: Polis), Stadtstaaten mit Umland, eigenen Gesetzen und eigenem Heer.
+
+Als das Land knapp wurde, gründeten sie ab etwa 750 v. Chr. Tochterstädte am Mittelmeer und am Schwarzen Meer, zum Beispiel Marseille, Neapel und Syrakus. Das heißt **griechische Kolonisation**.
+
+## Athen und Sparta
+
+| | Athen | Sparta |
+|---|---|---|
+| Regierung | Demokratie (nur für männliche Bürger) | zwei Könige, Ältestenrat, Volksversammlung |
+| Stärke | Flotte, Handel, Kunst | Landheer |
+| Jungen | Lesen, Musik, Sport | ab 7 Jahren Erziehung zum Krieger |
+| Mädchen | meist zu Hause | auch Sport, mehr Freiheiten |
+| Unfreie | Sklaven | Heloten, unterworfene Landbevölkerung |
+
+## Götter
+
+**Zeus** (Himmel, Göttervater), **Hera** (Ehe), **Poseidon** (Meer), **Athene** (Weisheit), **Apollon** (Licht, Musik), **Aphrodite** (Liebe), **Hades** (Unterwelt). Sie wohnten nach dem Glauben auf dem **Olymp**, waren unsterblich, aber eifersüchtig und launisch wie Menschen. Rat holte man sich beim **Orakel von Delphi**.
+
+## Olympische Spiele
+
+Seit **776 v. Chr.** (überliefertes Datum) fanden sie alle vier Jahre in **Olympia** zu Ehren des Zeus statt. Während der Spiele sollte Waffenruhe für die Anreise gelten.
+
+- Laufen, Ringen, Faustkampf, Fünfkampf, Wagenrennen
+- Teilnehmen durften nur freie griechische Männer.
+- Preis: ein Kranz aus Olivenzweigen, zu Hause oft Geld und Ruhm
+
+> Fehler: Der Marathonlauf und die olympische Fackel stammen nicht aus der Antike. Den Lauf gibt es seit 1896, den Fackellauf seit 1936.
+
+## Alexander der Große
+
+Er eroberte ab 334 v. Chr. ein Reich bis nach Indien und starb 323 mit 32 Jahren. Griechische Sprache und Kultur mischten sich danach mit denen des Orients: **Hellenismus**.
+
+## Aufgaben
+? Was ist eine Polis?
+! Ein griechischer Stadtstaat mit Umland und eigenen Gesetzen.
+? Welcher Gott? a) Meer b) Weisheit c) Unterwelt
+! a) Poseidon b) Athene c) Hades
+? Was verband die Griechen trotz vieler Staaten?
+! Sprache, Götter, Sagen und gemeinsame Feste wie die Olympischen Spiele.
+? Warum gründeten Griechen Städte in der Ferne?
+! Zu Hause wurde das Ackerland knapp, dazu kamen Streit, Handel und Abenteuerlust.
+? Vergleiche die Erziehung der Jungen in Athen und Sparta.
+! Athen: Lesen, Rechnen, Musik und Sport für künftige Bürger. Sparta: ab sieben Jahren hartes Training in Gruppen für den Krieg.
+? Ein Athener schreibt: „Die Spartaner sind dumme Krieger.“ Kannst du das glauben?
+! Mit Vorsicht. Athen und Sparta waren Gegner. Fast alle Texte über Sparta stammen von Fremden, die übertrieben haben können.
+
+## Karten
+- Polis :: Griechischer Stadtstaat
+- 776 v. Chr. :: Erste überlieferte Olympische Spiele
+- Zeus :: Oberster Gott der Griechen
+- Heloten :: Unterworfene Landbevölkerung in Sparta
+- Griechische Kolonisation :: Gründung von Tochterstädten ab etwa 750 v. Chr.
+- Hellenismus :: Verbreitung griechischer Kultur nach Alexander
+
+# Völkerwanderung und Ende Westroms
+id: voelkerwanderung
+bereich: Antike
+stufe: 6-9
+kurz: Hunnen, Goten, 476: Warum Menschen zogen, wie Westrom zerfiel und was danach blieb.
+suche: Geschichte, Völkerwanderung, Germanen, Hunnen, Attila, Westgoten, Vandalen, 476, Odoaker, Untergang Roms, Spätantike, Byzanz, Theoderich, Chlodwig, Alarich
+verwandt: geschichte/roemisches-kaiserreich, geschichte/karl-der-grosse, geschichte/mittelalter-gesellschaft
+
+Das Römische Reich fiel nicht an einem Tag. Es veränderte sich über zweihundert Jahre, bis niemand mehr einen Kaiser im Westen brauchte.
+
+## Warum zogen so viele?
+
+- Um **375** drängen die **Hunnen** aus dem Osten nach Europa. Goten fliehen über die Donau ins Römische Reich.
+- Klima, Hunger, Hoffnung auf Land und Beute
+- Rom braucht Soldaten und siedelt Germanen als Verbündete (**Föderaten**) an.
+
+Es zogen keine fertigen Völker, sondern **gemischte Gruppen** mit Kriegern, Familien und Mitläufern, die sich unterwegs neu bildeten. Deshalb sprechen viele heute lieber von „Transformation der römischen Welt“.
+
+## Der Ablauf
+
+| Jahr | Ereignis |
+|---|---|
+| 378 | Goten besiegen das römische Heer bei Adrianopel |
+| 395 | Reich dauerhaft geteilt: West und Ost |
+| 410 | Westgoten unter **Alarich** plündern Rom |
+| 451 | Schlacht auf den Katalaunischen Feldern gegen **Attila** |
+| 455 | Vandalen plündern Rom |
+| **476** | **Odoaker** setzt den letzten weströmischen Kaiser Romulus Augustulus ab |
+
+Das **Oströmische Reich** (Byzanz) mit Konstantinopel bestand noch fast tausend Jahre, bis **1453**.
+
+## Neue Reiche
+
+Westgoten in Spanien, Vandalen in Nordafrika, Ostgoten unter **Theoderich** in Italien, Franken unter **Chlodwig** in Gallien. Chlodwig ließ sich um 500 katholisch taufen. Das half, Franken und Romanen zu verbinden.
+
+## Was blieb
+
+Latein, aus dem Französisch, Spanisch und Italienisch wurden, römisches Recht, das Christentum mit seinen Bischöfen, Straßen und Städte, wenn auch kleiner.
+
+> Fehler: „Die Barbaren haben Rom zerstört.“ Viele Germanen dienten im römischen Heer und wollten Teil des Reiches sein. Auch Bürgerkriege, leere Kassen und Machtkämpfe schwächten es.
+
+„Vandalismus“ ist übrigens ein Wort aus dem 18. Jahrhundert. Die Vandalen plünderten nicht schlimmer als andere.
+
+## Aufgaben
+? Welches Jahr gilt als Ende des Weströmischen Reiches?
+! 476
+? Wer waren Föderaten?
+! Verbündete, die im Reich siedeln durften und dafür als Soldaten dienten.
+? Ordne: 410, 375, 476, 451 den Ereignissen zu.
+! 375 Vorstoß der Hunnen, 410 Plünderung Roms durch Westgoten, 451 Schlacht gegen Attila, 476 Absetzung des letzten Westkaisers.
+? Nenne je einen inneren und einen äußeren Grund für den Untergang Westroms.
+! Innen: Bürgerkriege oder Geldmangel. Außen: Druck durch Hunnen und germanische Gruppen.
+? Warum ist das Wort „Völkerwanderung“ umstritten?
+! Es klingt, als wären geschlossene Völker mit fester Identität gewandert. Tatsächlich waren es gemischte, sich verändernde Gruppen, oft Heere mit Familien.
+? Ein Politiker vergleicht heutige Migration mit der Völkerwanderung. Prüfe den Vergleich.
+! Gemeinsam: Menschen fliehen vor Gewalt und Not. Verschieden: Damals zogen auch bewaffnete Verbände, heute sind es meist Einzelne und Familien in Staaten mit Recht und Verwaltung. Der Vergleich soll oft Angst machen und erklärt wenig.
+
+## Karten
+- 375 :: Vorstoß der Hunnen, Beginn der Völkerwanderung
+- 476 :: Absetzung des letzten weströmischen Kaisers
+- Odoaker :: Heerführer, der Romulus Augustulus absetzte
+- Föderaten :: Verbündete Siedler und Soldaten Roms
+- Attila :: König der Hunnen
+- 1453 :: Ende des Oströmischen Reiches
+- Chlodwig :: Frankenkönig, ließ sich katholisch taufen
+
 # Herrschaft und Gesellschaft im Mittelalter
 id: mittelalter-gesellschaft
 bereich: Mittelalter
@@ -785,6 +917,138 @@ Nach 1945 blieben zunächst nur wenige. Ab 1990 kamen über 200.000 jüdische Zu
 - Moses Mendelssohn :: Philosoph der jüdischen Aufklärung in Berlin
 - Schoah :: Hebräisches Wort für den Mord an rund sechs Millionen Juden
 
+# Kloster und Ritterburg
+id: kloster-ritter
+bereich: Mittelalter
+stufe: 6-8
+kurz: Beten und arbeiten, vom Pagen zum Ritter und was an Burgen und Turnieren wirklich stimmt.
+suche: Geschichte, Mittelalter, Kloster, Mönch, Nonne, Benedikt, ora et labora, Ritter, Burg, Turnier, Page, Knappe, Schwertleite, Lehen, Skriptorium, Hildegard von Bingen
+verwandt: geschichte/mittelalter-gesellschaft, geschichte/kreuzzuege, geschichte/stadt-im-mittelalter, religion/konfessionen
+
+Um zwei Uhr nachts läutet die Glocke, im kalten Saal singen Männer. Auf der Burg nebenan friert man genauso. So romantisch, wie es Filme zeigen, war beides nicht.
+
+## Im Kloster
+
+**Benedikt von Nursia** schrieb im 6. Jahrhundert Regeln für das Zusammenleben. Mönche und Nonnen gelobten **Armut, Keuschheit und Gehorsam**. Den Tag teilten Gebet, Arbeit und Lesen: *ora et labora*, bete und arbeite.
+
+Klöster waren mehr als Gebetsorte:
+
+- **Skriptorium:** Bücher wurden mit der Hand abgeschrieben. So blieb antikes Wissen erhalten.
+- **Schule**, vor allem für künftige Geistliche
+- **Krankenpflege** und Kräutergarten
+- **Landwirtschaft:** Sie rodeten Wald und verbesserten den Anbau.
+- **Armenhilfe und Herberge**
+
+**Hildegard von Bingen** (1098 bis 1179) war Äbtissin, schrieb über Natur und Heilkunde, komponierte und beriet Mächtige.
+
+## Wie man Ritter wird
+
+| Alter ungefähr | Stufe | Lernt |
+|---|---|---|
+| 7 | **Page** | Benehmen, Reiten, Dienst bei Hofe |
+| 14 | **Knappe** | Waffen, hilft seinem Ritter |
+| 21 | **Ritter** | Aufnahme durch die **Schwertleite**, später Ritterschlag |
+
+Ein Ritter schuldete seinem **Lehnsherrn** Treue und Kriegsdienst. Ideale waren Tapferkeit, Maß, Schutz der Schwachen und höfische Liebe, gefeiert im **Minnesang**. In Wirklichkeit litten vor allem Bauern unter ihren Fehden.
+
+## Die Burg
+
+Bergfried (Hauptturm, letzte Zuflucht), Palas (Wohngebäude), Ringmauer, Zugbrücke, Brunnen, Kapelle. Geheizt wurde oft nur ein Raum, die **Kemenate**.
+
+> Fehler: „Ritter konnten in der Rüstung nicht allein aufstehen.“ Eine Feldrüstung wog etwa 20 bis 25 kg und war gut verteilt. Man konnte darin laufen und aufs Pferd steigen.
+
+Ab dem 14. Jahrhundert verloren Ritter an Bedeutung: Fußsoldaten mit langen Spießen, Bögen und Feuerwaffen waren stärker und billiger.
+
+## Aufgaben
+? Was bedeutet *ora et labora*?
+! Bete und arbeite.
+? Ordne: Ritter, Page, Knappe.
+! Page, Knappe, Ritter
+? Nenne vier Aufgaben eines Klosters.
+! Zum Beispiel Gottesdienst, Bücher abschreiben, Kranke pflegen, unterrichten, Arme versorgen.
+? Warum schickten Adlige jüngere Kinder oft ins Kloster?
+! So blieb der Besitz bei einem Erben zusammen, die Kinder waren versorgt, und man hoffte auf Gebete für die Familie.
+? Welche Vorteile konnte das Klosterleben für eine Frau haben?
+! Sie konnte lesen lernen, forschen, leiten und musste nicht heiraten. Dafür galten strenge Regeln.
+? Ein Minnelied lobt den edlen Ritter. Ist es eine gute Quelle für das Leben auf der Burg?
+! Es zeigt gut, welche Ideale der Adel hatte. Über den wirklichen Alltag sagt es wenig, dafür braucht man Rechnungen, Funde und Urkunden.
+
+## Karten
+- ora et labora :: Bete und arbeite
+- Skriptorium :: Schreibstube im Kloster
+- Page, Knappe, Ritter :: Stufen der Ausbildung
+- Schwertleite :: Feierliche Aufnahme als Ritter
+- Bergfried :: Hauptturm der Burg
+- Kemenate :: Beheizbarer Wohnraum
+- Hildegard von Bingen :: Äbtissin, Gelehrte und Komponistin
+
+# Hanse und Fugger: Geld regiert mit
+id: hanse-fugger
+bereich: Mittelalter
+stufe: 7-10
+kurz: Wie Kaufleute Nordeuropa verbanden und eine Augsburger Familie eine Kaiserwahl bezahlte.
+suche: Geschichte, Hanse, Lübeck, Kogge, Fugger, Augsburg, Jakob Fugger, Frühkapitalismus, Fernhandel, Verlagssystem, Fuggerei, Karl V., Kaufleute, Kontor, Hansestadt
+verwandt: geschichte/stadt-im-mittelalter, geschichte/renaissance-buchdruck, geschichte/reformation-dreissigjaehriger-krieg, wirtschaft/angebot-und-nachfrage
+
+Auf Autos in Hamburg steht HH: Hansestadt Hamburg. Der Bund, der so stolz im Kennzeichen lebt, hatte weder König noch Hauptstadt.
+
+## Die Hanse
+
+Ab dem 12. und 13. Jahrhundert schlossen sich norddeutsche Kaufleute zusammen, später ihre Städte. Zeitweise gehörten rund **200 Städte** dazu, von Köln bis Reval (heute Tallinn). **Lübeck** führte.
+
+- **Schutz** gegen Seeräuber und Zölle
+- **Vorrechte** im Ausland
+- **Kontore** in London, Brügge, Bergen und Nowgorod
+- gemeinsame Beschlüsse auf dem **Hansetag**
+
+| Ware | Woher |
+|---|---|
+| Pelze, Wachs | Russland |
+| Hering | Schonen (Südschweden) |
+| Stockfisch | Norwegen |
+| Tuch | Flandern, England |
+| Salz | Lüneburg |
+| Getreide | Preußen, Polen |
+
+Das Schiff dazu war die bauchige **Kogge**. Die Hanse führte sogar Krieg gegen Dänemark, 1370 schloss sie den günstigen Frieden von Stralsund.
+
+**Niedergang:** Fürsten wurden mächtiger, holländische und englische Händler stärker, der Handel verlagerte sich zum Atlantik.
+
+## Die Fugger
+
+Die Familie kam als Weber nach **Augsburg**. **Jakob Fugger** (1459 bis 1525), genannt „der Reiche“, handelte mit Tuch, Gewürzen, Silber und Kupfer und verlieh Geld an Fürsten. Als Sicherheit bekam er Bergwerke.
+
+> Beispiel: 1519 lieh er **Karl V.** über eine halbe Million Gulden. Damit wurden die Kurfürsten bezahlt, die ihn zum König wählten. Fugger erinnerte ihn später schriftlich daran, dass er ohne ihn die Krone nicht bekommen hätte.
+
+Beim **Verlagssystem** stellte der Kaufmann Rohstoffe, Familien webten zu Hause, er verkaufte die Ware. Das gilt als eine Form des **Frühkapitalismus**.
+
+1521 stiftete Jakob die **Fuggerei**, eine Siedlung für arme Augsburger. Sie wird bis heute bewohnt, die Jahresmiete beträgt noch immer 88 Cent plus Nebenkosten und tägliche Gebete.
+
+> Fehler: Hanse und Fugger in einen Topf werfen. Die Hanse war ein **Bund vieler Städte** im Norden, die Fugger **eine Firma** im Süden.
+
+## Aufgaben
+? Welche Stadt führte die Hanse an?
+! Lübeck
+? Was war ein Kontor?
+! Eine Niederlassung der Hanse im Ausland, mit Lager, Wohnräumen und eigenen Regeln.
+? Nenne zwei Vorteile, die ein Kaufmann durch die Hanse hatte.
+! Schutz auf Reisen und Vorrechte im Ausland, etwa weniger Zoll.
+? Warum lieh Jakob Fugger Karl V. so viel Geld?
+! Er hoffte auf Zinsen, Bergwerksrechte und politischen Einfluss.
+? Erkläre das Verlagssystem mit eigenen Worten.
+! Ein Kaufmann liefert das Material und kauft die fertige Ware ab. Die Familien arbeiten zu Hause und hängen von ihm ab.
+? Wohltäter oder Ausbeuter? Beurteile Jakob Fugger.
+! Er stiftete die Fuggerei und schuf Arbeit. Zugleich nutzte er Monopole, seine Bergleute lebten gefährlich, und er kaufte politische Macht. Zeitgenossen kritisierten ihn bereits, etwa Luther.
+
+## Karten
+- Hanse :: Bund von Kaufleuten und Städten in Nordeuropa
+- Kogge :: Handelsschiff der Hansezeit
+- Kontor :: Niederlassung im Ausland
+- Jakob Fugger :: Augsburger Kaufmann und Bankier
+- 1519 :: Wahl Karls V., bezahlt mit Geld der Fugger
+- Fuggerei :: Sozialsiedlung in Augsburg, gestiftet 1521
+- Verlagssystem :: Heimarbeit für einen Kaufmann, der Material stellt
+
 # Reformation und Dreißigjähriger Krieg
 id: reformation-dreissigjaehriger-krieg
 bereich: Frühe Neuzeit
@@ -1044,6 +1308,69 @@ Auch viele Aufklärer dachten nicht zu Ende: Rechte galten ihnen meist als Recht
 - Montesquieu :: Trennung von gesetzgebender, ausführender und richterlicher Gewalt
 - Gesellschaftsvertrag :: Herrschaft beruht auf der Zustimmung der Menschen
 - Aufgeklärter Absolutismus :: Reformen nach Vernunftgründen ohne Mitbestimmung, etwa unter Friedrich II.
+
+# Osmanisches Reich
+id: osmanisches-reich
+bereich: Frühe Neuzeit
+stufe: 8-12
+kurz: Vom Fürstentum zur Weltmacht auf drei Kontinenten, das Zusammenleben im Millet-System und das Ende 1922.
+suche: Geschichte, Osmanisches Reich, Osmanen, Konstantinopel, Istanbul, Süleyman, Sultan, Janitscharen, Wien 1529 1683, Türkei, Atatürk, Armenier, Völkermord, Millet
+verwandt: geschichte/absolutismus-aufklaerung, geschichte/erster-weltkrieg, religion/islam, geo/naher-osten
+
+1453 zieht ein 21-Jähriger in Konstantinopel ein. Mehmed II. hat geschafft, woran viele gescheitert waren. Aus der Hauptstadt von Byzanz wird das Zentrum eines neuen Weltreichs.
+
+## Aufstieg
+
+| Jahr | Ereignis |
+|---|---|
+| um 1300 | **Osman** gründet ein kleines Fürstentum in Anatolien |
+| **1453** | Eroberung Konstantinopels |
+| 1517 | Eroberung Ägyptens, Aufsicht über Mekka und Medina |
+| 1520 bis 1566 | größte Macht unter **Süleyman** dem Prächtigen |
+| 1529 und **1683** | vergebliche Belagerungen Wiens |
+
+Das Reich lag in Europa, Asien und Afrika. Es kontrollierte wichtige Handelswege.
+
+## Wie es funktionierte
+
+- An der Spitze stand der **Sultan**, der Großwesir führte die Geschäfte.
+- **Janitscharen** waren die Elitetruppe. Viele waren als christliche Jungen vom Balkan eingezogen und zum Islam bekehrt worden (**Knabenlese**).
+- **Millets:** Christen und Juden regelten Religion, Schule und Familienrecht selbst. Sie zahlten eine besondere Steuer und waren nicht gleichgestellt.
+
+> Beispiel: 1492 vertrieb Spanien die Juden. Viele fanden im Osmanischen Reich Aufnahme, etwa in Saloniki und Istanbul.
+
+> Fehler: Toleranz von damals mit heutiger Gleichberechtigung verwechseln. Andere Religionen wurden geduldet, nicht gleichgestellt. Im Vergleich mit vielen Staaten Europas dieser Zeit war das dennoch viel.
+
+## Der lange Abstieg
+
+Im 19. Jahrhundert forderten Griechen, Serben, Bulgaren und andere eigene Staaten. Reformen (**Tanzimat**) sollten das Reich modernisieren. Im Ersten Weltkrieg stand es an der Seite Deutschlands.
+
+**1915 und 1916** ließ die Regierung die **Armenier** deportieren und ermorden. Forschende schätzen die Zahl der Toten meist auf mehrere Hunderttausend bis 1,5 Millionen. Der Bundestag nannte das 2016 Völkermord. Die türkische Regierung lehnt diese Bezeichnung ab.
+
+1922 endete das Sultanat. **1923** rief **Mustafa Kemal**, später Atatürk, die Republik Türkei aus. Er führte die lateinische Schrift ein und trennte Staat und Religion.
+
+## Aufgaben
+? In welchem Jahr eroberten die Osmanen Konstantinopel?
+! 1453
+? Was waren die Janitscharen?
+! Die Elitetruppe des Sultans.
+? Was bedeutete das Millet-System für Christen und Juden?
+! Sie durften ihre Religion und eigene Angelegenheiten selbst regeln, zahlten aber eine besondere Steuer und hatten weniger Rechte.
+? Welche Folgen hatte 1453 für den Handel Europas?
+! Die Osmanen kontrollierten nun wichtige Wege nach Asien. Das verstärkte die Suche nach Seewegen, die Portugal aber schon vorher begonnen hatte.
+? Nenne zwei Gründe für den Zerfall im 19. Jahrhundert.
+! Nationalbewegungen auf dem Balkan, wirtschaftlicher Rückstand und Schulden, Druck der europäischen Großmächte.
+? Warum ist die Bezeichnung „Völkermord“ für 1915 politisch so umkämpft?
+! Sie bedeutet, dass die Vernichtung einer Gruppe beabsichtigt war. Daran hängen Schuld, Selbstbild und mögliche Forderungen. Die meisten Historiker halten den Begriff für zutreffend.
+
+## Karten
+- 1453 :: Eroberung Konstantinopels durch Mehmed II.
+- Süleyman der Prächtige :: Sultan zur Zeit der größten Macht
+- Janitscharen :: Elitetruppe des Sultans
+- Millet :: Religionsgemeinschaft mit Selbstverwaltung
+- 1683 :: Zweite Belagerung Wiens scheitert
+- 1923 :: Gründung der Republik Türkei
+- Mustafa Kemal Atatürk :: Gründer der Republik Türkei
 
 # Die Amerikanische Revolution
 id: amerikanische-revolution
@@ -1543,6 +1870,69 @@ Der Wettlauf erzeugte Krisen, etwa in Marokko 1905/06 und 1911. Zusammen mit der
 - Völkermord an Herero und Nama :: 1904 bis 1908 in Deutsch-Südwestafrika
 - Maji-Maji-Krieg :: Aufstand in Deutsch-Ostafrika 1905 bis 1907
 
+# Frauen kämpfen um ihre Rechte
+id: frauenrechte
+bereich: 19. Jahrhundert
+stufe: 8-12
+kurz: Von Olympe de Gouges über das Wahlrecht 1918 bis zur Ehe heute: wichtige Schritte mit Jahreszahlen.
+suche: Geschichte, Frauenrechte, Frauenbewegung, Frauenwahlrecht, 1918, Olympe de Gouges, Louise Otto-Peters, Clara Zetkin, Suffragetten, Elisabeth Selbert, Gleichberechtigung, Emanzipation, Frauentag
+verwandt: geschichte/franzoesische-revolution, geschichte/weimarer-republik, politik/grundrechte, geschichte/bundesrepublik-68
+
+Bis 1977 stand im Gesetz, dass eine Ehefrau nur arbeiten darf, wenn es mit ihren Pflichten in Ehe und Familie vereinbar ist. Viele Großmütter haben das noch erlebt.
+
+## Die lange Linie
+
+| Jahr | Schritt |
+|---|---|
+| 1791 | **Olympe de Gouges** schreibt die „Erklärung der Rechte der Frau und Bürgerin“, 1793 wird sie hingerichtet |
+| 1865 | **Louise Otto-Peters** gründet mit anderen den Allgemeinen Deutschen Frauenverein |
+| um 1900 | Frauen dürfen nach und nach an deutschen Universitäten studieren, zuerst in Baden |
+| 1911 | erster Internationaler Frauentag, angeregt von **Clara Zetkin** |
+| **1918** | Frauenwahlrecht in Deutschland, erste Wahl am 19. Januar **1919** |
+| 1949 | Grundgesetz: „Männer und Frauen sind gleichberechtigt.“ |
+| 1958 | Gleichberechtigungsgesetz tritt in Kraft, der Mann entscheidet nicht mehr allein |
+| 1977 | Reform der Ehe: keine festgelegte „Hausfrauenehe“ mehr |
+| 1994 | Der Staat muss Gleichberechtigung aktiv fördern (Artikel 3) |
+| 1997 | Vergewaltigung in der Ehe wird als Verbrechen strafbar |
+
+> Merke: **Elisabeth Selbert** setzte 1949 den Satz in Artikel 3 durch. Erst nach Waschkörben voller Protestbriefe stimmte der Parlamentarische Rat zu.
+
+## Zwei Strömungen um 1900
+
+- **Bürgerliche Bewegung:** Bildung, Berufe, rechtliche Gleichheit
+- **Proletarische Bewegung:** Arbeitsbedingungen, Mutterschutz, Sozialismus
+
+In Großbritannien kämpften die **Suffragetten** unter Emmeline Pankhurst auch mit Hungerstreiks und zerschlagenen Scheiben.
+
+## Rückschlag und neuer Anlauf
+
+Das NS-Regime drängte Frauen in die Mutterrolle und aus Ämtern. Die **neue Frauenbewegung** ab 1968 brachte Themen wie Gewalt in der Familie, Hausarbeit und Abtreibung in die Öffentlichkeit: „Das Private ist politisch.“ In der DDR arbeiteten die meisten Frauen, der Haushalt blieb trotzdem häufig an ihnen hängen.
+
+> Fehler: „Frauen bekamen 1918 das Wahlrecht geschenkt.“ Jahrzehntelang hatten Vereine dafür geworben, demonstriert und Petitionen geschrieben.
+
+## Aufgaben
+? Seit wann dürfen Frauen in Deutschland wählen?
+! Seit 1918, erstmals bei der Wahl am 19. Januar 1919.
+? Wer war Elisabeth Selbert?
+! Eine Juristin und SPD-Politikerin. Sie setzte die Gleichberechtigung in Artikel 3 des Grundgesetzes durch.
+? Was forderte Olympe de Gouges 1791?
+! Dieselben Rechte für Frauen, die die Revolution den Männern gegeben hatte.
+? Worin unterschieden sich bürgerliche und proletarische Frauenbewegung?
+! Die bürgerliche wollte vor allem Bildung und Rechte. Die proletarische verband das mit dem Kampf gegen Ausbeutung und wollte die Gesellschaft ändern.
+? 1949 stand die Gleichberechtigung im Grundgesetz, 1977 erst im Eherecht. Was zeigt das?
+! Ein Satz in der Verfassung reicht nicht, die Gesetze müssen angepasst werden, und dagegen gab es lange Widerstand.
+? Ist die Gleichberechtigung heute erreicht? Nenne je ein Argument.
+! Ja: gleiche Rechte vor dem Gesetz, mehr Abiturientinnen. Nein: Frauen verdienen im Schnitt weniger, leisten mehr Sorgearbeit und sind in Führungspositionen seltener.
+
+## Karten
+- 1918 :: Frauenwahlrecht in Deutschland
+- Olympe de Gouges :: Erklärung der Rechte der Frau, 1791
+- Clara Zetkin :: Regte den Internationalen Frauentag an
+- Elisabeth Selbert :: Setzte die Gleichberechtigung im Grundgesetz durch
+- Suffragetten :: Kämpferinnen für das Wahlrecht in Großbritannien
+- 1977 :: Eherechtsreform, Ende der festgelegten Hausfrauenehe
+- Louise Otto-Peters :: Gründerin der organisierten Frauenbewegung in Deutschland
+
 # Die Russische Revolution
 id: russische-revolution
 bereich: 20. Jahrhundert
@@ -1964,6 +2354,66 @@ Im **Nürnberger Prozess** (1945/46) verurteilten die Alliierten Hauptkriegsverb
 - 27. Januar :: Befreiung von Auschwitz 1945, heute Gedenktag für die Opfer
 - Frankfurter Auschwitz-Prozess :: 1963 bis 1965, wichtiger Schritt der Aufarbeitung in der Bundesrepublik
 
+# Widerstand gegen den Nationalsozialismus
+id: widerstand-ns
+bereich: Nationalsozialismus
+stufe: 9-13
+kurz: Georg Elser, Weiße Rose, 20. Juli und stille Hilfe: Formen, Motive und Folgen des Widerstands.
+suche: Geschichte, Widerstand, Nationalsozialismus, Weiße Rose, Sophie Scholl, Hans Scholl, Stauffenberg, 20. Juli 1944, Georg Elser, Edelweißpiraten, Rote Kapelle, Bekennende Kirche, Warschauer Ghetto
+verwandt: geschichte/ns-diktatur, geschichte/holocaust, geschichte/zweiter-weltkrieg, religion/kirche-im-ns
+
+Die meisten machten mit oder schwiegen. Einige taten es nicht. Sie zeigen, dass es möglich war, und was es kostete.
+
+## Formen
+
+1. **Verweigerung im Alltag:** kein Hitlergruß, verbotene Sender hören
+2. **Hilfe für Verfolgte:** verstecken, Papiere fälschen, Essen geben
+3. **Protest und Aufklärung:** Flugblätter, Predigten
+4. **Umsturz und Attentat**
+
+## Wichtige Beispiele
+
+| Wer | Was | Folge |
+|---|---|---|
+| **Georg Elser**, Schreiner | Bombe im Bürgerbräukeller, München, 8. November 1939. Hitler ging 13 Minuten zu früh. | 1945 im KZ Dachau ermordet |
+| **Weiße Rose**: Hans und Sophie Scholl, Christoph Probst, Willi Graf, Alexander Schmorell, Kurt Huber | Flugblätter in München 1942/43 | 1943 hingerichtet |
+| **20. Juli 1944**: Claus von Stauffenberg, Militärs und Zivilisten | Bombe in der „Wolfsschanze“, Hitler überlebt leicht verletzt | Stauffenberg noch in der Nacht erschossen, rund 200 Hingerichtete |
+| **Edelweißpiraten**, Jugendliche im Rheinland | eigene Lieder, Prügeleien mit der HJ, teils Hilfe für Verfolgte | Haft, 1944 Hinrichtungen in Köln |
+| **Rote Kapelle** | Flugblätter, Nachrichten an die Sowjetunion | über 50 Hingerichtete |
+| **Juden im Warschauer Ghetto** | bewaffneter Aufstand April und Mai 1943 | niedergeschlagen, Überlebende ermordet oder deportiert |
+
+Auch Kommunisten und Sozialdemokraten kämpften von Anfang an und wurden früh in Lager gebracht. Aus den Kirchen widersprachen Einzelne wie **Dietrich Bonhoeffer** und Bischof **von Galen**, der 1941 gegen den Mord an Kranken predigte.
+
+## Warum so wenige?
+
+Terror der Gestapo, Spitzel, Propaganda, Zustimmung vieler zum Regime, Angst um die Familie, der Eid der Soldaten.
+
+> Fehler: Alle Beteiligten für Demokraten halten. Manche Männer des 20. Juli hatten Hitler lange unterstützt und wollten keinen Staat wie den heutigen. Ihr Mut bleibt trotzdem bedeutend.
+
+Lange galten sie in der Bundesrepublik vielen als Verräter. Elser wurde erst Jahrzehnte später breit gewürdigt. Artikel 20 Absatz 4 des Grundgesetzes gibt seit 1968 ein **Recht zum Widerstand** gegen jeden, der die demokratische Ordnung beseitigen will, wenn andere Abhilfe nicht möglich ist.
+
+## Aufgaben
+? Wer gehörte zur Weißen Rose? Nenne drei Namen.
+! Zum Beispiel Sophie Scholl, Hans Scholl, Christoph Probst.
+? Was geschah am 20. Juli 1944?
+! Stauffenberg zündete eine Bombe in Hitlers Hauptquartier. Hitler überlebte, der Umsturz scheiterte.
+? Ordne die Form zu: a) Eine Familie versteckt ein jüdisches Kind. b) Jemand hört BBC. c) Flugblätter an der Universität
+! a) Hilfe für Verfolgte b) Verweigerung im Alltag c) Protest und Aufklärung
+? Vergleiche Georg Elser und Stauffenberg.
+! Elser handelte allein, war Handwerker und früh entschlossen, den Krieg zu verhindern. Stauffenberg war Offizier, Teil eines Netzwerks und hatte dem Regime zunächst gedient.
+? In einem Flugblatt der Weißen Rose steht: „Wir schweigen nicht, wir sind Euer böses Gewissen.“ Was wollten sie erreichen?
+! Sie wollten die Menschen aufrütteln, ihnen ihre Mitverantwortung zeigen und passiven Widerstand auslösen.
+? War ein Attentat auf Hitler moralisch gerechtfertigt? Argumentiere kurz.
+! Dafür: Es hätte Millionen Leben retten können, legale Wege gab es nicht. Dagegen: Bei Elsers Bombe starben acht Menschen, auch eine Kellnerin. Viele halten es als letztes Mittel gegen einen Massenmörder für gerechtfertigt, müssen aber die Opfer mitdenken.
+
+## Karten
+- Weiße Rose :: Gruppe um Hans und Sophie Scholl in München
+- 20. Juli 1944 :: Attentat auf Hitler durch Stauffenberg
+- Georg Elser :: Bombenanschlag im Bürgerbräukeller 1939
+- Edelweißpiraten :: Unangepasste Jugendgruppen im Rheinland
+- Aufstand im Warschauer Ghetto :: April und Mai 1943
+- Artikel 20 Absatz 4 Grundgesetz :: Recht zum Widerstand
+
 # Der Kalte Krieg
 id: kalter-krieg
 bereich: Nach 1945
@@ -2363,3 +2813,130 @@ Zwischen 1870 und 1945 führten Deutschland und Frankreich drei große Kriege ge
 - Osterweiterung :: 2004, zehn neue Mitglieder
 - Schengen :: Wegfall regelmäßiger Kontrollen an Binnengrenzen
 - Erweiterung und Vertiefung :: Mehr Mitglieder; mehr gemeinsame Entscheidungen
+
+# Bundesrepublik: Wirtschaftswunder bis 68
+id: bundesrepublik-68
+bereich: Nach 1945
+stufe: 9-13
+kurz: Aufstieg unter Adenauer, Gastarbeiter, Studentenbewegung, Brandts Ostpolitik und der Terror der RAF.
+suche: Geschichte, Bundesrepublik, Wirtschaftswunder, Adenauer, Ludwig Erhard, Gastarbeiter, 68er, Studentenbewegung, APO, Rudi Dutschke, Benno Ohnesorg, Willy Brandt, Ostpolitik, RAF, Notstandsgesetze
+verwandt: geschichte/deutsche-teilung-einheit, geschichte/kalter-krieg, wirtschaft/soziale-marktwirtschaft, geschichte/frauenrechte, music/rock-pop
+
+1955 rollte in Wolfsburg der millionste Käfer vom Band. Zehn Jahre nach dem Krieg ging es aufwärts. Über das, was davor war, redete kaum jemand.
+
+## Die Ära Adenauer (1949 bis 1963)
+
+- **Westbindung:** Beitritt zur NATO 1955, europäische Zusammenarbeit
+- **Soziale Marktwirtschaft** mit Ludwig Erhard. Das **Wirtschaftswunder** hatte mehrere Gründe: Marshallplan, Währungsreform, viele Fachkräfte, Nachfrage aus dem Ausland.
+- Traditionelles Familienbild, viele frühere NS-Beamte wieder im Amt
+
+## Gastarbeiter
+
+Weil Arbeitskräfte fehlten, schloss die Bundesrepublik ab **1955** Verträge, zuerst mit Italien, 1961 mit der Türkei. **1973** endete die Anwerbung. Bis dahin waren etwa 14 Millionen Menschen gekommen, rund 11 Millionen gingen zurück. Viele holten ihre Familien nach und blieben.
+
+> Merke: Max Frisch schrieb 1965 im Vorwort zu *Siamo italiani*: „Man hat Arbeitskräfte gerufen, und es kommen Menschen.“
+
+## 1968
+
+Studierende protestierten gegen den **Vietnamkrieg**, die **Notstandsgesetze**, veraltete Universitäten („Unter den Talaren Muff von 1000 Jahren“) und das **Schweigen über die NS-Zeit**.
+
+- **2. Juni 1967:** Ein Polizist erschießt in West-Berlin den Studenten **Benno Ohnesorg**.
+- **11. April 1968:** Attentat auf **Rudi Dutschke**.
+
+Bleibende Folgen: offenere Erziehung, Frauenbewegung, mehr Mitbestimmung, neue Fragen an die Eltern.
+
+## Brandt und die Ostpolitik
+
+**Willy Brandt** (Kanzler 1969 bis 1974) wollte „mehr Demokratie wagen“. Mit Verträgen näherte er sich Osteuropa und der DDR an: **Wandel durch Annäherung**. 1970 kniete er vor dem Denkmal für die Helden des Ghettos in **Warschau** nieder. 1971 erhielt er den Friedensnobelpreis.
+
+## Der Terror der RAF
+
+Eine kleine Gruppe griff zu Gewalt. Die **Rote Armee Fraktion** ermordete über 30 Menschen. Höhepunkt war der **Deutsche Herbst 1977** mit der Entführung von Hanns Martin Schleyer und der Lufthansa-Maschine *Landshut*.
+
+> Fehler: 68er und RAF gleichsetzen. Die allermeisten Protestierenden lehnten Mord ab.
+
+## Aufgaben
+? Mit welchem Land schloss die Bundesrepublik das erste Anwerbeabkommen?
+! Mit Italien, 1955.
+? Nenne drei Ziele oder Kritikpunkte der 68er.
+! Ende des Vietnamkriegs, Reform der Universitäten, Aufarbeitung der NS-Zeit, gegen die Notstandsgesetze.
+? Was bedeutet „Wandel durch Annäherung“?
+! Durch Gespräche und Verträge mit dem Osten sollten sich die Verhältnisse dort langfristig ändern, ohne Drohung.
+? Warum war Brandts Kniefall so wirkungsvoll?
+! Ein deutscher Kanzler zeigte ohne Worte Demut vor den Opfern. Er selbst war im Widerstand und im Exil gewesen und trug persönlich keine Schuld.
+? Der Begriff „Gastarbeiter“ gilt als überholt. Warum?
+! Er setzt voraus, dass die Menschen wieder gehen, und Gäste lässt man nicht arbeiten. Viele blieben und wurden Teil der Gesellschaft.
+? War das Wirtschaftswunder ein Wunder? Nimm Stellung.
+! Nein, es lässt sich erklären: Fabriken waren weniger zerstört als gedacht, es gab Fachkräfte, Hilfe aus den USA und hohe Nachfrage. Vielen Menschen erschien es nach den Jahren der Not trotzdem wie eines.
+
+## Karten
+- Konrad Adenauer :: Erster Bundeskanzler, 1949 bis 1963
+- 1955 :: Erstes Anwerbeabkommen mit Italien
+- Benno Ohnesorg :: 1967 erschossener Student
+- Kniefall von Warschau :: Willy Brandt, 1970
+- Ostpolitik :: Annäherung an Osteuropa und DDR unter Brandt
+- RAF :: Linksextreme Terrorgruppe
+- Deutscher Herbst :: Höhepunkt des Terrors 1977
+
+# Die Welt nach 1990
+id: welt-nach-1990
+bereich: Nach 1945
+stufe: 9-13
+kurz: Zerfall der Sowjetunion, Jugoslawien, 11. September, Arabischer Frühling und Krieg gegen die Ukraine.
+suche: Geschichte, Zeitgeschichte, nach 1990, Zerfall der Sowjetunion, Jugoslawienkriege, Srebrenica, Ruanda, 11. September, Irakkrieg, Afghanistan, Arabischer Frühling, Ukraine, Putin, Zeitenwende
+verwandt: geschichte/kalter-krieg, geschichte/europaeische-einigung, politik/internationale-sicherheit, geo/naher-osten
+
+1992 schrieb der Politologe Francis Fukuyama vom „Ende der Geschichte“: Die Demokratie habe gesiegt. Es kam anders.
+
+## Stationen
+
+| Jahr | Ereignis |
+|---|---|
+| **1991** | Die Sowjetunion zerfällt in 15 Staaten |
+| 1991 bis 1999 | Kriege im zerfallenden **Jugoslawien** |
+| 1994 | Völkermord in **Ruanda**, rund 800 000 Tote in etwa 100 Tagen |
+| 1995 | Völkermord von **Srebrenica**, rund 8000 bosnische Jungen und Männer |
+| **2001** | Terroranschläge am 11. September in den USA, danach Krieg in Afghanistan |
+| 2003 | Die USA greifen den Irak an, Massenvernichtungswaffen werden nicht gefunden |
+| 2004 | zehn Staaten treten der EU bei, die meisten aus Mittel- und Osteuropa |
+| 2008 | weltweite Finanzkrise |
+| 2011 | **Arabischer Frühling**, Bürgerkrieg in Syrien |
+| 2014 | Russland annektiert die **Krim** |
+| 2015 | Pariser Klimaabkommen, viele Geflüchtete kommen nach Europa |
+| 2021 | Die Taliban übernehmen wieder die Macht in Afghanistan |
+| **2022** | Russland überfällt die gesamte **Ukraine** |
+
+## Drei große Linien
+
+**1. Alte Reiche zerfallen, Nationalismus kehrt zurück.** In Jugoslawien wurden Nachbarn zu Feinden gemacht. 1999 beteiligte sich die Bundeswehr im Kosovo erstmals an einem Kampfeinsatz, ohne Mandat der UNO. Darüber wurde heftig gestritten.
+
+**2. Terror und seine Folgen.** Nach dem 11. September führten die USA einen „Krieg gegen den Terror“. Staaten weiteten Überwachung aus. Der Irakkrieg destabilisierte die Region.
+
+**3. Mehrere Machtzentren.** Neben den USA gewinnt **China** an Gewicht, Russland setzt auf Gewalt. Man spricht von einer **multipolaren** Welt.
+
+> Merke: Kanzler Olaf Scholz nannte den russischen Überfall 2022 eine **Zeitenwende**. Deutschland erhöhte danach seine Verteidigungsausgaben deutlich.
+
+> Fehler: Zeitgeschichte wie abgeschlossene Geschichte behandeln. Viele Akten sind gesperrt, Beteiligte leben, Folgen sind offen. Kennzeichne, was gesichert ist und was Deutung.
+
+## Aufgaben
+? In welchem Jahr zerfiel die Sowjetunion?
+! 1991
+? Was geschah 1995 in Srebrenica?
+! Bosnisch-serbische Truppen ermordeten rund 8000 bosnisch-muslimische Jungen und Männer. Internationale Gerichte stuften das als Völkermord ein.
+? Was war der Arabische Frühling?
+! Eine Welle von Protesten ab Ende 2010 in mehreren arabischen Ländern gegen Diktatur, Korruption und Armut.
+? Warum gilt der Irakkrieg von 2003 als umstritten?
+! Er begann ohne ausdrückliches Mandat der UNO. Die als Grund genannten Massenvernichtungswaffen wurden nicht gefunden.
+? Was bedeutet „multipolar“? Vergleiche mit dem Kalten Krieg.
+! Es gibt mehrere Machtzentren, etwa USA, China, EU, Russland und Indien. Im Kalten Krieg standen sich vor allem zwei Blöcke gegenüber (bipolar).
+? War Fukuyamas These vom Ende der Geschichte falsch?
+! In ihrer einfachen Form ja: Autoritäre Staaten und Kriege blieben. Er meinte allerdings, dass es keine überzeugendere Idee als die liberale Demokratie gebe. Darüber lässt sich weiter streiten.
+
+## Karten
+- 1991 :: Zerfall der Sowjetunion
+- Srebrenica :: Völkermord im Juli 1995
+- Ruanda :: Völkermord 1994
+- 11. September 2001 :: Terroranschläge in den USA
+- Arabischer Frühling :: Protestwelle ab Ende 2010
+- 2014 :: Russland annektiert die Krim
+- Zeitenwende :: Wort von Olaf Scholz zum russischen Überfall 2022

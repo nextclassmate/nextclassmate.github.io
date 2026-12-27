@@ -111,7 +111,7 @@ function lpHeute() {
   if (!(wk.index || wk.fail)) return null;
   if (!lpTests().length) { lpErinnernAbgleich({ heute: todayIso(), tage: {} }); return null; } // der letzte Test ist gelöscht: nicht weiter erinnern
   const p = lpPlan(), ohne = p.tests.find((e) => !topicsOf(e).length && fachOf(e.subject));
-  const l = (p.tage[p.heute] || []).map((a) => ({ fertig: a.fertig, fach: a.e.subject, t: `${lpArt(a)}: ${a.t}`, s: `${a.min} Min., ${lpWas(a.e)} ${drWann(a.e.date)}`, auf: () => lprAuf(a), haken: () => lpHaken(a) }));
+  const l = (p.tage[p.heute] || []).map((a) => ({ fertig: a.fertig, fach: a.e.subject, t: lpTitel(a), s: `${a.min} Min., ${lpWas(a.e)} ${drWann(a.e.date)}`, auf: () => lprAuf(a), haken: () => lpHaken(a) }));
   if (ohne) l.push({ icon: 'calendar-check', fach: ohne.subject, t: 'Themen für den Test auswählen', s: `${lpWas(ohne)} ${drWann(ohne.date)}`, auf: () => { showView('lernplan'); lpNeuAuf(ohne); } });
   return l;
 }

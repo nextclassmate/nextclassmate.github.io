@@ -596,6 +596,78 @@ Die **Volkstribunen** schützten die Plebejer und konnten mit *veto* (*ich verbi
 - Prinzipat :: Herrschaft des Princeps, begründet von Augustus
 - Hannibal :: Karthagischer Feldherr, Sieger von Cannae, Verlierer von Zama
 
+# Römische Zahlen und Kalender
+id: zahlen-kalender
+bereich: Kultur
+stufe: 5-8
+kurz: Römische Ziffern lesen, bis hundert zählen und verstehen, was Kalenden, Nonen und Iden sind.
+suche: Latein, römische Zahlen, Ziffern, unus duo tres, Kalender, Kalenden, Nonen, Iden des März, Monatsnamen, Julius Caesar, Uhrzeit, ab urbe condita
+verwandt: latein/roemischer-alltag, latein/roemische-geschichte, latein/latein-heute, mathe/grundrechenarten
+
+Warum heißt der zwölfte Monat *Dezember*, obwohl *decem* zehn bedeutet? Weil das römische Jahr früher im März begann.
+
+## Die Ziffern
+
+| I | V | X | L | C | D | M |
+|---|---|---|---|---|---|---|
+| 1 | 5 | 10 | 50 | 100 | 500 | 1000 |
+
+1. Große Zeichen stehen links, man zählt zusammen: XVI = 16
+2. Steht ein kleineres **vor** einem größeren, zieht man ab: IX = 9, XL = 40, CM = 900
+3. Abgezogen wird nur I vor V und X, X vor L und C, C vor D und M.
+4. Höchstens drei gleiche Zeichen hintereinander
+
+> Beispiel: MCMXCIV: M 1000, CM 900, XC 90, IV 4, zusammen 1994.
+
+> Fehler: 99 ist nicht IC, sondern **XCIX**. Jede Stelle wird einzeln geschrieben.
+
+## Zählen
+
+*unus, duo, tres, quattuor, quinque, sex, septem, octo, novem, decem*, *viginti* 20, *centum* 100, *mille* 1000.
+
+Dekliniert werden nur *unus, duo, tres*, die Hunderter ab 200 und *milia*. 18 und 19 zählt man rückwärts: *duodeviginti* (zwei von zwanzig), *undeviginti*.
+
+**Ordnungszahlen:** *primus, secundus, tertius, quartus, quintus, sextus, septimus, octavus, nonus, decimus*
+
+## Der Kalender
+
+Drei Tage im Monat haben Namen:
+
+- **Kalendae:** der 1.
+- **Nonae:** der 5.
+- **Idus:** der 13.
+
+Im März, Mai, Juli und Oktober liegen Nonen auf dem **7.** und Iden auf dem **15.** Von diesen Tagen zählte man rückwärts und zählte dabei Start und Ziel **mit**.
+
+> Beispiel: An den **Iden des März**, dem 15. März 44 v. Chr., wurde Caesar ermordet.
+
+Caesar führte 45 v. Chr. den **Julianischen Kalender** mit Schalttagen ein. Der Juli trägt seinen Namen, der August den des Augustus. *September* bis *Dezember* kommen von *septem* bis *decem*.
+
+Auch Jahre zählte man anders: nach den Konsuln oder *ab urbe condita*, seit der Gründung Roms 753 v. Chr.
+
+## Aufgaben
+? Lies: a) XIV b) XLII c) MMXXVI
+! a) 14 b) 42 c) 2026
+? Schreibe römisch: a) 29 b) 444 c) 1789
+! a) XXIX b) CDXLIV c) MDCCLXXXIX
+? An welchem Datum liegen die Iden im April?
+! Am 13. April.
+? Was heißt *undeviginti*, und wie kommt man darauf?
+! 19, wörtlich „eins von zwanzig“ weg.
+? Welchen Tag meint *ante diem III Idus Martias*? Denk ans Mitzählen.
+! Den 13. März: 13, 14, 15 sind drei Tage, wenn man Start und Ziel mitzählt.
+? Rom wurde der Sage nach 753 v. Chr. gegründet. Welches Jahr v. Chr. ist 700 *ab urbe condita*?
+! 754 − 700 = 54 v. Chr., denn das Jahr 753 v. Chr. ist das Jahr 1.
+
+## Karten
+- L, C, D, M :: 50, 100, 500, 1000
+- Kalendae :: Der erste Tag des Monats
+- Iden im März :: Der 15. März
+- Todestag Caesars :: 15. März 44 v. Chr.
+- duodeviginti :: 18
+- ab urbe condita :: Seit Gründung der Stadt Rom, 753 v. Chr.
+- decimus :: Der zehnte
+
 # Der AcI
 id: aci
 bereich: Satzbau
@@ -1099,6 +1171,156 @@ Beim **Irrealis** steht der Konjunktiv Imperfekt für die Gegenwart, das Plusqua
 - Signalwörter für konsekutives ut :: *tam, ita, sic, tantus, talis*
 - Ne timueris! :: Fürchte dich nicht! (*ne* + Konjunktiv Perfekt)
 
+# Präpositionen und Ortsangaben
+id: praepositionen
+bereich: Satzbau
+stufe: 6-9
+kurz: Welche Präposition welchen Fall verlangt, warum in zwei Fälle hat und wie Städtenamen funktionieren.
+suche: Latein, Präpositionen, Akkusativ, Ablativ, in, ad, cum, ex, Ortsangaben, Lokativ, Städtenamen, domi, Romae, Vorsilben, wohin, wo, woher
+verwandt: latein/deklinationen-kasus, latein/uebersetzen-methode, latein/ablativus-absolutus
+
+*In horto* heißt im Garten, *in hortum* in den Garten. Ein Buchstabe entscheidet, ob jemand steht oder geht.
+
+## Mit Akkusativ
+
+| Präposition | Bedeutung | Beispiel |
+|---|---|---|
+| ad | zu, bei, an | *ad forum* |
+| per | durch | *per silvam* |
+| post, ante | nach, vor | *post cenam* |
+| apud | bei (Personen) | *apud amicum* |
+| inter | zwischen, unter | *inter montes* |
+| contra | gegen | *contra hostes* |
+| propter | wegen | *propter timorem* |
+| trans | jenseits, über | *trans flumen* |
+
+## Mit Ablativ
+
+| Präposition | Bedeutung | Beispiel |
+|---|---|---|
+| a, ab | von, von … her | *ab urbe* |
+| e, ex | aus | *ex oppido* |
+| de | von … herab, über | *de monte, de bello* |
+| cum | (zusammen) mit | *cum amicis* |
+| sine | ohne | *sine spe* |
+| pro | vor, für | *pro patria* |
+
+> Tipp: Mit Ablativ stehen: **a, ab, e, ex und de, cum und sine, pro und prae**. Fast alle anderen haben den Akkusativ.
+
+> Merke: **in** und **sub** haben beide Fälle. **Wohin?** Akkusativ. **Wo?** Ablativ.
+
+*Cum* hängt sich an Personalpronomen an: *mecum, tecum, nobiscum, vobiscum*.
+
+## Städte ohne Präposition
+
+| Frage | Fall | Rom | Athen (Plural) |
+|---|---|---|---|
+| Wohin? | Akkusativ | *Romam* | *Athenas* |
+| Woher? | Ablativ | *Roma* | *Athenis* |
+| Wo? | Lokativ | *Romae* | *Athenis* |
+
+Genauso: *domum* nach Hause, *domo* von zu Hause, *domi* zu Hause.
+
+> Fehler: *Mit dem Schwert* ist kein *cum gladio*. Das Mittel steht im bloßen Ablativ: *gladio pugnat*. *Cum* heißt „zusammen mit“.
+
+## Als Vorsilbe
+
+*ad-ire* herangehen, *ab-ire* weggehen, *ex-ire* hinausgehen, *in-ire* hineingehen, *trans-ire* hinübergehen. Oft gleicht sich der Konsonant an: *ad + ferre* wird *afferre*.
+
+## Aufgaben
+? Wo oder wohin? a) *in villa* b) *in villam*
+! a) wo: im Landhaus b) wohin: in das Landhaus
+? Setze richtig ein: *cum* + *amicus* (Singular), *ad* + *templum*, *sine* + *aqua*
+! *cum amico, ad templum, sine aqua*
+? Übersetze: *Marcus Romae habitat, sed Athenas navigat.*
+! Marcus wohnt in Rom, aber er segelt nach Athen.
+? Übersetze: *Servi e villa in agrum properant.*
+! Die Sklaven eilen aus dem Landhaus auf das Feld.
+? Übersetze ins Lateinische: Der Soldat kämpft mit dem Schwert gegen die Feinde.
+! *Miles gladio contra hostes pugnat.*
+? Was bedeuten *transportare, exportare, importare* wörtlich?
+! hinübertragen, hinaustragen, hineintragen
+
+## Karten
+- in + Akkusativ :: Wohin? in … hinein
+- in + Ablativ :: Wo? in, auf
+- Romae :: in Rom (Lokativ)
+- domi :: zu Hause
+- cum + Ablativ :: zusammen mit
+- propter + Akkusativ :: wegen
+- mecum :: mit mir
+- apud + Akkusativ :: bei
+
+# Fragen, Befehle und Verbote
+id: fragen-befehle
+bereich: Satzbau
+stufe: 6-10
+kurz: Die Fragewörter -ne, num und nonne, der Imperativ, noli mit Infinitiv und die indirekte Frage.
+suche: Latein, Fragesatz, num, nonne, ne, utrum an, Fragewörter, Imperativ, noli, nolite, Verbot, indirekter Fragesatz, Vokativ, dic duc fac fer
+verwandt: latein/konjugationen-zeiten, latein/konjunktiv-nebensaetze, latein/pronomina
+
+Fragezeichen setzten die Römer nicht. Stattdessen verriet ein kleines Wort am Satzanfang, dass gefragt wird, und sogar, welche Antwort man erwartet.
+
+## Ja oder Nein?
+
+| Fragepartikel | Erwartung | Beispiel |
+|---|---|---|
+| **-ne** | offen | *Venisne?* Kommst du? |
+| **nonne** | ja | *Nonne venis?* Du kommst doch, oder? |
+| **num** | nein | *Num venis?* Du kommst doch nicht etwa? |
+| **utrum … an** | Auswahl | *Utrum manes an venis?* Bleibst du oder kommst du? |
+
+**Fragewörter:** *quis* wer, *quid* was, *ubi* wo, *quo* wohin, *unde* woher, *quando* wann, *cur* warum, *quomodo* wie, *quot* wie viele.
+
+## Befehlen
+
+| | Singular | Plural |
+|---|---|---|
+| a-Konjugation | *voca!* | *vocate!* |
+| e-Konjugation | *mone!* | *monete!* |
+| i-Konjugation | *audi!* | *audite!* |
+| konsonantische | *mitte!* | *mittite!* |
+
+> Merke: Vier Kurzformen: **dic, duc, fac, fer**. Sag, führe, mach, trage.
+
+Dazu passt der **Vokativ**, der Fall der Anrede. Er sieht meist aus wie der Nominativ. Nur Wörter auf *-us* der o-Deklination haben **-e**: *Marce!* Bei *-ius* steht *-i*: *Iuli!*
+
+## Verbieten
+
+*noli* (Singular) oder *nolite* (Plural) + **Infinitiv**: *Noli me tangere!* Rühr mich nicht an. Daneben gibt es *ne* + Konjunktiv Perfekt: *Ne dubitaveris!* Zögere nicht!
+
+## Die indirekte Frage
+
+Hängt die Frage von einem anderen Satz ab, steht das Verb im **Konjunktiv**. Im Deutschen übersetzt man meist mit Indikativ.
+
+> Beispiel: *Nescio, ubi sit.* Ich weiß nicht, wo er ist.
+
+> Fehler: Ein *num* in der indirekten Frage hat keine Erwartung mehr. *Rogat, num venias.* Er fragt, ob du kommst.
+
+## Aufgaben
+? Welche Antwort erwartet der Sprecher? a) *Num dormis?* b) *Nonne dormis?*
+! a) nein b) ja
+? Bilde Imperativ Singular und Plural von *laborare* und *venire*.
+! *labora, laborate; veni, venite*
+? Übersetze: *Noli clamare, Quinte!*
+! Schrei nicht, Quintus!
+? Übersetze: *Quis vos vocat, et quo properatis?*
+! Wer ruft euch, und wohin eilt ihr?
+? Übersetze: *Dic mihi, quid feceris.*
+! Sag mir, was du getan hast.
+? Verwandle in eine indirekte Frage: *Cur rides?* Beginne mit *Marcus rogat, …*
+! *Marcus rogat, cur rideas.* Markus fragt, warum du lachst.
+
+## Karten
+- nonne :: Frage, auf die man ein Ja erwartet
+- num (direkte Frage) :: Frage, auf die man ein Nein erwartet
+- -ne :: Offene Frage
+- noli + Infinitiv :: Verbot im Singular
+- dic, duc, fac, fer :: Kurze Imperative: sag, führe, mach, trage
+- Verb in der indirekten Frage :: Im Konjunktiv
+- unde :: Woher
+- Vokativ von Marcus :: Marce
+
 # Lateinische Sätze übersetzen: ein sicherer Weg
 id: uebersetzen-methode
 bereich: Übersetzen
@@ -1349,6 +1571,73 @@ Auch **Daedalus und Ikarus** gehören dazu. 8 n. Chr. verbannte Augustus Ovid an
 - Hyperbaton :: Zusammengehörige Wörter stehen getrennt
 - Epigramm :: Kurzes Gedicht mit Pointe, bei Martial
 
+# Phaedrus und Martial: kurz und spitz
+id: phaedrus-martial
+bereich: Dichtung
+stufe: 8-11
+kurz: Fabeln und Epigramme übersetzen und deuten, mit Wolf und Lamm, Pointen und den wichtigsten Stilmitteln.
+suche: Latein, Phaedrus, Fabel, lupus et agnus, Martial, Epigramm, Pointe, Satire, Aesop, Promythion, Epimythion, Distichon, Freigelassener
+verwandt: deutsch/maerchen-sage-fabel, latein/hexameter-distichon, latein/ovid-vergil, latein/roemischer-alltag
+
+Beide schreiben kurz, beide treffen. Der eine lässt Tiere sprechen, der andere nennt gleich die ganze Stadt lächerlich.
+
+## Phaedrus: Fabeln
+
+**Phaedrus** (1. Hälfte des 1. Jahrhunderts n. Chr.) war nach der Überlieferung ein **Freigelassener** des Kaisers Augustus. Er brachte Fabeln des Griechen **Aesop** in lateinische Verse. In der Fabel, so sagt er, könne ein Sklave ausdrücken, was er offen nicht zu sagen wage.
+
+- Tiere mit festen Eigenschaften
+- Aufbau: Situation, Rede und Gegenrede, Ergebnis
+- **Moral** am Anfang (Promythion) oder Ende (Epimythion)
+
+> Beispiel: *Ad rivum eundem lupus et agnus venerant siti compulsi.* Zum selben Bach waren ein Wolf und ein Lamm gekommen, vom Durst getrieben.
+> Der Wolf steht **oben** (*superior*), das Lamm viel weiter **unten** (*longeque inferior*). Trotzdem behauptet er, das Lamm trübe ihm das Wasser. Am Ende frisst er es ohne Recht.
+
+Die Moral richtet sich gegen Menschen, die mit **erfundenen Gründen** Unschuldige unterdrücken.
+
+## Martial: Epigramme
+
+**Marcus Valerius Martialis** (etwa 40 bis 103 n. Chr.) kam aus Spanien nach Rom. Er schrieb über 1500 kurze Gedichte über Geizhälse, Angeber, schlechte Dichter und Ärzte.
+
+Ein **Epigramm** baut Erwartung auf und löst sie mit einer **Pointe**, oft im letzten Wort.
+
+> Beispiel:
+> *Cur non mitto meos tibi, Pontiliane, libellos?*
+> *Ne mihi tu mittas, Pontiliane, tuos.*
+> Warum ich dir meine Büchlein nicht schicke, Pontilianus? Damit du mir deine nicht schickst.
+
+## Worauf du achtest
+
+| Mittel | Wirkung |
+|---|---|
+| Hyperbaton (getrennte Wörter) | Spannung |
+| Antithese | *superior … inferior* |
+| Anrede eines erfundenen Namens | trifft den Typ, nicht die Person |
+| Wortstellung am Versende | Pointe |
+
+> Fehler: Die Pointe wegübersetzen. Erst wörtlich, dann so, dass der Witz im Deutschen auch am Schluss steht.
+
+## Aufgaben
+? Von wem übernahm Phaedrus viele Stoffe?
+! Von Aesop, einem griechischen Fabeldichter.
+? Warum ist wichtig, dass der Wolf oben am Bach steht?
+! Das Wasser fließt von ihm zum Lamm. Das Lamm kann es ihm gar nicht trüben, der Vorwurf ist also erfunden.
+? Was ist ein Epigramm?
+! Ein kurzes, zugespitztes Gedicht mit Pointe am Ende.
+? Übersetze: *Non amo te, Sabidi, nec possum dicere quare. Hoc tantum possum dicere: non amo te.*
+! Ich mag dich nicht, Sabidius, und kann nicht sagen, warum. Nur das kann ich sagen: Ich mag dich nicht.
+? Welche Pointe steckt im Epigramm an Pontilianus?
+! Erst klingt es nach einer Entschuldigung. Dann zeigt sich: Der Sprecher will die schlechten Gedichte des anderen nicht lesen müssen.
+? Übertrage „Wolf und Lamm“ auf eine Situation in der Schule.
+! Zum Beispiel: Ein stärkerer Schüler wirft einem jüngeren vor, ihn „blöd angeschaut“ zu haben, um einen Grund für Streit zu haben. Widerlegt der Jüngere den Vorwurf, kommt der nächste.
+
+## Karten
+- Phaedrus :: Römischer Fabeldichter, Freigelassener
+- Aesop :: Griechischer Fabeldichter, Vorbild des Phaedrus
+- Martial :: Dichter von Epigrammen aus Spanien
+- Epigramm :: Kurzes Gedicht mit Pointe
+- lupus et agnus :: Der Wolf und das Lamm
+- Epimythion :: Moral am Ende der Fabel
+
 # Cäsar: De bello Gallico
 id: caesar-de-bello-gallico
 bereich: Autoren
@@ -1496,6 +1785,137 @@ Cicero übertrug griechische Gedanken ins Lateinische und erfand dafür Wörter.
 - res publica res populi :: Der Staat ist Sache des Volkes
 - Praeteritio :: Etwas erwähnen, indem man sagt, man übergehe es
 - Höchstes Gut der Stoa :: Die Tugend
+
+# Plinius: Briefe und der Vesuv
+id: plinius
+bereich: Autoren
+stufe: 9-12
+kurz: Der Augenzeuge des Vesuvausbruchs 79 n. Chr., sein Briefwechsel mit Trajan über Christen und der Kunstbrief.
+suche: Latein, Plinius der Jüngere, Vesuv, Pompeji, Herculaneum, Plinius der Ältere, Briefe, Tacitus, Trajan, Christen, Christenbriefe, 79 n. Chr., Kunstbrief, Epistulae
+verwandt: geo/plattentektonik, latein/roemischer-alltag, geschichte/roemisches-kaiserreich, latein/cicero
+
+Eine Wolke wie eine Pinie steht über dem Berg. Ein Siebzehnjähriger sieht sie und liest weiter für die Schule. Jahrzehnte später schreibt er den berühmtesten Bericht der Antike über einen Vulkan.
+
+## Zwei Männer, ein Name
+
+- **Plinius der Ältere** (gestorben 79): Onkel, Befehlshaber der Flotte in Misenum, schrieb die *Naturalis historia*, eine Art Lexikon
+- **Plinius der Jüngere** (etwa 61 bis 113): Neffe, Anwalt, Konsul im Jahr 100, Statthalter in Bithynien. Von ihm sind die **Briefe**.
+
+## Die Vesuvbriefe
+
+Zwei Briefe (6,16 und 6,20) gehen an den Geschichtsschreiber **Tacitus**. Der Onkel wollte die Erscheinung untersuchen, erhielt dann einen Hilferuf und fuhr mit Schiffen hin, um Menschen zu retten.
+
+> Beispiel: *Fortes fortuna iuvat: Pomponianum pete!* Den Tapferen hilft das Glück: Steuere auf Pomponianus zu!
+
+Er starb am Strand, der Neffe überlebte in Misenum die Flucht durch Asche und Dunkelheit. **Pompeji** und **Herculaneum** wurden verschüttet. Weil er so genau beschreibt, nennen Vulkanforscher diese Art von Ausbruch **plinianisch**.
+
+Als Datum galt lange der 24. August. Eine in Pompeji gefundene Kohleinschrift und Herbstfrüchte sprechen eher für Oktober.
+
+## Die Christenbriefe
+
+Um 112 fragt Plinius Kaiser **Trajan**, wie er mit Christen verfahren soll (10,96). Trajan antwortet:
+
+- Man soll sie **nicht aufspüren**.
+- Wer angezeigt und überführt wird, wird bestraft.
+- Wer den Göttern opfert, wird begnadigt.
+- **Anonyme Anzeigen** gelten nicht.
+
+Das ist eine der frühesten nichtchristlichen Quellen über das Christentum.
+
+## Der Kunstbrief
+
+Plinius schrieb für die Veröffentlichung: ein Thema pro Brief, sorgfältig gebaute Sätze, Selbstdarstellung inbegriffen. Der typische Anfang: *C. Plinius Tacito suo s.*, wobei *s.* für *salutem (dicit)* steht: Er grüßt seinen Tacitus. Der Schluss ist *Vale.*
+
+> Fehler: Die Vesuvbriefe als Livebericht lesen. Er schrieb sie rund 25 Jahre später, um den Onkel als Helden zu zeigen.
+
+## Aufgaben
+? In welchem Jahr brach der Vesuv aus, der Pompeji zerstörte?
+! 79 n. Chr.
+? An wen schrieb Plinius über den Ausbruch?
+! An den Geschichtsschreiber Tacitus.
+? Übersetze: *Nubes oriebatur, cuius similitudinem et formam non alia magis arbor quam pinus expresserit.*
+! Eine Wolke stieg auf, deren Aussehen und Gestalt kein anderer Baum besser wiedergeben dürfte als die Pinie.
+? Was entscheidet Trajan über anonyme Anzeigen?
+! Sie dürfen bei keinem Vergehen beachtet werden.
+? Warum ist Trajans Antwort widersprüchlich? Das kritisierte schon Tertullian.
+! Wenn Christen schuldig sind, müsste man sie suchen. Wenn nicht, dürfte man sie nicht bestrafen.
+? Beurteile den Quellenwert der Vesuvbriefe.
+! Hoch, weil er Augenzeuge in Misenum war und genau beschreibt. Eingeschränkt, weil er lange danach schreibt, den Tod des Onkels nur aus Berichten kennt und ihn verherrlichen will.
+
+## Karten
+- Vesuvausbruch :: 79 n. Chr.
+- Plinius der Ältere :: Onkel, starb beim Vesuvausbruch, schrieb die Naturalis historia
+- Plinius der Jüngere :: Verfasser der Briefe
+- Tacitus :: Empfänger der Vesuvbriefe
+- Trajans Regel zu Christen :: Nicht aufspüren, keine anonymen Anzeigen
+- Vale :: Leb wohl, Schluss eines Briefs
+- Fortes fortuna iuvat :: Den Tapferen hilft das Glück
+
+# Seneca: gelassen leben
+id: seneca
+bereich: Autoren
+stufe: 10-13
+kurz: Zeit, Schicksal, Sklaven und Zorn: Senecas Briefe an Lucilius, die Stoa und sein widersprüchliches Leben.
+suche: Latein, Seneca, Epistulae morales, Lucilius, Stoa, De brevitate vitae, Sklaven, epistula 47, Nero, Philosophie, Affekte, ratio, virtus, carpe diem
+verwandt: latein/cicero, philosophie/glueck-und-gutes-leben, latein/plinius, psychologie/stress
+
+*Non exiguum temporis habemus, sed multum perdidimus.* Wir haben nicht wenig Zeit, wir haben viel vertan. Das schrieb Seneca vor fast 2000 Jahren, ganz ohne Handy.
+
+## Leben
+
+- um Christi Geburt geboren in Corduba, Spanien
+- 41 bis 49 Verbannung auf Korsika
+- danach Erzieher, später Berater des Kaisers **Nero**, sehr reich
+- 62 Rückzug
+- **65** zwingt ihn Nero zum Selbstmord, wegen angeblicher Beteiligung an einer Verschwörung
+
+## Grundgedanken der Stoa
+
+- Glück kommt allein aus der **virtus** (Tugend), nicht aus Besitz.
+- Die Vernunft (*ratio*) soll die Affekte beherrschen, etwa Zorn und Angst.
+- Unterscheide, was in deiner Macht liegt und was nicht.
+- Alle Menschen gehören zu einer Gemeinschaft.
+
+## Drei Texte
+
+**Über die Zeit (Brief 1).** *Omnia, Lucili, aliena sunt, tempus tantum nostrum est.* Alles, Lucilius, ist fremd, nur die Zeit gehört uns.
+
+**Über Sklaven (Brief 47).** *Servi sunt. Immo homines.* „Es sind Sklaven.“ „Nein, Menschen.“ Seneca verlangt, sie menschlich zu behandeln, denn das Schicksal könnte jeden treffen. Die Abschaffung der Sklaverei fordert er **nicht**.
+
+**Über den Zorn.** So heißt auch sein Werk *De ira*. Das beste Mittel ist der Aufschub: *Maximum remedium irae mora est.*
+
+## So schreibt er
+
+Kurze, zugespitzte Sätze (**Sentenzen**), Antithesen, Fragen eines gedachten Gegners (*inquit*), Bilder aus dem Alltag. Das ist das Gegenteil von Ciceros langen Perioden.
+
+> Merke: Übersetze knapp. Ein Seneca-Satz mit fünf Wörtern soll im Deutschen kein Schachtelsatz werden.
+
+> Fehler: „Stoisch“ mit gefühllos gleichsetzen. Es geht darum, sich von Gefühlen nicht beherrschen zu lassen.
+
+War er ein Heuchler? Er lobte die Genügsamkeit und besaß ein Vermögen. Seine Antwort: Der Weise darf Reichtum haben, aber nicht an ihm hängen.
+
+## Aufgaben
+? Zu welcher philosophischen Schule gehörte Seneca?
+! Zur Stoa.
+? Wer war sein berühmter Schüler, und wie endete das Verhältnis?
+! Nero. Er zwang Seneca im Jahr 65 zum Selbstmord.
+? Übersetze: *Non est ad astra mollis e terris via.*
+! Der Weg von der Erde zu den Sternen ist nicht leicht.
+? Benenne das Stilmittel in *Servi sunt. Immo homines.* und seine Wirkung.
+! Ein gedachter Einwand mit knapper Korrektur, dazu Ellipse und Antithese. Das Vorurteil wird mit einem Wort umgestoßen.
+? Deine Freundin sagt am Abend vor der Klausur spontan ab, ihr wolltet zusammen lernen. Was riete ein Stoiker?
+! Ihre Absage liegt nicht in deiner Macht, dein Umgang damit schon. Warte mit der wütenden Nachricht und nutze die Zeit, die du noch hast.
+? Bewerte Brief 47 aus heutiger Sicht.
+! Fortschrittlich ist, dass er Sklaven als Menschen anerkennt. Aus heutiger Sicht greift er zu kurz, weil er die Sklaverei als Einrichtung bestehen lässt.
+
+## Karten
+- Seneca :: Stoischer Philosoph, Erzieher und Berater Neros
+- Lucilius :: Empfänger der Epistulae morales
+- virtus :: Tugend, für die Stoa das höchste Gut
+- Servi sunt. Immo homines. :: „Es sind Sklaven.“ „Nein, Menschen.“
+- Maximum remedium irae mora est :: Das beste Mittel gegen den Zorn ist der Aufschub
+- Sentenz :: Kurzer, einprägsamer Satz
+- Todesjahr Senecas :: 65 n. Chr.
 
 # Unregelmäßige Verben: esse, posse, ire, velle, ferre
 id: unregelmaessige-verben

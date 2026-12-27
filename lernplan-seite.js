@@ -7,6 +7,10 @@ const lpTagName = (t, heute) => { const n = daysBetween(heute, t); return n === 
 const lpDatum = (t) => parseIso(t).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' });
 const lpSumme = (l = []) => l.reduce((n, a) => n + a.min, 0);
 const lpArt = (a) => (a.von > 1 ? `${a.runde}. Mal üben` : LP_ART[a.art]);
+// Was genau dran ist: erst lesen, dann abwechselnd Quiz und Aufgaben, zum Schluss das große Quiz. Danach richtet sich auch die Lernrunde
+const lpEigene = (e, t) => e.karten?.[t] || [];
+const lpModus = (a) => (a.art === 'wdh' ? 'Großes Quiz' : a.art === 'lernen' ? (a.z ? 'Lesen' : 'Nachlesen') : a.z ? (a.runde % 2 ? 'Quiz' : 'Aufgaben') : lpEigene(a.e, a.t).length ? 'Abfragen' : 'Üben');
+const lpTitel = (a) => `${lpModus(a)}: ${a.t}`;
 const lpWas = (e) => EVENT_TYPES[e.type] || 'Test';
 const lpName = (e) => e.subject || e.title || lpWas(e);
 
@@ -29,7 +33,7 @@ function lpWeg(e, p) {
 // Der große Knopf: ein Tipp, und die Runde für heute läuft
 function lpLos(p) {
   const l = (p.tage[p.heute] || []).filter((a) => !a.fertig).sort((a, b) => a.e.date.localeCompare(b.e.date)), a = l.find((x) => x.id === lprPause?.id) || l[0]; if (!a) return null;
-  return el('button', { type: 'button', class: 'lp-los', onclick: () => lprAuf(a) }, el('i', { 'aria-hidden': 'true' }, uiIcon('play')), el('span', {}, el('b', {}, a.id === lprPause?.id ? 'Weiterlernen' : 'Heute lernen'), el('small', {}, `${lpSumme(l)} Minuten: ${a.art === 'wdh' ? 'alles wiederholen' : a.t}${l.length > 1 ? ` und ${l.length - 1} mehr` : ''}`)));
+  return el('button', { type: 'button', class: 'lp-los', onclick: () => lprAuf(a) }, el('i', { 'aria-hidden': 'true' }, uiIcon('play')), el('span', {}, el('b', {}, a.id === lprPause?.id ? 'Weiterlernen' : 'Heute lernen'), el('small', {}, `${lpTitel(a)}${l.length > 1 ? ` und ${l.length - 1} mehr` : ''}, ${lpSumme(l)} Minuten`)));
 }
 function lpKopf(e, p) {
   const l = p.aufgaben.filter((a) => a.e === e), n = l.filter((a) => a.fertig).length, tage = daysBetween(p.heute, e.date);
@@ -50,7 +54,7 @@ function lpAbhaken(a, p) {
 const lpHakenKnopf = (a, p) => el('button', { type: 'button', class: `hw-check ${a.fertig ? 'on' : ''}`, 'aria-label': `${LP_ART[a.art]}, ${a.t}: ${a.fertig ? 'als offen markieren' : 'als erledigt markieren'}`, onclick: () => lpAbhaken(a, p) }, uiIcon('check'));
 function lpKarte(a, p) {
   return el('li', { class: `lp-karte ${a.art} ${a.fertig ? 'fertig' : ''}` }, lpHakenKnopf(a, p),
-    el('div', {}, el('b', {}, a.t), el('span', {}, p.tests.length > 1 && fachName(lpName(a.e)), `${lpArt(a)}, ${a.min} Min.`)),
+    el('div', {}, el('b', {}, lpTitel(a)), el('span', {}, p.tests.length > 1 && fachName(lpName(a.e)), `${lpArt(a)}, ${a.min} Min.`)),
     !a.fertig && el('button', { type: 'button', class: 'btn', 'aria-label': `${a.t} starten`, onclick: () => lprAuf(a) }, lprPause?.id === a.id ? 'Weiter' : 'Starten'), !a.fertig && lpSchieb(a, p));
 }
 function lpSchieb(a, p) {
@@ -70,7 +74,7 @@ function lpTag(t, p) {
   return el('section', { class: `lp-tag ${test.length ? 'mit-test' : ''}`, id: `lp-${t}` },
     el('header', {}, el('h3', {}, lpTagName(t, p.heute)), el('span', {}, lpDatum(t)), summe > 0 && el('b', {}, `${summe} Min.`)),
     test.map((e) => el('button', { type: 'button', class: 'lp-test', onclick: () => viewTest(e) }, uiIcon('flag'), el('b', {}, [e.subject, lpWas(e)].filter(Boolean).join(': ')))),
-    l.length > 0 && el('ul', {}, l.map((a) => el('li', { class: `tu ${a.fertig ? 'fertig' : ''}` }, lpHakenKnopf(a, p), el('button', { type: 'button', class: 'tu-t', onclick: () => lprAuf(a) }, el('b', {}, a.t), el('span', {}, p.tests.length > 1 && fachName(lpName(a.e)), `${lpArt(a)}, ${a.min} Min.`)), !a.fertig && lpSchieb(a, p)))));
+    l.length > 0 && el('ul', {}, l.map((a) => el('li', { class: `tu ${a.fertig ? 'fertig' : ''}` }, lpHakenKnopf(a, p), el('button', { type: 'button', class: 'tu-t', onclick: () => lprAuf(a) }, el('b', {}, lpTitel(a)), el('span', {}, p.tests.length > 1 && fachName(lpName(a.e)), `${lpArt(a)}, ${a.min} Min.`)), !a.fertig && lpSchieb(a, p)))));
 }
 
 /* ---------- Themen des Tests ---------- */
@@ -96,6 +100,30 @@ function renderLernplan() {
   const box = $('#lernplan-main');
   if (!wk.index && !wk.fail) { box.replaceChildren(wSkeleton()); wIndex().catch(() => {}).then(() => currentView === 'lernplan' && renderLernplan()); return; }
   const p = lpPlan();
-  box.replaceChildren(p.tests.length ? lpInhalt(p) : el('div', { class: 'lp-leer' }, el('div', {}, el('h2', {}, 'Wann schreibst du?'), el('p', {}, 'Sag, was drankommt und an wie vielen Tagen du lernen willst. Der Plan verteilt alles und rückt nach, wenn du mal nicht dazu kommst.'), el('button', { type: 'button', class: 'btn', onclick: () => lpNeuAuf() }, lpnMerk ? 'Weiter eingeben' : 'Lernplan erstellen')), nicoBild('zeigt')));
+  box.replaceChildren(p.tests.length ? lpInhalt(p) : el('div', { class: 'lp-leer' }, el('div', {}, el('h2', {}, 'Wann schreibst du?'), el('p', {}, 'Sag, was drankommt und an wie vielen Tagen du lernen willst. Der Plan verteilt alles und rückt nach, wenn du mal nicht dazu kommst.'), el('button', { type: 'button', class: 'btn', onclick: () => lpNeuAuf() }, lpnMerk ? 'Weiter eingeben' : 'Lernplan erstellen')), nicoBild('zeigt')), !p.tests.length ? lpProbe() : '');
+}
+
+/* ---------- Vorschau, solange es noch keinen Plan gibt: ein Quiz und ein Plan zum Ausprobieren ---------- */
+const LP_PROBE = [['Was brauchen Pflanzen für die Fotosynthese?', 'Licht, Wasser und Kohlenstoffdioxid', 'Sauerstoff und Traubenzucker', 'Nur Erde und Dünger'], ['Was entsteht bei der Fotosynthese?', 'Traubenzucker und Sauerstoff', 'Kohlenstoffdioxid und Wasser', 'Stickstoff und Licht'], ['Wo läuft die Fotosynthese ab?', 'In den Chloroplasten', 'Im Zellkern', 'In den Wurzelhaaren']];
+const LP_PROBE_TAGE = [['Mo', 'l', 'Lesen: Fotosynthese', 0], ['Di', 'u', 'Quiz: Fotosynthese', 0], ['Mi', 'u', 'Aufgaben: Fotosynthese', 1], ['Do', 'u', 'Quiz: Fotosynthese', 2], ['Fr', 'w', 'Großes Quiz: Alle Themen', 0]]; // letzter Wert: ab wann der Tag dabei ist (0 immer, 1 außer bei „Kann ich“, 2 nur bei „Schwer“)
+function lpProbe() {
+  let n = 0; const quiz = el('div', { class: 'lp-pq' }), liste = el('ol', { class: 'lp-pl' }), satz = el('p', { role: 'status' }), wahl = el('div', { class: 'lpr-wie', role: 'group', 'aria-label': 'Wie gut kannst du das?' });
+  const frage = () => {
+    const [q, x, ...rest] = LP_PROBE[n % 3], sagt = el('p', { role: 'status' }, 'Tippe auf eine Antwort.'), ball = el('i', { class: 'lpr-ball' }), bahn = el('div', { class: 'lpr-bahn', style: `--p:${n % 3 / 3}`, 'aria-hidden': 'true' }, el('i'), ball, uiIcon('flag'));
+    const tasten = shuffle([x, ...rest]).map((t) => el('button', { type: 'button', class: 'th-antwort', onclick: (ev) => {
+      const gut = t === x; buzz(gut ? 10 : [20, 40, 20]); tasten.forEach((k) => { k.disabled = true; if (k.textContent === x) k.classList.add('richtig'); }); if (!gut) ev.currentTarget.classList.add('falsch');
+      bahn.style.setProperty('--p', (n % 3 + 1) / 3); quiz.classList.toggle('hopp', gut); n++; const w = el('button', { type: 'button', class: 'btn', onclick: () => { quiz.classList.remove('hopp'); frage(); $('.th-antwort', quiz).focus({ preventScroll: true }); } }, n % 3 ? 'Nächste Frage' : 'Noch einmal');
+      sagt.textContent = gut ? 'Richtig.' : 'Im Lernplan käme die Frage gleich noch einmal.'; sagt.after(w); w.focus({ preventScroll: true });
+    } }, t));
+    quiz.replaceChildren(bahn, el('h3', {}, q), el('div', { class: 'lp-pa' }, tasten), el('div', { class: 'lp-pf' }, sagt));
+  };
+  const plan = (k) => {
+    [...wahl.children].forEach((x, i) => x.setAttribute('aria-pressed', String(i === k)));
+    liste.replaceChildren(...LP_PROBE_TAGE.map(([tag, art, t, ab]) => { const da = k + ab <= 2; return el('li', { class: da ? art : 'frei' }, el('b', {}, tag), el('span', {}, da ? t : 'Frei')); }));
+    satz.textContent = ['Was schwer war, übst du öfter.', 'Du übst das Thema noch zweimal.', 'Was sitzt, frischst du nur kurz auf.'][k];
+  };
+  wahl.append(...LP_STAND.map((x, k) => el('button', { type: 'button', onclick: () => { buzz(6); plan(k); } }, el('span', { 'aria-hidden': 'true' }, [0, 1, 2].map((i) => el('i', { class: i <= k ? 'da' : '' }))), x)));
+  frage(); plan(1);
+  return el('div', { class: 'lp-probe' }, el('section', {}, el('h2', {}, 'So lernst du'), quiz), el('section', {}, el('h2', {}, 'So passt sich dein Plan an'), el('div', { class: 'lp-pp' }, wahl, satz, liste)));
 }
 S_ORTE.push(['Lernplan', 'calendar-check', 'lernplan', 'lernplan plan lernen verteilen zeitplan tests vorbereitung']);

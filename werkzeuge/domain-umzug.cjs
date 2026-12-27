@@ -52,7 +52,9 @@ fs.writeFileSync(path.join(app, '_headers'), '/*\n  Access-Control-Allow-Origin:
 // 2. Die alte Adresse
 const alt = path.join(aus, 'alt'), neu = `https://${domain}`;
 const schreibe = (f, t) => { fs.mkdirSync(path.dirname(path.join(alt, f)), { recursive: true }); fs.writeFileSync(path.join(alt, f), t); };
-const vorlage = (f) => fs.readFileSync(path.join(__dirname, 'domain-umzug', f), 'utf8').replaceAll('{{DOMAIN}}', domain);
+// Das Teilen-Bild heißt nach jeder Änderung anders
+const bild = fs.readFileSync(path.join(root, 'index.html'), 'utf8').match(/og\d+\.jpg/)[0];
+const vorlage = (f) => fs.readFileSync(path.join(__dirname, 'domain-umzug', f), 'utf8').replaceAll('{{DOMAIN}}', domain).replaceAll('{{BILD}}', bild);
 schreibe('index.html', vorlage('alt-index.html'));
 schreibe('sw.js', vorlage('alt-sw.js'));
 const seite = (p, skript) => `<!DOCTYPE html>
@@ -75,7 +77,7 @@ for (const f of alle(app).map((x) => path.relative(app, x)).filter((x) => x.ends
 }
 schreibe('.nojekyll', '');
 schreibe('README.md', `# Alte Adresse von NextClassmate\n\nDie App liegt jetzt unter ${neu}/. Diese Seite muss online bleiben: Der QR-Code auf dem T-Shirt, alte Links, installierte Apps und Daten von Nutzern ohne Konto hängen daran.\n\nHier niemals eine eigene Domain eintragen.\n`);
-for (const f of ['manifest.webmanifest', 'og6.jpg', ...fs.readdirSync(root).filter((x) => /^google\w+\.html$/.test(x))]) fs.copyFileSync(path.join(root, f), path.join(alt, f));
+for (const f of ['manifest.webmanifest', bild, ...fs.readdirSync(root).filter((x) => /^google\w+\.html$/.test(x))]) fs.copyFileSync(path.join(root, f), path.join(alt, f));
 fs.cpSync(path.join(root, 'icons'), path.join(alt, 'icons'), { recursive: true });
 
 // 3. Die noch ältere Adresse zeigt direkt auf die neue Domain
